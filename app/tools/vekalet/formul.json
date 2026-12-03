@@ -1,0 +1,2532 @@
+{
+    "bicim": 1,
+    "aciklama": "Avukatlık Asgari Ücret Tarifesi ile vekâlet ücreti. Tarife (Üçüncü Kısım dilimleri, İkinci Kısım maktu ücretleri, icra eşiği) kodda karar tarihine göre vekalet_aaut_tarifeleri parametresinden seçilip girdi olarak verilir (md. 21/1). Nispi ücret dilim genişlikli artan oranlıdır. Dava: min(max(nispi; maktu); kabul/red miktarı) (md. 13); maddi tazminatta davalı ücreti davacınınkini geçemez, tamamı reddedilirse maktu. Kira/tahliye/nafaka: yıllık tutar üzerinden max(nispi; maktu), tavan yok (md. 9/1). İcra: eşiğe kadar maktu (kesinleşen/asıl alacak sınırlı), üstünde nispi; tahliye takibinde maktu; ödeme süresinde ödemede katsayı (md. 11). Erken sona ermede katsayı (md. 6). Evet/hayır girdileri 1/0; boş sayı −1, geçersiz −2.",
+    "girdiler": [
+        {
+            "ad": "tur",
+            "tur": "metin",
+            "etiket": "Hesap türü (dava, kira, icra, maktu)"
+        },
+        {
+            "ad": "kira_tur",
+            "tur": "metin",
+            "etiket": "Kira davası türü (tahliye, tespit, nafaka)"
+        },
+        {
+            "ad": "kabul",
+            "tur": "sayi",
+            "etiket": "Kabul edilen tutar (TL)"
+        },
+        {
+            "ad": "red",
+            "tur": "sayi",
+            "etiket": "Reddedilen tutar (TL)"
+        },
+        {
+            "ad": "aylik",
+            "tur": "sayi",
+            "etiket": "Aylık kira / tespit edilen kira / nafaka (TL)"
+        },
+        {
+            "ad": "eski_kira",
+            "tur": "sayi",
+            "etiket": "Eski aylık kira (TL)"
+        },
+        {
+            "ad": "takip",
+            "tur": "sayi",
+            "etiket": "Takip tutarı (TL)"
+        },
+        {
+            "ad": "kesinlesen",
+            "tur": "sayi",
+            "etiket": "Takipte kesinleşen miktar / asıl alacak (TL; boşsa -1 → takip tutarı)"
+        },
+        {
+            "ad": "odeme",
+            "tur": "sayi",
+            "etiket": "Borçlu ödeme süresinde ödedi (1/0)"
+        },
+        {
+            "ad": "tahliye_takibi",
+            "tur": "sayi",
+            "etiket": "Tahliyeye ilişkin icra takibi (1/0)"
+        },
+        {
+            "ad": "erken",
+            "tur": "sayi",
+            "etiket": "Ön inceleme tutanağı imzalanmadan sona erdi (1/0)"
+        },
+        {
+            "ad": "maddi",
+            "tur": "sayi",
+            "etiket": "Maddi tazminat davası (1/0)"
+        },
+        {
+            "ad": "maktu",
+            "tur": "sayi",
+            "etiket": "Seçili mahkeme / işin maktu ücreti (TL)",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_aaut_tarifeleri: karar tarihindeki tarifenin maktu tablosundan seçili kalem; seçim geçersizse 0."
+        },
+        {
+            "ad": "sadece_maktu",
+            "tur": "sayi",
+            "etiket": "Seçili iş İkinci Kısım Birinci Bölümde (konusu para olsa bile maktu) (1/0)",
+            "kaynak": "kod",
+            "aciklama": "Kod, seçilen kalemin tarifedeki bölümüne göre verir."
+        },
+        {
+            "ad": "icra_maktu",
+            "tur": "sayi",
+            "etiket": "İcra dairesi takip maktu ücreti (TL)",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_aaut_tarifeleri maktu.icra_dairesi (İkinci Kısım İkinci Bölüm sıra 1)."
+        },
+        {
+            "ad": "tahliye_maktu",
+            "tur": "sayi",
+            "etiket": "Tahliye takibi maktu ücreti (TL)",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_aaut_tarifeleri maktu.tahliye_takibi (md. 11/5)."
+        },
+        {
+            "ad": "icra_esik",
+            "tur": "sayi",
+            "etiket": "İcrada maktu ücret eşiği (TL)",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_aaut_tarifeleri icra_esik (md. 11/1)."
+        },
+        {
+            "ad": "erken_kat",
+            "tur": "sayi",
+            "etiket": "Erken sona erme katsayısı",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_katsayilar.erken (md. 6: yarısı)."
+        },
+        {
+            "ad": "odeme_kat",
+            "tur": "sayi",
+            "etiket": "Ödeme süresinde ödeme katsayısı",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_katsayilar.odeme_suresi (md. 11/4: dörtte üçü)."
+        },
+        {
+            "ad": "ust_kat",
+            "tur": "sayi",
+            "etiket": "Mahkemenin takdir edebileceği üst kat",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_katsayilar.ust_kat (md. 3/1: üç katına kadar)."
+        },
+        {
+            "ad": "dilimler",
+            "tur": "liste",
+            "etiket": "Nispi ücret dilimleri (Üçüncü Kısım)",
+            "kaynak": "parametre",
+            "aciklama": "vekalet_aaut_tarifeleri nispi: karar tarihindeki tarifenin dilim genişliği ve oranı (%); kod doğrular, son dilimin genişliği boş.",
+            "sutunlar": [
+                {
+                    "ad": "genislik",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "tur = \"dava\" veya tur = \"kira\" veya tur = \"icra\" veya tur = \"maktu\"",
+            "mesaj": "Hesap türünü seçin.",
+            "alan": "tur"
+        },
+        {
+            "kosul": "tur = \"icra\" veya maktu > 0",
+            "mesaj": "Mahkemeyi veya işi seçin.",
+            "alan": "mahkeme"
+        },
+        {
+            "kosul": "tur <> \"dava\" veya (kabul >= 0 ve kabul <= 1000000000000)",
+            "mesaj": "Kabul edilen tutar 0 ile 1 trilyon TL arasında olmalı.",
+            "alan": "kabul"
+        },
+        {
+            "kosul": "tur <> \"dava\" veya (red >= 0 ve red <= 1000000000000)",
+            "mesaj": "Reddedilen tutar 0 ile 1 trilyon TL arasında olmalı.",
+            "alan": "red"
+        },
+        {
+            "kosul": "tur <> \"dava\" veya kabul + red > 0 veya sadece_maktu = 1",
+            "mesaj": "Kabul edilen ya da reddedilen tutarı girin.",
+            "alan": "kabul"
+        },
+        {
+            "kosul": "tur <> \"kira\" veya kira_tur = \"tahliye\" veya kira_tur = \"tespit\" veya kira_tur = \"nafaka\"",
+            "mesaj": "Kira veya nafaka davasının türünü seçin.",
+            "alan": "kira_tur"
+        },
+        {
+            "kosul": "tur <> \"kira\" veya (aylik > 0 ve aylik <= 10000000000)",
+            "mesaj": "Aylık kira veya nafaka tutarını girin (0'dan büyük).",
+            "alan": "aylik"
+        },
+        {
+            "kosul": "tur <> \"kira\" veya kira_tur <> \"tespit\" veya (eski_kira >= 0 ve eski_kira < aylik)",
+            "mesaj": "Tespit edilen kira, eski kiradan büyük olmalı.",
+            "alan": "eski_kira"
+        },
+        {
+            "kosul": "tur <> \"icra\" veya tahliye_takibi = 1 veya (takip > 0 ve takip <= 1000000000000)",
+            "mesaj": "Takip tutarını girin (0'dan büyük).",
+            "alan": "takip"
+        },
+        {
+            "kosul": "tur <> \"icra\" veya tahliye_takibi = 1 veya kesinlesen = -1 veya (kesinlesen > 0 ve kesinlesen <= takip)",
+            "mesaj": "Kesinleşen miktar 0'dan büyük ve takip tutarından fazla olmamalı.",
+            "alan": "kesinlesen"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "kira_tutari",
+            "formul": "eğer(tur = \"kira\"; eğer(kira_tur = \"tespit\"; (aylik - eski_kira) * 12; aylik * 12); 0)",
+            "aciklama": "md. 9/1: kira farkının, kiranın ya da nafakanın yıllık tutarı"
+        },
+        {
+            "ad": "esas",
+            "formul": "eğer(tur = \"dava\"; kabul; eğer(tur = \"kira\"; kira_tutari; eğer(tur = \"icra\"; eğer(tahliye_takibi = 1; 0; takip); 0)))",
+            "aciklama": "Ücrete esas tutar (davacı lehine kabul edilen, yıllık kira ya da takip tutarı)"
+        },
+        {
+            "ad": "dilim_dokumu",
+            "aciklama": "Üçüncü Kısım: esas tutarın dilim dilim nispi ücreti; tutarın düştüğü dilimde ya da son dilimde biter",
+            "plan": {
+                "satir": "satır_sayısı(dilimler)",
+                "dur": "boş_mu(ust) veya esas <= ust",
+                "adimlar": [
+                    {
+                        "ad": "alt",
+                        "formul": "önceki(ust; 0)",
+                        "aciklama": "Dilimin alt sınırı"
+                    },
+                    {
+                        "ad": "genislik",
+                        "formul": "hücre(dilimler; satır(); \"genislik\")"
+                    },
+                    {
+                        "ad": "ust",
+                        "formul": "eğer(boş_mu(genislik); genislik; alt + genislik)",
+                        "aciklama": "Dilimin üst sınırı (son dilimde boş)"
+                    },
+                    {
+                        "ad": "oran",
+                        "formul": "hücre(dilimler; satır(); \"oran\")"
+                    },
+                    {
+                        "ad": "tutar",
+                        "formul": "max(0; eğer(boş_mu(ust); esas; min(esas; ust)) - alt)",
+                        "aciklama": "Tutarın bu dilime düşen kısmı"
+                    },
+                    {
+                        "ad": "dilim_ucreti",
+                        "formul": "tutar * oran / 100"
+                    },
+                    {
+                        "ad": "toplam",
+                        "formul": "önceki(toplam; 0) + dilim_ucreti",
+                        "aciklama": "Birikimli ücret"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "nispi",
+            "formul": "kuruş(son(dilim_dokumu; \"toplam\"; 0))",
+            "aciklama": "Esas tutarın nispi ücreti"
+        },
+        {
+            "ad": "red_tutari",
+            "formul": "eğer(tur = \"dava\"; red; 0)",
+            "aciklama": "Davalı lehine reddedilen kısım"
+        },
+        {
+            "ad": "red_dokumu",
+            "aciklama": "Reddedilen kısmın nispi ücreti (aynı dilimler)",
+            "plan": {
+                "satir": "satır_sayısı(dilimler)",
+                "dur": "boş_mu(r_ust) veya red_tutari <= r_ust",
+                "adimlar": [
+                    {
+                        "ad": "r_alt",
+                        "formul": "önceki(r_ust; 0)"
+                    },
+                    {
+                        "ad": "r_genislik",
+                        "formul": "hücre(dilimler; satır(); \"genislik\")"
+                    },
+                    {
+                        "ad": "r_ust",
+                        "formul": "eğer(boş_mu(r_genislik); r_genislik; r_alt + r_genislik)"
+                    },
+                    {
+                        "ad": "r_ucret",
+                        "formul": "max(0; eğer(boş_mu(r_ust); red_tutari; min(red_tutari; r_ust)) - r_alt) * hücre(dilimler; satır(); \"oran\") / 100"
+                    },
+                    {
+                        "ad": "r_toplam",
+                        "formul": "önceki(r_toplam; 0) + r_ucret"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "nispi_red",
+            "formul": "kuruş(son(red_dokumu; \"r_toplam\"; 0))",
+            "aciklama": "Reddedilen kısmın nispi ücreti"
+        },
+        {
+            "ad": "yalniz_maktu",
+            "formul": "sadece_maktu = 1 veya tur = \"maktu\"",
+            "aciklama": "Konusu para olmayan iş ya da İkinci Kısım Birinci Bölüm"
+        },
+        {
+            "ad": "icra_siniri",
+            "formul": "eğer(kesinlesen < 0; takip; kesinlesen)",
+            "aciklama": "Maktu icra ücretinin geçemeyeceği tutar (2027: takipte kesinleşen miktar; 2026: asıl alacak)"
+        },
+        {
+            "ad": "davaci_ham",
+            "formul": "eğer(tur = \"icra\"; eğer(tahliye_takibi = 1; tahliye_maktu; eğer(takip <= icra_esik; min(icra_maktu; icra_siniri); nispi)); eğer(yalniz_maktu; maktu; eğer(tur = \"kira\"; max(nispi; maktu); eğer(esas > 0; min(max(nispi; maktu); esas); 0))))",
+            "aciklama": "md. 13/1-2 (maktu taban, kabul edilen miktar sınırı); md. 9/1 kira/tahliye/nafaka (maktu taban, tavan yok); md. 11 (icra)"
+        },
+        {
+            "ad": "davali_ham",
+            "formul": "eğer(tur = \"dava\" ve değil yalniz_maktu ve red_tutari > 0; eğer(maddi = 1 ve kabul = 0; min(maktu; red_tutari); min(max(nispi_red; maktu); red_tutari)); 0)",
+            "aciklama": "Davalı lehine ücret (md. 13; maddi tazminatın tamamı reddedilirse maktu — 13/4)"
+        },
+        {
+            "ad": "davali_sinirli",
+            "formul": "eğer(maddi = 1 ve kabul > 0; min(davali_ham; davaci_ham); davali_ham)",
+            "aciklama": "md. 13/3: maddi tazminatta davalı ücreti davacı ücretini geçemez"
+        },
+        {
+            "ad": "carpan",
+            "formul": "eğer(tur = \"icra\"; eğer(odeme = 1; odeme_kat; 1); eğer(erken = 1; erken_kat; 1))",
+            "aciklama": "md. 11/4 ödeme süresinde ödeme; md. 6 erken sona erme"
+        },
+        {
+            "ad": "ucret",
+            "formul": "kuruş(davaci_ham * carpan)",
+            "aciklama": "Vekâlet ücreti (davacı lehine / takip alacaklısı)"
+        },
+        {
+            "ad": "davali_ucret",
+            "formul": "kuruş(davali_sinirli * carpan)",
+            "aciklama": "Davalı lehine vekâlet ücreti"
+        },
+        {
+            "ad": "ust_sinir",
+            "formul": "eğer(tur = \"icra\"; 0; kuruş(ucret * ust_kat))",
+            "aciklama": "md. 3/1: mahkemenin takdir edebileceği üst sınır (bilgi)"
+        },
+        {
+            "ad": "uygulanan",
+            "formul": "eğer(tur = \"icra\"; eğer(tahliye_takibi = 1; 4; eğer(takip <= icra_esik; eğer(icra_maktu <= icra_siniri; 4; 3); 1)); eğer(yalniz_maktu; 4; eğer(nispi >= maktu; 1; eğer(tur = \"kira\" veya maktu <= esas; 2; 3))))",
+            "aciklama": "Uygulanan kural: 1 nispi, 2 maktu taban, 3 tutar sınırı, 4 maktu ücret"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "esas",
+            "etiket": "Ücrete esas tutar"
+        },
+        {
+            "ad": "nispi",
+            "etiket": "Nispi ücret"
+        },
+        {
+            "ad": "nispi_red",
+            "etiket": "Reddedilen kısmın nispi ücreti"
+        },
+        {
+            "ad": "ucret",
+            "etiket": "Vekâlet ücreti"
+        },
+        {
+            "ad": "davali_ucret",
+            "etiket": "Davalı lehine vekâlet ücreti"
+        },
+        {
+            "ad": "ust_sinir",
+            "etiket": "Üç kat üst sınır (bilgi)"
+        },
+        {
+            "ad": "uygulanan",
+            "etiket": "Uygulanan kural (1 nispi, 2 maktu taban, 3 tutar sınırı, 4 maktu)"
+        },
+        {
+            "ad": "dilim_dokumu",
+            "etiket": "Dilim dökümü"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "E1 2027 asliye 1.000.000 kabul",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 1000000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 1000000.0,
+                "nispi": 158000.0,
+                "nispi_red": 0.0,
+                "ucret": 158000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 474000.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E2 2026 aynı dava",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 1000000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 45000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 9000.0,
+                "tahliye_maktu": 20000.0,
+                "icra_esik": 56250.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 600000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 600000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1200000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1200000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 1800000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 3000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 3600000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 4200000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 1000000.0,
+                "nispi": 156000.0,
+                "nispi_red": 0.0,
+                "ucret": 156000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 468000.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E3 200.000 maktu taban",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 200000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 200000.0,
+                "nispi": 32000.0,
+                "nispi_red": 0.0,
+                "ucret": 62000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 186000.0,
+                "uygulanan": 2.0
+            }
+        },
+        {
+            "ad": "E4 kısmen 950/50",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 950000.0,
+                "red": 50000.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 950000.0,
+                "nispi": 150500.0,
+                "nispi_red": 8000.0,
+                "ucret": 150500.0,
+                "davali_ucret": 50000.0,
+                "ust_sinir": 451500.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E5 maddi 600/400",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 600000.0,
+                "red": 400000.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 1.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 600000.0,
+                "nispi": 96000.0,
+                "nispi_red": 64000.0,
+                "ucret": 96000.0,
+                "davali_ucret": 64000.0,
+                "ust_sinir": 288000.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E6 erken sulh",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 1000000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 1.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 1000000.0,
+                "nispi": 158000.0,
+                "nispi_red": 0.0,
+                "ucret": 79000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 237000.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E7 tahliye 30.000",
+            "girdi": {
+                "tur": "kira",
+                "kira_tur": "tahliye",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": 30000.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 40000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 360000.0,
+                "nispi": 57600.0,
+                "nispi_red": 0.0,
+                "ucret": 57600.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 172800.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E8 kira tespiti 20/35",
+            "girdi": {
+                "tur": "kira",
+                "kira_tur": "tespit",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": 35000.0,
+                "eski_kira": 20000.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 40000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 180000.0,
+                "nispi": 28800.0,
+                "nispi_red": 0.0,
+                "ucret": 40000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 120000.0,
+                "uygulanan": 2.0
+            }
+        },
+        {
+            "ad": "E9 icra 50.000",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": 50000.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 50000.0,
+                "nispi": 8000.0,
+                "nispi_red": 0.0,
+                "ucret": 12500.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 4.0
+            }
+        },
+        {
+            "ad": "E9b icra 50.000 ödeme süresinde",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": 50000.0,
+                "kesinlesen": -1.0,
+                "odeme": 1.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 50000.0,
+                "nispi": 8000.0,
+                "nispi_red": 0.0,
+                "ucret": 9375.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 4.0
+            }
+        },
+        {
+            "ad": "E10 icra 8.000",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": 8000.0,
+                "kesinlesen": 8000.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 8000.0,
+                "nispi": 1280.0,
+                "nispi_red": 0.0,
+                "ucret": 8000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 3.0
+            }
+        },
+        {
+            "ad": "E11 icra 300.000",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": 300000.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 300000.0,
+                "nispi": 48000.0,
+                "nispi_red": 0.0,
+                "ucret": 48000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E11b icra 300.000 ¾",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": 300000.0,
+                "kesinlesen": -1.0,
+                "odeme": 1.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 300000.0,
+                "nispi": 48000.0,
+                "nispi_red": 0.0,
+                "ucret": 36000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E12 tahliye takibi",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 1.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 0.0,
+                "nispi": 0.0,
+                "nispi_red": 0.0,
+                "ucret": 26000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 4.0
+            }
+        },
+        {
+            "ad": "E12b tahliye takibi ¾",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 1.0,
+                "tahliye_takibi": 1.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 0.0,
+                "nispi": 0.0,
+                "nispi_red": 0.0,
+                "ucret": 19500.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 0.0,
+                "uygulanan": 4.0
+            }
+        },
+        {
+            "ad": "E13 2027 30.000.000",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 30000000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 30000000.0,
+                "nispi": 1708000.0,
+                "nispi_red": 0.0,
+                "ucret": 1708000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 5124000.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E14 2026 30.000.000",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 30000000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 45000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 9000.0,
+                "tahliye_maktu": 20000.0,
+                "icra_esik": 56250.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 600000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 600000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1200000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1200000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 1800000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 3000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 3600000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 4200000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 30000000.0,
+                "nispi": 1356000.0,
+                "nispi_red": 0.0,
+                "ucret": 1356000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 4068000.0,
+                "uygulanan": 1.0
+            }
+        },
+        {
+            "ad": "E15 123.456,78",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 123456.78,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 123456.78,
+                "nispi": 19753.08,
+                "nispi_red": 0.0,
+                "ucret": 62000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 186000.0,
+                "uygulanan": 2.0
+            }
+        },
+        {
+            "ad": "E16 boşanma maktu",
+            "girdi": {
+                "tur": "maktu",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 0.0,
+                "nispi": 0.0,
+                "nispi_red": 0.0,
+                "ucret": 62000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 186000.0,
+                "uygulanan": 4.0
+            }
+        },
+        {
+            "ad": "Denetim M1 2026 tahliye 2.000",
+            "girdi": {
+                "tur": "kira",
+                "kira_tur": "tahliye",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": 2000.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 30000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 9000.0,
+                "tahliye_maktu": 20000.0,
+                "icra_esik": 56250.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 600000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 600000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1200000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1200000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 1800000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 3000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 3600000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 4200000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 24000.0,
+                "nispi": 3840.0,
+                "nispi_red": 0.0,
+                "ucret": 30000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 90000.0,
+                "uygulanan": 2.0
+            }
+        },
+        {
+            "ad": "Denetim M1 2027 kira tespiti 11.000/10.000",
+            "girdi": {
+                "tur": "kira",
+                "kira_tur": "tespit",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": 11000.0,
+                "eski_kira": 10000.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 40000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 12000.0,
+                "nispi": 1920.0,
+                "nispi_red": 0.0,
+                "ucret": 40000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 120000.0,
+                "uygulanan": 2.0
+            }
+        },
+        {
+            "ad": "Denetim M1 2027 nafaka 3.000 aile",
+            "girdi": {
+                "tur": "kira",
+                "kira_tur": "nafaka",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": 3000.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 36000.0,
+                "nispi": 5760.0,
+                "nispi_red": 0.0,
+                "ucret": 62000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 186000.0,
+                "uygulanan": 2.0
+            }
+        },
+        {
+            "ad": "Ortaklığın giderilmesi (1. bölüm)",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 5000000.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 52000.0,
+                "sadece_maktu": 1.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "esas": 5000000.0,
+                "nispi": 702000.0,
+                "nispi_red": 0.0,
+                "ucret": 52000.0,
+                "davali_ucret": 0.0,
+                "ust_sinir": 156000.0,
+                "uygulanan": 4.0
+            }
+        },
+        {
+            "ad": "Hata: tür",
+            "girdi": {
+                "tur": "x",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "hata": "Hesap türünü seçin."
+        },
+        {
+            "ad": "Hata: mahkeme",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 1.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "hata": "Mahkemeyi veya işi seçin."
+        },
+        {
+            "ad": "Hata: tutar yok",
+            "girdi": {
+                "tur": "dava",
+                "kira_tur": "",
+                "kabul": 0.0,
+                "red": 0.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 62000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "hata": "Kabul edilen ya da reddedilen tutarı girin."
+        },
+        {
+            "ad": "Hata: tespit",
+            "girdi": {
+                "tur": "kira",
+                "kira_tur": "tespit",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": 10.0,
+                "eski_kira": 10.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 40000.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "hata": "Tespit edilen kira, eski kiradan büyük olmalı."
+        },
+        {
+            "ad": "Hata: takip",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": -1.0,
+                "kesinlesen": -1.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "hata": "Takip tutarını girin (0'dan büyük)."
+        },
+        {
+            "ad": "Hata: kesinleşen",
+            "girdi": {
+                "tur": "icra",
+                "kira_tur": "",
+                "kabul": -1.0,
+                "red": -1.0,
+                "aylik": -1.0,
+                "eski_kira": -1.0,
+                "takip": 100.0,
+                "kesinlesen": 200.0,
+                "odeme": 0.0,
+                "tahliye_takibi": 0.0,
+                "erken": 0.0,
+                "maddi": 0.0,
+                "maktu": 0.0,
+                "sadece_maktu": 0.0,
+                "icra_maktu": 12500.0,
+                "tahliye_maktu": 26000.0,
+                "icra_esik": 78125.0,
+                "erken_kat": 0.5,
+                "odeme_kat": 0.75,
+                "ust_kat": 3.0,
+                "dilimler": [
+                    {
+                        "genislik": 800000.0,
+                        "oran": 16.0
+                    },
+                    {
+                        "genislik": 800000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 14.0
+                    },
+                    {
+                        "genislik": 1600000.0,
+                        "oran": 13.0
+                    },
+                    {
+                        "genislik": 2400000.0,
+                        "oran": 11.0
+                    },
+                    {
+                        "genislik": 3200000.0,
+                        "oran": 8.0
+                    },
+                    {
+                        "genislik": 4000000.0,
+                        "oran": 5.0
+                    },
+                    {
+                        "genislik": 4800000.0,
+                        "oran": 3.0
+                    },
+                    {
+                        "genislik": 5600000.0,
+                        "oran": 2.0
+                    },
+                    {
+                        "genislik": null,
+                        "oran": 1.0
+                    }
+                ]
+            },
+            "hata": "Kesinleşen miktar 0'dan büyük ve takip tutarından fazla olmamalı."
+        }
+    ]
+}

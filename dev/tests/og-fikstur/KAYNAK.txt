@@ -1,0 +1,4 @@
+Otomatik güncelleme testlerinin (dev/tests/_guncelleme*.php) ağsız fikstürleri: resmî kurumların kamuya açık yayımlarının
+2026-12-02 tarihli kopyaları. Yalnız ayrıştırıcı testleri için tutulur; içerik ilgili kurumlarındır.
+  tcmb_kredikarti.html, tcmb_reeskont.html   Türkiye Cumhuriyet Merkez Bankası — tcmb.gov.tr
+  tuik_*.json                                Türkiye İstatistik Kurumu Veri Portalı — veriportali.tuik.gov.tr (haber bülteni API yanıtları)

@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Faz 3: başlık şablonu ({Yıl}, site adı eki), SEO içerik dosyası uzunlukları, hata bildirimi sayfa doğrulaması, ilgili araçlar.
+ * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
+ */
+
+use App\Core\Seo;
+use App\Core\Tax;
+use App\Core\Tools;
+
+$seoY = (string) Tax::period();
+$seoS = new Seo();
+$seoS->title = 'KDV Hesaplama {Yıl}';
+$eq('başlık: {Yıl} dolar, site adı sığıyorsa eklenir', $seoS->fullTitle(), 'KDV Hesaplama ' . $seoY . ' | ' . App\Core\Settings::get('site_name', 'Site Adı'));
+$seoS->title = str_repeat('a', 50);
+$eq('başlık: 60 karakteri aşacaksa site adı eklenmez', $seoS->fullTitle(), str_repeat('a', 50));
+$eq('fill: yer tutucusuz metin aynı', Seo::fill('Asgari ücret'), 'Asgari ücret');
+
+// SEO içerik dosyası: her başlık ≤ 60, açıklama 140–160 karakter ({Yıl} 4 karakter)
+$bad = [];
+foreach (require ROOT_PATH . '/database/content/seo.php' as $seoK => [$seoT, $seoD]) {
+    $seoT = str_replace('{Yıl}', '2026', $seoT);
+    $seoD = str_replace('{Yıl}', '2026', $seoD);
+    if (mb_strlen($seoT) > 60 || mb_strlen($seoD) < 140 || mb_strlen($seoD) > 160) {
+        $bad[] = $seoK . ' (' . mb_strlen($seoT) . '/' . mb_strlen($seoD) . ')';
+    }
+}
+$eq('seo.php uzunlukları', $bad, []);
+
+// Hata bildirimi: yalnız site içi yol
+$seoM = new ReflectionMethod(App\Controllers\HataBildirController::class, 'sayfa');
+$eq('hata bildir: site içi yol', $seoM->invoke(null, '/araclar/kdv-hesaplama'), '/araclar/kdv-hesaplama');
+$eq('hata bildir: tam adres yola indirgenir', $seoM->invoke(null, 'http://localhost:8020/oranlar/asgari-ucret-2027'), '/oranlar/asgari-ucret-2027');
+$eq('hata bildir: dış/zararlı değerler reddedilir', [$seoM->invoke(null, '//kotu.example/x'), $seoM->invoke(null, 'javascript:alert(1)'), $seoM->invoke(null, '/a"><script>')], ['', '', '']);
+
+// İlgili araçlar: her aktif araçta en az 3, kendisi yok
+$az = [];
+foreach (Tools::active() as $seoTool) {
+    $seoR = Tools::related($seoTool);
+    if (count($seoR) < 3 || in_array($seoTool['id'], array_column($seoR, 'id'), true)) {
+        $az[] = $seoTool['slug'];
+    }
+}
+$eq('ilgili araçlar: her araçta ≥ 3', $az, []);

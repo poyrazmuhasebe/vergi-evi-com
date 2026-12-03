@@ -1,0 +1,849 @@
+{
+  "bicim": 1,
+  "aciklama": "Gümrük vergisi ve ithalat maliyeti (bilgilendirme amaçlı). Kıymet = kuruş((bedel + navlun + sigorta + GK 27 ilaveleri) × kur). Normal ithalat ve posta/hızlı kargo kipinde GV, İGV, KKDF (yalnız normal ithalatta mal mukabili, kabul kredili, vadeli akreditif ödemede; param.gumruk_kkdf_vadeli_ithalat), damga vergisi (param.gumruk_damga_*), ÖTV matrahı (ÖTVK 11/3) ve KDV matrahı (KDVK 21) kuruşa yuvarlanarak zincirlenir. Posta/kargoda navlun ayrı gösterilmemişse param.gumruk_posta_emsal_navlun_eur (3 €) eklenir; kişisel kullanım için kitap ve basılı yayında tek ve maktu vergi param.gumruk_posta_kitap_oran (%0) uygulanır (Ticaret Bakanlığı SSS, 05.03.2026). İlaç/takviye gıda kipinde tek ve maktu vergi (AB %30, diğer %60, ÖTV IV +20 puan; CK 10813) diğer vergilerin yerine geçer. GV/İGV/ÖTV oranlarını kullanıcı GTİP'ten girer. Boş ya da sayı olmayan zorunlu tutar −1, isteğe bağlı boş tutar 0; listede olmayan KDV oranı −1 olarak verilir (kod).",
+  "girdiler": [
+    {
+      "ad": "kip",
+      "tur": "secim",
+      "etiket": "Hesap türü",
+      "secenekler": [
+        "normal",
+        "posta",
+        "ilac"
+      ]
+    },
+    {
+      "ad": "bedel",
+      "tur": "sayi",
+      "etiket": "Eşya bedeli (döviz)"
+    },
+    {
+      "ad": "navlun",
+      "tur": "sayi",
+      "etiket": "Navlun (döviz)"
+    },
+    {
+      "ad": "sigorta",
+      "tur": "sayi",
+      "etiket": "Sigorta (döviz)"
+    },
+    {
+      "ad": "ilave",
+      "tur": "sayi",
+      "etiket": "Kıymete eklenecek diğer (döviz)"
+    },
+    {
+      "ad": "kur",
+      "tur": "sayi",
+      "etiket": "Döviz kuru (TL)"
+    },
+    {
+      "ad": "gv_orani",
+      "tur": "sayi",
+      "etiket": "Gümrük vergisi oranı (%)"
+    },
+    {
+      "ad": "igv_orani",
+      "tur": "sayi",
+      "etiket": "İlave gümrük vergisi oranı (%)"
+    },
+    {
+      "ad": "odeme",
+      "tur": "secim",
+      "etiket": "Ödeme şekli",
+      "secenekler": [
+        "pesin",
+        "akreditif",
+        "vesaik",
+        "mal_mukabili",
+        "kabul_kredili",
+        "vadeli_akreditif"
+      ]
+    },
+    {
+      "ad": "kkdf_istisna",
+      "tur": "secim",
+      "etiket": "KKDF istisnası",
+      "secenekler": [
+        "evet",
+        "hayir"
+      ]
+    },
+    {
+      "ad": "otv_orani",
+      "tur": "sayi",
+      "etiket": "ÖTV oranı (%)"
+    },
+    {
+      "ad": "kdv_orani",
+      "tur": "sayi",
+      "etiket": "KDV oranı (%)",
+      "kaynak": "kod",
+      "aciklama": "Seçilen oran; %0 ya da kdv_oranlari parametresinde değilse −1"
+    },
+    {
+      "ad": "damga",
+      "tur": "secim",
+      "etiket": "Damga vergisi",
+      "secenekler": [
+        "beyanname",
+        "liste",
+        "yok"
+      ]
+    },
+    {
+      "ad": "diger_tl",
+      "tur": "sayi",
+      "etiket": "Diğer giderler ve paylar (TL)"
+    },
+    {
+      "ad": "mense",
+      "tur": "secim",
+      "etiket": "Gönderildiği yer (ilaç)",
+      "secenekler": [
+        "ab",
+        "diger"
+      ]
+    },
+    {
+      "ad": "otv4",
+      "tur": "secim",
+      "etiket": "ÖTV (IV) listesinde (ilaç)",
+      "secenekler": [
+        "evet",
+        "hayir"
+      ]
+    },
+    {
+      "ad": "navlun_bos",
+      "tur": "secim",
+      "etiket": "Navlun alanı boş",
+      "secenekler": [
+        "evet",
+        "hayir"
+      ],
+      "kaynak": "kod",
+      "aciklama": "Navlun girilmemişse evet (posta/kargoda emsal navlun eklenir)"
+    },
+    {
+      "ad": "kitap",
+      "tur": "secim",
+      "etiket": "Kitap / basılı yayın (posta)",
+      "secenekler": [
+        "evet",
+        "hayir"
+      ]
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "bedel > 0 ve bedel <= 10000000000000",
+      "mesaj": "Eşya bedelini (fatura tutarını) girin; 0'dan büyük olmalı.",
+      "alan": "bedel"
+    },
+    {
+      "kosul": "navlun >= 0 ve navlun <= 10000000000000 ve sigorta >= 0 ve sigorta <= 10000000000000 ve ilave >= 0 ve ilave <= 10000000000000",
+      "mesaj": "Navlun, sigorta ve kıymete eklenecek diğer tutarlar 0 veya daha büyük olmalı.",
+      "alan": "navlun,sigorta,ilave"
+    },
+    {
+      "kosul": "kur > 0 ve kur <= 1000000",
+      "mesaj": "Döviz kurunu girin (ör. 42,1500); 0'dan büyük olmalı.",
+      "alan": "kur"
+    },
+    {
+      "kosul": "kip = \"ilac\" veya (kip = \"posta\" ve kitap = \"evet\") veya (gv_orani >= 0 ve gv_orani <= 500)",
+      "mesaj": "Gümrük vergisi oranı %0 ile %500 arasında olmalı.",
+      "alan": "gv"
+    },
+    {
+      "kosul": "kip = \"ilac\" veya (kip = \"posta\" ve kitap = \"evet\") veya (igv_orani >= 0 ve igv_orani <= 500)",
+      "mesaj": "İlave gümrük vergisi oranı %0 ile %500 arasında olmalı.",
+      "alan": "igv"
+    },
+    {
+      "kosul": "kip = \"ilac\" veya (kip = \"posta\" ve kitap = \"evet\") veya (otv_orani >= 0 ve otv_orani <= 500)",
+      "mesaj": "ÖTV oranı %0 ile %500 arasında olmalı.",
+      "alan": "otv"
+    },
+    {
+      "kosul": "kip = \"ilac\" veya (kip = \"posta\" ve kitap = \"evet\") veya (kdv_orani >= 0 ve kdv_orani <= 100)",
+      "mesaj": "KDV oranını listeden seçin.",
+      "alan": "kdv"
+    },
+    {
+      "kosul": "kip = \"ilac\" veya (kip = \"posta\" ve kitap = \"evet\") veya (diger_tl >= 0 ve diger_tl <= 10000000000000)",
+      "mesaj": "Diğer giderler ve paylar 0 veya daha büyük olmalı.",
+      "alan": "diger"
+    },
+    {
+      "kosul": "kip = \"normal\" veya bedel + eğer(kip <> \"normal\" ve navlun_bos = \"evet\"; param.gumruk_posta_emsal_navlun_eur; navlun) + sigorta + ilave <= param.gumruk_posta_limit_eur",
+      "mesaj": "Kıymet posta ve hızlı kargo sınırını aşıyor; normal ithalat kipini kullanın.",
+      "alan": "bedel"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "navlun_tutari",
+      "formul": "eğer(kip <> \"normal\" ve navlun_bos = \"evet\"; param.gumruk_posta_emsal_navlun_eur; navlun)",
+      "aciklama": "Posta ve hızlı kargoda navlun ayrı gösterilmemişse emsal navlun eklenir (Ticaret Bakanlığı SSS, 05.03.2026)"
+    },
+    {
+      "ad": "tek_vergi_kipi",
+      "formul": "kip = \"ilac\" veya (kip = \"posta\" ve kitap = \"evet\")",
+      "aciklama": "Tek ve maktu vergi uygulanır mı (reçeteli ilaç; kişisel kullanım için kitap ve basılı yayın)"
+    },
+    {
+      "ad": "kiymet_doviz",
+      "formul": "bedel + navlun_tutari + sigorta + ilave",
+      "aciklama": "Gümrük kıymeti (döviz): giriş yerine kadar navlun, sigorta ve GK md. 27 ilaveleri dahil"
+    },
+    {
+      "ad": "kiymet",
+      "formul": "kuruş(kiymet_doviz * kur)",
+      "aciklama": "Gümrük kıymeti (TL); kur, beyanname tescil tarihindeki TCMB döviz satış kuru (GK md. 30)"
+    },
+    {
+      "ad": "ilac_orani",
+      "formul": "eğer(kip = \"posta\"; param.gumruk_posta_kitap_oran; eğer(mense = \"ab\"; param.gumruk_posta_ilac_ab_oran; param.gumruk_posta_ilac_diger_oran) + eğer(otv4 = \"evet\"; param.gumruk_posta_otv4_ilave; 0))",
+      "aciklama": "İlaç ve takviye gıdada tek ve maktu vergi oranı (Karar md. 62/1); kitap ve basılı yayında %0"
+    },
+    {
+      "ad": "tek_vergi",
+      "formul": "eğer(tek_vergi_kipi; kuruş(kiymet * ilac_orani / 100); 0)",
+      "aciklama": "Tek ve maktu vergi (yalnız ilaç kipinde)"
+    },
+    {
+      "ad": "gv",
+      "formul": "eğer(tek_vergi_kipi; 0; kuruş(kiymet * gv_orani / 100))",
+      "aciklama": "Gümrük vergisi"
+    },
+    {
+      "ad": "igv",
+      "formul": "eğer(tek_vergi_kipi; 0; kuruş(kiymet * igv_orani / 100))",
+      "aciklama": "İlave gümrük vergisi"
+    },
+    {
+      "ad": "kkdf_orani",
+      "formul": "eğer(kip = \"normal\" ve kkdf_istisna = \"hayir\" ve (odeme = \"mal_mukabili\" veya odeme = \"kabul_kredili\" veya odeme = \"vadeli_akreditif\"); param.gumruk_kkdf_vadeli_ithalat; 0)",
+      "aciklama": "KKDF yalnız mal mukabili, kabul kredili ve vadeli akreditif ödemede alınır"
+    },
+    {
+      "ad": "kkdf",
+      "formul": "kuruş(kiymet * kkdf_orani / 100)",
+      "aciklama": "KKDF (CIF kıymet üzerinden)"
+    },
+    {
+      "ad": "damga_vergisi",
+      "formul": "eğer(tek_vergi_kipi veya damga = \"yok\"; 0; eğer(damga = \"liste\"; param.gumruk_damga_posta_liste; param.gumruk_damga_beyanname))",
+      "aciklama": "Beyanname ya da liste beyanı damga vergisi (maktu)"
+    },
+    {
+      "ad": "diger",
+      "formul": "eğer(tek_vergi_kipi; 0; diger_tl)",
+      "aciklama": "Tescile kadar yapılan, KDV'ye tabi olmayan diğer giderler ve paylar"
+    },
+    {
+      "ad": "otv_matrahi",
+      "formul": "eğer(tek_vergi_kipi; 0; kuruş(kiymet + gv + igv + kkdf + damga_vergisi + diger))",
+      "aciklama": "ÖTV matrahı: KDV matrahı unsurları, ÖTV ve KDV hariç (ÖTVK md. 11/3)"
+    },
+    {
+      "ad": "otv",
+      "formul": "kuruş(otv_matrahi * eğer(tek_vergi_kipi; 0; otv_orani) / 100)",
+      "aciklama": "Özel tüketim vergisi (nispi)"
+    },
+    {
+      "ad": "kdv_matrahi",
+      "formul": "eğer(tek_vergi_kipi; 0; kuruş(otv_matrahi + otv))",
+      "aciklama": "İthalatta KDV matrahı (KDVK md. 21)"
+    },
+    {
+      "ad": "kdv",
+      "formul": "eğer(tek_vergi_kipi; 0; kuruş(kdv_matrahi * kdv_orani / 100))",
+      "aciklama": "İthalat KDV'si"
+    },
+    {
+      "ad": "toplam_vergi",
+      "formul": "kuruş(gv + igv + kkdf + damga_vergisi + otv + kdv + tek_vergi)",
+      "aciklama": "Ödenecek vergi ve fonların toplamı"
+    },
+    {
+      "ad": "maliyet_kdv_haric",
+      "formul": "kuruş(kiymet + toplam_vergi - kdv + diger)",
+      "aciklama": "Gümrüklenmiş maliyet (KDV hariç; KDV indirim hakkı olan için)"
+    },
+    {
+      "ad": "maliyet_kdv_dahil",
+      "formul": "kuruş(maliyet_kdv_haric + kdv)",
+      "aciklama": "Gümrüklenmiş maliyet (KDV dahil; nihai tüketici için)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "kiymet_doviz",
+      "etiket": "Kıymet (döviz)"
+    },
+    {
+      "ad": "kiymet",
+      "etiket": "Gümrük kıymeti (TL)"
+    },
+    {
+      "ad": "gv",
+      "etiket": "Gümrük vergisi"
+    },
+    {
+      "ad": "igv",
+      "etiket": "İlave gümrük vergisi"
+    },
+    {
+      "ad": "kkdf_orani",
+      "etiket": "KKDF oranı"
+    },
+    {
+      "ad": "kkdf",
+      "etiket": "KKDF"
+    },
+    {
+      "ad": "damga_vergisi",
+      "etiket": "Damga vergisi"
+    },
+    {
+      "ad": "diger",
+      "etiket": "Diğer giderler"
+    },
+    {
+      "ad": "otv_matrahi",
+      "etiket": "ÖTV matrahı"
+    },
+    {
+      "ad": "otv",
+      "etiket": "ÖTV"
+    },
+    {
+      "ad": "kdv_matrahi",
+      "etiket": "KDV matrahı"
+    },
+    {
+      "ad": "kdv",
+      "etiket": "KDV"
+    },
+    {
+      "ad": "ilac_orani",
+      "etiket": "Tek vergi oranı"
+    },
+    {
+      "ad": "tek_vergi",
+      "etiket": "Tek ve maktu vergi"
+    },
+    {
+      "ad": "toplam_vergi",
+      "etiket": "Toplam vergi"
+    },
+    {
+      "ad": "maliyet_kdv_haric",
+      "etiket": "Gümrüklenmiş maliyet (KDV hariç)"
+    },
+    {
+      "ad": "maliyet_kdv_dahil",
+      "etiket": "Gümrüklenmiş maliyet (KDV dahil)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Örnek 1: Çin, mal mukabili, GV %10, İGV %20",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 10000,
+        "navlun": 800,
+        "sigorta": 50,
+        "ilave": 0,
+        "kur": 40,
+        "gv_orani": 10,
+        "igv_orani": 20,
+        "odeme": "mal_mukabili",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "beklenen": {
+        "kiymet": 434000,
+        "gv": 43400,
+        "igv": 86800,
+        "kkdf": 26040,
+        "damga_vergisi": 1605.8,
+        "kdv_matrahi": 591845.8,
+        "kdv": 118369.16,
+        "toplam_vergi": 276214.96,
+        "maliyet_kdv_haric": 591845.8
+      }
+    },
+    {
+      "ad": "Örnek 2: AB menşeli, peşin ödeme",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 5000,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 45,
+        "gv_orani": 0,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "beklenen": {
+        "kiymet": 225000,
+        "kkdf": 0,
+        "kdv_matrahi": 226605.8,
+        "kdv": 45321.16,
+        "toplam_vergi": 46926.96
+      }
+    },
+    {
+      "ad": "Örnek 3: ÖTV (IV) listesinde mal",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 2000,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 40,
+        "gv_orani": 5,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 25,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "beklenen": {
+        "kiymet": 80000,
+        "gv": 4000,
+        "otv_matrahi": 85605.8,
+        "otv": 21401.45,
+        "kdv_matrahi": 107007.25,
+        "kdv": 21401.45,
+        "toplam_vergi": 48408.7
+      }
+    },
+    {
+      "ad": "Örnek 4: reçeteli ilaç, ABD (%60)",
+      "girdi": {
+        "kip": "ilac",
+        "bedel": 200,
+        "navlun": 20,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 45,
+        "gv_orani": 0,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": -1,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_posta_ilac_ab_oran": 30,
+        "gumruk_posta_ilac_diger_oran": 60,
+        "gumruk_posta_otv4_ilave": 20,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "beklenen": {
+        "kiymet": 9900,
+        "tek_vergi": 5940,
+        "kdv": 0,
+        "toplam_vergi": 5940,
+        "maliyet_kdv_haric": 15840
+      }
+    },
+    {
+      "ad": "Örnek 4b: aynı ilaç AB'den (%30)",
+      "girdi": {
+        "kip": "ilac",
+        "bedel": 200,
+        "navlun": 20,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 45,
+        "gv_orani": 0,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": -1,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "ab",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_posta_ilac_ab_oran": 30,
+        "gumruk_posta_ilac_diger_oran": 60,
+        "gumruk_posta_otv4_ilave": 20,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "beklenen": {
+        "tek_vergi": 2970
+      }
+    },
+    {
+      "ad": "Örnek 5: bireysel e-ticaret 25 € + 5 € kargo",
+      "girdi": {
+        "kip": "posta",
+        "bedel": 25,
+        "navlun": 5,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 45,
+        "gv_orani": 20,
+        "igv_orani": 20,
+        "odeme": "mal_mukabili",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "beklenen": {
+        "kiymet": 1350,
+        "gv": 270,
+        "igv": 270,
+        "kkdf": 0,
+        "kdv_matrahi": 3495.8,
+        "kdv": 699.16,
+        "toplam_vergi": 2844.96
+      }
+    },
+    {
+      "ad": "Hata: posta sınırı aşıldı",
+      "girdi": {
+        "kip": "posta",
+        "bedel": 1490,
+        "navlun": 20,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 45,
+        "gv_orani": 20,
+        "igv_orani": 20,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0
+      },
+      "hata": "Kıymet posta ve hızlı kargo sınırını aşıyor; normal ithalat kipini kullanın."
+    },
+    {
+      "ad": "Hata: kur boş",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 1000,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": -1,
+        "gv_orani": 0,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "hata": "Döviz kurunu girin (ör. 42,1500); 0'dan büyük olmalı."
+    },
+    {
+      "ad": "Hata: GV oranı 600",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 1000,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 40,
+        "gv_orani": 600,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "hata": "Gümrük vergisi oranı %0 ile %500 arasında olmalı."
+    },
+    {
+      "ad": "Hata: KDV oranı listede değil",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 1000,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 40,
+        "gv_orani": 0,
+        "igv_orani": 0,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": -1,
+        "damga": "beyanname",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "hata": "KDV oranını listeden seçin."
+    },
+    {
+      "ad": "Denetim: posta 120 € + 3 € emsal navlun, liste beyanı",
+      "girdi": {
+        "kip": "posta",
+        "bedel": 120,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 49.5,
+        "gv_orani": 20,
+        "igv_orani": 30,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "liste",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "evet",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0,
+        "gumruk_posta_ilac_ab_oran": 30,
+        "gumruk_posta_ilac_diger_oran": 60,
+        "gumruk_posta_otv4_ilave": 20
+      },
+      "beklenen": {
+        "kiymet": 6088.5,
+        "gv": 1217.7,
+        "igv": 1826.55,
+        "kdv": 1828.21,
+        "toplam_vergi": 4880.76
+      }
+    },
+    {
+      "ad": "Posta: kitap ve basılı yayın %0",
+      "girdi": {
+        "kip": "posta",
+        "bedel": 120,
+        "navlun": 0,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 49.5,
+        "gv_orani": 20,
+        "igv_orani": 30,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "liste",
+        "diger_tl": 0,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "evet",
+        "kitap": "evet"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0,
+        "gumruk_posta_ilac_ab_oran": 30,
+        "gumruk_posta_ilac_diger_oran": 60,
+        "gumruk_posta_otv4_ilave": 20
+      },
+      "beklenen": {
+        "kiymet": 6088.5,
+        "tek_vergi": 0,
+        "gv": 0,
+        "kdv": 0,
+        "toplam_vergi": 0
+      }
+    },
+    {
+      "ad": "Denetim: normal, mal mukabili, diğer 2.500",
+      "girdi": {
+        "kip": "normal",
+        "bedel": 12345.67,
+        "navlun": 950,
+        "sigorta": 61.73,
+        "ilave": 0,
+        "kur": 43.9876,
+        "gv_orani": 4,
+        "igv_orani": 10,
+        "odeme": "mal_mukabili",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "beyanname",
+        "diger_tl": 2500,
+        "mense": "diger",
+        "otv4": "hayir",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0,
+        "gumruk_posta_ilac_ab_oran": 30,
+        "gumruk_posta_ilac_diger_oran": 60,
+        "gumruk_posta_otv4_ilave": 20
+      },
+      "beklenen": {
+        "kiymet": 587559.97,
+        "kkdf": 35253.6,
+        "kdv_matrahi": 709177.77,
+        "kdv": 141835.55,
+        "toplam_vergi": 260953.35
+      }
+    },
+    {
+      "ad": "Denetim: ilaç 350 € + 15 €, AB, ÖTV IV",
+      "girdi": {
+        "kip": "ilac",
+        "bedel": 350,
+        "navlun": 15,
+        "sigorta": 0,
+        "ilave": 0,
+        "kur": 49.5,
+        "gv_orani": 20,
+        "igv_orani": 30,
+        "odeme": "pesin",
+        "kkdf_istisna": "hayir",
+        "otv_orani": 0,
+        "kdv_orani": 20,
+        "damga": "liste",
+        "diger_tl": 0,
+        "mense": "ab",
+        "otv4": "evet",
+        "navlun_bos": "hayir",
+        "kitap": "hayir"
+      },
+      "param": {
+        "gumruk_kkdf_vadeli_ithalat": 6,
+        "gumruk_damga_beyanname": 1605.8,
+        "gumruk_damga_posta_liste": 8.3,
+        "gumruk_posta_limit_eur": 1500,
+        "gumruk_posta_emsal_navlun_eur": 3,
+        "gumruk_posta_kitap_oran": 0,
+        "gumruk_posta_ilac_ab_oran": 30,
+        "gumruk_posta_ilac_diger_oran": 60,
+        "gumruk_posta_otv4_ilave": 20
+      },
+      "beklenen": {
+        "kiymet": 18067.5,
+        "ilac_orani": 50,
+        "tek_vergi": 9033.75
+      }
+    }
+  ]
+}

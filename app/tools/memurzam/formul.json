@@ -1,0 +1,41 @@
+{
+  "bicim": 1,
+  "aciklama": "Memur maaş zammı: toplu sözleşme artışı + enflasyon farkı. Enflasyon farkı = max(0, (1 + 6 aylık TÜFE) / (1 + o yarı yılın toplu sözleşme artışı) − 1), yüzde olarak 2 haneye yuvarlanır. Yeni maaş = mevcut × (1 + fark) × (1 + yeni dönem artışı), kuruşa yuvarlanır. Dönemin ve önceki dönemin toplu sözleşme oranlarını araç Yıllık Parametreler'deki takvimden (memurzam_toplu_sozlesme) bulur ve girdi olarak verir.",
+  "girdiler": [
+    {"ad": "mevcut_maas", "tur": "sayi", "etiket": "Mevcut maaş (TL)"},
+    {"ad": "donem_takvimde", "tur": "sayi", "etiket": "Dönem ve önceki dönem takvimde var mı (1 = evet, 0 = hayır)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."},
+    {"ad": "enflasyon", "tur": "sayi", "etiket": "Önceki 6 aylık enflasyon (%)"},
+    {"ad": "onceki_donem_orani", "tur": "sayi", "etiket": "Önceki dönemin toplu sözleşme artışı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: toplu sözleşme artış takvimi (dönem takvimdeyse)."},
+    {"ad": "yeni_donem_orani", "tur": "sayi", "etiket": "Zam döneminin toplu sözleşme artışı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: toplu sözleşme artış takvimi (dönem takvimdeyse)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "mevcut_maas > 0 ve mevcut_maas <= 1000000000", "mesaj": "Mevcut maaşı girin (0'dan büyük olmalı)."},
+    {"kosul": "donem_takvimde = 1", "mesaj": "Zam dönemi toplu sözleşme takviminde yok; listeden bir dönem seçin."},
+    {"kosul": "enflasyon >= -50 ve enflasyon <= 200", "mesaj": "6 aylık enflasyon oranı -50 ile 200 arasında bir yüzde olmalıdır (ör. 12,5)."}
+  ],
+  "adimlar": [
+    {"ad": "enflasyon_farki", "formul": "max(0; yuvarla_tam(((1 + enflasyon / 100) / (1 + onceki_donem_orani / 100) - 1) * 100 + 0,000000001; 2))", "aciklama": "Enflasyon farkı (%): enflasyonun toplu sözleşme artışını aştığı kısım, 2 haneye yuvarlanır; negatifse 0"},
+    {"ad": "zam_carpani", "formul": "(1 + enflasyon_farki / 100) * (1 + yeni_donem_orani / 100)", "aciklama": "Toplam zam çarpanı: (1 + fark) × (1 + yeni dönem artışı)"},
+    {"ad": "yeni_maas", "formul": "kuruş(mevcut_maas * zam_carpani)", "aciklama": "Zamlı maaş (kuruşa yuvarlanır)"}
+  ],
+  "ciktilar": [
+    {"ad": "onceki", "formul": "onceki_donem_orani", "etiket": "Önceki dönemin toplu sözleşme artışı (%)"},
+    {"ad": "yeniOran", "formul": "yeni_donem_orani", "etiket": "Zam döneminin toplu sözleşme artışı (%)"},
+    {"ad": "fark", "formul": "enflasyon_farki", "etiket": "Enflasyon farkı (%)"},
+    {"ad": "toplamArtis", "formul": "yuvarla_tam((zam_carpani - 1) * 100 + 0,000000001; 2)", "etiket": "Toplam artış (%)"},
+    {"ad": "yeniMaas", "formul": "yeni_maas", "etiket": "Yeni maaş"},
+    {"ad": "artisTutari", "formul": "kuruş(yeni_maas - mevcut_maas)", "etiket": "Artış tutarı"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği: Temmuz 2026, 60.000 TL, enflasyon %17,76", "girdi": {"mevcut_maas": 60000, "donem_takvimde": 1, "enflasyon": 17.76, "onceki_donem_orani": 11, "yeni_donem_orani": 7}, "beklenen": {"onceki": 11, "yeniOran": 7, "fark": 6.09, "toplamArtis": 13.52, "yeniMaas": 68109.78, "artisTutari": 8109.78}},
+    {"ad": "Enflasyon farkı sıfır (eşit): Ocak 2027, %7", "girdi": {"mevcut_maas": 60000, "donem_takvimde": 1, "enflasyon": 7, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"fark": 0, "yeniMaas": 63000}},
+    {"ad": "Enflasyon farkı sıfır (altında): Ocak 2027, %3", "girdi": {"mevcut_maas": 60000, "donem_takvimde": 1, "enflasyon": 3, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"yeniMaas": 63000}},
+    {"ad": "Negatif enflasyon maaşı düşürmez: Temmuz 2027", "girdi": {"mevcut_maas": 60000, "donem_takvimde": 1, "enflasyon": -2, "onceki_donem_orani": 5, "yeni_donem_orani": 4}, "beklenen": {"yeniMaas": 62400}},
+    {"ad": "Temmuz 2027, enflasyon %5", "girdi": {"mevcut_maas": 50000, "donem_takvimde": 1, "enflasyon": 5, "onceki_donem_orani": 5, "yeni_donem_orani": 4}, "beklenen": {"yeniMaas": 52000}},
+    {"ad": "Sıfır maaş", "girdi": {"mevcut_maas": 0, "donem_takvimde": 1, "enflasyon": 10, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "hata": "Mevcut maaşı girin (0'dan büyük olmalı)."},
+    {"ad": "1 milyar üstü maaş", "girdi": {"mevcut_maas": 1000000000.01, "donem_takvimde": 1, "enflasyon": 10, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "hata": "Mevcut maaşı girin (0'dan büyük olmalı)."},
+    {"ad": "Takvimde olmayan dönem", "girdi": {"mevcut_maas": 60000, "donem_takvimde": 0, "enflasyon": 10, "onceki_donem_orani": 0, "yeni_donem_orani": 0}, "hata": "Zam dönemi toplu sözleşme takviminde yok; listeden bir dönem seçin."},
+    {"ad": "Enflasyon 250", "girdi": {"mevcut_maas": 60000, "donem_takvimde": 1, "enflasyon": 250, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "hata": "6 aylık enflasyon oranı -50 ile 200 arasında bir yüzde olmalıdır (ör. 12,5)."},
+    {"ad": "Enflasyon -50 sınırı geçerli", "girdi": {"mevcut_maas": 1000, "donem_takvimde": 1, "enflasyon": -50, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"fark": 0, "yeniMaas": 1050, "artisTutari": 50, "toplamArtis": 5}}
+  ]
+}

@@ -1,0 +1,2168 @@
+{
+ "bicim": 1,
+ "aciklama": "Kredi kartı akdi ve gecikme faizi, bir ekstre dönemi (App\\Tools\\Kredikarti\\Calculator::hesapla; 5464 md. 26, TCMB 2020/16). Ödenmeyen U = dönem borcu − ödeme, ödenmeyen asgari G = max(0, asgari − ödeme). Hesap kesim → son ödeme (gün1): akdi faiz U üzerinden; son ödeme → sonraki kesim (gün2): gecikme faizi G, akdi faiz U − G üzerinden; tutar = matrah × aylık oran × gün / 30, her kalem kuruşa. TCMB azami oranları ve asgari ödeme oranı hesap kesim tarihinde yürürlükteki tablo satırından (seçim formülde); KKDF/BSMV faiz üzerinden.",
+ "girdiler": [
+  {
+   "ad": "borc",
+   "tur": "sayi",
+   "etiket": "Dönem borcu"
+  },
+  {
+   "ad": "limit",
+   "tur": "sayi",
+   "etiket": "Kart limiti",
+   "aciklama": "Boşsa −1 (asgari oran elle yazılmadıysa hata)"
+  },
+  {
+   "ad": "odeme",
+   "tur": "sayi",
+   "etiket": "Ödenen tutar",
+   "aciklama": "Boşsa 0"
+  },
+  {
+   "ad": "kesim",
+   "tur": "tarih",
+   "etiket": "Hesap kesim tarihi"
+  },
+  {
+   "ad": "kesim_gecerli",
+   "tur": "sayi",
+   "kaynak": "kod",
+   "etiket": "Hesap kesim tarihi geçerli (1/0)",
+   "aciklama": "Kod YYYY-AA-GG biçimini ve takvim gününü denetler"
+  },
+  {
+   "ad": "gun1",
+   "tur": "sayi",
+   "etiket": "Hesap kesim → son ödeme (gün)"
+  },
+  {
+   "ad": "gun2",
+   "tur": "sayi",
+   "etiket": "Son ödeme → sonraki hesap kesim (gün)"
+  },
+  {
+   "ad": "mod",
+   "tur": "secim",
+   "secenekler": [
+    "tcmb",
+    "ozel"
+   ],
+   "etiket": "Oranlar (TCMB azami / banka oranı)"
+  },
+  {
+   "ad": "akdi",
+   "tur": "sayi",
+   "etiket": "Aylık akdi faiz (%, banka oranında)",
+   "aciklama": "Boşsa −1"
+  },
+  {
+   "ad": "gecikme",
+   "tur": "sayi",
+   "etiket": "Aylık gecikme faizi (%, banka oranında)",
+   "aciklama": "Boşsa −1"
+  },
+  {
+   "ad": "asgari_otomatik",
+   "tur": "sayi",
+   "kaynak": "kod",
+   "etiket": "Asgari oran limite göre (1/0)",
+   "aciklama": "Asgari ödeme oranı alanı boşsa 1"
+  },
+  {
+   "ad": "asgari",
+   "tur": "sayi",
+   "etiket": "Asgari ödeme oranı (%, elle)",
+   "aciklama": "Boşsa −1"
+  },
+  {
+   "ad": "kkdf",
+   "tur": "sayi",
+   "kaynak": "parametre",
+   "etiket": "KKDF (%)",
+   "aciklama": "Tüketici kredisi KKDF oranı (Tax::kreditVergileri)"
+  },
+  {
+   "ad": "bsmv",
+   "tur": "sayi",
+   "kaynak": "parametre",
+   "etiket": "BSMV (%)",
+   "aciklama": "Tüketici kredisi BSMV oranı (Tax::kreditVergileri)"
+  },
+  {
+   "ad": "oranlar",
+   "tur": "liste",
+   "kaynak": "parametre",
+   "etiket": "TCMB azami oran tarihçesi",
+   "aciklama": "kredikarti_oran_tarihcesi: [yürürlük, alt sınır, üst sınır, akdi/gecikme × 3 dilim]; kod doğrular, sıralar, bozuksa varsayılanı verir. Yürürlükteki satır ve dilim formülde seçilir.",
+   "sutunlar": [
+    {
+     "ad": "yururluk",
+     "tur": "tarih"
+    },
+    {
+     "ad": "alt",
+     "tur": "sayi"
+    },
+    {
+     "ad": "ust",
+     "tur": "sayi"
+    },
+    {
+     "ad": "akdi1",
+     "tur": "sayi"
+    },
+    {
+     "ad": "gecikme1",
+     "tur": "sayi"
+    },
+    {
+     "ad": "akdi2",
+     "tur": "sayi"
+    },
+    {
+     "ad": "gecikme2",
+     "tur": "sayi"
+    },
+    {
+     "ad": "akdi3",
+     "tur": "sayi"
+    },
+    {
+     "ad": "gecikme3",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "asgari_dilimleri",
+   "tur": "liste",
+   "kaynak": "parametre",
+   "etiket": "Asgari ödeme oranı tarihçesi",
+   "aciklama": "kredikarti_asgari_tarihcesi düzleştirilmiş: her BDDK kararı bir grup (sıralı), her satır [limit üst sınırı (son satır boş), %]. Yürürlükteki grup ve limite uyan dilim formülde seçilir.",
+   "sutunlar": [
+    {
+     "ad": "grup",
+     "tur": "sayi"
+    },
+    {
+     "ad": "yururluk",
+     "tur": "tarih"
+    },
+    {
+     "ad": "ust",
+     "tur": "sayi"
+    },
+    {
+     "ad": "oran",
+     "tur": "sayi"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "borc >= 0,01 ve borc <= 1e11",
+   "mesaj": "Dönem borcunu girin (0'dan büyük, ör. 45.000,00).",
+   "alan": "borc"
+  },
+  {
+   "kosul": "odeme >= 0 ve odeme <= 1e11",
+   "mesaj": "Ödenen tutar 0 veya daha büyük olmalı (boş bırakılırsa 0).",
+   "alan": "odeme"
+  },
+  {
+   "kosul": "gun1 >= 0 ve gun1 <= 62 ve aşağı(gun1) = gun1",
+   "mesaj": "Hesap kesim ile son ödeme arası gün 0 ile 62 arasında tam sayı olmalı.",
+   "alan": "gun1"
+  },
+  {
+   "kosul": "gun2 >= 0 ve gun2 <= 62 ve aşağı(gun2) = gun2",
+   "mesaj": "Son ödeme ile sonraki hesap kesim arası gün 0 ile 62 arasında tam sayı olmalı.",
+   "alan": "gun2"
+  },
+  {
+   "kosul": "kesim_gecerli = 1",
+   "mesaj": "Hesap kesim tarihini girin (GG.AA.YYYY).",
+   "alan": "kesim"
+  },
+  {
+   "kosul": "asgari_otomatik <> 1 veya (limit >= 1 ve limit <= 1e11)",
+   "mesaj": "Asgari ödeme oranı için kart limitini girin (ya da oranı elle yazın).",
+   "alan": "limit"
+  },
+  {
+   "kosul": "asgari_otomatik <> 1 veya (satır_sayısı(asgari_dilimleri) > 0 ve hücre(asgari_dilimleri; 1; \"yururluk\") <= kesim)",
+   "mesaj": "Asgari ödeme tablosu 01.01.2026 tarihinden başlar; daha eski dönemlerde asgari ödeme oranını elle girin.",
+   "alan": "kesim"
+  },
+  {
+   "kosul": "asgari_otomatik = 1 veya (asgari >= 0 ve asgari <= 100)",
+   "mesaj": "Asgari ödeme oranı 0 ile 100 arasında olmalı.",
+   "alan": "asgari"
+  },
+  {
+   "kosul": "mod <> \"ozel\" veya (akdi >= 0 ve akdi <= 20)",
+   "mesaj": "Aylık akdi faiz oranını girin (0 ile 20 arasında, ör. 3,25).",
+   "alan": "akdi"
+  },
+  {
+   "kosul": "mod <> \"ozel\" veya (gecikme >= 0 ve gecikme <= 20)",
+   "mesaj": "Aylık gecikme faizi oranını girin (0 ile 20 arasında, ör. 3,55).",
+   "alan": "gecikme"
+  },
+  {
+   "kosul": "mod = \"ozel\" veya (satır_sayısı(oranlar) > 0 ve hücre(oranlar; 1; \"yururluk\") <= kesim)",
+   "mesaj": "TCMB oran tablosu 01.01.2026 tarihinden başlar; daha eski dönemler için bankanızın oranlarını girin.",
+   "alan": "kesim"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "asgari_kararlari",
+   "aciklama": "Hesap kesim tarihinde yürürlükteki asgari ödeme kararı (grup): yürürlüğü kesimden önce ya da aynı gün olan son grup",
+   "plan": {
+    "satir": "eğer(asgari_otomatik = 1; satır_sayısı(asgari_dilimleri); 0)",
+    "adimlar": [
+     {
+      "ad": "secili",
+      "formul": "eğer(hücre(asgari_dilimleri; satır(); \"yururluk\") <= kesim; hücre(asgari_dilimleri; satır(); \"grup\"); önceki(secili; 0))"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "asgari_grubu",
+   "formul": "son(asgari_kararlari; \"secili\"; 0)"
+  },
+  {
+   "ad": "asgari_uygunluk",
+   "aciklama": "Seçili grupta limitin düştüğü ilk dilim (limit ≤ üst sınır; son dilim sınırsız)",
+   "plan": {
+    "satir": "eğer(asgari_otomatik = 1; satır_sayısı(asgari_dilimleri); 0)",
+    "adimlar": [
+     {
+      "ad": "uygun",
+      "formul": "hücre(asgari_dilimleri; satır(); \"grup\") = asgari_grubu ve (boş_mu(hücre(asgari_dilimleri; satır(); \"ust\")) veya limit <= hücre(asgari_dilimleri; satır(); \"ust\"))"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "asgari_orani",
+   "formul": "eğer(asgari_otomatik = 1; hücre(asgari_dilimleri; ilk_satır(asgari_uygunluk; \"uygun\"); \"oran\"); asgari)",
+   "aciklama": "Asgari ödeme oranı (%)"
+  },
+  {
+   "ad": "tcmb_satirlari",
+   "aciklama": "Hesap kesim tarihinde yürürlükteki TCMB oran satırı",
+   "plan": {
+    "satir": "eğer(mod = \"ozel\"; 0; satır_sayısı(oranlar))",
+    "adimlar": [
+     {
+      "ad": "secili",
+      "formul": "eğer(hücre(oranlar; satır(); \"yururluk\") <= kesim; satır(); önceki(secili; 0))"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "oran_satiri",
+   "formul": "son(tcmb_satirlari; \"secili\"; 0)"
+  },
+  {
+   "ad": "alt_sinir",
+   "formul": "eğer(mod = \"ozel\"; 0; hücre(oranlar; oran_satiri; \"alt\"))"
+  },
+  {
+   "ad": "ust_sinir",
+   "formul": "eğer(mod = \"ozel\"; 0; hücre(oranlar; oran_satiri; \"ust\"))"
+  },
+  {
+   "ad": "dilim",
+   "formul": "eğer(mod = \"ozel\"; 0; eğer(borc < alt_sinir; 1; eğer(borc <= ust_sinir; 2; 3)))",
+   "aciklama": "Dönem borcuna göre TCMB dilimi: alt sınırın altı 1, alt–üst arası (dahil) 2, üstü 3"
+  },
+  {
+   "ad": "akdi_orani",
+   "formul": "eğer(mod = \"ozel\"; akdi; hücre(oranlar; oran_satiri; eğer(dilim = 1; \"akdi1\"; eğer(dilim = 2; \"akdi2\"; \"akdi3\"))))"
+  },
+  {
+   "ad": "gecikme_orani",
+   "formul": "eğer(mod = \"ozel\"; gecikme; hücre(oranlar; oran_satiri; eğer(dilim = 1; \"gecikme1\"; eğer(dilim = 2; \"gecikme2\"; \"gecikme3\"))))"
+  },
+  {
+   "ad": "asgari_tutar",
+   "formul": "kuruş(borc * asgari_orani / 100)",
+   "aciklama": "Asgari ödeme tutarı"
+  },
+  {
+   "ad": "odenmeyen",
+   "formul": "kuruş(max(0; borc - odeme))",
+   "aciklama": "Ödenmeyen dönem borcu (U)"
+  },
+  {
+   "ad": "asgari_eksik",
+   "formul": "kuruş(max(0; min(asgari_tutar; borc) - odeme))",
+   "aciklama": "Ödenmeyen asgari tutar (G)"
+  },
+  {
+   "ad": "akdi_matrah2",
+   "formul": "kuruş(odenmeyen - asgari_eksik)",
+   "aciklama": "Son ödemeden sonra akdi faiz matrahı (U − G)"
+  },
+  {
+   "ad": "akdi1",
+   "formul": "kuruş(odenmeyen * akdi_orani / 100 * gun1 / 30)",
+   "aciklama": "Kesim → son ödeme akdi faizi"
+  },
+  {
+   "ad": "akdi2",
+   "formul": "kuruş(akdi_matrah2 * akdi_orani / 100 * gun2 / 30)",
+   "aciklama": "Son ödeme → sonraki kesim akdi faizi"
+  },
+  {
+   "ad": "gecikme_faizi",
+   "formul": "kuruş(asgari_eksik * gecikme_orani / 100 * gun2 / 30)",
+   "aciklama": "Ödenmeyen asgariye gecikme faizi"
+  },
+  {
+   "ad": "faiz",
+   "formul": "kuruş(akdi1 + akdi2 + gecikme_faizi)"
+  },
+  {
+   "ad": "kkdf_tutari",
+   "formul": "kuruş(faiz * kkdf / 100)"
+  },
+  {
+   "ad": "bsmv_tutari",
+   "formul": "kuruş(faiz * bsmv / 100)"
+  },
+  {
+   "ad": "maliyet",
+   "formul": "kuruş(faiz + kkdf_tutari + bsmv_tutari)",
+   "aciklama": "Faiz + KKDF + BSMV"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "asgariOran",
+   "formul": "asgari_orani"
+  },
+  {
+   "ad": "asgari",
+   "formul": "asgari_tutar",
+   "etiket": "Asgari ödeme"
+  },
+  {
+   "ad": "odenmeyen",
+   "formul": "odenmeyen"
+  },
+  {
+   "ad": "asgariEksik",
+   "formul": "asgari_eksik"
+  },
+  {
+   "ad": "akdiMatrah2",
+   "formul": "akdi_matrah2"
+  },
+  {
+   "ad": "akdiOran",
+   "formul": "akdi_orani"
+  },
+  {
+   "ad": "gecikmeOran",
+   "formul": "gecikme_orani"
+  },
+  {
+   "ad": "dilim",
+   "formul": "dilim"
+  },
+  {
+   "ad": "alt",
+   "formul": "alt_sinir"
+  },
+  {
+   "ad": "ust",
+   "formul": "ust_sinir"
+  },
+  {
+   "ad": "kaynak",
+   "formul": "eğer(mod = \"ozel\"; boş(); hücre(oranlar; oran_satiri; \"yururluk\"))",
+   "etiket": "Kullanılan TCMB tablosunun yürürlük tarihi"
+  },
+  {
+   "ad": "akdi1",
+   "formul": "akdi1"
+  },
+  {
+   "ad": "akdi2",
+   "formul": "akdi2"
+  },
+  {
+   "ad": "gecikme",
+   "formul": "gecikme_faizi"
+  },
+  {
+   "ad": "faiz",
+   "formul": "faiz",
+   "etiket": "Toplam faiz"
+  },
+  {
+   "ad": "kkdf",
+   "formul": "kkdf_tutari"
+  },
+  {
+   "ad": "bsmv",
+   "formul": "bsmv_tutari"
+  },
+  {
+   "ad": "maliyet",
+   "formul": "maliyet",
+   "etiket": "Faiz + vergiler"
+  },
+  {
+   "ad": "sonrakiBorc",
+   "formul": "kuruş(odenmeyen + maliyet)",
+   "etiket": "Sonraki ekstreye devreden"
+  },
+  {
+   "ad": "tamOdeme",
+   "formul": "odenmeyen <= 0"
+  },
+  {
+   "ad": "fazla",
+   "formul": "kuruş(max(0; odeme - borc))",
+   "etiket": "Fazla ödeme"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 45.000 TL, limit 120.000, ödeme 10.000, kesim 25.11.2026 (asgari %30, 2. dilim)",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgariOran": 30,
+    "asgari": 13500,
+    "odenmeyen": 35000,
+    "asgariEksik": 3500,
+    "akdiOran": 3.75,
+    "gecikmeOran": 4.05,
+    "akdi1": 437.5,
+    "akdi2": 787.5,
+    "gecikme": 94.5,
+    "faiz": 1319.5,
+    "kkdf": 197.93,
+    "bsmv": 197.93,
+    "maliyet": 1715.36,
+    "sonrakiBorc": 36715.36,
+    "dilim": 2
+   }
+  },
+  {
+   "ad": "Aralık 2026 TCMB oranları (kesim 05.12.2026)",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-12-05",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "akdiOran": 3.58,
+    "akdi1": 417.67,
+    "akdi2": 751.8,
+    "gecikme": 90.53,
+    "faiz": 1260,
+    "kaynak": "2026-12-01"
+   }
+  },
+  {
+   "ad": "Dilim sınırı: 29.999,99 → 1. dilim",
+   "girdi": {
+    "borc": 29999.99,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "dilim": 1
+   }
+  },
+  {
+   "ad": "Dilim sınırı: 30.000 → 2. dilim",
+   "girdi": {
+    "borc": 30000,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "dilim": 2
+   }
+  },
+  {
+   "ad": "Dilim sınırı: 180.000 → 2. dilim",
+   "girdi": {
+    "borc": 180000,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "dilim": 2
+   }
+  },
+  {
+   "ad": "Dilim sınırı: 180.000,01 → 3. dilim",
+   "girdi": {
+    "borc": 180000.01,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "dilim": 3
+   }
+  },
+  {
+   "ad": "Asgari tarihçe: 18.11.2026 (11605 öncesi, %40)",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-18",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgariOran": 40
+   }
+  },
+  {
+   "ad": "Asgari tarihçe: 19.11.2026 (%30)",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-19",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgariOran": 30
+   }
+  },
+  {
+   "ad": "Asgari: limit 100.000 dahil %20",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 100000,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgariOran": 20
+   }
+  },
+  {
+   "ad": "Asgari: limit 200.000,01 → %40",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 200000.01,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgariOran": 40
+   }
+  },
+  {
+   "ad": "Asgari: Haziran 2026, limit 50.000,01 → %40",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 50000.01,
+    "odeme": 10000.0,
+    "kesim": "2026-06-10",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgariOran": 40
+   }
+  },
+  {
+   "ad": "Tam ödeme: faiz yok",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 45000,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "tamOdeme": true,
+    "faiz": 0,
+    "maliyet": 0
+   }
+  },
+  {
+   "ad": "Asgari ödendi: gecikme faizi yok",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 13500,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "gecikme": 0,
+    "akdi1": 393.75,
+    "akdi2": 787.5
+   }
+  },
+  {
+   "ad": "Banka oranları ve elle asgari, ödeme yok",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "ozel",
+    "akdi": 3,
+    "gecikme": 3.3,
+    "asgari_otomatik": 0,
+    "asgari": 20,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "beklenen": {
+    "asgari": 9000,
+    "akdi1": 450,
+    "akdi2": 720,
+    "gecikme": 198,
+    "dilim": 0
+   }
+  },
+  {
+   "ad": "Hata: borç 0",
+   "girdi": {
+    "borc": 0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "hata": "Dönem borcunu girin (0'dan büyük, ör. 45.000,00)."
+  },
+  {
+   "ad": "Hata: 2026 öncesi TCMB tablosu",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2025-12-20",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 0,
+    "asgari": 20,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "hata": "TCMB oran tablosu 01.01.2026 tarihinden başlar; daha eski dönemler için bankanızın oranlarını girin."
+  },
+  {
+   "ad": "Hata: gün 70",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 70,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "hata": "Son ödeme ile sonraki hesap kesim arası gün 0 ile 62 arasında tam sayı olmalı."
+  },
+  {
+   "ad": "Hata: limit boş",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": -1,
+    "odeme": 10000.0,
+    "kesim": "2026-11-25",
+    "kesim_gecerli": 1,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "hata": "Asgari ödeme oranı için kart limitini girin (ya da oranı elle yazın)."
+  },
+  {
+   "ad": "Hata: geçersiz kesim tarihi",
+   "girdi": {
+    "borc": 45000.0,
+    "limit": 120000.0,
+    "odeme": 10000.0,
+    "kesim": "2026-02-30",
+    "kesim_gecerli": 0,
+    "gun1": 10,
+    "gun2": 20,
+    "mod": "tcmb",
+    "akdi": -1,
+    "gecikme": -1,
+    "asgari_otomatik": 1,
+    "asgari": -1,
+    "kkdf": 15,
+    "bsmv": 15,
+    "oranlar": [
+     {
+      "yururluk": "2026-01-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.25,
+      "gecikme1": 3.55,
+      "akdi2": 3.75,
+      "gecikme2": 4.05,
+      "akdi3": 4.25,
+      "gecikme3": 4.55
+     },
+     {
+      "yururluk": "2026-12-01",
+      "alt": 30000.0,
+      "ust": 180000.0,
+      "akdi1": 3.08,
+      "gecikme1": 3.38,
+      "akdi2": 3.58,
+      "gecikme2": 3.88,
+      "akdi3": 4.08,
+      "gecikme3": 4.38
+     }
+    ],
+    "asgari_dilimleri": [
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": 50000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 1.0,
+      "yururluk": "2026-01-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 2.0,
+      "yururluk": "2026-10-01",
+      "ust": null,
+      "oran": 40.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 100000.0,
+      "oran": 20.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": 200000.0,
+      "oran": 30.0
+     },
+     {
+      "grup": 3.0,
+      "yururluk": "2026-11-19",
+      "ust": null,
+      "oran": 40.0
+     }
+    ]
+   },
+   "hata": "Hesap kesim tarihini girin (GG.AA.YYYY)."
+  }
+ ]
+}

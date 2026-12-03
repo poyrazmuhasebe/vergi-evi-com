@@ -1,0 +1,621 @@
+{
+ "bicim": 1,
+ "aciklama": "Konaklama vergisi (6802 s. Gider Vergileri K. md. 34). Matrah KDV hariç bedeldir; vergi faturada ayrıca gösterilir ve KDV matrahına girmez. Oran hizmetin sunulduğu tarihe göre Yıllık Parametreler → konaklama_vergisi_orani_tarihcesi tablosundan (2023-01-01 %2; 11263 s. CK ile 01.05.2026'dan %1; 12059 s. CK ile 31.12.2027'ye kadar %1; 2028'den kanuni %2). Tek tarih: KV = kuruş(matrah × oran), KDV = kuruş(matrah × KDV oranı). KDV ve KV dahil tutardan ters hesap: matrah = kuruş(toplam / (1 + KDV + KV oranı)); KDV ve KV her zaman matrah × oran (KDVK md. 28); matrah, ilk değer ±2 kuruş içinde toplamı girilen tutara en yakın tutan ilk aday (eşitlikte aşmayan) (tam eşitlik yoksa toplam 1 kuruş sapar). Gece gece kipi: her gece kendi tarihindeki oranla (gecelik bedel × oran), toplam kuruşa yuvarlanır. Muaf hizmette (öğrenci yurdu, diplomatik misyon) KV sıfırdır.",
+ "girdiler": [
+  {
+   "ad": "kip",
+   "tur": "secim",
+   "secenekler": [
+    "tek",
+    "gece"
+   ],
+   "etiket": "Hesap türü (tek tarih / gece gece)"
+  },
+  {
+   "ad": "tur",
+   "tur": "secim",
+   "secenekler": [
+    "haric",
+    "dahil"
+   ],
+   "etiket": "Tutarın türü (KDV ve KV hariç / dahil)"
+  },
+  {
+   "ad": "tarih",
+   "tur": "tarih",
+   "etiket": "Hizmet (geceleme) tarihi"
+  },
+  {
+   "ad": "giris",
+   "tur": "tarih",
+   "etiket": "Giriş tarihi (gece gece kipi)"
+  },
+  {
+   "ad": "cikis",
+   "tur": "tarih",
+   "etiket": "Çıkış tarihi (gece gece kipi)"
+  },
+  {
+   "ad": "tutar",
+   "tur": "sayi",
+   "etiket": "Tutar (gece gece kipinde gecelik bedel, KDV hariç)"
+  },
+  {
+   "ad": "kdv_orani",
+   "tur": "sayi",
+   "etiket": "KDV oranı (%)"
+  },
+  {
+   "ad": "muaf",
+   "tur": "secim",
+   "secenekler": [
+    "evet",
+    "hayir"
+   ],
+   "etiket": "İstisna (öğrenci yurdu, diplomatik misyon)"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "tutar > 0 ve tutar <= 1000000000000",
+   "mesaj": "Tutarı girin; 0'dan büyük olmalı.",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "kdv_orani >= 0 ve kdv_orani <= 100",
+   "mesaj": "KDV oranını listeden seçin.",
+   "alan": "kdv"
+  },
+  {
+   "kosul": "kip = \"gece\" veya gün_farkı(hücre(param.konaklama_vergisi_orani_tarihcesi; 1; 1); tarih) >= 0",
+   "mesaj": "Konaklama vergisi 01.01.2023'ten itibaren uygulanır; daha önceki bir tarih seçilemez.",
+   "alan": "tarih"
+  },
+  {
+   "kosul": "kip = \"tek\" veya gün_farkı(hücre(param.konaklama_vergisi_orani_tarihcesi; 1; 1); giris) >= 0",
+   "mesaj": "Konaklama vergisi 01.01.2023'ten itibaren uygulanır; daha önceki bir tarih seçilemez.",
+   "alan": "giris"
+  },
+  {
+   "kosul": "kip = \"tek\" veya gün_farkı(giris; cikis) >= 1",
+   "mesaj": "Çıkış tarihi giriş tarihinden sonra olmalı.",
+   "alan": "cikis"
+  },
+  {
+   "kosul": "kip = \"tek\" veya gün_farkı(giris; cikis) <= 366",
+   "mesaj": "Gece gece hesapta konaklama en fazla 366 gece olabilir.",
+   "alan": "cikis"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "gece_kipi",
+   "formul": "kip = \"gece\""
+  },
+  {
+   "ad": "gece_sayisi",
+   "formul": "eğer(gece_kipi; gün_farkı(giris; cikis); 1)",
+   "aciklama": "Konaklanan gece (giriş günü dahil, çıkış günü hariç)"
+  },
+  {
+   "ad": "geceler",
+   "aciklama": "Gece gece kipi: her gece kendi tarihindeki oranla vergilenir",
+   "plan": {
+    "satir": "eğer(gece_kipi; gece_sayisi; 0)",
+    "adimlar": [
+     {
+      "ad": "gece_tarihi",
+      "formul": "gün_ekle(giris; satır() - 1)"
+     },
+     {
+      "ad": "gece_orani",
+      "formul": "eğer(muaf = \"evet\"; 0; tablo_tarih(gece_tarihi; param.konaklama_vergisi_orani_tarihcesi; 2))"
+     },
+     {
+      "ad": "gece_vergisi",
+      "formul": "tutar * gece_orani / 100",
+      "aciklama": "Gecelik bedel × o gecenin oranı (yuvarlama toplamda)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "oran",
+   "formul": "eğer(muaf = \"evet\"; 0; tablo_tarih(eğer(gece_kipi; giris; tarih); param.konaklama_vergisi_orani_tarihcesi; 2))",
+   "aciklama": "Hizmet tarihindeki oran (%); gece gece kipinde ilk gecenin oranı"
+  },
+  {
+   "ad": "matrah_ilk",
+   "formul": "eğer(gece_kipi; kuruş(tutar * gece_sayisi); eğer(tur = \"dahil\"; kuruş(tutar / (1 + kdv_orani / 100 + oran / 100)); kuruş(tutar)))",
+   "aciklama": "KDV hariç bedel; dahil tutarda ters hesap"
+  },
+  {
+   "ad": "dahil_kipi",
+   "formul": "değil gece_kipi ve tur = \"dahil\""
+  },
+  {
+   "ad": "adaylar",
+   "aciklama": "Ters hesapta matrah adayları (ilk matrah, −1, +1, −2, +2 kuruş): KDV ve KV her adayda matrah × oranla; girilen toplama en yakın ilk aday seçilir, eşitlikte toplamı aşmayan",
+   "plan": {
+    "satir": "eğer(dahil_kipi; 5; 0)",
+    "adimlar": [
+     {
+      "ad": "kayma",
+      "formul": "eğer(satır() = 1; 0; eğer(satır() = 2; -1; eğer(satır() = 3; 1; eğer(satır() = 4; -2; 2))))",
+      "aciklama": "Kuruş"
+     },
+     {
+      "ad": "aday",
+      "formul": "kuruş(matrah_ilk + kayma / 100)"
+     },
+     {
+      "ad": "aday_toplam",
+      "formul": "kuruş(aday + kuruş(aday * kdv_orani / 100) + kuruş(aday * oran / 100))"
+     },
+     {
+      "ad": "sapma",
+      "formul": "eğer(kuruş(tutar - aday_toplam) < 0; kuruş(aday_toplam - tutar) + 0,005; kuruş(tutar - aday_toplam))",
+      "aciklama": "Uzaklık; toplamı aşan aday yarım kuruş cezalı (eşitlikte aşmayan seçilir)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "matrah",
+   "formul": "eğer(dahil_kipi; hücre(adaylar; en_küçük_satır(adaylar; \"sapma\"); \"aday\"); matrah_ilk)",
+   "aciklama": "KDV hariç bedel"
+  },
+  {
+   "ad": "kurus_farki",
+   "formul": "eğer(dahil_kipi; kuruş(matrah - matrah_ilk); 0)",
+   "aciklama": "Ters hesapta matraha eklenen kuruş"
+  },
+  {
+   "ad": "konaklama_vergisi",
+   "formul": "eğer(gece_kipi; kuruş(topla(geceler; \"gece_vergisi\")); kuruş(matrah * oran / 100))"
+  },
+  {
+   "ad": "kdv",
+   "formul": "kuruş(matrah * kdv_orani / 100)",
+   "aciklama": "KDV (konaklama vergisi KDV matrahına girmez)"
+  },
+  {
+   "ad": "toplam",
+   "formul": "kuruş(matrah + kdv + konaklama_vergisi)",
+   "aciklama": "Fatura toplamı"
+  },
+  {
+   "ad": "toplam_farki",
+   "formul": "eğer(dahil_kipi; kuruş(tutar - toplam); 0)",
+   "aciklama": "Girilen tutar ile fatura toplamı farkı (bazı tutarlarda tam eşitlik mümkün değil)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "oran",
+   "etiket": "Konaklama vergisi oranı (%)"
+  },
+  {
+   "ad": "gece_sayisi",
+   "etiket": "Gece sayısı"
+  },
+  {
+   "ad": "matrah",
+   "etiket": "Matrah (KDV hariç bedel)"
+  },
+  {
+   "ad": "konaklama_vergisi",
+   "etiket": "Konaklama vergisi"
+  },
+  {
+   "ad": "kdv",
+   "etiket": "KDV"
+  },
+  {
+   "ad": "toplam",
+   "etiket": "Fatura toplamı"
+  },
+  {
+   "ad": "kurus_farki",
+   "etiket": "Matraha eklenen kuruş farkı"
+  },
+  {
+   "ad": "toplam_farki",
+   "etiket": "Girilen tutar ile fatura toplamı farkı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: 15.04.2026, %2",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2026-04-15",
+    "giris": "2026-04-15",
+    "cikis": "2026-04-15",
+    "tutar": 5000,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "oran": 2,
+    "matrah": 5000,
+    "konaklama_vergisi": 100,
+    "kdv": 500,
+    "toplam": 5600
+   }
+  },
+  {
+   "ad": "Örnek 2: 01.12.2026, %1",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": 5000,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "oran": 1,
+    "konaklama_vergisi": 50,
+    "kdv": 500,
+    "toplam": 5550
+   }
+  },
+  {
+   "ad": "Örnek 3: 15.03.2027, %1 (12059 s. CK)",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2027-03-15",
+    "giris": "2027-03-15",
+    "cikis": "2027-03-15",
+    "tutar": 20000,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "konaklama_vergisi": 200,
+    "kdv": 2000,
+    "toplam": 22200
+   }
+  },
+  {
+   "ad": "Örnek 4: ters, toplam 11.100",
+   "girdi": {
+    "kip": "tek",
+    "tur": "dahil",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": 11100,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "matrah": 10000,
+    "kdv": 1000,
+    "konaklama_vergisi": 100,
+    "toplam": 11100,
+    "kurus_farki": 0
+   }
+  },
+  {
+   "ad": "Örnek 5: GVK GT 330 (200.000, %2)",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2024-06-01",
+    "giris": "2024-06-01",
+    "cikis": "2024-06-01",
+    "tutar": 200000,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "konaklama_vergisi": 4000,
+    "kdv": 20000,
+    "toplam": 224000
+   }
+  },
+  {
+   "ad": "Örnek 6: öğrenci yurdu (muaf)",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": 8000,
+    "kdv_orani": 10,
+    "muaf": "evet"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "oran": 0,
+    "konaklama_vergisi": 0,
+    "toplam": 8800
+   }
+  },
+  {
+   "ad": "Örnek 7: gece gece 30.04–02.05.2026",
+   "girdi": {
+    "kip": "gece",
+    "tur": "haric",
+    "tarih": "2026-04-30",
+    "giris": "2026-04-30",
+    "cikis": "2026-05-02",
+    "tutar": 3000,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "gece_sayisi": 2,
+    "matrah": 6000,
+    "konaklama_vergisi": 90,
+    "kdv": 600,
+    "toplam": 6690
+   }
+  },
+  {
+   "ad": "Denetim C10: dahil 1.000,05 (%10, %1)",
+   "girdi": {
+    "kip": "tek",
+    "tur": "dahil",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": 1000.05,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "matrah": 900.94,
+    "konaklama_vergisi": 9.01,
+    "kdv": 90.09,
+    "toplam": 1000.04,
+    "kurus_farki": -0.01,
+    "toplam_farki": 0.01
+   }
+  },
+  {
+   "ad": "Denetim C10b: dahil 10.000,08 (%20, %1)",
+   "girdi": {
+    "kip": "tek",
+    "tur": "dahil",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": 10000.08,
+    "kdv_orani": 20,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "beklenen": {
+    "matrah": 8264.52,
+    "konaklama_vergisi": 82.65,
+    "kdv": 1652.9,
+    "toplam": 10000.07,
+    "toplam_farki": 0.01
+   }
+  },
+  {
+   "ad": "Hata: 2023 öncesi",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2022-12-31",
+    "giris": "2022-12-31",
+    "cikis": "2022-12-31",
+    "tutar": 100,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "hata": "Konaklama vergisi 01.01.2023'ten itibaren uygulanır; daha önceki bir tarih seçilemez."
+  },
+  {
+   "ad": "Hata: tutar yok",
+   "girdi": {
+    "kip": "tek",
+    "tur": "haric",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": -1,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "hata": "Tutarı girin; 0'dan büyük olmalı."
+  },
+  {
+   "ad": "Hata: çıkış girişten önce",
+   "girdi": {
+    "kip": "gece",
+    "tur": "haric",
+    "tarih": "2026-12-01",
+    "giris": "2026-12-01",
+    "cikis": "2026-12-01",
+    "tutar": 100,
+    "kdv_orani": 10,
+    "muaf": "hayir"
+   },
+   "param": {
+    "konaklama_vergisi_orani_tarihcesi": [
+     [
+      "2023-01-01",
+      2
+     ],
+     [
+      "2026-05-01",
+      1
+     ],
+     [
+      "2028-01-01",
+      2
+     ]
+    ]
+   },
+   "hata": "Çıkış tarihi giriş tarihinden sonra olmalı."
+  }
+ ]
+}

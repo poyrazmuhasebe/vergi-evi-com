@@ -1,0 +1,1260 @@
+{
+    "bicim": 1,
+    "aciklama": "Dava harcı (492 s. Harçlar Kanunu (1) s. tarife A; tutarlar HK Genel Tebliği Seri 98). Açılış: başvurma + peşin harç (nispi harcın 1/4'ü, ölüm/cismani zararda 1/20'si; maktu davada maktu karar harcı) + vekâletname suret harcı + HMK gider avansı + baro vekâlet pulu (açılış toplamında; harç toplamında değil). Islah: değer farkının nispi harcının peşin payı. Karar: hükmedilen tutarın nispi harcı (alt sınırlı), retde maktu, feragat/kabul/sulhte 1/3 – 2/3 (HK md. 22); bakiye = karar harcı − ödenen peşin (negatifse iade). Kanun yolu: başvurma + maktu karar harcı. Tarife tutarları davaharci_tarife parametresinden kod tarafından çözülüp girdi olarak verilir. Boş sayı girdisi −1, geçersiz −2. Tutarlar kuruşa yuvarlanır.",
+    "girdiler": [
+        {
+            "ad": "asama",
+            "tur": "secim",
+            "etiket": "Hesap aşaması",
+            "secenekler": [
+                "acilis",
+                "islah",
+                "karar",
+                "kanun_yolu"
+            ]
+        },
+        {
+            "ad": "mahkeme",
+            "tur": "metin",
+            "etiket": "Mahkeme (asliye, sulh, ust, aym)"
+        },
+        {
+            "ad": "tur",
+            "tur": "metin",
+            "etiket": "Dava türü (nispi, olum, maktu)"
+        },
+        {
+            "ad": "sonuc",
+            "tur": "metin",
+            "etiket": "Karar sonucu (tam, kismen, ret, feragat_ilk, feragat_sonra)"
+        },
+        {
+            "ad": "yol",
+            "tur": "metin",
+            "etiket": "Kanun yolu (istinaf, temyiz)"
+        },
+        {
+            "ad": "deger",
+            "tur": "sayi",
+            "etiket": "Dava değeri (TL; boşsa -1)"
+        },
+        {
+            "ad": "yeni_deger",
+            "tur": "sayi",
+            "etiket": "Islah sonrası değer (TL; boşsa -1)"
+        },
+        {
+            "ad": "taraf",
+            "tur": "sayi",
+            "etiket": "Taraf sayısı"
+        },
+        {
+            "ad": "vekalet",
+            "tur": "sayi",
+            "etiket": "Vekâletname sayısı"
+        },
+        {
+            "ad": "tebligat",
+            "tur": "sayi",
+            "etiket": "Tebligat ücreti (TL)"
+        },
+        {
+            "ad": "kabul",
+            "tur": "sayi",
+            "etiket": "Kabul edilen tutar (TL; boşsa -1)"
+        },
+        {
+            "ad": "odenen",
+            "tur": "sayi",
+            "etiket": "Ödenen peşin harç (TL; boşsa -1 → hesaplanan peşin harç)"
+        },
+        {
+            "ad": "basvurma_harci",
+            "tur": "sayi",
+            "etiket": "Seçili mahkemenin başvurma harcı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife (basvurma_sulh / _asliye / _ust / _aym); kod seçili mahkemeye göre verir, mahkeme geçersizse 0."
+        },
+        {
+            "ad": "nispi_binde",
+            "tur": "sayi",
+            "etiket": "Nispi karar ve ilam harcı (binde)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.nispi_binde (tarife A-III-1/a)."
+        },
+        {
+            "ad": "nispi_alt",
+            "tur": "sayi",
+            "etiket": "Nispi harç alt sınırı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.nispi_alt (tarife A-III)."
+        },
+        {
+            "ad": "maktu_karar",
+            "tur": "sayi",
+            "etiket": "Maktu karar ve ilam harcı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.maktu_karar (tarife A-III-2/a)."
+        },
+        {
+            "ad": "pesin_bolen",
+            "tur": "sayi",
+            "etiket": "Peşin harç payı (1/n; n)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.pesin_bolen (HK md. 28/a: dörtte bir)."
+        },
+        {
+            "ad": "pesin_bolen_olum",
+            "tur": "sayi",
+            "etiket": "Ölüm / cismani zararda peşin harç payı (1/n; n)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.pesin_bolen_olum (HK md. 28/a: yirmide bir)."
+        },
+        {
+            "ad": "feragat_ilk_pay",
+            "tur": "sayi",
+            "etiket": "Feragat/kabul/sulh ilk celse payı",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.feragat_ilk_pay (HK md. 22: üçte bir)."
+        },
+        {
+            "ad": "feragat_sonra_pay",
+            "tur": "sayi",
+            "etiket": "Feragat/kabul/sulh sonraki celse payı",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.feragat_sonra_pay (HK md. 22: üçte iki)."
+        },
+        {
+            "ad": "feragat_payda",
+            "tur": "sayi",
+            "etiket": "Feragat payının paydası",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.feragat_payda (3)."
+        },
+        {
+            "ad": "istinaf_basvuru",
+            "tur": "sayi",
+            "etiket": "İstinaf başvurma harcı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.istinaf_basvuru (tarife A-IV)."
+        },
+        {
+            "ad": "temyiz_basvuru",
+            "tur": "sayi",
+            "etiket": "Temyiz başvurma harcı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.temyiz_basvuru (tarife A-IV)."
+        },
+        {
+            "ad": "vekalet_suret_harci",
+            "tur": "sayi",
+            "etiket": "Vekâletname suret harcı (TL / vekâletname)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.vekalet_suret ((1) s. tarife D)."
+        },
+        {
+            "ad": "vekalet_pulu",
+            "tur": "sayi",
+            "etiket": "Baro vekâlet pulu (TL / vekâletname)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.vekalet_pulu (Avukatlık K. md. 27; harç değildir: harç toplamına girmez, açılışta yatırılan toplama girer)."
+        },
+        {
+            "ad": "avans_sabit",
+            "tur": "sayi",
+            "etiket": "Gider avansı sabit kısmı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.avans_sabit (HMK Gider Avansı Tarifesi md. 4)."
+        },
+        {
+            "ad": "avans_tebligat_kat",
+            "tur": "sayi",
+            "etiket": "Gider avansı: taraf başına tebligat sayısı",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.avans_tebligat_kat (HMK Gider Avansı Tarifesi md. 4)."
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "asama = \"acilis\" veya asama = \"islah\" veya asama = \"karar\" veya asama = \"kanun_yolu\"",
+            "mesaj": "Hesap aşamasını seçin.",
+            "alan": "asama"
+        },
+        {
+            "kosul": "tur = \"nispi\" veya tur = \"olum\" veya tur = \"maktu\"",
+            "mesaj": "Dava türünü seçin.",
+            "alan": "tur"
+        },
+        {
+            "kosul": "tur = \"maktu\" veya asama = \"kanun_yolu\" veya (deger > 0 ve deger <= 1000000000000)",
+            "mesaj": "Dava değerini girin (0'dan büyük, ör. 100.000,00).",
+            "alan": "deger"
+        },
+        {
+            "kosul": "asama <> \"acilis\" veya mahkeme = \"asliye\" veya mahkeme = \"sulh\" veya mahkeme = \"ust\" veya mahkeme = \"aym\"",
+            "mesaj": "Mahkemeyi seçin.",
+            "alan": "mahkeme"
+        },
+        {
+            "kosul": "asama <> \"acilis\" veya (aşağı(taraf) = taraf ve taraf >= 2 ve taraf <= 100)",
+            "mesaj": "Taraf sayısı 2 ile 100 arasında tam sayı olmalı.",
+            "alan": "taraf"
+        },
+        {
+            "kosul": "asama <> \"acilis\" veya (aşağı(vekalet) = vekalet ve vekalet >= 0 ve vekalet <= 50)",
+            "mesaj": "Vekâletname sayısı 0 ile 50 arasında tam sayı olmalı.",
+            "alan": "vekalet"
+        },
+        {
+            "kosul": "asama <> \"acilis\" veya (tebligat >= 0 ve tebligat <= 100000)",
+            "mesaj": "Tebligat ücreti 0 ile 100.000 TL arasında olmalı.",
+            "alan": "tebligat"
+        },
+        {
+            "kosul": "asama <> \"islah\" veya tur <> \"maktu\"",
+            "mesaj": "Değeri belli olmayan davada ıslah harcı hesaplanmaz; dava türünü değiştirin.",
+            "alan": "tur"
+        },
+        {
+            "kosul": "asama <> \"islah\" veya (yeni_deger > deger ve yeni_deger <= 1000000000000)",
+            "mesaj": "Islah sonrası değer, dava değerinden büyük olmalı.",
+            "alan": "yeni_deger"
+        },
+        {
+            "kosul": "asama <> \"karar\" veya sonuc = \"tam\" veya sonuc = \"kismen\" veya sonuc = \"ret\" veya sonuc = \"feragat_ilk\" veya sonuc = \"feragat_sonra\"",
+            "mesaj": "Karar sonucunu seçin.",
+            "alan": "sonuc"
+        },
+        {
+            "kosul": "asama <> \"karar\" veya sonuc <> \"kismen\" veya tur = \"maktu\" veya (kabul > 0 ve kabul < deger)",
+            "mesaj": "Kabul edilen tutar 0'dan büyük ve dava değerinden küçük olmalı.",
+            "alan": "kabul"
+        },
+        {
+            "kosul": "asama <> \"karar\" veya odenen = -1 veya (odenen >= 0 ve odenen <= 1000000000000)",
+            "mesaj": "Ödenen peşin harç negatif olamaz.",
+            "alan": "odenen"
+        },
+        {
+            "kosul": "asama <> \"kanun_yolu\" veya yol = \"istinaf\" veya yol = \"temyiz\"",
+            "mesaj": "Kanun yolunu seçin.",
+            "alan": "yol"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "acilis",
+            "formul": "asama = \"acilis\"",
+            "aciklama": "Dava açılışı hesabı mı"
+        },
+        {
+            "ad": "kanun_yolu",
+            "formul": "asama = \"kanun_yolu\"",
+            "aciklama": "İstinaf / temyiz başvurusu hesabı mı"
+        },
+        {
+            "ad": "basvurma",
+            "formul": "eğer(acilis; basvurma_harci; 0)",
+            "aciklama": "Başvurma harcı (tarife A-I; mahkemeye göre maktu)"
+        },
+        {
+            "ad": "pesin_payda",
+            "formul": "eğer(tur = \"olum\"; pesin_bolen_olum; pesin_bolen)",
+            "aciklama": "Peşin harç paydası: genel 4, ölüm ve cismani zarar tazminatında 20 (HK md. 28/a)"
+        },
+        {
+            "ad": "nispi_ham",
+            "formul": "eğer(tur = \"maktu\" veya kanun_yolu; 0; kuruş(deger * nispi_binde / 1000))",
+            "aciklama": "Dava değerinin nispi karar ve ilam harcı (alt sınırsız)"
+        },
+        {
+            "ad": "nispi_harc",
+            "formul": "eğer(kanun_yolu; 0; eğer(tur = \"maktu\"; maktu_karar; max(nispi_ham; nispi_alt)))",
+            "aciklama": "Karar ve ilam harcının tamamı (nispi harç alt sınırı uygulanmış; maktu davada maktu harç)"
+        },
+        {
+            "ad": "nispi_alt_uygulandi",
+            "formul": "eğer(değil kanun_yolu ve tur <> \"maktu\" ve nispi_ham < nispi_alt; 1; 0)",
+            "aciklama": "Nispi harç alt sınırına yükseltildi mi (1 evet)"
+        },
+        {
+            "ad": "pesin",
+            "formul": "eğer(kanun_yolu; 0; eğer(tur = \"maktu\"; maktu_karar; kuruş(nispi_harc / pesin_payda)))",
+            "aciklama": "Peşin karar ve ilam harcı (maktu davada tamamı peşin)"
+        },
+        {
+            "ad": "vekalet_suret",
+            "formul": "eğer(acilis; kuruş(vekalet * vekalet_suret_harci); 0)",
+            "aciklama": "Vekâletname suret harcı"
+        },
+        {
+            "ad": "vekalet_pulu_toplam",
+            "formul": "eğer(acilis; kuruş(vekalet * vekalet_pulu); 0)",
+            "aciklama": "Baro vekâlet pulu (harç değildir; harç toplamına girmez, açılış toplamına girer)"
+        },
+        {
+            "ad": "gider_avansi",
+            "formul": "eğer(acilis; kuruş(avans_tebligat_kat * taraf * tebligat + avans_sabit); 0)",
+            "aciklama": "HMK gider avansı: taraf başına tebligat sayısı × taraf × tebligat ücreti + sabit tutar"
+        },
+        {
+            "ad": "acilis_harc",
+            "formul": "eğer(acilis; kuruş(basvurma + pesin + vekalet_suret); 0)",
+            "aciklama": "Açılışta ödenen harçlar"
+        },
+        {
+            "ad": "acilis_toplam",
+            "formul": "eğer(acilis; kuruş(acilis_harc + gider_avansi + vekalet_pulu_toplam); 0)",
+            "aciklama": "Açılışta yatırılan toplam (harçlar + gider avansı + baro vekâlet pulu; icra masrafı aracıyla aynı kural)"
+        },
+        {
+            "ad": "islah_harci",
+            "formul": "eğer(asama = \"islah\"; kuruş(kuruş((yeni_deger - deger) * nispi_binde / 1000) / pesin_payda); 0)",
+            "aciklama": "Islah / tamamlama harcı: değer farkının nispi harcının peşin payı (HK md. 30)"
+        },
+        {
+            "ad": "karar",
+            "formul": "asama = \"karar\"",
+            "aciklama": "Karar sonrası hesabı mı"
+        },
+        {
+            "ad": "hukmedilen",
+            "formul": "eğer(sonuc = \"kismen\"; kabul; deger)",
+            "aciklama": "Harca esas hükmedilen tutar"
+        },
+        {
+            "ad": "karar_nispi",
+            "formul": "eğer(değil karar veya tur = \"maktu\"; 0; kuruş(hukmedilen * nispi_binde / 1000))",
+            "aciklama": "Hükmedilen tutarın nispi harcı"
+        },
+        {
+            "ad": "karar_harci",
+            "formul": "eğer(değil karar; 0; eğer(tur = \"maktu\" veya sonuc = \"ret\"; maktu_karar; eğer(sonuc = \"feragat_ilk\"; kuruş(nispi_harc * feragat_ilk_pay / feragat_payda); eğer(sonuc = \"feragat_sonra\"; kuruş(nispi_harc * feragat_sonra_pay / feragat_payda); max(karar_nispi; nispi_alt)))))",
+            "aciklama": "Karar ve ilam harcı: kabulde nispi (alt sınırlı), retde maktu, feragat/kabul/sulhte indirimli (HK md. 22)"
+        },
+        {
+            "ad": "odenen_pesin",
+            "formul": "eğer(değil karar; 0; eğer(odenen < 0; pesin; odenen))",
+            "aciklama": "Mahsup edilecek peşin harç (girilmediyse hesaplanan peşin harç)"
+        },
+        {
+            "ad": "bakiye",
+            "formul": "eğer(karar; kuruş(karar_harci - odenen_pesin); 0)",
+            "aciklama": "Ödenecek bakiye karar harcı (negatifse iade edilebilir tutar — HK md. 31)"
+        },
+        {
+            "ad": "yol_basvuru",
+            "formul": "eğer(kanun_yolu; eğer(yol = \"istinaf\"; istinaf_basvuru; temyiz_basvuru); 0)",
+            "aciklama": "İstinaf / temyiz başvurma harcı (tarife A-IV)"
+        },
+        {
+            "ad": "yol_karar",
+            "formul": "eğer(kanun_yolu; maktu_karar; 0)",
+            "aciklama": "Kanun yolu başvurusunda alınan maktu karar harcı"
+        },
+        {
+            "ad": "yol_toplam",
+            "formul": "eğer(kanun_yolu; kuruş(yol_basvuru + yol_karar); 0)",
+            "aciklama": "Kanun yolu başvurusunda ödenen toplam"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "basvurma",
+            "etiket": "Başvurma harcı"
+        },
+        {
+            "ad": "nispi_harc",
+            "etiket": "Karar ve ilam harcının tamamı"
+        },
+        {
+            "ad": "nispi_alt_uygulandi",
+            "etiket": "Nispi harç alt sınırı uygulandı (1 evet)"
+        },
+        {
+            "ad": "pesin",
+            "etiket": "Peşin harç"
+        },
+        {
+            "ad": "vekalet_suret",
+            "etiket": "Vekâletname suret harcı"
+        },
+        {
+            "ad": "vekalet_pulu_toplam",
+            "etiket": "Baro vekâlet pulu (bilgi)"
+        },
+        {
+            "ad": "gider_avansi",
+            "etiket": "Gider avansı"
+        },
+        {
+            "ad": "acilis_harc",
+            "etiket": "Açılış harçları toplamı"
+        },
+        {
+            "ad": "acilis_toplam",
+            "etiket": "Açılışta yatırılan toplam"
+        },
+        {
+            "ad": "islah_harci",
+            "etiket": "Islah harcı"
+        },
+        {
+            "ad": "karar_harci",
+            "etiket": "Karar ve ilam harcı"
+        },
+        {
+            "ad": "odenen_pesin",
+            "etiket": "Mahsup edilen peşin harç"
+        },
+        {
+            "ad": "bakiye",
+            "etiket": "Bakiye karar harcı (negatifse iade)"
+        },
+        {
+            "ad": "yol_basvuru",
+            "etiket": "Kanun yolu başvurma harcı"
+        },
+        {
+            "ad": "yol_karar",
+            "etiket": "Kanun yolu karar harcı"
+        },
+        {
+            "ad": "yol_toplam",
+            "etiket": "Kanun yolu toplamı"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "Ö1 açılış 100.000 asliye 2 taraf avukatlı",
+            "girdi": {
+                "asama": "acilis",
+                "mahkeme": "asliye",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": -1.0,
+                "taraf": 2.0,
+                "vekalet": 1.0,
+                "tebligat": 265.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 732.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "gider_avansi": 3180.0,
+                "acilis_harc": 2543.75,
+                "acilis_toplam": 5887.75,
+                "islah_harci": 0.0,
+                "karar_harci": 0.0,
+                "odenen_pesin": 0.0,
+                "bakiye": 0.0,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö2 tam kabul",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "tam",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 6831.0,
+                "odenen_pesin": 1707.75,
+                "bakiye": 5123.25,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö3 kısmen 60.000",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "kismen",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": 60000.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 4098.6,
+                "odenen_pesin": 1707.75,
+                "bakiye": 2390.85,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö4 ret",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "ret",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 732.0,
+                "odenen_pesin": 1707.75,
+                "bakiye": -975.75,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö5 feragat ilk",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "feragat_ilk",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 2277.0,
+                "odenen_pesin": 1707.75,
+                "bakiye": 569.25,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö5 feragat sonra",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "feragat_sonra",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 4554.0,
+                "odenen_pesin": 1707.75,
+                "bakiye": 2846.25,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö6 ıslah",
+            "girdi": {
+                "asama": "islah",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": 100000.0,
+                "yeni_deger": 250000.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 6831.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 1707.75,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 2561.63,
+                "karar_harci": 0.0,
+                "odenen_pesin": 0.0,
+                "bakiye": 0.0,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö6 karar",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "tam",
+                "yol": "",
+                "deger": 250000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": 4269.38,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 17077.5,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 4269.38,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 17077.5,
+                "odenen_pesin": 4269.38,
+                "bakiye": 12808.12,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö7 ölüm",
+            "girdi": {
+                "asama": "acilis",
+                "mahkeme": "asliye",
+                "tur": "olum",
+                "sonuc": "",
+                "yol": "",
+                "deger": 1000000.0,
+                "yeni_deger": -1.0,
+                "taraf": 2.0,
+                "vekalet": 0.0,
+                "tebligat": 265.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 732.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "nispi_harc": 68310.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 3415.5,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 3180.0,
+                "acilis_harc": 4147.5,
+                "acilis_toplam": 7327.5,
+                "islah_harci": 0.0,
+                "karar_harci": 0.0,
+                "odenen_pesin": 0.0,
+                "bakiye": 0.0,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö8 5.000",
+            "girdi": {
+                "asama": "acilis",
+                "mahkeme": "sulh",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": 5000.0,
+                "yeni_deger": -1.0,
+                "taraf": 2.0,
+                "vekalet": 0.0,
+                "tebligat": 265.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 335.2,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 335.2,
+                "nispi_harc": 732.0,
+                "nispi_alt_uygulandi": 1.0,
+                "pesin": 183.0,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 3180.0,
+                "acilis_harc": 518.2,
+                "acilis_toplam": 3698.2,
+                "islah_harci": 0.0,
+                "karar_harci": 0.0,
+                "odenen_pesin": 0.0,
+                "bakiye": 0.0,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Ö9 istinaf",
+            "girdi": {
+                "asama": "kanun_yolu",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "istinaf",
+                "deger": -1.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "nispi_harc": 0.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 0.0,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 0.0,
+                "acilis_harc": 0.0,
+                "acilis_toplam": 0.0,
+                "islah_harci": 0.0,
+                "karar_harci": 0.0,
+                "odenen_pesin": 0.0,
+                "bakiye": 0.0,
+                "yol_basvuru": 2002.0,
+                "yol_karar": 732.0,
+                "yol_toplam": 2734.0
+            }
+        },
+        {
+            "ad": "maktu açılış",
+            "girdi": {
+                "asama": "acilis",
+                "mahkeme": "asliye",
+                "tur": "maktu",
+                "sonuc": "",
+                "yol": "",
+                "deger": -1.0,
+                "yeni_deger": -1.0,
+                "taraf": 2.0,
+                "vekalet": 0.0,
+                "tebligat": 265.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 732.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "nispi_harc": 732.0,
+                "nispi_alt_uygulandi": 0.0,
+                "pesin": 732.0,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "gider_avansi": 3180.0,
+                "acilis_harc": 1464.0,
+                "acilis_toplam": 4644.0,
+                "islah_harci": 0.0,
+                "karar_harci": 0.0,
+                "odenen_pesin": 0.0,
+                "bakiye": 0.0,
+                "yol_basvuru": 0.0,
+                "yol_karar": 0.0,
+                "yol_toplam": 0.0
+            }
+        },
+        {
+            "ad": "Hata: aşama",
+            "girdi": {
+                "asama": "x",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": 1000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Hesap aşamasını seçin."
+        },
+        {
+            "ad": "Hata: değer yok",
+            "girdi": {
+                "asama": "acilis",
+                "mahkeme": "asliye",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": -1.0,
+                "yeni_deger": -1.0,
+                "taraf": 2.0,
+                "vekalet": 0.0,
+                "tebligat": 265.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 732.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Dava değerini girin (0'dan büyük, ör. 100.000,00)."
+        },
+        {
+            "ad": "Hata: taraf 1",
+            "girdi": {
+                "asama": "acilis",
+                "mahkeme": "asliye",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": 1000.0,
+                "yeni_deger": -1.0,
+                "taraf": 1.0,
+                "vekalet": 0.0,
+                "tebligat": 265.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 732.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Taraf sayısı 2 ile 100 arasında tam sayı olmalı."
+        },
+        {
+            "ad": "Hata: ıslah küçük",
+            "girdi": {
+                "asama": "islah",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "",
+                "deger": 1000.0,
+                "yeni_deger": 900.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Islah sonrası değer, dava değerinden büyük olmalı."
+        },
+        {
+            "ad": "Hata: ıslah maktu",
+            "girdi": {
+                "asama": "islah",
+                "mahkeme": "",
+                "tur": "maktu",
+                "sonuc": "",
+                "yol": "",
+                "deger": -1.0,
+                "yeni_deger": 900.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Değeri belli olmayan davada ıslah harcı hesaplanmaz; dava türünü değiştirin."
+        },
+        {
+            "ad": "Hata: kabul fazla",
+            "girdi": {
+                "asama": "karar",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "kismen",
+                "yol": "",
+                "deger": 1000.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": 1000.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Kabul edilen tutar 0'dan büyük ve dava değerinden küçük olmalı."
+        },
+        {
+            "ad": "Hata: yol",
+            "girdi": {
+                "asama": "kanun_yolu",
+                "mahkeme": "",
+                "tur": "nispi",
+                "sonuc": "",
+                "yol": "x",
+                "deger": -1.0,
+                "yeni_deger": -1.0,
+                "taraf": -1.0,
+                "vekalet": -1.0,
+                "tebligat": -1.0,
+                "kabul": -1.0,
+                "odenen": -1.0,
+                "basvurma_harci": 0.0,
+                "nispi_binde": 68.31,
+                "nispi_alt": 732.0,
+                "maktu_karar": 732.0,
+                "pesin_bolen": 4.0,
+                "pesin_bolen_olum": 20.0,
+                "feragat_ilk_pay": 1.0,
+                "feragat_sonra_pay": 2.0,
+                "feragat_payda": 3.0,
+                "istinaf_basvuru": 2002.0,
+                "temyiz_basvuru": 3608.5,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0,
+                "avans_sabit": 530.0,
+                "avans_tebligat_kat": 5.0
+            },
+            "hata": "Kanun yolunu seçin."
+        }
+    ]
+}

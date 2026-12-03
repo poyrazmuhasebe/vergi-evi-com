@@ -1,0 +1,760 @@
+{
+  "bicim": 1,
+  "aciklama": "1 No.lu KDV beyannamesi ön hesabı (3065 KDVK md. 29, 41; KDVGUT I/C-2.1). Tevkifatsız işlemlerde oran başına KDV = matrah × oran / 100 (satır bazında kuruşa). Kısmi tevkifatlı satışta KDV kuruşa yuvarlanır, tevkif edilen = KDV × pay / 10 (kuruşa), satıcı farkı beyan eder. Toplam KDV = hesaplanan + ilave; indirimler = devreden + indirilecek + sorumlu sıfatıyla ödenen (2 No.lu) + ithalat + diğer. Fark pozitifse ödenecek, değilse sonraki döneme devreden. Boş tutar 0, sayı olmayan tutar −1 olarak verilir.",
+  "girdiler": [
+    {
+      "ad": "matrahlar",
+      "tur": "liste",
+      "etiket": "Tevkifatsız işlemler (oran başına matrah)",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: Yıllık Parametreler → kdv_oranlari'ndaki her oran için formdaki matrah (boşsa 0; sayı değilse −1).",
+      "sutunlar": [
+        {
+          "ad": "oran",
+          "tur": "sayi"
+        },
+        {
+          "ad": "matrah",
+          "tur": "sayi"
+        }
+      ]
+    },
+    {
+      "ad": "tevkifatli",
+      "tur": "liste",
+      "etiket": "Kısmi tevkifatlı satışlar",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: matrahı dolu satırlar; oran listede yoksa −1, tevkifat payı (x/10) tam sayı değilse −1.",
+      "sutunlar": [
+        {
+          "ad": "matrah",
+          "tur": "sayi"
+        },
+        {
+          "ad": "oran",
+          "tur": "sayi"
+        },
+        {
+          "ad": "pay",
+          "tur": "sayi"
+        }
+      ]
+    },
+    {
+      "ad": "ilave",
+      "tur": "sayi",
+      "etiket": "İlave edilecek KDV (TL)"
+    },
+    {
+      "ad": "devreden",
+      "tur": "sayi",
+      "etiket": "Önceki dönemden devreden KDV (TL)"
+    },
+    {
+      "ad": "indirilecek",
+      "tur": "sayi",
+      "etiket": "Bu döneme ait indirilecek KDV (TL)"
+    },
+    {
+      "ad": "sorumlu",
+      "tur": "sayi",
+      "etiket": "Sorumlu sıfatıyla ödenen KDV (TL)"
+    },
+    {
+      "ad": "ithalat",
+      "tur": "sayi",
+      "etiket": "İthalatta ödenen KDV (TL)"
+    },
+    {
+      "ad": "diger",
+      "tur": "sayi",
+      "etiket": "Diğer indirimler (TL)"
+    },
+    {
+      "ad": "alt_sinir",
+      "tur": "sayi",
+      "etiket": "Tevkifat alt sınırı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → kdvtevkifat_alt_sinir (VUK 232); aracın kodu okuyup verir. Yalnız uyarı için kullanılır."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "satır_sayısı(matrahlar) = 0 veya (hücre(matrahlar; en_küçük_satır(matrahlar; \"matrah\"); \"matrah\") >= 0 ve hücre(matrahlar; en_büyük_satır(matrahlar; \"matrah\"); \"matrah\") <= 10000000000000)",
+      "mesaj": "Matrah tutarları 0 veya daha büyük olmalıdır (ör. 250.000,00).",
+      "alan": "matrah"
+    },
+    {
+      "kosul": "satır_sayısı(tevkifatli) = 0 veya (hücre(tevkifatli; en_küçük_satır(tevkifatli; \"matrah\"); \"matrah\") >= 0 ve hücre(tevkifatli; en_büyük_satır(tevkifatli; \"matrah\"); \"matrah\") <= 10000000000000)",
+      "mesaj": "Tevkifatlı satış matrahı 0 veya daha büyük olmalıdır.",
+      "alan": "tm"
+    },
+    {
+      "kosul": "satır_sayısı(tevkifatli) = 0 veya (hücre(tevkifatli; en_küçük_satır(tevkifatli; \"oran\"); \"oran\") >= 0 ve hücre(tevkifatli; en_büyük_satır(tevkifatli; \"oran\"); \"oran\") <= 100)",
+      "mesaj": "Tevkifatlı satırda geçerli bir KDV oranı seçin.",
+      "alan": "to"
+    },
+    {
+      "kosul": "satır_sayısı(tevkifatli) = 0 veya (hücre(tevkifatli; en_küçük_satır(tevkifatli; \"pay\"); \"pay\") >= 1 ve hücre(tevkifatli; en_büyük_satır(tevkifatli; \"pay\"); \"pay\") <= 10)",
+      "mesaj": "Tevkifat oranı 1/10 ile 10/10 arasında olmalıdır.",
+      "alan": "tp"
+    },
+    {
+      "kosul": "ilave >= 0 ve ilave <= 10000000000000",
+      "mesaj": "İlave edilecek KDV 0 veya daha büyük bir tutar olmalıdır.",
+      "alan": "ilave"
+    },
+    {
+      "kosul": "devreden >= 0 ve devreden <= 10000000000000",
+      "mesaj": "Önceki dönemden devreden KDV 0 veya daha büyük bir tutar olmalıdır.",
+      "alan": "devreden"
+    },
+    {
+      "kosul": "indirilecek >= 0 ve indirilecek <= 10000000000000",
+      "mesaj": "Bu döneme ait indirilecek KDV 0 veya daha büyük bir tutar olmalıdır.",
+      "alan": "indirilecek"
+    },
+    {
+      "kosul": "sorumlu >= 0 ve sorumlu <= 10000000000000",
+      "mesaj": "Sorumlu sıfatıyla ödenen KDV 0 veya daha büyük bir tutar olmalıdır.",
+      "alan": "sorumlu"
+    },
+    {
+      "kosul": "ithalat >= 0 ve ithalat <= 10000000000000",
+      "mesaj": "İthalatta ödenen KDV 0 veya daha büyük bir tutar olmalıdır.",
+      "alan": "ithalat"
+    },
+    {
+      "kosul": "diger >= 0 ve diger <= 10000000000000",
+      "mesaj": "Diğer indirimler 0 veya daha büyük bir tutar olmalıdır.",
+      "alan": "diger"
+    },
+    {
+      "kosul": "topla(matrahlar; \"matrah\") + topla(tevkifatli; \"matrah\") + ilave + devreden + indirilecek + sorumlu + ithalat + diger > 0",
+      "mesaj": "En az bir tutar girin.",
+      "alan": "matrah"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "tevkifat_paydasi",
+      "formul": "10",
+      "aciklama": "Tevkifat oranı x/10 biçimindedir (KDVGUT I/C-2.1.3)"
+    },
+    {
+      "ad": "satirlar",
+      "aciklama": "Tevkifatsız işlemler: oran başına KDV (satır bazında kuruşa)",
+      "plan": {
+        "satir": "satır_sayısı(matrahlar)",
+        "adimlar": [
+          {
+            "ad": "oran",
+            "formul": "hücre(matrahlar; satır(); \"oran\")"
+          },
+          {
+            "ad": "matrah",
+            "formul": "hücre(matrahlar; satır(); \"matrah\")"
+          },
+          {
+            "ad": "kdv",
+            "formul": "kuruş(matrah * oran / 100)",
+            "aciklama": "Hesaplanan KDV"
+          }
+        ]
+      }
+    },
+    {
+      "ad": "tevkifat_satirlari",
+      "aciklama": "Kısmi tevkifatlı satışlar: KDV, tevkif edilen ve satıcının beyan edeceği KDV",
+      "plan": {
+        "satir": "satır_sayısı(tevkifatli)",
+        "adimlar": [
+          {
+            "ad": "matrah",
+            "formul": "hücre(tevkifatli; satır(); \"matrah\")"
+          },
+          {
+            "ad": "oran",
+            "formul": "hücre(tevkifatli; satır(); \"oran\")"
+          },
+          {
+            "ad": "pay",
+            "formul": "hücre(tevkifatli; satır(); \"pay\")"
+          },
+          {
+            "ad": "kdv",
+            "formul": "kuruş(matrah * oran / 100)",
+            "aciklama": "Hesaplanan KDV"
+          },
+          {
+            "ad": "tevkif",
+            "formul": "kuruş(kdv * pay / tevkifat_paydasi)",
+            "aciklama": "Alıcının tevkif edeceği (2 No.lu ile beyan eder)"
+          },
+          {
+            "ad": "beyan",
+            "formul": "kdv - tevkif",
+            "aciklama": "Satıcının 1 No.lu beyannamede beyan edeceği KDV"
+          },
+          {
+            "ad": "sinirAlti",
+            "formul": "eğer(pay < tevkifat_paydasi ve matrah + kdv <= alt_sinir; 1; 0)",
+            "aciklama": "KDV dahil tutar alt sınırı aşmıyor: kısmi tevkifat uygulanmaz (uyarı)"
+          }
+        ]
+      }
+    },
+    {
+      "ad": "tevkifatsiz_kdv",
+      "formul": "kuruş(topla(satirlar; \"kdv\"))",
+      "aciklama": "Tevkifat uygulanmayan işlemlerin KDV'si"
+    },
+    {
+      "ad": "tevkifatli_kdv",
+      "formul": "kuruş(topla(tevkifat_satirlari; \"beyan\"))",
+      "aciklama": "Kısmi tevkifatlı işlemlerde beyan edilen KDV"
+    },
+    {
+      "ad": "hesaplanan_kdv",
+      "formul": "kuruş(tevkifatsiz_kdv + tevkifatli_kdv)",
+      "aciklama": "Hesaplanan KDV"
+    },
+    {
+      "ad": "toplam_kdv",
+      "formul": "kuruş(hesaplanan_kdv + ilave)",
+      "aciklama": "Toplam KDV (hesaplanan + ilave edilecek)"
+    },
+    {
+      "ad": "indirimler_toplami",
+      "formul": "kuruş(devreden + indirilecek + sorumlu + ithalat + diger)",
+      "aciklama": "İndirimler toplamı (KDVK 29)"
+    },
+    {
+      "ad": "fark",
+      "formul": "kuruş(toplam_kdv - indirimler_toplami)",
+      "aciklama": "Pozitifse ödenecek, negatifse sonraki döneme devreden"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "tevkifatsizKdv",
+      "formul": "tevkifatsiz_kdv",
+      "etiket": "Tevkifatsız işlemlerin KDV'si"
+    },
+    {
+      "ad": "tevkifatliKdv",
+      "formul": "tevkifatli_kdv",
+      "etiket": "Tevkifatlı işlemlerde beyan edilen KDV"
+    },
+    {
+      "ad": "tevkifEdilen",
+      "formul": "kuruş(topla(tevkifat_satirlari; \"tevkif\"))",
+      "etiket": "Alıcının tevkif edeceği KDV (bilgi)"
+    },
+    {
+      "ad": "matrahToplami",
+      "formul": "kuruş(topla(satirlar; \"matrah\") + topla(tevkifat_satirlari; \"matrah\"))",
+      "etiket": "Matrah toplamı"
+    },
+    {
+      "ad": "hesaplanan",
+      "formul": "hesaplanan_kdv",
+      "etiket": "Hesaplanan KDV"
+    },
+    {
+      "ad": "toplamKdv",
+      "formul": "toplam_kdv",
+      "etiket": "Toplam KDV"
+    },
+    {
+      "ad": "indirimler",
+      "formul": "indirimler_toplami",
+      "etiket": "İndirimler toplamı"
+    },
+    {
+      "ad": "fark",
+      "etiket": "Fark"
+    },
+    {
+      "ad": "odenecek",
+      "formul": "max(0; fark)",
+      "etiket": "Bu dönemde ödenecek KDV"
+    },
+    {
+      "ad": "devredenSonraki",
+      "formul": "max(0; -fark)",
+      "etiket": "Sonraki döneme devreden KDV"
+    },
+    {
+      "ad": "sinirAlti",
+      "formul": "topla(tevkifat_satirlari; \"sinirAlti\")",
+      "etiket": "Alt sınırın altında kalan tevkifatlı satır sayısı"
+    },
+    {
+      "ad": "satirlar",
+      "etiket": "Tevkifatsız satırlar (görünüm)"
+    },
+    {
+      "ad": "tevkifatSatirlari",
+      "formul": "tevkifat_satirlari",
+      "etiket": "Tevkifatlı satırlar (görünüm)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Örnek 1: ödenecek 25.000",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 100000.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 500000.0
+          }
+        ],
+        "tevkifatli": [],
+        "devreden": 15000.0,
+        "indirilecek": 70000.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 110000.0,
+        "tevkifatliKdv": 0.0,
+        "tevkifEdilen": 0.0,
+        "matrahToplami": 600000.0,
+        "hesaplanan": 110000.0,
+        "toplamKdv": 110000.0,
+        "indirimler": 85000.0,
+        "fark": 25000.0,
+        "odenecek": 25000.0,
+        "devredenSonraki": 0.0,
+        "sinirAlti": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 2: devreden 15.000",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 200000.0
+          }
+        ],
+        "tevkifatli": [],
+        "devreden": 25000.0,
+        "indirilecek": 30000.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 40000.0,
+        "tevkifatliKdv": 0.0,
+        "tevkifEdilen": 0.0,
+        "matrahToplami": 200000.0,
+        "hesaplanan": 40000.0,
+        "toplamKdv": 40000.0,
+        "indirimler": 55000.0,
+        "fark": -15000.0,
+        "odenecek": 0.0,
+        "devredenSonraki": 15000.0,
+        "sinirAlti": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 3: kısmi tevkifatlı satış 4/10",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 50000.0
+          }
+        ],
+        "tevkifatli": [
+          {
+            "matrah": 200000.0,
+            "oran": 20.0,
+            "pay": 4.0
+          }
+        ],
+        "indirilecek": 20000.0,
+        "ilave": 0.0,
+        "devreden": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 10000.0,
+        "tevkifatliKdv": 24000.0,
+        "tevkifEdilen": 16000.0,
+        "matrahToplami": 250000.0,
+        "hesaplanan": 34000.0,
+        "toplamKdv": 34000.0,
+        "indirimler": 20000.0,
+        "fark": 14000.0,
+        "odenecek": 14000.0,
+        "devredenSonraki": 0.0,
+        "sinirAlti": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 4: tevkifatlı alım (alıcı)",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 250000.0
+          }
+        ],
+        "tevkifatli": [],
+        "indirilecek": 24000.0,
+        "sorumlu": 16000.0,
+        "ilave": 0.0,
+        "devreden": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 50000.0,
+        "tevkifatliKdv": 0.0,
+        "tevkifEdilen": 0.0,
+        "matrahToplami": 250000.0,
+        "hesaplanan": 50000.0,
+        "toplamKdv": 50000.0,
+        "indirimler": 40000.0,
+        "fark": 10000.0,
+        "odenecek": 10000.0,
+        "devredenSonraki": 0.0,
+        "sinirAlti": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 5: satır bazında kuruş",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 333.33
+          },
+          {
+            "oran": 20.0,
+            "matrah": 0.05
+          }
+        ],
+        "tevkifatli": [],
+        "ilave": 0.0,
+        "devreden": 0.0,
+        "indirilecek": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 33.34,
+        "tevkifatliKdv": 0.0,
+        "tevkifEdilen": 0.0,
+        "matrahToplami": 333.38,
+        "hesaplanan": 33.34,
+        "toplamKdv": 33.34,
+        "indirimler": 0.0,
+        "fark": 33.34,
+        "odenecek": 33.34,
+        "devredenSonraki": 0.0,
+        "sinirAlti": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 6: tam tevkifat 10/10",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 0.0
+          }
+        ],
+        "tevkifatli": [
+          {
+            "matrah": 100000.0,
+            "oran": 20.0,
+            "pay": 10.0
+          }
+        ],
+        "ilave": 0.0,
+        "devreden": 0.0,
+        "indirilecek": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 0.0,
+        "tevkifatliKdv": 0.0,
+        "tevkifEdilen": 20000.0,
+        "matrahToplami": 100000.0,
+        "hesaplanan": 0.0,
+        "toplamKdv": 0.0,
+        "indirimler": 0.0,
+        "fark": 0.0,
+        "odenecek": 0.0,
+        "devredenSonraki": 0.0,
+        "sinirAlti": 0.0
+      }
+    },
+    {
+      "ad": "Alt sınır uyarısı: 9.000 + %20, 5/10",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 0.0
+          }
+        ],
+        "tevkifatli": [
+          {
+            "matrah": 9000.0,
+            "oran": 20.0,
+            "pay": 5.0
+          },
+          {
+            "matrah": 10000.0,
+            "oran": 20.0,
+            "pay": 5.0
+          }
+        ],
+        "ilave": 100.0,
+        "devreden": 0.0,
+        "indirilecek": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "beklenen": {
+        "tevkifatsizKdv": 0.0,
+        "tevkifatliKdv": 1900.0,
+        "tevkifEdilen": 1900.0,
+        "matrahToplami": 19000.0,
+        "hesaplanan": 1900.0,
+        "toplamKdv": 2000.0,
+        "indirimler": 0.0,
+        "fark": 2000.0,
+        "odenecek": 2000.0,
+        "devredenSonraki": 0.0,
+        "sinirAlti": 2.0
+      }
+    },
+    {
+      "ad": "Hata: negatif matrah",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 100000.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": -1.0
+          }
+        ],
+        "tevkifatli": [],
+        "devreden": 15000.0,
+        "indirilecek": 70000.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "hata": "Matrah tutarları 0 veya daha büyük olmalıdır (ör. 250.000,00)."
+    },
+    {
+      "ad": "Hata: tevkifat payı 11",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 100000.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 500000.0
+          }
+        ],
+        "tevkifatli": [
+          {
+            "matrah": 1000.0,
+            "oran": 20.0,
+            "pay": 11.0
+          }
+        ],
+        "devreden": 15000.0,
+        "indirilecek": 70000.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "hata": "Tevkifat oranı 1/10 ile 10/10 arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: listede olmayan oran",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 100000.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 500000.0
+          }
+        ],
+        "tevkifatli": [
+          {
+            "matrah": 1000.0,
+            "oran": -1.0,
+            "pay": 5.0
+          }
+        ],
+        "devreden": 15000.0,
+        "indirilecek": 70000.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "hata": "Tevkifatlı satırda geçerli bir KDV oranı seçin."
+    },
+    {
+      "ad": "Hata: negatif devreden",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 100000.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 500000.0
+          }
+        ],
+        "tevkifatli": [],
+        "devreden": -5.0,
+        "indirilecek": 70000.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "hata": "Önceki dönemden devreden KDV 0 veya daha büyük bir tutar olmalıdır."
+    },
+    {
+      "ad": "Hata: tüm tutarlar boş",
+      "girdi": {
+        "matrahlar": [
+          {
+            "oran": 1.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 10.0,
+            "matrah": 0.0
+          },
+          {
+            "oran": 20.0,
+            "matrah": 0.0
+          }
+        ],
+        "tevkifatli": [],
+        "devreden": 0.0,
+        "indirilecek": 0.0,
+        "ilave": 0.0,
+        "sorumlu": 0.0,
+        "ithalat": 0.0,
+        "diger": 0.0,
+        "alt_sinir": 12000.0
+      },
+      "hata": "En az bir tutar girin."
+    }
+  ]
+}

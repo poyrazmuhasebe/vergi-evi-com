@@ -1,0 +1,516 @@
+{
+ "bicim": 1,
+ "aciklama": "Tarih ve gün farkı (yasal parametre yok) = App\\Tools\\Gunfarki\\Calculator::fark / ekle. Fark: bitiş − başlangıç gün (ters sırada tarihler yer değiştirir; 'dahil' seçilirse bitiş bir gün ileri alınır); ay dökümü başlangıca eklendiğinde bitişi geçmeyen en büyük tam ay sayısı (ay_farkı; ay sonu kırpma) ve artan gün. Ekle/çıkar: gün ve haftada gün eklenir, ay ve yılda takvim ayı (gün hedef ayın son gününe kırpılır). Tarih biçimi (YYYY-AA-GG, takvimde var olan, 1900–2200) kodda denetlenir; geçersizse yerine 2000-01-01 verilir ve '..._gecerli' 0 olur.",
+ "girdiler": [
+  {
+   "ad": "mod",
+   "tur": "secim",
+   "etiket": "Hesap türü",
+   "secenekler": [
+    "fark",
+    "ekle"
+   ]
+  },
+  {
+   "ad": "bas",
+   "tur": "tarih",
+   "etiket": "Başlangıç tarihi (fark)"
+  },
+  {
+   "ad": "bas_gecerli",
+   "tur": "sayi",
+   "etiket": "Başlangıç tarihi geçerli mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda denetlenir: YYYY-AA-GG, takvimde var olan gün, 1900–2200."
+  },
+  {
+   "ad": "bit",
+   "tur": "tarih",
+   "etiket": "Bitiş tarihi (fark)"
+  },
+  {
+   "ad": "bit_gecerli",
+   "tur": "sayi",
+   "etiket": "Bitiş tarihi geçerli mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda denetlenir: YYYY-AA-GG, takvimde var olan gün, 1900–2200."
+  },
+  {
+   "ad": "dahil",
+   "tur": "sayi",
+   "etiket": "Başlangıç ve bitiş günü dahil (1/0)"
+  },
+  {
+   "ad": "tarih",
+   "tur": "tarih",
+   "etiket": "Tarih (ekle/çıkar)"
+  },
+  {
+   "ad": "tarih_gecerli",
+   "tur": "sayi",
+   "etiket": "Tarih geçerli mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda denetlenir: YYYY-AA-GG, takvimde var olan gün, 1900–2200."
+  },
+  {
+   "ad": "yon",
+   "tur": "sayi",
+   "etiket": "Yön (1 ekle, −1 çıkar)"
+  },
+  {
+   "ad": "miktar",
+   "tur": "sayi",
+   "etiket": "Miktar (tam sayı; geçersizse −1)"
+  },
+  {
+   "ad": "birim",
+   "tur": "secim",
+   "etiket": "Birim",
+   "secenekler": [
+    "gun",
+    "hafta",
+    "ay",
+    "yil"
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "mod <> \"fark\" veya bas_gecerli = 1",
+   "mesaj": "Başlangıç tarihini seçin (1900–2200 arası).",
+   "alan": "bas"
+  },
+  {
+   "kosul": "mod <> \"fark\" veya bit_gecerli = 1",
+   "mesaj": "Bitiş tarihini seçin (1900–2200 arası).",
+   "alan": "bit"
+  },
+  {
+   "kosul": "mod <> \"ekle\" veya tarih_gecerli = 1",
+   "mesaj": "Tarihi seçin (1900–2200 arası).",
+   "alan": "tarih"
+  },
+  {
+   "kosul": "mod <> \"ekle\" veya birim <> \"gun\" veya (miktar >= 0 ve miktar <= 110000)",
+   "mesaj": "Miktarı 0 ile 110.000 gün arasında tam sayı olarak girin.",
+   "alan": "miktar"
+  },
+  {
+   "kosul": "mod <> \"ekle\" veya birim <> \"hafta\" veya (miktar >= 0 ve miktar <= 15700)",
+   "mesaj": "Miktarı 0 ile 15.700 hafta arasında tam sayı olarak girin.",
+   "alan": "miktar"
+  },
+  {
+   "kosul": "mod <> \"ekle\" veya birim <> \"ay\" veya (miktar >= 0 ve miktar <= 3600)",
+   "mesaj": "Miktarı 0 ile 3.600 ay arasında tam sayı olarak girin.",
+   "alan": "miktar"
+  },
+  {
+   "kosul": "mod <> \"ekle\" veya birim <> \"yil\" veya (miktar >= 0 ve miktar <= 300)",
+   "mesaj": "Miktarı 0 ile 300 yıl arasında tam sayı olarak girin.",
+   "alan": "miktar"
+  },
+  {
+   "kosul": "mod <> \"ekle\" veya (yılı(sonuc_tarihi) >= 1900 ve yılı(sonuc_tarihi) <= 2200)",
+   "mesaj": "Sonuç tarihi 1900–2200 aralığının dışında kalıyor; miktarı küçültün.",
+   "alan": "miktar",
+   "sonra": "sonuc_tarihi"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "ters",
+   "formul": "gün_farkı(bas; bit) < 0",
+   "aciklama": "Bitiş başlangıçtan önce mi (tarihler yer değiştirir)"
+  },
+  {
+   "ad": "ilk_tarih",
+   "formul": "eğer(ters; bit; bas)"
+  },
+  {
+   "ad": "son_tarih",
+   "formul": "eğer(ters; bas; bit)"
+  },
+  {
+   "ad": "sayim_sonu",
+   "formul": "eğer(dahil = 1; gün_ekle(son_tarih; 1); son_tarih)",
+   "aciklama": "'Dahil' seçiliyse bitiş bir gün ileri alınır"
+  },
+  {
+   "ad": "gun_farki",
+   "formul": "gün_farkı(ilk_tarih; sayim_sonu)"
+  },
+  {
+   "ad": "tam_ay",
+   "formul": "ay_farkı(ilk_tarih; sayim_sonu)",
+   "aciklama": "Bitişi geçmeyen en büyük tam ay sayısı"
+  },
+  {
+   "ad": "ay_artan_gun",
+   "formul": "gün_farkı(ay_ekle(ilk_tarih; tam_ay); sayim_sonu)"
+  },
+  {
+   "ad": "gun_sayisi",
+   "formul": "eğer(mod = \"ekle\"; yon * miktar * eğer(birim = \"hafta\"; 7; 1); 0)",
+   "aciklama": "Gün/hafta eklemede eklenecek gün"
+  },
+  {
+   "ad": "ay_sayisi",
+   "formul": "eğer(mod = \"ekle\"; yon * miktar * eğer(birim = \"yil\"; 12; 1); 0)",
+   "aciklama": "Ay/yıl eklemede eklenecek takvim ayı"
+  },
+  {
+   "ad": "takvim_ayi",
+   "formul": "birim = \"ay\" veya birim = \"yil\""
+  },
+  {
+   "ad": "sonuc_tarihi",
+   "formul": "eğer(takvim_ayi; ay_ekle(tarih; ay_sayisi); gün_ekle(tarih; gun_sayisi))",
+   "aciklama": "Ay eklemede gün hedef ayın son gününe kırpılır"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "bas",
+   "formul": "ilk_tarih",
+   "etiket": "Başlangıç (sıralı)"
+  },
+  {
+   "ad": "bit",
+   "formul": "son_tarih",
+   "etiket": "Bitiş (sıralı)"
+  },
+  {
+   "ad": "ters",
+   "formul": "ters"
+  },
+  {
+   "ad": "gun",
+   "formul": "gun_farki",
+   "etiket": "Gün farkı"
+  },
+  {
+   "ad": "hafta",
+   "formul": "aşağı(gun_farki / 7)"
+  },
+  {
+   "ad": "haftaGun",
+   "formul": "gun_farki - 7 * aşağı(gun_farki / 7)"
+  },
+  {
+   "ad": "ayToplam",
+   "formul": "tam_ay"
+  },
+  {
+   "ad": "ayGun",
+   "formul": "ay_artan_gun"
+  },
+  {
+   "ad": "yil",
+   "formul": "aşağı(tam_ay / 12)"
+  },
+  {
+   "ad": "ay",
+   "formul": "tam_ay - 12 * aşağı(tam_ay / 12)"
+  },
+  {
+   "ad": "basHaftaGunu",
+   "formul": "haftanın_günü(ilk_tarih)",
+   "etiket": "1 = Pazartesi … 7 = Pazar"
+  },
+  {
+   "ad": "bitHaftaGunu",
+   "formul": "haftanın_günü(son_tarih)"
+  },
+  {
+   "ad": "sonuc",
+   "formul": "sonuc_tarihi",
+   "etiket": "Sonuç tarihi (ekle/çıkar)"
+  },
+  {
+   "ad": "sonucHaftaGunu",
+   "formul": "haftanın_günü(sonuc_tarihi)"
+  },
+  {
+   "ad": "fark",
+   "formul": "gün_farkı(tarih; sonuc_tarihi)",
+   "etiket": "Sonuçla gün farkı"
+  },
+  {
+   "ad": "kirpildi",
+   "formul": "takvim_ayi ve günü(sonuc_tarihi) <> günü(tarih)",
+   "etiket": "Gün ay sonuna kırpıldı mı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 15.03.2026 – 23.11.2026",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2026-03-15",
+    "bas_gecerli": 1,
+    "bit": "2026-11-23",
+    "bit_gecerli": 1,
+    "dahil": 0,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "gun": 253,
+    "hafta": 36,
+    "haftaGun": 1,
+    "ayToplam": 8,
+    "ayGun": 8,
+    "yil": 0,
+    "ay": 8,
+    "basHaftaGunu": 7,
+    "bitHaftaGunu": 1
+   }
+  },
+  {
+   "ad": "İçerik örneği, iki gün dahil",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2026-03-15",
+    "bas_gecerli": 1,
+    "bit": "2026-11-23",
+    "bit_gecerli": 1,
+    "dahil": 1,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "gun": 254,
+    "hafta": 36,
+    "haftaGun": 2,
+    "ayToplam": 8,
+    "ayGun": 9
+   }
+  },
+  {
+   "ad": "15 Ocak – 20 Mart",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2026-01-15",
+    "bas_gecerli": 1,
+    "bit": "2026-03-20",
+    "bit_gecerli": 1,
+    "dahil": 0,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "gun": 64,
+    "ayToplam": 2,
+    "ayGun": 5
+   }
+  },
+  {
+   "ad": "Tam yıl (dahil)",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2026-01-01",
+    "bas_gecerli": 1,
+    "bit": "2026-12-31",
+    "bit_gecerli": 1,
+    "dahil": 1,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "gun": 365,
+    "ayToplam": 12,
+    "ayGun": 0,
+    "yil": 1,
+    "ay": 0
+   }
+  },
+  {
+   "ad": "Ters sıra",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2026-11-23",
+    "bas_gecerli": 1,
+    "bit": "2026-03-15",
+    "bit_gecerli": 1,
+    "dahil": 0,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "ters": true,
+    "gun": 253,
+    "bas": "2026-03-15"
+   }
+  },
+  {
+   "ad": "31.01 – 01.03",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2026-01-31",
+    "bas_gecerli": 1,
+    "bit": "2026-03-01",
+    "bit_gecerli": 1,
+    "dahil": 0,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "gun": 29,
+    "ayToplam": 1,
+    "ayGun": 1
+   }
+  },
+  {
+   "ad": "+90 gün",
+   "girdi": {
+    "mod": "ekle",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2000-01-01",
+    "bit_gecerli": 0,
+    "dahil": 0,
+    "tarih": "2026-11-23",
+    "tarih_gecerli": 1,
+    "yon": 1,
+    "miktar": 90,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "sonuc": "2027-02-21",
+    "sonucHaftaGunu": 7,
+    "fark": 90
+   }
+  },
+  {
+   "ad": "−90 gün",
+   "girdi": {
+    "mod": "ekle",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2000-01-01",
+    "bit_gecerli": 0,
+    "dahil": 0,
+    "tarih": "2026-11-23",
+    "tarih_gecerli": 1,
+    "yon": -1,
+    "miktar": 90,
+    "birim": "gun"
+   },
+   "beklenen": {
+    "sonuc": "2026-08-25"
+   }
+  },
+  {
+   "ad": "31.01 + 1 ay → 28.02 (kırpıldı)",
+   "girdi": {
+    "mod": "ekle",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2000-01-01",
+    "bit_gecerli": 0,
+    "dahil": 0,
+    "tarih": "2026-01-31",
+    "tarih_gecerli": 1,
+    "yon": 1,
+    "miktar": 1,
+    "birim": "ay"
+   },
+   "beklenen": {
+    "sonuc": "2026-02-28",
+    "kirpildi": true,
+    "fark": 28
+   }
+  },
+  {
+   "ad": "29.02.2024 + 1 yıl",
+   "girdi": {
+    "mod": "ekle",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2000-01-01",
+    "bit_gecerli": 0,
+    "dahil": 0,
+    "tarih": "2024-02-29",
+    "tarih_gecerli": 1,
+    "yon": 1,
+    "miktar": 1,
+    "birim": "yil"
+   },
+   "beklenen": {
+    "sonuc": "2025-02-28"
+   }
+  },
+  {
+   "ad": "+2 hafta (yıl geçişi)",
+   "girdi": {
+    "mod": "ekle",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2000-01-01",
+    "bit_gecerli": 0,
+    "dahil": 0,
+    "tarih": "2026-12-28",
+    "tarih_gecerli": 1,
+    "yon": 1,
+    "miktar": 2,
+    "birim": "hafta"
+   },
+   "beklenen": {
+    "sonuc": "2027-01-11"
+   }
+  },
+  {
+   "ad": "Hata: geçersiz başlangıç",
+   "girdi": {
+    "mod": "fark",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2026-03-01",
+    "bit_gecerli": 1,
+    "dahil": 0,
+    "tarih": "2000-01-01",
+    "tarih_gecerli": 0,
+    "yon": 1,
+    "miktar": 0,
+    "birim": "gun"
+   },
+   "hata": "Başlangıç tarihini seçin (1900–2200 arası)."
+  },
+  {
+   "ad": "Hata: miktar 301 yıl",
+   "girdi": {
+    "mod": "ekle",
+    "bas": "2000-01-01",
+    "bas_gecerli": 0,
+    "bit": "2000-01-01",
+    "bit_gecerli": 0,
+    "dahil": 0,
+    "tarih": "2026-01-01",
+    "tarih_gecerli": 1,
+    "yon": 1,
+    "miktar": 301,
+    "birim": "yil"
+   },
+   "hata": "Miktarı 0 ile 300 yıl arasında tam sayı olarak girin."
+  }
+ ]
+}

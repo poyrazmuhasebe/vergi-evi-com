@@ -1,0 +1,72 @@
+{
+  "bicim": 1,
+  "aciklama": "Aynı vergi öncesi yıllık kârda şahıs işletmesi ile limited şirketin vergi yükü (sade model: indirim/istisna, geçmiş yıl zararı ve başka gelir yok; ortaklar eşit paylı). Şahıs: GV = kuruş(dilim(kâr; param.gv_tarife_diger)) (GVK 103). Limited: KV = kuruş(kâr × param.kurumlarvergisi_genel_oran / 100); dağıtılan = kuruş((kâr − KV) × dağıtım oranı); ortak başına brüt kâr payı = kuruş(dağıtılan / ortak sayısı); stopaj = kuruş(brüt × param.kardagitimi_stopaj_orani / 100) (GVK 94/6-b-i); istisna sonrası = kuruş(brüt × (100 − param.kar_payi_istisna_orani) / 100) (GVK 22/3). İstisna sonrası tutar tarifenin ikinci dilim tutarını (GVK 86/1-c; hücre(param.gv_tarife_diger; 2; 1)) aşarsa beyan: nihai vergi beyanname GV'si, stopaj mahsup edilir; aşmazsa stopaj nihai. Bağ-Kur (aylık prim × 12; limitedde her ortak) ayrı satırda, vergiye katılmaz.",
+  "girdiler": [
+    {"ad": "kar", "tur": "sayi", "etiket": "Yıllık vergi öncesi kâr"},
+    {"ad": "ortak", "tur": "sayi", "etiket": "Ortak sayısı (limited)"},
+    {"ad": "dagitim", "tur": "sayi", "etiket": "Kâr dağıtım oranı (%)"},
+    {"ad": "bagkur", "tur": "sayi", "etiket": "Kişi başı aylık Bağ-Kur primi", "aciklama": "Asgari prime esas kazançla, 5 puan indirimli zorunlu 4/b primiyle (bagkur-primi-hesaplama) ön doldurulur; kullanıcı değiştirebilir"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "kar > 0 ve kar <= 10000000000000", "mesaj": "Yıllık vergi öncesi kârı girin (0'dan büyük; zararda vergi yükü doğmaz).", "alan": "kar"},
+    {"kosul": "ortak >= 1 ve ortak <= 50 ve aşağı(ortak) = ortak", "mesaj": "Ortak sayısı 1 ile 50 arasında tam sayı olmalı.", "alan": "ortak"},
+    {"kosul": "dagitim >= 0 ve dagitim <= 100", "mesaj": "Dağıtım oranı %0 ile %100 arasında olmalı.", "alan": "dagitim"},
+    {"kosul": "bagkur >= 0 ve bagkur <= 1000000000", "mesaj": "Aylık Bağ-Kur primi 0 veya daha büyük olmalı.", "alan": "bagkur"}
+  ],
+  "adimlar": [
+    {"ad": "sahis_gv", "formul": "kuruş(dilim(kar; param.gv_tarife_diger))", "aciklama": "Şahıs işletmesi: ticari kazanç gelir vergisi (GVK 103)"},
+    {"ad": "sahis_net", "formul": "kuruş(kar - sahis_gv)", "aciklama": "Şahıs işletmesi sahibine vergi sonrası kalan"},
+    {"ad": "sahis_efektif", "formul": "sahis_gv / kar * 100", "aciklama": "Şahıs efektif vergi oranı (%)"},
+    {"ad": "kv", "formul": "kuruş(kar * param.kurumlarvergisi_genel_oran / 100)", "aciklama": "Kurumlar vergisi (KVK 32/1)"},
+    {"ad": "dagitilabilir", "formul": "kuruş(kar - kv)", "aciklama": "Vergi sonrası kâr"},
+    {"ad": "dagitilan", "formul": "kuruş(dagitilabilir * dagitim / 100)", "aciklama": "Ortaklara dağıtılan kâr payı (brüt)"},
+    {"ad": "sirkette_kalan", "formul": "kuruş(dagitilabilir - dagitilan)", "aciklama": "Şirkette bırakılan kâr"},
+    {"ad": "ortak_brut", "formul": "kuruş(dagitilan / ortak)", "aciklama": "Ortak başına brüt kâr payı (eşit paylar)"},
+    {"ad": "ortak_stopaj", "formul": "kuruş(ortak_brut * param.kardagitimi_stopaj_orani / 100)", "aciklama": "Ortak başına kâr payı stopajı (GVK 94/6-b-i)"},
+    {"ad": "ortak_istisna_sonrasi", "formul": "kuruş(ortak_brut * (100 - param.kar_payi_istisna_orani) / 100)", "aciklama": "Yarısı istisna (GVK 22/3) sonrası beyana konu tutar"},
+    {"ad": "beyan_siniri", "formul": "hücre(param.gv_tarife_diger; 2; 1)", "aciklama": "Beyan sınırı: tarifenin ikinci dilim tutarı (GVK 86/1-c)"},
+    {"ad": "beyan", "formul": "eğer(ortak_istisna_sonrasi > beyan_siniri; 1; 0)", "aciklama": "Ortak beyanname verir mi (1/0)"},
+    {"ad": "ortak_beyan_gv", "formul": "eğer(beyan = 1; kuruş(dilim(ortak_istisna_sonrasi; param.gv_tarife_diger)); 0)", "aciklama": "Beyannamede hesaplanan gelir vergisi (ortak başına)"},
+    {"ad": "ortak_nihai", "formul": "eğer(beyan = 1; ortak_beyan_gv; ortak_stopaj)", "aciklama": "Ortak başına nihai vergi (beyanda stopaj mahsup edilir)"},
+    {"ad": "ortak_fark", "formul": "eğer(beyan = 1; kuruş(ortak_beyan_gv - ortak_stopaj); 0)", "aciklama": "Beyanda ödenecek (+) ya da iade/mahsup edilecek (−) fark, ortak başına"},
+    {"ad": "toplam_stopaj", "formul": "kuruş(ortak_stopaj * ortak)", "aciklama": "Şirketin keseceği toplam stopaj"},
+    {"ad": "ortaklar_vergi", "formul": "kuruş(ortak_nihai * ortak)", "aciklama": "Ortakların toplam nihai vergisi"},
+    {"ad": "limited_toplam", "formul": "kuruş(kv + ortaklar_vergi)", "aciklama": "Limited yapıda toplam vergi yükü"},
+    {"ad": "limited_efektif", "formul": "limited_toplam / kar * 100", "aciklama": "Limited efektif vergi oranı (%)"},
+    {"ad": "ortaklara_net", "formul": "kuruş(dagitilan - ortaklar_vergi)", "aciklama": "Ortakların eline geçen net kâr payı (toplam)"},
+    {"ad": "fark", "formul": "kuruş(limited_toplam - sahis_gv)", "aciklama": "Limited − şahıs vergi yükü (+: limited daha pahalı)"},
+    {"ad": "bagkur_yillik", "formul": "kuruş(bagkur * 12)", "aciklama": "Kişi başı yıllık Bağ-Kur primi"},
+    {"ad": "limited_bagkur", "formul": "kuruş(bagkur_yillik * ortak)", "aciklama": "Limited: tüm ortakların yıllık Bağ-Kur primi (5510 md. 4/1-b)"},
+    {"ad": "sahis_toplam_bk", "formul": "kuruş(sahis_gv + bagkur_yillik)", "aciklama": "Şahıs: vergi + Bağ-Kur"},
+    {"ad": "limited_toplam_bk", "formul": "kuruş(limited_toplam + limited_bagkur)", "aciklama": "Limited: vergi + Bağ-Kur"}
+  ],
+  "ciktilar": [
+    {"ad": "sahis_gv"}, {"ad": "sahis_net"}, {"ad": "sahis_efektif"}, {"ad": "kv"}, {"ad": "dagitilabilir"}, {"ad": "dagitilan"}, {"ad": "sirkette_kalan"},
+    {"ad": "ortak_brut"}, {"ad": "ortak_stopaj"}, {"ad": "ortak_istisna_sonrasi"}, {"ad": "beyan_siniri"}, {"ad": "beyan"}, {"ad": "ortak_beyan_gv"},
+    {"ad": "ortak_nihai"}, {"ad": "ortak_fark"}, {"ad": "toplam_stopaj"}, {"ad": "ortaklar_vergi"}, {"ad": "limited_toplam"}, {"ad": "limited_efektif"},
+    {"ad": "ortaklara_net"}, {"ad": "fark"}, {"ad": "bagkur_yillik"}, {"ad": "limited_bagkur"}, {"ad": "sahis_toplam_bk"}, {"ad": "limited_toplam_bk"}
+  ],
+  "testler": [
+    {"ad": "Örnek 1: kâr 1.000.000, tek ortak, tam dağıtım", "girdi": {"kar": 1000000, "ortak": 1, "dagitim": 100, "bagkur": 0},
+     "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]], "kurumlarvergisi_genel_oran": 25, "kardagitimi_stopaj_orani": 15, "kar_payi_istisna_orani": 50},
+     "beklenen": {"sahis_gv": 232500, "kv": 250000, "dagitilan": 750000, "toplam_stopaj": 112500, "ortak_istisna_sonrasi": 375000, "beyan": 0, "limited_toplam": 362500, "limited_efektif": 36.25, "ortaklara_net": 637500, "fark": 130000}},
+    {"ad": "Örnek 2: kâr 5.000.000 (beyan, iade)", "girdi": {"kar": 5000000, "ortak": 1, "dagitim": 100, "bagkur": 0},
+     "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]], "kurumlarvergisi_genel_oran": 25, "kardagitimi_stopaj_orani": 15, "kar_payi_istisna_orani": 50},
+     "beklenen": {"sahis_gv": 1632500, "sahis_efektif": 32.65, "kv": 1250000, "toplam_stopaj": 562500, "beyan": 1, "ortak_beyan_gv": 538750, "ortak_fark": -23750, "limited_toplam": 1788750}},
+    {"ad": "Örnek 3: kâr 10.000.000", "girdi": {"kar": 10000000, "ortak": 1, "dagitim": 100, "bagkur": 0},
+     "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]], "kurumlarvergisi_genel_oran": 25, "kardagitimi_stopaj_orani": 15, "kar_payi_istisna_orani": 50},
+     "beklenen": {"sahis_gv": 3617500, "ortak_beyan_gv": 1195000, "ortak_fark": 70000, "limited_toplam": 3695000}},
+    {"ad": "Örnek 4: kâr 5.000.000, dağıtım %0", "girdi": {"kar": 5000000, "ortak": 1, "dagitim": 0, "bagkur": 0},
+     "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]], "kurumlarvergisi_genel_oran": 25, "kardagitimi_stopaj_orani": 15, "kar_payi_istisna_orani": 50},
+     "beklenen": {"limited_toplam": 1250000, "limited_efektif": 25, "sirkette_kalan": 3750000, "beyan": 0}},
+    {"ad": "Örnek 5: kâr 5.000.000, 2 ortak", "girdi": {"kar": 5000000, "ortak": 2, "dagitim": 100, "bagkur": 0},
+     "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]], "kurumlarvergisi_genel_oran": 25, "kardagitimi_stopaj_orani": 15, "kar_payi_istisna_orani": 50},
+     "beklenen": {"ortak_brut": 1875000, "ortak_istisna_sonrasi": 937500, "ortak_beyan_gv": 215625, "ortaklar_vergi": 431250, "limited_toplam": 1681250}},
+    {"ad": "Bağ-Kur: 2 ortak, aylık 10.156,73", "girdi": {"kar": 1000000, "ortak": 2, "dagitim": 100, "bagkur": 10156.73},
+     "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]], "kurumlarvergisi_genel_oran": 25, "kardagitimi_stopaj_orani": 15, "kar_payi_istisna_orani": 50},
+     "beklenen": {"bagkur_yillik": 121880.76, "limited_bagkur": 243761.52, "sahis_toplam_bk": 354380.76, "limited_toplam_bk": 606261.52}},
+    {"ad": "Hata: zarar", "girdi": {"kar": 0, "ortak": 1, "dagitim": 100, "bagkur": 0}, "hata": "Yıllık vergi öncesi kârı girin (0'dan büyük; zararda vergi yükü doğmaz)."},
+    {"ad": "Hata: ortak 1,5", "girdi": {"kar": 100, "ortak": 1.5, "dagitim": 100, "bagkur": 0}, "hata": "Ortak sayısı 1 ile 50 arasında tam sayı olmalı."},
+    {"ad": "Hata: dağıtım 120", "girdi": {"kar": 100, "ortak": 1, "dagitim": 120, "bagkur": 0}, "hata": "Dağıtım oranı %0 ile %100 arasında olmalı."}
+  ]
+}

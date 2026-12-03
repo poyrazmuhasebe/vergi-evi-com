@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Güvenlik açığı bildirimi
+    url: https://github.com/poyrazmuhasebe/vergi-evi-com/security/advisories/new
+    about: Güvenlik açıklarını herkese açık konu olarak DEĞİL, buradan özel olarak bildirin.

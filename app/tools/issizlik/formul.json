@@ -1,0 +1,939 @@
+{
+ "bicim": 1,
+ "aciklama": "İşsizlik ödeneği (4447 s.K. md. 48, 50, 51) = App\\Tools\\Issizlik\\Calculator::hesapla. Süre: prim gününün geçtiği en büyük eşiğin günü; başvuru gecikmesi (fesihten itibaren başvuru süresini aşan gün) süreden düşülür. Aylık brüt = (son 4 ay brüt kazanç / 4) × oran, üst sınır ödeme tarihindeki brüt asgari ücret × tavan oranı; damga vergisi her ödemede kuruşa yuvarlanır. Ödemeler başvurunun izleyen ayının 5'inden başlayarak ayda bir, 30 günlük (son ödeme kalan gün kadar). Hak doğmayan durumların açıklama metinleri kodda üretilir.",
+ "girdiler": [
+  {
+   "ad": "toplam_kazanc",
+   "tur": "sayi",
+   "etiket": "Son 4 ayın brüt kazanç toplamı (TL)"
+  },
+  {
+   "ad": "prim_gun",
+   "tur": "sayi",
+   "etiket": "Son 3 yıldaki prim günü"
+  },
+  {
+   "ad": "kesintisiz",
+   "tur": "sayi",
+   "etiket": "Son 120 gün kesintisiz çalıştı mı (1/0)"
+  },
+  {
+   "ad": "neden",
+   "tur": "metin",
+   "etiket": "Fesih nedeni (isveren, hakli, sure, kapanma, istifa, ahlak)"
+  },
+  {
+   "ad": "fesih",
+   "tur": "tarih",
+   "etiket": "Fesih tarihi"
+  },
+  {
+   "ad": "basvuru",
+   "tur": "tarih",
+   "etiket": "Başvuru tarihi (boşsa fesih günü)"
+  },
+  {
+   "ad": "oran",
+   "tur": "sayi",
+   "etiket": "Ödenek oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Site Ayarları → Yıllık Parametreler → issizlikodenek_oran."
+  },
+  {
+   "ad": "tavan_orani",
+   "tur": "sayi",
+   "etiket": "Üst sınır: brüt asgari ücretin yüzdesi",
+   "kaynak": "parametre",
+   "aciklama": "Site Ayarları → Yıllık Parametreler → issizlikodenek_tavan_orani."
+  },
+  {
+   "ad": "basvuru_gun",
+   "tur": "sayi",
+   "etiket": "Başvuru süresi (gün)",
+   "kaynak": "parametre",
+   "aciklama": "Site Ayarları → Yıllık Parametreler → issizlikodenek_basvuru_gun."
+  },
+  {
+   "ad": "damga_binde",
+   "tur": "sayi",
+   "etiket": "Damga vergisi (binde)",
+   "kaynak": "parametre",
+   "aciklama": "Site Ayarları → Yıllık Parametreler → damga_ucret_binde."
+  },
+  {
+   "ad": "sure_tablosu",
+   "tur": "liste",
+   "etiket": "Prim günü → ödenek süresi tablosu",
+   "kaynak": "parametre",
+   "aciklama": "Site Ayarları → Yıllık Parametreler → issizlikodenek_sure_tablosu; kod geçersiz satırları atar ve eşiğe göre artan sıralar.",
+   "sutunlar": [
+    {
+     "ad": "esik",
+     "tur": "sayi"
+    },
+    {
+     "ad": "gun",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "asgari",
+   "tur": "liste",
+   "etiket": "Ay ay brüt asgari ücret (dönem YYYYAA)",
+   "kaynak": "parametre",
+   "aciklama": "Parametre dönemlerinden her ayın 5'inde yürürlükteki asgari_ucret_brut (temel yıl ±3 yıl), döneme göre artan. Listede olmayan ay için en yakın uçtaki değer.",
+   "sutunlar": [
+    {
+     "ad": "donem",
+     "tur": "sayi"
+    },
+    {
+     "ad": "tutar",
+     "tur": "sayi"
+    }
+   ]
+  }
+ ],
+ "tablolar": {
+  "nedenler": [
+   [
+    "isveren",
+    1
+   ],
+   [
+    "hakli",
+    1
+   ],
+   [
+    "sure",
+    1
+   ],
+   [
+    "kapanma",
+    1
+   ],
+   [
+    "istifa",
+    0
+   ],
+   [
+    "ahlak",
+    0
+   ]
+  ]
+ },
+ "islevler": [
+  {
+   "ad": "asgari_ucret",
+   "parametreler": [
+    "t"
+   ],
+   "aciklama": "t tarihinin ayındaki brüt asgari ücret; listede yoksa ilk dönemden önceyse ilk, sonraysa son değer",
+   "adimlar": [
+    {
+     "ad": "donem",
+     "formul": "yılı(t) * 100 + ayı(t)"
+    }
+   ],
+   "sonuc": "tablo_tam(donem; asgari; \"tutar\"; eğer(donem < hücre(asgari; 1; \"donem\"); hücre(asgari; 1; \"tutar\"); son(asgari; \"tutar\")))"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "toplam_kazanc > 0 ve toplam_kazanc <= 4000000000",
+   "mesaj": "Son 4 ayın brüt kazanç toplamı 0'dan büyük olmalıdır."
+  },
+  {
+   "kosul": "prim_gun >= 0 ve prim_gun <= 1080",
+   "mesaj": "Son 3 yıldaki prim gün sayısı 0 ile 1.080 arasında olmalıdır.",
+   "alan": "prim"
+  },
+  {
+   "kosul": "tablo_tam(neden; tablo.nedenler; 2; -1) >= 0",
+   "mesaj": "Fesih nedenini seçin.",
+   "alan": "neden"
+  },
+  {
+   "kosul": "gün_farkı(fesih; basvuru) >= 0",
+   "mesaj": "Başvuru tarihi fesih tarihinden önce olamaz.",
+   "alan": "fesih,basvuru"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "neden_hakki",
+   "formul": "tablo_tam(neden; tablo.nedenler; 2; 0) = 1",
+   "aciklama": "Fesih nedeni ödenek hakkı doğurur mu (istifa ve 25/II doğurmaz)"
+  },
+  {
+   "ad": "sure_basamaklari",
+   "aciklama": "Prim gününün geçtiği en büyük eşiğin süresi",
+   "plan": {
+    "satir": "satır_sayısı(sure_tablosu)",
+    "adimlar": [
+     {
+      "ad": "gun",
+      "formul": "eğer(prim_gun >= hücre(sure_tablosu; satır(); \"esik\"); hücre(sure_tablosu; satır(); \"gun\"); önceki(gun; 0))"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "sure_gun",
+   "formul": "son(sure_basamaklari; \"gun\"; 0)",
+   "aciklama": "Prim gününe göre ödenek süresi (0: hak yok)"
+  },
+  {
+   "ad": "gecikme",
+   "formul": "max(0; gün_farkı(fesih; basvuru) - basvuru_gun)",
+   "aciklama": "Başvuru süresini aşan gün (süreden düşülür)"
+  },
+  {
+   "ad": "kalan_gun",
+   "formul": "max(0; sure_gun - gecikme)"
+  },
+  {
+   "ad": "hak",
+   "formul": "neden_hakki ve kesintisiz = 1 ve sure_gun <> 0 ve kalan_gun <> 0"
+  },
+  {
+   "ad": "aylik_ortalama",
+   "formul": "toplam_kazanc / 4"
+  },
+  {
+   "ad": "ham_odenek",
+   "formul": "aylik_ortalama * oran / 100",
+   "aciklama": "Üst sınır uygulanmadan aylık ödenek"
+  },
+  {
+   "ad": "tavan",
+   "formul": "asgari_ucret(tarih(yılı(basvuru); ayı(basvuru) + 1; 5)) * tavan_orani / 100",
+   "aciklama": "İlk ödeme tarihindeki üst sınır"
+  },
+  {
+   "ad": "aylik_brut",
+   "formul": "kuruş(min(ham_odenek; tavan))"
+  },
+  {
+   "ad": "aylik_damga",
+   "formul": "kuruş(aylik_brut * damga_binde / 1000)"
+  },
+  {
+   "ad": "odemeler",
+   "aciklama": "Ödeme planı: her ayın 5'i, 30 günlük; son ödeme kalan gün kadar",
+   "plan": {
+    "satir": "eğer(hak; yukarı(kalan_gun / 30); 0)",
+    "adimlar": [
+     {
+      "ad": "odeme_tarihi",
+      "formul": "tarih(yılı(basvuru); ayı(basvuru) + satır(); 5)"
+     },
+     {
+      "ad": "gun",
+      "formul": "min(30; kalan_gun - 30 * (satır() - 1))"
+     },
+     {
+      "ad": "brut",
+      "formul": "kuruş(min(ham_odenek; asgari_ucret(odeme_tarihi) * tavan_orani / 100) * gun / 30)",
+      "aciklama": "Üst sınır ödeme tarihindeki asgari ücretle"
+     },
+     {
+      "ad": "damga",
+      "formul": "kuruş(brut * damga_binde / 1000)"
+     },
+     {
+      "ad": "net",
+      "formul": "kuruş(brut - damga)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "toplam_brut",
+   "formul": "topla(odemeler; \"brut\")"
+  },
+  {
+   "ad": "toplam_damga",
+   "formul": "topla(odemeler; \"damga\")"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "hak",
+   "formul": "hak",
+   "etiket": "Ödenek hakkı var mı"
+  },
+  {
+   "ad": "nedenHakki",
+   "formul": "neden_hakki"
+  },
+  {
+   "ad": "sureGun",
+   "formul": "sure_gun"
+  },
+  {
+   "ad": "gecikme",
+   "formul": "gecikme"
+  },
+  {
+   "ad": "kalanGunHam",
+   "formul": "kalan_gun",
+   "etiket": "Gecikme düşüldükten sonra kalan gün"
+  },
+  {
+   "ad": "kalanGun",
+   "formul": "eğer(hak; kalan_gun; 0)",
+   "etiket": "Ödenecek gün"
+  },
+  {
+   "ad": "aylikOrtalama",
+   "formul": "aylik_ortalama"
+  },
+  {
+   "ad": "ham",
+   "formul": "ham_odenek"
+  },
+  {
+   "ad": "tavan",
+   "formul": "tavan"
+  },
+  {
+   "ad": "tavanUygulandi",
+   "formul": "ham_odenek > tavan"
+  },
+  {
+   "ad": "gunlukBrut",
+   "formul": "aylik_brut / 30"
+  },
+  {
+   "ad": "aylikBrut",
+   "formul": "aylik_brut"
+  },
+  {
+   "ad": "aylikDamga",
+   "formul": "aylik_damga"
+  },
+  {
+   "ad": "aylikNet",
+   "formul": "kuruş(aylik_brut - aylik_damga)"
+  },
+  {
+   "ad": "odemeler",
+   "formul": "odemeler",
+   "etiket": "Ödeme planı (görünüm satırları)"
+  },
+  {
+   "ad": "toplamBrut",
+   "formul": "kuruş(toplam_brut)"
+  },
+  {
+   "ad": "toplamDamga",
+   "formul": "kuruş(toplam_damga)"
+  },
+  {
+   "ad": "toplamNet",
+   "formul": "kuruş(toplam_brut - toplam_damga)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Asgari ücret ortalaması (İŞKUR 2026)",
+   "girdi": {
+    "toplam_kazanc": 132120,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "aylikBrut": 13212,
+    "aylikDamga": 100.28,
+    "aylikNet": 13111.72,
+    "gunlukBrut": 440.4
+   }
+  },
+  {
+   "ad": "İçerik örneği: 55.000, 750 gün → 180 gün",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "aylikBrut": 22000,
+    "aylikDamga": 166.98,
+    "aylikNet": 21833.02,
+    "hak": true,
+    "sureGun": 180,
+    "kalanGun": 180,
+    "gecikme": 0,
+    "toplamBrut": 132000,
+    "toplamDamga": 1001.88,
+    "toplamNet": 130998.12
+   }
+  },
+  {
+   "ad": "Üst sınır: 80.000",
+   "girdi": {
+    "toplam_kazanc": 320000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "ham": 32000,
+    "tavan": 26424,
+    "aylikBrut": 26424,
+    "aylikNet": 26223.44,
+    "tavanUygulandi": true
+   }
+  },
+  {
+   "ad": "599 gün: hak yok",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 599,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "hak": false,
+    "sureGun": 0
+   }
+  },
+  {
+   "ad": "1080 gün: 300 gün",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 1080,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "sureGun": 300,
+    "kalanGun": 300
+   }
+  },
+  {
+   "ad": "İstifa: hak yok",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "istifa",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "hak": false,
+    "nedenHakki": false,
+    "toplamNet": 0
+   }
+  },
+  {
+   "ad": "Kesintisiz 120 gün yok",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 750,
+    "kesintisiz": 0,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "hak": false
+   }
+  },
+  {
+   "ad": "Geç başvuru: 10 gün gecikme",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-12-12",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "gecikme": 10,
+    "kalanGun": 170,
+    "toplamBrut": 124666.67
+   }
+  },
+  {
+   "ad": "Süre tükendi: 182 gün gecikme",
+   "girdi": {
+    "toplam_kazanc": 220000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-01-01",
+    "basvuru": "2026-08-01",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "hak": false,
+    "gecikme": 182,
+    "kalanGunHam": 0
+   }
+  },
+  {
+   "ad": "Asgari ücret ödeme ayında değişiyor",
+   "girdi": {
+    "toplam_kazanc": 320000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-10",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202611,
+      "tutar": 33030
+     },
+     {
+      "donem": 202612,
+      "tutar": 33030
+     },
+     {
+      "donem": 202701,
+      "tutar": 40000
+     }
+    ]
+   },
+   "beklenen": {
+    "tavan": 26424,
+    "aylikBrut": 26424
+   }
+  },
+  {
+   "ad": "Kuruşlu kazanç",
+   "girdi": {
+    "toplam_kazanc": 162750.65,
+    "prim_gun": 650,
+    "kesintisiz": 1,
+    "neden": "hakli",
+    "fesih": "2026-10-15",
+    "basvuru": "2026-10-15",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "beklenen": {
+    "aylikOrtalama": 40687.6625,
+    "aylikBrut": 16275.07,
+    "aylikDamga": 123.53,
+    "aylikNet": 16151.54
+   }
+  },
+  {
+   "ad": "Hata: kazanç 0",
+   "girdi": {
+    "toplam_kazanc": 0,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "hata": "Son 4 ayın brüt kazanç toplamı 0'dan büyük olmalıdır."
+  },
+  {
+   "ad": "Hata: prim 1081",
+   "girdi": {
+    "toplam_kazanc": 1000,
+    "prim_gun": 1081,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "hata": "Son 3 yıldaki prim gün sayısı 0 ile 1.080 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: neden",
+   "girdi": {
+    "toplam_kazanc": 1000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "x",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-02",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "hata": "Fesih nedenini seçin."
+  },
+  {
+   "ad": "Hata: tarih sırası",
+   "girdi": {
+    "toplam_kazanc": 1000,
+    "prim_gun": 750,
+    "kesintisiz": 1,
+    "neden": "isveren",
+    "fesih": "2026-11-02",
+    "basvuru": "2026-11-01",
+    "oran": 40,
+    "tavan_orani": 80,
+    "basvuru_gun": 30,
+    "damga_binde": 7.59,
+    "sure_tablosu": [
+     {
+      "esik": 600,
+      "gun": 180
+     },
+     {
+      "esik": 900,
+      "gun": 240
+     },
+     {
+      "esik": 1080,
+      "gun": 300
+     }
+    ],
+    "asgari": [
+     {
+      "donem": 202601,
+      "tutar": 33030
+     }
+    ]
+   },
+   "hata": "Başvuru tarihi fesih tarihinden önce olamaz."
+  }
+ ]
+}

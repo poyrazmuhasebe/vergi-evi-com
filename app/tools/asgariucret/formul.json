@@ -1,0 +1,64 @@
+{
+  "bicim": 1,
+  "aciklama": "Asgari ücret dökümü: Ocak ayı bordrosu (önceki kümülatif matrah 0; App\\Tools\\Maas\\Bordro::ay ile aynı adımlar) ve teşvikli/teşviksiz işveren maliyeti. SGK matrahı = min(brüt; SGK tavanı); işçi payları matrah × oran / 100; GV matrahı = brüt − SGK − işsizlik; hesaplanan GV ücret tarifesiyle (param.gv_tarife_ucret); asgari ücret GV istisnası (GVK 23/18) = asgari ücretin GV matrahının Ocak vergisi, DV istisnası = asgari ücret × binde; istisna hesaplanan vergiyi aşamaz. İşveren SGK = matrah × (işveren oranı − teşvik puanı) / 100 (5510 md. 81/ı); maliyet = brüt + işveren SGK + işveren işsizlik. Günlük tutar aylık / 30, saatlik aylık / 225 (30 gün × 7,5 saat). Oranlar ve tavan Yıllık Parametreler'den girdi olarak gelir. Kuruş yuvarlaması kuruş(x) ile (koddaki Num::round2 ile birebir). Aylara göre istisna tablosu görünümde koddan üretilir. Sonlu olmayan puan −1 olarak verilir.",
+  "girdiler": [
+    {"ad": "tesvik_puani", "tur": "sayi", "etiket": "İşveren SGK teşvik puanı"},
+    {"ad": "asgari", "tur": "sayi", "etiket": "Brüt asgari ücret (TL)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "sgk_isci_orani", "tur": "sayi", "etiket": "SGK işçi oranı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "issizlik_isci_orani", "tur": "sayi", "etiket": "İşsizlik işçi oranı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "sgk_isveren_orani", "tur": "sayi", "etiket": "SGK işveren oranı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "issizlik_isveren_orani", "tur": "sayi", "etiket": "İşsizlik işveren oranı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "sgk_tavani", "tur": "sayi", "etiket": "SGK prime esas kazanç üst sınırı (TL)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "damga_binde", "tur": "sayi", "etiket": "Ücret damga vergisi (binde)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "tesvik_puani >= 0 ve tesvik_puani <= sgk_isveren_orani", "mesaj": "Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır."}
+  ],
+  "adimlar": [
+    {"ad": "sgk_matrahi", "formul": "min(asgari; sgk_tavani)", "aciklama": "SGK matrahı (tavanla sınırlı)"},
+    {"ad": "sgk_isci", "formul": "kuruş(sgk_matrahi * sgk_isci_orani / 100)", "aciklama": "SGK işçi payı"},
+    {"ad": "issizlik_isci", "formul": "kuruş(sgk_matrahi * issizlik_isci_orani / 100)", "aciklama": "İşsizlik sigortası işçi payı"},
+    {"ad": "gv_matrahi", "formul": "kuruş(asgari - sgk_isci - issizlik_isci)", "aciklama": "Gelir vergisi matrahı"},
+    {"ad": "hesaplanan_gv", "formul": "kuruş(dilim(gv_matrahi; param.gv_tarife_ucret))", "aciklama": "Hesaplanan gelir vergisi (Ocak: önceki kümülatif matrah 0, ücret tarifesi)"},
+    {"ad": "asgari_gv_matrahi", "formul": "asgari - kuruş(asgari * sgk_isci_orani / 100) - kuruş(asgari * issizlik_isci_orani / 100)", "aciklama": "Asgari ücretin GV matrahı (istisna tabanı)"},
+    {"ad": "asgari_gv_istisnasi", "formul": "kuruş(dilim(asgari_gv_matrahi; param.gv_tarife_ucret))", "aciklama": "Asgari ücret GV istisnası, Ocak (GVK 23/18)"},
+    {"ad": "asgari_dv_istisnasi", "formul": "kuruş(asgari * damga_binde / 1000)", "aciklama": "Asgari ücret damga vergisi istisnası"},
+    {"ad": "gv_istisnasi", "formul": "min(hesaplanan_gv; asgari_gv_istisnasi)", "aciklama": "Uygulanan GV istisnası (hesaplanan vergiyi aşamaz)"},
+    {"ad": "gelir_vergisi", "formul": "kuruş(hesaplanan_gv - gv_istisnasi)", "aciklama": "Gelir vergisi (istisna sonrası)"},
+    {"ad": "hesaplanan_dv", "formul": "kuruş(asgari * damga_binde / 1000)", "aciklama": "Hesaplanan damga vergisi"},
+    {"ad": "dv_istisnasi", "formul": "min(hesaplanan_dv; asgari_dv_istisnasi)", "aciklama": "Uygulanan damga istisnası"},
+    {"ad": "damga_vergisi", "formul": "kuruş(hesaplanan_dv - dv_istisnasi)", "aciklama": "Damga vergisi (istisna sonrası)"},
+    {"ad": "net_ucret", "formul": "kuruş(asgari - sgk_isci - issizlik_isci - gelir_vergisi - damga_vergisi)", "aciklama": "Net asgari ücret"},
+    {"ad": "isveren_sgk_tesvikli", "formul": "kuruş(sgk_matrahi * max(0; sgk_isveren_orani - tesvik_puani) / 100)", "aciklama": "İşveren SGK payı (teşvikli)"},
+    {"ad": "isveren_sgk_tesviksiz", "formul": "kuruş(sgk_matrahi * max(0; sgk_isveren_orani) / 100)", "aciklama": "İşveren SGK payı (teşviksiz)"},
+    {"ad": "isveren_issizlik", "formul": "kuruş(sgk_matrahi * issizlik_isveren_orani / 100)", "aciklama": "İşveren işsizlik payı"}
+  ],
+  "ciktilar": [
+    {"ad": "brut", "formul": "asgari", "etiket": "Brüt asgari ücret"},
+    {"ad": "sgk", "formul": "sgk_isci", "etiket": "SGK işçi payı"},
+    {"ad": "issizlik", "formul": "issizlik_isci", "etiket": "İşsizlik işçi payı"},
+    {"ad": "gvMatrah", "formul": "gv_matrahi", "etiket": "GV matrahı"},
+    {"ad": "gv", "formul": "gelir_vergisi", "etiket": "Gelir vergisi (istisna sonrası)"},
+    {"ad": "damga", "formul": "damga_vergisi", "etiket": "Damga vergisi (istisna sonrası)"},
+    {"ad": "net", "formul": "net_ucret", "etiket": "Net ücret"},
+    {"ad": "gunlukBrut", "formul": "kuruş(asgari / 30)", "etiket": "Günlük brüt (aylık / 30)"},
+    {"ad": "gunlukNet", "formul": "kuruş(net_ucret / 30)", "etiket": "Günlük net (aylık / 30)"},
+    {"ad": "saatlikBrut", "formul": "kuruş(asgari / 225)", "etiket": "Saatlik brüt (aylık / 225)"},
+    {"ad": "saatlikNet", "formul": "kuruş(net_ucret / 225)", "etiket": "Saatlik net (aylık / 225)"},
+    {"ad": "sgkIsverenTesvikli", "formul": "isveren_sgk_tesvikli", "etiket": "İşveren SGK (teşvikli)"},
+    {"ad": "sgkIsverenTesviksiz", "formul": "isveren_sgk_tesviksiz", "etiket": "İşveren SGK (teşviksiz)"},
+    {"ad": "issizlikIsveren", "formul": "isveren_issizlik", "etiket": "İşveren işsizlik payı"},
+    {"ad": "maliyetTesvikli", "formul": "kuruş(asgari + isveren_sgk_tesvikli + isveren_issizlik)", "etiket": "Toplam maliyet (teşvikli)"},
+    {"ad": "maliyetTesviksiz", "formul": "kuruş(asgari + isveren_sgk_tesviksiz + isveren_issizlik)", "etiket": "Toplam maliyet (teşviksiz)"}
+  ],
+  "testler": [
+    {"ad": "2026 asgari ücret, 5 puan (imalat)", "girdi": {"tesvik_puani": 5, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"brut": 33030, "sgk": 4624.2, "issizlik": 330.3, "gvMatrah": 28075.5, "gv": 0, "damga": 0, "net": 28075.5, "gunlukBrut": 1101, "gunlukNet": 935.85, "saatlikBrut": 146.8, "saatlikNet": 124.78, "sgkIsverenTesvikli": 5532.53, "sgkIsverenTesviksiz": 7184.03, "issizlikIsveren": 660.6, "maliyetTesvikli": 39223.13, "maliyetTesviksiz": 40874.63}},
+    {"ad": "İmalat: işveren %21,75, 5 puan", "girdi": {"tesvik_puani": 5, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"brut": 33030, "sgk": 4624.2, "issizlik": 330.3, "gvMatrah": 28075.5, "gv": 0, "damga": 0, "net": 28075.5, "gunlukBrut": 1101, "gunlukNet": 935.85, "saatlikBrut": 146.8, "saatlikNet": 124.78, "sgkIsverenTesvikli": 5532.53, "sgkIsverenTesviksiz": 7184.03, "issizlikIsveren": 660.6, "maliyetTesvikli": 39223.13, "maliyetTesviksiz": 40874.63}},
+    {"ad": "İmalat dışı: 2 puan", "girdi": {"tesvik_puani": 2, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"brut": 33030, "sgk": 4624.2, "issizlik": 330.3, "gvMatrah": 28075.5, "gv": 0, "damga": 0, "net": 28075.5, "gunlukBrut": 1101, "gunlukNet": 935.85, "saatlikBrut": 146.8, "saatlikNet": 124.78, "sgkIsverenTesvikli": 6523.43, "sgkIsverenTesviksiz": 7184.03, "issizlikIsveren": 660.6, "maliyetTesvikli": 40214.03, "maliyetTesviksiz": 40874.63}},
+    {"ad": "Teşvik 0: iki maliyet eşit", "girdi": {"tesvik_puani": 0, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"brut": 33030, "sgk": 4624.2, "issizlik": 330.3, "gvMatrah": 28075.5, "gv": 0, "damga": 0, "net": 28075.5, "gunlukBrut": 1101, "gunlukNet": 935.85, "saatlikBrut": 146.8, "saatlikNet": 124.78, "sgkIsverenTesvikli": 7184.03, "sgkIsverenTesviksiz": 7184.03, "issizlikIsveren": 660.6, "maliyetTesvikli": 40874.63, "maliyetTesviksiz": 40874.63}},
+    {"ad": "Eski oran %20,75, 2 puan", "girdi": {"tesvik_puani": 2, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 20.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"brut": 33030, "sgk": 4624.2, "issizlik": 330.3, "gvMatrah": 28075.5, "gv": 0, "damga": 0, "net": 28075.5, "gunlukBrut": 1101, "gunlukNet": 935.85, "saatlikBrut": 146.8, "saatlikNet": 124.78, "sgkIsverenTesvikli": 6193.13, "sgkIsverenTesviksiz": 6853.73, "issizlikIsveren": 660.6, "maliyetTesvikli": 39883.73, "maliyetTesviksiz": 40544.33}},
+    {"ad": "Farklı asgari ücret (60.000; tavan 540.000): tamamı istisna", "girdi": {"tesvik_puani": 2, "asgari": 60000, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 540000, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"brut": 60000, "sgk": 8400, "issizlik": 600, "gvMatrah": 51000, "gv": 0, "damga": 0, "net": 51000, "gunlukBrut": 2000, "gunlukNet": 1700, "saatlikBrut": 266.67, "saatlikNet": 226.67, "sgkIsverenTesvikli": 11850, "sgkIsverenTesviksiz": 13050, "issizlikIsveren": 1200, "maliyetTesvikli": 73050, "maliyetTesviksiz": 74250}},
+    {"ad": "Hata: teşvik puanı 25", "girdi": {"tesvik_puani": 25, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "hata": "Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır."},
+    {"ad": "Hata: negatif teşvik puanı", "girdi": {"tesvik_puani": -1, "asgari": 33030, "sgk_isci_orani": 14, "issizlik_isci_orani": 1, "sgk_isveren_orani": 21.75, "issizlik_isveren_orani": 2, "sgk_tavani": 297270, "damga_binde": 7.59}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "hata": "Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır."}
+  ]
+}

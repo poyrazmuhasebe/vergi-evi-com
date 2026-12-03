@@ -1,0 +1,3011 @@
+{
+ "bicim": 1,
+ "aciklama": "Mazeret izni süresi ve tarihleri. İşçi (4857 ek md. 2): evlenme, evlat edinme, yakın ölümü 3 gün; babalık 01.05.2026'dan 10 gün (7578 s.K.; önce 5 — başlangıç tarihine göre tarihçe); engelli/süreğen hastalıklı çocuk yılda 10 gün; koruyucu aile 01.05.2026'dan 10 gün ücretsiz (4857 md. 74, 7578 s.K. md. 15). İşçi babalık ve koruyucu aile süresi olay (doğum / teslim) tarihine göre. Memur (657 md. 104): babalık 10, evlenme ve ölüm 7, engelli çocuk 10, amir izni 10, koruyucu aile 10 gün. Süreler Yıllık Parametreler'de (mazeretizni_isci_sureler, mazeretizni_memur_sureler, mazeretizni_isci_babalik_tarihce). Takvim günü ya da iş günü (hafta sonu ve tam gün resmî tatiller atlanır) sayılır; işe dönüş son izin gününden sonraki ilk iş günüdür. Resmî tatiller aracın kodundan (İş Günü aracının tatil motoru) gelir.",
+ "girdiler": [
+  {
+   "ad": "statu",
+   "tur": "secim",
+   "etiket": "Statü",
+   "secenekler": [
+    "isci",
+    "memur"
+   ]
+  },
+  {
+   "ad": "olay",
+   "tur": "metin",
+   "etiket": "Olay (evlenme, olum, babalik, evlat_edinme, engelli_cocuk, amir_takdiri, koruyucu_aile)"
+  },
+  {
+   "ad": "bas",
+   "tur": "tarih",
+   "etiket": "İzin başlangıç tarihi"
+  },
+  {
+   "ad": "olay_tarihi",
+   "tur": "tarih",
+   "etiket": "Olay tarihi (doğum / çocuğun teslimi; boşsa izin başlangıcı)",
+   "aciklama": "İşçi babalık ve koruyucu aile izninde süreyi belirleyen tarih (7578 s.K. yürürlüğü 01.05.2026)."
+  },
+  {
+   "ad": "kip",
+   "tur": "secim",
+   "etiket": "Gün sayımı",
+   "secenekler": [
+    "takvim",
+    "isgunu"
+   ]
+  },
+  {
+   "ad": "cumartesi",
+   "tur": "sayi",
+   "etiket": "Cumartesi iş günü (1/0)"
+  },
+  {
+   "ad": "kullanilan",
+   "tur": "sayi",
+   "etiket": "Engelli çocuk izninden bu yıl kullanılan gün"
+  },
+  {
+   "ad": "tatiller",
+   "tur": "liste",
+   "etiket": "Başlangıç yılı ve ertesi yılın tam gün resmî tatilleri",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu üretir (Isgunu\\Calculator::tatiller): sabit tatiller + dinî bayramlar (Yıllık Parametreler → isgunu_dini_bayramlar); yarım gün arifeler listede yoktur (iş günü sayılır).",
+   "sutunlar": [
+    {
+     "ad": "tarih",
+     "tur": "tarih"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "yılı(bas) >= 2016 ve yılı(bas) <= 2100",
+   "mesaj": "İzin başlangıç tarihini 2016 ile 2100 yılları arasında geçerli bir tarih olarak seçin.",
+   "alan": "bas"
+  },
+  {
+   "kosul": "yılı(olay_tarihi) >= 2016 ve yılı(olay_tarihi) <= 2100",
+   "mesaj": "Olay tarihini (doğum ya da çocuğun teslimi) 2016 ile 2100 yılları arasında geçerli bir tarih olarak girin ya da boş bırakın.",
+   "alan": "olay_tarihi"
+  },
+  {
+   "kosul": "yillik_hak > 0",
+   "mesaj": "Seçilen olay için bu statüde kanunda mazeret izni süresi yok (işçi ve memurda olaylar farklıdır).",
+   "alan": "olay",
+   "sonra": "yillik_hak"
+  },
+  {
+   "kosul": "olay <> \"engelli_cocuk\" veya (kullanilan >= 0 ve kullanilan < yillik_hak ve kullanilan = aşağı(kullanilan))",
+   "mesaj": "Bu yıl kullanılan gün, yıllık haktan az ve 0 veya daha büyük bir tam sayı olmalıdır (hak bittiyse bu yıl izin kalmaz).",
+   "alan": "kullanilan",
+   "sonra": "yillik_hak"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "yillik_hak",
+   "formul": "eğer(statu = \"isci\"; eğer(olay = \"babalik\"; tablo_tarih(olay_tarihi; param.mazeretizni_isci_babalik_tarihce; 2); eğer(olay = \"koruyucu_aile\"; tablo_tarih(olay_tarihi; param.mazeretizni_isci_koruyucu_tarihce; 2); tablo_tam(olay; param.mazeretizni_isci_sureler; 2; 0))); tablo_tam(olay; param.mazeretizni_memur_sureler; 2; 0))",
+   "aciklama": "Olayın kanuni süresi (gün); işçi babalık ve koruyucu aile izninde olay (doğum / teslim) tarihindeki süre; tanımsız eşleşmede 0"
+  },
+  {
+   "ad": "izin_suresi",
+   "formul": "eğer(olay = \"engelli_cocuk\"; yillik_hak - kullanilan; yillik_hak)",
+   "aciklama": "Kullanılacak gün (engelli çocuk izninde bu yıl kalan hak)"
+  },
+  {
+   "ad": "izin_gunleri",
+   "aciklama": "Başlangıçtan itibaren günler; takvim kipinde her gün, iş günü kipinde yalnız iş günleri sayılır",
+   "plan": {
+    "satir": "eğer(kip = \"takvim\"; izin_suresi; izin_suresi * 2 + 30)",
+    "dur": "sayilan >= izin_suresi",
+    "adimlar": [
+     {
+      "ad": "tarih",
+      "formul": "gün_ekle(bas; satır() - 1)"
+     },
+     {
+      "ad": "is_gunu",
+      "formul": "eğer((haftanın_günü(tarih) <= 5 veya (haftanın_günü(tarih) = 6 ve cumartesi = 1)) ve tablo_tam(tarih; tatiller; \"tarih\"; \"yok\") = \"yok\"; 1; 0)",
+      "aciklama": "1: hafta içi (Cumartesi seçime göre) ve resmî tatil değil"
+     },
+     {
+      "ad": "sayilan_gun",
+      "formul": "eğer(kip = \"takvim\"; 1; is_gunu)"
+     },
+     {
+      "ad": "sayildi",
+      "formul": "sayilan_gun = 1"
+     },
+     {
+      "ad": "sayilan",
+      "formul": "önceki(sayilan; 0) + sayilan_gun",
+      "aciklama": "Bu güne kadar sayılan izin günü"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "ilk_gun_no",
+   "formul": "ilk_satır(izin_gunleri; \"sayildi\")"
+  },
+  {
+   "ad": "baslangic_tarihi",
+   "formul": "eğer(ilk_gun_no = 0; bas; hücre(izin_gunleri; ilk_gun_no; \"tarih\"))",
+   "aciklama": "İznin ilk günü (iş günü kipinde ilk iş günü)"
+  },
+  {
+   "ad": "bitis_tarihi",
+   "formul": "son(izin_gunleri; \"tarih\"; bas)",
+   "aciklama": "İznin son günü"
+  },
+  {
+   "ad": "donus_arama",
+   "aciklama": "İzinden sonraki ilk iş günü",
+   "plan": {
+    "satir": "30",
+    "dur": "is_gunu = 1",
+    "adimlar": [
+     {
+      "ad": "tarih",
+      "formul": "gün_ekle(bitis_tarihi; satır())"
+     },
+     {
+      "ad": "is_gunu",
+      "formul": "eğer((haftanın_günü(tarih) <= 5 veya (haftanın_günü(tarih) = 6 ve cumartesi = 1)) ve tablo_tam(tarih; tatiller; \"tarih\"; \"yok\") = \"yok\"; 1; 0)"
+     }
+    ]
+   }
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "baslangic",
+   "formul": "baslangic_tarihi",
+   "etiket": "İznin ilk günü"
+  },
+  {
+   "ad": "bitis",
+   "formul": "bitis_tarihi",
+   "etiket": "İznin son günü"
+  },
+  {
+   "ad": "donus",
+   "formul": "son(donus_arama; \"tarih\"; bitis_tarihi)",
+   "etiket": "İşe dönüş tarihi"
+  },
+  {
+   "ad": "sure",
+   "formul": "izin_suresi",
+   "etiket": "Kullanılan izin (gün)"
+  },
+  {
+   "ad": "yillikHak",
+   "formul": "yillik_hak",
+   "etiket": "Kanuni süre / yıllık hak (gün)"
+  },
+  {
+   "ad": "takvimGun",
+   "formul": "gün_farkı(baslangic_tarihi; bitis_tarihi) + 1",
+   "etiket": "İlk ve son gün arası takvim günü"
+  },
+  {
+   "ad": "isGunuSayisi",
+   "formul": "topla(izin_gunleri; \"is_gunu\")",
+   "etiket": "İzin süresine denk gelen iş günü"
+  },
+  {
+   "ad": "ucretsiz",
+   "formul": "eğer(statu = \"isci\" ve olay = \"koruyucu_aile\"; 1; 0)",
+   "etiket": "İzin ücretsiz mi (işçide koruyucu aile izni, 4857 md. 74)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: işçi evlenme Pzt 07.12.2026",
+   "girdi": {
+    "statu": "isci",
+    "olay": "evlenme",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "baslangic": "2026-12-07",
+    "bitis": "2026-12-09",
+    "donus": "2026-12-10",
+    "sure": 3
+   }
+  },
+  {
+   "ad": "Örnek 2: Cuma başlangıç, takvim",
+   "girdi": {
+    "statu": "isci",
+    "olay": "evlenme",
+    "bas": "2026-12-11",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-11",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "bitis": "2026-12-13",
+    "donus": "2026-12-14"
+   }
+  },
+  {
+   "ad": "Örnek 3: aynı, iş günü kipi",
+   "girdi": {
+    "statu": "isci",
+    "olay": "evlenme",
+    "bas": "2026-12-11",
+    "kip": "isgunu",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-11",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "baslangic": "2026-12-11",
+    "bitis": "2026-12-15",
+    "donus": "2026-12-16",
+    "takvimGun": 5,
+    "isGunuSayisi": 3
+   }
+  },
+  {
+   "ad": "Örnek 4: işçi babalık 20.12.2026",
+   "girdi": {
+    "statu": "isci",
+    "olay": "babalik",
+    "bas": "2026-12-20",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-20",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 10,
+    "bitis": "2026-12-29",
+    "donus": "2026-12-30"
+   }
+  },
+  {
+   "ad": "Örnek 5: işçi babalık 15.04.2026 (7578 öncesi 5 gün)",
+   "girdi": {
+    "statu": "isci",
+    "olay": "babalik",
+    "bas": "2026-04-15",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-04-15",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 5,
+    "bitis": "2026-04-19",
+    "donus": "2026-04-20"
+   }
+  },
+  {
+   "ad": "Örnek 6: memur anne ölümü 07.12.2026",
+   "girdi": {
+    "statu": "memur",
+    "olay": "olum",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 7,
+    "bitis": "2026-12-13",
+    "donus": "2026-12-14"
+   }
+  },
+  {
+   "ad": "Örnek 7: engelli çocuk, 6 gün kullanılmış",
+   "girdi": {
+    "statu": "isci",
+    "olay": "engelli_cocuk",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 6,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 4,
+    "yillikHak": 10,
+    "bitis": "2026-12-10"
+   }
+  },
+  {
+   "ad": "İş günü kipi bayramı atlar (Kurban 2026)",
+   "girdi": {
+    "statu": "memur",
+    "olay": "evlenme",
+    "bas": "2026-05-25",
+    "kip": "isgunu",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-05-25",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "baslangic": "2026-05-25",
+    "bitis": "2026-06-05",
+    "donus": "2026-06-08"
+   }
+  },
+  {
+   "ad": "Pazar başlangıç, iş günü kipi: ilk gün Pazartesi",
+   "girdi": {
+    "statu": "isci",
+    "olay": "olum",
+    "bas": "2026-12-06",
+    "kip": "isgunu",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-06",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "baslangic": "2026-12-07",
+    "bitis": "2026-12-09"
+   }
+  },
+  {
+   "ad": "Cumartesi iş günü",
+   "girdi": {
+    "statu": "isci",
+    "olay": "evlenme",
+    "bas": "2026-12-11",
+    "kip": "isgunu",
+    "cumartesi": 1,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-11",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "bitis": "2026-12-14",
+    "donus": "2026-12-15"
+   }
+  },
+  {
+   "ad": "Hata: engelli çocuk hakkı bitmiş",
+   "girdi": {
+    "statu": "isci",
+    "olay": "engelli_cocuk",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 10,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "hata": "Bu yıl kullanılan gün, yıllık haktan az ve 0 veya daha büyük bir tam sayı olmalıdır (hak bittiyse bu yıl izin kalmaz)."
+  },
+  {
+   "ad": "Hata: 2015 başlangıç",
+   "girdi": {
+    "statu": "isci",
+    "olay": "evlenme",
+    "bas": "2015-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2015-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "hata": "İzin başlangıç tarihini 2016 ile 2100 yılları arasında geçerli bir tarih olarak seçin."
+  },
+  {
+   "ad": "İşçi koruyucu aile: 10 gün ücretsiz (7578 s.K. md. 15)",
+   "girdi": {
+    "statu": "isci",
+    "olay": "koruyucu_aile",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 10,
+    "ucretsiz": 1,
+    "bitis": "2026-12-16"
+   }
+  },
+  {
+   "ad": "İşçi koruyucu aile 01.05.2026 öncesi: yok",
+   "girdi": {
+    "statu": "isci",
+    "olay": "koruyucu_aile",
+    "bas": "2026-04-20",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-04-20",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "hata": "Seçilen olay için bu statüde kanunda mazeret izni süresi yok (işçi ve memurda olaylar farklıdır)."
+  },
+  {
+   "ad": "Babalık: doğum 28.04.2026, izin 02.05.2026 → 5 gün (doğum tarihi belirler)",
+   "girdi": {
+    "statu": "isci",
+    "olay": "babalik",
+    "bas": "2026-05-02",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-04-28",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 5,
+    "bitis": "2026-05-06"
+   }
+  },
+  {
+   "ad": "Memur koruyucu aile ücretli",
+   "girdi": {
+    "statu": "memur",
+    "olay": "koruyucu_aile",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "beklenen": {
+    "sure": 10,
+    "ucretsiz": 0
+   }
+  },
+  {
+   "ad": "Hata: işçide amir izni yok",
+   "girdi": {
+    "statu": "isci",
+    "olay": "amir_takdiri",
+    "bas": "2026-12-07",
+    "kip": "takvim",
+    "cumartesi": 0,
+    "kullanilan": 0,
+    "olay_tarihi": "2026-12-07",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "param": {
+    "mazeretizni_isci_sureler": [
+     [
+      "evlenme",
+      3
+     ],
+     [
+      "evlat_edinme",
+      3
+     ],
+     [
+      "olum",
+      3
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ]
+    ],
+    "mazeretizni_isci_babalik_tarihce": [
+     [
+      "2015-04-23",
+      5
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ],
+    "mazeretizni_memur_sureler": [
+     [
+      "babalik",
+      10
+     ],
+     [
+      "evlenme",
+      7
+     ],
+     [
+      "olum",
+      7
+     ],
+     [
+      "engelli_cocuk",
+      10
+     ],
+     [
+      "amir_takdiri",
+      10
+     ],
+     [
+      "koruyucu_aile",
+      10
+     ]
+    ],
+    "mazeretizni_isci_koruyucu_tarihce": [
+     [
+      "2015-04-23",
+      0
+     ],
+     [
+      "2026-05-01",
+      10
+     ]
+    ]
+   },
+   "hata": "Seçilen olay için bu statüde kanunda mazeret izni süresi yok (işçi ve memurda olaylar farklıdır)."
+  }
+ ]
+}

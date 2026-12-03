@@ -1,0 +1,3330 @@
+{
+ "bicim": 1,
+ "aciklama": "Pişmanlık zammı (VUK md. 371) ve gecikme faizi (VUK md. 112/3) = App\\Tools\\Pismanlik\\Calculator. Oran: 6183 md. 51 gecikme zammı oranı, tarihçe gecikme zammı aracıyla ortak (27.11.2026'dan itibaren %3,2). Aylık dönemler vade gününe bağlı takvim aylarıdır (ay sonu kırpılır); her dönemin oranı dönemin İLK gününde yürürlükteki orandır. Pişmanlıkta süre vadeden ödeme gününe (girilmemişse beyanı izleyen 15. gün, tatilse ilk iş günü — VUK md. 18) kadar, ay kesri tam ay; gecikme faizinde ay kesri dikkate alınmaz. Zam = vergi × toplam oran / 100 (kuruşa); dönem tutarlarının yuvarlama farkı son döneme.",
+ "girdiler": [
+  {
+   "ad": "mod",
+   "tur": "secim",
+   "secenekler": [
+    "pismanlik",
+    "faiz"
+   ],
+   "etiket": "Hesaplama türü"
+  },
+  {
+   "ad": "tutar",
+   "tur": "sayi",
+   "etiket": "Vergi tutarı"
+  },
+  {
+   "ad": "vade",
+   "tur": "tarih",
+   "etiket": "Normal vade tarihi"
+  },
+  {
+   "ad": "beyan",
+   "tur": "tarih",
+   "etiket": "Pişmanlık beyan tarihi (gecikme faizinde boş)"
+  },
+  {
+   "ad": "odeme",
+   "tur": "tarih",
+   "etiket": "Ödeme tarihi (boş: son ödeme günü)"
+  },
+  {
+   "ad": "bitis",
+   "tur": "tarih",
+   "etiket": "Gecikme faizinin bitiş tarihi (pişmanlıkta boş)"
+  },
+  {
+   "ad": "oranlar",
+   "tur": "liste",
+   "kaynak": "parametre",
+   "etiket": "Gecikme zammı oran tarihçesi",
+   "aciklama": "Yıllık Parametreler → gecikmezammi_oran_tarihcesi ([[başlangıç, aylık %], …]; gecikme zammı aracıyla ortak). Kod doğrular, sıralar, bozuksa varsayılanı verir. Her döneme düşen oran formülde seçilir.",
+   "sutunlar": [
+    {
+     "ad": "baslangic",
+     "tur": "tarih"
+    },
+    {
+     "ad": "oran",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "tatiller",
+   "tur": "liste",
+   "kaynak": "kod",
+   "etiket": "Tam gün resmî tatiller",
+   "aciklama": "Kodda üretilir (App\\Core\\Takvim::tatiller): beyanı izleyen 15. günün yılı ve ertesi yılın tam gün resmî tatilleri (yarım günler iş günüdür). Gecikme faizinde boş.",
+   "sutunlar": [
+    {
+     "ad": "tarih",
+     "tur": "tarih"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "tutar >= 0,01 ve tutar <= 1e13",
+   "mesaj": "Vergi tutarını girin (0'dan büyük olmalı).",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "mod <> \"pismanlik\" veya beyan > vade",
+   "mesaj": "Pişmanlık beyan tarihi normal vade tarihinden sonra olmalıdır; vadesinde ödenen vergiye pişmanlık zammı uygulanmaz.",
+   "alan": "vade,beyan"
+  },
+  {
+   "kosul": "mod <> \"pismanlik\" veya odeme = \"\" veya odeme >= beyan",
+   "mesaj": "Ödeme tarihi pişmanlık beyan tarihinden önce olamaz.",
+   "alan": "beyan,odeme"
+  },
+  {
+   "kosul": "mod = \"pismanlik\" veya bitis > vade",
+   "mesaj": "Bitiş tarihi normal vade tarihinden sonra olmalıdır.",
+   "alan": "vade,bitis"
+  },
+  {
+   "kosul": "mod <> \"pismanlik\" veya odeme = \"\" veya odeme <= son_gun",
+   "sonra": "son_gun",
+   "alan": "odeme",
+   "mesaj": "Ödeme tarihi pişmanlık süresinin son gününden sonra olamaz. Bu sürede ödenmeyen vergi için pişmanlık hükümleri uygulanmaz; vergi ikmalen tarh edilir, gecikme faizi ve vergi ziyaı cezası (%50 oranında) uygulanır."
+  },
+  {
+   "kosul": "donem_sayisi <= azami_ay",
+   "sonra": "donem_sayisi",
+   "mesaj": "Süre 50 yılı aşamaz; tarihleri kontrol edin.",
+   "alan": "vade"
+  },
+  {
+   "kosul": "satır_sayısı(oranlar) > 0 ve hücre(oranlar; 1; \"baslangic\") <= gün_ekle(vade; 1)",
+   "sonra": "donem_sayisi",
+   "mesaj": "Oran tablosu 19.11.2009 tarihinden başlıyor; daha eski vadeler için hesap yapılamaz.",
+   "alan": "vade"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "odeme_suresi",
+   "formul": "aşağı(param.pismanlik_odeme_suresi)",
+   "aciklama": "Pişmanlık beyanını izleyen ödeme süresi (gün, VUK md. 371) — Yıllık Parametreler → pismanlik_odeme_suresi"
+  },
+  {
+   "ad": "azami_ay",
+   "formul": "600",
+   "aciklama": "Akla yatkın süre sınırı (ay; 50 yıl)"
+  },
+  {
+   "ad": "son_gun_asil",
+   "formul": "eğer(mod = \"pismanlik\"; gün_ekle(beyan; odeme_suresi); \"\")",
+   "aciklama": "Beyanı izleyen 15. gün"
+  },
+  {
+   "ad": "kaydirma",
+   "aciklama": "VUK md. 18: son gün hafta sonu ya da tam gün resmî tatilse izleyen ilk iş günü (en çok 30 gün ileri)",
+   "plan": {
+    "satir": "eğer(mod = \"pismanlik\"; 31; 0)",
+    "dur": "is_gunu",
+    "adimlar": [
+     {
+      "ad": "gun",
+      "formul": "gün_ekle(son_gun_asil; satır() - 1)"
+     },
+     {
+      "ad": "is_gunu",
+      "formul": "haftanın_günü(gun) <= 5 ve tablo_tam(gun; tatiller; \"tarih\"; \"\") = \"\"",
+      "aciklama": "Hafta içi ve tatil listesinde değil"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "son_gun",
+   "formul": "eğer(mod = \"pismanlik\"; son(kaydirma; \"gun\"; \"\"); \"\")",
+   "aciklama": "Pişmanlık süresinin son günü"
+  },
+  {
+   "ad": "bitis_tarihi",
+   "formul": "eğer(mod = \"pismanlik\"; eğer(odeme = \"\"; son_gun; odeme); bitis)",
+   "aciklama": "Sürenin bittiği gün"
+  },
+  {
+   "ad": "tam_ay",
+   "formul": "ay_farkı(vade; bitis_tarihi)",
+   "aciklama": "Vadeden itibaren tam takvim ayı"
+  },
+  {
+   "ad": "kesir_gun",
+   "formul": "gün_farkı(ay_ekle(vade; tam_ay); bitis_tarihi)",
+   "aciklama": "Ay kesri (gün)"
+  },
+  {
+   "ad": "donem_sayisi",
+   "formul": "eğer(mod = \"pismanlik\"; tam_ay + eğer(kesir_gun > 0; 1; 0); tam_ay)",
+   "aciklama": "Pişmanlıkta ay kesri tam ay sayılır; gecikme faizinde dikkate alınmaz"
+  },
+  {
+   "ad": "oran_baslangiclari",
+   "aciklama": "Tarihçedeki her oranın uygulandığı ilk aylık dönem: dönem başı (vade + k ay + 1 gün) oranın başlangıcına eşit ya da sonra olan ilk dönem",
+   "plan": {
+    "satir": "satır_sayısı(oranlar)",
+    "adimlar": [
+     {
+      "ad": "baslangic",
+      "formul": "hücre(oranlar; satır(); \"baslangic\")"
+     },
+     {
+      "ad": "ilk_donem",
+      "formul": "eğer(gün_ekle(baslangic; -2) >= vade; ay_farkı(vade; gün_ekle(baslangic; -2)) + 2; 1)",
+      "aciklama": "Başlangıcın 2 gün öncesine kadar sığan tam ay sayısı + 2 (vadeden önce başlayan oranlar 1. dönemden)"
+     },
+     {
+      "ad": "oran",
+      "formul": "hücre(oranlar; satır(); \"oran\")"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "oran_gecisleri",
+   "formul": "grupla(oran_baslangiclari; \"ilk_donem\"; \"son:oran\")",
+   "aciklama": "Dönem numarasına göre oran geçişleri; aynı dönemde başlayan oranlardan sonuncusu geçerli (dönemin ilk gününde yürürlükteki oran)"
+  },
+  {
+   "ad": "donemler",
+   "aciklama": "Vade gününe bağlı aylık dönemler; her dönemin oranı ilk gününde yürürlükteki oran",
+   "plan": {
+    "satir": "donem_sayisi",
+    "adimlar": [
+     {
+      "ad": "donem_basi",
+      "formul": "gün_ekle(ay_ekle(vade; satır() - 1); 1)"
+     },
+     {
+      "ad": "donem_sonu",
+      "formul": "ay_ekle(vade; satır())"
+     },
+     {
+      "ad": "gecis_no",
+      "formul": "önceki(gecis_no; 1) + eğer(önceki(gecis_no; 1) < satır_sayısı(oran_gecisleri) ve hücre(oran_gecisleri; önceki(gecis_no; 1) + 1; \"ilk_donem\") <= satır(); 1; 0)",
+      "aciklama": "Bu dönemde yürürlükte olan oran geçişi (sıradaki geçiş bu dönemde başlıyorsa bir ilerler)"
+     },
+     {
+      "ad": "oran",
+      "formul": "hücre(oran_gecisleri; gecis_no; \"oran\")",
+      "aciklama": "Dönemin ilk gününde yürürlükteki aylık oran"
+     },
+     {
+      "ad": "donem_zammi",
+      "formul": "kuruş(tutar * oran / 100)",
+      "aciklama": "Dönem tutarı (döküm)"
+     },
+     {
+      "ad": "oran_toplami",
+      "formul": "önceki(oran_toplami; 0) + oran"
+     },
+     {
+      "ad": "zam_toplami",
+      "formul": "önceki(zam_toplami; 0) + donem_zammi"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "toplam_oran",
+   "formul": "yuvarla_tam(son(donemler; \"oran_toplami\"; 0); 6)"
+  },
+  {
+   "ad": "zam",
+   "formul": "kuruş(tutar * toplam_oran / 100)",
+   "aciklama": "Pişmanlık zammı / gecikme faizi"
+  },
+  {
+   "ad": "dokum",
+   "aciklama": "Görünüm satırları: dönem tutarlarının toplamı genel tutara eşit olsun diye yuvarlama farkı son döneme",
+   "plan": {
+    "satir": "donem_sayisi",
+    "adimlar": [
+     {
+      "ad": "no",
+      "formul": "satır()"
+     },
+     {
+      "ad": "donem_basi",
+      "formul": "hücre(donemler; satır(); \"donem_basi\")"
+     },
+     {
+      "ad": "donem_sonu",
+      "formul": "hücre(donemler; satır(); \"donem_sonu\")"
+     },
+     {
+      "ad": "oran",
+      "formul": "hücre(donemler; satır(); \"oran\")"
+     },
+     {
+      "ad": "donem_zammi",
+      "formul": "eğer(satır() = donem_sayisi; kuruş(hücre(donemler; satır(); \"donem_zammi\") + zam - kuruş(son(donemler; \"zam_toplami\"; 0))); hücre(donemler; satır(); \"donem_zammi\"))"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "erken_tarih",
+   "formul": "eğer(mod = \"pismanlik\" ve donem_sayisi >= 2; ay_ekle(vade; donem_sayisi - 1); \"\")",
+   "aciklama": "Bir dönem az sayılması için son ödeme günü"
+  },
+  {
+   "ad": "erken_var",
+   "formul": "erken_tarih <> \"\" ve erken_tarih >= beyan",
+   "aciklama": "Bu gün beyandan önce değilse bilgi notu gösterilir"
+  },
+  {
+   "ad": "erken_oran",
+   "formul": "eğer(erken_var; yuvarla_tam(hücre(donemler; donem_sayisi - 1; \"oran_toplami\"); 6); 0)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "zam",
+   "formul": "zam",
+   "etiket": "Pişmanlık zammı / gecikme faizi"
+  },
+  {
+   "ad": "toplamOran",
+   "formul": "yuvarla_tam(toplam_oran; 4)",
+   "etiket": "Toplam oran (%)"
+  },
+  {
+   "ad": "odenecek",
+   "formul": "kuruş(tutar + zam)",
+   "etiket": "Ödenecek toplam"
+  },
+  {
+   "ad": "ay",
+   "formul": "donem_sayisi",
+   "etiket": "Süre (ay)"
+  },
+  {
+   "ad": "tamAy",
+   "formul": "tam_ay"
+  },
+  {
+   "ad": "kesirGun",
+   "formul": "kesir_gun"
+  },
+  {
+   "ad": "bitis",
+   "formul": "bitis_tarihi",
+   "etiket": "Hesaplanan ödeme / bitiş günü"
+  },
+  {
+   "ad": "sonGun",
+   "formul": "son_gun",
+   "etiket": "Pişmanlık süresinin son günü"
+  },
+  {
+   "ad": "sonGunAsil",
+   "formul": "son_gun_asil"
+  },
+  {
+   "ad": "erkenVar",
+   "formul": "erken_var"
+  },
+  {
+   "ad": "erkenTarih",
+   "formul": "erken_tarih"
+  },
+  {
+   "ad": "erkenAy",
+   "formul": "donem_sayisi - 1"
+  },
+  {
+   "ad": "erkenOran",
+   "formul": "yuvarla_tam(erken_oran; 4)"
+  },
+  {
+   "ad": "erkenZam",
+   "formul": "kuruş(tutar * erken_oran / 100)"
+  },
+  {
+   "ad": "dokum",
+   "formul": "dokum",
+   "etiket": "Dönem dökümü (görünüm satırları)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "GİB Rehberi Örnek 2: vade 26.08.2024, beyan 15.10.2024 → son gün 30.10.2024, 3 × %4,5",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 100000,
+    "vade": "2024-08-26",
+    "beyan": "2024-10-15",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2024-01-01"
+     },
+     {
+      "tarih": "2024-04-10"
+     },
+     {
+      "tarih": "2024-04-11"
+     },
+     {
+      "tarih": "2024-04-12"
+     },
+     {
+      "tarih": "2024-04-23"
+     },
+     {
+      "tarih": "2024-05-01"
+     },
+     {
+      "tarih": "2024-05-19"
+     },
+     {
+      "tarih": "2024-06-16"
+     },
+     {
+      "tarih": "2024-06-17"
+     },
+     {
+      "tarih": "2024-06-18"
+     },
+     {
+      "tarih": "2024-06-19"
+     },
+     {
+      "tarih": "2024-07-15"
+     },
+     {
+      "tarih": "2024-08-30"
+     },
+     {
+      "tarih": "2024-10-29"
+     },
+     {
+      "tarih": "2025-01-01"
+     },
+     {
+      "tarih": "2025-03-30"
+     },
+     {
+      "tarih": "2025-03-31"
+     },
+     {
+      "tarih": "2025-04-01"
+     },
+     {
+      "tarih": "2025-04-23"
+     },
+     {
+      "tarih": "2025-05-01"
+     },
+     {
+      "tarih": "2025-05-19"
+     },
+     {
+      "tarih": "2025-06-06"
+     },
+     {
+      "tarih": "2025-06-07"
+     },
+     {
+      "tarih": "2025-06-08"
+     },
+     {
+      "tarih": "2025-06-09"
+     },
+     {
+      "tarih": "2025-07-15"
+     },
+     {
+      "tarih": "2025-08-30"
+     },
+     {
+      "tarih": "2025-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "sonGun": "2024-10-30",
+    "ay": 3,
+    "toplamOran": 13.5,
+    "zam": 13500,
+    "erkenVar": true,
+    "erkenTarih": "2024-10-26",
+    "erkenOran": 9,
+    "erkenZam": 9000
+   }
+  },
+  {
+   "ad": "GİB Örnek 2, 24.10.2024 ödeme: %9",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 100000,
+    "vade": "2024-08-26",
+    "beyan": "2024-10-15",
+    "odeme": "2024-10-24",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2024-01-01"
+     },
+     {
+      "tarih": "2024-04-10"
+     },
+     {
+      "tarih": "2024-04-11"
+     },
+     {
+      "tarih": "2024-04-12"
+     },
+     {
+      "tarih": "2024-04-23"
+     },
+     {
+      "tarih": "2024-05-01"
+     },
+     {
+      "tarih": "2024-05-19"
+     },
+     {
+      "tarih": "2024-06-16"
+     },
+     {
+      "tarih": "2024-06-17"
+     },
+     {
+      "tarih": "2024-06-18"
+     },
+     {
+      "tarih": "2024-06-19"
+     },
+     {
+      "tarih": "2024-07-15"
+     },
+     {
+      "tarih": "2024-08-30"
+     },
+     {
+      "tarih": "2024-10-29"
+     },
+     {
+      "tarih": "2025-01-01"
+     },
+     {
+      "tarih": "2025-03-30"
+     },
+     {
+      "tarih": "2025-03-31"
+     },
+     {
+      "tarih": "2025-04-01"
+     },
+     {
+      "tarih": "2025-04-23"
+     },
+     {
+      "tarih": "2025-05-01"
+     },
+     {
+      "tarih": "2025-05-19"
+     },
+     {
+      "tarih": "2025-06-06"
+     },
+     {
+      "tarih": "2025-06-07"
+     },
+     {
+      "tarih": "2025-06-08"
+     },
+     {
+      "tarih": "2025-06-09"
+     },
+     {
+      "tarih": "2025-07-15"
+     },
+     {
+      "tarih": "2025-08-30"
+     },
+     {
+      "tarih": "2025-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "ay": 2,
+    "toplamOran": 9,
+    "zam": 9000
+   }
+  },
+  {
+   "ad": "İçerik örneği: vade 28.10.2025, beyan 20.01.2026 → son gün 04.02.2026, %4,5 + 3 × %3,7",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 100000,
+    "vade": "2025-10-28",
+    "beyan": "2026-01-20",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "sonGun": "2026-02-04",
+    "toplamOran": 15.6,
+    "zam": 15600,
+    "odenecek": 115600,
+    "tamAy": 3,
+    "kesirGun": 7,
+    "erkenOran": 11.9,
+    "erkenZam": 11900
+   }
+  },
+  {
+   "ad": "İçerik örneği, 27.01.2026 ödeme",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 100000,
+    "vade": "2025-10-28",
+    "beyan": "2026-01-20",
+    "odeme": "2026-01-27",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "ay": 3,
+    "toplamOran": 11.9,
+    "zam": 11900
+   }
+  },
+  {
+   "ad": "Ay sınırı: vade + tam 1 ay, kesir yok",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2026-01-28",
+    "beyan": "2026-02-20",
+    "odeme": "2026-02-28",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "ay": 1,
+    "kesirGun": 0,
+    "zam": 37,
+    "erkenVar": false
+   }
+  },
+  {
+   "ad": "Ay sınırı + 1 gün: 2. ay",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2026-01-28",
+    "beyan": "2026-02-20",
+    "odeme": "2026-03-01",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "ay": 2,
+    "zam": 74,
+    "erkenTarih": "2026-02-28"
+   }
+  },
+  {
+   "ad": "Son gün kaydırma: 21.03.2026 Cumartesi / Ramazan Bayramı → 23.03.2026",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2026-02-26",
+    "beyan": "2026-03-06",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "sonGunAsil": "2026-03-21",
+    "sonGun": "2026-03-23",
+    "ay": 1,
+    "kesirGun": 25
+   }
+  },
+  {
+   "ad": "Yuvarlama farkı son döneme: 333,33 × 4 dönem",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 333.33,
+    "vade": "2025-10-28",
+    "beyan": "2026-01-20",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "zam": 52
+   }
+  },
+  {
+   "ad": "12028 s. CK: vade 26.10.2026, ödeme 05.12.2026 — 2. dönem 27.11'de başlar (%3,7 + %3,2)",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 10000,
+    "vade": "2026-10-26",
+    "beyan": "2026-11-25",
+    "odeme": "2026-12-05",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "ay": 2,
+    "toplamOran": 6.9,
+    "zam": 690
+   }
+  },
+  {
+   "ad": "12028 s. CK öncesi: vade 25.10.2026 — 2. dönem 26.11'de başlar (2 × %3,7)",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 10000,
+    "vade": "2026-10-25",
+    "beyan": "2026-11-25",
+    "odeme": "2026-12-05",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "ay": 2,
+    "toplamOran": 7.4,
+    "zam": 740
+   }
+  },
+  {
+   "ad": "12028 s. CK: vade 20.10.2026, ödeme 10.12.2026 — 21.11 dönemi eski oranla",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 10000,
+    "vade": "2026-10-20",
+    "beyan": "2026-11-30",
+    "odeme": "2026-12-10",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamOran": 7.4,
+    "zam": 740
+   }
+  },
+  {
+   "ad": "12028 s. CK sonrası: vade 26.11.2026, ödeme 10.12.2026",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 10000,
+    "vade": "2026-11-26",
+    "beyan": "2026-12-01",
+    "odeme": "2026-12-10",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamOran": 3.2,
+    "zam": 320
+   }
+  },
+  {
+   "ad": "12028 s. CK: vade 25.11.2026, ödeme 30.12.2026 (%3,7 + %3,2)",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 10000,
+    "vade": "2026-11-25",
+    "beyan": "2026-12-20",
+    "odeme": "2026-12-30",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamOran": 6.9,
+    "zam": 690
+   }
+  },
+  {
+   "ad": "Tarihçeden okunur: 27.11.2026 satırı yokken aynı vaka 2 × %3,7",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 10000,
+    "vade": "2026-10-26",
+    "beyan": "2026-11-25",
+    "odeme": "2026-12-05",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "beklenen": {
+    "zam": 740
+   }
+  },
+  {
+   "ad": "Gecikme faizi: vade 28.04.2025, tahakkuk 10.02.2026 → 7 × %4,5 + 2 × %3,7",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "faiz",
+    "tutar": 100000,
+    "vade": "2025-04-28",
+    "beyan": "",
+    "odeme": "",
+    "bitis": "2026-02-10",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": []
+   },
+   "beklenen": {
+    "ay": 9,
+    "kesirGun": 13,
+    "toplamOran": 38.9,
+    "zam": 38900,
+    "odenecek": 138900
+   }
+  },
+  {
+   "ad": "Gecikme faizi 12028 s. CK: vade 26.09.2026, tahakkuk 26.12.2026 (%3,7 + %3,7 + %3,2)",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "faiz",
+    "tutar": 10000,
+    "vade": "2026-09-26",
+    "beyan": "",
+    "odeme": "",
+    "bitis": "2026-12-26",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": []
+   },
+   "beklenen": {
+    "ay": 3,
+    "toplamOran": 10.6,
+    "zam": 1060
+   }
+  },
+  {
+   "ad": "Gecikme faizi bir aydan kısa: faiz yok",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "faiz",
+    "tutar": 1000,
+    "vade": "2026-01-28",
+    "beyan": "",
+    "odeme": "",
+    "bitis": "2026-02-27",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": []
+   },
+   "beklenen": {
+    "ay": 0,
+    "zam": 0
+   }
+  },
+  {
+   "ad": "Hata: beyan vade gününde",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2026-01-28",
+    "beyan": "2026-01-28",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "hata": "Pişmanlık beyan tarihi normal vade tarihinden sonra olmalıdır; vadesinde ödenen vergiye pişmanlık zammı uygulanmaz."
+  },
+  {
+   "ad": "Hata: ödeme son günden sonra (tarih kodda eklenir)",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2025-10-28",
+    "beyan": "2026-01-20",
+    "odeme": "2026-02-05",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "hata": "Ödeme tarihi pişmanlık süresinin son gününden sonra olamaz. Bu sürede ödenmeyen vergi için pişmanlık hükümleri uygulanmaz; vergi ikmalen tarh edilir, gecikme faizi ve vergi ziyaı cezası (%50 oranında) uygulanır."
+  },
+  {
+   "ad": "Hata: ödeme beyandan önce",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2025-10-28",
+    "beyan": "2026-01-20",
+    "odeme": "2026-01-19",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "hata": "Ödeme tarihi pişmanlık beyan tarihinden önce olamaz."
+  },
+  {
+   "ad": "Hata: tarihçe öncesi vade",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 1000,
+    "vade": "2005-01-01",
+    "beyan": "2005-02-01",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2005-01-01"
+     },
+     {
+      "tarih": "2005-04-23"
+     },
+     {
+      "tarih": "2005-05-01"
+     },
+     {
+      "tarih": "2005-05-19"
+     },
+     {
+      "tarih": "2005-08-30"
+     },
+     {
+      "tarih": "2005-10-29"
+     },
+     {
+      "tarih": "2006-01-01"
+     },
+     {
+      "tarih": "2006-04-23"
+     },
+     {
+      "tarih": "2006-05-01"
+     },
+     {
+      "tarih": "2006-05-19"
+     },
+     {
+      "tarih": "2006-08-30"
+     },
+     {
+      "tarih": "2006-10-29"
+     }
+    ]
+   },
+   "hata": "Oran tablosu 19.11.2009 tarihinden başlıyor; daha eski vadeler için hesap yapılamaz."
+  },
+  {
+   "ad": "Hata: gecikme faizinde bitiş vadeden önce",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "faiz",
+    "tutar": 1000,
+    "vade": "2026-01-28",
+    "beyan": "",
+    "odeme": "",
+    "bitis": "2026-01-20",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": []
+   },
+   "hata": "Bitiş tarihi normal vade tarihinden sonra olmalıdır."
+  },
+  {
+   "ad": "Hata: sıfır tutar",
+   "param": {"pismanlik_odeme_suresi": 15},
+   "girdi": {
+    "mod": "pismanlik",
+    "tutar": 0,
+    "vade": "2026-01-28",
+    "beyan": "2026-02-20",
+    "odeme": "",
+    "bitis": "",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ]
+   },
+   "hata": "Vergi tutarını girin (0'dan büyük olmalı)."
+  }
+ ]
+}

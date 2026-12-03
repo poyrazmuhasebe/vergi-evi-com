@@ -1,0 +1,58 @@
+name: Hesaplama hatası
+description: Bir aracın sonucu mevzuata göre yanlış (resmî kaynak bağlantısı zorunludur)
+title: "[Hesaplama] "
+labels: ["hesaplama-hatasi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hesaplama hataları en önemli bildirimlerdir; teşekkürler. Değerlendirebilmemiz için **resmî kaynak** gerekir
+        (Resmî Gazete, mevzuat.gov.tr, GİB, SGK, TÜİK, TCMB ...). Haber/blog/başka hesaplama sitesi tek başına yeterli değildir.
+        Gerçek kişisel ya da şirket verisi kullanmayın; örnek tutarlarla yazın.
+  - type: input
+    id: arac
+    attributes:
+      label: Araç
+      description: Araç sayfasının yolu
+      placeholder: /araclar/kidem-tazminati-hesaplama
+    validations:
+      required: true
+  - type: textarea
+    id: girdiler
+    attributes:
+      label: Girdiler
+      description: Forma girdiğiniz tüm değerler (tarih, tutar, seçenekler, parametre dönemi).
+    validations:
+      required: true
+  - type: textarea
+    id: sonuc
+    attributes:
+      label: Aracın verdiği sonuç
+    validations:
+      required: true
+  - type: textarea
+    id: dogru
+    attributes:
+      label: Doğru sonuç ve hesabı
+      description: Doğru tutarı ve nasıl hesaplandığını adım adım yazın.
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Resmî kaynak
+      description: Bağlantı + belge adı + madde/fıkra numarası + yürürlük tarihi.
+      placeholder: |
+        https://www.mevzuat.gov.tr/...
+        4857 sayılı İş Kanunu md. ..., yürürlük: ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: onay
+    attributes:
+      label: Kontrol
+      options:
+        - label: Doğru parametre dönemini seçtim ve sonucu aynı girdilerle tekrar denedim.
+          required: true
+        - label: Bildirimde gerçek kişisel veri yok.
+          required: true

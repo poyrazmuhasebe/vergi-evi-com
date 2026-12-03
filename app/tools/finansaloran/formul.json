@@ -1,0 +1,2781 @@
+{
+ "bicim": 1,
+ "aciklama": "Finansal oran analizi (bilgilendirme). KİK: yılların parasal tutar ortalaması, YYİ düzeltmesi (DV ve TA − 17 maliyetleri, KVYK − 350 hakedişleri), cari oran ≥ param.fo_kik_cari_oran_min, özkaynak oranı ≥ param.fo_kik_ozkaynak_oran_min, KV banka borcu/özkaynak < param.fo_kik_kvbb_ozkaynak_max (birlikte, yuvarlamasız; YİİUY 35, MAİUY 33, HAİUY 35). İş hacmi: asgari tutarlar ve Yİ-ÜFE ile güncellenmiş ciro (YİİUY 37, MAİUY 35, HAİUY 37; endeksleri kod yiufe_tablosu'ndan verir). Tecil: likidite (DV − stok)/KVYK ya da (kasa + banka + KV alacak)/KV borç; SGK iki hane kesme ile param.fo_tecil_sgk_*, vergi dairesi eşikleri kullanıcı girdisi. Genel: likidite, kaldıraç, devir hızı, kârlılık oranları. Bölümler işlev olarak yazılır ve kayıt döner; seçilmeyen kipler boştur.",
+ "girdiler": [
+  {
+   "ad": "kip",
+   "tur": "secim",
+   "etiket": "Analiz türü",
+   "secenekler": [
+    "kik",
+    "tecil",
+    "genel"
+   ]
+  },
+  {
+   "ad": "donemler",
+   "tur": "liste",
+   "kaynak": "kod",
+   "aciklama": "Bilanço ve gelir tablosu satırları (formdan): KİK'te her satır bir yıl (son yıl önce), tecilde tek satır, genel oranlarda 1. satır dönem sonu, 2. satır (varsa) dönem başı. Boş zorunlu tutar −1, özkaynak/net kâr −1e18, dönem başı boş hücre boş.",
+   "sutunlar": [
+    {
+     "ad": "dv",
+     "tur": "sayi"
+    },
+    {
+     "ad": "stok",
+     "tur": "sayi"
+    },
+    {
+     "ad": "hazir",
+     "tur": "sayi"
+    },
+    {
+     "ad": "menkul",
+     "tur": "sayi"
+    },
+    {
+     "ad": "alacak",
+     "tur": "sayi"
+    },
+    {
+     "ad": "gaag",
+     "tur": "sayi"
+    },
+    {
+     "ad": "yyi_maliyet",
+     "tur": "sayi"
+    },
+    {
+     "ad": "ta",
+     "tur": "sayi"
+    },
+    {
+     "ad": "kvyk",
+     "tur": "sayi"
+    },
+    {
+     "ad": "yyi_hakedis",
+     "tur": "sayi"
+    },
+    {
+     "ad": "kvbb",
+     "tur": "sayi"
+    },
+    {
+     "ad": "uvyk",
+     "tur": "sayi"
+    },
+    {
+     "ad": "ok",
+     "tur": "sayi"
+    },
+    {
+     "ad": "satis",
+     "tur": "sayi"
+    },
+    {
+     "ad": "smm",
+     "tur": "sayi"
+    },
+    {
+     "ad": "faaliyet_gider",
+     "tur": "sayi"
+    },
+    {
+     "ad": "amortisman",
+     "tur": "sayi"
+    },
+    {
+     "ad": "net_kar",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "is_turu",
+   "tur": "secim",
+   "etiket": "İşin türü",
+   "secenekler": [
+    "yapim",
+    "mal",
+    "hizmet"
+   ]
+  },
+  {
+   "ad": "ihale_tarihi",
+   "tur": "tarih",
+   "etiket": "İhale (son başvuru) tarihi"
+  },
+  {
+   "ad": "usul",
+   "tur": "secim",
+   "etiket": "İhale usulü",
+   "secenekler": [
+    "acik",
+    "belli"
+   ]
+  },
+  {
+   "ad": "teklif",
+   "tur": "sayi",
+   "etiket": "Teklif bedeli"
+  },
+  {
+   "ad": "toplam_ciro",
+   "tur": "sayi",
+   "etiket": "Toplam ciro"
+  },
+  {
+   "ad": "is_ciro",
+   "tur": "sayi",
+   "etiket": "İşle ilgili ciro"
+  },
+  {
+   "ad": "asgari_toplam_idare",
+   "tur": "sayi",
+   "etiket": "İdarenin asgari toplam ciro tutarı"
+  },
+  {
+   "ad": "asgari_is_idare",
+   "tur": "sayi",
+   "etiket": "İdarenin asgari işle ilgili ciro tutarı"
+  },
+  {
+   "ad": "yaygin_yil",
+   "tur": "sayi",
+   "etiket": "Hizmet süresi (bir/iki/üç yıldan fazla: 1/2/3)",
+   "kaynak": "kod",
+   "aciklama": "Seçimden 0–3"
+  },
+  {
+   "ad": "yalniz_b",
+   "tur": "secim",
+   "etiket": "Yalnız yapım işleri cirosu istendi",
+   "secenekler": [
+    "evet",
+    "hayir"
+   ]
+  },
+  {
+   "ad": "defter",
+   "tur": "secim",
+   "etiket": "Defter türü",
+   "secenekler": [
+    "bilanco",
+    "isletme"
+   ]
+  },
+  {
+   "ad": "gib_red_ust",
+   "tur": "sayi",
+   "etiket": "Vergi dairesi: tecil yapılmayan oran üstü"
+  },
+  {
+   "ad": "gib_dusuk_ust",
+   "tur": "sayi",
+   "etiket": "Vergi dairesi: uzun süre alt sınırı"
+  },
+  {
+   "ad": "gib_orta_ay",
+   "tur": "sayi",
+   "etiket": "Vergi dairesi: orta kademe süre (ay)"
+  },
+  {
+   "ad": "gib_dusuk_ay",
+   "tur": "sayi",
+   "etiket": "Vergi dairesi: düşük oran süre (ay)"
+  },
+  {
+   "ad": "gun",
+   "tur": "sayi",
+   "etiket": "Yıl gün sayısı (360/365)",
+   "kaynak": "kod"
+  },
+  {
+   "ad": "ciro_yili",
+   "tur": "sayi",
+   "etiket": "Cironun elde edildiği yıl (0: güncelleme yok)",
+   "kaynak": "kod",
+   "aciklama": "Boşsa 0, geçersizse −1"
+  },
+  {
+   "ad": "is_guncelle",
+   "tur": "secim",
+   "etiket": "İşle ilgili ciro fatura tarihiyle güncellensin",
+   "secenekler": [
+    "evet",
+    "hayir"
+   ],
+   "kaynak": "kod",
+   "aciklama": "Fatura tarihi girildiyse evet"
+  },
+  {
+   "ad": "endeks_ilan",
+   "tur": "sayi",
+   "etiket": "Yİ-ÜFE: ilk ilan/davet ayından önceki ay",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler → yiufe_tablosu; ilan tarihi boşsa ihale tarihi; ay tabloda yoksa 0"
+  },
+  {
+   "ad": "endeks_ciro",
+   "tur": "sayi",
+   "etiket": "Yİ-ÜFE: gelir yılının Haziran ayı",
+   "kaynak": "parametre",
+   "aciklama": "yiufe_tablosu; ay tabloda yoksa ya da yıl girilmediyse 0"
+  },
+  {
+   "ad": "endeks_fatura",
+   "tur": "sayi",
+   "etiket": "Yİ-ÜFE: fatura ayından önceki ay",
+   "kaynak": "parametre",
+   "aciklama": "yiufe_tablosu; ay tabloda yoksa ya da fatura tarihi girilmediyse 0"
+  }
+ ],
+ "islevler": [
+  {
+   "ad": "kik_yeterlik",
+   "parametreler": [],
+   "aciklama": "KİK ekonomik ve mali yeterlik (bilanço kriterleri)",
+   "adimlar": [
+    {
+     "ad": "yil_sayisi",
+     "formul": "satır_sayısı(donemler)",
+     "aciklama": "Belgesi sunulan yıl sayısı"
+    },
+    {
+     "ad": "ort_dv",
+     "formul": "topla(donemler; \"dv\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: dönen varlıklar (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "ort_yyi_maliyet",
+     "formul": "topla(donemler; \"yyi_maliyet\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: YYİ maliyetleri (17) (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "ort_kvyk",
+     "formul": "topla(donemler; \"kvyk\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: KVYK (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "ort_yyi_hakedis",
+     "formul": "topla(donemler; \"yyi_hakedis\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: YYİ hakediş gelirleri (350) (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "ort_ta",
+     "formul": "topla(donemler; \"ta\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: aktif toplamı (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "ort_ok",
+     "formul": "topla(donemler; \"ok\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: özkaynak (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "ort_kvbb",
+     "formul": "topla(donemler; \"kvbb\") / yil_sayisi",
+     "aciklama": "Yılların parasal ortalaması: KV banka borçları (oranların değil tutarların ortalaması)"
+    },
+    {
+     "ad": "duz_dv",
+     "formul": "ort_dv - ort_yyi_maliyet",
+     "aciklama": "Düzeltilmiş dönen varlıklar (YYİ maliyetleri düşülür)"
+    },
+    {
+     "ad": "duz_kvyk",
+     "formul": "ort_kvyk - ort_yyi_hakedis",
+     "aciklama": "Düzeltilmiş KVYK (YYİ hakediş gelirleri düşülür)"
+    },
+    {
+     "ad": "duz_ta",
+     "formul": "ort_ta - ort_yyi_maliyet",
+     "aciklama": "Düzeltilmiş aktif toplamı"
+    },
+    {
+     "ad": "cari_oran",
+     "formul": "eğer(duz_kvyk > 0; duz_dv / duz_kvyk; boş())",
+     "aciklama": "Cari oran (KV borç yoksa boş)"
+    },
+    {
+     "ad": "cari_saglar",
+     "formul": "boş_mu(cari_oran) veya cari_oran >= param.fo_kik_cari_oran_min",
+     "aciklama": "Cari oran ≥ 0,75 (yuvarlama yapılmaz)"
+    },
+    {
+     "ad": "ozkaynak_orani",
+     "formul": "eğer(duz_ta > 0; ort_ok / duz_ta; boş())",
+     "aciklama": "Özkaynak oranı"
+    },
+    {
+     "ad": "ozkaynak_saglar",
+     "formul": "değil boş_mu(ozkaynak_orani) ve ozkaynak_orani >= param.fo_kik_ozkaynak_oran_min",
+     "aciklama": "Özkaynak oranı ≥ 0,15"
+    },
+    {
+     "ad": "kvbb_orani",
+     "formul": "eğer(ort_ok > 0; ort_kvbb / ort_ok; boş())",
+     "aciklama": "KV banka borçları / özkaynak (özkaynak ≤ 0 ise hesaplanamaz)"
+    },
+    {
+     "ad": "kvbb_saglar",
+     "formul": "değil boş_mu(kvbb_orani) ve kvbb_orani < param.fo_kik_kvbb_ozkaynak_max",
+     "aciklama": "KV banka borçları / özkaynak < 0,50 (eşitlik sağlamaz)"
+    },
+    {
+     "ad": "yeterli",
+     "formul": "cari_saglar ve ozkaynak_saglar ve kvbb_saglar",
+     "aciklama": "Üç kriter birlikte"
+    },
+    {
+     "ad": "bilanco_yili",
+     "formul": "yılı(ihale_tarihi) - eğer(ayı(ihale_tarihi) <= param.fo_kik_ilk_donem_ay; 2; 1)",
+     "aciklama": "Sunulacak bilançonun yılı (ilk dört ayda iki önceki yıl; RG 09.04.2026)"
+    }
+   ]
+  },
+  {
+   "ad": "is_hacmi_degerlendir",
+   "parametreler": [],
+   "aciklama": "KİK iş hacmi: Yİ-ÜFE ile güncellenmiş cirolar ve asgari tutarlar",
+   "adimlar": [
+    {
+     "ad": "is_hacmi_var",
+     "formul": "eğer(usul = \"acik\"; teklif > 0; asgari_toplam_idare > 0 ve asgari_is_idare > 0)",
+     "aciklama": "İş hacmi hesabı istendi mi"
+    },
+    {
+     "ad": "carpan",
+     "formul": "eğer(is_turu = \"hizmet\" ve usul = \"acik\"; tablo_tam(yaygin_yil; param.fo_kik_hizmet_carpan; 2; 1); 1)",
+     "aciklama": "Yıllara yaygın hizmette oran çarpanı (HAİUY 36/7)"
+    },
+    {
+     "ad": "asgari_toplam",
+     "formul": "eğer(usul = \"acik\"; kuruş(teklif * param.fo_kik_ciro_toplam_oran / 100 * carpan); asgari_toplam_idare)",
+     "aciklama": "Asgari toplam ciro"
+    },
+    {
+     "ad": "asgari_is",
+     "formul": "eğer(usul = \"acik\"; kuruş(teklif * param.fo_kik_ciro_is_oran / 100 * carpan); asgari_is_idare)",
+     "aciklama": "Asgari işle ilgili ciro"
+    },
+    {
+     "ad": "yalniz_b_uygula",
+     "formul": "yalniz_b = \"evet\" ve is_turu = \"yapim\" ve usul = \"acik\"",
+     "aciklama": "Yapımda yalnız yapım işleri cirosu istenmiş (YİİUY 36/5)"
+    },
+    {
+     "ad": "yarim_is_kati",
+     "formul": "0,5",
+     "aciklama": "Yalnız (b) belgesinde yapım cirosunun asgari tutarın yarısı (YİİUY 36/5)"
+    },
+    {
+     "ad": "b_toplam_asgari",
+     "formul": "kuruş(teklif * param.fo_kik_yalniz_b_toplam_oran / 100)",
+     "aciklama": "Yalnız (b) belgesinde toplam ciro alt sınırı"
+    },
+    {
+     "ad": "toplam_katsayi",
+     "formul": "eğer(ciro_yili > 0; endeks_ilan / endeks_ciro; 1)",
+     "aciklama": "Toplam ciro güncelleme katsayısı: ilk ilan/davet ayından önceki ayın Yİ-ÜFE'si / gelir yılının Haziran Yİ-ÜFE'si (YİİUY 37/a, MAİUY 35/a, HAİUY 37/a); gelir yılı girilmezse 1"
+    },
+    {
+     "ad": "is_katsayi",
+     "formul": "eğer(is_guncelle = \"evet\"; endeks_ilan / endeks_fatura; 1)",
+     "aciklama": "İşle ilgili ciro katsayısı: ilan ayından önceki ay / fatura ayından önceki ay Yİ-ÜFE (md. 37/b)"
+    },
+    {
+     "ad": "guncel_toplam_ciro",
+     "formul": "kuruş(toplam_ciro * toplam_katsayi)",
+     "aciklama": "Güncellenmiş toplam ciro"
+    },
+    {
+     "ad": "guncel_is_ciro",
+     "formul": "kuruş(is_ciro * is_katsayi)",
+     "aciklama": "Güncellenmiş işle ilgili ciro"
+    },
+    {
+     "ad": "toplam_saglar",
+     "formul": "guncel_toplam_ciro >= asgari_toplam",
+     "aciklama": "Toplam ciro yeterli mi"
+    },
+    {
+     "ad": "is_saglar",
+     "formul": "guncel_is_ciro >= asgari_is",
+     "aciklama": "İşle ilgili ciro yeterli mi"
+    },
+    {
+     "ad": "is_hacmi_yeterli",
+     "formul": "eğer(yalniz_b_uygula; is_saglar veya (guncel_is_ciro >= asgari_is * yarim_is_kati ve guncel_toplam_ciro >= b_toplam_asgari); toplam_saglar veya is_saglar)",
+     "aciklama": "İkisinden biri yeter; yalnız (b) belgesinde yarı + toplam ciro kuralı"
+    }
+   ]
+  },
+  {
+   "ad": "tecil_suresi",
+   "parametreler": [],
+   "aciklama": "6183 tecil likidite oranı ve azami süreler",
+   "adimlar": [
+    {
+     "ad": "pay",
+     "formul": "eğer(defter = \"bilanco\"; hücre(donemler; 1; \"dv\") - hücre(donemler; 1; \"stok\"); hücre(donemler; 1; \"hazir\") + hücre(donemler; 1; \"alacak\"))",
+     "aciklama": "Bilanço: dönen varlıklar − stoklar; işletme: kasa + banka + KV alacaklar"
+    },
+    {
+     "ad": "borc",
+     "formul": "hücre(donemler; 1; \"kvyk\")",
+     "aciklama": "Kısa vadeli yabancı kaynaklar / borçlar"
+    },
+    {
+     "ad": "likidite",
+     "formul": "pay / borc",
+     "aciklama": "Likidite oranı (ham)"
+    },
+    {
+     "ad": "likidite_kesik",
+     "formul": "aşağı(pay * 100 / borc + 0,0000001) / 100",
+     "aciklama": "Virgülden sonra iki hane, yuvarlamasız (SGK 2024/12 Genelge 17.2); 0,0000001 kayan nokta payı"
+    },
+    {
+     "ad": "sgk_ret",
+     "formul": "likidite_kesik >= param.fo_tecil_sgk_red_alt",
+     "aciklama": "SGK: oran 1,01 ve üzeri ise çok zor durum yok"
+    },
+    {
+     "ad": "sgk_ay",
+     "formul": "eğer(sgk_ret; 0; eğer(likidite_kesik <= param.fo_tecil_sgk_dusuk_ust; param.fo_tecil_sgk_dusuk_ay; param.fo_tecil_sgk_orta_ay))",
+     "aciklama": "SGK azami tecil süresi (ay)"
+    },
+    {
+     "ad": "gib_ret",
+     "formul": "likidite > gib_red_ust",
+     "aciklama": "Vergi dairesi: oran üst sınırı aşarsa tecil yapılmaz (kullanıcı eşiği)"
+    },
+    {
+     "ad": "gib_ay",
+     "formul": "eğer(gib_ret; 0; eğer(likidite <= gib_dusuk_ust; gib_dusuk_ay; gib_orta_ay))",
+     "aciklama": "Vergi dairesi azami tecil süresi (kullanıcı eşikleriyle)"
+    }
+   ]
+  },
+  {
+   "ad": "genel_oranlar",
+   "parametreler": [],
+   "aciklama": "Genel finansal oranlar",
+   "adimlar": [
+    {
+     "ad": "bas_var",
+     "formul": "satır_sayısı(donemler) >= 2",
+     "aciklama": "Dönem başı tutarları girildi mi"
+    },
+    {
+     "ad": "kvyk",
+     "formul": "hücre(donemler; 1; \"kvyk\")"
+    },
+    {
+     "ad": "ok",
+     "formul": "hücre(donemler; 1; \"ok\")"
+    },
+    {
+     "ad": "ta",
+     "formul": "hücre(donemler; 1; \"ta\")"
+    },
+    {
+     "ad": "satis",
+     "formul": "hücre(donemler; 1; \"satis\")"
+    },
+    {
+     "ad": "cari_oran",
+     "formul": "hücre(donemler; 1; \"dv\") / kvyk",
+     "aciklama": "Dönen varlıklar / KVYK"
+    },
+    {
+     "ad": "asit_test",
+     "formul": "(hücre(donemler; 1; \"dv\") - hücre(donemler; 1; \"stok\")) / kvyk",
+     "aciklama": "(Dönen varlıklar − stoklar) / KVYK"
+    },
+    {
+     "ad": "asit_test_gaag",
+     "formul": "(hücre(donemler; 1; \"dv\") - hücre(donemler; 1; \"stok\") - hücre(donemler; 1; \"gaag\")) / kvyk",
+     "aciklama": "Gelecek aylara ait giderler de düşülerek"
+    },
+    {
+     "ad": "nakit_orani",
+     "formul": "(hücre(donemler; 1; \"hazir\") + hücre(donemler; 1; \"menkul\")) / kvyk",
+     "aciklama": "(Hazır değerler + menkul kıymetler) / KVYK"
+    },
+    {
+     "ad": "borc_ozkaynak",
+     "formul": "eğer(ok > 0; (kvyk + hücre(donemler; 1; \"uvyk\")) / ok; boş())",
+     "aciklama": "Toplam yabancı kaynak / özkaynak"
+    },
+    {
+     "ad": "kaldirac",
+     "formul": "eğer(ta > 0; (kvyk + hücre(donemler; 1; \"uvyk\")) / ta * 100; boş())",
+     "aciklama": "Yabancı kaynak / aktif (%)"
+    },
+    {
+     "ad": "ozkaynak_aktif",
+     "formul": "eğer(ta > 0; ok / ta * 100; boş())",
+     "aciklama": "Özkaynak / aktif (%)"
+    },
+    {
+     "ad": "ort_stok",
+     "formul": "eğer(bas_var ve değil boş_mu(hücre(donemler; 2; \"stok\")); (hücre(donemler; 2; \"stok\") + hücre(donemler; 1; \"stok\")) / 2; hücre(donemler; 1; \"stok\"))",
+     "aciklama": "Ortalama stok (dönem başı yoksa dönem sonu)"
+    },
+    {
+     "ad": "ort_alacak",
+     "formul": "eğer(bas_var ve değil boş_mu(hücre(donemler; 2; \"alacak\")); (hücre(donemler; 2; \"alacak\") + hücre(donemler; 1; \"alacak\")) / 2; hücre(donemler; 1; \"alacak\"))",
+     "aciklama": "Ortalama ticari alacak"
+    },
+    {
+     "ad": "ort_ok",
+     "formul": "eğer(bas_var ve değil boş_mu(hücre(donemler; 2; \"ok\")); (hücre(donemler; 2; \"ok\") + hücre(donemler; 1; \"ok\")) / 2; hücre(donemler; 1; \"ok\"))",
+     "aciklama": "Ortalama özkaynak"
+    },
+    {
+     "ad": "ort_ta",
+     "formul": "eğer(bas_var ve değil boş_mu(hücre(donemler; 2; \"ta\")); (hücre(donemler; 2; \"ta\") + hücre(donemler; 1; \"ta\")) / 2; hücre(donemler; 1; \"ta\"))",
+     "aciklama": "Ortalama aktif"
+    },
+    {
+     "ad": "stok_devir_hizi",
+     "formul": "eğer(ort_stok > 0; hücre(donemler; 1; \"smm\") / ort_stok; boş())",
+     "aciklama": "Satışların maliyeti / ortalama stok"
+    },
+    {
+     "ad": "stok_devir_suresi",
+     "formul": "eğer(boş_mu(stok_devir_hizi) veya stok_devir_hizi = 0; boş(); gun / stok_devir_hizi)",
+     "aciklama": "Gün"
+    },
+    {
+     "ad": "alacak_devir_hizi",
+     "formul": "eğer(ort_alacak > 0; satis / ort_alacak; boş())",
+     "aciklama": "Net satışlar / ortalama ticari alacak"
+    },
+    {
+     "ad": "alacak_tahsil_suresi",
+     "formul": "eğer(boş_mu(alacak_devir_hizi) veya alacak_devir_hizi = 0; boş(); gun / alacak_devir_hizi)",
+     "aciklama": "Gün"
+    },
+    {
+     "ad": "brut_kar_marji",
+     "formul": "eğer(satis > 0; (satis - hücre(donemler; 1; \"smm\")) / satis * 100; boş())",
+     "aciklama": "(Net satışlar − SMM) / net satışlar (%)"
+    },
+    {
+     "ad": "faaliyet_kari",
+     "formul": "satis - hücre(donemler; 1; \"smm\") - hücre(donemler; 1; \"faaliyet_gider\")",
+     "aciklama": "Net satışlar − SMM − faaliyet giderleri"
+    },
+    {
+     "ad": "faaliyet_kar_marji",
+     "formul": "eğer(satis > 0; faaliyet_kari / satis * 100; boş())",
+     "aciklama": "%"
+    },
+    {
+     "ad": "favok",
+     "formul": "faaliyet_kari + hücre(donemler; 1; \"amortisman\")",
+     "aciklama": "Faaliyet kârı + amortisman ve itfa payları (mevzuatta tanımı yok)"
+    },
+    {
+     "ad": "favok_marji",
+     "formul": "eğer(satis > 0; favok / satis * 100; boş())",
+     "aciklama": "%"
+    },
+    {
+     "ad": "net_kar_marji",
+     "formul": "eğer(satis > 0; hücre(donemler; 1; \"net_kar\") / satis * 100; boş())",
+     "aciklama": "%"
+    },
+    {
+     "ad": "roe",
+     "formul": "eğer(ort_ok > 0; hücre(donemler; 1; \"net_kar\") / ort_ok * 100; boş())",
+     "aciklama": "Özkaynak kârlılığı (%)"
+    },
+    {
+     "ad": "roa",
+     "formul": "eğer(ort_ta > 0; hücre(donemler; 1; \"net_kar\") / ort_ta * 100; boş())",
+     "aciklama": "Aktif kârlılığı (%)"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "kip <> \"kik\" veya satır_sayısı(donemler) <= eğer(is_turu = \"yapim\"; param.fo_kik_ort_yil_yapim; param.fo_kik_ort_yil_mal_hizmet)",
+   "mesaj": "Mal ve hizmet alımında en çok iki, yapım işlerinde en çok üç yılın tutarları girilir.",
+   "alan": "k3_dv"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya hücre(donemler; en_küçük_satır(donemler; \"dv\"); \"dv\") > 0",
+   "mesaj": "Her yıl için dönen varlıkları girin (0'dan büyük).",
+   "alan": "k1_dv"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya hücre(donemler; en_küçük_satır(donemler; \"kvyk\"); \"kvyk\") > 0",
+   "mesaj": "Her yıl için kısa vadeli yabancı kaynakları girin (0'dan büyük).",
+   "alan": "k1_kvyk"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya hücre(donemler; en_küçük_satır(donemler; \"ta\"); \"ta\") > 0",
+   "mesaj": "Her yıl için aktif (pasif) toplamını girin (0'dan büyük).",
+   "alan": "k1_ta"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya hücre(donemler; en_küçük_satır(donemler; \"ok\"); \"ok\") > -1000000000000000",
+   "mesaj": "Her yıl için özkaynak tutarını girin (negatifse eksi işaretiyle).",
+   "alan": "k1_ok"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya (hücre(donemler; en_küçük_satır(donemler; \"yyi_maliyet\"); \"yyi_maliyet\") >= 0 ve hücre(donemler; en_küçük_satır(donemler; \"yyi_hakedis\"); \"yyi_hakedis\") >= 0 ve hücre(donemler; en_küçük_satır(donemler; \"kvbb\"); \"kvbb\") >= 0)",
+   "mesaj": "Yıllara yaygın inşaat tutarları ve kısa vadeli banka borçları 0 veya daha büyük olmalı.",
+   "alan": "k1_kvbb"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya (teklif >= 0 ve toplam_ciro >= 0 ve is_ciro >= 0 ve asgari_toplam_idare >= 0 ve asgari_is_idare >= 0)",
+   "mesaj": "İş hacmi tutarları 0 veya daha büyük olmalı.",
+   "alan": "teklif"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya ciro_yili = 0 veya (ciro_yili >= 1990 ve endeks_ciro > 0 ve endeks_ilan > 0)",
+   "mesaj": "Toplam ciro güncellemesi için gelir yılını girin (ör. 2025); Yİ-ÜFE tablosunda o yılın Haziran endeksi ve ilan ayından önceki ayın endeksi bulunmalı.",
+   "alan": "ciro_yili"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya is_guncelle = \"hayir\" veya (endeks_fatura > 0 ve endeks_ilan > 0)",
+   "mesaj": "İşle ilgili ciro güncellemesi için Yİ-ÜFE tablosunda fatura ayından ve ilan ayından önceki ayın endeksi bulunmalı.",
+   "alan": "fatura_tarihi"
+  },
+  {
+   "kosul": "kip <> \"tecil\" veya defter = \"isletme\" veya hücre(donemler; 1; \"dv\") > 0",
+   "mesaj": "Dönen varlıkları girin (0'dan büyük).",
+   "alan": "dv"
+  },
+  {
+   "kosul": "kip <> \"tecil\" veya defter = \"isletme\" veya (hücre(donemler; 1; \"stok\") >= 0 ve hücre(donemler; 1; \"stok\") <= hücre(donemler; 1; \"dv\"))",
+   "mesaj": "Stoklar 0 ile dönen varlıklar toplamı arasında olmalı.",
+   "alan": "stok"
+  },
+  {
+   "kosul": "kip <> \"tecil\" veya defter = \"bilanco\" veya (hücre(donemler; 1; \"hazir\") >= 0 ve hücre(donemler; 1; \"alacak\") >= 0)",
+   "mesaj": "Kasa, banka ve alacak tutarları 0 veya daha büyük olmalı.",
+   "alan": "hazir"
+  },
+  {
+   "kosul": "kip <> \"tecil\" veya hücre(donemler; 1; \"kvyk\") > 0",
+   "mesaj": "Kısa vadeli borçları girin; kısa vadeli borç olmadan likidite oranı hesaplanamaz.",
+   "alan": "kvyk"
+  },
+  {
+   "kosul": "kip <> \"tecil\" veya (gib_dusuk_ust > 0 ve gib_dusuk_ust < gib_red_ust ve gib_red_ust <= 10 ve gib_orta_ay >= 1 ve gib_orta_ay <= 120 ve gib_dusuk_ay >= 1 ve gib_dusuk_ay <= 120)",
+   "mesaj": "Vergi dairesi eşiklerini kontrol edin: alt sınır üst sınırdan küçük, süreler 1 ile 120 ay arasında olmalı.",
+   "alan": "gib_red_ust"
+  },
+  {
+   "kosul": "kip <> \"genel\" veya hücre(donemler; 1; \"dv\") > 0",
+   "mesaj": "Dönen varlıkları girin (0'dan büyük).",
+   "alan": "dv"
+  },
+  {
+   "kosul": "kip <> \"genel\" veya hücre(donemler; 1; \"kvyk\") > 0",
+   "mesaj": "Kısa vadeli yabancı kaynakları girin (0'dan büyük).",
+   "alan": "kvyk"
+  },
+  {
+   "kosul": "kip <> \"genel\" veya (hücre(donemler; 1; \"stok\") >= 0 ve hücre(donemler; 1; \"hazir\") >= 0 ve hücre(donemler; 1; \"menkul\") >= 0 ve hücre(donemler; 1; \"alacak\") >= 0 ve hücre(donemler; 1; \"gaag\") >= 0 ve hücre(donemler; 1; \"ta\") >= 0 ve hücre(donemler; 1; \"uvyk\") >= 0 ve hücre(donemler; 1; \"satis\") >= 0 ve hücre(donemler; 1; \"smm\") >= 0 ve hücre(donemler; 1; \"faaliyet_gider\") >= 0 ve hücre(donemler; 1; \"amortisman\") >= 0)",
+   "mesaj": "Tutarlar 0 veya daha büyük olmalı; yalnız özkaynak ve net kâr negatif olabilir.",
+   "alan": "stok"
+  },
+  {
+   "kosul": "kip <> \"genel\" veya (hücre(donemler; 1; \"ok\") > -1000000000000000 ve hücre(donemler; 1; \"net_kar\") > -1000000000000000)",
+   "mesaj": "Özkaynak ve dönem net kârını sayı olarak girin (negatifse eksi işaretiyle).",
+   "alan": "ok"
+  },
+  {
+   "kosul": "kip <> \"genel\" veya satır_sayısı(donemler) < 2 veya ((boş_mu(hücre(donemler; 2; \"stok\")) veya hücre(donemler; 2; \"stok\") >= 0) ve (boş_mu(hücre(donemler; 2; \"alacak\")) veya hücre(donemler; 2; \"alacak\") >= 0) ve (boş_mu(hücre(donemler; 2; \"ta\")) veya hücre(donemler; 2; \"ta\") >= 0) ve (boş_mu(hücre(donemler; 2; \"ok\")) veya hücre(donemler; 2; \"ok\") > -1000000000000000))",
+   "mesaj": "Dönem başı tutarları 0 veya daha büyük olmalı; özkaynak negatif olabilir.",
+   "alan": "stok_bas"
+  },
+  {
+   "kosul": "kip <> \"kik\" veya (kik.duz_dv >= 0 ve kik.duz_ta > 0)",
+   "sonra": "kik",
+   "mesaj": "Yıllara yaygın inşaat maliyetleri dönen varlıklardan ve aktif toplamından büyük olamaz.",
+   "alan": "k1_yyi_maliyet"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "kik",
+   "formul": "eğer(kip = \"kik\"; kik_yeterlik(); boş())",
+   "aciklama": "KİK yeterlik sonucu (kayıt)"
+  },
+  {
+   "ad": "is_hacmi",
+   "formul": "eğer(kip = \"kik\"; is_hacmi_degerlendir(); boş())",
+   "aciklama": "KİK iş hacmi sonucu (kayıt)"
+  },
+  {
+   "ad": "tecil",
+   "formul": "eğer(kip = \"tecil\"; tecil_suresi(); boş())",
+   "aciklama": "Tecil likiditesi sonucu (kayıt)"
+  },
+  {
+   "ad": "genel",
+   "formul": "eğer(kip = \"genel\"; genel_oranlar(); boş())",
+   "aciklama": "Genel oranlar (kayıt)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "kik",
+   "etiket": "KİK yeterlik"
+  },
+  {
+   "ad": "is_hacmi",
+   "etiket": "KİK iş hacmi"
+  },
+  {
+   "ad": "tecil",
+   "etiket": "Tecil likiditesi"
+  },
+  {
+   "ad": "genel",
+   "etiket": "Genel oranlar"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Ö1 KİK yapım, YYİ düzeltmeli",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10000000,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 2000000,
+      "ta": 20000000,
+      "kvyk": 9000000,
+      "yyi_hakedis": 1500000,
+      "kvbb": 1800000,
+      "uvyk": 0,
+      "ok": 4000000,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "duz_dv": 8000000,
+     "duz_kvyk": 7500000,
+     "ozkaynak_orani": 0.2222222222222222,
+     "kvbb_orani": 0.45,
+     "cari_saglar": true,
+     "ozkaynak_saglar": true,
+     "kvbb_saglar": true,
+     "yeterli": true,
+     "bilanco_yili": 2026
+    }
+   }
+  },
+  {
+   "ad": "Ö2 KİK mal, iki yıl parasal ortalama",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "mal",
+    "ihale_tarihi": "2027-09-15",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 5000000,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 12000000,
+      "kvyk": 7000000,
+      "yyi_hakedis": 0,
+      "kvbb": 1000000,
+      "uvyk": 0,
+      "ok": 2400000,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     },
+     {
+      "dv": 6000000,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 11000000,
+      "kvyk": 6000000,
+      "yyi_hakedis": 0,
+      "kvbb": 900000,
+      "uvyk": 0,
+      "ok": 2200000,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "ort_dv": 5500000,
+     "ort_kvyk": 6500000,
+     "cari_oran": 0.8461538461538461,
+     "ozkaynak_orani": 0.2,
+     "kvbb_orani": 0.41304347826086957,
+     "yeterli": true
+    }
+   }
+  },
+  {
+   "ad": "Ö3a KVBB/ÖK tam 0,50 sağlamaz",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 2000000,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 5000000,
+      "kvyk": 1000000,
+      "yyi_hakedis": 0,
+      "kvbb": 1000000,
+      "uvyk": 0,
+      "ok": 2000000,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "kvbb_orani": 0.5,
+     "kvbb_saglar": false,
+     "yeterli": false
+    }
+   }
+  },
+  {
+   "ad": "Ö3b cari 0,7499 sağlamaz",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 7499,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 50000,
+      "kvyk": 10000,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 20000,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "cari_saglar": false
+    }
+   }
+  },
+  {
+   "ad": "Ö3c ihale 20.03.2027 → 2025 bilançosu",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-03-20",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "bilanco_yili": 2025
+    }
+   }
+  },
+  {
+   "ad": "Ö3e ihale 05.05.2027 → 2026 bilançosu",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-05-05",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "bilanco_yili": 2026
+    }
+   }
+  },
+  {
+   "ad": "Ö3f negatif özkaynak",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": -500000,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "kik": {
+     "ozkaynak_saglar": false,
+     "kvbb_orani": null,
+     "kvbb_saglar": false,
+     "yeterli": false
+    }
+   }
+  },
+  {
+   "ad": "Ö4 iş hacmi, yapım açık ihale",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 40000000,
+    "toplam_ciro": 9000000,
+    "is_ciro": 6500000,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "is_hacmi": {
+     "asgari_toplam": 10000000,
+     "asgari_is": 6000000,
+     "toplam_saglar": false,
+     "is_saglar": true,
+     "is_hacmi_yeterli": true
+    }
+   }
+  },
+  {
+   "ad": "Ö4 yalnız (b) belgesi: yetersiz",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 40000000,
+    "toplam_ciro": 9000000,
+    "is_ciro": 3500000,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "evet",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "is_hacmi": {
+     "b_toplam_asgari": 16000000,
+     "is_hacmi_yeterli": false
+    }
+   }
+  },
+  {
+   "ad": "Hizmet, üç yıldan uzun iş: %25 × 2/5 = %10",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "hizmet",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 1000000,
+    "toplam_ciro": 100000,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 3,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "is_hacmi": {
+     "asgari_toplam": 100000,
+     "asgari_is": 60000,
+     "is_hacmi_yeterli": true
+    }
+   }
+  },
+  {
+   "ad": "M37: 2025 cirosu, ilan Kasım 2026 (katsayı 5998,51/4334,94)",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 40000000,
+    "toplam_ciro": 8000000,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 2025,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 4334.94,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "is_hacmi": {
+     "toplam_katsayi": 1.3837584833930805,
+     "guncel_toplam_ciro": 11070067.87,
+     "toplam_saglar": true,
+     "is_hacmi_yeterli": true
+    }
+   }
+  },
+  {
+   "ad": "M37: işle ilgili ciro fatura ayına göre",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 40000000,
+    "toplam_ciro": 0,
+    "is_ciro": 5000000,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "evet",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 4747.63,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "is_hacmi": {
+     "guncel_is_ciro": 6317373.09,
+     "is_saglar": true
+    }
+   }
+  },
+  {
+   "ad": "Hata: Yİ-ÜFE endeksi yok",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 2025,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 0,
+    "endeks_ciro": 4334.94,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 10,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "hata": "Toplam ciro güncellemesi için gelir yılını girin (ör. 2025); Yİ-ÜFE tablosunda o yılın Haziran endeksi ve ilan ayından önceki ayın endeksi bulunmalı."
+  },
+  {
+   "ad": "Ö7 tecil bilanço 0,75",
+   "girdi": {
+    "kip": "tecil",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 3000000,
+      "stok": 1200000,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 0,
+      "kvyk": 2400000,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 0,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "tecil": {
+     "likidite": 0.75,
+     "likidite_kesik": 0.75,
+     "sgk_ay": 36,
+     "gib_ay": 18
+    }
+   }
+  },
+  {
+   "ad": "Ö8 tecil işletme 0,4761 → 0,47",
+   "girdi": {
+    "kip": "tecil",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "isletme",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": -1,
+      "stok": 0,
+      "hazir": 200000,
+      "menkul": 0,
+      "alacak": 300000,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 0,
+      "kvyk": 1050000,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 0,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "tecil": {
+     "likidite_kesik": 0.47,
+     "sgk_ay": 72,
+     "gib_ay": 36
+    }
+   }
+  },
+  {
+   "ad": "Ö9a SGK 1,0095 → 1,00 (36 ay); GİB ret",
+   "girdi": {
+    "kip": "tecil",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 10095,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 0,
+      "kvyk": 10000,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 0,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "tecil": {
+     "likidite_kesik": 1,
+     "sgk_ret": false,
+     "sgk_ay": 36,
+     "gib_ret": true,
+     "gib_ay": 0
+    }
+   }
+  },
+  {
+   "ad": "Ö9b 0,5099 → 0,50 (72 ay)",
+   "girdi": {
+    "kip": "tecil",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 5099,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 0,
+      "kvyk": 10000,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 0,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "tecil": {
+     "likidite_kesik": 0.5,
+     "sgk_ay": 72
+    }
+   }
+  },
+  {
+   "ad": "Ö9c 1,01 → ret",
+   "girdi": {
+    "kip": "tecil",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 101,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 0,
+      "kvyk": 100,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 0,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "tecil": {
+     "likidite_kesik": 1.01,
+     "sgk_ret": true,
+     "sgk_ay": 0
+    }
+   }
+  },
+  {
+   "ad": "Ö10 genel oranlar",
+   "girdi": {
+    "kip": "genel",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 2550000,
+      "stok": 900000,
+      "hazir": 500000,
+      "menkul": 100000,
+      "alacak": 1000000,
+      "gaag": 50000,
+      "yyi_maliyet": 0,
+      "ta": 5000000,
+      "kvyk": 1500000,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 1000000,
+      "ok": 2500000,
+      "satis": 6000000,
+      "smm": 4200000,
+      "faaliyet_gider": 900000,
+      "amortisman": 300000,
+      "net_kar": 525000
+     },
+     {
+      "dv": null,
+      "stok": 700000,
+      "hazir": null,
+      "menkul": null,
+      "alacak": 800000,
+      "gaag": null,
+      "yyi_maliyet": null,
+      "ta": null,
+      "kvyk": null,
+      "yyi_hakedis": null,
+      "kvbb": null,
+      "uvyk": null,
+      "ok": 2100000,
+      "satis": null,
+      "smm": null,
+      "faaliyet_gider": null,
+      "amortisman": null,
+      "net_kar": null
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "beklenen": {
+    "genel": {
+     "cari_oran": 1.7,
+     "asit_test": 1.1,
+     "nakit_orani": 0.4,
+     "borc_ozkaynak": 1,
+     "kaldirac": 50,
+     "stok_devir_hizi": 5.25,
+     "alacak_devir_hizi": 6.666666666666667,
+     "brut_kar_marji": 30,
+     "favok": 1200000,
+     "favok_marji": 20,
+     "net_kar_marji": 8.75,
+     "roa": 10.5
+    }
+   }
+  },
+  {
+   "ad": "Hata: mal alımında üç yıl",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "mal",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 1,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 1,
+      "kvyk": 1,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 1,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     },
+     {
+      "dv": 1,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 1,
+      "kvyk": 1,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 1,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     },
+     {
+      "dv": 1,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 1,
+      "kvyk": 1,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 1,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "hata": "Mal ve hizmet alımında en çok iki, yapım işlerinde en çok üç yılın tutarları girilir."
+  },
+  {
+   "ad": "Hata: tecil KV borç yok",
+   "girdi": {
+    "kip": "tecil",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 100,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 0,
+      "ta": 0,
+      "kvyk": -1,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 0,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "hata": "Kısa vadeli borçları girin; kısa vadeli borç olmadan likidite oranı hesaplanamaz."
+  },
+  {
+   "ad": "Hata: YYİ maliyeti dönen varlıklardan büyük",
+   "girdi": {
+    "kip": "kik",
+    "is_turu": "yapim",
+    "ihale_tarihi": "2027-06-10",
+    "usul": "acik",
+    "teklif": 0,
+    "toplam_ciro": 0,
+    "is_ciro": 0,
+    "asgari_toplam_idare": 0,
+    "asgari_is_idare": 0,
+    "yaygin_yil": 0,
+    "yalniz_b": "hayir",
+    "defter": "bilanco",
+    "ciro_yili": 0,
+    "is_guncelle": "hayir",
+    "endeks_ilan": 5998.51,
+    "endeks_ciro": 0,
+    "endeks_fatura": 0,
+    "gib_red_ust": 1,
+    "gib_dusuk_ust": 0.5,
+    "gib_orta_ay": 18,
+    "gib_dusuk_ay": 36,
+    "gun": 365,
+    "donemler": [
+     {
+      "dv": 100,
+      "stok": 0,
+      "hazir": 0,
+      "menkul": 0,
+      "alacak": 0,
+      "gaag": 0,
+      "yyi_maliyet": 200,
+      "ta": 1000,
+      "kvyk": 10,
+      "yyi_hakedis": 0,
+      "kvbb": 0,
+      "uvyk": 0,
+      "ok": 5,
+      "satis": 0,
+      "smm": 0,
+      "faaliyet_gider": 0,
+      "amortisman": 0,
+      "net_kar": 0
+     }
+    ]
+   },
+   "param": {
+    "fo_kik_cari_oran_min": 0.75,
+    "fo_kik_ozkaynak_oran_min": 0.15,
+    "fo_kik_kvbb_ozkaynak_max": 0.5,
+    "fo_kik_ort_yil_yapim": 3,
+    "fo_kik_ort_yil_mal_hizmet": 2,
+    "fo_kik_ilk_donem_ay": 4,
+    "fo_kik_ciro_toplam_oran": 25,
+    "fo_kik_ciro_is_oran": 15,
+    "fo_kik_yalniz_b_toplam_oran": 40,
+    "fo_kik_hizmet_carpan": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      2,
+      0.6
+     ],
+     [
+      3,
+      0.4
+     ]
+    ],
+    "fo_tecil_sgk_red_alt": 1.01,
+    "fo_tecil_sgk_dusuk_ust": 0.5,
+    "fo_tecil_sgk_orta_ay": 36,
+    "fo_tecil_sgk_dusuk_ay": 72
+   },
+   "hata": "Yıllara yaygın inşaat maliyetleri dönen varlıklardan ve aktif toplamından büyük olamaz."
+  }
+ ]
+}

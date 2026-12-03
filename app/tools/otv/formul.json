@@ -1,0 +1,3752 @@
+{
+    "bicim": 1,
+    "aciklama": "ÖTV (4760 s.K. (II) sayılı liste): 87.03 binek otomobil (10115 s. CB Kararı dilimleri; asgari maktu ÖTV md. 12/1, 7590 s.K. md. 14) ve 87.11 motosiklet. Sınıf (motor hacmi / motor gücü → hibrit kW istisnası) ve matrah dilimi tarife listesinden seçilir; vergisiz fiyattan (ileri) ya da anahtar teslim fiyattan (ters: dilim dilim denklem çözümü, asgari ÖTV kolu, sıçrama aralığı) hesaplanır. KDV matrahına ÖTV dahildir. Oranlar Yıllık Parametreler → otv_tarife ve otv_tarife_motosiklet (kod doğrulayıp satırlara açar), asgari tutar hesap tarihine göre otv_asgari_maktu + otv_asgari_maktu_tarihcesi (kod seçer), KDV kdv_genel. Değişken metinli hatalar (şarj edilebilir hibrit boşlukları, sıçrama aralığı) ve fiyat hataları hata_kodu ile bildirilir; metni aracın kodu kurar.",
+    "girdiler": [
+        {
+            "ad": "arac",
+            "tur": "secim",
+            "secenekler": [
+                "otomobil",
+                "motosiklet"
+            ],
+            "etiket": "Araç (otomobil 87.03 / motosiklet 87.11)"
+        },
+        {
+            "ad": "yon",
+            "tur": "secim",
+            "secenekler": [
+                "ileri",
+                "geri"
+            ],
+            "etiket": "Hesap yönü (ileri: vergisiz fiyattan, geri: anahtar teslim fiyattan)"
+        },
+        {
+            "ad": "tip",
+            "tur": "secim",
+            "secenekler": [
+                "icten",
+                "hibrit",
+                "phev",
+                "ev"
+            ],
+            "etiket": "Otomobil türü"
+        },
+        {
+            "ad": "mtip",
+            "tur": "secim",
+            "secenekler": [
+                "icten",
+                "ev",
+                "pedal"
+            ],
+            "etiket": "Motosiklet türü"
+        },
+        {
+            "ad": "cc",
+            "tur": "sayi",
+            "etiket": "Motor silindir hacmi (cm³; girilmediyse 0)"
+        },
+        {
+            "ad": "kw",
+            "tur": "sayi",
+            "etiket": "Elektrik motor gücü (kW; girilmediyse 0)"
+        },
+        {
+            "ad": "fiyat",
+            "tur": "sayi",
+            "etiket": "Fiyat (ileri: vergisiz fiyat, geri: anahtar teslim fiyat)"
+        },
+        {
+            "ad": "kdv_orani",
+            "tur": "sayi",
+            "kaynak": "parametre",
+            "etiket": "KDV oranı (%)",
+            "aciklama": "Yıllık Parametreler → kdv_genel (bozuksa %20)."
+        },
+        {
+            "ad": "asgari_maktu",
+            "tur": "sayi",
+            "kaynak": "parametre",
+            "etiket": "Asgari maktu ÖTV (TL)",
+            "aciklama": "Yıllık Parametreler → otv_asgari_maktu ve tarih bağımlı otv_asgari_maktu_tarihcesi: kod, hesap tarihinde (seçili dönem / bugün) yürürlükteki tutarı seçip verir (2026: 100.000, 01.01.2027'den 127.800 TL). Yeni yıl tutarı için tarihçeye satır ekleyin."
+        },
+        {
+            "ad": "tarife",
+            "tur": "liste",
+            "kaynak": "parametre",
+            "etiket": "ÖTV tarifesi (87.03 ve 87.11)",
+            "aciklama": "Yıllık Parametreler → otv_tarife ve otv_tarife_motosiklet JSON'ları; kod doğrular (bozuksa varsayılan tarife) ve her matrah dilimini bir satıra açar. Oranı ya da sınırı değiştirmek için bu parametreleri düzenleyin.",
+            "sutunlar": [
+                {
+                    "ad": "grup",
+                    "tur": "metin"
+                },
+                {
+                    "ad": "sinif",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "sinif_alt",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "sinif_ust",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "hibrit",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "hibrit_kw",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "hibrit_cc",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "matrah_ust",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "eğer(arac = \"motosiklet\"; mtip = \"icten\" veya mtip = \"ev\" veya mtip = \"pedal\"; tip = \"icten\" veya tip = \"hibrit\" veya tip = \"phev\" veya tip = \"ev\")",
+            "mesaj": "Araç türünü seçin."
+        },
+        {
+            "kosul": "arac = \"motosiklet\" veya tip = \"ev\" veya (cc >= 50 ve cc <= 10000) veya değil (cc > 0 ve cc < 50)",
+            "mesaj": "Motor silindir hacmini litre değil cm³ olarak girin (ör. 1,6 litre yerine 1.598).",
+            "alan": "cc"
+        },
+        {
+            "kosul": "arac = \"motosiklet\" veya tip = \"ev\" veya (cc >= 50 ve cc <= 10000)",
+            "mesaj": "Motor silindir hacmini cm³ olarak girin (50–10.000).",
+            "alan": "cc"
+        },
+        {
+            "kosul": "arac = \"motosiklet\" veya tip = \"icten\" veya (kw >= 0,01 ve kw <= 2000)",
+            "mesaj": "Elektrik motor gücünü kW olarak girin (0'dan büyük, en fazla 2.000).",
+            "alan": "kw"
+        },
+        {
+            "kosul": "arac = \"otomobil\" veya mtip <> \"icten\" veya (cc >= 20 ve cc <= 3000) veya değil (cc > 0 ve cc < 20)",
+            "mesaj": "Motosikletin silindir hacmini litre değil cm³ olarak girin (ör. 1,2 litre yerine 1.200).",
+            "alan": "cc"
+        },
+        {
+            "kosul": "arac = \"otomobil\" veya mtip <> \"icten\" veya (cc >= 20 ve cc <= 3000)",
+            "mesaj": "Motosikletin silindir hacmini cm³ olarak girin (20–3.000).",
+            "alan": "cc"
+        },
+        {
+            "kosul": "arac = \"otomobil\" veya mtip <> \"ev\" veya (kw >= 0,01 ve kw <= 500)",
+            "mesaj": "Elektrikli motosikletin motor gücünü kW olarak girin (0'dan büyük, en fazla 500).",
+            "alan": "kw"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "hedef_grup",
+            "formul": "eğer(arac = \"motosiklet\"; eğer(mtip = \"pedal\"; \"moto_pedal\"; eğer(mtip = \"ev\"; \"moto_ev\"; \"moto_icten\")); eğer(tip = \"ev\"; \"ev\"; eğer(tip = \"phev\"; \"phev\"; \"icten\")))",
+            "aciklama": "Tarife bölümü: benzinli/dizel ve hibrit otomobil \"icten\" (hibrit kW istisnası ayrıca), şarj edilebilir hibrit \"phev\", elektrikli \"ev\"; motosiklette 87.11 satırları"
+        },
+        {
+            "ad": "olcu",
+            "formul": "eğer(hedef_grup = \"ev\" veya hedef_grup = \"moto_ev\"; kw; cc)",
+            "aciklama": "Sınıfı belirleyen ölçü: elektriklide motor gücü (kW), diğerlerinde silindir hacmi (cm³)"
+        },
+        {
+            "ad": "sinif_arama",
+            "aciklama": "Bölümün ilk uyan sınıfı (ölçü sınıf üst sınırını aşmıyor ya da üst sınır yok; sınırlar dahil)",
+            "plan": {
+                "satir": "satır_sayısı(tarife)",
+                "dur": "uygun",
+                "adimlar": [
+                    {
+                        "ad": "satir_grubu",
+                        "formul": "hücre(tarife; satır(); \"grup\")"
+                    },
+                    {
+                        "ad": "satir_sinif_ust",
+                        "formul": "hücre(tarife; satır(); \"sinif_ust\")"
+                    },
+                    {
+                        "ad": "uygun",
+                        "formul": "satir_grubu = hedef_grup ve hücre(tarife; satır(); \"hibrit\") = 0 ve (boş_mu(satir_sinif_ust) veya olcu <= satir_sinif_ust)"
+                    },
+                    {
+                        "ad": "son_phev_ust",
+                        "formul": "eğer(satir_grubu = \"phev\"; satir_sinif_ust; önceki(son_phev_ust; 0))",
+                        "aciklama": "Şarj edilebilir hibritte tarifedeki en son motor hacmi sınırı (boşluk uyarısı için)"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "sinif_satiri",
+            "formul": "eğer(son(sinif_arama; \"uygun\"; yanlış); satır_sayısı(sinif_arama); 0)",
+            "aciklama": "Seçilen sınıfın tarifedeki ilk satırı (0 = tarifede satır yok)"
+        },
+        {
+            "ad": "bosluk_cc",
+            "formul": "sinif_satiri = 0",
+            "aciklama": "Şarj edilebilir hibritte son motor hacmi sınırının üstü: Kararda satır yok, hesap yapılmaz"
+        },
+        {
+            "ad": "hibrit_istisnasi",
+            "formul": "hedef_grup = \"icten\" ve tip = \"hibrit\" ve değil bosluk_cc ve değil boş_mu(hücre(tarife; sinif_satiri; \"hibrit_kw\")) ve kw > hücre(tarife; sinif_satiri; \"hibrit_kw\") ve cc <= hücre(tarife; sinif_satiri; \"hibrit_cc\")",
+            "aciklama": "Hibritte elektrik motor gücü sınıfın kW eşiğini geçiyor ve motor hacmi istisna sınırını geçmiyorsa istisna dilimleri (ör. 1600–2000 cm³, 50 kW, 1800 cm³)"
+        },
+        {
+            "ad": "secilen_sinif",
+            "formul": "eğer(bosluk_cc; 0; hücre(tarife; sinif_satiri; \"sinif\"))"
+        },
+        {
+            "ad": "dilim_secimi",
+            "aciklama": "Seçilen sınıfın (istisna dahil) matrah dilimleri; tarifede ardışık satırlardır",
+            "plan": {
+                "satir": "satır_sayısı(tarife)",
+                "adimlar": [
+                    {
+                        "ad": "dilimde",
+                        "formul": "değil bosluk_cc ve hücre(tarife; satır(); \"grup\") = hedef_grup ve hücre(tarife; satır(); \"sinif\") = secilen_sinif ve hücre(tarife; satır(); \"hibrit\") = eğer(hibrit_istisnasi; 1; 0)"
+                    },
+                    {
+                        "ad": "dilim_sayaci",
+                        "formul": "eğer(dilimde; 1; 0)"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "ilk_dilim",
+            "formul": "ilk_satır(dilim_secimi; \"dilimde\")",
+            "aciklama": "Seçilen dilimlerin tarifedeki ilk satırı"
+        },
+        {
+            "ad": "dilim_sayisi",
+            "formul": "topla(dilim_secimi; \"dilim_sayaci\")"
+        },
+        {
+            "ad": "son_dilim_ust",
+            "formul": "eğer(dilim_sayisi = 0; boş(); hücre(tarife; ilk_dilim + dilim_sayisi - 1; \"matrah_ust\"))",
+            "aciklama": "Son dilimin üst sınırı (boş = tüm matrahlar; şarj edilebilir hibritte sınırlı olabilir)"
+        },
+        {
+            "ad": "son_dilim_orani",
+            "formul": "eğer(dilim_sayisi = 0; 0; hücre(tarife; ilk_dilim + dilim_sayisi - 1; \"oran\"))"
+        },
+        {
+            "ad": "asgari",
+            "formul": "eğer(arac = \"motosiklet\"; 0; asgari_maktu)",
+            "aciklama": "Asgari maktu ÖTV yalnız 87.03 otomobillerde (md. 12/1); motosiklete uygulanmaz"
+        },
+        {
+            "ad": "kdv_carpani",
+            "formul": "1 + kdv_orani / 100"
+        },
+        {
+            "ad": "fiyat_gecersiz",
+            "formul": "değil (fiyat >= 0,01 ve fiyat <= eğer(yon = \"geri\"; 10000000000000; 1000000000000))",
+            "aciklama": "Fiyat 0'dan büyük olmalı (vergisiz fiyatta en çok 1 trilyon, anahtar teslimde 10 trilyon TL)"
+        },
+        {
+            "ad": "ileri_arama",
+            "aciklama": "Vergisiz fiyatın düştüğü dilim (üst sınır dahil)",
+            "plan": {
+                "satir": "dilim_sayisi",
+                "dur": "ileri_uygun",
+                "adimlar": [
+                    {
+                        "ad": "ileri_ust",
+                        "formul": "hücre(tarife; ilk_dilim + satır() - 1; \"matrah_ust\")"
+                    },
+                    {
+                        "ad": "ileri_uygun",
+                        "formul": "boş_mu(ileri_ust) veya fiyat <= ileri_ust"
+                    },
+                    {
+                        "ad": "ileri_dilim_orani",
+                        "formul": "hücre(tarife; ilk_dilim + satır() - 1; \"oran\")"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "ileri_oran",
+            "formul": "son(ileri_arama; \"ileri_dilim_orani\"; 0)"
+        },
+        {
+            "ad": "ileri_bosluk",
+            "formul": "değil boş_mu(son_dilim_ust) ve fiyat > son_dilim_ust",
+            "aciklama": "Vergisiz fiyat sınıfın son dilim sınırını aşıyor (Kararda satır yok)"
+        },
+        {
+            "ad": "ileri_oranla",
+            "formul": "fiyat * ileri_oran / 100",
+            "aciklama": "Oranla hesaplanan ÖTV"
+        },
+        {
+            "ad": "ileri_asgari",
+            "formul": "asgari > 0 ve ileri_oranla < asgari",
+            "aciklama": "Oranla ÖTV asgari tutarın altında mı"
+        },
+        {
+            "ad": "ileri_otv",
+            "formul": "kuruş(eğer(ileri_asgari; asgari; ileri_oranla))"
+        },
+        {
+            "ad": "ileri_kdv_matrahi",
+            "formul": "kuruş(fiyat + ileri_otv)",
+            "aciklama": "KDV matrahı = vergisiz fiyat + ÖTV"
+        },
+        {
+            "ad": "ileri_kdv",
+            "formul": "kuruş(ileri_kdv_matrahi * kdv_orani / 100)"
+        },
+        {
+            "ad": "ileri_toplam",
+            "formul": "kuruş(ileri_kdv_matrahi + ileri_kdv)"
+        },
+        {
+            "ad": "ters_taban",
+            "formul": "fiyat / kdv_carpani",
+            "aciklama": "KDV hariç tutar (vergisiz fiyat + ÖTV)"
+        },
+        {
+            "ad": "ters_cozum",
+            "aciklama": "Her dilimde önce oranla ÖTV varsayımıyla, olmazsa asgari ÖTV varsayımıyla vergisiz fiyat çözülür; dilim aralığına düşen ilk çözüm alınır",
+            "plan": {
+                "satir": "dilim_sayisi",
+                "dur": "bulundu",
+                "adimlar": [
+                    {
+                        "ad": "ters_ust",
+                        "formul": "hücre(tarife; ilk_dilim + satır() - 1; \"matrah_ust\")"
+                    },
+                    {
+                        "ad": "ters_dilim_orani",
+                        "formul": "hücre(tarife; ilk_dilim + satır() - 1; \"oran\")"
+                    },
+                    {
+                        "ad": "ters_alt",
+                        "formul": "önceki(ters_ust; 0)",
+                        "aciklama": "Dilimin alt sınırı (önceki dilimin üst sınırı)"
+                    },
+                    {
+                        "ad": "oranla_matrah",
+                        "formul": "ters_taban / (1 + ters_dilim_orani / 100)"
+                    },
+                    {
+                        "ad": "oranla_uygun",
+                        "formul": "oranla_matrah > ters_alt + 0,000000001 ve (boş_mu(ters_ust) veya oranla_matrah <= ters_ust + 0,000001) ve değil (asgari > 0 ve oranla_matrah * ters_dilim_orani / 100 < asgari - 0,000001)"
+                    },
+                    {
+                        "ad": "asgari_matrah",
+                        "formul": "ters_taban - asgari"
+                    },
+                    {
+                        "ad": "asgari_uygun",
+                        "formul": "değil oranla_uygun ve asgari > 0 ve asgari_matrah > ters_alt + 0,000000001 ve (boş_mu(ters_ust) veya asgari_matrah <= ters_ust + 0,000001) ve asgari_matrah * ters_dilim_orani / 100 < asgari"
+                    },
+                    {
+                        "ad": "bulundu",
+                        "formul": "oranla_uygun veya asgari_uygun"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "ters_bulundu",
+            "formul": "son(ters_cozum; \"bulundu\"; yanlış)"
+        },
+        {
+            "ad": "ters_asgari",
+            "formul": "ters_bulundu ve son(ters_cozum; \"asgari_uygun\"; yanlış)"
+        },
+        {
+            "ad": "geri_oran",
+            "formul": "eğer(ters_bulundu; son(ters_cozum; \"ters_dilim_orani\"; 0); 0)"
+        },
+        {
+            "ad": "geri_matrah",
+            "formul": "kuruş(eğer(ters_asgari; son(ters_cozum; \"asgari_matrah\"; 0); son(ters_cozum; \"oranla_matrah\"; 0)))"
+        },
+        {
+            "ad": "geri_oranla",
+            "formul": "geri_matrah * geri_oran / 100",
+            "aciklama": "Oranla ÖTV (kuruşa yuvarlanmış matrahtan)"
+        },
+        {
+            "ad": "geri_otv",
+            "formul": "kuruş(eğer(ters_asgari; asgari; geri_oranla))"
+        },
+        {
+            "ad": "geri_kdv",
+            "formul": "kuruş(fiyat - geri_matrah - geri_otv)",
+            "aciklama": "KDV = fiyat − matrah − ÖTV (kuruş farkı KDV'de)"
+        },
+        {
+            "ad": "geri_kdv_matrahi",
+            "formul": "kuruş(geri_matrah + geri_otv)"
+        },
+        {
+            "ad": "ters_sinir_fiyati",
+            "formul": "eğer(boş_mu(son_dilim_ust); 0; (son_dilim_ust + max(son_dilim_ust * son_dilim_orani / 100; asgari)) * kdv_carpani)",
+            "aciklama": "Son dilim sınırındaki anahtar teslim fiyat"
+        },
+        {
+            "ad": "ters_bosluk",
+            "formul": "değil ters_bulundu ve değil boş_mu(son_dilim_ust) ve fiyat > ters_sinir_fiyati"
+        },
+        {
+            "ad": "ters_dusuk",
+            "formul": "ters_taban - eğer(asgari > 0; asgari; 0) <= 0,01",
+            "aciklama": "Fiyat asgari ÖTV ile KDV'yi karşılamıyor"
+        },
+        {
+            "ad": "sicrama",
+            "aciklama": "Dilim geçişindeki sıçrama: sınırın altındaki ve üstündeki anahtar teslim fiyat arasında kalan fiyat oluşmaz",
+            "plan": {
+                "satir": "max(dilim_sayisi - 1; 0)",
+                "dur": "aralikta",
+                "adimlar": [
+                    {
+                        "ad": "sicrama_ust",
+                        "formul": "hücre(tarife; ilk_dilim + satır() - 1; \"matrah_ust\")"
+                    },
+                    {
+                        "ad": "alt_fiyat",
+                        "formul": "(sicrama_ust + max(sicrama_ust * hücre(tarife; ilk_dilim + satır() - 1; \"oran\") / 100; asgari)) * kdv_carpani"
+                    },
+                    {
+                        "ad": "ust_fiyat",
+                        "formul": "(sicrama_ust + max(sicrama_ust * hücre(tarife; ilk_dilim + satır() - 1 + 1; \"oran\") / 100; asgari)) * kdv_carpani"
+                    },
+                    {
+                        "ad": "aralikta",
+                        "formul": "fiyat > alt_fiyat ve fiyat < ust_fiyat"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "aralik_var",
+            "formul": "son(sicrama; \"aralikta\"; yanlış)"
+        },
+        {
+            "ad": "hata_turu",
+            "formul": "eğer(bosluk_cc; 1; eğer(fiyat_gecersiz; 6; eğer(yon = \"ileri\"; eğer(ileri_bosluk; 2; 0); eğer(ters_bulundu; 0; eğer(ters_bosluk; 3; eğer(ters_dusuk; 5; eğer(aralik_var; 4; 6)))))))",
+            "aciklama": "0 hata yok; 1 şarj edilebilir hibrit motor hacmi boşluğu; 2 vergisiz fiyat boşluğu; 3 anahtar teslim fiyat boşluğu; 4 sıçrama aralığı; 5 fiyat asgari ÖTV ve KDV'yi karşılamıyor; 6 geçersiz fiyat"
+        },
+        {
+            "ad": "sonuc_matrah",
+            "formul": "eğer(yon = \"geri\"; geri_matrah; fiyat)"
+        },
+        {
+            "ad": "sonuc_otv",
+            "formul": "eğer(yon = \"geri\"; geri_otv; ileri_otv)"
+        },
+        {
+            "ad": "sonuc_kdv",
+            "formul": "eğer(yon = \"geri\"; geri_kdv; ileri_kdv)"
+        },
+        {
+            "ad": "sonuc_toplam",
+            "formul": "eğer(yon = \"geri\"; kuruş(fiyat); ileri_toplam)"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "hata_kodu",
+            "formul": "hata_turu",
+            "etiket": "Hata türü (0 = yok; metni aracın kodu kurar)"
+        },
+        {
+            "ad": "hata_sinir",
+            "formul": "eğer(hata_turu = 1; son(sinif_arama; \"son_phev_ust\"; 0); eğer(hata_turu = 4; son(sicrama; \"sicrama_ust\"; 0); eğer(hata_turu = 2 veya hata_turu = 3; son_dilim_ust; 0)))",
+            "etiket": "Hata metnindeki sınır (cm³ ya da vergisiz fiyat)"
+        },
+        {
+            "ad": "hata_fiyat_1",
+            "formul": "eğer(hata_turu = 3; ters_sinir_fiyati; eğer(hata_turu = 4; son(sicrama; \"alt_fiyat\"; 0); 0))",
+            "etiket": "Hata metnindeki sınır fiyatı"
+        },
+        {
+            "ad": "hata_fiyat_2",
+            "formul": "eğer(hata_turu = 4; son(sicrama; \"ust_fiyat\"; 0); 0)",
+            "etiket": "Sıçrama sonrası en düşük anahtar teslim fiyat"
+        },
+        {
+            "ad": "ilk_dilim",
+            "formul": "ilk_dilim",
+            "etiket": "Uygulanan dilimlerin tarifedeki ilk satırı (görünüm)"
+        },
+        {
+            "ad": "dilim_sayisi",
+            "formul": "dilim_sayisi",
+            "etiket": "Uygulanan dilim sayısı (görünüm)"
+        },
+        {
+            "ad": "matrah",
+            "formul": "sonuc_matrah",
+            "etiket": "Vergisiz fiyat (ÖTV matrahı)"
+        },
+        {
+            "ad": "oran",
+            "formul": "eğer(yon = \"geri\"; geri_oran; ileri_oran)",
+            "etiket": "ÖTV oranı (%)"
+        },
+        {
+            "ad": "oranla",
+            "formul": "kuruş(eğer(yon = \"geri\"; geri_oranla; ileri_oranla))",
+            "etiket": "Oranla hesaplanan ÖTV"
+        },
+        {
+            "ad": "asgariUyg",
+            "formul": "eğer(yon = \"geri\"; ters_asgari; ileri_asgari)",
+            "etiket": "Asgari maktu ÖTV uygulandı"
+        },
+        {
+            "ad": "otv",
+            "formul": "sonuc_otv",
+            "etiket": "ÖTV"
+        },
+        {
+            "ad": "kdvMatrah",
+            "formul": "eğer(yon = \"geri\"; geri_kdv_matrahi; ileri_kdv_matrahi)",
+            "etiket": "KDV matrahı"
+        },
+        {
+            "ad": "kdv",
+            "formul": "sonuc_kdv",
+            "etiket": "KDV"
+        },
+        {
+            "ad": "toplam",
+            "formul": "sonuc_toplam",
+            "etiket": "Anahtar teslim fiyat"
+        },
+        {
+            "ad": "vergiPayi",
+            "formul": "eğer(sonuc_toplam > 0; (sonuc_otv + sonuc_kdv) / sonuc_toplam * 100; 0)",
+            "etiket": "Vergilerin fiyattaki payı (%)"
+        },
+        {
+            "ad": "efektifOtv",
+            "formul": "eğer(sonuc_matrah > 0; sonuc_otv / sonuc_matrah * 100; 0)",
+            "etiket": "Efektif ÖTV oranı (%)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "V1: 1.300 cm³, 600.000 TL (%70)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1300,
+                "kw": 0,
+                "fiyat": 600000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 70.0,
+                "otv": 420000.0,
+                "kdv": 204000.0,
+                "toplam": 1224000.0
+            }
+        },
+        {
+            "ad": "V3: 1.400 cm³, 650.000,01 TL (sınır aşan, %75)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1400,
+                "kw": 0,
+                "fiyat": 650000.01,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 75.0,
+                "otv": 487500.01,
+                "kdv": 227500.0,
+                "toplam": 1365000.02
+            }
+        },
+        {
+            "ad": "V6: 1.601 cm³, 1.650.000 TL (%150)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1601,
+                "kw": 0,
+                "fiyat": 1650000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 150.0,
+                "otv": 2475000.0,
+                "kdv": 825000.0,
+                "toplam": 4950000.0
+            }
+        },
+        {
+            "ad": "V7: hibrit 1.798 cm³ 60 kW (istisna %70)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "hibrit",
+                "mtip": "icten",
+                "cc": 1798,
+                "kw": 60,
+                "fiyat": 1250000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 70.0,
+                "otv": 875000.0,
+                "kdv": 425000.0,
+                "toplam": 2550000.0
+            }
+        },
+        {
+            "ad": "V8: hibrit 1.798 cm³ 50 kW (istisna yok, %150)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "hibrit",
+                "mtip": "icten",
+                "cc": 1798,
+                "kw": 50,
+                "fiyat": 1250000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "oran": 150,
+                "otv": 1875000,
+                "toplam": 3750000
+            }
+        },
+        {
+            "ad": "V11: hibrit 2.487 cm³ 101 kW (%170)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "hibrit",
+                "mtip": "icten",
+                "cc": 2487,
+                "kw": 101,
+                "fiyat": 1700000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 170.0,
+                "otv": 2890000.0,
+                "kdv": 918000.0,
+                "toplam": 5508000.0
+            }
+        },
+        {
+            "ad": "V14: şarj edilebilir hibrit 1.598 cm³, 1.400.000 TL (%75)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "phev",
+                "mtip": "icten",
+                "cc": 1598,
+                "kw": 80,
+                "fiyat": 1400000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 45.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 2.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 1800.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 85.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 75.0,
+                "otv": 1050000.0,
+                "kdv": 490000.0,
+                "toplam": 2940000.0
+            }
+        },
+        {
+            "ad": "V15: şarj edilebilir hibrit 1.700 cm³ (%85)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "phev",
+                "mtip": "icten",
+                "cc": 1700,
+                "kw": 80,
+                "fiyat": 1000000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 45.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 2.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 1800.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 85.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 85.0,
+                "otv": 850000.0,
+                "kdv": 370000.0,
+                "toplam": 2220000.0
+            }
+        },
+        {
+            "ad": "V17: elektrikli 150 kW, 350.000 TL (asgari ÖTV)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 150,
+                "fiyat": 350000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 25.0,
+                "otv": 100000.0,
+                "kdv": 90000.0,
+                "toplam": 540000.0,
+                "oranla": 87500,
+                "asgariUyg": true
+            }
+        },
+        {
+            "ad": "V20: elektrikli 160,5 kW (%65)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 160.5,
+                "fiyat": 1650000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 65.0,
+                "otv": 1072500.0,
+                "kdv": 544500.0,
+                "toplam": 3267000.0
+            }
+        },
+        {
+            "ad": "2027: elektrikli 150 kW, 350.000 TL (asgari 127.800)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 150,
+                "fiyat": 350000,
+                "kdv_orani": 20,
+                "asgari_maktu": 127800,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 25.0,
+                "otv": 127800.0,
+                "kdv": 95560.0,
+                "toplam": 573360.0
+            }
+        },
+        {
+            "ad": "G1: ters 1.500 cm³, 2.160.000 TL",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "geri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1500,
+                "kw": 0,
+                "fiyat": 2160000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "matrah": 1000000,
+                "oran": 80,
+                "otv": 800000
+            }
+        },
+        {
+            "ad": "G5: ters elektrikli 540.000 TL (asgari)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "geri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 150,
+                "fiyat": 540000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "matrah": 350000,
+                "oran": 25,
+                "asgariUyg": true
+            }
+        },
+        {
+            "ad": "G8: ters şarj edilebilir hibrit 2.997.000 TL (sınırda)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "geri",
+                "tip": "phev",
+                "mtip": "icten",
+                "cc": 1700,
+                "kw": 80,
+                "fiyat": 2997000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 45.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 2.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 1800.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 85.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "matrah": 1350000,
+                "oran": 85
+            }
+        },
+        {
+            "ad": "G4: ters sıçrama aralığı 1.340.000 TL",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "geri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1400,
+                "kw": 0,
+                "fiyat": 1340000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 4,
+                "hata_sinir": 650000,
+                "hata_fiyat_1": 1326000,
+                "hata_fiyat_2": 1365000
+            }
+        },
+        {
+            "ad": "Şarj edilebilir hibrit 1.798 cm³ matrah boşluğu",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "phev",
+                "mtip": "icten",
+                "cc": 1798,
+                "kw": 80,
+                "fiyat": 1350000.01,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 45.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 2.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 1800.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 85.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 2,
+                "hata_sinir": 1350000
+            }
+        },
+        {
+            "ad": "Şarj edilebilir hibrit 1.995 cm³ (Kararda satır yok)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "phev",
+                "mtip": "icten",
+                "cc": 1995,
+                "kw": 30,
+                "fiyat": 1000000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 45.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "phev",
+                        "sinif": 2.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 1800.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1350000.0,
+                        "oran": 85.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 1,
+                "hata_sinir": 1800
+            }
+        },
+        {
+            "ad": "Ters düşük fiyat",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "geri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 150,
+                "fiyat": 100000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 5
+            }
+        },
+        {
+            "ad": "Fiyat 0",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 150,
+                "fiyat": 0,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 6
+            }
+        },
+        {
+            "ad": "Motor hacmi litre girişi (1,6)",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1.6,
+                "kw": 0,
+                "fiyat": 1000000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "hata": "Motor silindir hacmini litre değil cm³ olarak girin (ör. 1,6 litre yerine 1.598)."
+        },
+        {
+            "ad": "Motor hacmi girilmedi",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 0,
+                "fiyat": 1000000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 650000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 900000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 1400.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 850000.0,
+                        "oran": 75.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1100000.0,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 90.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 1400.0,
+                        "sinif_ust": 1600.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 100.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": 1250000.0,
+                        "oran": 70.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 3.0,
+                        "sinif_alt": 1600.0,
+                        "sinif_ust": 2000.0,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 50.0,
+                        "hibrit_cc": 1800.0,
+                        "matrah_ust": null,
+                        "oran": 80.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 220.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": 1650000.0,
+                        "oran": 150.0
+                    },
+                    {
+                        "grup": "icten",
+                        "sinif": 4.0,
+                        "sinif_alt": 2000.0,
+                        "sinif_ust": null,
+                        "hibrit": 1.0,
+                        "hibrit_kw": 100.0,
+                        "hibrit_cc": 2500.0,
+                        "matrah_ust": null,
+                        "oran": 170.0
+                    }
+                ]
+            },
+            "hata": "Motor silindir hacmini cm³ olarak girin (50–10.000)."
+        },
+        {
+            "ad": "Elektrik motor gücü 0",
+            "girdi": {
+                "arac": "otomobil",
+                "yon": "ileri",
+                "tip": "ev",
+                "mtip": "icten",
+                "cc": 0,
+                "kw": 0,
+                "fiyat": 1000000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 25.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 160.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 55.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": 1650000.0,
+                        "oran": 65.0
+                    },
+                    {
+                        "grup": "ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 160.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 75.0
+                    }
+                ]
+            },
+            "hata": "Elektrik motor gücünü kW olarak girin (0'dan büyük, en fazla 2.000)."
+        },
+        {
+            "ad": "Motosiklet 125 cm³ (%8)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 125,
+                "kw": 0,
+                "fiyat": 100000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 8.0,
+                "otv": 8000.0,
+                "kdv": 21600.0,
+                "toplam": 129600.0
+            }
+        },
+        {
+            "ad": "Motosiklet 251 cm³ (%37)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 251,
+                "kw": 0,
+                "fiyat": 400000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 37.0,
+                "otv": 148000.0,
+                "kdv": 109600.0,
+                "toplam": 657600.0
+            }
+        },
+        {
+            "ad": "Motosiklet elektrikli 15 kW (%3)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "ev",
+                "cc": 0,
+                "kw": 15,
+                "fiyat": 80000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 3.0,
+                "otv": 2400.0,
+                "kdv": 16480.0,
+                "toplam": 98880.0
+            }
+        },
+        {
+            "ad": "Motosiklet pedal yardımlı (%3)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "pedal",
+                "cc": 0,
+                "kw": 0,
+                "fiyat": 30000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "oran": 3.0,
+                "otv": 900.0,
+                "kdv": 6180.0,
+                "toplam": 37080.0
+            }
+        },
+        {
+            "ad": "Motosiklet ters 250 cm³ 194.400 TL",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "geri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 250,
+                "kw": 0,
+                "fiyat": 194400,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "hata_kodu": 0,
+                "matrah": 150000,
+                "otv": 12000,
+                "kdv": 32400
+            }
+        },
+        {
+            "ad": "Motosiklet asgari yok (2027, 5 kW)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "ev",
+                "cc": 0,
+                "kw": 5,
+                "fiyat": 50000,
+                "kdv_orani": 20,
+                "asgari_maktu": 127800,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "otv": 1500,
+                "asgariUyg": false,
+                "toplam": 61800
+            }
+        },
+        {
+            "ad": "Motosiklet litre girişi (1,2)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "icten",
+                "cc": 1.2,
+                "kw": 0,
+                "fiyat": 100000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "hata": "Motosikletin silindir hacmini litre değil cm³ olarak girin (ör. 1,2 litre yerine 1.200)."
+        },
+        {
+            "ad": "Motosiklet tür hatası (phev)",
+            "girdi": {
+                "arac": "motosiklet",
+                "yon": "ileri",
+                "tip": "icten",
+                "mtip": "phev",
+                "cc": 250,
+                "kw": 0,
+                "fiyat": 1000,
+                "kdv_orani": 20,
+                "asgari_maktu": 100000,
+                "tarife": [
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 250.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 8.0
+                    },
+                    {
+                        "grup": "moto_icten",
+                        "sinif": 2.0,
+                        "sinif_alt": 250.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": 20.0,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    },
+                    {
+                        "grup": "moto_ev",
+                        "sinif": 2.0,
+                        "sinif_alt": 20.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 37.0
+                    },
+                    {
+                        "grup": "moto_pedal",
+                        "sinif": 1.0,
+                        "sinif_alt": 0.0,
+                        "sinif_ust": null,
+                        "hibrit": 0.0,
+                        "hibrit_kw": null,
+                        "hibrit_cc": null,
+                        "matrah_ust": null,
+                        "oran": 3.0
+                    }
+                ]
+            },
+            "hata": "Araç türünü seçin."
+        }
+    ]
+}

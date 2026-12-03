@@ -1,0 +1,3231 @@
+{
+ "bicim": 1,
+ "aciklama": "Kadrolu devlet memuru (657 s.K.) aylık maaş bordrosu — kullanıcı girdili (unvan cetveli yok): derece/kademe, ek gösterge, yan ödeme puanı, ÖHT ve ek ödeme oranları bordrodan girilir; katsayılar seçilen aya göre memur_katsayi_tarihcesi'nden, toplu sözleşme göstergeleri ve kesinti oranları Yıllık Parametreler'den (memur_*). Kalemler ayrı ayrı kuruşa yuvarlanır. GV: kümülatif ücret tarifesi, asgari ücret istisnası (GVK 23/18); kümülatif matrah girilmezse önceki ayların matrahları o ayların katsayılarıyla toplanır (tahmini). 5510 (2008 sonrası): %9 + %5 prime esas kazançtan; 5434 (2008 öncesi): %16 kesenek, keseneğe esas aylıkta yansıma (ek md. 70/b). Ek ödeme, ilave ödeme ve TS ikramiyesi yalnız damga vergisine; aile yardımı hiçbir kesintiye tabi değildir.",
+ "girdiler": [
+  {
+   "ad": "donem",
+   "tur": "tarih",
+   "etiket": "Hesap ayı (ayın ilk günü)",
+   "kaynak": "kod",
+   "aciklama": "Kod kurar: sayfadaki Parametre dönemi yılı + formda seçilen ay, ayın 1. günü (ay 1–12 denetimi kodda). Katsayılar bu tarihe, vergi tarifesi ve asgari ücret dönem yılına göre."
+  },
+  {
+   "ad": "rejim",
+   "tur": "secim",
+   "etiket": "Emeklilik rejimi",
+   "secenekler": [
+    "5510",
+    "5434"
+   ]
+  },
+  {
+   "ad": "derece",
+   "tur": "sayi",
+   "etiket": "Kadro derecesi (1–15)"
+  },
+  {
+   "ad": "kademe",
+   "tur": "sayi",
+   "etiket": "Kademe (1–9)"
+  },
+  {
+   "ad": "kesenek_derece",
+   "tur": "sayi",
+   "etiket": "Emekli keseneğine esas derece",
+   "kaynak": "kod",
+   "aciklama": "5434: bordrodaki keseneğe esas derece; boşsa kadro derecesi (kod doldurur)."
+  },
+  {
+   "ad": "kesenek_kademe",
+   "tur": "sayi",
+   "etiket": "Emekli keseneğine esas kademe",
+   "kaynak": "kod",
+   "aciklama": "5434: bordrodaki keseneğe esas kademe; boşsa kadro kademesi (kod doldurur)."
+  },
+  {
+   "ad": "ek_gosterge",
+   "tur": "sayi",
+   "etiket": "Ek gösterge"
+  },
+  {
+   "ad": "hizmet_yili",
+   "tur": "sayi",
+   "etiket": "Hizmet yılı (kıdem aylığına esas)"
+  },
+  {
+   "ad": "yan_odeme_puani",
+   "tur": "sayi",
+   "etiket": "Yan ödeme puanı"
+  },
+  {
+   "ad": "is_riski_puani",
+   "tur": "sayi",
+   "etiket": "İş riski puanı"
+  },
+  {
+   "ad": "temin_guclugu_puani",
+   "tur": "sayi",
+   "etiket": "Temininde güçlük puanı"
+  },
+  {
+   "ad": "mali_sorumluluk_puani",
+   "tur": "sayi",
+   "etiket": "Mali sorumluluk puanı"
+  },
+  {
+   "ad": "oht_orani",
+   "tur": "sayi",
+   "etiket": "Özel hizmet tazminatı oranı (%)"
+  },
+  {
+   "ad": "oht_ilave_puani",
+   "tur": "sayi",
+   "etiket": "İlave özel hizmet tazminatı (puan)"
+  },
+  {
+   "ad": "ek_odeme_orani",
+   "tur": "sayi",
+   "etiket": "Ek ödeme oranı (%)"
+  },
+  {
+   "ad": "makam_tazminati",
+   "tur": "sayi",
+   "etiket": "Makam, görev, temsil tazminatı (TL)"
+  },
+  {
+   "ad": "medeni",
+   "tur": "secim",
+   "etiket": "Medeni durum",
+   "secenekler": [
+    "bekar",
+    "evli"
+   ]
+  },
+  {
+   "ad": "es_calisiyor",
+   "tur": "secim",
+   "etiket": "Eş çalışıyor ya da aylık alıyor mu",
+   "secenekler": [
+    "hayir",
+    "evet"
+   ]
+  },
+  {
+   "ad": "cocuk_0_6",
+   "tur": "sayi",
+   "etiket": "0–6 yaş çocuk sayısı"
+  },
+  {
+   "ad": "cocuk_6_ustu",
+   "tur": "sayi",
+   "etiket": "6 yaş üstü çocuk sayısı"
+  },
+  {
+   "ad": "engelli_cocuk_0_6",
+   "tur": "sayi",
+   "etiket": "Bunlardan engelli (0–6 yaş)"
+  },
+  {
+   "ad": "engelli_cocuk_6_ustu",
+   "tur": "sayi",
+   "etiket": "Bunlardan engelli (6 yaş üstü)"
+  },
+  {
+   "ad": "sendika",
+   "tur": "secim",
+   "etiket": "Sendika üyesi",
+   "secenekler": [
+    "hayir",
+    "evet"
+   ]
+  },
+  {
+   "ad": "sendika_aidati",
+   "tur": "sayi",
+   "etiket": "Sendika aidatı (TL)"
+  },
+  {
+   "ad": "bes",
+   "tur": "secim",
+   "etiket": "BES otomatik katılım",
+   "secenekler": [
+    "hayir",
+    "evet"
+   ]
+  },
+  {
+   "ad": "bes_tutari",
+   "tur": "sayi",
+   "etiket": "BES kesintisi (5434, TL)"
+  },
+  {
+   "ad": "engelli_indirimi",
+   "tur": "sayi",
+   "etiket": "Engellilik indirimi tutarı",
+   "kaynak": "parametre",
+   "aciklama": "Kod seçer: formdaki engellilik derecesinin (1–3) Yıllık Parametreler engelli_indirim_tutarlari içindeki aylık tutarı; engel yoksa 0."
+  },
+  {
+   "ad": "kumulatif_girildi",
+   "tur": "sayi",
+   "etiket": "Kümülatif matrah girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kod formdan türetir: alan boşsa 0 (tahmini kümülatif)."
+  },
+  {
+   "ad": "kumulatif_matrah",
+   "tur": "sayi",
+   "etiket": "Önceki ayların kümülatif GV matrahı"
+  }
+ ],
+ "tablolar": {
+  "gosterge": [
+   [
+    1,
+    1320,
+    1380,
+    1440,
+    1500,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    2,
+    1155,
+    1210,
+    1265,
+    1320,
+    1380,
+    1440,
+    null,
+    null,
+    null
+   ],
+   [
+    3,
+    1020,
+    1065,
+    1110,
+    1155,
+    1210,
+    1265,
+    1320,
+    1380,
+    null
+   ],
+   [
+    4,
+    915,
+    950,
+    985,
+    1020,
+    1065,
+    1110,
+    1155,
+    1210,
+    1265
+   ],
+   [
+    5,
+    835,
+    865,
+    895,
+    915,
+    950,
+    985,
+    1020,
+    1065,
+    1110
+   ],
+   [
+    6,
+    760,
+    785,
+    810,
+    835,
+    865,
+    895,
+    915,
+    950,
+    985
+   ],
+   [
+    7,
+    705,
+    720,
+    740,
+    760,
+    785,
+    810,
+    835,
+    865,
+    895
+   ],
+   [
+    8,
+    660,
+    675,
+    690,
+    705,
+    720,
+    740,
+    760,
+    785,
+    810
+   ],
+   [
+    9,
+    620,
+    630,
+    645,
+    660,
+    675,
+    690,
+    705,
+    720,
+    740
+   ],
+   [
+    10,
+    590,
+    600,
+    610,
+    620,
+    630,
+    645,
+    660,
+    675,
+    690
+   ],
+   [
+    11,
+    560,
+    570,
+    580,
+    590,
+    600,
+    610,
+    620,
+    630,
+    645
+   ],
+   [
+    12,
+    545,
+    550,
+    555,
+    560,
+    570,
+    580,
+    590,
+    600,
+    610
+   ],
+   [
+    13,
+    530,
+    535,
+    540,
+    545,
+    550,
+    555,
+    560,
+    570,
+    580
+   ],
+   [
+    14,
+    515,
+    520,
+    525,
+    530,
+    535,
+    540,
+    545,
+    550,
+    555
+   ],
+   [
+    15,
+    500,
+    505,
+    510,
+    515,
+    520,
+    525,
+    530,
+    535,
+    540
+   ]
+  ]
+ },
+ "islevler": [
+  {
+   "ad": "ay_matrahi",
+   "parametreler": [
+    "t"
+   ],
+   "aciklama": "Verilen ayın gelir vergisi matrahı, o ayda yürürlükteki katsayılarla (aynı kadro ve girdiler; kayıtlı ilk dönemden önceki ay ilk satırla). Tahmini kümülatif için.",
+   "adimlar": [
+    {
+     "ad": "tk_tarih",
+     "formul": "eğer(gün_farkı(hücre(param.memur_katsayi_tarihcesi; 1; 1); t) >= 0; t; hücre(param.memur_katsayi_tarihcesi; 1; 1))"
+    },
+    {
+     "ad": "ak",
+     "formul": "tablo_tarih(tk_tarih; param.memur_katsayi_tarihcesi; 2)"
+    },
+    {
+     "ad": "tk",
+     "formul": "tablo_tarih(tk_tarih; param.memur_katsayi_tarihcesi; 3)"
+    },
+    {
+     "ad": "yk",
+     "formul": "tablo_tarih(tk_tarih; param.memur_katsayi_tarihcesi; 4)"
+    },
+    {
+     "ad": "eydma_m",
+     "formul": "param.memur_eydma_gostergesi * ak"
+    },
+    {
+     "ad": "aylik_m",
+     "formul": "kuruş(hücre(tablo.gosterge; derece; kademe + 1) * ak)"
+    },
+    {
+     "ad": "ekg_m",
+     "formul": "kuruş(ek_gosterge * ak)"
+    },
+    {
+     "ad": "taban_m",
+     "formul": "kuruş(param.memur_taban_gostergesi * tk)"
+    },
+    {
+     "ad": "kidem_m",
+     "formul": "kuruş(eğer(hizmet_yili >= param.memur_kidem_azami_yil; param.memur_kidem_gostergesi_azami; hizmet_yili * param.memur_kidem_gostergesi_yil) * ak)"
+    },
+    {
+     "ad": "yan_m",
+     "formul": "kuruş((yan_odeme_puani + is_riski_puani + temin_guclugu_puani + mali_sorumluluk_puani) * yk)"
+    },
+    {
+     "ad": "oht_asil_m",
+     "formul": "kuruş(eydma_m * oht_orani / 100)"
+    },
+    {
+     "ad": "oht_m",
+     "formul": "kuruş(oht_asil_m + kuruş(eydma_m * oht_ilave_puani / 100))"
+    },
+    {
+     "ad": "makam_m",
+     "formul": "kuruş(makam_tazminati)"
+    },
+    {
+     "ad": "gv_tabi_m",
+     "formul": "kuruş(aylik_m + ekg_m + taban_m + kidem_m + yan_m + oht_m + makam_m)"
+    },
+    {
+     "ad": "pek_m",
+     "formul": "eğer(rejim = \"5510\"; kuruş(aylik_m + ekg_m + taban_m + kidem_m + oht_asil_m + makam_m); 0)"
+    },
+    {
+     "ad": "kes_m",
+     "formul": "eğer(rejim = \"5434\"; kuruş(kuruş(hücre(tablo.gosterge; kesenek_derece; kesenek_kademe + 1) * ak) + ekg_m + taban_m + kidem_m + kuruş(eydma_m * tablo_bul_alt(ek_gosterge; param.memur_5434_yansima; 2) / 100)); 0)"
+    },
+    {
+     "ad": "sg_m",
+     "formul": "kuruş(kuruş(pek_m * param.memur_5510_myo_personel / 100) + kuruş(pek_m * param.memur_5510_gss_personel / 100) + kuruş(kes_m * param.memur_5434_kesenek / 100))"
+    },
+    {
+     "ad": "once_m",
+     "formul": "kuruş(max(0; gv_tabi_m - sg_m - eğer(sendika = \"evet\"; kuruş(sendika_aidati); 0)))"
+    }
+   ],
+   "sonuc": "kuruş(once_m - min(engelli_indirimi; once_m))"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "gün_farkı(hücre(param.memur_katsayi_tarihcesi; 1; 1); donem) >= 0",
+   "mesaj": "Seçilen ay için kayıtlı memur maaş katsayısı yok (kayıtlı ilk dönemden önce).",
+   "alan": "ay"
+  },
+  {
+   "kosul": "gün_farkı(donem; ay_ekle(hücre(param.memur_katsayi_tarihcesi; satır_sayısı(param.memur_katsayi_tarihcesi); 1); 6)) > 0",
+   "mesaj": "Bu ay için memur maaş katsayıları henüz yayımlanmadı; Hazine ve Maliye Bakanlığı genelgesi çıkınca hesaplanabilir.",
+   "alan": "ay"
+  },
+  {
+   "kosul": "rejim = \"5510\" veya rejim = \"5434\"",
+   "mesaj": "Emeklilik rejimini seçin (2008 öncesi 5434 ya da 2008 sonrası 5510).",
+   "alan": "rejim"
+  },
+  {
+   "kosul": "derece >= 1 ve derece <= 15 ve aşağı(derece) = derece",
+   "mesaj": "Dereceyi seçin (1–15).",
+   "alan": "derece"
+  },
+  {
+   "kosul": "kademe >= 1 ve kademe <= 9 ve aşağı(kademe) = kademe",
+   "mesaj": "Kademeyi seçin (1–9).",
+   "alan": "kademe"
+  },
+  {
+   "kosul": "değil boş_mu(hücre(tablo.gosterge; derece; kademe + 1))",
+   "mesaj": "Seçilen derecede bu kademe yok (657 sayılı Kanun md. 43, I sayılı cetvel).",
+   "alan": "kademe"
+  },
+  {
+   "kosul": "rejim = \"5510\" veya (kesenek_derece >= 1 ve kesenek_derece <= 15 ve aşağı(kesenek_derece) = kesenek_derece)",
+   "mesaj": "Emekli keseneğine esas dereceyi seçin (1–15).",
+   "alan": "kderece"
+  },
+  {
+   "kosul": "rejim = \"5510\" veya (kesenek_kademe >= 1 ve kesenek_kademe <= 9 ve aşağı(kesenek_kademe) = kesenek_kademe)",
+   "mesaj": "Emekli keseneğine esas kademeyi seçin (1–9).",
+   "alan": "kkademe"
+  },
+  {
+   "kosul": "rejim = \"5510\" veya değil boş_mu(hücre(tablo.gosterge; kesenek_derece; kesenek_kademe + 1))",
+   "mesaj": "Emekli keseneğine esas derecede bu kademe yok (657 sayılı Kanun md. 43, I sayılı cetvel).",
+   "alan": "kkademe"
+  },
+  {
+   "kosul": "ek_gosterge >= 0 ve ek_gosterge <= 10000",
+   "mesaj": "Ek göstergeyi 0 ile 10.000 arasında girin (ek göstergesiz kadroda boş bırakın).",
+   "alan": "ek"
+  },
+  {
+   "kosul": "hizmet_yili >= 0 ve hizmet_yili <= 50 ve aşağı(hizmet_yili) = hizmet_yili",
+   "mesaj": "Hizmet yılını 0 ile 50 arasında tam sayı olarak girin.",
+   "alan": "hizmet"
+  },
+  {
+   "kosul": "yan_odeme_puani >= 0 ve yan_odeme_puani <= 20000",
+   "mesaj": "Yan ödeme puanını 0 ile 20.000 arasında girin.",
+   "alan": "yan"
+  },
+  {
+   "kosul": "is_riski_puani >= 0 ve is_riski_puani <= 20000 ve temin_guclugu_puani >= 0 ve temin_guclugu_puani <= 20000 ve mali_sorumluluk_puani >= 0 ve mali_sorumluluk_puani <= 20000",
+   "mesaj": "İş riski, temininde güçlük ve mali sorumluluk puanlarını 0 ile 20.000 arasında girin.",
+   "alan": "risk,temin,mali"
+  },
+  {
+   "kosul": "oht_orani >= 0 ve oht_orani <= 1000",
+   "mesaj": "Özel hizmet tazminatı oranını 0 ile 1.000 arasında yüzde olarak girin.",
+   "alan": "oht"
+  },
+  {
+   "kosul": "oht_ilave_puani >= 0 ve oht_ilave_puani <= 1000",
+   "mesaj": "İlave özel hizmet tazminatı puanını 0 ile 1.000 arasında girin.",
+   "alan": "oht_ilave"
+  },
+  {
+   "kosul": "ek_odeme_orani >= 0 ve ek_odeme_orani <= 1000",
+   "mesaj": "Ek ödeme oranını 0 ile 1.000 arasında yüzde olarak girin.",
+   "alan": "ekodeme"
+  },
+  {
+   "kosul": "makam_tazminati >= 0 ve makam_tazminati <= 10000000",
+   "mesaj": "Makam, görev ya da temsil tazminatını 0 ile 10.000.000 TL arasında girin.",
+   "alan": "makam"
+  },
+  {
+   "kosul": "medeni = \"bekar\" veya medeni = \"evli\"",
+   "mesaj": "Medeni durumu seçin.",
+   "alan": "medeni"
+  },
+  {
+   "kosul": "es_calisiyor = \"hayir\" veya es_calisiyor = \"evet\"",
+   "mesaj": "Eşin çalışma durumunu seçin.",
+   "alan": "es"
+  },
+  {
+   "kosul": "cocuk_0_6 >= 0 ve cocuk_0_6 <= 20 ve aşağı(cocuk_0_6) = cocuk_0_6",
+   "mesaj": "0–6 yaş çocuk sayısını 0 ile 20 arasında girin.",
+   "alan": "c06"
+  },
+  {
+   "kosul": "cocuk_6_ustu >= 0 ve cocuk_6_ustu <= 20 ve aşağı(cocuk_6_ustu) = cocuk_6_ustu",
+   "mesaj": "6 yaş üstü çocuk sayısını 0 ile 20 arasında girin.",
+   "alan": "c6"
+  },
+  {
+   "kosul": "engelli_cocuk_0_6 >= 0 ve engelli_cocuk_0_6 <= 20 ve aşağı(engelli_cocuk_0_6) = engelli_cocuk_0_6 ve engelli_cocuk_0_6 <= cocuk_0_6",
+   "mesaj": "Engelli çocuk sayısı (0–6 yaş), 0–6 yaş çocuk sayısını aşamaz.",
+   "alan": "ec06"
+  },
+  {
+   "kosul": "engelli_cocuk_6_ustu >= 0 ve engelli_cocuk_6_ustu <= 20 ve aşağı(engelli_cocuk_6_ustu) = engelli_cocuk_6_ustu ve engelli_cocuk_6_ustu <= cocuk_6_ustu",
+   "mesaj": "Engelli çocuk sayısı (6 yaş üstü), 6 yaş üstü çocuk sayısını aşamaz.",
+   "alan": "ec6"
+  },
+  {
+   "kosul": "sendika = \"hayir\" veya sendika = \"evet\"",
+   "mesaj": "Sendika üyeliğini seçin.",
+   "alan": "sendika"
+  },
+  {
+   "kosul": "sendika_aidati >= 0 ve sendika_aidati <= 1000000",
+   "mesaj": "Sendika aidatını 0 ile 1.000.000 TL arasında girin.",
+   "alan": "aidat"
+  },
+  {
+   "kosul": "bes = \"hayir\" veya bes = \"evet\"",
+   "mesaj": "BES otomatik katılımı seçin.",
+   "alan": "bes"
+  },
+  {
+   "kosul": "bes_tutari >= 0 ve bes_tutari <= 1000000",
+   "mesaj": "BES kesintisini 0 ile 1.000.000 TL arasında girin.",
+   "alan": "bes_tutar"
+  },
+  {
+   "kosul": "engelli_indirimi >= 0 ve engelli_indirimi <= 1000000",
+   "mesaj": "Engellilik indirimi tutarı geçersiz (Yıllık Parametreler: engelli_indirim_tutarlari).",
+   "alan": "engelli"
+  },
+  {
+   "kosul": "kumulatif_matrah >= 0 ve kumulatif_matrah <= 10000000000",
+   "mesaj": "Kümülatif vergi matrahını 0 ile 10.000.000.000 TL arasında girin.",
+   "alan": "kumulatif"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "ay",
+   "formul": "ayı(donem)",
+   "aciklama": "Hesap ayı (1–12): asgari ücret istisnası ve tahmini kümülatif için"
+  },
+  {
+   "ad": "aylik_katsayi",
+   "formul": "tablo_tarih(donem; param.memur_katsayi_tarihcesi; 2)",
+   "aciklama": "Memur aylık katsayısı (HMB mali ve sosyal haklar genelgesi)"
+  },
+  {
+   "ad": "taban_katsayi",
+   "formul": "tablo_tarih(donem; param.memur_katsayi_tarihcesi; 3)",
+   "aciklama": "Taban aylık katsayısı"
+  },
+  {
+   "ad": "yan_odeme_katsayi",
+   "formul": "tablo_tarih(donem; param.memur_katsayi_tarihcesi; 4)",
+   "aciklama": "Yan ödeme katsayısı"
+  },
+  {
+   "ad": "gosterge",
+   "formul": "hücre(tablo.gosterge; derece; kademe + 1)",
+   "aciklama": "Derece ve kademenin aylık göstergesi (657 md. 43, I sayılı cetvel)"
+  },
+  {
+   "ad": "eydma",
+   "formul": "param.memur_eydma_gostergesi * aylik_katsayi",
+   "aciklama": "En yüksek devlet memuru aylığı (ek gösterge dahil; 1500 + 8000 gösterge), yuvarlanmamış"
+  },
+  {
+   "ad": "kidem_gostergesi",
+   "formul": "eğer(hizmet_yili >= param.memur_kidem_azami_yil; param.memur_kidem_gostergesi_azami; hizmet_yili * param.memur_kidem_gostergesi_yil)",
+   "aciklama": "Kıdem aylığı göstergesi: yıl başına 20, 25 yıl ve üzerinde 500 (375 KHK md. 1/A)"
+  },
+  {
+   "ad": "aylik",
+   "formul": "kuruş(gosterge * aylik_katsayi)",
+   "aciklama": "Aylık (gösterge × aylık katsayı)"
+  },
+  {
+   "ad": "ek_gosterge_ayligi",
+   "formul": "kuruş(ek_gosterge * aylik_katsayi)",
+   "aciklama": "Ek gösterge aylığı"
+  },
+  {
+   "ad": "taban_ayligi",
+   "formul": "kuruş(param.memur_taban_gostergesi * taban_katsayi)",
+   "aciklama": "Taban aylığı (1000 × taban katsayısı)"
+  },
+  {
+   "ad": "kidem_ayligi",
+   "formul": "kuruş(kidem_gostergesi * aylik_katsayi)",
+   "aciklama": "Kıdem aylığı"
+  },
+  {
+   "ad": "yan_odeme_puan_toplami",
+   "formul": "yan_odeme_puani + is_riski_puani + temin_guclugu_puani + mali_sorumluluk_puani",
+   "aciklama": "Yan ödeme puanlarının toplamı (657 md. 152/I)"
+  },
+  {
+   "ad": "yan_odeme",
+   "formul": "kuruş(yan_odeme_puan_toplami * yan_odeme_katsayi)",
+   "aciklama": "Yan ödeme (toplam puan × yan ödeme katsayısı)"
+  },
+  {
+   "ad": "oht_asil",
+   "formul": "kuruş(eydma * oht_orani / 100)",
+   "aciklama": "Özel hizmet tazminatı — asıl oran (657 md. 152/II-A; prime esas kazanca girer)"
+  },
+  {
+   "ad": "oht_ilave",
+   "formul": "kuruş(eydma * oht_ilave_puani / 100)",
+   "aciklama": "İlave özel hizmet tazminatı (toplu sözleşme puanı; prime esas kazanca girmez)"
+  },
+  {
+   "ad": "oht",
+   "formul": "kuruş(oht_asil + oht_ilave)",
+   "aciklama": "Özel hizmet tazminatı toplamı"
+  },
+  {
+   "ad": "makam",
+   "formul": "kuruş(makam_tazminati)",
+   "aciklama": "Makam, görev, temsil tazminatı (kullanıcının girdiği tutar)"
+  },
+  {
+   "ad": "ek_odeme",
+   "formul": "kuruş(eydma * ek_odeme_orani / 100)",
+   "aciklama": "Ek ödeme (375 KHK ek md. 9; yalnız damga vergisine tabi)"
+  },
+  {
+   "ad": "ilave_odeme",
+   "formul": "kuruş(param.memur_ilave_odeme_gostergesi * aylik_katsayi)",
+   "aciklama": "İlave ödeme (375 KHK ek md. 40; vergi ve prim kesintisi yok, damga vergisi var)"
+  },
+  {
+   "ad": "ts_ikramiyesi",
+   "formul": "eğer(sendika = \"evet\"; kuruş(param.memur_ts_ikramiyesi_gostergesi * aylik_katsayi); 0)",
+   "aciklama": "Toplu sözleşme ikramiyesi (375 KHK ek md. 4; yalnız sendika üyesine, her ay)"
+  },
+  {
+   "ad": "es_yardimi",
+   "formul": "eğer(medeni = \"evli\" ve es_calisiyor = \"hayir\"; kuruş(param.memur_es_gostergesi * aylik_katsayi); 0)",
+   "aciklama": "Aile yardımı — eş (657 md. 202–203; eş çalışmıyor ve aylık almıyorsa)"
+  },
+  {
+   "ad": "cocuk_birim",
+   "formul": "param.memur_cocuk_gostergesi * aylik_katsayi",
+   "aciklama": "Bir çocuk için aile yardımı (6 yaş üstü), yuvarlanmamış"
+  },
+  {
+   "ad": "engelli_kati",
+   "formul": "1 + param.memur_engelli_cocuk_artis_orani / 100",
+   "aciklama": "Engelli çocuk artırımı katsayısı (toplu sözleşme: %60)"
+  },
+  {
+   "ad": "cocuk_yardimi",
+   "formul": "kuruş((cocuk_0_6 - engelli_cocuk_0_6) * kuruş(cocuk_birim * param.memur_cocuk_0_6_kati) + (cocuk_6_ustu - engelli_cocuk_6_ustu) * kuruş(cocuk_birim) + engelli_cocuk_0_6 * kuruş(cocuk_birim * param.memur_cocuk_0_6_kati * engelli_kati) + engelli_cocuk_6_ustu * kuruş(cocuk_birim * engelli_kati))",
+   "aciklama": "Aile yardımı — çocuklar (0–6 yaş iki kat; engelli çocuk artırımlı)"
+  },
+  {
+   "ad": "gv_matrahina_giren",
+   "formul": "kuruş(aylik + ek_gosterge_ayligi + taban_ayligi + kidem_ayligi + yan_odeme + oht + makam)",
+   "aciklama": "Gelir vergisine tabi kalemler toplamı"
+  },
+  {
+   "ad": "dv_matrahi",
+   "formul": "kuruş(gv_matrahina_giren + ek_odeme + ilave_odeme + ts_ikramiyesi)",
+   "aciklama": "Damga vergisi matrahı (aile yardımı hariç)"
+  },
+  {
+   "ad": "toplam_brut",
+   "formul": "kuruş(dv_matrahi + es_yardimi + cocuk_yardimi)",
+   "aciklama": "Toplam brüt ödeme"
+  },
+  {
+   "ad": "prime_esas_kazanc",
+   "formul": "eğer(rejim = \"5510\"; kuruş(aylik + ek_gosterge_ayligi + taban_ayligi + kidem_ayligi + oht_asil + makam); 0)",
+   "aciklama": "5510 md. 80: prime esas kazanç (aylık, ek gösterge, taban, kıdem, asıl ÖHT, makam/görev/temsil)"
+  },
+  {
+   "ad": "emeklilik_primi_personel",
+   "formul": "kuruş(prime_esas_kazanc * param.memur_5510_myo_personel / 100)",
+   "aciklama": "Malullük, yaşlılık ve ölüm sigortası primi — personel payı"
+  },
+  {
+   "ad": "gss_primi_personel",
+   "formul": "kuruş(prime_esas_kazanc * param.memur_5510_gss_personel / 100)",
+   "aciklama": "Genel sağlık sigortası primi — personel payı"
+  },
+  {
+   "ad": "emeklilik_primi_isveren",
+   "formul": "kuruş(prime_esas_kazanc * param.memur_5510_myo_isveren / 100)",
+   "aciklama": "Malullük, yaşlılık ve ölüm sigortası primi — kurum payı"
+  },
+  {
+   "ad": "gss_primi_isveren",
+   "formul": "kuruş(prime_esas_kazanc * param.memur_5510_gss_isveren / 100)",
+   "aciklama": "Genel sağlık sigortası primi — kurum payı"
+  },
+  {
+   "ad": "yansima_orani",
+   "formul": "eğer(rejim = \"5434\"; tablo_bul_alt(ek_gosterge; param.memur_5434_yansima; 2); 0)",
+   "aciklama": "5434 ek md. 70/b yansıma oranı (ek göstergeye göre, %)"
+  },
+  {
+   "ad": "yansima",
+   "formul": "kuruş(eydma * yansima_orani / 100)",
+   "aciklama": "Yansıma: en yüksek devlet memuru aylığı × oran (yalnız keseneğe esas aylıkta)"
+  },
+  {
+   "ad": "kesenek_gostergesi",
+   "formul": "eğer(rejim = \"5434\"; hücre(tablo.gosterge; kesenek_derece; kesenek_kademe + 1); 0)",
+   "aciklama": "Emekli keseneğine esas derece/kademenin göstergesi"
+  },
+  {
+   "ad": "kesenege_esas_aylik",
+   "formul": "eğer(rejim = \"5434\"; kuruş(kuruş(kesenek_gostergesi * aylik_katsayi) + ek_gosterge_ayligi + taban_ayligi + kidem_ayligi + yansima); 0)",
+   "aciklama": "Keseneğe esas aylık (gösterge, ek gösterge, taban, kıdem, yansıma)"
+  },
+  {
+   "ad": "sosyal_guvenlik_matrahi",
+   "formul": "eğer(rejim = \"5510\"; prime_esas_kazanc; kesenege_esas_aylik)",
+   "aciklama": "Sosyal güvenlik kesintisinin matrahı: 5510 prime esas kazanç, 5434 keseneğe esas aylık"
+  },
+  {
+   "ad": "emekli_kesenegi",
+   "formul": "kuruş(kesenege_esas_aylik * param.memur_5434_kesenek / 100)",
+   "aciklama": "Emekli keseneği — kişi payı (5434 md. 14/a, %16)"
+  },
+  {
+   "ad": "kurum_karsiligi",
+   "formul": "kuruş(kesenege_esas_aylik * param.memur_5434_kurum / 100)",
+   "aciklama": "Kurum karşılığı (5434 md. 14/d, %20)"
+  },
+  {
+   "ad": "kurum_gss",
+   "formul": "kuruş(kesenege_esas_aylik * param.memur_5434_gss_kurum / 100)",
+   "aciklama": "Kurum genel sağlık sigortası payı (5510 geç. md. 4, %12)"
+  },
+  {
+   "ad": "sosyal_guvenlik_kesintisi",
+   "formul": "kuruş(emeklilik_primi_personel + gss_primi_personel + emekli_kesenegi)",
+   "aciklama": "Personelden kesilen sosyal güvenlik payı"
+  },
+  {
+   "ad": "sendika_kesintisi",
+   "formul": "eğer(sendika = \"evet\"; kuruş(sendika_aidati); 0)",
+   "aciklama": "Sendika aidatı (GVK 63: matrahtan indirilir)"
+  },
+  {
+   "ad": "matrah_indirim_oncesi",
+   "formul": "kuruş(max(0; gv_matrahina_giren - sosyal_guvenlik_kesintisi - sendika_kesintisi))",
+   "aciklama": "Engellilik indiriminden önceki gelir vergisi matrahı"
+  },
+  {
+   "ad": "engellilik_indirimi",
+   "formul": "min(engelli_indirimi; matrah_indirim_oncesi)",
+   "aciklama": "Uygulanan engellilik indirimi (GVK 31; matrahı aşamaz)"
+  },
+  {
+   "ad": "gv_matrahi",
+   "formul": "kuruş(matrah_indirim_oncesi - engellilik_indirimi)",
+   "aciklama": "Bu ayın gelir vergisi matrahı"
+  },
+  {
+   "ad": "onceki_aylar",
+   "plan": {
+    "satir": "eğer(kumulatif_girildi = 1; 0; ay - 1)",
+    "adimlar": [
+     {
+      "ad": "matrah",
+      "formul": "ay_matrahi(tarih(yılı(donem); satır(); 1))"
+     }
+    ]
+   },
+   "aciklama": "Kümülatif girilmediyse önceki her ayın matrahı, o ayın katsayılarıyla (aynı kadro ve girdiler varsayılır; tahmini)"
+  },
+  {
+   "ad": "onceki_kumulatif",
+   "formul": "eğer(kumulatif_girildi = 1; kuruş(kumulatif_matrah); kuruş(topla(onceki_aylar; \"matrah\")))",
+   "aciklama": "Önceki ayların kümülatif matrahı (girilmediyse önceki ayların kendi katsayılarıyla tahmin)"
+  },
+  {
+   "ad": "gv_hesaplanan",
+   "formul": "kuruş(dilim(onceki_kumulatif + gv_matrahi; param.gv_tarife_ucret) - dilim(onceki_kumulatif; param.gv_tarife_ucret))",
+   "aciklama": "Hesaplanan gelir vergisi (kümülatif ücret tarifesi, GVK 103)"
+  },
+  {
+   "ad": "asgari_ucret_matrahi",
+   "formul": "param.asgari_ucret_brut - kuruş(param.asgari_ucret_brut * param.sgk_isci_orani / 100) - kuruş(param.asgari_ucret_brut * param.issizlik_isci_orani / 100)",
+   "aciklama": "Asgari ücretin aylık gelir vergisi matrahı"
+  },
+  {
+   "ad": "asgari_gv_istisnasi_ay",
+   "formul": "kuruş(dilim(asgari_ucret_matrahi * (ay - 1) + asgari_ucret_matrahi; param.gv_tarife_ucret) - dilim(asgari_ucret_matrahi * (ay - 1); param.gv_tarife_ucret))",
+   "aciklama": "Bu ayın asgari ücret gelir vergisi istisnası (GVK 23/18)"
+  },
+  {
+   "ad": "asgari_gv_istisnasi",
+   "formul": "min(gv_hesaplanan; asgari_gv_istisnasi_ay)",
+   "aciklama": "Uygulanan istisna (hesaplanan vergiyi aşamaz)"
+  },
+  {
+   "ad": "gelir_vergisi",
+   "formul": "kuruş(gv_hesaplanan - asgari_gv_istisnasi)",
+   "aciklama": "Kesilecek gelir vergisi"
+  },
+  {
+   "ad": "dv_hesaplanan",
+   "formul": "kuruş(dv_matrahi * param.damga_ucret_binde / 1000)",
+   "aciklama": "Hesaplanan damga vergisi (binde 7,59)"
+  },
+  {
+   "ad": "asgari_dv_istisnasi",
+   "formul": "min(dv_hesaplanan; kuruş(param.asgari_ucret_brut * param.damga_ucret_binde / 1000))",
+   "aciklama": "Asgari ücret damga vergisi istisnası"
+  },
+  {
+   "ad": "damga_vergisi",
+   "formul": "kuruş(dv_hesaplanan - asgari_dv_istisnasi)",
+   "aciklama": "Kesilecek damga vergisi"
+  },
+  {
+   "ad": "bes_kesintisi",
+   "formul": "eğer(bes = \"evet\"; eğer(rejim = \"5510\"; kuruş(prime_esas_kazanc * param.memur_bes_orani / 100); kuruş(bes_tutari)); 0)",
+   "aciklama": "BES otomatik katılım katkı payı (4632 ek md. 2; 5434'te bordrodaki tutar). Matrahtan indirilmez"
+  },
+  {
+   "ad": "toplam_kesinti",
+   "formul": "kuruş(sosyal_guvenlik_kesintisi + gelir_vergisi + damga_vergisi + sendika_kesintisi + bes_kesintisi)",
+   "aciklama": "Toplam kesinti"
+  },
+  {
+   "ad": "net_maas",
+   "formul": "kuruş(toplam_brut - toplam_kesinti)",
+   "aciklama": "Net ödenecek"
+  },
+  {
+   "ad": "kurum_payi",
+   "formul": "kuruş(emeklilik_primi_isveren + gss_primi_isveren + kurum_karsiligi + kurum_gss)",
+   "aciklama": "Kurumun ödediği sosyal güvenlik payları (bilgi)"
+  },
+  {
+   "ad": "isveren_maliyeti",
+   "formul": "kuruş(toplam_brut + kurum_payi)",
+   "aciklama": "Kuruma toplam maliyet (bilgi)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "aylik",
+   "formul": "aylik",
+   "etiket": "Aylık (gösterge × aylık katsayı)"
+  },
+  {
+   "ad": "ek_gosterge_ayligi",
+   "formul": "ek_gosterge_ayligi",
+   "etiket": "Ek gösterge aylığı"
+  },
+  {
+   "ad": "taban_ayligi",
+   "formul": "taban_ayligi",
+   "etiket": "Taban aylığı (1000 × taban katsayısı)"
+  },
+  {
+   "ad": "kidem_ayligi",
+   "formul": "kidem_ayligi",
+   "etiket": "Kıdem aylığı"
+  },
+  {
+   "ad": "yan_odeme",
+   "formul": "yan_odeme",
+   "etiket": "Yan ödeme (toplam puan × yan ödeme katsayısı)"
+  },
+  {
+   "ad": "oht",
+   "formul": "oht",
+   "etiket": "Özel hizmet tazminatı toplamı"
+  },
+  {
+   "ad": "ek_odeme",
+   "formul": "ek_odeme",
+   "etiket": "Ek ödeme (375 KHK ek md. 9; yalnız damga vergisine tabi)"
+  },
+  {
+   "ad": "ilave_odeme",
+   "formul": "ilave_odeme",
+   "etiket": "İlave ödeme (375 KHK ek md. 40; vergi ve prim kesintisi yok, damga vergisi var)"
+  },
+  {
+   "ad": "ts_ikramiyesi",
+   "formul": "ts_ikramiyesi",
+   "etiket": "Toplu sözleşme ikramiyesi (375 KHK ek md. 4; yalnız sendika üyesine, her ay)"
+  },
+  {
+   "ad": "es_yardimi",
+   "formul": "es_yardimi",
+   "etiket": "Aile yardımı — eş (657 md. 202–203; eş çalışmıyor ve aylık almıyorsa)"
+  },
+  {
+   "ad": "cocuk_yardimi",
+   "formul": "cocuk_yardimi",
+   "etiket": "Aile yardımı — çocuklar (0–6 yaş iki kat; engelli çocuk artırımlı)"
+  },
+  {
+   "ad": "gv_matrahina_giren",
+   "formul": "gv_matrahina_giren",
+   "etiket": "Gelir vergisine tabi kalemler toplamı"
+  },
+  {
+   "ad": "dv_matrahi",
+   "formul": "dv_matrahi",
+   "etiket": "Damga vergisi matrahı (aile yardımı hariç)"
+  },
+  {
+   "ad": "toplam_brut",
+   "formul": "toplam_brut",
+   "etiket": "Toplam brüt ödeme"
+  },
+  {
+   "ad": "sosyal_guvenlik_matrahi",
+   "formul": "sosyal_guvenlik_matrahi",
+   "etiket": "Sosyal güvenlik kesintisinin matrahı: 5510 prime esas kazanç, 5434 keseneğe esas aylık"
+  },
+  {
+   "ad": "yansima",
+   "formul": "yansima",
+   "etiket": "Yansıma: en yüksek devlet memuru aylığı × oran (yalnız keseneğe esas aylıkta)"
+  },
+  {
+   "ad": "sosyal_guvenlik_kesintisi",
+   "formul": "sosyal_guvenlik_kesintisi",
+   "etiket": "Personelden kesilen sosyal güvenlik payı"
+  },
+  {
+   "ad": "sendika_kesintisi",
+   "formul": "sendika_kesintisi",
+   "etiket": "Sendika aidatı (GVK 63: matrahtan indirilir)"
+  },
+  {
+   "ad": "engellilik_indirimi",
+   "formul": "engellilik_indirimi",
+   "etiket": "Uygulanan engellilik indirimi (GVK 31; matrahı aşamaz)"
+  },
+  {
+   "ad": "gv_matrahi",
+   "formul": "gv_matrahi",
+   "etiket": "Bu ayın gelir vergisi matrahı"
+  },
+  {
+   "ad": "onceki_kumulatif",
+   "formul": "onceki_kumulatif",
+   "etiket": "Önceki ayların kümülatif matrahı (girilmediyse önceki aylar kendi katsayılarıyla tahmin)"
+  },
+  {
+   "ad": "gv_hesaplanan",
+   "formul": "gv_hesaplanan",
+   "etiket": "Hesaplanan gelir vergisi (kümülatif ücret tarifesi, GVK 103)"
+  },
+  {
+   "ad": "asgari_gv_istisnasi",
+   "formul": "asgari_gv_istisnasi",
+   "etiket": "Uygulanan istisna (hesaplanan vergiyi aşamaz)"
+  },
+  {
+   "ad": "gelir_vergisi",
+   "formul": "gelir_vergisi",
+   "etiket": "Kesilecek gelir vergisi"
+  },
+  {
+   "ad": "damga_vergisi",
+   "formul": "damga_vergisi",
+   "etiket": "Kesilecek damga vergisi"
+  },
+  {
+   "ad": "bes_kesintisi",
+   "formul": "bes_kesintisi",
+   "etiket": "BES otomatik katılım katkı payı (4632 ek md. 2; 5434'te bordrodaki tutar). Matrahtan indirilmez"
+  },
+  {
+   "ad": "toplam_kesinti",
+   "formul": "toplam_kesinti",
+   "etiket": "Toplam kesinti"
+  },
+  {
+   "ad": "net_maas",
+   "formul": "net_maas",
+   "etiket": "Net ödenecek"
+  },
+  {
+   "ad": "kurum_payi",
+   "formul": "kurum_payi",
+   "etiket": "Kurumun ödediği sosyal güvenlik payları (bilgi)"
+  },
+  {
+   "ad": "isveren_maliyeti",
+   "formul": "isveren_maliyeti",
+   "etiket": "Kuruma toplam maliyet (bilgi)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "V1 9/1 bekar 5510 Temmuz, kümülatif tahmini: önceki aylar kendi katsayılarıyla (sentetik)",
+   "girdi": {
+    "donem": "2026-07-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 976.82,
+    "ek_gosterge_ayligi": 0.0,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 31.51,
+    "yan_odeme": 399.72,
+    "oht": 5986.95,
+    "ek_odeme": 12722.26,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 0.0,
+    "es_yardimi": 0.0,
+    "cocuk_yardimi": 0.0,
+    "gv_matrahina_giren": 33189.92,
+    "dv_matrahi": 71065.23,
+    "toplam_brut": 71065.23,
+    "sendika_kesintisi": 0.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 28599.29,
+    "onceki_kumulatif": 151158.96,
+    "gv_hesaplanan": 4289.89,
+    "asgari_gv_istisnasi": 4289.89,
+    "gelir_vergisi": 0.0,
+    "damga_vergisi": 288.69,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 4879.32,
+    "net_maas": 66185.91,
+    "sosyal_guvenlik_matrahi": 32790.2,
+    "sosyal_guvenlik_kesintisi": 4590.63,
+    "yansima": 0,
+    "kurum_payi": 6394.09,
+    "isveren_maliyeti": 77459.32
+   }
+  },
+  {
+   "ad": "V1b V1 + bordrodaki kümülatif 151.158,96 (sentetik)",
+   "girdi": {
+    "donem": "2026-07-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 1,
+    "kumulatif_matrah": 151158.96
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 976.82,
+    "ek_gosterge_ayligi": 0.0,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 31.51,
+    "yan_odeme": 399.72,
+    "oht": 5986.95,
+    "ek_odeme": 12722.26,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 0.0,
+    "es_yardimi": 0.0,
+    "cocuk_yardimi": 0.0,
+    "gv_matrahina_giren": 33189.92,
+    "dv_matrahi": 71065.23,
+    "toplam_brut": 71065.23,
+    "sendika_kesintisi": 0.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 28599.29,
+    "onceki_kumulatif": 151158.96,
+    "gv_hesaplanan": 4289.89,
+    "asgari_gv_istisnasi": 4289.89,
+    "gelir_vergisi": 0.0,
+    "damga_vergisi": 288.69,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 4879.32,
+    "net_maas": 66185.91,
+    "sosyal_guvenlik_matrahi": 32790.2,
+    "sosyal_guvenlik_kesintisi": 4590.63,
+    "yansima": 0,
+    "kurum_payi": 6394.09,
+    "isveren_maliyeti": 77459.32
+   }
+  },
+  {
+   "ad": "V2 9/1 Ocak 2026 (2026/1 katsayıları) (sentetik)",
+   "girdi": {
+    "donem": "2026-01-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 860.48,
+    "ek_gosterge_ayligi": 0.0,
+    "taban_ayligi": 22722.79,
+    "kidem_ayligi": 27.76,
+    "yan_odeme": 352.11,
+    "oht": 5273.91,
+    "ek_odeme": 11207.06,
+    "ilave_odeme": 22157.36,
+    "ts_ikramiyesi": 0.0,
+    "es_yardimi": 0.0,
+    "cocuk_yardimi": 0.0,
+    "gv_matrahina_giren": 29237.05,
+    "dv_matrahi": 62601.47,
+    "toplam_brut": 62601.47,
+    "sendika_kesintisi": 0.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 25193.16,
+    "onceki_kumulatif": 0.0,
+    "gv_hesaplanan": 3778.97,
+    "asgari_gv_istisnasi": 3778.97,
+    "gelir_vergisi": 0.0,
+    "damga_vergisi": 224.45,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 4268.34,
+    "net_maas": 58333.13,
+    "sosyal_guvenlik_matrahi": 28884.94,
+    "sosyal_guvenlik_kesintisi": 4043.89,
+    "yansima": 0,
+    "kurum_payi": 5632.56,
+    "isveren_maliyeti": 68234.03
+   }
+  },
+  {
+   "ad": "V3 5/3 evli, 2 çocuk, sendika 350, Ağustos (sentetik)",
+   "girdi": {
+    "donem": "2026-08-01",
+    "rejim": "5510",
+    "derece": 5,
+    "kademe": 3,
+    "kesenek_derece": 5,
+    "kesenek_kademe": 3,
+    "ek_gosterge": 0,
+    "hizmet_yili": 12,
+    "yan_odeme_puani": 900,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 50,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 95,
+    "makam_tazminati": 0,
+    "medeni": "evli",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 1,
+    "cocuk_6_ustu": 1,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "evet",
+    "sendika_aidati": 350.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 1410.08,
+    "ek_gosterge_ayligi": 0.0,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 378.12,
+    "yan_odeme": 449.68,
+    "oht": 7483.68,
+    "ek_odeme": 14219.0,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 1113.89,
+    "es_yardimi": 3581.14,
+    "cocuk_yardimi": 1181.64,
+    "gv_matrahina_giren": 35516.48,
+    "dv_matrahi": 76002.42,
+    "toplam_brut": 80765.2,
+    "sendika_kesintisi": 350.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 30257.13,
+    "onceki_kumulatif": 189928.41,
+    "gv_hesaplanan": 6047.85,
+    "asgari_gv_istisnasi": 5615.1,
+    "gelir_vergisi": 432.75,
+    "damga_vergisi": 326.16,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 6018.26,
+    "net_maas": 74746.94,
+    "sosyal_guvenlik_matrahi": 35066.8,
+    "sosyal_guvenlik_kesintisi": 4909.35,
+    "yansima": 0,
+    "kurum_payi": 6838.03,
+    "isveren_maliyeti": 87603.23
+   }
+  },
+  {
+   "ad": "V4 1/4 ek gös. 3600, 26 yıl, 5434, Aralık (sentetik)",
+   "girdi": {
+    "donem": "2026-12-01",
+    "rejim": "5434",
+    "derece": 1,
+    "kademe": 4,
+    "kesenek_derece": 1,
+    "kesenek_kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 26,
+    "yan_odeme_puani": 1000,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 60,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 120,
+    "makam_tazminati": 0,
+    "medeni": "evli",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "evet",
+    "sendika_aidati": 450.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 2363.27,
+    "ek_gosterge_ayligi": 5671.84,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 787.76,
+    "yan_odeme": 499.65,
+    "oht": 8980.42,
+    "ek_odeme": 17960.84,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 1113.89,
+    "es_yardimi": 3581.14,
+    "cocuk_yardimi": 0.0,
+    "gv_matrahina_giren": 44097.86,
+    "dv_matrahi": 88325.64,
+    "toplam_brut": 91906.78,
+    "sendika_kesintisi": 450.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 34636.58,
+    "onceki_kumulatif": 355929.88,
+    "gv_hesaplanan": 6927.32,
+    "asgari_gv_istisnasi": 5615.1,
+    "gelir_vergisi": 1312.22,
+    "damga_vergisi": 419.69,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 11193.19,
+    "net_maas": 80713.59,
+    "yansima": 21702.68,
+    "sosyal_guvenlik_matrahi": 56320.47,
+    "sosyal_guvenlik_kesintisi": 9011.28,
+    "kurum_payi": 18022.55,
+    "isveren_maliyeti": 109929.33
+   }
+  },
+  {
+   "ad": "V5 V4'ün 5510 karşılığı (sentetik)",
+   "girdi": {
+    "donem": "2026-12-01",
+    "rejim": "5510",
+    "derece": 1,
+    "kademe": 4,
+    "kesenek_derece": 1,
+    "kesenek_kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 26,
+    "yan_odeme_puani": 1000,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 60,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 120,
+    "makam_tazminati": 0,
+    "medeni": "evli",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "evet",
+    "sendika_aidati": 450.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 2363.27,
+    "ek_gosterge_ayligi": 5671.84,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 787.76,
+    "yan_odeme": 499.65,
+    "oht": 8980.42,
+    "ek_odeme": 17960.84,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 1113.89,
+    "es_yardimi": 3581.14,
+    "cocuk_yardimi": 0.0,
+    "gv_matrahina_giren": 44097.86,
+    "dv_matrahi": 88325.64,
+    "toplam_brut": 91906.78,
+    "sendika_kesintisi": 450.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 37544.11,
+    "onceki_kumulatif": 385834.97,
+    "gv_hesaplanan": 9145.36,
+    "asgari_gv_istisnasi": 5615.1,
+    "gelir_vergisi": 3530.26,
+    "damga_vergisi": 419.69,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 10503.7,
+    "net_maas": 81403.08,
+    "sosyal_guvenlik_matrahi": 43598.21,
+    "sosyal_guvenlik_kesintisi": 6103.75,
+    "yansima": 0,
+    "kurum_payi": 8501.66,
+    "isveren_maliyeti": 100408.44
+   }
+  },
+  {
+   "ad": "V6 7/2 engelli 2. derece, engelli çocuk 3 yaş, Ekim (sentetik)",
+   "girdi": {
+    "donem": "2026-10-01",
+    "rejim": "5510",
+    "derece": 7,
+    "kademe": 2,
+    "kesenek_derece": 7,
+    "kesenek_kademe": 2,
+    "ek_gosterge": 0,
+    "hizmet_yili": 6,
+    "yan_odeme_puani": 700,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 45,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 90,
+    "makam_tazminati": 0,
+    "medeni": "evli",
+    "es_calisiyor": "evet",
+    "cocuk_0_6": 1,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 1,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 7000,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 1134.37,
+    "ek_gosterge_ayligi": 0.0,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 189.06,
+    "yan_odeme": 349.75,
+    "oht": 6735.31,
+    "ek_odeme": 13470.63,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 0.0,
+    "es_yardimi": 0.0,
+    "cocuk_yardimi": 1260.41,
+    "gv_matrahina_giren": 34203.41,
+    "dv_matrahi": 72827.09,
+    "toplam_brut": 74087.5,
+    "sendika_kesintisi": 0.0,
+    "engellilik_indirimi": 7000,
+    "gv_matrahi": 22463.9,
+    "onceki_kumulatif": 181120.5,
+    "gv_hesaplanan": 4048.81,
+    "asgari_gv_istisnasi": 4048.81,
+    "gelir_vergisi": 0.0,
+    "damga_vergisi": 302.06,
+    "bes_kesintisi": 0.0,
+    "toplam_kesinti": 5041.57,
+    "net_maas": 69045.93,
+    "sosyal_guvenlik_matrahi": 33853.66,
+    "sosyal_guvenlik_kesintisi": 4739.51,
+    "yansima": 0,
+    "kurum_payi": 6601.46,
+    "isveren_maliyeti": 80688.96
+   }
+  },
+  {
+   "ad": "V7 teknik 1/4 ÖHT %168, BES %3, sendika 500, Kasım (sentetik)",
+   "girdi": {
+    "donem": "2026-11-01",
+    "rejim": "5510",
+    "derece": 1,
+    "kademe": 4,
+    "kesenek_derece": 1,
+    "kesenek_kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 18,
+    "yan_odeme_puani": 1300,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 168,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 150,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "evet",
+    "sendika_aidati": 500.0,
+    "bes": "evet",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aylik": 2363.27,
+    "ek_gosterge_ayligi": 5671.84,
+    "taban_ayligi": 25794.92,
+    "kidem_ayligi": 567.18,
+    "yan_odeme": 649.54,
+    "oht": 25145.17,
+    "ek_odeme": 22451.05,
+    "ilave_odeme": 25153.05,
+    "ts_ikramiyesi": 1113.89,
+    "es_yardimi": 0.0,
+    "cocuk_yardimi": 0.0,
+    "gv_matrahina_giren": 60191.92,
+    "dv_matrahi": 108909.91,
+    "toplam_brut": 108909.91,
+    "sendika_kesintisi": 500.0,
+    "engellilik_indirimi": 0,
+    "gv_matrahi": 51355.99,
+    "onceki_kumulatif": 476504.14,
+    "gv_hesaplanan": 13866.12,
+    "asgari_gv_istisnasi": 5615.1,
+    "gelir_vergisi": 8251.02,
+    "damga_vergisi": 575.93,
+    "bes_kesintisi": 1786.27,
+    "toplam_kesinti": 19449.15,
+    "net_maas": 89460.76,
+    "sosyal_guvenlik_matrahi": 59542.38,
+    "sosyal_guvenlik_kesintisi": 8335.93,
+    "yansima": 0,
+    "kurum_payi": 11610.77,
+    "isveren_maliyeti": 120520.68
+   }
+  },
+  {
+   "ad": "V8 resmî: şube müdürü 1/1, 5434 (genelge 102.085,23; fark 2,08 TL, ilk dilim)",
+   "girdi": {
+    "donem": "2026-01-01",
+    "rejim": "5434",
+    "derece": 1,
+    "kademe": 1,
+    "kesenek_derece": 1,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 25,
+    "yan_odeme_puani": 1100,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 135,
+    "oht_ilave_puani": 40,
+    "ek_odeme_orani": 170,
+    "makam_tazminati": 0,
+    "medeni": "evli",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 1,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "V8: Temmuz 2026 katsayıları, ilk dilim varsayımı"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "toplam_brut": 115255.41,
+    "dv_matrahi": 111674.27,
+    "gv_matrahina_giren": 61076.7,
+    "gv_matrahi": 52110.8,
+    "sosyal_guvenlik_matrahi": 56036.88,
+    "sosyal_guvenlik_kesintisi": 8965.9,
+    "gelir_vergisi": 3605.29,
+    "damga_vergisi": 596.91,
+    "net_maas": 102087.31
+   }
+  },
+  {
+   "ad": "Hata: 2027 Ocak katsayısı yok",
+   "girdi": {
+    "donem": "2027-01-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Bu ay için memur maaş katsayıları henüz yayımlanmadı; Hazine ve Maliye Bakanlığı genelgesi çıkınca hesaplanabilir."
+  },
+  {
+   "ad": "Hata: 2025 Aralık kayıt öncesi",
+   "girdi": {
+    "donem": "2025-12-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Seçilen ay için kayıtlı memur maaş katsayısı yok (kayıtlı ilk dönemden önce)."
+  },
+  {
+   "ad": "Hata: 1. derecede 5. kademe yok",
+   "girdi": {
+    "donem": "2026-07-01",
+    "rejim": "5510",
+    "derece": 1,
+    "kademe": 5,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Seçilen derecede bu kademe yok (657 sayılı Kanun md. 43, I sayılı cetvel)."
+  },
+  {
+   "ad": "Hata: engelli çocuk fazla",
+   "girdi": {
+    "donem": "2026-07-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 1,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Engelli çocuk sayısı (0–6 yaş), 0–6 yaş çocuk sayısını aşamaz."
+  },
+  {
+   "ad": "Hata: hizmet yılı kesirli",
+   "girdi": {
+    "donem": "2026-07-01",
+    "rejim": "5510",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 9,
+    "kesenek_kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 2.5,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Hizmet yılını 0 ile 50 arasında tam sayı olarak girin."
+  },
+  {
+   "ad": "Hata: 5434 keseneğe esas kademe yok",
+   "girdi": {
+    "donem": "2026-07-01",
+    "rejim": "5434",
+    "derece": 9,
+    "kademe": 1,
+    "kesenek_derece": 1,
+    "kesenek_kademe": 6,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "is_riski_puani": 0,
+    "temin_guclugu_puani": 0,
+    "mali_sorumluluk_puani": 0,
+    "oht_orani": 40,
+    "oht_ilave_puani": 0,
+    "ek_odeme_orani": 85,
+    "makam_tazminati": 0,
+    "medeni": "bekar",
+    "es_calisiyor": "hayir",
+    "cocuk_0_6": 0,
+    "cocuk_6_ustu": 0,
+    "engelli_cocuk_0_6": 0,
+    "engelli_cocuk_6_ustu": 0,
+    "sendika": "hayir",
+    "sendika_aidati": 0.0,
+    "bes": "hayir",
+    "bes_tutari": 0,
+    "engelli_indirimi": 0,
+    "kumulatif_girildi": 0,
+    "kumulatif_matrah": 0
+   },
+   "param": {
+    "memur_katsayi_tarihcesi": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793,
+      0.440141,
+      "06.01.2026 tarihli, Sıra No 1"
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915,
+      0.499649,
+      "02.07.2026 tarihli, Sıra No 5"
+     ]
+    ],
+    "memur_taban_gostergesi": 1000,
+    "memur_kidem_gostergesi_yil": 20,
+    "memur_kidem_gostergesi_azami": 500,
+    "memur_kidem_azami_yil": 25,
+    "memur_eydma_gostergesi": 9500,
+    "memur_es_gostergesi": 2273,
+    "memur_cocuk_gostergesi": 250,
+    "memur_cocuk_0_6_kati": 2,
+    "memur_engelli_cocuk_artis_orani": 60,
+    "memur_ts_ikramiyesi_gostergesi": 707,
+    "memur_ilave_odeme_gostergesi": 15965,
+    "memur_5510_myo_personel": 9,
+    "memur_5510_myo_isveren": 12,
+    "memur_5510_gss_personel": 5,
+    "memur_5510_gss_isveren": 7.5,
+    "memur_5434_kesenek": 16,
+    "memur_5434_kurum": 20,
+    "memur_5434_gss_kurum": 12,
+    "memur_bes_orani": 3,
+    "memur_5434_yansima": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "asgari_ucret_brut": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Emekli keseneğine esas derecede bu kademe yok (657 sayılı Kanun md. 43, I sayılı cetvel)."
+  }
+ ]
+}

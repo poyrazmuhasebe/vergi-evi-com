@@ -1,0 +1,60 @@
+{
+  "bicim": 1,
+  "aciklama": "İskonto (indirim): tek ya da zincir iskonto, toplam etkin iskonto oranı, isteğe bağlı KDV ve hedef net fiyattan gereken ek iskonto oranı. Zincir: her adımda iskonto = kalan × oran / 100, kalan = kalan − iskonto (net = liste × Π(1 − oran / 100)); etkin oran = (1 − net / liste) × 100; hedef: gereken oran = (1 − hedef / zincir sonrası fiyat) × 100; KDV iskonto sonrası tutar üzerinden. Yuvarlama yalnız gösterimde. Oran listesi (\"10+5+2\") aracın kodunda ayrıştırılıp 'oranlar' listesi olarak verilir. KDV oranının izinli oranlardan biri olması (mesajı yürürlükteki genel orana göre değişir) kodda, liste fiyatı denetiminden sonra ve bu tanımın kalan doğrulamalarından önce yapılır. Boş ya da sayı olmayan liste fiyatı ve hedef −1 olarak verilir.",
+  "girdiler": [
+    {"ad": "mod", "tur": "metin", "etiket": "Hesaplama türü (zincir / hedef)"},
+    {"ad": "liste", "tur": "sayi", "etiket": "Liste fiyatı"},
+    {"ad": "oranlar", "tur": "liste", "etiket": "İskonto oranları (%)", "kaynak": "kod", "aciklama": "Aracın kodu verir: kullanıcının yazdığı \"10+5+2\" metni ayrıştırılıp (her oran 0–100, en çok 10 oran) sırayla satır listesi olarak.",
+     "sutunlar": [{"ad": "oran", "tur": "sayi"}]},
+    {"ad": "hedef", "tur": "sayi", "etiket": "Hedef net fiyat"},
+    {"ad": "kdv_var", "tur": "sayi", "etiket": "KDV eklenir (1/0)"},
+    {"ad": "kdv_orani", "tur": "sayi", "etiket": "KDV oranı (%)", "kaynak": "kod", "aciklama": "Aracın kodu verir ve izinli oranlardan biri olduğunu denetler (KDV eklenmiyorsa 0)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "mod = \"zincir\" veya mod = \"hedef\"", "mesaj": "Hesaplama türünü seçin.", "alan": "mod"},
+    {"kosul": "liste > 0 ve liste <= 10000000000000", "mesaj": "Liste fiyatını girin (0'dan büyük olmalı).", "alan": "liste"},
+    {"kosul": "mod <> \"zincir\" veya satır_sayısı(oranlar) > 0", "mesaj": "En az bir iskonto oranı girin (ör. 10 veya 10+5+2).", "alan": "oranlar"},
+    {"kosul": "mod <> \"hedef\" veya (hedef > 0 ve hedef <= 10000000000000)", "mesaj": "Hedef net fiyatı girin (0'dan büyük olmalı).", "alan": "hedef"},
+    {"kosul": "mod <> \"hedef\" veya zincir_sonu > 0", "mesaj": "Uygulanmış iskontolar fiyatı sıfırlıyor; hedef fiyat için ek iskonto hesaplanamaz.", "alan": "oranlar", "sonra": "zincir_sonu"},
+    {"kosul": "mod <> \"hedef\" veya satır_sayısı(oranlar) = 0 veya hedef <= zincir_sonu", "mesaj": "Hedef net fiyat, uygulanmış iskontolardan sonraki fiyattan büyük olamaz.", "alan": "hedef", "sonra": "zincir_sonu"},
+    {"kosul": "mod <> \"hedef\" veya satır_sayısı(oranlar) > 0 veya hedef <= zincir_sonu", "mesaj": "Hedef net fiyat liste fiyatından büyük olamaz.", "alan": "hedef", "sonra": "zincir_sonu"}
+  ],
+  "adimlar": [
+    {"ad": "zincir", "aciklama": "Zincir iskonto adımları: her oran bir önceki adımdan kalan tutara uygulanır",
+     "plan": {"satir": "satır_sayısı(oranlar)", "adimlar": [
+       {"ad": "oran", "formul": "hücre(oranlar; satır(); \"oran\")", "aciklama": "Bu adımın iskonto oranı (%)"},
+       {"ad": "iskonto", "formul": "önceki(kalan; liste) * oran / 100", "aciklama": "Adımdaki iskonto tutarı"},
+       {"ad": "kalan", "formul": "önceki(kalan; liste) - iskonto", "aciklama": "Adımdan sonra kalan fiyat"}
+     ]}},
+    {"ad": "zincir_sonu", "formul": "son(zincir; \"kalan\"; liste)", "aciklama": "Uygulanan iskontolardan sonraki fiyat (oran yoksa liste fiyatı)"},
+    {"ad": "hedef_modu", "formul": "mod = \"hedef\"", "aciklama": "Hedef net fiyattan gereken oran mı hesaplanıyor"},
+    {"ad": "net_fiyat", "formul": "eğer(hedef_modu; hedef; zincir_sonu)", "aciklama": "İskonto sonrası net fiyat"},
+    {"ad": "kdv_tutari", "formul": "eğer(kdv_var = 1; net_fiyat * kdv_orani / 100; 0)", "aciklama": "KDV (iskonto sonrası tutar üzerinden)"}
+  ],
+  "ciktilar": [
+    {"ad": "adimlar", "formul": "zincir", "etiket": "Zincir iskonto adımları"},
+    {"ad": "gereken", "formul": "eğer(hedef_modu; (1 - hedef / zincir_sonu) * 100; boş())", "etiket": "Gereken (ek) iskonto oranı (%)"},
+    {"ad": "hedef_iskonto", "formul": "eğer(hedef_modu; zincir_sonu - hedef; boş())", "etiket": "Hedef için ek iskonto tutarı"},
+    {"ad": "net", "formul": "net_fiyat", "etiket": "Net fiyat"},
+    {"ad": "iskonto", "formul": "liste - net_fiyat", "etiket": "Toplam iskonto"},
+    {"ad": "etkin", "formul": "(1 - net_fiyat / liste) * 100", "etiket": "Etkin iskonto oranı (%)"},
+    {"ad": "kdv", "formul": "kdv_tutari", "etiket": "KDV"},
+    {"ad": "kdvDahil", "formul": "net_fiyat + kdv_tutari", "etiket": "KDV dahil tutar"}
+  ],
+  "testler": [
+    {"ad": "Zincir %10+%5+%2, %20 KDV (içerik örneği)", "girdi": {"mod": "zincir", "liste": 10000, "oranlar": [{"oran": 10}, {"oran": 5}, {"oran": 2}], "hedef": -1, "kdv_var": 1, "kdv_orani": 20},
+     "beklenen": {"net": 8379, "iskonto": 1621, "etkin": 16.21, "kdv": 1675.80, "kdvDahil": 10054.80}, "tolerans": 0.005},
+    {"ad": "Hedef 10.000 → 8.000 = %20", "girdi": {"mod": "hedef", "liste": 10000, "oranlar": [], "hedef": 8000, "kdv_var": 0, "kdv_orani": 0}, "beklenen": {"gereken": 20, "net": 8000}, "tolerans": 0.000001},
+    {"ad": "Hedef, %10+%5 uygulanmışken ek oran", "girdi": {"mod": "hedef", "liste": 10000, "oranlar": [{"oran": 10}, {"oran": 5}], "hedef": 8000, "kdv_var": 0, "kdv_orani": 0},
+     "beklenen": {"gereken": 6.43, "etkin": 20, "hedef_iskonto": 550}, "tolerans": 0.005},
+    {"ad": "Sıra bağımsız: %10+%5 = %14,5", "girdi": {"mod": "zincir", "liste": 100, "oranlar": [{"oran": 5}, {"oran": 10}], "hedef": -1, "kdv_var": 0, "kdv_orani": 0}, "beklenen": {"net": 85.5}, "tolerans": 0.000001},
+    {"ad": "%100 iskonto", "girdi": {"mod": "zincir", "liste": 500, "oranlar": [{"oran": 100}], "hedef": -1, "kdv_var": 0, "kdv_orani": 0}, "beklenen": {"net": 0, "etkin": 100}},
+    {"ad": "Hedef = liste", "girdi": {"mod": "hedef", "liste": 500, "oranlar": [], "hedef": 500, "kdv_var": 0, "kdv_orani": 0}, "beklenen": {"gereken": 0}},
+    {"ad": "KDV yok", "girdi": {"mod": "zincir", "liste": 2400, "oranlar": [{"oran": 25}], "hedef": -1, "kdv_var": 0, "kdv_orani": 0}, "beklenen": {"kdv": 0, "kdvDahil": 1800}},
+    {"ad": "Hata: hedef liste fiyatından büyük", "girdi": {"mod": "hedef", "liste": 1000, "oranlar": [], "hedef": 1200, "kdv_var": 0, "kdv_orani": 0}, "hata": "Hedef net fiyat liste fiyatından büyük olamaz."},
+    {"ad": "Hata: iskontolar fiyatı sıfırlıyor", "girdi": {"mod": "hedef", "liste": 1000, "oranlar": [{"oran": 100}], "hedef": 10, "kdv_var": 0, "kdv_orani": 0}, "hata": "Uygulanmış iskontolar fiyatı sıfırlıyor; hedef fiyat için ek iskonto hesaplanamaz."},
+    {"ad": "Hata: oran yok", "girdi": {"mod": "zincir", "liste": 1000, "oranlar": [], "hedef": -1, "kdv_var": 0, "kdv_orani": 0}, "hata": "En az bir iskonto oranı girin (ör. 10 veya 10+5+2)."},
+    {"ad": "Hata: tür", "girdi": {"mod": "x", "liste": 1000, "oranlar": [], "hedef": -1, "kdv_var": 0, "kdv_orani": 0}, "hata": "Hesaplama türünü seçin."},
+    {"ad": "Hata: hedef boş", "girdi": {"mod": "hedef", "liste": 1000, "oranlar": [], "hedef": -1, "kdv_var": 0, "kdv_orani": 0}, "hata": "Hedef net fiyatı girin (0'dan büyük olmalı)."}
+  ]
+}

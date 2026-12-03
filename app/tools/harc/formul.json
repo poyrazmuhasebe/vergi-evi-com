@@ -1,0 +1,813 @@
+{
+  "bicim": 1,
+  "aciklama": "Pasaport, sürücü belgesi, kimlik kartı, yurt dışından getirilen cep telefonu (IMEI) kaydı ve yurt dışı çıkış ödemeleri: harç (492 s. HK (6) sayılı tarife I/1, (8) sayılı tarife II ve VIII/1; yurt dışı çıkışta 5597 s.K. md. 1) ile harç olmayan bedeller (değerli kâğıt, vakıf hizmet) ayrı. Tutarlar Yıllık Parametreler'den (harc_*) Calculator::parametreler() ile girdi olarak gelir. Birim ve toplamlar yuvarla_tam(x; 2) ile (koddaki PHP round(x, 2) ile birebir).",
+  "girdiler": [
+    {
+      "ad": "belge",
+      "tur": "secim",
+      "etiket": "Belge türü",
+      "secenekler": [
+        "pasaport",
+        "surucu",
+        "kimlik",
+        "imei",
+        "yurtdisi"
+      ]
+    },
+    {
+      "ad": "sure",
+      "tur": "secim",
+      "etiket": "Pasaport süresi",
+      "secenekler": [
+        "6ay",
+        "1yil",
+        "2yil",
+        "3yil",
+        "3yilfazla"
+      ]
+    },
+    {
+      "ad": "muaf",
+      "tur": "sayi",
+      "etiket": "Harçtan muaf (pasaport ya da yurt dışı çıkış; 1/0)"
+    },
+    {
+      "ad": "islem",
+      "tur": "secim",
+      "etiket": "Sürücü belgesi işlemi",
+      "secenekler": [
+        "ilk",
+        "yenileme"
+      ]
+    },
+    {
+      "ad": "sinif",
+      "tur": "secim",
+      "etiket": "Sürücü belgesi sınıfı",
+      "secenekler": [
+        "A",
+        "B",
+        "diger"
+      ]
+    },
+    {
+      "ad": "neden",
+      "tur": "secim",
+      "etiket": "Kimlik kartı başvuru nedeni",
+      "secenekler": [
+        "degistirme",
+        "kayip"
+      ]
+    },
+    {
+      "ad": "adet",
+      "tur": "sayi",
+      "etiket": "Kişi / belge sayısı"
+    },
+    {
+      "ad": "pasaport_6ay",
+      "tur": "sayi",
+      "etiket": "Pasaport harcı 6 ay (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "pasaport_1yil",
+      "tur": "sayi",
+      "etiket": "Pasaport harcı 1 yıl (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "pasaport_2yil",
+      "tur": "sayi",
+      "etiket": "Pasaport harcı 2 yıl (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "pasaport_3yil",
+      "tur": "sayi",
+      "etiket": "Pasaport harcı 3 yıl (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "pasaport_3yilfazla",
+      "tur": "sayi",
+      "etiket": "Pasaport harcı 3 yıldan fazla (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "defter",
+      "tur": "sayi",
+      "etiket": "Pasaport defter bedeli (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "surucu_A",
+      "tur": "sayi",
+      "etiket": "Sürücü belgesi harcı A (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "surucu_B",
+      "tur": "sayi",
+      "etiket": "Sürücü belgesi harcı B (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "surucu_diger",
+      "tur": "sayi",
+      "etiket": "Sürücü belgesi harcı diğer (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "kart",
+      "tur": "sayi",
+      "etiket": "Sürücü belgesi kart bedeli (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "vakif_bedeli",
+      "tur": "sayi",
+      "etiket": "Vakıf hizmet bedeli (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "kimlik_degistirme",
+      "tur": "sayi",
+      "etiket": "Kimlik kartı bedeli (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "kimlik_kayip",
+      "tur": "sayi",
+      "etiket": "Kimlik kartı kayıp bedeli (Yıllık Parametreler harc_*)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "imei",
+      "tur": "sayi",
+      "etiket": "Cep telefonu (IMEI) kayıt harcı, cihaz başına (Yıllık Parametreler harc_imei)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin). Dayanak: 492 s. HK (8) s. tarife VIII/1; 2026: 54.258 TL (Seri No: 98 Tebliğ)."
+    },
+    {
+      "ad": "yurtdisi_cikis",
+      "tur": "sayi",
+      "etiket": "Yurt dışı çıkış harcı, kişi başına (Yıllık Parametreler harc_yurtdisi_cikis)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin). Dayanak: 5597 s.K. md. 1; 2026: 1.250 TL."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "adet >= 1 ve adet <= 20 ve aşağı(adet) = adet",
+      "mesaj": "Kişi / belge sayısı 1 ile 20 arasında olmalı."
+    },
+    {
+      "kosul": "belge = \"pasaport\" veya belge = \"surucu\" veya belge = \"kimlik\" veya belge = \"imei\" veya belge = \"yurtdisi\"",
+      "mesaj": "Belge türünü seçin."
+    },
+    {
+      "kosul": "belge <> \"pasaport\" veya sure = \"6ay\" veya sure = \"1yil\" veya sure = \"2yil\" veya sure = \"3yil\" veya sure = \"3yilfazla\"",
+      "mesaj": "Pasaport süresini seçin."
+    },
+    {
+      "kosul": "belge <> \"surucu\" veya islem = \"ilk\" veya islem = \"yenileme\"",
+      "mesaj": "Sürücü belgesi işlemini seçin."
+    },
+    {
+      "kosul": "belge <> \"surucu\" veya islem <> \"ilk\" veya sinif = \"A\" veya sinif = \"B\" veya sinif = \"diger\"",
+      "mesaj": "Sürücü belgesi sınıfını seçin."
+    },
+    {
+      "kosul": "belge <> \"kimlik\" veya neden = \"degistirme\" veya neden = \"kayip\"",
+      "mesaj": "Kimlik kartı başvuru nedenini seçin."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "pasaport_harci",
+      "formul": "eğer(sure = \"6ay\"; pasaport_6ay; eğer(sure = \"1yil\"; pasaport_1yil; eğer(sure = \"2yil\"; pasaport_2yil; eğer(sure = \"3yil\"; pasaport_3yil; pasaport_3yilfazla))))",
+      "aciklama": "Süreye göre maktu pasaport harcı"
+    },
+    {
+      "ad": "surucu_harci",
+      "formul": "eğer(islem <> \"ilk\"; 0; eğer(sinif = \"A\"; surucu_A; eğer(sinif = \"B\"; surucu_B; surucu_diger)))",
+      "aciklama": "Yeni tip belgenin yenilenmesinde harç alınmaz"
+    },
+    {
+      "ad": "harc_tek",
+      "formul": "eğer(belge = \"pasaport\"; eğer(muaf = 1; 0; pasaport_harci); eğer(belge = \"surucu\"; surucu_harci; eğer(belge = \"imei\"; imei; eğer(belge = \"yurtdisi\"; eğer(muaf = 1; 0; yurtdisi_cikis); 0))))",
+      "aciklama": "Kişi / cihaz başı harç (kimlik kartında harç yok; yurt dışı çıkışta muafsa 0)"
+    },
+    {
+      "ad": "degerli_tek",
+      "formul": "eğer(belge = \"pasaport\"; defter; eğer(belge = \"surucu\"; kart; eğer(belge = \"kimlik\"; eğer(neden = \"degistirme\"; kimlik_degistirme; kimlik_kayip); 0)))",
+      "aciklama": "Değerli kâğıt bedeli (harç değil; IMEI ve yurt dışı çıkışta yok)"
+    },
+    {
+      "ad": "vakif_tek",
+      "formul": "eğer(belge = \"surucu\"; vakif_bedeli; 0)",
+      "aciklama": "Vakıf hizmet bedeli (harç değil)"
+    },
+    {
+      "ad": "birim",
+      "formul": "yuvarla_tam(harc_tek + degerli_tek + vakif_tek; 2)",
+      "aciklama": "Kişi başı toplam"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "harc",
+      "formul": "yuvarla_tam(harc_tek * adet; 2)",
+      "etiket": "Harç"
+    },
+    {
+      "ad": "degerli",
+      "formul": "yuvarla_tam(degerli_tek * adet; 2)",
+      "etiket": "Değerli kâğıt bedeli"
+    },
+    {
+      "ad": "vakif",
+      "formul": "yuvarla_tam(vakif_tek * adet; 2)",
+      "etiket": "Vakıf hizmet bedeli"
+    },
+    {
+      "ad": "toplam",
+      "formul": "yuvarla_tam(birim * adet; 2)",
+      "etiket": "Toplam"
+    },
+    {
+      "ad": "birim",
+      "etiket": "Kişi başı"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Pasaport 10 yıl (içerik örneği)",
+      "girdi": {
+        "belge": "pasaport",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 13410.4,
+        "degerli": 1351,
+        "vakif": 0,
+        "toplam": 14761.4
+      }
+    },
+    {
+      "ad": "Pasaport 3 kişi",
+      "girdi": {
+        "belge": "pasaport",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 3,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "toplam": 44284.2
+      }
+    },
+    {
+      "ad": "B sınıfı ehliyet",
+      "girdi": {
+        "belge": "surucu",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 6754.6,
+        "degerli": 1690,
+        "vakif": 425,
+        "toplam": 8869.6
+      }
+    },
+    {
+      "ad": "Harçtan muaf pasaport",
+      "girdi": {
+        "belge": "pasaport",
+        "sure": "1yil",
+        "muaf": 1,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 0,
+        "degerli": 1351,
+        "vakif": 0,
+        "toplam": 1351
+      }
+    },
+    {
+      "ad": "Pasaport 6 ay",
+      "girdi": {
+        "belge": "pasaport",
+        "sure": "6ay",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "toplam": 4157.5
+      }
+    },
+    {
+      "ad": "A sınıfı ehliyet",
+      "girdi": {
+        "belge": "surucu",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "A",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "toplam": 4354.9
+      }
+    },
+    {
+      "ad": "Diğer sınıflar ehliyet",
+      "girdi": {
+        "belge": "surucu",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "diger",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "toplam": 13386.2
+      }
+    },
+    {
+      "ad": "Ehliyet yenileme harçsız",
+      "girdi": {
+        "belge": "surucu",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "yenileme",
+        "sinif": "",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 0,
+        "degerli": 1690,
+        "vakif": 425,
+        "toplam": 2115
+      }
+    },
+    {
+      "ad": "Kimlik kaybı",
+      "girdi": {
+        "belge": "kimlik",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "kayip",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 0,
+        "degerli": 440
+      }
+    },
+    {
+      "ad": "Adet 21",
+      "girdi": {
+        "belge": "pasaport",
+        "sure": "1yil",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 21,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "hata": "Kişi / belge sayısı 1 ile 20 arasında olmalı."
+    },
+    {
+      "ad": "Geçersiz belge",
+      "girdi": {
+        "belge": "x",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "hata": "Belge türünü seçin."
+    },
+    {
+      "ad": "Sınıf seçilmedi",
+      "girdi": {
+        "belge": "surucu",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "hata": "Sürücü belgesi sınıfını seçin."
+    },
+    {
+      "ad": "IMEI kaydı 1 cihaz (2026 tebliğ tutarı)",
+      "girdi": {
+        "belge": "imei",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 54258,
+        "degerli": 0,
+        "vakif": 0,
+        "toplam": 54258,
+        "birim": 54258
+      }
+    },
+    {
+      "ad": "IMEI kaydı 2 cihaz",
+      "girdi": {
+        "belge": "imei",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 2,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 108516,
+        "toplam": 108516
+      }
+    },
+    {
+      "ad": "Yurt dışı çıkış 4 kişi",
+      "girdi": {
+        "belge": "yurtdisi",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 4,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 5000,
+        "degerli": 0,
+        "vakif": 0,
+        "toplam": 5000
+      }
+    },
+    {
+      "ad": "Yurt dışı çıkış muaf",
+      "girdi": {
+        "belge": "yurtdisi",
+        "sure": "3yilfazla",
+        "muaf": 1,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "harc": 0,
+        "toplam": 0
+      }
+    },
+    {
+      "ad": "Yurt dışı çıkış 1 kişi (TÜRMOB sirküleri tutarı)",
+      "girdi": {
+        "belge": "yurtdisi",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "beklenen": {
+        "toplam": 1250
+      }
+    },
+    {
+      "ad": "Hata: geçersiz belge türü",
+      "girdi": {
+        "belge": "xyz",
+        "sure": "3yilfazla",
+        "muaf": 0,
+        "islem": "ilk",
+        "sinif": "B",
+        "neden": "degistirme",
+        "adet": 1,
+        "pasaport_6ay": 2806.5,
+        "pasaport_1yil": 4103,
+        "pasaport_2yil": 6698.5,
+        "pasaport_3yil": 9516,
+        "pasaport_3yilfazla": 13410.4,
+        "defter": 1351,
+        "surucu_A": 2239.9,
+        "surucu_B": 6754.6,
+        "surucu_diger": 11271.2,
+        "kart": 1690,
+        "vakif_bedeli": 425,
+        "kimlik_degistirme": 220,
+        "kimlik_kayip": 440,
+        "imei": 54258,
+        "yurtdisi_cikis": 1250
+      },
+      "hata": "Belge türünü seçin."
+    }
+  ]
+}

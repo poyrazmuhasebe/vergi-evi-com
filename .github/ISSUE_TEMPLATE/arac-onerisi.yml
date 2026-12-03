@@ -1,0 +1,36 @@
+name: Araç önerisi
+description: Yeni bir hesaplama aracı ya da mevcut araca özellik önerisi
+title: "[Öneri] "
+labels: ["arac-onerisi"]
+body:
+  - type: textarea
+    id: ne
+    attributes:
+      label: Hangi hesap?
+      description: Aracın ne hesaplayacağı ve kimin işine yarayacağı.
+    validations:
+      required: true
+  - type: textarea
+    id: dayanak
+    attributes:
+      label: Yasal dayanak
+      description: Hesabın dayandığı mevzuat (kanun, madde, tebliğ, genelge) ve bağlantılar.
+    validations:
+      required: true
+  - type: textarea
+    id: girdi-cikti
+    attributes:
+      label: Girdiler ve sonuçlar
+      description: Kullanıcı neyi girecek, araç neyi gösterecek?
+  - type: textarea
+    id: ornek
+    attributes:
+      label: Örnek hesap
+      description: Elle ya da resmî örnekten bir girdi ve beklenen sonuç (test vakası olarak kullanılır).
+  - type: dropdown
+    id: katki
+    attributes:
+      label: Geliştirmeye katkı verebilir misiniz?
+      options:
+        - Hayır, yalnız öneri
+        - Evet, PR göndermek isterim (docs/ARAC_GELISTIRME.md)

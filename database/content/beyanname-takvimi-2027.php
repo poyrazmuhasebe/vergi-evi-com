@@ -1,0 +1,53 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * 2027 beyanname ve ödeme takvimi — başlangıç verisi (takvim tablosu; dev/setup.php seed'i ve migration 0012 kullanır).
+ * Kurulumdan sonra kayıtlar Yönetim → Beyanname takvimi ekranından düzenlenir; bu dosya yalnız boş tabloya yüklenir.
+ *
+ * Tarihler kanuni sürelerden App\Core\Takvim ile hesaplanır: son gün hafta sonu ya da tam gün resmî tatile denk gelirse
+ * izleyen ilk iş günü (VUK md. 18). 2027 resmî tatilleri: 2429 sayılı Kanun; Ramazan Bayramı 9–11 Mart (arife 8 Mart),
+ * Kurban Bayramı 16–19 Mayıs (arife 15 Mayıs) — Diyanet İşleri Başkanlığı Dinî Günler takvimi. Yalnız son günü 2027'ye
+ * düşen yükümlülükler listelenir (ör. Aralık 2027 KDV'si 2028'dedir).
+ *
+ * Kaynak ve kontrol (23.11.2026):
+ *  - KDV: KDVK md. 41/46 (izleyen ayın 28'i, 7338 sayılı Kanun); 2 No.lu KDV izleyen ayın 25'i (KDV Genel Uygulama Tebliği; GİB 2026 takvimi)
+ *  - Muhtasar ve prim hizmet: GVK md. 98/119, 5510 md. 86 (izleyen ayın 26'sı); damga vergisi DVK md. 22 (muhtasarla birlikte)
+ *  - Geçici vergi: GVK mük. md. 120, KVK md. 32 — 7566 sayılı Kanun (RG 19.12.2025) 4. dönemi 2025'ten itibaren yeniden getirdi
+ *  - Yıllık gelir vergisi: GVK md. 92 (1–31 Mart), md. 117 (Mart ve Temmuz taksitleri); kurumlar vergisi KVK md. 14/21 (Nisan sonu)
+ *  - SGK: 5510 md. 88 (4/a primleri izleyen ayın sonu)
+ *  - e-Defter: 1 Sıra No.lu Elektronik Defter Genel Tebliği 4.3.4 — 5 Sıra No.lu Değişiklik Tebliğiyle değişik (RG 8.11.2024, sayı 32716):
+ *    aylık ya da (bildirimle) geçici vergi dönemi bazında yükleme; gelir vergisi mükellefleri ayın 10'u, diğerleri 14'ü
+ *  - Mali tatil: 5604 sayılı Kanun md. 1 (1–20 Temmuz; son günü tatile rastlayan beyan/ödeme süreleri tatilin son gününü izleyen
+ *    günden itibaren 7 gün uzar; KDV, muhtasar, damga ve SGK bildirimleri uygulamada kapsam dışı) — Haziran 2 No.lu KDV'ye teyit notu
+ *  - MTV: 197 sayılı Kanun md. 10 (Ocak ve Temmuz sonu); emlak vergisi: 1319 sayılı Kanun md. 30 (Mayıs ve Kasım sonu)
+ *  - Ba-Bs: 565 Sıra No.lu VUK Genel Tebliği ile Eylül 2024 döneminden itibaren kaldırıldı — kayıt yok, sayfada not var
+ * 7582 sayılı Kanun (RG 4.6.2026) beyan sürelerini değiştirmez (varlık barışı, tecil süresi vb.).
+ *
+ * Ek türler (02.12.2026; kitle süzgeci Takvim::KITLELER; mevcut kurulumlara migration 0076 — yalnız eksikleri ekler):
+ *  - Süreler GİB "Beyanname Verme ve Ödeme Süreleri" tablosu (15.01.2026,
+ *    https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FBeyannameVermeveOdemeSureleri.pdf)
+ *    ve EY Türkiye vergi takvimi (https://www.ey.com/tr_tr/services/tax/vergi-takvimi) ile çapraz kontrol edildi.
+ *  - ÖTV: 4760 s.K. md. 14–15 — (I) sayılı liste 1–15 dönemi aynı ayın 25'i, 16–son günü izleyen ayın 10'u; (II) tescile tabi
+ *    olmayanlar, (III), (IV) izleyen ayın 15'i. BSMV (6802 md. 28–33), KKDF (88/12944 BKK), ÖİV (6802 md. 39): izleyen ayın 15'i.
+ *    Şans oyunları vergisi (5602 s.K.): izleyen ayın 20'si. Konaklama vergisi (6802 md. 34): 26'sı. Dijital hizmet vergisi
+ *    (7194 md. 6) ve turizm payı (7183 md. 6; kurumlar aylık, diğerleri üç aylık): izleyen ayın son günü. Geri kazanım katılım payı
+ *    (2872 Çevre K. ek md. 11): üç aylık dönemi izleyen ayın son günü. Değerli konut vergisi (1319 s.K. mük. md. 42–49): beyan
+ *    20 Şubat, taksitler Şubat ve Ağustos sonu. Veraset ve intikal vergisi taksitleri (7338 s.K. md. 18): Mayıs ve Kasım sonu.
+ *    Defter açılış tasdiki (VUK md. 220–221, TTK md. 64/3): kullanılacağı yıldan önceki Aralık'ın son günü.
+ *  - Mali tatil ÖTV, BSMV, ÖİV, şans oyunları vergisi ve KKDF'ye uygulanmaz (Maliye sirküleri); diğer ek türlerin son günü 1–20
+ *    Temmuz'a düşmez. 7566 ve 7582 sayılı Kanunlar bu sürelerin hiçbirini değiştirmez.
+ *  - EY'de görülen "haberleşme vergisi" GİB tablosunda yok (dayanak doğrulanamadı) — eklenmedi; GVK geçici 67 tevkifatı, noter
+ *    makbuz beyannamesi, ilan-reklam/çevre temizlik vergisi (belediye) kapsam dışı.
+ */
+
+use App\Core\TakvimUretici;
+
+if (!class_exists(TakvimUretici::class)) {
+    require_once dirname(__DIR__, 2) . '/app/core/Takvim.php';
+    require_once dirname(__DIR__, 2) . '/app/core/TakvimUretici.php';
+}
+
+// Kurallar ve metinler App\Core\TakvimUretici'de (bu dosyanın eski satır içi hesabıyla birebir aynı; dev/tests/takvim-v1.json
+// ilk 94 kaydın değişmediğini denetler). Yalnız son günü 2027'ye düşen yükümlülükler.
+return TakvimUretici::uret('2027-01-01', '2027-12-31');

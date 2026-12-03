@@ -1,0 +1,4365 @@
+{
+    "bicim": 1,
+    "aciklama": "Toplu KDV hesabı (fiyat listesi). Yapıştırılan metni kod satırlara ayırır (ürün adı, tutar, isteğe bağlı oran; başlık satırı, karakter ve 1.000 satır sınırı, satır hataları kodda) ve geçerli satırları liste olarak verir; oranı olmayan satıra varsayılan oran uygulanır. Satır bazında kuruş yuvarlaması: KDV hariç → dahil: KDV = yuvarla(tutar × oran), toplam = tutar + KDV; KDV dahil → hariç: matrah = yuvarla(toplam ÷ (1 + oran)), KDV = toplam − matrah. Toplamlar yuvarlanmış satırların toplamı; oran dökümü oran anahtarına (4 basamak) göre gruplanıp küçükten büyüğe.",
+    "girdiler": [
+        {
+            "ad": "yon",
+            "tur": "secim",
+            "etiket": "Listedeki tutarlar",
+            "secenekler": [
+                "haric",
+                "dahil"
+            ]
+        },
+        {
+            "ad": "varsayilan_oran",
+            "tur": "sayi",
+            "etiket": "Varsayılan KDV oranı (%)"
+        },
+        {
+            "ad": "satir_sayisi",
+            "tur": "sayi",
+            "etiket": "Dolu satır sayısı",
+            "kaynak": "kod",
+            "aciklama": "Metindeki boş olmayan satırlar (başlık ve hatalı satırlar dahil)."
+        },
+        {
+            "ad": "kalemler",
+            "tur": "liste",
+            "etiket": "Geçerli satırlar",
+            "kaynak": "kod",
+            "aciklama": "Kodun metinden okuduğu tutar ve (varsa) oran; oran boşsa varsayılan.",
+            "sutunlar": [
+                {
+                    "ad": "tutar",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "varsayilan_oran >= 0 ve varsayilan_oran <= 100",
+            "mesaj": "Varsayılan KDV oranı 0 ile 100 arasında olmalı.",
+            "alan": "oran"
+        },
+        {
+            "kosul": "satir_sayisi > 0",
+            "mesaj": "En az bir satır girin (her satırda ürün adı ve tutar).",
+            "alan": "satirlar"
+        },
+        {
+            "kosul": "satır_sayısı(kalemler) > 0",
+            "mesaj": "Hiçbir satırda geçerli bir tutar bulunamadı. Her satırda ürün adı ve tutar olmalı (ör. Kalem 1;1.250,50).",
+            "alan": "satirlar"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "dahil",
+            "formul": "yon = \"dahil\"",
+            "aciklama": "Tutarlar KDV dahil mi"
+        },
+        {
+            "ad": "satirlar",
+            "aciklama": "Satır hesabı (kuruşa yuvarlanır)",
+            "plan": {
+                "satir": "satır_sayısı(kalemler)",
+                "adimlar": [
+                    {
+                        "ad": "oran",
+                        "formul": "eğer(boş_mu(hücre(kalemler; satır(); \"oran\")); varsayilan_oran; hücre(kalemler; satır(); \"oran\"))"
+                    },
+                    {
+                        "ad": "anahtar",
+                        "formul": "yuvarla_tam(oran; 4)",
+                        "aciklama": "Oran dökümü anahtarı"
+                    },
+                    {
+                        "ad": "tutar",
+                        "formul": "kuruş(hücre(kalemler; satır(); \"tutar\"))"
+                    },
+                    {
+                        "ad": "matrah",
+                        "formul": "eğer(dahil; kuruş(tutar / (1 + oran / 100)); tutar)"
+                    },
+                    {
+                        "ad": "kdv",
+                        "formul": "eğer(dahil; kuruş(tutar - matrah); kuruş(tutar * oran / 100))"
+                    },
+                    {
+                        "ad": "toplam",
+                        "formul": "eğer(dahil; tutar; kuruş(tutar + kdv))"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "oran_gruplari",
+            "formul": "grupla(satirlar; \"anahtar\"; \"matrah\"; \"kdv\"; \"toplam\")",
+            "aciklama": "Orana göre (küçükten büyüğe) toplamlar"
+        },
+        {
+            "ad": "oran_dokumu",
+            "aciklama": "Oran dökümü (kuruşa yuvarlanmış)",
+            "plan": {
+                "satir": "satır_sayısı(oran_gruplari)",
+                "adimlar": [
+                    {
+                        "ad": "oran",
+                        "formul": "hücre(oran_gruplari; satır(); \"oran\")",
+                        "aciklama": "Gruptaki ilk satırın oranı"
+                    },
+                    {
+                        "ad": "adet",
+                        "formul": "hücre(oran_gruplari; satır(); \"adet\")"
+                    },
+                    {
+                        "ad": "matrah",
+                        "formul": "kuruş(hücre(oran_gruplari; satır(); \"matrah\"))"
+                    },
+                    {
+                        "ad": "kdv",
+                        "formul": "kuruş(hücre(oran_gruplari; satır(); \"kdv\"))"
+                    },
+                    {
+                        "ad": "toplam",
+                        "formul": "kuruş(hücre(oran_gruplari; satır(); \"toplam\"))"
+                    }
+                ]
+            }
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "matrah",
+            "formul": "kuruş(topla(satirlar; \"matrah\"))",
+            "etiket": "KDV hariç toplam"
+        },
+        {
+            "ad": "kdv",
+            "formul": "kuruş(topla(satirlar; \"kdv\"))",
+            "etiket": "KDV toplamı"
+        },
+        {
+            "ad": "toplam",
+            "formul": "kuruş(topla(satirlar; \"toplam\"))",
+            "etiket": "KDV dahil toplam"
+        },
+        {
+            "ad": "gecerli",
+            "formul": "satır_sayısı(kalemler)",
+            "etiket": "Geçerli satır sayısı"
+        },
+        {
+            "ad": "satirlar",
+            "etiket": "Satırlar (görünüm)"
+        },
+        {
+            "ad": "oran_dokumu",
+            "etiket": "Oran dökümü (görünüm)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "İçerik örneği: KDV hariç liste, ilk satır varsayılan %20",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 4,
+                "kalemler": [
+                    {
+                        "tutar": 4250,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 12.5,
+                        "oran": 1
+                    },
+                    {
+                        "tutar": 1840,
+                        "oran": 10
+                    }
+                ]
+            },
+            "beklenen": {
+                "matrah": 6102.5,
+                "kdv": 1034.13,
+                "toplam": 7136.63,
+                "gecerli": 3,
+                "oran_dokumu": [
+                    {
+                        "oran": 1,
+                        "adet": 1,
+                        "matrah": 12.5,
+                        "kdv": 0.13,
+                        "toplam": 12.63
+                    },
+                    {
+                        "oran": 10,
+                        "adet": 1,
+                        "matrah": 1840,
+                        "kdv": 184,
+                        "toplam": 2024
+                    },
+                    {
+                        "oran": 20,
+                        "adet": 1,
+                        "matrah": 4250,
+                        "kdv": 850,
+                        "toplam": 5100
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "KDV dahil → hariç: 1.199,90 %20",
+            "girdi": {
+                "yon": "dahil",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 1,
+                "kalemler": [
+                    {
+                        "tutar": 1199.9,
+                        "oran": 20
+                    }
+                ]
+            },
+            "beklenen": {
+                "matrah": 999.92,
+                "kdv": 199.98,
+                "toplam": 1199.9
+            }
+        },
+        {
+            "ad": "KDV dahil 120 %20",
+            "girdi": {
+                "yon": "dahil",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 1,
+                "kalemler": [
+                    {
+                        "tutar": 120,
+                        "oran": null
+                    }
+                ]
+            },
+            "beklenen": {
+                "matrah": 100,
+                "kdv": 20,
+                "toplam": 120
+            }
+        },
+        {
+            "ad": "Hatalı satırlar toplama katılmaz",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 10,
+                "satir_sayisi": 3,
+                "kalemler": [
+                    {
+                        "tutar": 100,
+                        "oran": null
+                    }
+                ]
+            },
+            "beklenen": {
+                "toplam": 110,
+                "gecerli": 1
+            }
+        },
+        {
+            "ad": "1000 satır",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 1005,
+                "kalemler": [
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    },
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    }
+                ]
+            },
+            "beklenen": {
+                "kdv": 200,
+                "gecerli": 1000
+            }
+        },
+        {
+            "ad": "Aynı oran anahtarı (4 basamak) tek grup",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 3,
+                "kalemler": [
+                    {
+                        "tutar": 100,
+                        "oran": 18.00001
+                    },
+                    {
+                        "tutar": 100,
+                        "oran": 18
+                    },
+                    {
+                        "tutar": 100,
+                        "oran": 8
+                    }
+                ]
+            },
+            "beklenen": {
+                "oran_dokumu": [
+                    {
+                        "oran": 8,
+                        "adet": 1,
+                        "matrah": 100,
+                        "kdv": 8,
+                        "toplam": 108
+                    },
+                    {
+                        "oran": 18.00001,
+                        "adet": 2,
+                        "matrah": 200,
+                        "kdv": 36,
+                        "toplam": 236
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "Boş metin",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 0,
+                "kalemler": []
+            },
+            "hata": "En az bir satır girin (her satırda ürün adı ve tutar)."
+        },
+        {
+            "ad": "Geçerli satır yok",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 20,
+                "satir_sayisi": 2,
+                "kalemler": []
+            },
+            "hata": "Hiçbir satırda geçerli bir tutar bulunamadı. Her satırda ürün adı ve tutar olmalı (ör. Kalem 1;1.250,50)."
+        },
+        {
+            "ad": "Varsayılan oran sınırı",
+            "girdi": {
+                "yon": "haric",
+                "varsayilan_oran": 120,
+                "satir_sayisi": 1,
+                "kalemler": [
+                    {
+                        "tutar": 1,
+                        "oran": null
+                    }
+                ]
+            },
+            "hata": "Varsayılan KDV oranı 0 ile 100 arasında olmalı."
+        }
+    ]
+}

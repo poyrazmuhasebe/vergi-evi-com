@@ -1,0 +1,550 @@
+{
+  "bicim": 1,
+  "aciklama": "Vergi / SGK borcu yapılandırma senaryosu (7326 ve 7440 sayılı Kanunlar md. 9 yöntemi): fer'i alacaklar yerine asıl borç × Yİ-ÜFE güncelleme oranı; yapılandırılmış tutar = asıl + güncelleme. Peşin ödemede seçilen tabandan (Yİ-ÜFE tutarı ya da yapılandırılmış toplam) indirim yapılır. 7326'daki ilk iki taksit süresinde ödeme indirimi Yİ-ÜFE tutarına uygulanır (katsayı yok; oran 0 ise yok). Taksitli ödemede yapılandırılmış tutar × katsayı, taksit sayısına bölünür. En çok 5 taksit seçeneği (secenek_sayisi kadarı kullanılır; senaryo katsayıları yapilandirma_senaryolar parametresinden Calculator'a gelir). Tutarlar PHP round(x, 2) ile, yani yuvarla_tam(x; 2).",
+  "girdiler": [
+    {
+      "ad": "asil_borc",
+      "tur": "sayi",
+      "etiket": "Asıl borç (TL)"
+    },
+    {
+      "ad": "gecikme_tutari",
+      "tur": "sayi",
+      "etiket": "Mevcut gecikme zammı / faizi (TL)"
+    },
+    {
+      "ad": "guncelleme_orani",
+      "tur": "sayi",
+      "etiket": "Yİ-ÜFE güncelleme oranı (%)"
+    },
+    {
+      "ad": "pesin_orani",
+      "tur": "sayi",
+      "etiket": "Peşin ödeme indirim oranı (%)"
+    },
+    {
+      "ad": "pesin_baz",
+      "tur": "secim",
+      "etiket": "Peşin indirim tabanı",
+      "secenekler": [
+        "guncelleme",
+        "toplam"
+      ]
+    },
+    {
+      "ad": "iki_taksit_orani",
+      "tur": "sayi",
+      "etiket": "İlk iki taksitte ödeme indirimi (%; 0 = yok)"
+    },
+    {
+      "ad": "secenek_sayisi",
+      "tur": "sayi",
+      "etiket": "Taksit seçeneği sayısı (0–5)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "taksit_sayisi_1",
+      "tur": "sayi",
+      "etiket": "1. seçenek taksit sayısı"
+    },
+    {
+      "ad": "katsayi_1",
+      "tur": "sayi",
+      "etiket": "1. seçenek katsayısı"
+    },
+    {
+      "ad": "taksit_sayisi_2",
+      "tur": "sayi",
+      "etiket": "2. seçenek taksit sayısı"
+    },
+    {
+      "ad": "katsayi_2",
+      "tur": "sayi",
+      "etiket": "2. seçenek katsayısı"
+    },
+    {
+      "ad": "taksit_sayisi_3",
+      "tur": "sayi",
+      "etiket": "3. seçenek taksit sayısı"
+    },
+    {
+      "ad": "katsayi_3",
+      "tur": "sayi",
+      "etiket": "3. seçenek katsayısı"
+    },
+    {
+      "ad": "taksit_sayisi_4",
+      "tur": "sayi",
+      "etiket": "4. seçenek taksit sayısı"
+    },
+    {
+      "ad": "katsayi_4",
+      "tur": "sayi",
+      "etiket": "4. seçenek katsayısı"
+    },
+    {
+      "ad": "taksit_sayisi_5",
+      "tur": "sayi",
+      "etiket": "5. seçenek taksit sayısı"
+    },
+    {
+      "ad": "katsayi_5",
+      "tur": "sayi",
+      "etiket": "5. seçenek katsayısı"
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "asil_borc > 0 ve asil_borc <= 10000000000000",
+      "mesaj": "Asıl borç tutarını girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "gecikme_tutari >= 0 ve gecikme_tutari <= 10000000000000",
+      "mesaj": "Mevcut gecikme zammı / faizi tutarı 0 veya daha büyük olmalıdır."
+    },
+    {
+      "kosul": "guncelleme_orani >= 0 ve guncelleme_orani <= 1000",
+      "mesaj": "Yİ-ÜFE güncelleme oranı 0 ile 1000 arasında olmalıdır."
+    },
+    {
+      "kosul": "pesin_orani >= 0 ve pesin_orani <= 100",
+      "mesaj": "Peşin indirim oranı 0 ile 100 arasında olmalıdır."
+    },
+    {
+      "kosul": "secenek_sayisi < 1 veya (taksit_sayisi_1 >= 2 ve taksit_sayisi_1 <= 120)",
+      "mesaj": "Taksit sayısı 2 ile 120 arasında olmalıdır."
+    },
+    {
+      "kosul": "secenek_sayisi < 1 veya (katsayi_1 >= 1 ve katsayi_1 <= 10)",
+      "mesaj": "Taksit katsayısı 1 ile 10 arasında olmalıdır (ör. 1,09)."
+    },
+    {
+      "kosul": "secenek_sayisi < 2 veya (taksit_sayisi_2 >= 2 ve taksit_sayisi_2 <= 120)",
+      "mesaj": "Taksit sayısı 2 ile 120 arasında olmalıdır."
+    },
+    {
+      "kosul": "secenek_sayisi < 2 veya (katsayi_2 >= 1 ve katsayi_2 <= 10)",
+      "mesaj": "Taksit katsayısı 1 ile 10 arasında olmalıdır (ör. 1,09)."
+    },
+    {
+      "kosul": "secenek_sayisi < 3 veya (taksit_sayisi_3 >= 2 ve taksit_sayisi_3 <= 120)",
+      "mesaj": "Taksit sayısı 2 ile 120 arasında olmalıdır."
+    },
+    {
+      "kosul": "secenek_sayisi < 3 veya (katsayi_3 >= 1 ve katsayi_3 <= 10)",
+      "mesaj": "Taksit katsayısı 1 ile 10 arasında olmalıdır (ör. 1,09)."
+    },
+    {
+      "kosul": "secenek_sayisi < 4 veya (taksit_sayisi_4 >= 2 ve taksit_sayisi_4 <= 120)",
+      "mesaj": "Taksit sayısı 2 ile 120 arasında olmalıdır."
+    },
+    {
+      "kosul": "secenek_sayisi < 4 veya (katsayi_4 >= 1 ve katsayi_4 <= 10)",
+      "mesaj": "Taksit katsayısı 1 ile 10 arasında olmalıdır (ör. 1,09)."
+    },
+    {
+      "kosul": "secenek_sayisi < 5 veya (taksit_sayisi_5 >= 2 ve taksit_sayisi_5 <= 120)",
+      "mesaj": "Taksit sayısı 2 ile 120 arasında olmalıdır."
+    },
+    {
+      "kosul": "secenek_sayisi < 5 veya (katsayi_5 >= 1 ve katsayi_5 <= 10)",
+      "mesaj": "Taksit katsayısı 1 ile 10 arasında olmalıdır (ör. 1,09)."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "mevcut_borc",
+      "formul": "asil_borc + gecikme_tutari",
+      "aciklama": "Yapılandırma yapılmazsa borç (asıl + fer'i)"
+    },
+    {
+      "ad": "guncelleme_tutari",
+      "formul": "asil_borc * guncelleme_orani / 100",
+      "aciklama": "Yİ-ÜFE güncelleme tutarı"
+    },
+    {
+      "ad": "yapilandirilmis_tutar",
+      "formul": "asil_borc + guncelleme_tutari",
+      "aciklama": "Yapılandırılmış borç"
+    },
+    {
+      "ad": "pesin_indirimi",
+      "formul": "eğer(pesin_baz = \"toplam\"; yapilandirilmis_tutar; guncelleme_tutari) * pesin_orani / 100",
+      "aciklama": "Peşin ödeme indirimi"
+    },
+    {
+      "ad": "pesin_odeme",
+      "formul": "yapilandirilmis_tutar - pesin_indirimi",
+      "aciklama": "Peşin ödenecek tutar"
+    },
+    {
+      "ad": "iki_taksitte_odeme",
+      "formul": "eğer(iki_taksit_orani > 0; yapilandirilmis_tutar - guncelleme_tutari * iki_taksit_orani / 100; 0)",
+      "aciklama": "İlk iki taksit süresinde tamamı ödenirse (7326)"
+    },
+    {
+      "ad": "katsayili_toplam_1",
+      "formul": "eğer(secenek_sayisi >= 1; yapilandirilmis_tutar * katsayi_1; 0)",
+      "aciklama": "1. seçenek: yapılandırılmış tutar × katsayı"
+    },
+    {
+      "ad": "katsayili_toplam_2",
+      "formul": "eğer(secenek_sayisi >= 2; yapilandirilmis_tutar * katsayi_2; 0)",
+      "aciklama": "2. seçenek: yapılandırılmış tutar × katsayı"
+    },
+    {
+      "ad": "katsayili_toplam_3",
+      "formul": "eğer(secenek_sayisi >= 3; yapilandirilmis_tutar * katsayi_3; 0)",
+      "aciklama": "3. seçenek: yapılandırılmış tutar × katsayı"
+    },
+    {
+      "ad": "katsayili_toplam_4",
+      "formul": "eğer(secenek_sayisi >= 4; yapilandirilmis_tutar * katsayi_4; 0)",
+      "aciklama": "4. seçenek: yapılandırılmış tutar × katsayı"
+    },
+    {
+      "ad": "katsayili_toplam_5",
+      "formul": "eğer(secenek_sayisi >= 5; yapilandirilmis_tutar * katsayi_5; 0)",
+      "aciklama": "5. seçenek: yapılandırılmış tutar × katsayı"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "mevcut",
+      "formul": "yuvarla_tam(mevcut_borc; 2)",
+      "etiket": "Mevcut borç"
+    },
+    {
+      "ad": "guncelleme",
+      "formul": "yuvarla_tam(guncelleme_tutari; 2)",
+      "etiket": "Yİ-ÜFE tutarı"
+    },
+    {
+      "ad": "yapilandirilmis",
+      "formul": "yuvarla_tam(yapilandirilmis_tutar; 2)",
+      "etiket": "Yapılandırılmış tutar"
+    },
+    {
+      "ad": "pesinIndirim",
+      "formul": "yuvarla_tam(pesin_indirimi; 2)",
+      "etiket": "Peşin indirim"
+    },
+    {
+      "ad": "pesin",
+      "formul": "yuvarla_tam(pesin_odeme; 2)",
+      "etiket": "Peşin ödeme"
+    },
+    {
+      "ad": "pesinFark",
+      "formul": "yuvarla_tam(mevcut_borc - pesin_odeme; 2)",
+      "etiket": "Peşin ödemede kazanç"
+    },
+    {
+      "ad": "iki",
+      "formul": "yuvarla_tam(iki_taksitte_odeme; 2)",
+      "etiket": "İlk iki taksitte ödeme"
+    },
+    {
+      "ad": "ikiFark",
+      "formul": "eğer(iki_taksit_orani > 0; yuvarla_tam(mevcut_borc - iki_taksitte_odeme; 2); 0)",
+      "etiket": "İlk iki taksitte kazanç"
+    },
+    {
+      "ad": "toplam_1",
+      "formul": "yuvarla_tam(katsayili_toplam_1; 2)",
+      "etiket": "1. seçenek toplam"
+    },
+    {
+      "ad": "taksit_1",
+      "formul": "eğer(secenek_sayisi >= 1; yuvarla_tam(katsayili_toplam_1 / taksit_sayisi_1; 2); 0)",
+      "etiket": "1. seçenek taksit tutarı"
+    },
+    {
+      "ad": "fark_1",
+      "formul": "eğer(secenek_sayisi >= 1; yuvarla_tam(mevcut_borc - katsayili_toplam_1; 2); 0)",
+      "etiket": "1. seçenek mevcut borca göre fark"
+    },
+    {
+      "ad": "toplam_2",
+      "formul": "yuvarla_tam(katsayili_toplam_2; 2)",
+      "etiket": "2. seçenek toplam"
+    },
+    {
+      "ad": "taksit_2",
+      "formul": "eğer(secenek_sayisi >= 2; yuvarla_tam(katsayili_toplam_2 / taksit_sayisi_2; 2); 0)",
+      "etiket": "2. seçenek taksit tutarı"
+    },
+    {
+      "ad": "fark_2",
+      "formul": "eğer(secenek_sayisi >= 2; yuvarla_tam(mevcut_borc - katsayili_toplam_2; 2); 0)",
+      "etiket": "2. seçenek mevcut borca göre fark"
+    },
+    {
+      "ad": "toplam_3",
+      "formul": "yuvarla_tam(katsayili_toplam_3; 2)",
+      "etiket": "3. seçenek toplam"
+    },
+    {
+      "ad": "taksit_3",
+      "formul": "eğer(secenek_sayisi >= 3; yuvarla_tam(katsayili_toplam_3 / taksit_sayisi_3; 2); 0)",
+      "etiket": "3. seçenek taksit tutarı"
+    },
+    {
+      "ad": "fark_3",
+      "formul": "eğer(secenek_sayisi >= 3; yuvarla_tam(mevcut_borc - katsayili_toplam_3; 2); 0)",
+      "etiket": "3. seçenek mevcut borca göre fark"
+    },
+    {
+      "ad": "toplam_4",
+      "formul": "yuvarla_tam(katsayili_toplam_4; 2)",
+      "etiket": "4. seçenek toplam"
+    },
+    {
+      "ad": "taksit_4",
+      "formul": "eğer(secenek_sayisi >= 4; yuvarla_tam(katsayili_toplam_4 / taksit_sayisi_4; 2); 0)",
+      "etiket": "4. seçenek taksit tutarı"
+    },
+    {
+      "ad": "fark_4",
+      "formul": "eğer(secenek_sayisi >= 4; yuvarla_tam(mevcut_borc - katsayili_toplam_4; 2); 0)",
+      "etiket": "4. seçenek mevcut borca göre fark"
+    },
+    {
+      "ad": "toplam_5",
+      "formul": "yuvarla_tam(katsayili_toplam_5; 2)",
+      "etiket": "5. seçenek toplam"
+    },
+    {
+      "ad": "taksit_5",
+      "formul": "eğer(secenek_sayisi >= 5; yuvarla_tam(katsayili_toplam_5 / taksit_sayisi_5; 2); 0)",
+      "etiket": "5. seçenek taksit tutarı"
+    },
+    {
+      "ad": "fark_5",
+      "formul": "eğer(secenek_sayisi >= 5; yuvarla_tam(mevcut_borc - katsayili_toplam_5; 2); 0)",
+      "etiket": "5. seçenek mevcut borca göre fark"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği 7440: asıl 100.000, gecikme 45.000, Yİ-ÜFE %30, peşin %90",
+      "girdi": {
+        "asil_borc": 100000,
+        "gecikme_tutari": 45000,
+        "guncelleme_orani": 30,
+        "pesin_orani": 90,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 5,
+        "taksit_sayisi_1": 12,
+        "katsayi_1": 1.09,
+        "taksit_sayisi_2": 18,
+        "katsayi_2": 1.135,
+        "taksit_sayisi_3": 24,
+        "katsayi_3": 1.18,
+        "taksit_sayisi_4": 36,
+        "katsayi_4": 1.27,
+        "taksit_sayisi_5": 48,
+        "katsayi_5": 1.36
+      },
+      "beklenen": {
+        "mevcut": 145000,
+        "guncelleme": 30000,
+        "yapilandirilmis": 130000,
+        "pesinIndirim": 27000,
+        "pesin": 103000,
+        "pesinFark": 42000,
+        "toplam_1": 141700,
+        "taksit_1": 11808.33,
+        "fark_1": 3300,
+        "toplam_2": 147550,
+        "taksit_2": 8197.22,
+        "fark_2": -2550,
+        "toplam_3": 153400,
+        "taksit_3": 6391.67,
+        "fark_3": -8400,
+        "toplam_4": 165100,
+        "taksit_4": 4586.11,
+        "fark_4": -20100,
+        "toplam_5": 176800,
+        "taksit_5": 3683.33,
+        "fark_5": -31800
+      }
+    },
+    {
+      "ad": "İçerik 7326: 6 taksit ve ilk iki taksitte ödeme",
+      "girdi": {
+        "asil_borc": 100000,
+        "gecikme_tutari": 45000,
+        "guncelleme_orani": 30,
+        "pesin_orani": 90,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 50,
+        "secenek_sayisi": 4,
+        "taksit_sayisi_1": 6,
+        "katsayi_1": 1.09,
+        "taksit_sayisi_2": 9,
+        "katsayi_2": 1.135,
+        "taksit_sayisi_3": 12,
+        "katsayi_3": 1.18,
+        "taksit_sayisi_4": 18,
+        "katsayi_4": 1.27,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "beklenen": {
+        "pesin": 103000,
+        "iki": 115000,
+        "ikiFark": 30000,
+        "toplam_1": 141700,
+        "taksit_1": 23616.67,
+        "taksit_4": 9172.22
+      }
+    },
+    {
+      "ad": "İndirim tabanı toplam, seçenek yok",
+      "girdi": {
+        "asil_borc": 100000,
+        "gecikme_tutari": 0,
+        "guncelleme_orani": 30,
+        "pesin_orani": 10,
+        "pesin_baz": "toplam",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 0,
+        "taksit_sayisi_1": 0,
+        "katsayi_1": 0,
+        "taksit_sayisi_2": 0,
+        "katsayi_2": 0,
+        "taksit_sayisi_3": 0,
+        "katsayi_3": 0,
+        "taksit_sayisi_4": 0,
+        "katsayi_4": 0,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "beklenen": {
+        "pesinIndirim": 13000,
+        "pesin": 117000
+      }
+    },
+    {
+      "ad": "Sıfır güncelleme ve indirim",
+      "girdi": {
+        "asil_borc": 2500.5,
+        "gecikme_tutari": 0,
+        "guncelleme_orani": 0,
+        "pesin_orani": 0,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 1,
+        "taksit_sayisi_1": 2,
+        "katsayi_1": 1,
+        "taksit_sayisi_2": 0,
+        "katsayi_2": 0,
+        "taksit_sayisi_3": 0,
+        "katsayi_3": 0,
+        "taksit_sayisi_4": 0,
+        "katsayi_4": 0,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "beklenen": {
+        "pesin": 2500.5,
+        "taksit_1": 1250.25
+      }
+    },
+    {
+      "ad": "Hata: katsayı 1'den küçük",
+      "girdi": {
+        "asil_borc": 1000,
+        "gecikme_tutari": 0,
+        "guncelleme_orani": 10,
+        "pesin_orani": 50,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 1,
+        "taksit_sayisi_1": 6,
+        "katsayi_1": 0.9,
+        "taksit_sayisi_2": 0,
+        "katsayi_2": 0,
+        "taksit_sayisi_3": 0,
+        "katsayi_3": 0,
+        "taksit_sayisi_4": 0,
+        "katsayi_4": 0,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "hata": "Taksit katsayısı 1 ile 10 arasında olmalıdır (ör. 1,09)."
+    },
+    {
+      "ad": "Hata: taksit sayısı 1",
+      "girdi": {
+        "asil_borc": 1000,
+        "gecikme_tutari": 0,
+        "guncelleme_orani": 10,
+        "pesin_orani": 50,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 1,
+        "taksit_sayisi_1": 1,
+        "katsayi_1": 1.05,
+        "taksit_sayisi_2": 0,
+        "katsayi_2": 0,
+        "taksit_sayisi_3": 0,
+        "katsayi_3": 0,
+        "taksit_sayisi_4": 0,
+        "katsayi_4": 0,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "hata": "Taksit sayısı 2 ile 120 arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: peşin oranı 150",
+      "girdi": {
+        "asil_borc": 1000,
+        "gecikme_tutari": 0,
+        "guncelleme_orani": 10,
+        "pesin_orani": 150,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 0,
+        "taksit_sayisi_1": 0,
+        "katsayi_1": 0,
+        "taksit_sayisi_2": 0,
+        "katsayi_2": 0,
+        "taksit_sayisi_3": 0,
+        "katsayi_3": 0,
+        "taksit_sayisi_4": 0,
+        "katsayi_4": 0,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "hata": "Peşin indirim oranı 0 ile 100 arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: asıl borç 0",
+      "girdi": {
+        "asil_borc": 0,
+        "gecikme_tutari": 0,
+        "guncelleme_orani": 10,
+        "pesin_orani": 50,
+        "pesin_baz": "guncelleme",
+        "iki_taksit_orani": 0,
+        "secenek_sayisi": 0,
+        "taksit_sayisi_1": 0,
+        "katsayi_1": 0,
+        "taksit_sayisi_2": 0,
+        "katsayi_2": 0,
+        "taksit_sayisi_3": 0,
+        "katsayi_3": 0,
+        "taksit_sayisi_4": 0,
+        "katsayi_4": 0,
+        "taksit_sayisi_5": 0,
+        "katsayi_5": 0
+      },
+      "hata": "Asıl borç tutarını girin (0'dan büyük olmalı)."
+    }
+  ]
+}

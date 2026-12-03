@@ -1,0 +1,367 @@
+{
+  "bicim": 1,
+  "aciklama": "Saatlik, günlük ve haftalık ücret (4857 İş K. md. 46, 49, 63; Yargıtay 9. HD: aylık ücret 225'e bölünür). Aylık bölen = aylık çalışma saati (30 × 7,5 = 225) × haftalık süre / 45; günlük = aylık / 30; saatlik = aylık / bölen; haftalık = aylık / 30 × 7; ters yönde aylık = saatlik × bölen. Tutarlar kuruşa yuvarlanır. Bordro netleri (Ocak ve 12 ay ortalaması) ile net girişteki Ocak brütü aracın kodundan (Maas\\Bordro) gelir. Boş ya da sayı olmayan tutar ve süre −1.",
+  "girdiler": [
+    {
+      "ad": "yon",
+      "tur": "secim",
+      "etiket": "Hesap yönü",
+      "secenekler": [
+        "aylik",
+        "saatlik"
+      ]
+    },
+    {
+      "ad": "tur",
+      "tur": "secim",
+      "etiket": "Ücret türü",
+      "secenekler": [
+        "brut",
+        "net"
+      ]
+    },
+    {
+      "ad": "tutar",
+      "tur": "sayi",
+      "etiket": "Ücret (aylık ya da saatlik, TL)"
+    },
+    {
+      "ad": "hafta",
+      "tur": "sayi",
+      "etiket": "Haftalık çalışma süresi (saat)"
+    },
+    {
+      "ad": "aylik_saat",
+      "tur": "sayi",
+      "etiket": "Aylık çalışma saati (haftalık 45 saatte)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → fazlamesai_aylik_saat (30 gün × 7,5 saat = 225); aracın kodu okuyup verir (geçersizse 225)."
+    },
+    {
+      "ad": "ocak_net",
+      "tur": "sayi",
+      "etiket": "Ocak ayı net ücreti",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu maaş aracının bordro motoruyla (Maas\\Bordro::yil, seçili dönem) hesaplar; yalnız aylık brüt girişte, aksi hâlde 0."
+    },
+    {
+      "ad": "ortalama_net",
+      "tur": "sayi",
+      "etiket": "12 aylık ortalama net ücret",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: 12 ay aynı brütle yıllık net toplamı / 12; yalnız aylık brüt girişte."
+    },
+    {
+      "ad": "ocak_brut",
+      "tur": "sayi",
+      "etiket": "Ocak ayı brüt karşılığı",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: net aylık girişte Ocak ayında bu nete ulaşan brüt (Maas\\Bordro::nettenAy); aksi hâlde 0."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "tutar > 0 ve tutar <= 100000000",
+      "mesaj": "Ücreti girin (0'dan büyük, en fazla 100.000.000 TL; ondalık için virgül).",
+      "alan": "tutar"
+    },
+    {
+      "kosul": "hafta > 0 ve hafta <= azami_haftalik",
+      "mesaj": "Haftalık çalışma süresi 0'dan büyük ve en fazla 45 saat olmalıdır (45 saati aşan süre fazla çalışmadır).",
+      "alan": "hafta",
+      "sonra": "azami_haftalik"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "azami_haftalik",
+      "formul": "45",
+      "aciklama": "Haftalık en çok normal çalışma süresi (4857 md. 63)"
+    },
+    {
+      "ad": "ay_gun",
+      "formul": "30",
+      "aciklama": "Aylık ücret hafta tatili dahil 30 günü karşılar (4857 md. 46, 49)"
+    },
+    {
+      "ad": "hafta_gun",
+      "formul": "7",
+      "aciklama": "Haftalık ücret için gün sayısı"
+    },
+    {
+      "ad": "aylik_bolen",
+      "formul": "aylik_saat * hafta / azami_haftalik",
+      "aciklama": "Aylık ücretin bölüneceği saat (45 saatte 225, 37,5 saatte 187,5)"
+    },
+    {
+      "ad": "aylik_ucret",
+      "formul": "eğer(yon = \"saatlik\"; kuruş(tutar * aylik_bolen); tutar)",
+      "aciklama": "Aylık ücret (saat ücretinden girildiyse saatlik × aylık bölen)"
+    },
+    {
+      "ad": "net_var",
+      "formul": "ocak_net > 0",
+      "aciklama": "Bordro neti hesaplandı mı (aylık brüt giriş)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "aylik",
+      "formul": "aylik_ucret",
+      "etiket": "Aylık ücret"
+    },
+    {
+      "ad": "gunluk",
+      "formul": "kuruş(aylik_ucret / ay_gun)",
+      "etiket": "Günlük ücret"
+    },
+    {
+      "ad": "saatlik",
+      "formul": "eğer(yon = \"saatlik\"; tutar; kuruş(aylik_ucret / aylik_bolen))",
+      "etiket": "Saatlik ücret"
+    },
+    {
+      "ad": "haftalik",
+      "formul": "kuruş(aylik_ucret / ay_gun * hafta_gun)",
+      "etiket": "Haftalık ücret"
+    },
+    {
+      "ad": "aylikBolen",
+      "formul": "aylik_bolen",
+      "etiket": "Aylık bölen (saat)"
+    },
+    {
+      "ad": "gunlukSaat",
+      "formul": "aylik_bolen / ay_gun",
+      "etiket": "Günlük çalışma (saat)"
+    },
+    {
+      "ad": "ocakNetSaatlik",
+      "formul": "eğer(net_var; kuruş(ocak_net / aylik_bolen); 0)",
+      "etiket": "Ocak ayı net saatlik ücret"
+    },
+    {
+      "ad": "ocakNetGunluk",
+      "formul": "eğer(net_var; kuruş(ocak_net / ay_gun); 0)",
+      "etiket": "Ocak ayı net günlük ücret"
+    },
+    {
+      "ad": "ortNetSaatlik",
+      "formul": "eğer(net_var; kuruş(ortalama_net / aylik_bolen); 0)",
+      "etiket": "Yıllık ortalama net saatlik ücret"
+    },
+    {
+      "ad": "brutSaatlik",
+      "formul": "eğer(ocak_brut > 0; kuruş(ocak_brut / aylik_bolen); 0)",
+      "etiket": "Ocak ayı brüt saatlik karşılığı"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Örnek 1: asgari ücret brüt 33.030",
+      "girdi": {
+        "yon": "aylik",
+        "tur": "brut",
+        "tutar": 33030.0,
+        "hafta": 45.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 28075.5,
+        "ortalama_net": 28075.5,
+        "ocak_brut": 0.0
+      },
+      "beklenen": {
+        "aylik": 33030.0,
+        "gunluk": 1101.0,
+        "saatlik": 146.8,
+        "haftalik": 7707.0,
+        "aylikBolen": 225.0,
+        "gunlukSaat": 7.5,
+        "ocakNetSaatlik": 124.78,
+        "ocakNetGunluk": 935.85,
+        "ortNetSaatlik": 124.78,
+        "brutSaatlik": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 1b: asgari ücret neti 28.075,50 (net giriş)",
+      "girdi": {
+        "yon": "aylik",
+        "tur": "net",
+        "tutar": 28075.5,
+        "hafta": 45.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 0.0,
+        "ortalama_net": 0.0,
+        "ocak_brut": 33030.0
+      },
+      "beklenen": {
+        "aylik": 28075.5,
+        "gunluk": 935.85,
+        "saatlik": 124.78,
+        "haftalik": 6550.95,
+        "aylikBolen": 225.0,
+        "gunlukSaat": 7.5,
+        "ocakNetSaatlik": 0.0,
+        "ocakNetGunluk": 0.0,
+        "ortNetSaatlik": 0.0,
+        "brutSaatlik": 146.8
+      }
+    },
+    {
+      "ad": "Örnek 2: brüt 45.000, Ocak neti",
+      "girdi": {
+        "yon": "aylik",
+        "tur": "brut",
+        "tutar": 45000.0,
+        "hafta": 45.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 36632.98,
+        "ortalama_net": 35780.08583333334,
+        "ocak_brut": 0.0
+      },
+      "beklenen": {
+        "aylik": 45000.0,
+        "gunluk": 1500.0,
+        "saatlik": 200.0,
+        "haftalik": 10500.0,
+        "aylikBolen": 225.0,
+        "gunlukSaat": 7.5,
+        "ocakNetSaatlik": 162.81,
+        "ocakNetGunluk": 1221.1,
+        "ortNetSaatlik": 159.02,
+        "brutSaatlik": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 3: yer altı maden 37,5 saat, brüt 60.000",
+      "girdi": {
+        "yon": "aylik",
+        "tur": "brut",
+        "tutar": 60000.0,
+        "hafta": 37.5,
+        "aylik_saat": 225.0,
+        "ocak_net": 47356.63,
+        "ortalama_net": 44973.73583333333,
+        "ocak_brut": 0.0
+      },
+      "beklenen": {
+        "aylik": 60000.0,
+        "gunluk": 2000.0,
+        "saatlik": 320.0,
+        "haftalik": 14000.0,
+        "aylikBolen": 187.5,
+        "gunlukSaat": 6.25,
+        "ocakNetSaatlik": 252.57,
+        "ocakNetGunluk": 1578.55,
+        "ortNetSaatlik": 239.86,
+        "brutSaatlik": 0.0
+      }
+    },
+    {
+      "ad": "Örnek 4: saat ücreti 250 TL → aylık",
+      "girdi": {
+        "yon": "saatlik",
+        "tur": "brut",
+        "tutar": 250.0,
+        "hafta": 45.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 0.0,
+        "ortalama_net": 0.0,
+        "ocak_brut": 0.0
+      },
+      "beklenen": {
+        "aylik": 56250.0,
+        "gunluk": 1875.0,
+        "saatlik": 250.0,
+        "haftalik": 13125.0,
+        "aylikBolen": 225.0,
+        "gunlukSaat": 7.5,
+        "ocakNetSaatlik": 0.0,
+        "ocakNetGunluk": 0.0,
+        "ortNetSaatlik": 0.0,
+        "brutSaatlik": 0.0
+      }
+    },
+    {
+      "ad": "Kısmi süreli 30 saat, brüt 20.000",
+      "girdi": {
+        "yon": "aylik",
+        "tur": "brut",
+        "tutar": 20000.0,
+        "hafta": 30.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 17000.0,
+        "ortalama_net": 17000.0,
+        "ocak_brut": 0.0
+      },
+      "beklenen": {
+        "aylik": 20000.0,
+        "gunluk": 666.67,
+        "saatlik": 133.33,
+        "haftalik": 4666.67,
+        "aylikBolen": 150.0,
+        "gunlukSaat": 5.0,
+        "ocakNetSaatlik": 113.33,
+        "ocakNetGunluk": 566.67,
+        "ortNetSaatlik": 113.33,
+        "brutSaatlik": 0.0
+      }
+    },
+    {
+      "ad": "Hata: tutar 0",
+      "girdi": {
+        "yon": "saatlik",
+        "tur": "brut",
+        "tutar": 0.0,
+        "hafta": 45.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 0.0,
+        "ortalama_net": 0.0,
+        "ocak_brut": 0.0
+      },
+      "hata": "Ücreti girin (0'dan büyük, en fazla 100.000.000 TL; ondalık için virgül)."
+    },
+    {
+      "ad": "Hata: tutar sınır üstü",
+      "girdi": {
+        "yon": "saatlik",
+        "tur": "brut",
+        "tutar": 100000000.01,
+        "hafta": 45.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 0.0,
+        "ortalama_net": 0.0,
+        "ocak_brut": 0.0
+      },
+      "hata": "Ücreti girin (0'dan büyük, en fazla 100.000.000 TL; ondalık için virgül)."
+    },
+    {
+      "ad": "Hata: haftalık 46 saat",
+      "girdi": {
+        "yon": "saatlik",
+        "tur": "brut",
+        "tutar": 250.0,
+        "hafta": 46.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 0.0,
+        "ortalama_net": 0.0,
+        "ocak_brut": 0.0
+      },
+      "hata": "Haftalık çalışma süresi 0'dan büyük ve en fazla 45 saat olmalıdır (45 saati aşan süre fazla çalışmadır)."
+    },
+    {
+      "ad": "Hata: haftalık 0",
+      "girdi": {
+        "yon": "saatlik",
+        "tur": "brut",
+        "tutar": 250.0,
+        "hafta": 0.0,
+        "aylik_saat": 225.0,
+        "ocak_net": 0.0,
+        "ortalama_net": 0.0,
+        "ocak_brut": 0.0
+      },
+      "hata": "Haftalık çalışma süresi 0'dan büyük ve en fazla 45 saat olmalıdır (45 saati aşan süre fazla çalışmadır)."
+    }
+  ]
+}

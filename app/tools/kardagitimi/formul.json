@@ -1,0 +1,1705 @@
+{
+    "bicim": 1,
+    "aciklama": "Kâr dağıtımı ve temettü stopajı = App\\Tools\\Kardagitimi\\Calculator::hesaplaA (bolum a: şirket tarafı; TTK 519, 610; GVK 94/6-b-i; KVK 15/2, 5/1-a) ve ::hesaplaB (bolum b: gerçek kişi ortağın beyanı; GVK 22/3, 86/1-c, 103). Çağrıda yalnız seçilen bölümün girdileri anlamlıdır (diğerleri 0). Oranlar (dağıtım tarihindeki stopaj, tahmini KV, gelir yılının tarifesi ve sınırı) kodda okunur ve girdi olarak gelir. Form doğrulamaları (tutar biçimi, zorunlu alanlar, dağıtım tarihi, ortak payları, dağıtılabilir kârın aşılması — dinamik mesajlar) ve açıklama notları kodda.",
+    "girdiler": [
+        {
+            "ad": "bolum",
+            "tur": "secim",
+            "etiket": "Hesap bölümü (a: şirket tarafı, b: gerçek kişi ortağın beyanı)",
+            "secenekler": [
+                "a",
+                "b"
+            ]
+        },
+        {
+            "ad": "ticari",
+            "tur": "sayi",
+            "etiket": "A: Ticari bilanço kârı (TL)"
+        },
+        {
+            "ad": "kv_tahmini",
+            "tur": "sayi",
+            "etiket": "A: Kurumlar vergisi tahmini hesaplansın (1/0)"
+        },
+        {
+            "ad": "kv",
+            "tur": "sayi",
+            "etiket": "A: Girilen kurumlar vergisi (TL)"
+        },
+        {
+            "ad": "gecmis_zarar",
+            "tur": "sayi",
+            "etiket": "A: Geçmiş yıl zararları (TL)"
+        },
+        {
+            "ad": "sermaye",
+            "tur": "sayi",
+            "etiket": "A: Ödenmiş sermaye (TL)"
+        },
+        {
+            "ad": "yedek",
+            "tur": "sayi",
+            "etiket": "A: Mevcut 1. tertip yedek akçe (TL)"
+        },
+        {
+            "ad": "tamami",
+            "tur": "sayi",
+            "etiket": "A: Dağıtılabilir kârın tamamı dağıtılır (1/0)"
+        },
+        {
+            "ad": "tutar",
+            "tur": "sayi",
+            "etiket": "A: Dağıtılacak brüt kâr payı (TL)"
+        },
+        {
+            "ad": "oran",
+            "tur": "sayi",
+            "etiket": "A: Dağıtım tarihindeki stopaj oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "22.12.2021–21.12.2024 %10 (4936 s. CK), sonrası kardagitimi_stopaj_orani (dağıtım tarihindeki dönem); tarih kodda doğrulanır"
+        },
+        {
+            "ad": "kv_oran",
+            "tur": "sayi",
+            "etiket": "A: Tahmini kurumlar vergisi oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_genel_oran (seçili dönem)"
+        },
+        {
+            "ad": "ortaklar",
+            "tur": "liste",
+            "etiket": "A: Ortaklar (pay %, tür)",
+            "kaynak": "kod",
+            "aciklama": "Formdaki ortak satırları (en çok 4; pay ve toplam %100 denetimi kodda). Boşsa tek gerçek kişi ortak (%100).",
+            "sutunlar": [
+                {
+                    "ad": "pay",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "tur",
+                    "tur": "metin"
+                }
+            ]
+        },
+        {
+            "ad": "b_brut",
+            "tur": "sayi",
+            "etiket": "B: Brüt kâr payı (TL)"
+        },
+        {
+            "ad": "b_stopaj_girildi",
+            "tur": "sayi",
+            "etiket": "B: Kesilen stopaj girildi (1/0)",
+            "kaynak": "kod",
+            "aciklama": "Boşsa stopaj brüt × gelir yılının stopaj oranı"
+        },
+        {
+            "ad": "b_stopaj",
+            "tur": "sayi",
+            "etiket": "B: Kesilen stopaj (TL)"
+        },
+        {
+            "ad": "b_irat",
+            "tur": "sayi",
+            "etiket": "B: Stopajı kesilmiş diğer iratlar (brüt, TL)"
+        },
+        {
+            "ad": "b_irat_stopaj",
+            "tur": "sayi",
+            "etiket": "B: İratlardan kesilen stopaj (TL)"
+        },
+        {
+            "ad": "b_irat_gider",
+            "tur": "secim",
+            "etiket": "B: İratın beyana giriş yöntemi",
+            "secenekler": [
+                "goturu",
+                "safi",
+                "yok"
+            ]
+        },
+        {
+            "ad": "b_irat_safi",
+            "tur": "sayi",
+            "etiket": "B: İratın safi tutarı (TL)"
+        },
+        {
+            "ad": "b_diger",
+            "tur": "sayi",
+            "etiket": "B: Beyana tabi diğer gelirler (ücret hariç, TL)"
+        },
+        {
+            "ad": "b_diger_kesinti",
+            "tur": "sayi",
+            "etiket": "B: Diğer gelirlerden kesilen vergi (TL)"
+        },
+        {
+            "ad": "b_stopaj_orani",
+            "tur": "sayi",
+            "etiket": "B: Kâr payı stopaj oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kardagitimi_stopaj_orani (gelir yılının 31 Aralık değeri)"
+        },
+        {
+            "ad": "b_sinir",
+            "tur": "sayi",
+            "etiket": "B: Beyan sınırı (TL, GVK 86/1-c)",
+            "kaynak": "parametre",
+            "aciklama": "Ücret dışı tarifenin 2. dilim üst sınırı (gelir yılı)"
+        },
+        {
+            "ad": "b_tarife",
+            "tur": "liste",
+            "etiket": "B: Gelir vergisi tarifesi (ücret dışı)",
+            "kaynak": "parametre",
+            "aciklama": "gv_tarife_diger, gelir yılının 31 Aralık değeri",
+            "sutunlar": [
+                {
+                    "ad": "ust",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [],
+    "adimlar": [
+        {
+            "ad": "birinci_tertip_orani",
+            "formul": "param.ttk_birinci_tertip_orani",
+            "aciklama": "TTK 519/1: 1. tertip yedek akçe oranı (%) — Yıllık Parametreler → ttk_birinci_tertip_orani"
+        },
+        {
+            "ad": "yedek_sinir_orani",
+            "formul": "param.ttk_yedek_akce_siniri",
+            "aciklama": "TTK 519/1: 1. tertip yedek akçe sınırı (ödenmiş sermayenin %'si) — Yıllık Parametreler → ttk_yedek_akce_siniri"
+        },
+        {
+            "ad": "ilk_temettu_orani",
+            "formul": "param.ttk_ilk_kar_payi_orani",
+            "aciklama": "TTK 519/2-c: birinci kâr payı (ödenmiş sermayenin %'si) — Yıllık Parametreler → ttk_ilk_kar_payi_orani"
+        },
+        {
+            "ad": "ikinci_tertip_orani",
+            "formul": "param.ttk_ikinci_tertip_orani",
+            "aciklama": "TTK 519/2-c: 2. tertip yedek akçe oranı (%) — Yıllık Parametreler → ttk_ikinci_tertip_orani"
+        },
+        {
+            "ad": "istisna_orani",
+            "formul": "param.kar_payi_istisna_orani",
+            "aciklama": "GVK 22/3: kâr payı istisnası (%) — Yıllık Parametreler → kar_payi_istisna_orani"
+        },
+        {
+            "ad": "goturu_orani",
+            "formul": "param.kira_goturu_gider_orani",
+            "aciklama": "GVK 74/4: götürü gider oranı (%) — Yıllık Parametreler → kira_goturu_gider_orani"
+        },
+        {
+            "ad": "kv_tutari",
+            "formul": "eğer(kv_tahmini = 1; max(0; ticari) * kv_oran / 100; kv)",
+            "aciklama": "A: Kurumlar vergisi (tahmini ya da girilen)"
+        },
+        {
+            "ad": "net",
+            "formul": "ticari - kv_tutari",
+            "aciklama": "A: Vergi sonrası kâr"
+        },
+        {
+            "ad": "esas",
+            "formul": "max(0; net - gecmis_zarar)",
+            "aciklama": "A: Geçmiş yıl zararı düşülmüş kâr"
+        },
+        {
+            "ad": "yedek_siniri",
+            "formul": "sermaye * yedek_sinir_orani / 100"
+        },
+        {
+            "ad": "kalan_sinir",
+            "formul": "max(0; yedek_siniri - yedek)",
+            "aciklama": "A: 1. tertip için kalan sınır"
+        },
+        {
+            "ad": "birinci_ham",
+            "formul": "esas * birinci_tertip_orani / 100"
+        },
+        {
+            "ad": "birinci",
+            "formul": "min(birinci_ham; kalan_sinir)",
+            "aciklama": "A: 1. tertip yedek akçe"
+        },
+        {
+            "ad": "dagitilabilir",
+            "formul": "esas - birinci",
+            "aciklama": "A: Dağıtılabilir kâr"
+        },
+        {
+            "ad": "ilk_temettu",
+            "formul": "sermaye * ilk_temettu_orani / 100",
+            "aciklama": "A: Birinci kâr payı"
+        },
+        {
+            "ad": "ikinci_katsayi",
+            "formul": "ikinci_tertip_orani / 100"
+        },
+        {
+            "ad": "azami",
+            "formul": "eğer(dagitilabilir <= ilk_temettu; dagitilabilir; (dagitilabilir + ikinci_katsayi * ilk_temettu) / (1 + ikinci_katsayi))",
+            "aciklama": "A: Azami brüt kâr payı (kâr payı + 2. tertip = dağıtılabilir kâr)"
+        },
+        {
+            "ad": "brut",
+            "formul": "eğer(tamami = 1; azami; tutar)",
+            "aciklama": "A: Brüt kâr payı"
+        },
+        {
+            "ad": "ikinci",
+            "formul": "max(0; (brut - ilk_temettu) * ikinci_katsayi)",
+            "aciklama": "A: 2. tertip yedek akçe"
+        },
+        {
+            "ad": "kalan",
+            "formul": "dagitilabilir - brut - ikinci",
+            "aciklama": "A: Şirkette kalan (negatifse aşım)"
+        },
+        {
+            "ad": "varsayilan_ortak",
+            "formul": "satır_sayısı(ortaklar) = 0",
+            "aciklama": "A: Ortak girilmediyse tek gerçek kişi ortak"
+        },
+        {
+            "ad": "ortak_satirlari",
+            "aciklama": "A: Ortak başına brüt kâr payı, stopaj ve net",
+            "plan": {
+                "satir": "eğer(bolum = \"a\"; max(1; satır_sayısı(ortaklar)); 0)",
+                "adimlar": [
+                    {
+                        "ad": "no",
+                        "formul": "eğer(varsayilan_ortak; 0; satır())"
+                    },
+                    {
+                        "ad": "pay",
+                        "formul": "eğer(varsayilan_ortak; 100; hücre(ortaklar; satır(); \"pay\"))"
+                    },
+                    {
+                        "ad": "tur",
+                        "formul": "eğer(varsayilan_ortak; \"gercek\"; hücre(ortaklar; satır(); \"tur\"))"
+                    },
+                    {
+                        "ad": "stopaj_orani",
+                        "formul": "eğer(tur = \"kurum\"; 0; oran)",
+                        "aciklama": "Tam mükellef kuruma %0 (KVK 5/1-a)"
+                    },
+                    {
+                        "ad": "brut_pay",
+                        "formul": "brut * pay / 100"
+                    },
+                    {
+                        "ad": "stopaj",
+                        "formul": "brut_pay * stopaj_orani / 100"
+                    },
+                    {
+                        "ad": "net_pay",
+                        "formul": "brut_pay - stopaj"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "toplam_stopaj",
+            "formul": "topla(ortak_satirlari; \"stopaj\")"
+        },
+        {
+            "ad": "b_irat_stopaj_k",
+            "formul": "eğer(b_irat > 0; b_irat_stopaj; 0)",
+            "aciklama": "B: İrat girilmediyse irat stopajı mahsup edilmez"
+        },
+        {
+            "ad": "b_istisna",
+            "formul": "b_brut * istisna_orani / 100",
+            "aciklama": "B: Kâr payının istisna edilen yarısı"
+        },
+        {
+            "ad": "b_tabi",
+            "formul": "b_brut - b_istisna"
+        },
+        {
+            "ad": "b_stopaj_tutari",
+            "formul": "eğer(b_stopaj_girildi = 1; b_stopaj; b_brut * b_stopaj_orani / 100)"
+        },
+        {
+            "ad": "b_irat_safi_k",
+            "formul": "eğer(b_irat_gider = \"goturu\"; b_irat * (100 - goturu_orani) / 100; eğer(b_irat_gider = \"safi\"; min(b_irat; max(0; b_irat_safi)); b_irat))",
+            "aciklama": "B: Beyana girecek irat (götürü, safi ya da brüt)"
+        },
+        {
+            "ad": "b_kontrol",
+            "formul": "b_tabi + b_irat + b_diger",
+            "aciklama": "B: 86/1-c kontrol toplamı (irat brüt)"
+        },
+        {
+            "ad": "b_beyan",
+            "formul": "b_kontrol > b_sinir"
+        },
+        {
+            "ad": "b_beyan_kar",
+            "formul": "eğer(b_beyan; b_tabi; 0)"
+        },
+        {
+            "ad": "b_beyan_irat",
+            "formul": "eğer(b_beyan; b_irat_safi_k; 0)"
+        },
+        {
+            "ad": "b_beyan_diger",
+            "formul": "eğer(b_beyan; b_diger; 0)"
+        },
+        {
+            "ad": "b_matrah",
+            "formul": "b_beyan_kar + b_beyan_irat + b_beyan_diger"
+        },
+        {
+            "ad": "b_dilimler",
+            "aciklama": "B: Artan oranlı tarife (Tax::incomeTax işlem sırası)",
+            "plan": {
+                "satir": "eğer(bolum = \"b\" ve b_matrah > 0; satır_sayısı(b_tarife); 0)",
+                "dur": "boş_mu(ust) veya b_matrah <= ust",
+                "adimlar": [
+                    {
+                        "ad": "ust",
+                        "formul": "hücre(b_tarife; satır(); \"ust\")"
+                    },
+                    {
+                        "ad": "alt",
+                        "formul": "önceki(ust; 0)"
+                    },
+                    {
+                        "ad": "dilim_ust",
+                        "formul": "eğer(boş_mu(ust); b_matrah; min(b_matrah; ust))"
+                    },
+                    {
+                        "ad": "vergi",
+                        "formul": "önceki(vergi; 0) + eğer(dilim_ust > alt; (dilim_ust - alt) * hücre(b_tarife; satır(); \"oran\") / 100; 0)"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "b_hesaplanan",
+            "formul": "son(b_dilimler; \"vergi\"; 0)"
+        },
+        {
+            "ad": "b_mahsup_stopaj",
+            "formul": "eğer(b_beyan; b_stopaj_tutari + b_irat_stopaj_k; 0)"
+        },
+        {
+            "ad": "b_mahsup",
+            "formul": "b_mahsup_stopaj + eğer(b_beyan_diger > 0; b_diger_kesinti; 0)"
+        },
+        {
+            "ad": "b_fark",
+            "formul": "b_hesaplanan - b_mahsup"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "kv",
+            "formul": "kv_tutari",
+            "etiket": "A: Kurumlar vergisi"
+        },
+        {
+            "ad": "net",
+            "formul": "net",
+            "etiket": "A: Vergi sonrası kâr"
+        },
+        {
+            "ad": "esas",
+            "formul": "esas",
+            "etiket": "A: Zarar sonrası kâr"
+        },
+        {
+            "ad": "birinci",
+            "formul": "birinci",
+            "etiket": "A: 1. tertip"
+        },
+        {
+            "ad": "dagitilabilir",
+            "formul": "dagitilabilir",
+            "etiket": "A: Dağıtılabilir kâr"
+        },
+        {
+            "ad": "ilkTemettu",
+            "formul": "ilk_temettu",
+            "etiket": "A: Birinci kâr payı"
+        },
+        {
+            "ad": "azami",
+            "formul": "azami",
+            "etiket": "A: Azami brüt kâr payı"
+        },
+        {
+            "ad": "brut",
+            "formul": "brut",
+            "etiket": "A: Brüt kâr payı"
+        },
+        {
+            "ad": "ikinci",
+            "formul": "ikinci",
+            "etiket": "A: 2. tertip"
+        },
+        {
+            "ad": "asim",
+            "formul": "eğer(tamami <> 1 ve kalan < -0,005; 1; 0)",
+            "etiket": "A: Dağıtılabilir kâr aşıldı (1/0)"
+        },
+        {
+            "ad": "stopaj",
+            "formul": "toplam_stopaj",
+            "etiket": "A: Toplam stopaj"
+        },
+        {
+            "ad": "ortaklar",
+            "formul": "ortak_satirlari",
+            "etiket": "A: Ortak satırları (görünüm tablosu)"
+        },
+        {
+            "ad": "kalanHam",
+            "formul": "kalan",
+            "etiket": "A: Şirkette kalan (işaretli; not için)"
+        },
+        {
+            "ad": "birinciHam",
+            "formul": "birinci_ham",
+            "etiket": "A: Sınırsız 1. tertip (not için)"
+        },
+        {
+            "ad": "ortakIstisna",
+            "formul": "b_istisna",
+            "etiket": "B: İstisna"
+        },
+        {
+            "ad": "ortakTabi",
+            "formul": "b_tabi",
+            "etiket": "B: Vergiye tabi kısım"
+        },
+        {
+            "ad": "ortakStopaj",
+            "formul": "b_stopaj_tutari",
+            "etiket": "B: Kesilen stopaj"
+        },
+        {
+            "ad": "ortakIratStopaj",
+            "formul": "b_irat_stopaj_k",
+            "etiket": "B: İratlardan kesilen stopaj"
+        },
+        {
+            "ad": "ortakIratSafi",
+            "formul": "b_irat_safi_k",
+            "etiket": "B: Beyana girecek irat"
+        },
+        {
+            "ad": "ortakKontrol",
+            "formul": "b_kontrol",
+            "etiket": "B: Kontrol toplamı"
+        },
+        {
+            "ad": "ortakBeyan",
+            "formul": "eğer(b_beyan; 1; 0)",
+            "etiket": "B: Beyan gerekir (1/0)"
+        },
+        {
+            "ad": "ortakBeyanKarPayi",
+            "formul": "b_beyan_kar",
+            "etiket": "B: Beyana giren kâr payı"
+        },
+        {
+            "ad": "ortakBeyanIrat",
+            "formul": "b_beyan_irat",
+            "etiket": "B: Beyana giren irat"
+        },
+        {
+            "ad": "ortakBeyanDiger",
+            "formul": "b_beyan_diger",
+            "etiket": "B: Beyana giren diğer gelir"
+        },
+        {
+            "ad": "ortakMatrah",
+            "formul": "b_matrah",
+            "etiket": "B: Matrah"
+        },
+        {
+            "ad": "ortakHesaplanan",
+            "formul": "b_hesaplanan",
+            "etiket": "B: Hesaplanan vergi"
+        },
+        {
+            "ad": "ortakMahsup",
+            "formul": "b_mahsup",
+            "etiket": "B: Mahsup"
+        },
+        {
+            "ad": "ortakOdenecek",
+            "formul": "max(0; b_fark)",
+            "etiket": "B: Ödenecek"
+        },
+        {
+            "ad": "ortakAlacak",
+            "formul": "max(0; -b_fark)",
+            "etiket": "B: İade/mahsup alacağı"
+        },
+        {
+            "ad": "ortakMahsupStopaj",
+            "formul": "b_mahsup_stopaj",
+            "etiket": "B: Mahsup edilen stopajlar (not için)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "B 2026 örnek: brüt 1.000.000",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 1000000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakStopaj": 150000.0,
+                "ortakIstisna": 500000.0,
+                "ortakTabi": 500000.0,
+                "ortakMatrah": 500000.0,
+                "ortakHesaplanan": 97500.0,
+                "ortakMahsup": 150000.0,
+                "ortakOdenecek": 0.0,
+                "ortakAlacak": 52500.0,
+                "ortakBeyan": 1.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B 2025 örnek: brüt 700.000",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 700000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 330000.0,
+                "b_tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakTabi": 350000.0,
+                "ortakHesaplanan": 63500.0,
+                "ortakStopaj": 105000.0,
+                "ortakAlacak": 41500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B sınır eşit: beyan yok",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 800000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakBeyan": 0.0,
+                "ortakMatrah": 0.0,
+                "ortakHesaplanan": 0.0,
+                "ortakMahsup": 0.0,
+                "ortakAlacak": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B sınır üstü: beyan",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 800000.02,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakBeyan": 1.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B diğer gelir sınıra katılır",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 600000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 200000.0,
+                "b_diger_kesinti": 20000.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakKontrol": 500000.0,
+                "ortakBeyanKarPayi": 300000.0,
+                "ortakBeyanDiger": 200000.0,
+                "ortakMatrah": 500000.0,
+                "ortakHesaplanan": 97500.0,
+                "ortakMahsup": 110000.0,
+                "ortakOdenecek": 0.0,
+                "ortakAlacak": 12500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B beyanda diğer gelir eklenir",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 1000000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 200000.0,
+                "b_diger_kesinti": 20000.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakKontrol": 700000.0,
+                "ortakMatrah": 700000.0,
+                "ortakHesaplanan": 151500.0,
+                "ortakMahsup": 170000.0,
+                "ortakAlacak": 18500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B stopajlı kira götürü",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 1000000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 200000.0,
+                "b_irat_stopaj": 40000.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakKontrol": 700000.0,
+                "ortakBeyanKarPayi": 500000.0,
+                "ortakBeyanIrat": 170000.0,
+                "ortakMatrah": 670000.0,
+                "ortakHesaplanan": 143400.0,
+                "ortakMahsup": 190000.0,
+                "ortakAlacak": 46600.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B stopajlı kira ile beyan",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 600000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 150000.0,
+                "b_irat_stopaj": 30000.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakKontrol": 450000.0,
+                "ortakBeyanKarPayi": 300000.0,
+                "ortakBeyanIrat": 127500.0,
+                "ortakMatrah": 427500.0,
+                "ortakHesaplanan": 77925.0,
+                "ortakMahsup": 120000.0,
+                "ortakAlacak": 42075.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B safi tutar",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 1000000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 200000.0,
+                "b_irat_stopaj": 40000.0,
+                "b_irat_gider": "safi",
+                "b_irat_safi": 120000.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakKontrol": 700000.0,
+                "ortakBeyanIrat": 120000.0,
+                "ortakMatrah": 620000.0,
+                "ortakHesaplanan": 129900.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B gider yok",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 1000000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 200000.0,
+                "b_irat_stopaj": 40000.0,
+                "b_irat_gider": "yok",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakKontrol": 700000.0,
+                "ortakBeyanIrat": 200000.0,
+                "ortakMatrah": 700000.0,
+                "ortakHesaplanan": 151500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B kira sınır altı",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 600000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 50000.0,
+                "b_irat_stopaj": 10000.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakBeyan": 0.0,
+                "ortakBeyanIrat": 0.0,
+                "ortakMatrah": 0.0,
+                "ortakMahsup": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B diğer gelir, kâr payı dışı",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 200000.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 100000.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakBeyan": 0.0,
+                "ortakKontrol": 200000.0,
+                "ortakBeyanKarPayi": 0.0,
+                "ortakMatrah": 0.0,
+                "ortakHesaplanan": 0.0,
+                "ortakMahsup": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "B girilen stopaj",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "b_brut": 1000000.0,
+                "b_stopaj_girildi": 1.0,
+                "b_stopaj": 100000.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 15.0,
+                "b_sinir": 400000.0,
+                "b_tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ],
+                "bolum": "b",
+                "ticari": 0.0,
+                "kv_tahmini": 0.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 0.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 0.0,
+                "oran": 0.0,
+                "kv_oran": 0.0,
+                "ortaklar": []
+            },
+            "beklenen": {
+                "ortakAlacak": 2500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A örnek: iki ortak (gerçek + kurum)",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [
+                    {
+                        "pay": 50.0,
+                        "tur": "gercek"
+                    },
+                    {
+                        "pay": 50.0,
+                        "tur": "kurum"
+                    }
+                ],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "kv": 250000.0,
+                "net": 750000.0,
+                "birinci": 37500.0,
+                "dagitilabilir": 712500.0,
+                "brut": 652272.73,
+                "ikinci": 60227.27,
+                "kalanHam": 0.0,
+                "stopaj": 48920.45
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A tahmini KV",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 1.0,
+                "kv": 0.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "kv": 250000.0,
+                "birinci": 37500.0,
+                "dagitilabilir": 712500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A yedek sınırı",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 100000.0,
+                "yedek": 15000.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "birinci": 5000.0,
+                "dagitilabilir": 745000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A sınıra ulaşmış",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 100000.0,
+                "yedek": 20000.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "birinci": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A geçmiş yıl zararı",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 150000.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "esas": 600000.0,
+                "birinci": 30000.0,
+                "dagitilabilir": 570000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A zarar kârı aşar",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 100000.0,
+                "kv_tahmini": 0.0,
+                "kv": 25000.0,
+                "gecmis_zarar": 200000.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "dagitilabilir": 0.0,
+                "brut": 0.0,
+                "ikinci": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A ilk temettü altında",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 40000.0,
+                "kv_tahmini": 0.0,
+                "kv": 10000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "dagitilabilir": 28500.0,
+                "brut": 28500.0,
+                "ikinci": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A tutar girilen",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 300000.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "brut": 300000.0,
+                "ikinci": 25000.0,
+                "kalanHam": 387500.0,
+                "asim": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A tutar aşımı",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 0.0,
+                "tutar": 700000.0,
+                "oran": 15.0,
+                "kv_oran": 25.0,
+                "ortaklar": [],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "asim": 1.0,
+                "azami": 652272.73
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "A eski oran (%10)",
+            "param": {"ttk_birinci_tertip_orani": 5, "ttk_yedek_akce_siniri": 20, "ttk_ilk_kar_payi_orani": 5, "ttk_ikinci_tertip_orani": 10, "kar_payi_istisna_orani": 50, "kira_goturu_gider_orani": 15},
+            "girdi": {
+                "ticari": 1000000.0,
+                "kv_tahmini": 0.0,
+                "kv": 250000.0,
+                "gecmis_zarar": 0.0,
+                "sermaye": 1000000.0,
+                "yedek": 0.0,
+                "tamami": 1.0,
+                "tutar": 0.0,
+                "oran": 10.0,
+                "kv_oran": 25.0,
+                "ortaklar": [
+                    {
+                        "pay": 60.0,
+                        "tur": "dar"
+                    },
+                    {
+                        "pay": 40.0,
+                        "tur": "gercek"
+                    }
+                ],
+                "bolum": "a",
+                "b_brut": 0.0,
+                "b_stopaj_girildi": 0.0,
+                "b_stopaj": 0.0,
+                "b_irat": 0.0,
+                "b_irat_stopaj": 0.0,
+                "b_irat_gider": "goturu",
+                "b_irat_safi": 0.0,
+                "b_diger": 0.0,
+                "b_diger_kesinti": 0.0,
+                "b_stopaj_orani": 0.0,
+                "b_sinir": 0.0,
+                "b_tarife": []
+            },
+            "beklenen": {
+                "stopaj": 65227.27
+            },
+            "tolerans": 0.005
+        }
+    ]
+}

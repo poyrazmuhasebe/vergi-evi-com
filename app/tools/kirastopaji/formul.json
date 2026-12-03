@@ -1,0 +1,44 @@
+{
+  "bicim": 1,
+  "aciklama": "İşyeri kirası stopajı (GVK md. 94/5-a). Hesap kuruş düzeyinde: brüt ve stopaj kuruşa yuvarlanır (yarım kuruş yukarı), net = brüt − stopaj; dönem toplamları aylık tutar × ay sayısı.",
+  "girdiler": [
+    {"ad": "yon", "tur": "secim", "etiket": "Bildiğiniz kira tutarı", "secenekler": ["brut", "net"]},
+    {"ad": "tutar", "tur": "sayi", "etiket": "Aylık kira (TL)"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Stopaj oranı (%)"},
+    {"ad": "ay", "tur": "sayi", "etiket": "Ay sayısı"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "yon = \"brut\" veya yon = \"net\"", "mesaj": "Hesap yönü brüt veya net kira olmalıdır."},
+    {"kosul": "tutar > 0 ve tutar <= 100000000000", "mesaj": "Aylık kira tutarını girin (0'dan büyük olmalı)."},
+    {"kosul": "oran >= 0 ve oran < 100", "mesaj": "Stopaj oranı 0 ile 99 arasında olmalıdır."},
+    {"kosul": "ay >= 1 ve ay <= 12", "mesaj": "Ay sayısı 1 ile 12 arasında olmalıdır."}
+  ],
+  "adimlar": [
+    {"ad": "s", "formul": "oran / 100", "aciklama": "Stopaj oranı (kesir)"},
+    {"ad": "x", "formul": "tutar * 100", "aciklama": "Girilen tutar (kuruş)"},
+    {"ad": "brut_k", "formul": "aşağı(eğer(yon = \"brut\"; x; x / (1 - s)) + 0,5 + 0,000001)", "aciklama": "Brüt kira (kuruş, yarım kuruş yukarı yuvarlanır)"},
+    {"ad": "stopaj_k", "formul": "aşağı(brut_k * s + 0,5 + 0,000001)", "aciklama": "Stopaj (kuruş)"},
+    {"ad": "net_k", "formul": "brut_k - stopaj_k", "aciklama": "Kiralayana ödenecek net (kuruş)"}
+  ],
+  "ciktilar": [
+    {"ad": "brut", "formul": "brut_k / 100", "etiket": "Brüt kira (aylık)"},
+    {"ad": "stopaj", "formul": "stopaj_k / 100", "etiket": "Stopaj (aylık)"},
+    {"ad": "net", "formul": "net_k / 100", "etiket": "Net kira (aylık)"},
+    {"ad": "yillikBrut", "formul": "brut_k * ay / 100", "etiket": "Dönem brüt kira"},
+    {"ad": "yillikStopaj", "formul": "stopaj_k * ay / 100", "etiket": "Dönem stopajı"},
+    {"ad": "yillikNet", "formul": "net_k * ay / 100", "etiket": "Dönem net kira"}
+  ],
+  "testler": [
+    {"ad": "Brütten 12 ay (içerik örneği)", "girdi": {"yon": "brut", "tutar": 25000, "oran": 20, "ay": 12}, "beklenen": {"brut": 25000, "stopaj": 5000, "net": 20000, "yillikBrut": 300000, "yillikStopaj": 60000, "yillikNet": 240000}},
+    {"ad": "Netten 1 ay", "girdi": {"yon": "net", "tutar": 18000, "oran": 20, "ay": 1}, "beklenen": {"brut": 22500, "stopaj": 4500, "net": 18000, "yillikBrut": 22500, "yillikStopaj": 4500, "yillikNet": 18000}},
+    {"ad": "Netten 20.000", "girdi": {"yon": "net", "tutar": 20000, "oran": 20, "ay": 12}, "beklenen": {"brut": 25000}},
+    {"ad": "Satır tutarları (3 ay)", "girdi": {"yon": "brut", "tutar": 10000, "oran": 20, "ay": 3}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000}},
+    {"ad": "Kuruş: net 1.000,01", "girdi": {"yon": "net", "tutar": 1000.01, "oran": 20, "ay": 12}, "beklenen": {"brut": 1250.01, "stopaj": 250, "net": 1000.01, "yillikBrut": 15000.12, "yillikStopaj": 3000, "yillikNet": 12000.12}},
+    {"ad": "Stopaj oranı 0", "girdi": {"yon": "net", "tutar": 5000, "oran": 0, "ay": 2}, "beklenen": {"brut": 5000, "stopaj": 0, "net": 5000, "yillikBrut": 10000, "yillikStopaj": 0, "yillikNet": 10000}},
+    {"ad": "13 ay hatası", "girdi": {"yon": "brut", "tutar": 1000, "oran": 20, "ay": 13}, "hata": "Ay sayısı 1 ile 12 arasında olmalıdır."},
+    {"ad": "Negatif tutar", "girdi": {"yon": "brut", "tutar": -5, "oran": 20, "ay": 12}, "hata": "Aylık kira tutarını girin (0'dan büyük olmalı)."},
+    {"ad": "Oran 100", "girdi": {"yon": "net", "tutar": 1000, "oran": 100, "ay": 12}, "hata": "Stopaj oranı 0 ile 99 arasında olmalıdır."},
+    {"ad": "Hata sırası: tutar aydan önce", "girdi": {"yon": "brut", "tutar": -5, "oran": 20, "ay": 0}, "hata": "Aylık kira tutarını girin (0'dan büyük olmalı)."},
+    {"ad": "Geçersiz yön", "girdi": {"yon": "x", "tutar": 1000, "oran": 20, "ay": 12}, "hata": "Hesap yönü brüt veya net kira olmalıdır."}
+  ]
+}

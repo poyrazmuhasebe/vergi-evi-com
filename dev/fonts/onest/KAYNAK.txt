@@ -1,0 +1,6 @@
+Onest — SIL Open Font License 1.1 (OFL.txt), Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
+Kaynak: @fontsource-variable/onest@5.3.1 (latin + latin-ext woff2, değişken 100–900).
+Bu klasördeki TTF'ler yalnız dev/og-gorselleri.php (GD imagettftext) için üretildi:
+woff2 → ttf, fontTools varLib.instancer ile sabit ağırlık (400 Regular, 600 SemiBold, 700 Bold),
+latin + latin-ext alt kümeleri fontTools.merge ile tek dosyada birleştirildi (Türkçe ğ ş İ ı dahil).
+OFL'de "Reserved Font Name" yok; değiştirilmiş sürüm OFL ile dağıtılabilir. Sunucuya yüklenmesi gerekmez.

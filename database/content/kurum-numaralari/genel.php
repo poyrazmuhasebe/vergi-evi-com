@@ -1,0 +1,186 @@
+<?php
+declare(strict_types=1);
+// Muhasebecilerin sık aradığı ulusal / merkezî numaralar.
+// Kaynaklar (hepsi resmî kurum siteleri):
+//  - GİB İletişim › Kısaca VİMER: https://www.gib.gov.tr/iletisim/vimer-189-vergi-iletisim-merkezi/kisaca-vimer
+//  - GİB İletişim › Adres ve Telefon Bilgileri (Ankara › Merkez › Dikmen Hizmet Binası; İstanbul › Defterdarlık):
+//    https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri
+//  - GİB e-Belge İletişim: https://ebelge.gib.gov.tr/iletisim.html
+//  - Hazine ve Maliye Bakanlığı İletişim: https://www.hmb.gov.tr/iletisim
+//  - SGK İletişim: https://www.sgk.gov.tr/iletisim
+//  - İTO İletişim Bilgileri: https://www.ito.org.tr/tr/iletisim · İTO Müdürlükler: https://www.ito.org.tr/tr/iletisim/mudurlukler
+//  - KOSGEB web sitesi alt bilgi (iletişim bloğu): https://www.kosgeb.gov.tr
+// Kısa numaralar (189, 170) telefon alanına olduğu gibi yazıldı. Birim yöneticisi adları alınmadı.
+// Son kontrol: 23.11.2026
+return [
+    [
+        'kurum'  => 'Vergi İletişim Merkezi (VİMER)',
+        'tur'    => 'bakanlik',
+        'il'     => 'Türkiye geneli',
+        'ilce'   => '',
+        'kod'    => '',
+        'adres'  => '',
+        'eposta' => '',
+        'web'    => 'https://www.gib.gov.tr/iletisim/vimer-189-vergi-iletisim-merkezi/kisaca-vimer',
+        'not'    => 'GİB 189 — hafta içi 09:00-18:00, resmî tatillerde hizmet yok',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'GİB — Kısaca VİMER: https://www.gib.gov.tr/iletisim/vimer-189-vergi-iletisim-merkezi/kisaca-vimer',
+        'numaralar' => [
+            ['birim' => 'VİMER (yurt içi)', 'telefon' => '189', 'dahili' => '', 'not' => 'Vergi, borç sorgulama, elektronik hizmetler danışmanlığı'],
+            ['birim' => 'VİMER (yurt dışından)', 'telefon' => '0090 312 189 11 22', 'dahili' => '', 'not' => 'Yurt dışından arama'],
+        ],
+    ],
+    [
+        'kurum'  => 'Gelir İdaresi Başkanlığı',
+        'tur'    => 'bakanlik',
+        'il'     => 'Ankara',
+        'ilce'   => 'Çankaya',
+        'kod'    => '',
+        'adres'  => 'Devlet Mah. Merasim Cad. No:9/1 06450 Çankaya / Ankara',
+        'eposta' => '',
+        'web'    => 'https://www.gib.gov.tr',
+        'not'    => 'GİB Dikmen Hizmet Binası',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'GİB — Adres ve Telefon Bilgileri (Ankara › Merkez › Dikmen Hizmet Binası): https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=06&katman=Merkez&vdKod=Dikmen+Hizmet+Binas%C4%B1',
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0312 415 30 00', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Faks', 'telefon' => '0312 415 28 21', 'dahili' => '', 'not' => 'faks'],
+        ],
+    ],
+    [
+        'kurum'  => 'Gelir İdaresi Başkanlığı e-Belge Uygulamaları',
+        'tur'    => 'bakanlik',
+        'il'     => 'Ankara',
+        'ilce'   => '',
+        'kod'    => '',
+        'adres'  => 'Zübeyde Hanım Mah. Etlik Cad. No:12 06110 Dışkapı / Ankara',
+        'eposta' => 'efatura@gelirler.gov.tr',
+        'web'    => 'https://ebelge.gib.gov.tr',
+        'not'    => 'e-Fatura / e-Arşiv teknik sorular e-postayla: efatura@, earsiv@, ebilet@, ihracat.efatura@gelirler.gov.tr; sayfada telefon hattı yok, genel danışma için VİMER 189',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'GİB e-Belge — İletişim: https://ebelge.gib.gov.tr/iletisim.html',
+        'numaralar' => [
+            ['birim' => 'Faks', 'telefon' => '0312 302 15 55', 'dahili' => '', 'not' => 'faks'],
+        ],
+    ],
+    [
+        'kurum'  => 'İstanbul Defterdarlığı',
+        'tur'    => 'vergi_dairesi',
+        'il'     => 'İstanbul',
+        'ilce'   => 'Fatih',
+        'kod'    => '',
+        'adres'  => 'Akşemsettin Mah. Adnan Menderes Bulvarı Vatan Cad. No:56 Fatih / İstanbul',
+        'eposta' => '',
+        'web'    => '',
+        'not'    => 'GİB adres rehberinde İstanbul için "Defterdarlık" katmanında listelenen birim (İstanbul vergi idaresi santrali)',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'GİB — Adres ve Telefon Bilgileri (İstanbul › Defterdarlık › İstanbul Defterdarlığı): https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=34&katman=Defterdarl%C4%B1k&vdKod=%C4%B0stanbul+Defterdarl%C4%B1%C4%9F%C4%B1',
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0212 453 82 00', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Faks', 'telefon' => '0212 523 60 66', 'dahili' => '', 'not' => 'faks'],
+        ],
+    ],
+    [
+        'kurum'  => 'Hazine ve Maliye Bakanlığı',
+        'tur'    => 'bakanlik',
+        'il'     => 'Ankara',
+        'ilce'   => 'Çankaya',
+        'kod'    => '',
+        'adres'  => 'Devlet Mah. Dikmen Cad. No:12 06420 Çankaya / Ankara (Dikmen Yerleşkesi)',
+        'eposta' => '',
+        'web'    => 'https://www.hmb.gov.tr',
+        'not'    => 'Emek Yerleşkesi: İsmet İnönü Bulvarı No:36 06510 Emek / Ankara',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'Hazine ve Maliye Bakanlığı — İletişim: https://www.hmb.gov.tr/iletisim',
+        'numaralar' => [
+            ['birim' => 'Dikmen Yerleşkesi santral', 'telefon' => '0312 415 29 00', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Emek Yerleşkesi santral', 'telefon' => '0312 204 60 00', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'  => 'ALO 170 SGK İletişim Merkezi',
+        'tur'    => 'sgk',
+        'il'     => 'Türkiye geneli',
+        'ilce'   => '',
+        'kod'    => '',
+        'adres'  => '',
+        'eposta' => '',
+        'web'    => 'https://www.sgk.gov.tr/iletisim',
+        'not'    => 'SGK ve çalışma hayatı soruları',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'SGK — İletişim: https://www.sgk.gov.tr/iletisim',
+        'numaralar' => [
+            ['birim' => 'ALO 170', 'telefon' => '170', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'  => 'Sosyal Güvenlik Kurumu Başkanlığı',
+        'tur'    => 'sgk',
+        'il'     => 'Ankara',
+        'ilce'   => '',
+        'kod'    => '',
+        'adres'  => 'Ziyabey Cad. No:6 06520 Balgat / Ankara',
+        'eposta' => '',
+        'web'    => 'https://www.sgk.gov.tr',
+        'not'    => 'SGK genel merkez',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'SGK — İletişim: https://www.sgk.gov.tr/iletisim',
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0312 207 80 00', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'  => 'İstanbul Ticaret Odası',
+        'tur'    => 'diger',
+        'il'     => 'İstanbul',
+        'ilce'   => 'Fatih',
+        'kod'    => '',
+        'adres'  => 'İTO Merkez Bina, Hobyar Mah. Reşadiye Cad. No:7 34112 Eminönü - Fatih / İstanbul',
+        'eposta' => 'ito@ito.org.tr',
+        'web'    => 'https://www.ito.org.tr',
+        'not'    => 'İTO; KEP: istanbulticaretodasi@hs02.kep.tr',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'İTO — İletişim Bilgileri: https://www.ito.org.tr/tr/iletisim ; Müdürlükler: https://www.ito.org.tr/tr/iletisim/mudurlukler',
+        'numaralar' => [
+            ['birim' => 'İTO Çağrı Merkezi', 'telefon' => '444 0 486', 'dahili' => '', 'not' => ''],
+            ['birim' => 'NACE kodu değişiklik işlemleri', 'telefon' => '0212 455 48 08', 'dahili' => '', 'not' => 'Kaynakta "455 48 08 - 09 - 10"'],
+            ['birim' => 'Üye Bilgileri Güncelleme Merkezi', 'telefon' => '0212 455 64 00', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Faks', 'telefon' => '0212 520 16 56', 'dahili' => '', 'not' => 'faks'],
+            ['birim' => 'Faks', 'telefon' => '0212 513 15 65', 'dahili' => '', 'not' => 'faks'],
+        ],
+    ],
+    [
+        'kurum'  => 'İstanbul Ticaret Sicili Müdürlüğü',
+        'tur'    => 'diger',
+        'il'     => 'İstanbul',
+        'ilce'   => '',
+        'kod'    => '',
+        'adres'  => '',
+        'eposta' => '',
+        'web'    => 'https://www.ito.org.tr/tr/hizmetler/ticaret-sicili-islem',
+        'not'    => 'İTO bünyesinde; İTO çağrı merkezi üzerinden',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'İTO — Müdürlükler: https://www.ito.org.tr/tr/iletisim/mudurlukler',
+        'numaralar' => [
+            ['birim' => 'Telefon', 'telefon' => '444 0 486', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'  => 'KOSGEB Başkanlığı',
+        'tur'    => 'diger',
+        'il'     => 'Ankara',
+        'ilce'   => 'Altındağ',
+        'kod'    => '',
+        'adres'  => 'Hacı Bayram Mah. İstanbul Cad. No:32 06050 Ulus - Altındağ / Ankara',
+        'eposta' => '',
+        'web'    => 'https://www.kosgeb.gov.tr',
+        'not'    => 'Küçük ve Orta Ölçekli İşletmeleri Geliştirme ve Destekleme İdaresi',
+        'kaynak_turu' => 'resmi',
+        'kaynak' => 'KOSGEB web sitesi — alt bilgi iletişim bloğu: https://www.kosgeb.gov.tr',
+        'numaralar' => [
+            ['birim' => 'Çağrı merkezi', 'telefon' => '444 1 567', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Santral', 'telefon' => '0312 595 28 00', 'dahili' => '', 'not' => 'pbx'],
+            ['birim' => 'Faks', 'telefon' => '0312 368 07 15', 'dahili' => '', 'not' => 'faks'],
+        ],
+    ],
+];

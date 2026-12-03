@@ -1,0 +1,52 @@
+{
+  "bicim": 1,
+  "aciklama": "GSS primi (5510 md. 60/1-g). Her ay: prime esas kazanç = o ayın brüt asgari ücreti (md. 80; 6824 s.K.); oran = o aydaki 60/1-g oranı (md. 81/1-f: %3, 10602 s. CK ile 01.12.2025'ten %6; Yıllık Parametreler → gssprimi_oran_tarihcesi); aylık prim = kuruş(asgari ücret × oran / 100). Gelir testi seçiliyse hane geliri / kişi sayısı, asgari ücretin üçte birinden (gssprimi_gelir_testi_payda) azsa prim devletçe ödenir (md. 60/1-c-1) ve 0 olur. Ay listesi ve asgari ücretler aracın kodundan gelir.",
+  "girdiler": [
+    {"ad": "ay_sayisi", "tur": "sayi", "etiket": "Ay sayısı (başlangıç ayı dahil)"},
+    {"ad": "aylar", "tur": "liste", "etiket": "Dönemin ayları ve brüt asgari ücretleri", "kaynak": "kod", "aciklama": "Aracın kodu üretir: başlangıç ayından itibaren ay sayısı kadar ay (YYYY-AA-01) ve o ayın brüt asgari ücreti (temel yıl ve sonrası Yıllık Parametreler / Parametre dönemleri → asgari_ucret_brut; önceki yıllar gssprimi_gecmis_asgari_ucret). Ay sayısı geçersizse boş.", "sutunlar": [{"ad": "ay", "tur": "tarih"}, {"ad": "asgari", "tur": "sayi"}]},
+    {"ad": "kapsam_disi", "tur": "sayi", "etiket": "Asgari ücreti tanımlı olmayan ay sayısı", "kaynak": "kod", "aciklama": "Aracın kodu sayar: yayımlanmamış yıl ya da geçmiş tablo dışındaki aylar (bu aylar listeye girmez)."},
+    {"ad": "gelir_testi", "tur": "sayi", "etiket": "Gelir testi ön değerlendirmesi (1/0)"},
+    {"ad": "hane_kisi", "tur": "sayi", "etiket": "Hanedeki kişi sayısı"},
+    {"ad": "hane_gelir", "tur": "sayi", "etiket": "Hanenin aylık toplam geliri (TL)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "ay_sayisi >= 1 ve ay_sayisi <= 120 ve ay_sayisi = aşağı(ay_sayisi)", "mesaj": "Ay sayısı 1 ile 120 arasında tam sayı olmalıdır.", "alan": "ay_sayisi"},
+    {"kosul": "kapsam_disi = 0", "mesaj": "Seçilen dönemin bazı aylarında asgari ücret tanımlı değil (yayımlanmamış yıl ya da tablo dışındaki geçmiş dönem); dönemi değiştirin.", "alan": "bas_ay,bas_yil,ay_sayisi"},
+    {"kosul": "gelir_testi = 0 veya (hane_kisi >= 1 ve hane_kisi <= 30 ve hane_kisi = aşağı(hane_kisi))", "mesaj": "Hanedeki kişi sayısı 1 ile 30 arasında tam sayı olmalıdır.", "alan": "hane_kisi"},
+    {"kosul": "gelir_testi = 0 veya (hane_gelir >= 0 ve hane_gelir <= 10000000000)", "mesaj": "Hanenin aylık toplam gelirini girin (0 veya daha büyük, ondalık için virgül).", "alan": "hane_gelir"}
+  ],
+  "adimlar": [
+    {"ad": "gelir_testi_payda", "formul": "param.gssprimi_gelir_testi_payda", "aciklama": "Gelir testi eşiği: asgari ücretin bu sayıya bölümü (5510 md. 60/1-c-1: üçte bir)"},
+    {"ad": "kisi_basi_gelir", "formul": "eğer(gelir_testi = 1; hane_gelir / hane_kisi; 0)", "aciklama": "Hanede kişi başına düşen aylık gelir"},
+    {"ad": "aylik", "aciklama": "Ay ay prime esas kazanç, oran ve prim", "plan": {"satir": "satır_sayısı(aylar)", "adimlar": [
+      {"ad": "ay", "formul": "hücre(aylar; satır(); \"ay\")"},
+      {"ad": "asgari", "formul": "hücre(aylar; satır(); \"asgari\")", "aciklama": "Prime esas kazanç: brüt asgari ücret (5510 md. 80)"},
+      {"ad": "oran", "formul": "tablo_tarih(ay; param.gssprimi_oran_tarihcesi; 2)", "aciklama": "O aydaki 60/1-g prim oranı (%)"},
+      {"ad": "esik", "formul": "asgari / gelir_testi_payda", "aciklama": "Gelir testi eşiği (kişi başı aylık)"},
+      {"ad": "devlet", "formul": "eğer(gelir_testi = 1 ve kisi_basi_gelir < esik; 1; 0)", "aciklama": "1: prim devletçe ödenir (md. 60/1-c-1)"},
+      {"ad": "prim", "formul": "eğer(devlet = 1; 0; kuruş(asgari * oran / 100))", "aciklama": "Aylık GSS primi"}
+    ]}}
+  ],
+  "ciktilar": [
+    {"ad": "rows", "formul": "aylik", "etiket": "Aylık döküm"},
+    {"ad": "toplam", "formul": "kuruş(topla(aylik; \"prim\"))", "etiket": "Dönem toplamı"},
+    {"ad": "ilkPrim", "formul": "hücre(aylik; 1; \"prim\")", "etiket": "İlk ayın primi"},
+    {"ad": "sonPrim", "formul": "hücre(aylik; satır_sayısı(aylik); \"prim\")", "etiket": "Son ayın primi"},
+    {"ad": "ilkEsik", "formul": "kuruş(hücre(aylik; 1; \"esik\"))", "etiket": "İlk ayın gelir testi eşiği"},
+    {"ad": "kisiBasi", "formul": "kisi_basi_gelir", "etiket": "Kişi başı aylık gelir"},
+    {"ad": "devletAy", "formul": "topla(aylik; \"devlet\")", "etiket": "Primi devletçe ödenen ay sayısı"},
+    {"ad": "aySayisi", "formul": "satır_sayısı(aylik)", "etiket": "Ay sayısı"}
+  ],
+  "testler": [
+    {"ad": "Örnek 1: Aralık 2026", "girdi": {"ay_sayisi": 1, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 0, "hane_kisi": 0, "hane_gelir": 0}, "param": {"gssprimi_oran_tarihcesi": [["2017-02-23", 3], ["2025-12-01", 6]], "gssprimi_gelir_testi_payda": 3}, "beklenen": {"ilkPrim": 1981.8, "toplam": 1981.8}},
+    {"ad": "Örnek 2: 2026 yılı (12 ay)", "girdi": {"ay_sayisi": 12, "aylar": [{"ay": "2026-01-01", "asgari": 33030}, {"ay": "2026-02-01", "asgari": 33030}, {"ay": "2026-03-01", "asgari": 33030}, {"ay": "2026-04-01", "asgari": 33030}, {"ay": "2026-05-01", "asgari": 33030}, {"ay": "2026-06-01", "asgari": 33030}, {"ay": "2026-07-01", "asgari": 33030}, {"ay": "2026-08-01", "asgari": 33030}, {"ay": "2026-09-01", "asgari": 33030}, {"ay": "2026-10-01", "asgari": 33030}, {"ay": "2026-11-01", "asgari": 33030}, {"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 0, "hane_kisi": 0, "hane_gelir": 0}, "param": {"gssprimi_oran_tarihcesi": [["2017-02-23", 3], ["2025-12-01", 6]], "gssprimi_gelir_testi_payda": 3}, "beklenen": {"toplam": 23781.6, "aySayisi": 12}},
+    {"ad": "Örnek 3: gelir testi 30.000 / 3 kişi → devlet öder", "girdi": {"ay_sayisi": 1, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 1, "hane_kisi": 3, "hane_gelir": 30000}, "param": {"gssprimi_oran_tarihcesi": [["2017-02-23", 3], ["2025-12-01", 6]], "gssprimi_gelir_testi_payda": 3}, "beklenen": {"ilkPrim": 0, "kisiBasi": 10000, "ilkEsik": 11010, "devletAy": 1}},
+    {"ad": "Örnek 4: gelir testi 45.000 / 4 kişi → prim öder", "girdi": {"ay_sayisi": 1, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 1, "hane_kisi": 4, "hane_gelir": 45000}, "param": {"gssprimi_oran_tarihcesi": [["2017-02-23", 3], ["2025-12-01", 6]], "gssprimi_gelir_testi_payda": 3}, "beklenen": {"ilkPrim": 1981.8, "kisiBasi": 11250, "devletAy": 0}},
+    {"ad": "Gelir testi eşitliği 'az değil' sayılır", "girdi": {"ay_sayisi": 1, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 1, "hane_kisi": 3, "hane_gelir": 33030}, "param": {"gssprimi_oran_tarihcesi": [["2017-02-23", 3], ["2025-12-01", 6]], "gssprimi_gelir_testi_payda": 3}, "beklenen": {"ilkPrim": 1981.8, "devletAy": 0}},
+    {"ad": "Örnek 5–6: Kasım 2025 %3, Aralık 2025 %6", "girdi": {"ay_sayisi": 2, "aylar": [{"ay": "2025-11-01", "asgari": 26005.5}, {"ay": "2025-12-01", "asgari": 26005.5}], "kapsam_disi": 0, "gelir_testi": 0, "hane_kisi": 0, "hane_gelir": 0}, "param": {"gssprimi_oran_tarihcesi": [["2017-02-23", 3], ["2025-12-01", 6]], "gssprimi_gelir_testi_payda": 3}, "beklenen": {"ilkPrim": 780.17, "sonPrim": 1560.33, "toplam": 2340.5}},
+    {"ad": "Hata: ay sayısı 0", "girdi": {"ay_sayisi": 0, "aylar": [], "kapsam_disi": 0, "gelir_testi": 0, "hane_kisi": 0, "hane_gelir": 0}, "hata": "Ay sayısı 1 ile 120 arasında tam sayı olmalıdır."},
+    {"ad": "Hata: tanımsız ay", "girdi": {"ay_sayisi": 2, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 1, "gelir_testi": 0, "hane_kisi": 0, "hane_gelir": 0}, "hata": "Seçilen dönemin bazı aylarında asgari ücret tanımlı değil (yayımlanmamış yıl ya da tablo dışındaki geçmiş dönem); dönemi değiştirin."},
+    {"ad": "Hata: kişi sayısı 0", "girdi": {"ay_sayisi": 1, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 1, "hane_kisi": 0, "hane_gelir": 1000}, "hata": "Hanedeki kişi sayısı 1 ile 30 arasında tam sayı olmalıdır."},
+    {"ad": "Hata: negatif gelir", "girdi": {"ay_sayisi": 1, "aylar": [{"ay": "2026-12-01", "asgari": 33030}], "kapsam_disi": 0, "gelir_testi": 1, "hane_kisi": 2, "hane_gelir": -1}, "hata": "Hanenin aylık toplam gelirini girin (0 veya daha büyük, ondalık için virgül)."}
+  ]
+}

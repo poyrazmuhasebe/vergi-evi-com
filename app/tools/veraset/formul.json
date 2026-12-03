@@ -1,0 +1,920 @@
+{
+    "bicim": 1,
+    "aciklama": "Veraset ve intikal vergisi (7338 s.K.). md. 4 istisnası (füruğ ve füruğ varken eş: istisna_fer; füruğ yokken eş: istisna_es; ivazsız: istisna_ivazsiz), md. 12 borç ve masraflar düşülür; md. 16 tarifesi dilim genişlikli (son dilim genişliksiz) artan oranlı uygulanır: veraset ya da ivazsız sütunu, ana-baba-eş-çocuktan ivazsız intikalde oranların yarısı; GVK mük. 20/D kapsamındaki murisin veraset intikalinde sabit %1. md. 19: 3 yılda 6 eşit taksit, kuruş farkı son taksitte. İstisna tutarları ve tarife Yıllık Parametreler'den (veraset_*) kod tarafından doğrulanıp girdi olarak gelir. Evet/hayır girdileri 1/0.",
+    "girdiler": [
+        {
+            "ad": "tur",
+            "tur": "secim",
+            "etiket": "İntikal türü",
+            "secenekler": [
+                "veraset",
+                "ivazsiz"
+            ]
+        },
+        {
+            "ad": "yakinlik",
+            "tur": "secim",
+            "etiket": "Yakınlık",
+            "secenekler": [
+                "fer",
+                "es",
+                "es_tek",
+                "diger",
+                "aile"
+            ]
+        },
+        {
+            "ad": "deger",
+            "tur": "sayi",
+            "etiket": "İntikal eden malların değeri (TL)"
+        },
+        {
+            "ad": "borc",
+            "tur": "sayi",
+            "etiket": "Borç ve masraflar (TL)"
+        },
+        {
+            "ad": "gvk20d",
+            "tur": "sayi",
+            "etiket": "Muris GVK mük. 20/D istisnasından yararlanıyordu (1/0)"
+        },
+        {
+            "ad": "istisna_fer",
+            "tur": "sayi",
+            "etiket": "İstisna: füruğ ve eşten her biri (TL)",
+            "kaynak": "parametre",
+            "aciklama": "veraset_istisna_fer (bozuksa kod varsayılanı)."
+        },
+        {
+            "ad": "istisna_es",
+            "tur": "sayi",
+            "etiket": "İstisna: füruğ yokken eş (TL)",
+            "kaynak": "parametre",
+            "aciklama": "veraset_istisna_es."
+        },
+        {
+            "ad": "istisna_ivazsiz",
+            "tur": "sayi",
+            "etiket": "İstisna: ivazsız intikal (TL)",
+            "kaynak": "parametre",
+            "aciklama": "veraset_istisna_ivazsiz."
+        },
+        {
+            "ad": "tarife",
+            "tur": "liste",
+            "etiket": "Tarife (md. 16)",
+            "kaynak": "parametre",
+            "aciklama": "veraset_tarife JSON'u; kod doğrular (bozuksa yasal tarife). Son dilimin genişliği boş.",
+            "sutunlar": [
+                {
+                    "ad": "genislik",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "veraset_orani",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "ivazsiz_orani",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "tur = \"veraset\" veya tur = \"ivazsiz\"",
+            "mesaj": "İntikal türünü seçin (veraset veya ivazsız intikal)."
+        },
+        {
+            "kosul": "eğer(tur = \"veraset\"; yakinlik = \"fer\" veya yakinlik = \"es\" veya yakinlik = \"es_tek\" veya yakinlik = \"diger\"; yakinlik = \"aile\" veya yakinlik = \"diger\")",
+            "mesaj": "Yakınlık derecesini seçin."
+        },
+        {
+            "kosul": "deger >= 0,000000001 ve deger <= 10000000000000",
+            "mesaj": "Size intikal eden malların değerini girin (0'dan büyük olmalı).",
+            "alan": "deger"
+        },
+        {
+            "kosul": "borc >= 0 ve borc <= 10000000000000",
+            "mesaj": "Borç ve masraflar negatif olamaz.",
+            "alan": "borc"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "net",
+            "formul": "max(0; deger - borc)",
+            "aciklama": "md. 12: borç ve masraflar düşülmüş net değer"
+        },
+        {
+            "ad": "istisna_haddi",
+            "formul": "eğer(tur = \"veraset\"; eğer(yakinlik = \"fer\" veya yakinlik = \"es\"; istisna_fer; eğer(yakinlik = \"es_tek\"; istisna_es; 0)); istisna_ivazsiz)",
+            "aciklama": "md. 4 istisnası"
+        },
+        {
+            "ad": "istisna",
+            "formul": "min(net; istisna_haddi)"
+        },
+        {
+            "ad": "matrah",
+            "formul": "net - istisna"
+        },
+        {
+            "ad": "yari",
+            "formul": "tur = \"ivazsiz\" ve yakinlik = \"aile\"",
+            "aciklama": "Ana, baba, eş, çocuktan ivazsız intikalde oranların yarısı"
+        },
+        {
+            "ad": "sabit",
+            "formul": "tur = \"veraset\" ve gvk20d = 1",
+            "aciklama": "7582 s.K.: GVK mük. 20/D kapsamındaki murisin veraset intikalinde sabit oran"
+        },
+        {
+            "ad": "sabit_oran",
+            "formul": "param.veraset_sabit_oran",
+            "aciklama": "Sabit oran (%) — Yıllık Parametreler → veraset_sabit_oran (1)"
+        },
+        {
+            "ad": "sabit_oran_kesir",
+            "formul": "param.veraset_sabit_oran / 100",
+            "aciklama": "Sabit oran (kesir; vergi = matrah × oran / 100)"
+        },
+        {
+            "ad": "dilimler",
+            "aciklama": "Tarife dilimleri (döküm satırları); matrahın düştüğü dilimde ya da son dilimde biter",
+            "plan": {
+                "satir": "eğer(sabit; 1; satır_sayısı(tarife))",
+                "dur": "sabit veya boş_mu(ust) veya matrah <= ust",
+                "adimlar": [
+                    {
+                        "ad": "alt",
+                        "formul": "eğer(sabit; 0; önceki(ust; 0))",
+                        "aciklama": "Dilimin alt sınırı"
+                    },
+                    {
+                        "ad": "genislik",
+                        "formul": "eğer(sabit; boş(); hücre(tarife; satır(); \"genislik\"))"
+                    },
+                    {
+                        "ad": "ust",
+                        "formul": "eğer(boş_mu(genislik); genislik; alt + genislik)",
+                        "aciklama": "Dilimin üst sınırı (son dilimde boş)"
+                    },
+                    {
+                        "ad": "oran",
+                        "formul": "eğer(sabit; sabit_oran; hücre(tarife; satır(); eğer(tur = \"veraset\"; \"veraset_orani\"; \"ivazsiz_orani\")) * eğer(yari; 0,5; 1))"
+                    },
+                    {
+                        "ad": "tutar",
+                        "formul": "eğer(sabit; matrah; max(0; eğer(boş_mu(ust); matrah; min(matrah; ust)) - alt))",
+                        "aciklama": "Matrahın bu dilime düşen kısmı"
+                    },
+                    {
+                        "ad": "dilim_vergisi",
+                        "formul": "eğer(sabit; matrah * sabit_oran_kesir; tutar * oran / 100)"
+                    },
+                    {
+                        "ad": "vergi_toplami",
+                        "formul": "önceki(vergi_toplami; 0) + dilim_vergisi",
+                        "aciklama": "Birikimli vergi"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "vergi",
+            "formul": "kuruş(son(dilimler; \"vergi_toplami\"))"
+        },
+        {
+            "ad": "taksit_sayisi",
+            "formul": "aşağı(param.veraset_taksit_sayisi)",
+            "aciklama": "md. 19: 3 yılda Mayıs ve Kasım (6 taksit) — Yıllık Parametreler → veraset_taksit_sayisi"
+        },
+        {
+            "ad": "taksit",
+            "formul": "aşağı(vergi * 100 / taksit_sayisi + 0,000001) / 100",
+            "aciklama": "Eşit taksit (kuruş aşağı)"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "net",
+            "etiket": "Net değer"
+        },
+        {
+            "ad": "istisna_haddi",
+            "etiket": "İstisna haddi"
+        },
+        {
+            "ad": "istisna",
+            "etiket": "Uygulanan istisna"
+        },
+        {
+            "ad": "matrah",
+            "etiket": "Vergi matrahı"
+        },
+        {
+            "ad": "vergi",
+            "etiket": "Veraset ve intikal vergisi"
+        },
+        {
+            "ad": "taksit",
+            "etiket": "Taksit tutarı"
+        },
+        {
+            "ad": "son_taksit",
+            "formul": "kuruş(vergi - taksit * (taksit_sayisi - 1))",
+            "etiket": "Son taksit (kuruş farkı dahil)"
+        },
+        {
+            "ad": "efektif",
+            "formul": "eğer(net > 0; vergi / net * 100; 0)",
+            "etiket": "Efektif oran (%)"
+        },
+        {
+            "ad": "dilimler",
+            "etiket": "Dilim dökümü (görünüm satırları)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "Çocuk 12 milyon (içerik örneği)",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "fer",
+                "deger": 12000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna": 2907136,
+                "matrah": 9092864,
+                "vergi": 212785.92,
+                "taksit": 35464.32,
+                "son_taksit": 35464.32
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Füruğsuz eş",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "es_tek",
+                "deger": 8000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 21821.55
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Babadan bağış",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "ivazsiz",
+                "yakinlik": "aile",
+                "deger": 5000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 294979.88
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Arkadaştan bağış",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "ivazsiz",
+                "yakinlik": "diger",
+                "deger": 5000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 589959.75
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "SSS: eş 4 milyon",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "es",
+                "deger": 4000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 10928.64
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Kardeş 2 milyon",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "diger",
+                "deger": 2000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 20000
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Tüm dilimler (60 milyon, kardeş)",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "diger",
+                "deger": 60000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 3590000
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İstisna altı",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "fer",
+                "deger": 2000000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna": 2000000,
+                "matrah": 0,
+                "vergi": 0,
+                "taksit": 0,
+                "son_taksit": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Borç değeri aşar",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "diger",
+                "deger": 1000000,
+                "borc": 1500000,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "net": 0,
+                "vergi": 0,
+                "efektif": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "20/D sabit %1",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "fer",
+                "deger": 100000000,
+                "gvk20d": 1,
+                "borc": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 970928.64
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "20/D bağışta etkisiz",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "ivazsiz",
+                "yakinlik": "diger",
+                "deger": 1066935,
+                "gvk20d": 1,
+                "borc": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 100000
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Taksit kuruş farkı son taksitte",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "diger",
+                "deger": 1000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "beklenen": {
+                "vergi": 10,
+                "taksit": 1.66,
+                "son_taksit": 1.7
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Değer 0",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "fer",
+                "deger": 0,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "hata": "Size intikal eden malların değerini girin (0'dan büyük olmalı)."
+        },
+        {
+            "ad": "Yakınlık uyumsuz",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "ivazsiz",
+                "yakinlik": "fer",
+                "deger": 1000,
+                "borc": 0,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "hata": "Yakınlık derecesini seçin."
+        },
+        {
+            "ad": "Borç negatif",
+            "param": {"veraset_sabit_oran": 1, "veraset_taksit_sayisi": 6},
+            "girdi": {
+                "tur": "veraset",
+                "yakinlik": "fer",
+                "deger": 1000,
+                "borc": -1,
+                "gvk20d": 0,
+                "istisna_fer": 2907136.0,
+                "istisna_es": 5817845.0,
+                "istisna_ivazsiz": 66935.0,
+                "tarife": [
+                    {
+                        "genislik": 3000000,
+                        "veraset_orani": 1,
+                        "ivazsiz_orani": 10
+                    },
+                    {
+                        "genislik": 7000000,
+                        "veraset_orani": 3,
+                        "ivazsiz_orani": 15
+                    },
+                    {
+                        "genislik": 15000000,
+                        "veraset_orani": 5,
+                        "ivazsiz_orani": 20
+                    },
+                    {
+                        "genislik": 30000000,
+                        "veraset_orani": 7,
+                        "ivazsiz_orani": 25
+                    },
+                    {
+                        "genislik": null,
+                        "veraset_orani": 10,
+                        "ivazsiz_orani": 30
+                    }
+                ]
+            },
+            "hata": "Borç ve masraflar negatif olamaz."
+        }
+    ]
+}

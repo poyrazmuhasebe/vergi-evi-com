@@ -1,0 +1,29 @@
+{
+  "bicim": 1,
+  "aciklama": "Gelir vergisi (GVK md. 103): yıllık matraha ücret ya da ücret dışı artan oranlı tarife uygulanır. Tarifeler Yıllık Parametreler'den (gv_tarife_ucret, gv_tarife_diger) okunur.",
+  "girdiler": [
+    {"ad": "matrah", "tur": "sayi", "etiket": "Yıllık vergi matrahı (TL)"},
+    {"ad": "tarife", "tur": "secim", "etiket": "Gelir türü", "secenekler": ["ucret", "diger"]}
+  ],
+  "dogrulamalar": [
+    {"kosul": "matrah > 0 ve matrah <= 1000000000000", "mesaj": "Vergi matrahını girin (0'dan büyük olmalı)."}
+  ],
+  "adimlar": [
+    {"ad": "tablo_secili", "formul": "eğer(tarife = \"diger\"; param.gv_tarife_diger; param.gv_tarife_ucret)", "aciklama": "Uygulanacak tarife"},
+    {"ad": "vergi", "formul": "dilim(matrah; tablo_secili)", "aciklama": "Dilim dilim hesaplanan toplam vergi"}
+  ],
+  "ciktilar": [
+    {"ad": "vergi", "etiket": "Hesaplanan gelir vergisi"},
+    {"ad": "net", "formul": "matrah - vergi", "etiket": "Vergi sonrası kalan"},
+    {"ad": "efektif", "formul": "vergi / matrah * 100", "etiket": "Ortalama (efektif) oran %"},
+    {"ad": "marjinal", "formul": "dilim_marjinal(matrah; tablo_secili)", "etiket": "Marjinal oran %"}
+  ],
+  "testler": [
+    {"ad": "Ücret 1.200.000 (içerik örneği)", "girdi": {"matrah": 1200000, "tarife": "ucret"}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"vergi": 286500, "marjinal": 27, "net": 913500}},
+    {"ad": "Efektif oran (ücret 1.200.000)", "girdi": {"matrah": 1200000, "tarife": "ucret"}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"efektif": 23.88}, "tolerans": 0.005},
+    {"ad": "Ücret dışı 1.200.000", "girdi": {"matrah": 1200000, "tarife": "diger"}, "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"vergi": 302500, "marjinal": 35}},
+    {"ad": "190.000 sınırı", "girdi": {"matrah": 190000, "tarife": "ucret"}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"vergi": 28500, "marjinal": 15}},
+    {"ad": "En üst dilim (ücret dışı 6.000.000)", "girdi": {"matrah": 6000000, "tarife": "diger"}, "param": {"gv_tarife_diger": [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]]}, "beklenen": {"vergi": 2017500, "marjinal": 40}},
+    {"ad": "Sıfır matrah", "girdi": {"matrah": 0, "tarife": "ucret"}, "hata": "Vergi matrahını girin (0'dan büyük olmalı)."}
+  ]
+}

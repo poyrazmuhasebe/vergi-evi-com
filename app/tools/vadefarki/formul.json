@@ -1,0 +1,46 @@
+{
+  "bicim": 1,
+  "aciklama": "Vade farkı (basit faiz) ve vade farkı faturası. vade farkı = tutar × oran / 100 × gün / gün tabanı (aylık oranda 30, yıllık oranda 365). KDV (KDVK md. 24/c): 'ekle' → hesaplanan vade farkı KDV hariç bedeldir, KDV = vade farkı × KDV oranı / 100; 'dahil' → vade farkı KDV dahildir, matrah = vade farkı / (1 + KDV oranı / 100), KDV = vade farkı − matrah. Yuvarlama yalnız gösterimde yapılır. Boş ya da sayı olmayan tutar, oran ve gün −1 olarak verilir. Gün sayısı (iki tarih arası) ve KDV oranının izinli oranlardan biri olması (mesajı yürürlükteki genel orana göre değişir) koddadır; KDV oranı denetimi bu tanımın doğrulamalarından sonra yapılır.",
+  "girdiler": [
+    {"ad": "tutar", "tur": "sayi", "etiket": "Tutar (TL)"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Vade farkı oranı (%)"},
+    {"ad": "tip", "tur": "metin", "etiket": "Oran türü (aylik / yillik)"},
+    {"ad": "gun", "tur": "sayi", "etiket": "Gün sayısı"},
+    {"ad": "kdv_mod", "tur": "metin", "etiket": "KDV uygulaması (ekle / dahil)"},
+    {"ad": "kdv_orani", "tur": "sayi", "etiket": "KDV oranı (%)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "tutar > 0 ve tutar <= 10000000000000", "mesaj": "Tutarı girin (0'dan büyük olmalı)."},
+    {"kosul": "tip = \"aylik\" veya tip = \"yillik\"", "mesaj": "Oranın aylık mı yıllık mı olduğunu seçin."},
+    {"kosul": "oran > 0 ve oran <= 1000", "mesaj": "Vade farkı oranını girin (0'dan büyük, en fazla %1.000)."},
+    {"kosul": "gun >= 1 ve gun <= 36500", "mesaj": "Gün sayısını 1 ile 36.500 arasında tam sayı olarak girin."},
+    {"kosul": "kdv_mod = \"ekle\" veya kdv_mod = \"dahil\"", "mesaj": "KDV uygulamasını seçin."}
+  ],
+  "adimlar": [
+    {"ad": "gun_tabani", "formul": "eğer(tip = \"aylik\"; 30; 365)", "aciklama": "Oranın uygulandığı gün sayısı: aylık oranda 30, yıllık oranda 365"},
+    {"ad": "vade_farki", "formul": "tutar * oran / 100 * gun / gun_tabani", "aciklama": "Basit faizle vade farkı (yuvarlanmaz)"},
+    {"ad": "matrah", "formul": "eğer(kdv_mod = \"ekle\"; vade_farki; vade_farki / (1 + kdv_orani / 100))", "aciklama": "KDV matrahı: 'ekle'de vade farkının kendisi, 'dahil'de KDV ayrıştırılmış tutar"},
+    {"ad": "kdv", "formul": "eğer(kdv_mod = \"ekle\"; vade_farki * kdv_orani / 100; vade_farki - matrah)", "aciklama": "Vade farkı faturasındaki KDV"},
+    {"ad": "fatura_toplami", "formul": "matrah + kdv", "aciklama": "Vade farkı faturasının KDV dahil toplamı"}
+  ],
+  "ciktilar": [
+    {"ad": "vade_farki", "etiket": "Vade farkı"},
+    {"ad": "matrah", "etiket": "KDV matrahı"},
+    {"ad": "kdv", "etiket": "KDV"},
+    {"ad": "fatura_toplami", "etiket": "Fatura toplamı"},
+    {"ad": "genel_toplam", "formul": "tutar + fatura_toplami", "etiket": "Asıl tutar + fatura"},
+    {"ad": "donem_orani", "formul": "vade_farki / tutar * 100", "etiket": "Dönem oranı (%)"}
+  ],
+  "testler": [
+    {"ad": "Aylık %4, 45 gün, KDV eklenir (içerik örneği 1)", "girdi": {"tutar": 100000, "oran": 4, "tip": "aylik", "gun": 45, "kdv_mod": "ekle", "kdv_orani": 20}, "beklenen": {"vade_farki": 6000, "donem_orani": 6, "kdv": 1200, "fatura_toplami": 7200, "genel_toplam": 107200}, "tolerans": 0.005},
+    {"ad": "Yıllık %48, 45 gün (içerik örneği 2)", "girdi": {"tutar": 250000, "oran": 48, "tip": "yillik", "gun": 45, "kdv_mod": "ekle", "kdv_orani": 20}, "beklenen": {"vade_farki": 14794.52, "kdv": 2958.90, "fatura_toplami": 17753.42}, "tolerans": 0.005},
+    {"ad": "KDV dahil kabul (içerik örneği 3)", "girdi": {"tutar": 100000, "oran": 4, "tip": "aylik", "gun": 45, "kdv_mod": "dahil", "kdv_orani": 20}, "beklenen": {"matrah": 5000, "kdv": 1000, "fatura_toplami": 6000}, "tolerans": 0.005},
+    {"ad": "1 gün, %0 KDV", "girdi": {"tutar": 3650, "oran": 10, "tip": "yillik", "gun": 1, "kdv_mod": "ekle", "kdv_orani": 0}, "beklenen": {"fatura_toplami": 1}, "tolerans": 0.005},
+    {"ad": "Eski %18 oranı", "girdi": {"tutar": 1000, "oran": 3, "tip": "aylik", "gun": 30, "kdv_mod": "ekle", "kdv_orani": 18}, "beklenen": {"kdv": 5.4}, "tolerans": 0.005},
+    {"ad": "Hata: tutar boş", "girdi": {"tutar": -1, "oran": 3, "tip": "aylik", "gun": 30, "kdv_mod": "ekle", "kdv_orani": 20}, "hata": "Tutarı girin (0'dan büyük olmalı)."},
+    {"ad": "Hata: oran türü geçersiz", "girdi": {"tutar": 1000, "oran": 2, "tip": "x", "gun": 30, "kdv_mod": "ekle", "kdv_orani": 20}, "hata": "Oranın aylık mı yıllık mı olduğunu seçin."},
+    {"ad": "Hata: oran 0", "girdi": {"tutar": 1000, "oran": 0, "tip": "aylik", "gun": 30, "kdv_mod": "ekle", "kdv_orani": 20}, "hata": "Vade farkı oranını girin (0'dan büyük, en fazla %1.000)."},
+    {"ad": "Hata: gün yok", "girdi": {"tutar": 1000, "oran": 2, "tip": "aylik", "gun": -1, "kdv_mod": "ekle", "kdv_orani": 20}, "hata": "Gün sayısını 1 ile 36.500 arasında tam sayı olarak girin."},
+    {"ad": "Hata: KDV uygulaması geçersiz", "girdi": {"tutar": 1000, "oran": 2, "tip": "aylik", "gun": 30, "kdv_mod": "x", "kdv_orani": 20}, "hata": "KDV uygulamasını seçin."}
+  ]
+}

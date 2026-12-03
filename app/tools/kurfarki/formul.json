@@ -1,0 +1,53 @@
+{
+  "bicim": 1,
+  "aciklama": "Kur farkı. TL karşılıklar kuruşa yuvarlanır: eski = döviz × işlem kuru, yeni = döviz × yeni kur, kur farkı = yeni − eski (kuruşa). Kur farkı faturası yalnız tahsil/ödemede, KDV'li işlemde ve fark varken düzenlenir (KDV GUT III/A-5.3): kapsam 'haric' → matrah = |fark|, KDV = kuruş(matrah × oran / 100), toplam = kuruş(matrah + KDV); 'dahil' → toplam = |fark|, matrah = kuruş(toplam / (1 + oran / 100)), KDV = kuruş(toplam − matrah); 'yok' (istisna) ve dönem sonu değerlemesinde (VUK 280) fatura ve KDV yoktur (çıktılar 0). Lehte/aleyhte ayrımı, muhasebe kayıtları ve notlar görünümde koddan üretilir. Boş ya da sayı olmayan tutarlar −1 olarak verilir.",
+  "girdiler": [
+    {"ad": "islem", "tur": "secim", "etiket": "İşlem", "secenekler": ["tahsil", "degerleme"]},
+    {"ad": "kapsam", "tur": "secim", "etiket": "KDV kapsamı", "secenekler": ["haric", "dahil", "yok"]},
+    {"ad": "doviz", "tur": "sayi", "etiket": "Döviz tutarı"},
+    {"ad": "eski_kur", "tur": "sayi", "etiket": "İşlem (kayıtlı) kuru"},
+    {"ad": "yeni_kur", "tur": "sayi", "etiket": "Tahsil / ödeme ya da değerleme kuru"},
+    {"ad": "kdv_orani", "tur": "sayi", "etiket": "KDV oranı (%)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "doviz > 0 ve doviz <= 10000000000000", "mesaj": "Döviz tutarını girin (0'dan büyük, ör. 10.000,00).", "alan": "tutar"},
+    {"kosul": "eski_kur > 0 ve eski_kur <= 1000000", "mesaj": "İşlem (kayıtlı) kurunu girin (ör. 38,5000).", "alan": "eskiKur"},
+    {"kosul": "islem = \"degerleme\" veya (yeni_kur > 0 ve yeni_kur <= 1000000)", "mesaj": "Tahsil / ödeme kurunu girin (ör. 41,2000).", "alan": "yeniKur"},
+    {"kosul": "islem <> \"degerleme\" veya (yeni_kur > 0 ve yeni_kur <= 1000000)", "mesaj": "Değerleme kurunu girin (ör. 41,2000).", "alan": "yeniKur"},
+    {"kosul": "islem <> \"tahsil\" veya kapsam = \"yok\" veya (kdv_orani >= 0 ve kdv_orani <= 100)", "mesaj": "KDV oranı 0 ile 100 arasında olmalıdır (teslim tarihindeki oran).", "alan": "kdv"}
+  ],
+  "adimlar": [
+    {"ad": "eski_tl", "formul": "kuruş(doviz * eski_kur)", "aciklama": "İşlem (kayıtlı) kuruyla TL karşılığı"},
+    {"ad": "yeni_tl", "formul": "kuruş(doviz * yeni_kur)", "aciklama": "Tahsil / ödeme ya da değerleme kuruyla TL karşılığı"},
+    {"ad": "kur_farki", "formul": "kuruş(yeni_tl - eski_tl)", "aciklama": "Kur farkı (pozitif: kur arttı)"},
+    {"ad": "fark_tutari", "formul": "mutlak(kur_farki)", "aciklama": "Kur farkının mutlak tutarı"},
+    {"ad": "fatura_var", "formul": "eğer(islem = \"tahsil\" ve kapsam <> \"yok\" ve kur_farki <> 0; 1; 0)", "aciklama": "Kur farkı faturası düzenlenir mi (1 evet, 0 hayır)"},
+    {"ad": "matrah", "formul": "eğer(fatura_var = 0; 0; eğer(kapsam = \"dahil\"; kuruş(fark_tutari / (1 + kdv_orani / 100)); fark_tutari))", "aciklama": "Fatura matrahı: KDV dahil kapsamda farktan ayrıştırılır"},
+    {"ad": "kdv", "formul": "eğer(fatura_var = 0; 0; eğer(kapsam = \"dahil\"; kuruş(fark_tutari - matrah); kuruş(matrah * kdv_orani / 100)))", "aciklama": "Faturadaki KDV"},
+    {"ad": "fatura_toplami", "formul": "eğer(fatura_var = 0; 0; eğer(kapsam = \"dahil\"; fark_tutari; kuruş(matrah + kdv)))", "aciklama": "Faturanın KDV dahil toplamı"}
+  ],
+  "ciktilar": [
+    {"ad": "eski_tl", "etiket": "İşlem kuruyla TL karşılığı"},
+    {"ad": "yeni_tl", "etiket": "Yeni kurla TL karşılığı"},
+    {"ad": "kur_farki", "etiket": "Kur farkı"},
+    {"ad": "fark_tutari", "etiket": "Kur farkı tutarı"},
+    {"ad": "matrah", "etiket": "Fatura matrahı"},
+    {"ad": "kdv", "etiket": "Fatura KDV'si"},
+    {"ad": "fatura_toplami", "etiket": "Fatura toplamı"}
+  ],
+  "testler": [
+    {"ad": "KDV TL ayrıca (içerik örneği 1)", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": 10000, "eski_kur": 38.5, "yeni_kur": 41.2, "kdv_orani": 20}, "beklenen": {"eski_tl": 385000, "yeni_tl": 412000, "kur_farki": 27000, "matrah": 27000, "kdv": 5400, "fatura_toplami": 32400}},
+    {"ad": "KDV dahil döviz (içerik örneği 2)", "girdi": {"islem": "tahsil", "kapsam": "dahil", "doviz": 12000, "eski_kur": 38.5, "yeni_kur": 41.2, "kdv_orani": 20}, "beklenen": {"kur_farki": 32400, "matrah": 27000, "kdv": 5400, "fatura_toplami": 32400}},
+    {"ad": "Tebliğ örneği (Seri No: 25)", "girdi": {"islem": "tahsil", "kapsam": "dahil", "doviz": 1180, "eski_kur": 4, "yeni_kur": 4.4, "kdv_orani": 18}, "beklenen": {"matrah": 400, "kdv": 72}, "tolerans": 0.005},
+    {"ad": "Dönem sonu değerlemesi: fatura yok (içerik örneği 3)", "girdi": {"islem": "degerleme", "kapsam": "haric", "doviz": 5000, "eski_kur": 44, "yeni_kur": 42.1, "kdv_orani": 20}, "beklenen": {"fark_tutari": 9500, "kur_farki": -9500, "matrah": 0, "kdv": 0, "fatura_toplami": 0}},
+    {"ad": "Alıcı lehine fark, KDV ayrıca", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": 1000, "eski_kur": 40, "yeni_kur": 38, "kdv_orani": 20}, "beklenen": {"fark_tutari": 2000, "matrah": 2000, "kdv": 400, "fatura_toplami": 2400}},
+    {"ad": "Alıcı lehine fark, KDV dahil", "girdi": {"islem": "tahsil", "kapsam": "dahil", "doviz": 1180, "eski_kur": 4.4, "yeni_kur": 4, "kdv_orani": 18}, "beklenen": {"matrah": 400, "kdv": 72, "fatura_toplami": 472}, "tolerans": 0.005},
+    {"ad": "İstisna işlem: KDV yok", "girdi": {"islem": "tahsil", "kapsam": "yok", "doviz": 1000, "eski_kur": 40, "yeni_kur": 39.5, "kdv_orani": -1}, "beklenen": {"fark_tutari": 500, "matrah": 0, "kdv": 0}},
+    {"ad": "Kurlar eşit: fark yok", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": 1000, "eski_kur": 40, "yeni_kur": 40, "kdv_orani": 20}, "beklenen": {"kur_farki": 0, "fatura_toplami": 0}},
+    {"ad": "Hata: yeni kur boş (tahsil)", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": 10000, "eski_kur": 38.5, "yeni_kur": -1, "kdv_orani": 20}, "hata": "Tahsil / ödeme kurunu girin (ör. 41,2000)."},
+    {"ad": "Hata: değerleme kuru boş", "girdi": {"islem": "degerleme", "kapsam": "haric", "doviz": 10000, "eski_kur": 38.5, "yeni_kur": -1, "kdv_orani": 20}, "hata": "Değerleme kurunu girin (ör. 41,2000)."},
+    {"ad": "Hata: KDV oranı 150", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": 10000, "eski_kur": 38.5, "yeni_kur": 41.2, "kdv_orani": 150}, "hata": "KDV oranı 0 ile 100 arasında olmalıdır (teslim tarihindeki oran)."},
+    {"ad": "Hata: döviz tutarı boş", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": -1, "eski_kur": 38.5, "yeni_kur": 41.2, "kdv_orani": 20}, "hata": "Döviz tutarını girin (0'dan büyük, ör. 10.000,00)."},
+    {"ad": "Hata: işlem kuru boş", "girdi": {"islem": "tahsil", "kapsam": "haric", "doviz": 10000, "eski_kur": -1, "yeni_kur": 41.2, "kdv_orani": 20}, "hata": "İşlem (kayıtlı) kurunu girin (ör. 38,5000)."}
+  ]
+}

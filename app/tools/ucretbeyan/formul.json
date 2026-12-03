@@ -1,0 +1,793 @@
+{
+ "bicim": 1,
+ "aciklama": "Ücret geliri beyan kontrolü (GVK md. 86/1-b, md. 103; App\\Tools\\Ucretbeyan\\Calculator::hesapla ile aynı). Tek işverende ücret toplamı 4. gelir dilimi tutarını aşarsa; birden fazla işverende birinci dışındakilerin toplamı 2. dilim tutarını ya da birinci dahil toplam 4. dilim tutarını aşarsa beyan gerekir. Sınırlar ücret tarifesinin (param.gv_tarife_ucret) 2. ve 4. satır üst sınırlarıdır. Birinci işveren seçilmezse en yüksek matrahlı işveren (eşitlikte ilk satır). Beyannamedeki vergi toplam matraha ücret tarifesi; yıl içinde istisna öncesi hesaplanan vergiler mahsup edilir. İşveren satırları kodda ayrıştırılıp doğrulanır (satır numaralı hata metinleri kodda) ve liste olarak verilir; gerekçe metinleri kodda.",
+ "girdiler": [
+  {
+   "ad": "isverenler",
+   "tur": "liste",
+   "etiket": "İşverenler",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu formdaki dolu satırları doğrulayıp verir: no = form sıra numarası, matrah = yıllık GV matrahı, vergi = istisna öncesi hesaplanan vergi.",
+   "sutunlar": [
+    {
+     "ad": "no",
+     "tur": "sayi"
+    },
+    {
+     "ad": "matrah",
+     "tur": "sayi"
+    },
+    {
+     "ad": "vergi",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "birinci",
+   "tur": "sayi",
+   "etiket": "Birinci işveren (sıra numarası)"
+  },
+  {
+   "ad": "birinci_secili",
+   "tur": "sayi",
+   "etiket": "Birinci işveren seçildi mi (1/0; 0 = en yüksek matrahlı)"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "satır_sayısı(param.gv_tarife_ucret) >= 4 ve değil boş_mu(hücre(param.gv_tarife_ucret; 2; 1)) ve değil boş_mu(hücre(param.gv_tarife_ucret; 4; 1))",
+   "mesaj": "Ücret tarifesinde en az dört sınırlı gelir dilimi olmalı; parametreleri kontrol edin."
+  },
+  {
+   "kosul": "birinci_secili <> 1 veya secilen_satir > 0",
+   "mesaj": "Birinci işveren olarak matrahı girilmiş bir satır seçin.",
+   "sonra": "secilen_satir",
+   "alan": "birinci"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "sinir_2",
+   "formul": "hücre(param.gv_tarife_ucret; 2; 1)",
+   "aciklama": "2. gelir dilimi tutarı (tarifenin 2. satır üst sınırı)"
+  },
+  {
+   "ad": "sinir_4",
+   "formul": "hücre(param.gv_tarife_ucret; 4; 1)",
+   "aciklama": "4. gelir dilimi tutarı (tarifenin 4. satır üst sınırı)"
+  },
+  {
+   "ad": "en_yuksek_no",
+   "formul": "hücre(isverenler; en_büyük_satır(isverenler; \"matrah\"); \"no\")",
+   "aciklama": "En yüksek matrahlı işveren (eşitlikte ilk satır)"
+  },
+  {
+   "ad": "kontrol",
+   "aciklama": "Seçilen birinci işveren satırı",
+   "plan": {
+    "satir": "satır_sayısı(isverenler)",
+    "adimlar": [
+     {
+      "ad": "no",
+      "formul": "hücre(isverenler; satır(); \"no\")",
+      "aciklama": "Formdaki sıra numarası"
+     },
+     {
+      "ad": "matrah",
+      "formul": "hücre(isverenler; satır(); \"matrah\")",
+      "aciklama": "Yıllık ücret matrahı"
+     },
+     {
+      "ad": "secilen",
+      "formul": "no = birinci",
+      "aciklama": "Birinci işveren olarak seçilen satır mı"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "secilen_satir",
+   "formul": "ilk_satır(kontrol; \"secilen\")",
+   "aciklama": "Seçilen birinci işverenin satırı (yoksa 0)"
+  },
+  {
+   "ad": "birinci_no",
+   "formul": "eğer(birinci_secili = 1; birinci; en_yuksek_no)",
+   "aciklama": "Birinci işveren"
+  },
+  {
+   "ad": "tek",
+   "formul": "satır_sayısı(isverenler) = 1",
+   "aciklama": "Tek işveren mi"
+  },
+  {
+   "ad": "toplam",
+   "formul": "topla(isverenler; \"matrah\")",
+   "aciklama": "Toplam ücret matrahı"
+  },
+  {
+   "ad": "mahsup",
+   "formul": "topla(isverenler; \"vergi\")",
+   "aciklama": "Yıl içinde hesaplanan (mahsup edilecek) vergiler"
+  },
+  {
+   "ad": "paylar",
+   "aciklama": "Birinci dışındaki işverenlerin matrahları",
+   "plan": {
+    "satir": "satır_sayısı(isverenler)",
+    "adimlar": [
+     {
+      "ad": "no",
+      "formul": "hücre(isverenler; satır(); \"no\")",
+      "aciklama": "Formdaki sıra numarası"
+     },
+     {
+      "ad": "matrah",
+      "formul": "hücre(isverenler; satır(); \"matrah\")",
+      "aciklama": "Yıllık ücret matrahı"
+     },
+     {
+      "ad": "diger_pay",
+      "formul": "eğer(no <> birinci_no; matrah; 0)",
+      "aciklama": "Birinci işveren dışındaysa matrahı"
+     },
+     {
+      "ad": "en_yuksek_disi_pay",
+      "formul": "eğer(no <> en_yuksek_no; matrah; 0)",
+      "aciklama": "En yüksek matrahlı işveren birinci seçilseydi diğerlerine giren matrah"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "diger",
+   "formul": "eğer(tek; 0; topla(paylar; \"diger_pay\"))",
+   "aciklama": "Birinci işveren dışındakilerden alınan ücret matrahı"
+  },
+  {
+   "ad": "asim2",
+   "formul": "değil tek ve diger > sinir_2",
+   "aciklama": "Diğerleri 2. dilim tutarını aşıyor mu"
+  },
+  {
+   "ad": "asim4",
+   "formul": "toplam > sinir_4",
+   "aciklama": "Toplam 4. dilim tutarını aşıyor mu"
+  },
+  {
+   "ad": "vergi",
+   "formul": "dilim(toplam; param.gv_tarife_ucret)",
+   "aciklama": "Beyannamede hesaplanan vergi (ücret tarifesi)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "tek",
+   "formul": "tek"
+  },
+  {
+   "ad": "birinci",
+   "formul": "birinci_no"
+  },
+  {
+   "ad": "enYuksek",
+   "formul": "en_yuksek_no"
+  },
+  {
+   "ad": "toplam",
+   "formul": "toplam"
+  },
+  {
+   "ad": "diger",
+   "formul": "diger"
+  },
+  {
+   "ad": "s2",
+   "formul": "sinir_2"
+  },
+  {
+   "ad": "s4",
+   "formul": "sinir_4"
+  },
+  {
+   "ad": "asim2",
+   "formul": "asim2"
+  },
+  {
+   "ad": "asim4",
+   "formul": "asim4"
+  },
+  {
+   "ad": "beyan",
+   "formul": "asim2 veya asim4",
+   "etiket": "Beyan gerekir mi"
+  },
+  {
+   "ad": "vergi",
+   "formul": "vergi"
+  },
+  {
+   "ad": "mahsup",
+   "formul": "mahsup"
+  },
+  {
+   "ad": "fark",
+   "formul": "vergi - mahsup",
+   "etiket": "Ödenecek (+) / iade (−)"
+  },
+  {
+   "ad": "enYuksekleBeyan",
+   "formul": "eğer(değil tek ve birinci_no <> en_yuksek_no; topla(paylar; \"en_yuksek_disi_pay\") > sinir_2 veya asim4; boş())",
+   "etiket": "En yüksek matrahlı işveren birinci seçilseydi beyan gerekir miydi (seçim farklıysa)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 900.000 / 250.000 / 160.000 → diğerleri 410.000 > 400.000, beyan",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 900000,
+      "vergi": 205500
+     },
+     {
+      "no": 2,
+      "matrah": 250000,
+      "vergi": 40500
+     },
+     {
+      "no": 3,
+      "matrah": 160000,
+      "vergi": 24000
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": true,
+    "asim2": true,
+    "asim4": false,
+    "birinci": 1,
+    "tek": false,
+    "toplam": 1310000,
+    "diger": 410000,
+    "vergi": 316200,
+    "mahsup": 270000,
+    "fark": 46200,
+    "s2": 400000,
+    "s4": 5300000
+   }
+  },
+  {
+   "ad": "Diğerleri tam 400.000: beyan yok",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 900000,
+      "vergi": 0
+     },
+     {
+      "no": 2,
+      "matrah": 250000,
+      "vergi": 0
+     },
+     {
+      "no": 3,
+      "matrah": 150000,
+      "vergi": 0
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": false,
+    "diger": 400000,
+    "mahsup": 0
+   }
+  },
+  {
+   "ad": "Bir kuruş fazlası: beyan",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 900000,
+      "vergi": 0
+     },
+     {
+      "no": 2,
+      "matrah": 250000,
+      "vergi": 0
+     },
+     {
+      "no": 3,
+      "matrah": 150000.01,
+      "vergi": 0
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": true
+   }
+  },
+  {
+   "ad": "Diğerleri sınır altında, toplam 5.350.000 > 5.300.000: beyan",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 350000,
+      "vergi": 60500
+     },
+     {
+      "no": 2,
+      "matrah": 5000000,
+      "vergi": 1592500
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": true,
+    "asim2": false,
+    "asim4": true,
+    "birinci": 2,
+    "enYuksek": 2,
+    "diger": 350000,
+    "vergi": 1717500,
+    "mahsup": 1653000,
+    "fark": 64500
+   }
+  },
+  {
+   "ad": "Tek işveren 5.300.000 sınırda: beyan yok, fark 0",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 5300000,
+      "vergi": 1697500
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "tek": true,
+    "beyan": false,
+    "diger": 0,
+    "fark": 0
+   }
+  },
+  {
+   "ad": "Tek işveren 5.400.000: beyan",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 5400000,
+      "vergi": 1737500
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": true,
+    "asim2": false,
+    "asim4": true
+   }
+  },
+  {
+   "ad": "Tek işverende 2. dilim kuralı yok",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 1000000,
+      "vergi": 0
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": false
+   }
+  },
+  {
+   "ad": "Birinci seçimi: 1. işveren birinci → beyan; en yüksek seçilseydi gerekmezdi",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 300000,
+      "vergi": 40000
+     },
+     {
+      "no": 2,
+      "matrah": 500000,
+      "vergi": 110000
+     }
+    ],
+    "birinci": 1,
+    "birinci_secili": 1
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": true,
+    "birinci": 1,
+    "enYuksek": 2,
+    "enYuksekleBeyan": false,
+    "diger": 500000,
+    "vergi": 178500,
+    "fark": 28500
+   }
+  },
+  {
+   "ad": "Varsayılan birinci en yüksek matrahlı",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 300000,
+      "vergi": 40000
+     },
+     {
+      "no": 2,
+      "matrah": 500000,
+      "vergi": 110000
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "beyan": false,
+    "birinci": 2
+   }
+  },
+  {
+   "ad": "Fazla kesinti: iade",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 100000,
+      "vergi": 20000
+     },
+     {
+      "no": 2,
+      "matrah": 100000,
+      "vergi": 20000
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "vergi": 30500,
+    "fark": -9500,
+    "birinci": 1
+   }
+  },
+  {
+   "ad": "Hata: birinci boş satır",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 100000,
+      "vergi": 0
+     },
+     {
+      "no": 3,
+      "matrah": 50000,
+      "vergi": 0
+     }
+    ],
+    "birinci": 2,
+    "birinci_secili": 1
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Birinci işveren olarak matrahı girilmiş bir satır seçin."
+  },
+  {
+   "ad": "Hata: tarife dört dilimden az",
+   "girdi": {
+    "isverenler": [
+     {
+      "no": 1,
+      "matrah": 100000,
+      "vergi": 0
+     }
+    ],
+    "birinci": 0,
+    "birinci_secili": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      null,
+      20
+     ]
+    ]
+   },
+   "hata": "Ücret tarifesinde en az dört sınırlı gelir dilimi olmalı; parametreleri kontrol edin."
+  }
+ ]
+}

@@ -1,0 +1,1051 @@
+[
+    {
+        "ad": "annuite",
+        "tanim": {
+            "bicim": 1,
+            "aciklama": "Dalga 3a örneği: eşit taksitli plan, iki yoldan bugünkü değer, iç verim (kök_bul).",
+            "girdiler": [
+                {
+                    "ad": "tutar",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi",
+                    "etiket": "Aylık %"
+                },
+                {
+                    "ad": "vade",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "masraf",
+                    "tur": "sayi"
+                }
+            ],
+            "islevler": [
+                {
+                    "ad": "bd_plan",
+                    "parametreler": [
+                        "m",
+                        "p"
+                    ],
+                    "aciklama": "bugünkü_değer ile aynı, plan ile",
+                    "adimlar": [
+                        {
+                            "ad": "ik",
+                            "plan": {
+                                "satir": "satır_sayısı(p)",
+                                "adimlar": [
+                                    {
+                                        "ad": "d",
+                                        "formul": "önceki(d; 1) / (1 + m)"
+                                    },
+                                    {
+                                        "ad": "t",
+                                        "formul": "önceki(t; 0) + hücre(p; satır(); \"odenen\") * d"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "sonuc": "son(ik; \"t\"; 0)"
+                },
+                {
+                    "ad": "asar",
+                    "parametreler": [
+                        "m",
+                        "net",
+                        "p"
+                    ],
+                    "adimlar": [],
+                    "sonuc": "bugünkü_değer(m; p; \"odenen\") > net"
+                }
+            ],
+            "dogrulamalar": [
+                {
+                    "kosul": "tutar > 0 ve tutar <= 1000000000",
+                    "mesaj": "Tutar 0 ile 1 milyar arasında olmalıdır.",
+                    "alan": "tutar"
+                },
+                {
+                    "kosul": "oran > 0 ve oran <= 10",
+                    "mesaj": "Oran 0 ile 10 arasında olmalıdır."
+                },
+                {
+                    "kosul": "vade >= 1 ve vade <= 480 ve vade = aşağı(vade)",
+                    "mesaj": "Vade 1 ile 480 arasında tam sayı olmalıdır."
+                },
+                {
+                    "kosul": "masraf >= 0 ve masraf < tutar",
+                    "mesaj": "Masraf tutardan küçük olmalıdır."
+                },
+                {
+                    "kosul": "son(plan; \"kalan\") = 0",
+                    "mesaj": "Plan kapanmadı.",
+                    "sonra": "plan"
+                }
+            ],
+            "adimlar": [
+                {
+                    "ad": "r",
+                    "formul": "oran / 100"
+                },
+                {
+                    "ad": "taksit",
+                    "formul": "kuruş(tutar * r / (1 - üs(1 + r; -vade)))"
+                },
+                {
+                    "ad": "plan",
+                    "plan": {
+                        "satir": "vade",
+                        "adimlar": [
+                            {
+                                "ad": "kalan0",
+                                "formul": "önceki(kalan; tutar)"
+                            },
+                            {
+                                "ad": "faiz",
+                                "formul": "kuruş(kalan0 * r)"
+                            },
+                            {
+                                "ad": "anapara",
+                                "formul": "eğer(satır() = vade; kuruş(kalan0); kuruş(taksit - faiz))"
+                            },
+                            {
+                                "ad": "odenen",
+                                "formul": "eğer(satır() = vade; kuruş(anapara + faiz); taksit)"
+                            },
+                            {
+                                "ad": "kalan",
+                                "formul": "kuruş(kalan0 - anapara)"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "ad": "net",
+                    "formul": "tutar - masraf"
+                },
+                {
+                    "ad": "m",
+                    "formul": "kök_bul(0; 1; 100; asar; net; plan)"
+                }
+            ],
+            "ciktilar": [
+                {
+                    "ad": "taksit"
+                },
+                {
+                    "ad": "toplam",
+                    "formul": "kuruş(topla(plan; \"odenen\"))"
+                },
+                {
+                    "ad": "faiz",
+                    "formul": "kuruş(topla(plan; \"faiz\"))"
+                },
+                {
+                    "ad": "bd1",
+                    "formul": "bugünkü_değer(r; plan; \"odenen\")"
+                },
+                {
+                    "ad": "bd2",
+                    "formul": "bd_plan(r; plan)"
+                },
+                {
+                    "ad": "ayni",
+                    "formul": "bugünkü_değer(m; plan; \"odenen\") = bd_plan(m; plan)"
+                },
+                {
+                    "ad": "yillik",
+                    "formul": "(üs(1 + m; 12) - 1) * 100"
+                },
+                {
+                    "ad": "son_satir",
+                    "formul": "satır_sayısı(plan)"
+                }
+            ],
+            "testler": [
+                {
+                    "ad": "Örnek 1",
+                    "girdi": {
+                        "tutar": 100000,
+                        "oran": 2,
+                        "vade": 12,
+                        "masraf": 1000
+                    },
+                    "beklenen": {
+                        "taksit": 9455.96,
+                        "toplam": 113471.53,
+                        "faiz": 13471.53,
+                        "bd1": 100000.01145627575,
+                        "bd2": 100000.01145627575,
+                        "ayni": true,
+                        "yillik": 29.29338024100756,
+                        "son_satir": 12
+                    }
+                },
+                {
+                    "ad": "Örnek 2",
+                    "girdi": {
+                        "tutar": 1000,
+                        "oran": 1,
+                        "vade": 3,
+                        "masraf": 0
+                    },
+                    "beklenen": {
+                        "taksit": 340.02,
+                        "toplam": 1020.07,
+                        "faiz": 20.07,
+                        "bd1": 1000.0034960657126,
+                        "bd2": 1000.0034960657126,
+                        "ayni": true,
+                        "yillik": 12.684874561423932,
+                        "son_satir": 3
+                    }
+                },
+                {
+                    "ad": "Hata 3",
+                    "girdi": {
+                        "tutar": 1000,
+                        "oran": 0,
+                        "vade": 3,
+                        "masraf": 0
+                    },
+                    "hata": "Oran 0 ile 10 arasında olmalıdır."
+                }
+            ]
+        },
+        "rastgele": {
+            "tutar": [
+                1000,
+                5000000,
+                2
+            ],
+            "oran": [
+                0.1,
+                5,
+                2
+            ],
+            "vade": [
+                1,
+                120,
+                0
+            ],
+            "masraf": [
+                0,
+                50000,
+                2
+            ]
+        }
+    },
+    {
+        "ad": "brutleme",
+        "tanim": {
+            "bicim": 1,
+            "aciklama": "Dalga 3a örneği: kesinti işlevi (kayıt) + ikili_ara ile netten brüte.",
+            "girdiler": [
+                {
+                    "ad": "net",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "sgk",
+                    "tur": "sayi",
+                    "kaynak": "parametre"
+                }
+            ],
+            "tablolar": {
+                "tarife": [
+                    [
+                        100000,
+                        15
+                    ],
+                    [
+                        300000,
+                        20
+                    ],
+                    [
+                        null,
+                        27
+                    ]
+                ]
+            },
+            "islevler": [
+                {
+                    "ad": "kesinti",
+                    "parametreler": [
+                        "brut"
+                    ],
+                    "adimlar": [
+                        {
+                            "ad": "sgk_t",
+                            "formul": "kuruş(brut * sgk / 100)"
+                        },
+                        {
+                            "ad": "matrah",
+                            "formul": "kuruş(brut - sgk_t)"
+                        },
+                        {
+                            "ad": "vergi",
+                            "formul": "kuruş(dilim(matrah; tablo.tarife))"
+                        },
+                        {
+                            "ad": "net",
+                            "formul": "kuruş(brut - sgk_t - vergi)"
+                        }
+                    ]
+                },
+                {
+                    "ad": "yeter",
+                    "parametreler": [
+                        "k",
+                        "hedef"
+                    ],
+                    "adimlar": [
+                        {
+                            "ad": "b",
+                            "formul": "kesinti(k / 100)"
+                        }
+                    ],
+                    "sonuc": "yuvarla_tam(b.net * 100) >= hedef"
+                }
+            ],
+            "dogrulamalar": [
+                {
+                    "kosul": "net > 0 ve net <= 100000000",
+                    "mesaj": "Net 0 ile 100 milyon arasında olmalıdır."
+                }
+            ],
+            "adimlar": [
+                {
+                    "ad": "hedef",
+                    "formul": "yuvarla_tam(net * 100)"
+                },
+                {
+                    "ad": "brut_k",
+                    "formul": "ikili_ara(hedef; yukarı(hedef * 2,2) + 100; yeter; hedef)"
+                },
+                {
+                    "ad": "k",
+                    "formul": "kesinti(brut_k / 100)"
+                },
+                {
+                    "ad": "k2",
+                    "formul": "kesinti((brut_k - 1) / 100)"
+                }
+            ],
+            "ciktilar": [
+                {
+                    "ad": "brut",
+                    "formul": "k.brut"
+                },
+                {
+                    "ad": "vergi",
+                    "formul": "k.vergi"
+                },
+                {
+                    "ad": "net_sonuc",
+                    "formul": "k.net"
+                },
+                {
+                    "ad": "bir_alt",
+                    "formul": "k2.net < net veya brut_k = hedef"
+                }
+            ],
+            "testler": [
+                {
+                    "ad": "Örnek 1",
+                    "girdi": {
+                        "net": 50000,
+                        "sgk": 15
+                    },
+                    "beklenen": {
+                        "brut": 69204.15,
+                        "vergi": 8823.53,
+                        "net_sonuc": 50000,
+                        "bir_alt": true
+                    }
+                },
+                {
+                    "ad": "Örnek 2",
+                    "girdi": {
+                        "net": 250000,
+                        "sgk": 15
+                    },
+                    "beklenen": {
+                        "brut": 360999.19,
+                        "vergi": 56849.31,
+                        "net_sonuc": 250000,
+                        "bir_alt": true
+                    }
+                },
+                {
+                    "ad": "Hata 3",
+                    "girdi": {
+                        "net": -1,
+                        "sgk": 15
+                    },
+                    "hata": "Net 0 ile 100 milyon arasında olmalıdır."
+                }
+            ]
+        },
+        "rastgele": {
+            "net": [
+                1,
+                2000000,
+                2
+            ],
+            "sgk": [
+                0,
+                20,
+                1
+            ]
+        }
+    },
+    {
+        "ad": "liste",
+        "tanim": {
+            "bicim": 1,
+            "aciklama": "Dalga 3a örneği: liste girdisi, satır planı, grupla, sırala, toplamlar, adım sonrası doğrulama.",
+            "girdiler": [
+                {
+                    "ad": "kalemler",
+                    "tur": "liste",
+                    "kaynak": "kod",
+                    "sutunlar": [
+                        {
+                            "ad": "ad",
+                            "tur": "metin"
+                        },
+                        {
+                            "ad": "tutar",
+                            "tur": "sayi"
+                        },
+                        {
+                            "ad": "oran",
+                            "tur": "sayi"
+                        }
+                    ]
+                },
+                {
+                    "ad": "yon",
+                    "tur": "secim",
+                    "secenekler": [
+                        "haric",
+                        "dahil"
+                    ]
+                }
+            ],
+            "dogrulamalar": [
+                {
+                    "kosul": "satır_sayısı(kalemler) >= 1",
+                    "mesaj": "En az bir satır girin."
+                },
+                {
+                    "kosul": "topla(satirlar; \"matrah\") >= 0",
+                    "mesaj": "Toplam negatif olamaz.",
+                    "sonra": "satirlar"
+                }
+            ],
+            "adimlar": [
+                {
+                    "ad": "satirlar",
+                    "plan": {
+                        "satir": "satır_sayısı(kalemler)",
+                        "adimlar": [
+                            {
+                                "ad": "oran",
+                                "formul": "hücre(kalemler; satır(); \"oran\")"
+                            },
+                            {
+                                "ad": "t",
+                                "formul": "kuruş(hücre(kalemler; satır(); \"tutar\"))"
+                            },
+                            {
+                                "ad": "matrah",
+                                "formul": "eğer(yon = \"dahil\"; kuruş(t / (1 + oran / 100)); t)"
+                            },
+                            {
+                                "ad": "kdv",
+                                "formul": "eğer(yon = \"dahil\"; kuruş(t - matrah); kuruş(t * oran / 100))"
+                            },
+                            {
+                                "ad": "toplam",
+                                "formul": "eğer(yon = \"dahil\"; t; kuruş(t + kdv))"
+                            },
+                            {
+                                "ad": "anahtar",
+                                "formul": "yuvarla_tam(oran; 4)"
+                            },
+                            {
+                                "ad": "buyuk",
+                                "formul": "t > 1000"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "ad": "gruplar",
+                    "formul": "grupla(satirlar; \"anahtar\"; \"matrah\"; \"kdv\"; \"toplam\"; \"son:t\")"
+                },
+                {
+                    "ad": "sirali",
+                    "formul": "sırala(kalemler; \"tutar\"; doğru)"
+                }
+            ],
+            "ciktilar": [
+                {
+                    "ad": "matrah",
+                    "formul": "kuruş(topla(satirlar; \"matrah\"))"
+                },
+                {
+                    "ad": "kdv",
+                    "formul": "kuruş(topla(satirlar; \"kdv\"))"
+                },
+                {
+                    "ad": "grup_sayisi",
+                    "formul": "satır_sayısı(gruplar)"
+                },
+                {
+                    "ad": "ilk_grup_adet",
+                    "formul": "hücre(gruplar; 1; \"adet\")"
+                },
+                {
+                    "ad": "gruplar"
+                },
+                {
+                    "ad": "en_buyuk",
+                    "formul": "en_büyük_satır(kalemler; \"tutar\")"
+                },
+                {
+                    "ad": "en_kucuk",
+                    "formul": "en_küçük_satır(kalemler; 2)"
+                },
+                {
+                    "ad": "ilk_buyuk",
+                    "formul": "ilk_satır(satirlar; \"buyuk\")"
+                },
+                {
+                    "ad": "sirali_ilk",
+                    "formul": "hücre(sirali; 1; \"ad\")"
+                }
+            ],
+            "testler": [
+                {
+                    "ad": "Örnek 1",
+                    "girdi": {
+                        "yon": "haric",
+                        "kalemler": [
+                            {
+                                "ad": "A",
+                                "tutar": 1000,
+                                "oran": 20
+                            },
+                            {
+                                "ad": "B",
+                                "tutar": 250.5,
+                                "oran": 10
+                            },
+                            {
+                                "ad": "C",
+                                "tutar": 2000,
+                                "oran": 20
+                            }
+                        ]
+                    },
+                    "beklenen": {
+                        "matrah": 3250.5,
+                        "kdv": 625.05,
+                        "grup_sayisi": 2,
+                        "ilk_grup_adet": 1,
+                        "gruplar": {
+                            "sutunlar": [
+                                "oran",
+                                "t",
+                                "matrah",
+                                "kdv",
+                                "toplam",
+                                "anahtar",
+                                "buyuk",
+                                "adet"
+                            ],
+                            "satirlar": [
+                                {
+                                    "oran": 10,
+                                    "t": 250.5,
+                                    "matrah": 250.5,
+                                    "kdv": 25.05,
+                                    "toplam": 275.55,
+                                    "anahtar": 10,
+                                    "buyuk": false,
+                                    "adet": 1
+                                },
+                                {
+                                    "oran": 20,
+                                    "t": 2000,
+                                    "matrah": 3000,
+                                    "kdv": 600,
+                                    "toplam": 3600,
+                                    "anahtar": 20,
+                                    "buyuk": false,
+                                    "adet": 2
+                                }
+                            ]
+                        },
+                        "en_buyuk": 3,
+                        "en_kucuk": 2,
+                        "ilk_buyuk": 3,
+                        "sirali_ilk": "C"
+                    }
+                },
+                {
+                    "ad": "Örnek 2",
+                    "girdi": {
+                        "yon": "dahil",
+                        "kalemler": [
+                            {
+                                "ad": "A",
+                                "tutar": 1200,
+                                "oran": 20
+                            },
+                            {
+                                "ad": "B",
+                                "tutar": 110,
+                                "oran": 10
+                            }
+                        ]
+                    },
+                    "beklenen": {
+                        "matrah": 1100,
+                        "kdv": 210,
+                        "grup_sayisi": 2,
+                        "ilk_grup_adet": 1,
+                        "gruplar": {
+                            "sutunlar": [
+                                "oran",
+                                "t",
+                                "matrah",
+                                "kdv",
+                                "toplam",
+                                "anahtar",
+                                "buyuk",
+                                "adet"
+                            ],
+                            "satirlar": [
+                                {
+                                    "oran": 10,
+                                    "t": 110,
+                                    "matrah": 100,
+                                    "kdv": 10,
+                                    "toplam": 110,
+                                    "anahtar": 10,
+                                    "buyuk": false,
+                                    "adet": 1
+                                },
+                                {
+                                    "oran": 20,
+                                    "t": 1200,
+                                    "matrah": 1000,
+                                    "kdv": 200,
+                                    "toplam": 1200,
+                                    "anahtar": 20,
+                                    "buyuk": true,
+                                    "adet": 1
+                                }
+                            ]
+                        },
+                        "en_buyuk": 1,
+                        "en_kucuk": 2,
+                        "ilk_buyuk": 1,
+                        "sirali_ilk": "A"
+                    }
+                },
+                {
+                    "ad": "Hata 3",
+                    "girdi": {
+                        "yon": "haric",
+                        "kalemler": []
+                    },
+                    "hata": "En az bir satır girin."
+                }
+            ]
+        },
+        "rastgele": "liste"
+    },
+    {
+        "ad": "tarih",
+        "tanim": {
+            "bicim": 1,
+            "aciklama": "Dalga 3a örneği: aylık vade planı, iş günü kaydırma (tatil tablosu), ay farkı.",
+            "girdiler": [
+                {
+                    "ad": "bas",
+                    "tur": "tarih"
+                },
+                {
+                    "ad": "bit",
+                    "tur": "tarih"
+                },
+                {
+                    "ad": "n",
+                    "tur": "sayi"
+                }
+            ],
+            "tablolar": {
+                "tatil": [
+                    [
+                        "2026-01-01",
+                        1
+                    ],
+                    [
+                        "2026-04-23",
+                        1
+                    ],
+                    [
+                        "2026-05-01",
+                        1
+                    ],
+                    [
+                        "2026-05-19",
+                        1
+                    ],
+                    [
+                        "2026-07-15",
+                        1
+                    ],
+                    [
+                        "2026-08-30",
+                        1
+                    ],
+                    [
+                        "2026-10-29",
+                        1
+                    ],
+                    [
+                        "2027-01-01",
+                        1
+                    ],
+                    [
+                        "2027-04-23",
+                        1
+                    ]
+                ]
+            },
+            "dogrulamalar": [
+                {
+                    "kosul": "n >= 1 ve n <= 60",
+                    "mesaj": "n 1 ile 60 arasında olmalıdır."
+                }
+            ],
+            "adimlar": [
+                {
+                    "ad": "vadeler",
+                    "plan": {
+                        "satir": "n",
+                        "adimlar": [
+                            {
+                                "ad": "vade",
+                                "formul": "ay_ekle(bas; satır())"
+                            },
+                            {
+                                "ad": "hg",
+                                "formul": "haftanın_günü(vade)"
+                            },
+                            {
+                                "ad": "kayik",
+                                "formul": "gün_ekle(vade; eğer(hg >= 6; 8 - hg; 0))"
+                            },
+                            {
+                                "ad": "tatil_mi",
+                                "formul": "tablo_tam(kayik; tablo.tatil; 2; 0) = 1"
+                            },
+                            {
+                                "ad": "gun",
+                                "formul": "gün_farkı(bas; kayik)"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "ad": "ay",
+                    "formul": "ay_farkı(bas; bit)"
+                },
+                {
+                    "ad": "is_gunleri",
+                    "plan": {
+                        "satir": "max(0; min(gün_farkı(bas; bit) + 1; 400))",
+                        "dur": "gün_farkı(t; bit) <= 0",
+                        "adimlar": [
+                            {
+                                "ad": "t",
+                                "formul": "gün_ekle(bas; satır() - 1)"
+                            },
+                            {
+                                "ad": "is",
+                                "formul": "eğer(haftanın_günü(t) <= 5 ve tablo_tam(t; tablo.tatil; 2; 0) = 0; 1; 0)"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "ciktilar": [
+                {
+                    "ad": "son_vade",
+                    "formul": "son(vadeler; \"kayik\")"
+                },
+                {
+                    "ad": "tatile_denk",
+                    "formul": "topla(vadeler; \"gun\")"
+                },
+                {
+                    "ad": "ay"
+                },
+                {
+                    "ad": "artan_gun",
+                    "formul": "gün_farkı(ay_ekle(bas; ay); bit)"
+                },
+                {
+                    "ad": "is_gunu",
+                    "formul": "topla(is_gunleri; \"is\")"
+                },
+                {
+                    "ad": "ay_sonu",
+                    "formul": "ay_sonu(bit)"
+                },
+                {
+                    "ad": "yil_sonra",
+                    "formul": "tarih(yılı(bas) + 1; ayı(bas); günü(bas))"
+                },
+                {
+                    "ad": "ilk_tatil",
+                    "formul": "ilk_satır(vadeler; \"tatil_mi\")"
+                }
+            ],
+            "testler": [
+                {
+                    "ad": "Örnek 1",
+                    "girdi": {
+                        "bas": "2026-01-31",
+                        "bit": "2026-05-15",
+                        "n": 4
+                    },
+                    "beklenen": {
+                        "son_vade": "2026-06-01",
+                        "tatile_denk": 299,
+                        "ay": 3,
+                        "artan_gun": 15,
+                        "is_gunu": 73,
+                        "ay_sonu": "2026-05-31",
+                        "yil_sonra": "2027-01-31",
+                        "ilk_tatil": 0
+                    }
+                },
+                {
+                    "ad": "Örnek 2",
+                    "girdi": {
+                        "bas": "2026-03-31",
+                        "bit": "2027-02-28",
+                        "n": 12
+                    },
+                    "beklenen": {
+                        "son_vade": "2027-03-31",
+                        "tatile_denk": 2383,
+                        "ay": 11,
+                        "artan_gun": 0,
+                        "is_gunu": 233,
+                        "ay_sonu": "2027-02-28",
+                        "yil_sonra": "2027-03-31",
+                        "ilk_tatil": 0
+                    }
+                },
+                {
+                    "ad": "Hata 3",
+                    "girdi": {
+                        "bas": "2026-01-01",
+                        "bit": "2026-01-01",
+                        "n": 0
+                    },
+                    "hata": "n 1 ile 60 arasında olmalıdır."
+                }
+            ]
+        },
+        "rastgele": "tarih"
+    },
+    {
+        "ad": "genislik",
+        "tanim": {
+            "bicim": 1,
+            "aciklama": "Dalga 3a örneği: dilim genişliği tarifesi (son dilim boş), ≥ eşik araması, boş değer.",
+            "girdiler": [
+                {
+                    "ad": "matrah",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "yari",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "tarife",
+                    "tur": "liste",
+                    "kaynak": "kod",
+                    "sutunlar": [
+                        {
+                            "ad": "gen",
+                            "tur": "sayi"
+                        },
+                        {
+                            "ad": "oran",
+                            "tur": "sayi"
+                        }
+                    ]
+                }
+            ],
+            "tablolar": {
+                "esik": [
+                    [
+                        40762.28,
+                        900
+                    ],
+                    [
+                        40478.69,
+                        890
+                    ],
+                    [
+                        37957.87,
+                        880
+                    ],
+                    [
+                        0,
+                        850
+                    ]
+                ]
+            },
+            "adimlar": [
+                {
+                    "ad": "dilimler",
+                    "plan": {
+                        "satir": "satır_sayısı(tarife)",
+                        "dur": "boş_mu(ust) veya matrah <= ust",
+                        "adimlar": [
+                            {
+                                "ad": "alt",
+                                "formul": "önceki(ust; 0)"
+                            },
+                            {
+                                "ad": "gen",
+                                "formul": "hücre(tarife; satır(); \"gen\")"
+                            },
+                            {
+                                "ad": "ust",
+                                "formul": "eğer(boş_mu(gen); gen; alt + gen)"
+                            },
+                            {
+                                "ad": "oran",
+                                "formul": "hücre(tarife; satır(); \"oran\") * eğer(yari = 1; 0,5; 1)"
+                            },
+                            {
+                                "ad": "parca",
+                                "formul": "max(0; eğer(boş_mu(ust); matrah; min(matrah; ust)) - alt)"
+                            },
+                            {
+                                "ad": "vergi",
+                                "formul": "önceki(vergi; 0) + parca * oran / 100"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "ciktilar": [
+                {
+                    "ad": "vergi",
+                    "formul": "kuruş(son(dilimler; \"vergi\"))"
+                },
+                {
+                    "ad": "dilim_sayisi",
+                    "formul": "satır_sayısı(dilimler)"
+                },
+                {
+                    "ad": "son_ust",
+                    "formul": "son(dilimler; \"ust\")"
+                },
+                {
+                    "ad": "istisna",
+                    "formul": "tablo_bul_alt(matrah; tablo.esik)"
+                },
+                {
+                    "ad": "yok",
+                    "formul": "eğer(matrah > 1000000; boş(); matrah)"
+                }
+            ],
+            "testler": [
+                {
+                    "ad": "Örnek 1",
+                    "girdi": {
+                        "matrah": 12000000,
+                        "yari": 0,
+                        "tarife": [
+                            {
+                                "gen": 3000000,
+                                "oran": 1
+                            },
+                            {
+                                "gen": 4000000,
+                                "oran": 3
+                            },
+                            {
+                                "gen": 8000000,
+                                "oran": 5
+                            },
+                            {
+                                "gen": null,
+                                "oran": 10
+                            }
+                        ]
+                    },
+                    "beklenen": {
+                        "vergi": 400000,
+                        "dilim_sayisi": 3,
+                        "son_ust": 15000000,
+                        "istisna": 900,
+                        "yok": null
+                    }
+                },
+                {
+                    "ad": "Örnek 2",
+                    "girdi": {
+                        "matrah": 20000000,
+                        "yari": 1,
+                        "tarife": [
+                            {
+                                "gen": 3000000,
+                                "oran": 1
+                            },
+                            {
+                                "gen": 4000000,
+                                "oran": 3
+                            },
+                            {
+                                "gen": 8000000,
+                                "oran": 5
+                            },
+                            {
+                                "gen": null,
+                                "oran": 10
+                            }
+                        ]
+                    },
+                    "beklenen": {
+                        "vergi": 525000,
+                        "dilim_sayisi": 4,
+                        "son_ust": null,
+                        "istisna": 900,
+                        "yok": null
+                    }
+                }
+            ]
+        },
+        "rastgele": "genislik"
+    }
+]

@@ -1,0 +1,81 @@
+{
+  "bicim": 1,
+  "aciklama": "Adat (cari hesap faizi). Hareketler tarih sırasına dizilir (aynı gündekiler girildiği sırada kalır). Her hareketten sonraki bakiye, bir sonraki hareketin tarihine (son bakiye kapanış tarihine) kadar geçen takvim günüyle çarpılır: adat = |bakiye| × gün (bakiye > 0 borç adatı, < 0 alacak adatı); net adat = Σ borç adatı − Σ alacak adatı; faiz = net adat × yıllık oran / (gün esası × 100); fatura matrahı = |faiz| (kuruşa), KDV = matrah × KDV oranı / 100 (kuruşa). Bakiye işareti: borç (+), alacak (−). Yapıştırılan listenin okunması (tarih/tutar biçimleri, satır numaralı hatalar) aracın kodundadır; kod hareketleri 'hareketler' listesi olarak verir. Kapanış tarihinden sonraki hareket (mesajı satır numarası ve tarihi içerir), gün esası (365/360) ve KDV oranı (mesajı yürürlükteki oranlara göre değişir) denetimleri kodda, bu tanımın doğrulamalarından sonra yapılır; gün esası geçersizse formüle 365 verilir.",
+  "girdiler": [
+    {"ad": "hareketler", "tur": "liste", "etiket": "Hesap hareketleri", "kaynak": "kod", "aciklama": "Aracın kodu verir: yapıştırılan listeden okunan hareketler (en çok 1.000), girildiği sırayla: sıra no, tarih, borç, alacak.",
+     "sutunlar": [{"ad": "sira", "tur": "sayi"}, {"ad": "tarih", "tur": "tarih"}, {"ad": "borc", "tur": "sayi"}, {"ad": "alacak", "tur": "sayi"}]},
+    {"ad": "kapanis", "tur": "tarih", "etiket": "Adat kapanış tarihi"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Yıllık faiz oranı (%)"},
+    {"ad": "esas", "tur": "sayi", "etiket": "Gün esası (365 / 360)", "kaynak": "kod", "aciklama": "Aracın kodu verir ve 365 ya da 360 olduğunu denetler (geçersizse burada 365)."},
+    {"ad": "kdv_var", "tur": "sayi", "etiket": "KDV uygulanır (1/0)"},
+    {"ad": "kdv_orani", "tur": "sayi", "etiket": "KDV oranı (%)", "kaynak": "kod", "aciklama": "Aracın kodu verir ve yürürlükteki oranlardan biri olduğunu denetler (KDV yoksa 0)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "satır_sayısı(hareketler) > 0", "mesaj": "Hareket listesine en az bir satır girin (tarih ve tutar).", "alan": "hareketler"},
+    {"kosul": "oran > 0 ve oran <= 1000", "mesaj": "Yıllık faiz oranını girin (0'dan büyük, en fazla %1.000).", "alan": "oran"}
+  ],
+  "adimlar": [
+    {"ad": "sirali", "formul": "sırala(hareketler; \"tarih\")", "aciklama": "Tarih sırası (kararlı: aynı gündekiler girildiği sırada)"},
+    {"ad": "hareket_sayisi", "formul": "satır_sayısı(sirali)"},
+    {"ad": "cetvel", "aciklama": "Adat cetveli: her hareketten sonraki bakiye × sonraki harekete (son satırda kapanışa) kadar gün",
+     "plan": {"satir": "hareket_sayisi", "adimlar": [
+       {"ad": "sira", "formul": "hücre(sirali; satır(); \"sira\")", "aciklama": "Hareketin listedeki sırası"},
+       {"ad": "hareket_tarihi", "formul": "hücre(sirali; satır(); \"tarih\")"},
+       {"ad": "borc", "formul": "hücre(sirali; satır(); \"borc\")"},
+       {"ad": "alacak", "formul": "hücre(sirali; satır(); \"alacak\")"},
+       {"ad": "bakiye", "formul": "önceki(bakiye; 0) + (borc - alacak)", "aciklama": "Borç (+) / alacak (−) bakiyesi"},
+       {"ad": "sonraki_tarih", "formul": "eğer(satır() < hareket_sayisi; hücre(sirali; satır() + 1; \"tarih\"); kapanis)", "aciklama": "Sonraki hareketin tarihi; son satırda kapanış"},
+       {"ad": "gun", "formul": "gün_farkı(hareket_tarihi; sonraki_tarih)", "aciklama": "Başlangıç günü sayılır, bitiş günü sayılmaz"},
+       {"ad": "adat", "formul": "mutlak(bakiye) * gun"},
+       {"ad": "borc_adat", "formul": "eğer(bakiye > 0; adat; 0)"},
+       {"ad": "alacak_adat", "formul": "eğer(bakiye < 0; adat; 0)"}
+     ]}},
+    {"ad": "borc_adat_toplam", "formul": "topla(cetvel; \"borc_adat\")"},
+    {"ad": "alacak_adat_toplam", "formul": "topla(cetvel; \"alacak_adat\")"},
+    {"ad": "bolen", "formul": "esas * 100", "aciklama": "Gün esası × 100"},
+    {"ad": "net_adat", "formul": "borc_adat_toplam - alacak_adat_toplam"},
+    {"ad": "net_faiz", "formul": "net_adat * oran / bolen", "aciklama": "Pozitif: hesabın borçlusu aleyhine"},
+    {"ad": "matrah", "formul": "kuruş(mutlak(net_faiz))", "aciklama": "Faiz faturası matrahı (kuruşa)"},
+    {"ad": "kdv_tutari", "formul": "eğer(kdv_var = 1; kuruş(matrah * kdv_orani / 100); 0)", "aciklama": "Faiz faturası KDV'si (kuruşa)"}
+  ],
+  "ciktilar": [
+    {"ad": "cetvel", "formul": "cetvel", "etiket": "Adat cetveli"},
+    {"ad": "borc", "formul": "topla(cetvel; \"borc\")", "etiket": "Toplam borç"},
+    {"ad": "alacak", "formul": "topla(cetvel; \"alacak\")", "etiket": "Toplam alacak"},
+    {"ad": "sonBakiye", "formul": "son(cetvel; \"bakiye\"; 0)", "etiket": "Son bakiye"},
+    {"ad": "borcAdat", "formul": "borc_adat_toplam", "etiket": "Borç adatı"},
+    {"ad": "alacakAdat", "formul": "alacak_adat_toplam", "etiket": "Alacak adatı"},
+    {"ad": "netAdat", "formul": "net_adat", "etiket": "Net adat"},
+    {"ad": "borcFaiz", "formul": "borc_adat_toplam * oran / bolen", "etiket": "Borç faizi"},
+    {"ad": "alacakFaiz", "formul": "alacak_adat_toplam * oran / bolen", "etiket": "Alacak faizi"},
+    {"ad": "faiz", "formul": "net_faiz", "etiket": "Net faiz"},
+    {"ad": "yon", "formul": "eğer(matrah = 0; \"yok\"; eğer(net_faiz > 0; \"borc\"; \"alacak\"))", "etiket": "Faizin yönü (borc / alacak / yok)"},
+    {"ad": "ilk", "formul": "hücre(sirali; 1; \"tarih\")", "etiket": "İlk hareket tarihi"},
+    {"ad": "toplamGun", "formul": "gün_farkı(hücre(sirali; 1; \"tarih\"); kapanis)", "etiket": "İlk hareketten kapanışa gün"},
+    {"ad": "matrah", "formul": "matrah", "etiket": "Fatura matrahı"},
+    {"ad": "kdv", "formul": "kdv_tutari", "etiket": "Fatura KDV'si"},
+    {"ad": "toplam", "formul": "kuruş(matrah + kdv_tutari)", "etiket": "Fatura toplamı"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği (365): kapanış 31.03.2026, %36, KDV %20", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-01-01", "borc": 100000, "alacak": 0}, {"sira": 2, "tarih": "2026-01-15", "borc": 0, "alacak": 40000}, {"sira": 3, "tarih": "2026-02-10", "borc": 20000, "alacak": 0}, {"sira": 4, "tarih": "2026-03-01", "borc": 0, "alacak": 100000}], "kapanis": "2026-03-31", "oran": 36, "esas": 365, "kdv_var": 1, "kdv_orani": 20},
+     "beklenen": {"borcAdat": 4480000, "alacakAdat": 600000, "netAdat": 3880000, "matrah": 3826.85, "kdv": 765.37, "toplam": 4592.22, "yon": "borc", "toplamGun": 89, "faiz": 3826.849315}, "tolerans": 0.000001},
+    {"ad": "Aynı hareketler, 360 esası", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-01-01", "borc": 100000, "alacak": 0}, {"sira": 2, "tarih": "2026-01-15", "borc": 0, "alacak": 40000}, {"sira": 3, "tarih": "2026-02-10", "borc": 20000, "alacak": 0}, {"sira": 4, "tarih": "2026-03-01", "borc": 0, "alacak": 100000}], "kapanis": "2026-03-31", "oran": 36, "esas": 360, "kdv_var": 1, "kdv_orani": 20},
+     "beklenen": {"matrah": 3880, "kdv": 776, "toplam": 4656}},
+    {"ad": "Sırasız giriş, aynı gün iki hareket, net alacak, KDV yok (360)", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-05-20", "borc": 0, "alacak": 50000}, {"sira": 2, "tarih": "2026-04-01", "borc": 10000, "alacak": 0}, {"sira": 3, "tarih": "2026-05-20", "borc": 5000, "alacak": 0}, {"sira": 4, "tarih": "2026-06-10", "borc": 25000, "alacak": 0}], "kapanis": "2026-06-30", "oran": 48, "esas": 360, "kdv_var": 0, "kdv_orani": 0},
+     "beklenen": {"borcAdat": 490000, "alacakAdat": 935000, "netAdat": -445000, "yon": "alacak", "matrah": 593.33, "kdv": 0, "toplam": 593.33, "ilk": "2026-04-01",
+       "cetvel": [{"sira": 2, "hareket_tarihi": "2026-04-01", "borc": 10000, "alacak": 0, "bakiye": 10000, "sonraki_tarih": "2026-05-20", "gun": 49, "adat": 490000, "borc_adat": 490000, "alacak_adat": 0},
+                  {"sira": 1, "hareket_tarihi": "2026-05-20", "borc": 0, "alacak": 50000, "bakiye": -40000, "sonraki_tarih": "2026-05-20", "gun": 0, "adat": 0, "borc_adat": 0, "alacak_adat": 0},
+                  {"sira": 3, "hareket_tarihi": "2026-05-20", "borc": 5000, "alacak": 0, "bakiye": -35000, "sonraki_tarih": "2026-06-10", "gun": 21, "adat": 735000, "borc_adat": 0, "alacak_adat": 735000},
+                  {"sira": 4, "hareket_tarihi": "2026-06-10", "borc": 25000, "alacak": 0, "bakiye": -10000, "sonraki_tarih": "2026-06-30", "gun": 20, "adat": 200000, "borc_adat": 0, "alacak_adat": 200000}]}, "tolerans": 0.005},
+    {"ad": "Artık yıl 2028 (365): 29 + 121 + 184 gün, KDV %10", "girdi": {"hareketler": [{"sira": 1, "tarih": "2028-02-01", "borc": 200000, "alacak": 0}, {"sira": 2, "tarih": "2028-03-01", "borc": 0, "alacak": 150000}, {"sira": 3, "tarih": "2028-06-30", "borc": 30000.5, "alacak": 0}], "kapanis": "2028-12-31", "oran": 50, "esas": 365, "kdv_var": 1, "kdv_orani": 10},
+     "beklenen": {"borcAdat": 26570092, "alacakAdat": 0, "matrah": 36397.39, "kdv": 3639.74, "toplam": 40037.13}, "tolerans": 0.005},
+    {"ad": "Kapanış günündeki hareket 0 gün", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-01-01", "borc": 1000, "alacak": 0}, {"sira": 2, "tarih": "2026-01-31", "borc": 0, "alacak": 1000}], "kapanis": "2026-01-31", "oran": 30, "esas": 365, "kdv_var": 1, "kdv_orani": 20},
+     "beklenen": {"borcAdat": 30000, "sonBakiye": 0}},
+    {"ad": "Bakiye sıfırlanırsa faiz yok", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-01-01", "borc": 1000, "alacak": 0}, {"sira": 2, "tarih": "2026-01-01", "borc": 0, "alacak": 1000}], "kapanis": "2026-01-31", "oran": 30, "esas": 365, "kdv_var": 1, "kdv_orani": 20},
+     "beklenen": {"yon": "yok", "toplam": 0}},
+    {"ad": "Tek hareket", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-01-01", "borc": 36500, "alacak": 0}], "kapanis": "2027-01-01", "oran": 10, "esas": 365, "kdv_var": 0, "kdv_orani": 0},
+     "beklenen": {"faiz": 3650, "matrah": 3650, "toplamGun": 365}, "tolerans": 0.000001},
+    {"ad": "Hata: liste boş", "girdi": {"hareketler": [], "kapanis": "2026-01-31", "oran": 30, "esas": 365, "kdv_var": 0, "kdv_orani": 0}, "hata": "Hareket listesine en az bir satır girin (tarih ve tutar)."},
+    {"ad": "Hata: oran 0", "girdi": {"hareketler": [{"sira": 1, "tarih": "2026-01-01", "borc": 1000, "alacak": 0}], "kapanis": "2026-01-31", "oran": 0, "esas": 365, "kdv_var": 0, "kdv_orani": 0}, "hata": "Yıllık faiz oranını girin (0'dan büyük, en fazla %1.000)."}
+  ]
+}

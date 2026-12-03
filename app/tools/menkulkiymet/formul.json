@@ -1,0 +1,60 @@
+{
+  "bicim": 1,
+  "aciklama": "Menkul kıymet getirisi ve GVK geçici 67 stopajı (gerçek kişi, tam mükellef). Repo: brüt getiri = kuruş(anapara × yıllık oran / 100 × gün / gün esası); diğer türlerde getiri = kuruş(satış ya da itfa bedeli − alış bedeli). Stopaj = getiri > 0 ise kuruş(getiri × stopaj oranı / 100), değilse 0; net = getiri − stopaj. Stopaj oranı kullanıcı girdisidir: araç türe ve iktisap tarihine göre (ör. DİBS: 22.12.2021–31.12.2026 iktisapta %0, öncesi ve sonrası %10; finansman bonosu 24.05.2020 öncesi %10) Yıllık Parametreler'deki (menkul_stopaj_*) oranla ön doldurur, kullanıcı değiştirebilir. Gün esası 360/365 dışındaysa −1, boş ya da sayı olmayan tutar −1 (kod).",
+  "girdiler": [
+    {"ad": "tur", "tur": "secim", "etiket": "Menkul kıymet türü", "secenekler": ["repo", "dibs", "ozel_tahvil", "finansman_bonosu", "fon", "hisse_fon", "serbest_hisse_fon", "hisse", "eurobond"]},
+    {"ad": "anapara", "tur": "sayi", "etiket": "Repo anaparası"},
+    {"ad": "faiz", "tur": "sayi", "etiket": "Yıllık repo faizi (%)"},
+    {"ad": "gun", "tur": "sayi", "etiket": "Gün sayısı"},
+    {"ad": "esas", "tur": "sayi", "etiket": "Gün esası", "kaynak": "kod", "aciklama": "360 ya da 365; başka değerse −1"},
+    {"ad": "alis", "tur": "sayi", "etiket": "Alış bedeli"},
+    {"ad": "satis", "tur": "sayi", "etiket": "Satış ya da itfa bedeli"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Stopaj oranı (%)", "aciklama": "Türe ve iktisap tarihine göre menkul_stopaj_* parametresiyle ön doldurulur; kullanıcı değiştirebilir"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "tur <> \"repo\" veya (anapara > 0 ve anapara <= 10000000000000)", "mesaj": "Repo anaparasını girin (0'dan büyük).", "alan": "anapara"},
+    {"kosul": "tur <> \"repo\" veya (faiz > 0 ve faiz <= 1000)", "mesaj": "Yıllık faiz oranını girin (%0'dan büyük, en çok %1000).", "alan": "faiz"},
+    {"kosul": "tur <> \"repo\" veya (gun >= 1 ve gun <= 3650 ve aşağı(gun) = gun)", "mesaj": "Gün sayısı 1 ile 3650 arasında tam sayı olmalı.", "alan": "gun"},
+    {"kosul": "tur <> \"repo\" veya esas > 0", "mesaj": "Gün esasını listeden seçin.", "alan": "esas"},
+    {"kosul": "tur = \"repo\" veya (alis > 0 ve alis <= 10000000000000)", "mesaj": "Alış bedelini girin (0'dan büyük).", "alan": "alis"},
+    {"kosul": "tur = \"repo\" veya (satis >= 0 ve satis <= 10000000000000)", "mesaj": "Satış ya da itfa bedelini girin (0 veya daha büyük).", "alan": "satis"},
+    {"kosul": "oran >= 0 ve oran <= 100", "mesaj": "Stopaj oranı %0 ile %100 arasında olmalı.", "alan": "oran"}
+  ],
+  "adimlar": [
+    {"ad": "maliyet", "formul": "eğer(tur = \"repo\"; anapara; alis)", "aciklama": "Yatırılan tutar"},
+    {"ad": "getiri", "formul": "eğer(tur = \"repo\"; kuruş(anapara * faiz / 100 * gun / esas); kuruş(satis - alis))", "aciklama": "Brüt getiri (tevkifat matrahı)"},
+    {"ad": "stopaj", "formul": "eğer(getiri > 0; kuruş(getiri * oran / 100); 0)", "aciklama": "GVK geçici 67 stopajı (zararda 0)"},
+    {"ad": "net_getiri", "formul": "kuruş(getiri - stopaj)", "aciklama": "Stopaj sonrası net getiri"},
+    {"ad": "net_oran", "formul": "net_getiri / maliyet * 100", "aciklama": "Dönemlik net getiri oranı (%)"},
+    {"ad": "yillik_net_oran", "formul": "eğer(tur = \"repo\"; net_getiri / anapara * esas / gun * 100; 0)", "aciklama": "Repoda yıllık net getiri oranı (basit, %)"}
+  ],
+  "ciktilar": [
+    {"ad": "maliyet"}, {"ad": "getiri"}, {"ad": "stopaj"}, {"ad": "net_getiri"}, {"ad": "net_oran"}, {"ad": "yillik_net_oran"}
+  ],
+  "testler": [
+    {"ad": "Örnek 1: repo 1.000.000, %38, 32 gün", "girdi": {"tur": "repo", "anapara": 1000000, "faiz": 38, "gun": 32, "esas": 365, "alis": -1, "satis": -1, "oran": 15},
+     "beklenen": {"getiri": 33315.07, "stopaj": 4997.26, "net_getiri": 28317.81}},
+    {"ad": "Örnek 2: Hazine bonosu %0", "girdi": {"tur": "dibs", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 900000, "satis": 1000000, "oran": 0},
+     "beklenen": {"getiri": 100000, "stopaj": 0, "net_getiri": 100000}},
+    {"ad": "Örnek 3: Hazine bonosu 2027 iktisap %10", "girdi": {"tur": "dibs", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 900000, "satis": 1000000, "oran": 10},
+     "beklenen": {"stopaj": 10000, "net_getiri": 90000}},
+    {"ad": "DİBS 21.12.2021 iktisap: %10 (4936 s. CK öncesi)", "girdi": {"tur": "dibs", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 900000, "satis": 1000000, "oran": 10},
+     "beklenen": {"stopaj": 10000, "net_getiri": 90000}},
+    {"ad": "Örnek 4: para piyasası fonu %17,5", "girdi": {"tur": "fon", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 200000, "satis": 220000, "oran": 17.5},
+     "beklenen": {"getiri": 20000, "stopaj": 3500, "net_getiri": 16500, "net_oran": 8.25}},
+    {"ad": "Örnek 5: fon %15", "girdi": {"tur": "fon", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 200000, "satis": 220000, "oran": 15},
+     "beklenen": {"stopaj": 3000}},
+    {"ad": "Örnek 7: TEFAS dışı serbest hisse yoğun fon", "girdi": {"tur": "serbest_hisse_fon", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 100000, "satis": 150000, "oran": 17.5},
+     "beklenen": {"getiri": 50000, "stopaj": 8750}},
+    {"ad": "Zarar: stopaj yok", "girdi": {"tur": "ozel_tahvil", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 100000, "satis": 95000, "oran": 10},
+     "beklenen": {"getiri": -5000, "stopaj": 0, "net_getiri": -5000}},
+    {"ad": "Repo 360 gün esası", "girdi": {"tur": "repo", "anapara": 100000, "faiz": 36, "gun": 30, "esas": 360, "alis": -1, "satis": -1, "oran": 15},
+     "beklenen": {"getiri": 3000, "stopaj": 450, "net_getiri": 2550, "yillik_net_oran": 30.6}, "tolerans": 0.000001},
+    {"ad": "Hata: gün kesirli", "girdi": {"tur": "repo", "anapara": 100000, "faiz": 36, "gun": 30.5, "esas": 365, "alis": -1, "satis": -1, "oran": 15},
+     "hata": "Gün sayısı 1 ile 3650 arasında tam sayı olmalı."},
+    {"ad": "Hata: alış yok", "girdi": {"tur": "fon", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": -1, "satis": 100, "oran": 17.5},
+     "hata": "Alış bedelini girin (0'dan büyük)."},
+    {"ad": "Hata: oran 101", "girdi": {"tur": "fon", "anapara": -1, "faiz": -1, "gun": -1, "esas": 365, "alis": 100, "satis": 110, "oran": 101},
+     "hata": "Stopaj oranı %0 ile %100 arasında olmalı."}
+  ]
+}

@@ -1,0 +1,831 @@
+{
+ "bicim": 1,
+ "aciklama": "İki tarih arası iş günü (başlangıç ve bitiş dahil) = App\\Tools\\Isgunu\\Calculator::hesap. Pazar her zaman tatil, Cumartesi seçeneğe göre (her tam haftada bir Pazar ve bir Cumartesi; artan günler tek tek sayılır); hafta içine denk gelen tam gün resmî tatil düşülür, yarım gün (arife, 28 Ekim) seçeneğe göre 0,5 ya da 1 sayılır; hafta sonuna denk gelen tatil ayrıca düşülmez. İş günü = takvim günü − hafta sonu − tam gün tatil − 0,5 × yarım gün (tüm değerler 0,5'in katı; toplama sırası sonucu değiştirmez). Tatil listesi kodda üretilir (2429 s. Kanun sabit tatilleri + Yıllık Parametreler'deki isgunu_dini_bayramlar) ve liste girdisi olarak verilir.",
+ "girdiler": [
+  {
+   "ad": "bas",
+   "tur": "tarih",
+   "etiket": "Başlangıç tarihi"
+  },
+  {
+   "ad": "bit",
+   "tur": "tarih",
+   "etiket": "Bitiş tarihi"
+  },
+  {
+   "ad": "cumartesi",
+   "tur": "sayi",
+   "etiket": "Cumartesi iş günü (1/0)"
+  },
+  {
+   "ad": "tatil_dus",
+   "tur": "sayi",
+   "etiket": "Resmî tatiller düşülsün (1/0)"
+  },
+  {
+   "ad": "arife_yarim",
+   "tur": "sayi",
+   "etiket": "Arife ve 28 Ekim yarım gün (1/0)"
+  },
+  {
+   "ad": "tatiller",
+   "tur": "liste",
+   "etiket": "Aralıktaki yılların resmî tatilleri",
+   "kaynak": "kod",
+   "aciklama": "Kodda üretilir (Isgunu\\Calculator::tatiller): sabit tatiller + dinî bayramlar (Yıllık Parametreler → isgunu_dini_bayramlar); değer 0 tam gün, 0,5 yarım gün. Tatiller düşülmüyorsa boş.",
+   "sutunlar": [
+    {
+     "ad": "tarih",
+     "tur": "tarih"
+    },
+    {
+     "ad": "deger",
+     "tur": "sayi"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "gün_farkı(bas; bit) >= 0",
+   "mesaj": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+   "alan": "bas,bit"
+  },
+  {
+   "kosul": "gün_farkı(bas; bit) + 1 <= 7400",
+   "mesaj": "Tarih aralığı en fazla 20 yıl olabilir.",
+   "alan": "bas,bit"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "takvim_gunu",
+   "formul": "gün_farkı(bas; bit) + 1",
+   "aciklama": "Başlangıç ve bitiş dahil takvim günü"
+  },
+  {
+   "ad": "tam_hafta",
+   "formul": "aşağı(takvim_gunu / 7)",
+   "aciklama": "Aralıktaki tam hafta (her birinde bir Cumartesi, bir Pazar)"
+  },
+  {
+   "ad": "haftalik_tatil",
+   "formul": "eğer(cumartesi = 1; 1; 2)",
+   "aciklama": "Bir haftadaki hafta sonu günü (Pazar; Cumartesi iş günü değilse o da)"
+  },
+  {
+   "ad": "artan_gunler",
+   "aciklama": "Tam haftalardan artan (en çok 6) gün",
+   "plan": {
+    "satir": "takvim_gunu - 7 * tam_hafta",
+    "adimlar": [
+     {
+      "ad": "tarih",
+      "formul": "gün_ekle(bas; 7 * tam_hafta + satır() - 1)"
+     },
+     {
+      "ad": "hafta_sonu",
+      "formul": "eğer(haftanın_günü(tarih) = 7 veya (haftanın_günü(tarih) = 6 ve cumartesi = 0); 1; 0)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "hafta_sonu_gunu",
+   "formul": "tam_hafta * haftalik_tatil + topla(artan_gunler; \"hafta_sonu\")"
+  },
+  {
+   "ad": "tatil_gunleri",
+   "aciklama": "Tatil listesi: aralıkta ve hafta içine denk gelen tatiller düşülür (yarım gün seçeneğe göre)",
+   "plan": {
+    "satir": "eğer(tatil_dus = 1; satır_sayısı(tatiller); 0)",
+    "adimlar": [
+     {
+      "ad": "tarih",
+      "formul": "hücre(tatiller; satır(); \"tarih\")"
+     },
+     {
+      "ad": "deger",
+      "formul": "hücre(tatiller; satır(); \"deger\")",
+      "aciklama": "0 tam gün, 0,5 yarım gün tatil"
+     },
+     {
+      "ad": "aralikta",
+      "formul": "gün_farkı(bas; tarih) >= 0 ve gün_farkı(tarih; bit) >= 0"
+     },
+     {
+      "ad": "hafta_ici",
+      "formul": "haftanın_günü(tarih) <= 5 veya (haftanın_günü(tarih) = 6 ve cumartesi = 1)"
+     },
+     {
+      "ad": "tam_tatil",
+      "formul": "eğer(aralikta ve hafta_ici ve deger < 0,5; 1; 0)",
+      "aciklama": "Hafta içine denk gelen tam gün tatil (iş günü düşülür)"
+     },
+     {
+      "ad": "yarim_gun",
+      "formul": "eğer(aralikta ve hafta_ici ve deger >= 0,5 ve arife_yarim = 1; 1; 0)",
+      "aciklama": "Yarım sayılan gün"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "tam_tatil_gunu",
+   "formul": "topla(tatil_gunleri; \"tam_tatil\")"
+  },
+  {
+   "ad": "yarim_gun_sayisi",
+   "formul": "topla(tatil_gunleri; \"yarim_gun\")"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "isGunu",
+   "formul": "takvim_gunu - hafta_sonu_gunu - tam_tatil_gunu - yarim_gun_sayisi * 0,5",
+   "etiket": "İş günü"
+  },
+  {
+   "ad": "takvim",
+   "formul": "takvim_gunu",
+   "etiket": "Takvim günü"
+  },
+  {
+   "ad": "haftaSonu",
+   "formul": "hafta_sonu_gunu"
+  },
+  {
+   "ad": "tatil",
+   "formul": "tam_tatil_gunu",
+   "etiket": "Düşülen tam gün tatil"
+  },
+  {
+   "ad": "yarim",
+   "formul": "yarim_gun_sayisi",
+   "etiket": "Yarım sayılan gün"
+  },
+  {
+   "ad": "tatilGunleri",
+   "formul": "tatil_gunleri",
+   "etiket": "Tatil satırları (görünümdeki tatil listesi bundan)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: Mayıs 2026",
+   "girdi": {
+    "bas": "2026-05-01",
+    "bit": "2026-05-31",
+    "cumartesi": 0,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 15.5,
+    "takvim": 31,
+    "haftaSonu": 10,
+    "tatil": 5,
+    "yarim": 1
+   }
+  },
+  {
+   "ad": "Mayıs 2026, Cumartesi iş günü",
+   "girdi": {
+    "bas": "2026-05-01",
+    "bit": "2026-05-31",
+    "cumartesi": 1,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 19.5
+   }
+  },
+  {
+   "ad": "2026 yılı",
+   "girdi": {
+    "bas": "2026-01-01",
+    "bit": "2026-12-31",
+    "cumartesi": 0,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 249.5
+   }
+  },
+  {
+   "ad": "2026 yılı, Cumartesi iş günü",
+   "girdi": {
+    "bas": "2026-01-01",
+    "bit": "2026-12-31",
+    "cumartesi": 1,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 299.5
+   }
+  },
+  {
+   "ad": "Arife tam gün",
+   "girdi": {
+    "bas": "2026-05-01",
+    "bit": "2026-05-31",
+    "cumartesi": 0,
+    "tatil_dus": 1,
+    "arife_yarim": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 16
+   }
+  },
+  {
+   "ad": "Tatiller düşülmeden",
+   "girdi": {
+    "bas": "2026-05-01",
+    "bit": "2026-05-31",
+    "cumartesi": 0,
+    "tatil_dus": 0,
+    "arife_yarim": 1,
+    "tatiller": []
+   },
+   "beklenen": {
+    "isGunu": 21
+   }
+  },
+  {
+   "ad": "Tek gün Pazar",
+   "girdi": {
+    "bas": "2026-11-22",
+    "bit": "2026-11-22",
+    "cumartesi": 1,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 0
+   }
+  },
+  {
+   "ad": "Bayram tanımsız yıl (2029)",
+   "girdi": {
+    "bas": "2029-01-01",
+    "bit": "2029-01-31",
+    "cumartesi": 0,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2029-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2029-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2029-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2029-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2029-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2029-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2029-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2029-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "isGunu": 22
+   }
+  },
+  {
+   "ad": "Hata: tarih sırası",
+   "girdi": {
+    "bas": "2026-02-01",
+    "bit": "2026-01-01",
+    "cumartesi": 0,
+    "tatil_dus": 1,
+    "arife_yarim": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "hata": "Bitiş tarihi başlangıç tarihinden önce olamaz."
+  },
+  {
+   "ad": "Hata: 20 yıldan uzun",
+   "girdi": {
+    "bas": "2000-01-01",
+    "bit": "2030-01-01",
+    "cumartesi": 0,
+    "tatil_dus": 0,
+    "arife_yarim": 1,
+    "tatiller": []
+   },
+   "hata": "Tarih aralığı en fazla 20 yıl olabilir."
+  }
+ ]
+}

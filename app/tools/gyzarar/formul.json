@@ -1,0 +1,441 @@
+{
+    "bicim": 1,
+    "aciklama": "Geçmiş yıl zararlarının mahsubu (KVK md. 9/1-a, GVK md. 88) = App\\Tools\\Gyzarar\\Calculator::hesapla. Y yılı zararının son mahsup yılı Y + 5; mahsup en eski yıldan başlar ve cari dönem kazancıyla sınırlıdır; son mahsup yılı cari yıl olan zararın kalanı bu yıl sonunda süresi dolar. Tutarlar kuruşa yuvarlanmadan toplanır. Zarar satırları kodda sayıya çevrilir; satır denetimleri (yıl, mükerrer yıl, tutarlar — mesajları satır numarası ve yılı içerir) kodda, bu formülün doğrulamalarından sonra yapılır.",
+    "girdiler": [
+        {
+            "ad": "cari_yil",
+            "tur": "sayi",
+            "etiket": "Cari hesap dönemi (yıl)"
+        },
+        {
+            "ad": "kazanc",
+            "tur": "sayi",
+            "etiket": "Zarar mahsubundan önceki kazanç (TL)"
+        },
+        {
+            "ad": "cari_zarar",
+            "tur": "sayi",
+            "etiket": "Cari dönem zararı (TL)"
+        },
+        {
+            "ad": "zararlar",
+            "tur": "liste",
+            "etiket": "Geçmiş yıl zararları",
+            "kaynak": "kod",
+            "aciklama": "Formdaki zarar satırları (boş satırlar atlanır) kodda sayıya çevrilir; yil, zarar, önceki yıllarda mahsup edilen (kullanilan).",
+            "sutunlar": [
+                {
+                    "ad": "yil",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "zarar",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "kullanilan",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "cari_yil >= 2000 ve cari_yil <= 2100",
+            "mesaj": "Cari hesap dönemini 2000 ile 2100 arasında bir yıl olarak girin.",
+            "alan": "cari_yil"
+        },
+        {
+            "kosul": "kazanc >= 0 ve kazanc <= 10000000000000 ve cari_zarar >= 0 ve cari_zarar <= 10000000000000",
+            "mesaj": "Cari dönem sonucunu 0 veya pozitif bir tutar olarak girin (en fazla 10.000.000.000.000 TL).",
+            "alan": "sonuc"
+        },
+        {
+            "kosul": "satır_sayısı(zararlar) <= 15",
+            "mesaj": "En fazla 15 zarar yılı girilebilir."
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "sure",
+            "formul": "aşağı(param.gecmis_yil_zarari_suresi)",
+            "aciklama": "Zararın nakledilebileceği yıl sayısı (KVK md. 9/1-a, GVK md. 88) — Yıllık Parametreler → gecmis_yil_zarari_suresi"
+        },
+        {
+            "ad": "sirali",
+            "formul": "sırala(zararlar; \"yil\")",
+            "aciklama": "Mahsup en eski yıldan başlar"
+        },
+        {
+            "ad": "satirlar",
+            "aciklama": "Zarar yılı satırları",
+            "plan": {
+                "satir": "satır_sayısı(sirali)",
+                "adimlar": [
+                    {
+                        "ad": "yil",
+                        "formul": "hücre(sirali; satır(); \"yil\")"
+                    },
+                    {
+                        "ad": "zarar",
+                        "formul": "hücre(sirali; satır(); \"zarar\")"
+                    },
+                    {
+                        "ad": "kullanilan",
+                        "formul": "hücre(sirali; satır(); \"kullanilan\")",
+                        "aciklama": "Önceki yıllarda mahsup edilen"
+                    },
+                    {
+                        "ad": "son_yil",
+                        "formul": "yil + sure",
+                        "aciklama": "Son mahsup yılı"
+                    },
+                    {
+                        "ad": "acik",
+                        "formul": "zarar - kullanilan",
+                        "aciklama": "Mahsup edilmemiş kısım"
+                    },
+                    {
+                        "ad": "suresi_doldu",
+                        "formul": "son_yil < cari_yil"
+                    },
+                    {
+                        "ad": "kazanc_once",
+                        "formul": "önceki(kazanc_sonra; kazanc)",
+                        "aciklama": "Bu satırdan önce kalan kazanç"
+                    },
+                    {
+                        "ad": "mahsup",
+                        "formul": "eğer(suresi_doldu; 0; min(acik; kazanc_once))",
+                        "aciklama": "Bu yıl mahsup edilen"
+                    },
+                    {
+                        "ad": "kazanc_sonra",
+                        "formul": "kazanc_once - mahsup"
+                    },
+                    {
+                        "ad": "kalan",
+                        "formul": "acik - mahsup"
+                    },
+                    {
+                        "ad": "onceden_dolan",
+                        "formul": "eğer(suresi_doldu; acik; 0)",
+                        "aciklama": "Beş yıllık süre önceki yıllarda doldu"
+                    },
+                    {
+                        "ad": "bu_yil_dolan",
+                        "formul": "eğer(değil suresi_doldu ve son_yil = cari_yil; kalan; 0)",
+                        "aciklama": "Son mahsup yılı bu yıl: kalan devretmez"
+                    },
+                    {
+                        "ad": "devreden",
+                        "formul": "eğer(değil suresi_doldu ve son_yil <> cari_yil; kalan; 0)",
+                        "aciklama": "Sonraki yıllara devreden"
+                    },
+                    {
+                        "ad": "dolan",
+                        "formul": "onceden_dolan + bu_yil_dolan",
+                        "aciklama": "Süresi dolan (satır)"
+                    },
+                    {
+                        "ad": "durum",
+                        "formul": "eğer(suresi_doldu; \"suresi_doldu\"; eğer(son_yil = cari_yil; \"son_yil\"; \"devam\"))"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "mahsup_toplam",
+            "formul": "topla(satirlar; \"mahsup\")"
+        },
+        {
+            "ad": "cari_zarar_devreden",
+            "formul": "eğer(cari_zarar > 0; cari_zarar; 0)",
+            "aciklama": "Cari dönem zararı 5 yıl devreder"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "mahsup",
+            "formul": "mahsup_toplam",
+            "etiket": "Mahsup edilen zarar"
+        },
+        {
+            "ad": "matrah",
+            "formul": "kazanc - mahsup_toplam",
+            "etiket": "Mahsup sonrası matrah"
+        },
+        {
+            "ad": "dolan",
+            "formul": "topla(satirlar; \"onceden_dolan\")",
+            "etiket": "Süresi önceden dolan"
+        },
+        {
+            "ad": "buYilDolan",
+            "formul": "topla(satirlar; \"bu_yil_dolan\")",
+            "etiket": "Bu yıl sonunda süresi dolan"
+        },
+        {
+            "ad": "devreden",
+            "formul": "topla(satirlar; \"devreden\") + cari_zarar_devreden",
+            "etiket": "Sonraki yıllara devreden"
+        },
+        {
+            "ad": "toplamZarar",
+            "formul": "topla(satirlar; \"zarar\") + cari_zarar_devreden",
+            "etiket": "Toplam zarar"
+        },
+        {
+            "ad": "satirlar",
+            "formul": "satirlar",
+            "etiket": "Zarar yılı satırları (görünüm tablosu)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "İçerik örneği (2026, kazanç 3.000.000)",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": 3000000.0,
+                "cari_zarar": 0.0,
+                "zararlar": [
+                    {
+                        "yil": 2025.0,
+                        "zarar": 1000000.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2021.0,
+                        "zarar": 1200000.0,
+                        "kullanilan": 400000.0
+                    },
+                    {
+                        "yil": 2020.0,
+                        "zarar": 500000.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2023.0,
+                        "zarar": 1500000.0,
+                        "kullanilan": 0.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "mahsup": 3000000.0,
+                "matrah": 0.0,
+                "dolan": 500000.0,
+                "buYilDolan": 0.0,
+                "devreden": 300000.0,
+                "toplamZarar": 4200000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Kazanç az, son mahsup yılı bu yıl",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": 300000.0,
+                "cari_zarar": 0.0,
+                "zararlar": [
+                    {
+                        "yil": 2021.0,
+                        "zarar": 1000000.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2024.0,
+                        "zarar": 200000.0,
+                        "kullanilan": 0.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "mahsup": 300000.0,
+                "matrah": 0.0,
+                "buYilDolan": 700000.0,
+                "devreden": 200000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Cari dönem zararı devreder",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": 0.0,
+                "cari_zarar": 250000.0,
+                "zararlar": [
+                    {
+                        "yil": 2024.0,
+                        "zarar": 100000.0,
+                        "kullanilan": 0.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "mahsup": 0.0,
+                "devreden": 350000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Kazanç fazla, tüm zararlar biter",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": 5000000.0,
+                "cari_zarar": 0.0,
+                "zararlar": [
+                    {
+                        "yil": 2022.0,
+                        "zarar": 1000000.0,
+                        "kullanilan": 250000.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "mahsup": 750000.0,
+                "matrah": 4250000.0,
+                "devreden": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Mahsup sıfır",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": 0.0,
+                "cari_zarar": 0.0,
+                "zararlar": [
+                    {
+                        "yil": 2024.0,
+                        "zarar": 100.0,
+                        "kullanilan": 0.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "mahsup": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Hata: cari yıl",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 1999.0,
+                "kazanc": 10.0,
+                "cari_zarar": 0.0,
+                "zararlar": []
+            },
+            "hata": "Cari hesap dönemini 2000 ile 2100 arasında bir yıl olarak girin."
+        },
+        {
+            "ad": "Hata: negatif sonuç",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": -1.0,
+                "cari_zarar": 0.0,
+                "zararlar": []
+            },
+            "hata": "Cari dönem sonucunu 0 veya pozitif bir tutar olarak girin (en fazla 10.000.000.000.000 TL)."
+        },
+        {
+            "ad": "Hata: 16 zarar yılı",
+            "param": {"gecmis_yil_zarari_suresi": 5},
+            "girdi": {
+                "cari_yil": 2026.0,
+                "kazanc": 10.0,
+                "cari_zarar": 0.0,
+                "zararlar": [
+                    {
+                        "yil": 2000.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2001.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2002.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2003.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2004.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2005.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2006.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2007.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2008.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2009.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2010.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2011.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2012.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2013.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2014.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    },
+                    {
+                        "yil": 2015.0,
+                        "zarar": 10.0,
+                        "kullanilan": 0.0
+                    }
+                ]
+            },
+            "hata": "En fazla 15 zarar yılı girilebilir."
+        }
+    ]
+}

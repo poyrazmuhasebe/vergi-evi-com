@@ -1,0 +1,58 @@
+{
+  "bicim": 1,
+  "aciklama": "Kâr marjı (satışa göre) ve kâr oranı / markup (maliyete göre). KDV dahil girilen tutarlardan önce KDV ayrıştırılır (tutar / (1 + oran / 100)); kâr KDV hariç tutarlarla hesaplanır. Yuvarlama yok (yalnız gösterimde). KDV oranı: %0, %1, %10 ya da genel oran (param.kdv_genel; tam sayı ve 1–99 değilse 20).",
+  "girdiler": [
+    {"ad": "mod", "tur": "secim", "etiket": "Hesaplama türü", "secenekler": ["fiyat", "marj", "markup", "maliyet"]},
+    {"ad": "maliyet", "tur": "sayi", "etiket": "Maliyet (TL; 'maliyet' modunda kullanılmaz)"},
+    {"ad": "satis", "tur": "sayi", "etiket": "Satış fiyatı (TL; 'fiyat' ve 'maliyet' modlarında)"},
+    {"ad": "yuzde", "tur": "sayi", "etiket": "Kâr marjı ya da markup (%)"},
+    {"ad": "kdv", "tur": "secim", "etiket": "Tutarlar KDV", "secenekler": ["haric", "dahil"]},
+    {"ad": "oran", "tur": "sayi", "etiket": "KDV oranı (%)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "mod = \"fiyat\" veya mod = \"marj\" veya mod = \"markup\" veya mod = \"maliyet\"", "mesaj": "Hesaplama türünü seçin."},
+    {"kosul": "oran = 0 veya oran = 1 veya oran = 10 veya oran = eğer(param.kdv_genel >= 1 ve param.kdv_genel < 100 ve aşağı(param.kdv_genel) = param.kdv_genel; param.kdv_genel; 20)", "mesaj": "KDV oranı %0, %1, %10 veya %20 olmalıdır."},
+    {"kosul": "mod = \"maliyet\" veya (maliyet > 0 ve maliyet <= 10000000000000)", "mesaj": "Maliyeti girin (0'dan büyük olmalı)."},
+    {"kosul": "değil (mod = \"fiyat\" veya mod = \"maliyet\") veya (satis > 0 ve satis <= 10000000000000)", "mesaj": "Satış fiyatını girin (0'dan büyük olmalı)."},
+    {"kosul": "mod <> \"markup\" veya yuzde >= 0", "mesaj": "Kâr oranını (markup) girin; 0 veya daha büyük olmalı."},
+    {"kosul": "mod = \"fiyat\" veya mod = \"markup\" veya yuzde >= 0", "mesaj": "Kâr marjını girin; 0 veya daha büyük olmalı."},
+    {"kosul": "mod <> \"markup\" veya yuzde <= 100000", "mesaj": "Kâr oranı (markup) en fazla %100.000 olabilir."},
+    {"kosul": "mod = \"fiyat\" veya mod = \"markup\" veya yuzde < 100", "mesaj": "Kâr marjı %100'ün altında olmalıdır; satış fiyatının tamamı kâr olamaz."}
+  ],
+  "adimlar": [
+    {"ad": "kdv_carpani", "formul": "1 + oran / 100", "aciklama": "KDV çarpanı"},
+    {"ad": "girilen_maliyet", "formul": "eğer(mod = \"maliyet\"; 0; eğer(kdv = \"dahil\"; maliyet / kdv_carpani; maliyet))", "aciklama": "KDV hariç maliyet (girildiyse)"},
+    {"ad": "girilen_satis", "formul": "eğer(mod = \"fiyat\" veya mod = \"maliyet\"; eğer(kdv = \"dahil\"; satis / kdv_carpani; satis); 0)", "aciklama": "KDV hariç satış (girildiyse)"},
+    {"ad": "satis_kdv_haric", "formul": "eğer(mod = \"marj\"; girilen_maliyet / (1 - yuzde / 100); eğer(mod = \"markup\"; girilen_maliyet * (1 + yuzde / 100); girilen_satis))", "aciklama": "Satış (marjdan: maliyet / (1 − marj); markuptan: maliyet × (1 + markup))"},
+    {"ad": "maliyet_kdv_haric", "formul": "eğer(mod = \"maliyet\"; satis_kdv_haric * (1 - yuzde / 100); girilen_maliyet)", "aciklama": "Maliyet (marjdan azami maliyet: satış × (1 − marj))"},
+    {"ad": "kar", "formul": "satis_kdv_haric - maliyet_kdv_haric", "aciklama": "Kâr (KDV hariç)"}
+  ],
+  "ciktilar": [
+    {"ad": "maliyet", "formul": "maliyet_kdv_haric", "etiket": "Maliyet (KDV hariç)"},
+    {"ad": "satis", "formul": "satis_kdv_haric", "etiket": "Satış fiyatı (KDV hariç)"},
+    {"ad": "kar", "etiket": "Kâr"},
+    {"ad": "marj", "formul": "eğer(satis_kdv_haric > 0; kar / satis_kdv_haric * 100; 0)", "etiket": "Kâr marjı % (satış 0 ise tanımsız)"},
+    {"ad": "marjVar", "formul": "eğer(satis_kdv_haric > 0; 1; 0)", "etiket": "Marj tanımlı mı (1/0)"},
+    {"ad": "markup", "formul": "eğer(maliyet_kdv_haric > 0; kar / maliyet_kdv_haric * 100; 0)", "etiket": "Kâr oranı (markup) % (maliyet 0 ise tanımsız)"},
+    {"ad": "markupVar", "formul": "eğer(maliyet_kdv_haric > 0; 1; 0)", "etiket": "Markup tanımlı mı (1/0)"},
+    {"ad": "maliyetKdvli", "formul": "maliyet_kdv_haric * kdv_carpani", "etiket": "Maliyet (KDV dahil)"},
+    {"ad": "satisKdvli", "formul": "satis_kdv_haric * kdv_carpani", "etiket": "Satış fiyatı (KDV dahil)"},
+    {"ad": "satisKdv", "formul": "satis_kdv_haric * kdv_carpani - satis_kdv_haric", "etiket": "Satıştaki KDV"}
+  ],
+  "testler": [
+    {"ad": "Maliyet 800 + satış 1.000, %20 (içerik örneği)", "girdi": {"mod": "fiyat", "maliyet": 800, "satis": 1000, "yuzde": 0, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"kar": 200, "marj": 20, "markup": 25, "satisKdvli": 1200, "satisKdv": 200}, "tolerans": 0.005},
+    {"ad": "Marj %30 → satış 1.142,86", "girdi": {"mod": "marj", "maliyet": 800, "satis": 0, "yuzde": 30, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"satis": 1142.86}, "tolerans": 0.005},
+    {"ad": "Markup %30 → satış 1.040, marj %23,08", "girdi": {"mod": "markup", "maliyet": 800, "satis": 0, "yuzde": 30, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"satis": 1040, "marj": 23.08}, "tolerans": 0.005},
+    {"ad": "KDV dahil 960 / 1.200", "girdi": {"mod": "fiyat", "maliyet": 960, "satis": 1200, "yuzde": 0, "kdv": "dahil", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"maliyet": 800, "satis": 1000, "marj": 20, "markup": 25, "satisKdvli": 1200}, "tolerans": 0.005},
+    {"ad": "Satış 1.000 + marj %20 → azami maliyet 800", "girdi": {"mod": "maliyet", "maliyet": 0, "satis": 1000, "yuzde": 20, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"maliyet": 800}, "tolerans": 0.005},
+    {"ad": "Zararlı satış", "girdi": {"mod": "fiyat", "maliyet": 1000, "satis": 800, "yuzde": 0, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"kar": -200, "marj": -25, "markup": -20}, "tolerans": 0.005},
+    {"ad": "%0 marj", "girdi": {"mod": "marj", "maliyet": 500, "satis": 0, "yuzde": 0, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"satis": 500}, "tolerans": 0.005},
+    {"ad": "%100 markup = %50 marj", "girdi": {"mod": "markup", "maliyet": 500, "satis": 0, "yuzde": 100, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "beklenen": {"marj": 50}, "tolerans": 0.005},
+    {"ad": "Marj %100 hatası", "girdi": {"mod": "marj", "maliyet": 800, "satis": 0, "yuzde": 100, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "hata": "Kâr marjı %100'ün altında olmalıdır; satış fiyatının tamamı kâr olamaz."},
+    {"ad": "Maliyet yok", "girdi": {"mod": "fiyat", "maliyet": 0, "satis": 1000, "yuzde": 0, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "hata": "Maliyeti girin (0'dan büyük olmalı)."},
+    {"ad": "KDV oranı 18", "girdi": {"mod": "fiyat", "maliyet": 1, "satis": 2, "yuzde": 0, "kdv": "haric", "oran": 18}, "param": {"kdv_genel": 20}, "hata": "KDV oranı %0, %1, %10 veya %20 olmalıdır."},
+    {"ad": "Geçersiz mod", "girdi": {"mod": "xx", "maliyet": 800, "satis": 1000, "yuzde": 0, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "hata": "Hesaplama türünü seçin."},
+    {"ad": "Markup sınırı", "girdi": {"mod": "markup", "maliyet": 800, "satis": 0, "yuzde": 100001, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "hata": "Kâr oranı (markup) en fazla %100.000 olabilir."},
+    {"ad": "Eksi markup", "girdi": {"mod": "markup", "maliyet": 800, "satis": 0, "yuzde": -1, "kdv": "haric", "oran": 20}, "param": {"kdv_genel": 20}, "hata": "Kâr oranını (markup) girin; 0 veya daha büyük olmalı."}
+  ]
+}

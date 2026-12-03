@@ -1,0 +1,872 @@
+{
+  "bicim": 1,
+  "aciklama": "Defter tutma usulü ve sınıf tespiti (VUK md. 176–181). İş hacmi oranı = hacim / o yılın haddi (alım satımda alış ve satış oranlarının büyüğü; hizmette hasılat; karmada 5 × hasılat + satış). Eşitlik aşmaz. İşletme hesabındaki gerçek kişi: oran > 1,20 ya da iki yıl üst üste > 1 → izleyen yıldan bilanço (zorunlu, md. 180). Bilanço esasındaki gerçek kişi: oran < 0,80 ya da üç yıl üst üste < 1 → işletme hesabına geçebilir (ihtiyari, md. 179). Ticaret şirketi ve kurumlar her durumda bilanço. Hadleri aracın kodu Yıllık Parametreler → defterusulu_hadleri'nden verir. Boş tutar 0, sayı olmayan tutar −1.",
+  "girdiler": [
+    {
+      "ad": "tur",
+      "tur": "secim",
+      "etiket": "Mükellef türü",
+      "secenekler": [
+        "gercek",
+        "sirket",
+        "serbest",
+        "basit"
+      ]
+    },
+    {
+      "ad": "sinif",
+      "tur": "secim",
+      "etiket": "Mevcut defter",
+      "secenekler": [
+        "isletme",
+        "bilanco"
+      ]
+    },
+    {
+      "ad": "faaliyet",
+      "tur": "secim",
+      "etiket": "Faaliyet",
+      "secenekler": [
+        "alimsatim",
+        "hizmet",
+        "karma"
+      ]
+    },
+    {
+      "ad": "yil",
+      "tur": "sayi",
+      "etiket": "Hesap yılı (iş hacminin ait olduğu yıl)"
+    },
+    {
+      "ad": "girildi_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı tutarı girildi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: o yılın alış, satış ya da hasılat alanlarından biri doluysa 1."
+    },
+    {
+      "ad": "alis_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı alış tutarı (KDV hariç, TL)"
+    },
+    {
+      "ad": "satis_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı satış tutarı (KDV hariç, TL)"
+    },
+    {
+      "ad": "hasilat_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı gayrisafi iş hasılatı (KDV hariç, TL)"
+    },
+    {
+      "ad": "had_alis_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı alış haddi (177/1)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_satis_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı satış haddi (177/1)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_hasilat_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı hasılat haddi (177/2)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_karma_0",
+      "tur": "sayi",
+      "etiket": "Hesap yılı karma had (177/3)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "girildi_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl tutarı girildi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: o yılın alış, satış ya da hasılat alanlarından biri doluysa 1."
+    },
+    {
+      "ad": "alis_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl alış tutarı (KDV hariç, TL)"
+    },
+    {
+      "ad": "satis_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl satış tutarı (KDV hariç, TL)"
+    },
+    {
+      "ad": "hasilat_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl gayrisafi iş hasılatı (KDV hariç, TL)"
+    },
+    {
+      "ad": "had_alis_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl alış haddi (177/1)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_satis_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl satış haddi (177/1)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_hasilat_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl hasılat haddi (177/2)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_karma_1",
+      "tur": "sayi",
+      "etiket": "Önceki yıl karma had (177/3)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "girildi_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl tutarı girildi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: o yılın alış, satış ya da hasılat alanlarından biri doluysa 1."
+    },
+    {
+      "ad": "alis_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl alış tutarı (KDV hariç, TL)"
+    },
+    {
+      "ad": "satis_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl satış tutarı (KDV hariç, TL)"
+    },
+    {
+      "ad": "hasilat_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl gayrisafi iş hasılatı (KDV hariç, TL)"
+    },
+    {
+      "ad": "had_alis_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl alış haddi (177/1)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_satis_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl satış haddi (177/1)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_hasilat_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl hasılat haddi (177/2)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    },
+    {
+      "ad": "had_karma_2",
+      "tur": "sayi",
+      "etiket": "Iki önceki yıl karma had (177/3)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → defterusulu_hadleri; aracın kodu o yılın haddini verir, yıl tabloda yoksa 0."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_0 = 1",
+      "mesaj": "Hesap yılının iş hacmini (alış, satış ya da hasılat) girin.",
+      "alan": "alis_0"
+    },
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_0 = 0 veya (alis_0 >= 0 ve satis_0 >= 0 ve hasilat_0 >= 0 ve max(alis_0; satis_0; hasilat_0) <= 10000000000000)",
+      "mesaj": "Hesap yılı tutarları 0 veya daha büyük olmalıdır.",
+      "alan": "alis_0"
+    },
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_1 = 0 veya (alis_1 >= 0 ve satis_1 >= 0 ve hasilat_1 >= 0 ve max(alis_1; satis_1; hasilat_1) <= 10000000000000)",
+      "mesaj": "Önceki yıl tutarları 0 veya daha büyük olmalıdır.",
+      "alan": "alis_1"
+    },
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_2 = 0 veya (alis_2 >= 0 ve satis_2 >= 0 ve hasilat_2 >= 0 ve max(alis_2; satis_2; hasilat_2) <= 10000000000000)",
+      "mesaj": "İki önceki yıl tutarları 0 veya daha büyük olmalıdır.",
+      "alan": "alis_2"
+    },
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_0 = 0 veya had_alis_0 > 0",
+      "mesaj": "Seçilen yılın hadleri tabloda yok (henüz yayımlanmamış olabilir).",
+      "alan": "yil"
+    },
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_1 = 0 veya had_alis_1 > 0",
+      "mesaj": "Önceki yılın hadleri tabloda yok; o yılın tutarlarını boş bırakın.",
+      "alan": "alis_1"
+    },
+    {
+      "kosul": "tur <> \"gercek\" veya girildi_2 = 0 veya had_alis_2 > 0",
+      "mesaj": "İki önceki yılın hadleri tabloda yok; o yılın tutarlarını boş bırakın.",
+      "alan": "alis_2"
+    }
+  ],
+  "islevler": [
+    {
+      "ad": "hacim_orani",
+      "parametreler": [
+        "alis",
+        "satis",
+        "hasilat",
+        "h_alis",
+        "h_satis",
+        "h_hasilat",
+        "h_karma"
+      ],
+      "aciklama": "İş hacminin hadde oranı (VUK 177): alım satımda alış ve satış oranlarının büyüğü, hizmette hasılat oranı, karmada (5 × hasılat + satış) / karma had",
+      "adimlar": [
+        {
+          "ad": "karma_katsayisi",
+          "formul": "5",
+          "aciklama": "Karma faaliyette iş hasılatının katsayısı (VUK 177/3)"
+        }
+      ],
+      "sonuc": "eğer(faaliyet = \"alimsatim\"; max(alis / h_alis; satis / h_satis); eğer(faaliyet = \"hizmet\"; hasilat / h_hasilat; (karma_katsayisi * hasilat + satis) / h_karma))"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "zorunlu_gecis_siniri",
+      "formul": "1,2",
+      "aciklama": "Hadleri %20'yi aşan oranda geçme: izleyen yıl bilanço (VUK 180/1)"
+    },
+    {
+      "ad": "ihtiyari_gecis_siniri",
+      "formul": "0,8",
+      "aciklama": "Hadlerin %20'sinden fazla altında kalma: işletme hesabına geçilebilir (VUK 179/1)"
+    },
+    {
+      "ad": "gercek_kisi",
+      "formul": "tur = \"gercek\"",
+      "aciklama": "Sınıf geçişi yalnız gerçek kişi tüccar ve adi ortaklıkta"
+    },
+    {
+      "ad": "oran_0",
+      "formul": "eğer(gercek_kisi ve girildi_0 = 1; hacim_orani(alis_0; satis_0; hasilat_0; had_alis_0; had_satis_0; had_hasilat_0; had_karma_0); 0)",
+      "aciklama": "Hesap yılı iş hacmi / had (girilmediyse 0)"
+    },
+    {
+      "ad": "oran_1",
+      "formul": "eğer(gercek_kisi ve girildi_1 = 1; hacim_orani(alis_1; satis_1; hasilat_1; had_alis_1; had_satis_1; had_hasilat_1; had_karma_1); 0)",
+      "aciklama": "Önceki yıl iş hacmi / had (girilmediyse 0)"
+    },
+    {
+      "ad": "oran_2",
+      "formul": "eğer(gercek_kisi ve girildi_2 = 1; hacim_orani(alis_2; satis_2; hasilat_2; had_alis_2; had_satis_2; had_hasilat_2; had_karma_2); 0)",
+      "aciklama": "Iki önceki yıl iş hacmi / had (girilmediyse 0)"
+    },
+    {
+      "ad": "iki_yil",
+      "formul": "girildi_1 = 1",
+      "aciklama": "Önceki yıl tutarı girildi"
+    },
+    {
+      "ad": "uc_yil",
+      "formul": "iki_yil ve girildi_2 = 1",
+      "aciklama": "Önceki iki yılın tutarı girildi"
+    },
+    {
+      "ad": "isletmeden_karar",
+      "formul": "eğer(oran_0 > zorunlu_gecis_siniri; 2; eğer(oran_0 > 1 ve iki_yil ve oran_1 > 1; 3; 4))",
+      "aciklama": "İşletme hesabındaki tüccar (VUK 180): 2 tek yılda %20 üzeri aşım, 3 iki yıl üst üste aşım, 4 devam"
+    },
+    {
+      "ad": "bilancodan_karar",
+      "formul": "eğer(oran_0 < ihtiyari_gecis_siniri; 7; eğer(oran_0 < 1 ve uc_yil ve oran_1 < 1 ve oran_2 < 1; 8; 9))",
+      "aciklama": "Bilanço esasındaki tüccar (VUK 179): 7 tek yılda %20'den fazla düşüş, 8 üç yıl had altı, 9 devam"
+    },
+    {
+      "ad": "karar",
+      "formul": "eğer(tur = \"sirket\"; 1; eğer(tur = \"serbest\"; 5; eğer(tur = \"basit\"; 6; eğer(sinif = \"isletme\"; isletmeden_karar; bilancodan_karar))))",
+      "aciklama": "Karar kodu: 1 şirket/kurum bilanço, 5 serbest meslek, 6 basit usul/muaf, 2–4 işletme hesabındaki, 7–9 bilanço esasındaki gerçek kişi"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "karar",
+      "etiket": "Karar kodu"
+    },
+    {
+      "ad": "oran0",
+      "formul": "oran_0",
+      "etiket": "Hesap yılı iş hacmi / had"
+    },
+    {
+      "ad": "oran1",
+      "formul": "oran_1",
+      "etiket": "Önceki yıl iş hacmi / had"
+    },
+    {
+      "ad": "oran2",
+      "formul": "oran_2",
+      "etiket": "İki önceki yıl iş hacmi / had"
+    },
+    {
+      "ad": "uygulamaYili",
+      "formul": "yil + 1",
+      "etiket": "Kararın uygulanacağı yıl"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Örnek 1: %20 üzeri tek yıl aşım (alım satım)",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 2400000.0,
+        "satis_0": 4300000.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 2.0,
+        "oran0": 1.2285714285714286,
+        "oran1": 0.0,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 2: iki yıl üst üste aşım (hizmet)",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "hizmet",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 0.0,
+        "satis_0": 0.0,
+        "hasilat_0": 1300000.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 1.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 1100000.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 3.0,
+        "oran0": 1.0833333333333333,
+        "oran1": 1.1111111111111112,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 2b: yalnız hesap yılı aşıldı",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "hizmet",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 0.0,
+        "satis_0": 0.0,
+        "hasilat_0": 1300000.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 1.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 900000.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 4.0,
+        "oran0": 1.0833333333333333,
+        "oran1": 0.9090909090909091,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 3: karma, önceki yıl da aşım",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "karma",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 0.0,
+        "satis_0": 1500000.0,
+        "hasilat_0": 250000.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 1.0,
+        "alis_1": 0.0,
+        "satis_1": 1500000.0,
+        "hasilat_1": 150000.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 3.0,
+        "oran0": 1.1,
+        "oran1": 1.125,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 4: sınırda eşitlik aşmaz",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 2500000.0,
+        "satis_0": 3500000.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 4.0,
+        "oran0": 1.0,
+        "oran1": 0.0,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 5: bilanço → işletme (ihtiyari)",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "bilanco",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 1800000.0,
+        "satis_0": 2700000.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 7.0,
+        "oran0": 0.7714285714285715,
+        "oran1": 0.0,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 5b: üç yıl had altı",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "bilanco",
+        "faaliyet": "hizmet",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 0.0,
+        "satis_0": 0.0,
+        "hasilat_0": 1100000.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 1.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 900000.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 1.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 600000.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 8.0,
+        "oran0": 0.9166666666666666,
+        "oran1": 0.9090909090909091,
+        "oran2": 0.8695652173913043,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 5c: bilanço devam",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "bilanco",
+        "faaliyet": "hizmet",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 0.0,
+        "satis_0": 0.0,
+        "hasilat_0": 1100000.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 9.0,
+        "oran0": 0.9166666666666666,
+        "oran1": 0.0,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Örnek 6: şirket her durumda bilanço",
+      "girdi": {
+        "tur": "sirket",
+        "sinif": "bilanco",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 0.0,
+        "alis_0": 0.0,
+        "satis_0": 0.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 1.0,
+        "oran0": 0.0,
+        "oran1": 0.0,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Serbest meslek kapsam dışı",
+      "girdi": {
+        "tur": "serbest",
+        "sinif": "isletme",
+        "faaliyet": "hizmet",
+        "yil": 2026.0,
+        "girildi_0": 0.0,
+        "alis_0": 0.0,
+        "satis_0": 0.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "beklenen": {
+        "karar": 5.0,
+        "oran0": 0.0,
+        "oran1": 0.0,
+        "oran2": 0.0,
+        "uygulamaYili": 2027.0
+      }
+    },
+    {
+      "ad": "Hata: hesap yılı tutarı yok",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 0.0,
+        "alis_0": 2400000.0,
+        "satis_0": 4300000.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "hata": "Hesap yılının iş hacmini (alış, satış ya da hasılat) girin."
+    },
+    {
+      "ad": "Hata: negatif satış",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 2400000.0,
+        "satis_0": -1.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "hata": "Hesap yılı tutarları 0 veya daha büyük olmalıdır."
+    },
+    {
+      "ad": "Hata: 2027 hadleri yok",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "alimsatim",
+        "yil": 2027.0,
+        "girildi_0": 1.0,
+        "alis_0": 2400000.0,
+        "satis_0": 4300000.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 0.0,
+        "had_satis_0": 0.0,
+        "had_hasilat_0": 0.0,
+        "had_karma_0": 0.0,
+        "girildi_1": 0.0,
+        "alis_1": 0.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 2000000.0,
+        "had_satis_1": 2800000.0,
+        "had_hasilat_1": 990000.0,
+        "had_karma_1": 2000000.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "hata": "Seçilen yılın hadleri tabloda yok (henüz yayımlanmamış olabilir)."
+    },
+    {
+      "ad": "Hata: önceki yıl hadleri yok",
+      "girdi": {
+        "tur": "gercek",
+        "sinif": "isletme",
+        "faaliyet": "alimsatim",
+        "yil": 2026.0,
+        "girildi_0": 1.0,
+        "alis_0": 2400000.0,
+        "satis_0": 4300000.0,
+        "hasilat_0": 0.0,
+        "had_alis_0": 2500000.0,
+        "had_satis_0": 3500000.0,
+        "had_hasilat_0": 1200000.0,
+        "had_karma_0": 2500000.0,
+        "girildi_1": 1.0,
+        "alis_1": 5.0,
+        "satis_1": 0.0,
+        "hasilat_1": 0.0,
+        "had_alis_1": 0.0,
+        "had_satis_1": 0.0,
+        "had_hasilat_1": 0.0,
+        "had_karma_1": 0.0,
+        "girildi_2": 0.0,
+        "alis_2": 0.0,
+        "satis_2": 0.0,
+        "hasilat_2": 0.0,
+        "had_alis_2": 1400000.0,
+        "had_satis_2": 2000000.0,
+        "had_hasilat_2": 690000.0,
+        "had_karma_2": 1400000.0
+      },
+      "hata": "Önceki yılın hadleri tabloda yok; o yılın tutarlarını boş bırakın."
+    }
+  ]
+}

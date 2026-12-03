@@ -1,0 +1,61 @@
+{
+  "bicim": 1,
+  "aciklama": "Genel gelir vergisi stopajı (GVK md. 94). Oran, ödeme türüne göre Yıllık Parametreler'den (stopaj_smm, stopaj_kira, stopaj_oranlar) ya da 'Diğer' türünde kullanıcıdan gelir; oran yoksa −1 verilir. Hesap kuruş düzeyinde: brüt (girilen brüt | net / (1 − s)), stopaj = brüt × s ve KDV = brüt × k kuruşa yuvarlanır (yarım kuruş yukarı); KDV yalnız serbest meslek, kira ve diğer türlerinde; net = brüt − stopaj; ödenecek = net + KDV.",
+  "girdiler": [
+    {"ad": "tur", "tur": "secim", "etiket": "Ödeme türü", "secenekler": ["smm", "telif", "kira", "yillara_yaygin", "yillara_yaygin_ozel", "kar_payi", "internet_reklam", "diger"]},
+    {"ad": "yon", "tur": "secim", "etiket": "Bildiğiniz tutar", "secenekler": ["brut", "net"]},
+    {"ad": "tutar", "tur": "sayi", "etiket": "Tutar (TL)"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Uygulanan stopaj oranı (%)", "kaynak": "parametre", "aciklama": "Türe göre Yıllık Parametreler (stopaj_*); \"Diğer\" türünde kullanıcının girdiği oran."},
+    {"ad": "kdv_orani", "tur": "sayi", "etiket": "KDV oranı (%)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "tur = \"smm\" veya tur = \"telif\" veya tur = \"kira\" veya tur = \"yillara_yaygin\" veya tur = \"yillara_yaygin_ozel\" veya tur = \"kar_payi\" veya tur = \"internet_reklam\" veya tur = \"diger\"", "mesaj": "Ödeme türünü seçin."},
+    {"kosul": "yon = \"brut\" veya yon = \"net\"", "mesaj": "Hesap yönü brüt veya net tutar olmalıdır."},
+    {"kosul": "tutar > 0 ve tutar <= 1000000000000", "mesaj": "Tutarı girin (0'dan büyük olmalı)."},
+    {"kosul": "oran >= 0 ve oran < 100", "mesaj": "Stopaj oranı 0 veya daha büyük, 100'den küçük olmalıdır."},
+    {"kosul": "kdv_orani >= 0 ve kdv_orani <= 100", "mesaj": "KDV oranını listeden seçin."}
+  ],
+  "adimlar": [
+    {"ad": "kdv_kesri", "formul": "eğer(tur = \"smm\" veya tur = \"kira\" veya tur = \"diger\"; kdv_orani / 100; 0)", "aciklama": "KDV oranı (kesir; KDV'ye uygun olmayan türlerde 0)"},
+    {"ad": "stopaj_kesri", "formul": "oran / 100", "aciklama": "Stopaj oranı (kesir)"},
+    {"ad": "tutar_kurus", "formul": "tutar * 100", "aciklama": "Girilen tutar (kuruş)"},
+    {"ad": "brut_k", "formul": "aşağı(eğer(yon = \"brut\"; tutar_kurus; tutar_kurus / (1 - stopaj_kesri)) + 0,5 + 0,000001)", "aciklama": "Brüt (kuruş, yarım kuruş yukarı yuvarlanır)"},
+    {"ad": "stopaj_k", "formul": "aşağı(brut_k * stopaj_kesri + 0,5 + 0,000001)", "aciklama": "Stopaj (kuruş)"},
+    {"ad": "kdv_k", "formul": "aşağı(brut_k * kdv_kesri + 0,5 + 0,000001)", "aciklama": "KDV (kuruş)"},
+    {"ad": "net_k", "formul": "brut_k - stopaj_k", "aciklama": "Net (kuruş)"}
+  ],
+  "ciktilar": [
+    {"ad": "brut", "formul": "brut_k / 100", "etiket": "Brüt tutar"},
+    {"ad": "stopaj", "formul": "stopaj_k / 100", "etiket": "Stopaj"},
+    {"ad": "net", "formul": "net_k / 100", "etiket": "Net tutar"},
+    {"ad": "kdvOrani", "formul": "kdv_kesri * 100", "etiket": "Uygulanan KDV oranı (%)"},
+    {"ad": "kdv", "formul": "kdv_k / 100", "etiket": "KDV"},
+    {"ad": "odenecek", "formul": "(net_k + kdv_k) / 100", "etiket": "Ödenecek toplam (net + KDV)"}
+  ],
+  "testler": [
+    {"ad": "SMM brüt, KDV %20", "girdi": {"tur": "smm", "yon": "brut", "tutar": 10000, "oran": 20, "kdv_orani": 20}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 2000, "odenecek": 10000}},
+    {"ad": "SMM brüt, KDV'siz", "girdi": {"tur": "smm", "yon": "brut", "tutar": 10000, "oran": 20, "kdv_orani": 0}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 0, "odenecek": 8000}},
+    {"ad": "Telif brüt", "girdi": {"tur": "telif", "yon": "brut", "tutar": 5000, "oran": 17, "kdv_orani": 0}, "beklenen": {"brut": 5000, "stopaj": 850, "net": 4150, "kdv": 0, "odenecek": 4150}},
+    {"ad": "Kira brüt, KDV %20", "girdi": {"tur": "kira", "yon": "brut", "tutar": 25000, "oran": 20, "kdv_orani": 20}, "beklenen": {"brut": 25000, "stopaj": 5000, "net": 20000, "kdv": 5000, "odenecek": 25000}},
+    {"ad": "Yıllara yaygın brüt", "girdi": {"tur": "yillara_yaygin", "yon": "brut", "tutar": 1000000, "oran": 5, "kdv_orani": 0}, "beklenen": {"brut": 1000000, "stopaj": 50000, "net": 950000, "kdv": 0, "odenecek": 950000}},
+    {"ad": "Yıllara yaygın özel brüt", "girdi": {"tur": "yillara_yaygin_ozel", "yon": "brut", "tutar": 200000, "oran": 1, "kdv_orani": 0}, "beklenen": {"brut": 200000, "stopaj": 2000, "net": 198000, "kdv": 0, "odenecek": 198000}},
+    {"ad": "Kâr payı brüt", "girdi": {"tur": "kar_payi", "yon": "brut", "tutar": 40000, "oran": 15, "kdv_orani": 0}, "beklenen": {"brut": 40000, "stopaj": 6000, "net": 34000, "kdv": 0, "odenecek": 34000}},
+    {"ad": "İnternet reklam brüt", "girdi": {"tur": "internet_reklam", "yon": "brut", "tutar": 12345.67, "oran": 15, "kdv_orani": 0}, "beklenen": {"brut": 12345.67, "stopaj": 1851.85, "net": 10493.82, "kdv": 0, "odenecek": 10493.82}},
+    {"ad": "Diğer %12", "girdi": {"tur": "diger", "yon": "brut", "tutar": 1000, "oran": 12, "kdv_orani": 0}, "beklenen": {"brut": 1000, "stopaj": 120, "net": 880, "kdv": 0, "odenecek": 880}},
+    {"ad": "SMM netten", "girdi": {"tur": "smm", "yon": "net", "tutar": 8000, "oran": 20, "kdv_orani": 0}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 0, "odenecek": 8000}},
+    {"ad": "Telif netten", "girdi": {"tur": "telif", "yon": "net", "tutar": 8300, "oran": 17, "kdv_orani": 0}, "beklenen": {"brut": 10000, "stopaj": 1700, "net": 8300, "kdv": 0, "odenecek": 8300}},
+    {"ad": "Kira netten, KDV %20", "girdi": {"tur": "kira", "yon": "net", "tutar": 18000, "oran": 20, "kdv_orani": 20}, "beklenen": {"brut": 22500, "stopaj": 4500, "net": 18000, "kdv": 4500, "odenecek": 22500}},
+    {"ad": "Yıllara yaygın netten", "girdi": {"tur": "yillara_yaygin", "yon": "net", "tutar": 950000, "oran": 5, "kdv_orani": 0}, "beklenen": {"brut": 1000000, "stopaj": 50000, "net": 950000, "kdv": 0, "odenecek": 950000}},
+    {"ad": "Yıllara yaygın özel netten", "girdi": {"tur": "yillara_yaygin_ozel", "yon": "net", "tutar": 99000, "oran": 1, "kdv_orani": 0}, "beklenen": {"brut": 100000, "stopaj": 1000, "net": 99000, "kdv": 0, "odenecek": 99000}},
+    {"ad": "Kâr payı netten", "girdi": {"tur": "kar_payi", "yon": "net", "tutar": 85000, "oran": 15, "kdv_orani": 0}, "beklenen": {"brut": 100000, "stopaj": 15000, "net": 85000, "kdv": 0, "odenecek": 85000}},
+    {"ad": "İnternet reklam netten", "girdi": {"tur": "internet_reklam", "yon": "net", "tutar": 8500, "oran": 15, "kdv_orani": 0}, "beklenen": {"brut": 10000, "stopaj": 1500, "net": 8500, "kdv": 0, "odenecek": 8500}},
+    {"ad": "Telif netten kuruş", "girdi": {"tur": "telif", "yon": "net", "tutar": 1000.01, "oran": 17, "kdv_orani": 0}, "beklenen": {"brut": 1204.83, "stopaj": 204.82, "net": 1000.01, "kdv": 0, "odenecek": 1000.01}},
+    {"ad": "Kâr payında KDV yok sayılır", "girdi": {"tur": "kar_payi", "yon": "brut", "tutar": 1000, "oran": 15, "kdv_orani": 20}, "beklenen": {"kdv": 0, "kdvOrani": 0}},
+    {"ad": "Diğer oran 0, KDV %10", "girdi": {"tur": "diger", "yon": "net", "tutar": 500, "oran": 0, "kdv_orani": 10}, "beklenen": {"brut": 500, "stopaj": 0, "net": 500, "kdv": 50, "odenecek": 550}},
+    {"ad": "Tür hatası", "girdi": {"tur": "yok", "yon": "brut", "tutar": 100, "oran": -1, "kdv_orani": 0}, "hata": "Ödeme türünü seçin."},
+    {"ad": "Yön hatası", "girdi": {"tur": "smm", "yon": "x", "tutar": 100, "oran": 20, "kdv_orani": 0}, "hata": "Hesap yönü brüt veya net tutar olmalıdır."},
+    {"ad": "Tutar hatası", "girdi": {"tur": "smm", "yon": "brut", "tutar": 0, "oran": 20, "kdv_orani": 0}, "hata": "Tutarı girin (0'dan büyük olmalı)."},
+    {"ad": "Oran hatası", "girdi": {"tur": "diger", "yon": "net", "tutar": 100, "oran": 100, "kdv_orani": 0}, "hata": "Stopaj oranı 0 veya daha büyük, 100'den küçük olmalıdır."},
+    {"ad": "KDV hatası", "girdi": {"tur": "smm", "yon": "brut", "tutar": 100, "oran": 20, "kdv_orani": 101}, "hata": "KDV oranını listeden seçin."}
+  ]
+}

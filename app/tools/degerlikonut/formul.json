@@ -1,0 +1,114 @@
+{
+  "bicim": 1,
+  "aciklama": "Değerli konut vergisi (1319 s. EVK md. 42–49). Bina vergi değeri alt sınırı aşan meskenler vergiye tabidir; vergi konutun tamamı için artan oranlı tarifeyle (binde) hesaplanır, paydaş hissesi oranında ödenir. Mükellefiyet, önceki yıl değeri önceki yıl eşiğini aştıysa başlar (girilmemişse aşıldı sayılır; md. 45/3-a). Muafiyet (md. 46/b) listedeki vergiye tabi konutlardan değeri en düşük olana (eşitlikte ilki) uygulanır. Toplam Şubat ve Ağustos'ta iki taksitte ödenir (ilk taksit kuruşa aşağı). Sınır ve oranlar Yıllık Parametrelerden aracın kodunca okunur (bozuk değerde yasal 2026 tutarları); konut satırları formdan kodda ayrıştırılıp liste olarak verilir.",
+  "girdiler": [
+    {"ad": "konutlar", "tur": "liste", "kaynak": "kod", "etiket": "Konutlar",
+     "aciklama": "Formdaki dolu satırlar (kodda ayrıştırılır): bina vergi değeri (konutun tamamı), hisse (%), önceki yıl bina vergi değeri (boş = girilmedi).",
+     "sutunlar": [{"ad": "deger", "tur": "sayi"}, {"ad": "hisse", "tur": "sayi"}, {"ad": "onceki", "tur": "sayi"}]},
+    {"ad": "muafiyet", "tur": "sayi", "etiket": "Tek mesken muafiyeti uygulansın mı (1 = evet)"},
+    {"ad": "alt_sinir", "tur": "sayi", "etiket": "Vergiye tabi alt sınır (TL)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_alt_sinir"},
+    {"ad": "sinir_2", "tur": "sayi", "etiket": "2. dilim sınırı (TL)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_sinir_2"},
+    {"ad": "sinir_3", "tur": "sayi", "etiket": "3. dilim sınırı (TL)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_sinir_3"},
+    {"ad": "oran_1", "tur": "sayi", "etiket": "1. dilim oranı (binde)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_oran_1"},
+    {"ad": "oran_2", "tur": "sayi", "etiket": "2. dilim oranı (binde)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_oran_2"},
+    {"ad": "oran_3", "tur": "sayi", "etiket": "3. dilim oranı (binde)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_oran_3"},
+    {"ad": "onceki_alt_sinir", "tur": "sayi", "etiket": "Önceki yıl alt sınırı (TL)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: degerlikonut_onceki_alt_sinir (mükellefiyet başlangıcı, md. 45/3-a)"}
+  ],
+  "islevler": [
+    {"ad": "konut_vergisi", "parametreler": ["deger"], "aciklama": "Konutun tamamı için vergi (md. 44 tarifesi; dilim geçiş tutarları sınırlardan türetilir)",
+     "adimlar": [
+       {"ad": "birinci_dilim_vergisi", "formul": "(sinir_2 - alt_sinir) * oran_1 / 1000"},
+       {"ad": "ikinci_dilim_sonu_vergisi", "formul": "birinci_dilim_vergisi + (sinir_3 - sinir_2) * oran_2 / 1000"}],
+     "sonuc": "eğer(deger <= alt_sinir; 0; eğer(deger <= sinir_2; (deger - alt_sinir) * oran_1 / 1000; eğer(deger <= sinir_3; birinci_dilim_vergisi + (deger - sinir_2) * oran_2 / 1000; ikinci_dilim_sonu_vergisi + (deger - sinir_3) * oran_3 / 1000)))"},
+    {"ad": "dilim_orani", "parametreler": ["deger"], "aciklama": "Uygulanan dilim oranı (binde)",
+     "adimlar": [],
+     "sonuc": "eğer(deger <= alt_sinir; 0; eğer(deger <= sinir_2; oran_1; eğer(deger <= sinir_3; oran_2; oran_3)))"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "satır_sayısı(konutlar) > 0", "mesaj": "En az bir konutun bina vergi değerini girin."},
+    {"kosul": "ilk_hata <> 1", "mesaj": "Bina vergi değeri 0'dan büyük olmalıdır (en fazla 1.000.000.000.000 TL).", "sonra": "ilk_hata"},
+    {"kosul": "ilk_hata <> 2", "mesaj": "Hisse oranı 0'dan büyük, en fazla 100 olmalıdır (ör. 50 veya 1/3).", "sonra": "ilk_hata"},
+    {"kosul": "ilk_hata <> 3", "mesaj": "Önceki yıl bina vergi değeri 0'dan büyük olmalıdır (boş bırakılabilir).", "sonra": "ilk_hata"}
+  ],
+  "adimlar": [
+    {"ad": "satir_kontrolu", "aciklama": "Satırlar sırayla denetlenir; ilk hatalı satırda durur (1 = değer, 2 = hisse, 3 = önceki yıl değeri)",
+     "plan": {"satir": "satır_sayısı(konutlar)", "dur": "hata > 0", "adimlar": [
+       {"ad": "deger", "formul": "hücre(konutlar; satır(); \"deger\")"},
+       {"ad": "hisse", "formul": "hücre(konutlar; satır(); \"hisse\")"},
+       {"ad": "onceki_deger", "formul": "hücre(konutlar; satır(); \"onceki\")"},
+       {"ad": "hata", "formul": "eğer(değil (deger >= 0,000000001 ve deger <= 1000000000000); 1; eğer(değil (hisse > 0 ve hisse <= 100); 2; eğer(boş_mu(onceki_deger) veya (onceki_deger >= 0,000000001 ve onceki_deger <= 1000000000000); 0; 3)))"}
+     ]}},
+    {"ad": "ilk_hata", "formul": "son(satir_kontrolu; \"hata\"; 0)", "aciklama": "İlk hatalı satırın hata türü (0 = hata yok)"},
+    {"ad": "muafiyet_secimi", "aciklama": "Vergiye tabilik ve muaf konut (vergiye tabi olanlardan değeri en düşük, eşitlikte ilki)",
+     "plan": {"satir": "satır_sayısı(konutlar)", "adimlar": [
+       {"ad": "deger", "formul": "hücre(konutlar; satır(); \"deger\")"},
+       {"ad": "onceki_deger", "formul": "hücre(konutlar; satır(); \"onceki\")"},
+       {"ad": "basladi", "formul": "boş_mu(onceki_deger) veya onceki_deger > onceki_alt_sinir", "aciklama": "Mükellefiyet başladı mı (md. 45/3-a)"},
+       {"ad": "tabi", "formul": "deger > alt_sinir ve basladi"},
+       {"ad": "aday", "formul": "muafiyet = 1 ve tabi ve (önceki(muaf_satir; 0) = 0 veya deger < önceki(muaf_deger; 0))"},
+       {"ad": "muaf_satir", "formul": "eğer(aday; satır(); önceki(muaf_satir; 0))"},
+       {"ad": "muaf_deger", "formul": "eğer(aday; deger; önceki(muaf_deger; 0))"}
+     ]}},
+    {"ad": "muaf_satir", "formul": "son(muafiyet_secimi; \"muaf_satir\"; 0)", "aciklama": "Muaf konutun satırı (0 = yok)"},
+    {"ad": "konut_plan", "aciklama": "Konut başına vergi",
+     "plan": {"satir": "satır_sayısı(konutlar)", "adimlar": [
+       {"ad": "deger", "formul": "hücre(konutlar; satır(); \"deger\")"},
+       {"ad": "hisse", "formul": "hücre(konutlar; satır(); \"hisse\")"},
+       {"ad": "tabi", "formul": "hücre(muafiyet_secimi; satır(); \"tabi\")"},
+       {"ad": "baslamadi", "formul": "deger > alt_sinir ve değil hücre(muafiyet_secimi; satır(); \"basladi\")"},
+       {"ad": "vergi_tam", "formul": "eğer(tabi; konut_vergisi(deger); 0)", "aciklama": "Konutun tamamı için vergi"},
+       {"ad": "pay_tam", "formul": "vergi_tam * hisse / 100", "aciklama": "Hisseye düşen vergi"},
+       {"ad": "muaf", "formul": "satır() = muaf_satir"},
+       {"ad": "odenecek", "formul": "eğer(muaf; 0; kuruş(pay_tam))"},
+       {"ad": "matrah", "formul": "eğer(tabi; max(0; deger - alt_sinir); 0)"},
+       {"ad": "oran", "formul": "eğer(tabi; dilim_orani(deger); 0)"},
+       {"ad": "vergi", "formul": "kuruş(vergi_tam)"},
+       {"ad": "pay", "formul": "kuruş(pay_tam)"},
+       {"ad": "tabi_sayisi", "formul": "eğer(tabi; 1; 0)"}
+     ]}},
+    {"ad": "toplam", "formul": "kuruş(topla(konut_plan; \"odenecek\"))", "aciklama": "Ödenecek toplam vergi"},
+    {"ad": "taksit_1", "formul": "aşağı(toplam * 100 / 2 + 0,000001) / 100", "aciklama": "Şubat taksiti (kuruşa aşağı)"}
+  ],
+  "ciktilar": [
+    {"ad": "toplam", "etiket": "Ödenecek toplam vergi"},
+    {"ad": "taksit1", "formul": "taksit_1", "etiket": "1. taksit (Şubat)"},
+    {"ad": "taksit2", "formul": "kuruş(toplam - taksit_1)", "etiket": "2. taksit (Ağustos)"},
+    {"ad": "tabiSayisi", "formul": "topla(konut_plan; \"tabi_sayisi\")", "etiket": "Vergiye tabi konut sayısı"},
+    {"ad": "muafSatir", "formul": "muaf_satir", "etiket": "Muaf konutun satırı (0 = yok)"},
+    {"ad": "satirlar", "formul": "konut_plan", "etiket": "Konut satırları (görünüm)"}
+  ],
+  "testler": [
+    {"ad": "GİB rehberi Örnek 3: dört konut, en düşük değerli biri muaf", "girdi": {"konutlar": [{"deger": 26352000, "hisse": 100}, {"deger": 26352000, "hisse": 100}, {"deger": 26980000, "hisse": 100}, {"deger": 37647000, "hisse": 100}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 156905, "taksit1": 78452.5, "taksit2": 78452.5, "tabiSayisi": 4, "muafSatir": 1}},
+    {"ad": "GİB rehberi Örnek 4: 1/3 hisse, daha düşük değerli konut muaf", "girdi": {"konutlar": [{"deger": 28862000, "hisse": 33.33333333333333}, {"deger": 18500000, "hisse": 100}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 13446, "muafSatir": 2}},
+    {"ad": "Tek konut muaf", "girdi": {"konutlar": [{"deger": 28862000, "hisse": 33.33333333333333}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 0}},
+    {"ad": "Sınır altı konut muaf sayılmaz", "girdi": {"konutlar": [{"deger": 15000000, "hisse": 100}, {"deger": 20000000, "hisse": 100}, {"deger": 25000000, "hisse": 100}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"muafSatir": 2, "tabiSayisi": 2, "toplam": 21867}},
+    {"ad": "Muafiyetsiz, yarı hisse", "girdi": {"konutlar": [{"deger": 30000000, "hisse": 50}],
+      "muafiyet": 0, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 23583}},
+    {"ad": "Kuruşlu taksit bölünmesi", "girdi": {"konutlar": [{"deger": 17711001, "hisse": 100}, {"deger": 17711002, "hisse": 100}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 0.01, "taksit1": 0, "taksit2": 0.01}},
+    {"ad": "GİB rehberi Örnek 2: önceki yıl eşiği", "girdi": {"konutlar": [{"deger": 17000000, "hisse": 100, "onceki": 15000000}, {"deger": 25098000, "hisse": 100, "onceki": 20000000}, {"deger": 25725000, "hisse": 100, "onceki": 20500000}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 24042, "muafSatir": 2, "tabiSayisi": 2}},
+    {"ad": "Mükellefiyet başlamadı (2025: 15M / 2026: 18,8M)", "girdi": {"konutlar": [{"deger": 18800000, "hisse": 100, "onceki": 15000000}, {"deger": 25000000, "hisse": 100, "onceki": 20000000}, {"deger": 27000000, "hisse": 100, "onceki": 22000000}],
+      "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "beklenen": {"toplam": 29166, "muafSatir": 2}},
+    {"ad": "Hata: hisse 120", "girdi": {"konutlar": [{"deger": 20000000, "hisse": 120}], "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "hata": "Hisse oranı 0'dan büyük, en fazla 100 olmalıdır (ör. 50 veya 1/3)."},
+    {"ad": "Hata: değer 0", "girdi": {"konutlar": [{"deger": 0, "hisse": 100}], "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "hata": "Bina vergi değeri 0'dan büyük olmalıdır (en fazla 1.000.000.000.000 TL)."},
+    {"ad": "Hata: önceki yıl değeri 0", "girdi": {"konutlar": [{"deger": 20000000, "hisse": 100, "onceki": 0}], "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "hata": "Önceki yıl bina vergi değeri 0'dan büyük olmalıdır (boş bırakılabilir)."},
+    {"ad": "Hata: boş liste", "girdi": {"konutlar": [], "muafiyet": 1, "alt_sinir": 17711000, "sinir_2": 26567000, "sinir_3": 35425000, "oran_1": 3, "oran_2": 6, "oran_3": 10, "onceki_alt_sinir": 15709000},
+     "hata": "En az bir konutun bina vergi değerini girin."}
+  ]
+}

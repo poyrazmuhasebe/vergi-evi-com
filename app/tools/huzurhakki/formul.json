@@ -1,0 +1,1166 @@
+{
+ "bicim": 1,
+ "aciklama": "Huzur hakkı (GVK md. 61/4: ücret sayılır) brütten nete ve netten brüte (App\\Tools\\Huzurhakki\\Calculator::hesapla ile aynı). Bordro işlevi Bordro::ay adımlarıdır; huzur hakkına özgü uyarlama: SGK primine tabi değilse SGK tavanı 0 (prim yok), tabiyse tavandan aynı aydaki diğer prime esas kazanç düşülür; asgari ücret GV/DV istisnası uygulanmayacaksa istisna tabanı 0. Netten brüte: neti hedefe ulaştıran en küçük brüt, kuruş cinsinden ikili arama (yeterli işlevi; Bordro::nettenAy). Teşvik puanı yalnız SGK'lı ve teşvik seçiliyse; puan kullanıcının seçtiği Hazine teşvikinin (5510 md. 81/1-ı) Yıllık Parametreler'deki değeridir: imalat sanayii sgk_tesvik_imalat (2026: 5), imalat dışı sgk_tesvik_diger (2026: 2). Tutar biçimi denetimi kodda yapılır.",
+ "girdiler": [
+  {
+   "ad": "yon",
+   "tur": "secim",
+   "etiket": "Hesap yönü",
+   "secenekler": [
+    "brut",
+    "net"
+   ]
+  },
+  {
+   "ad": "tutar",
+   "tur": "sayi",
+   "etiket": "Huzur hakkı (TL)"
+  },
+  {
+   "ad": "ay",
+   "tur": "sayi",
+   "etiket": "Ödeme ayı (1–12)"
+  },
+  {
+   "ad": "kum",
+   "tur": "sayi",
+   "etiket": "Önceki kümülatif GV matrahı (TL)"
+  },
+  {
+   "ad": "sgk_var",
+   "tur": "sayi",
+   "etiket": "SGK primine tabi mi (1/0)"
+  },
+  {
+   "ad": "istisna_var",
+   "tur": "sayi",
+   "etiket": "Asgari ücret istisnası uygulanır mı (1/0)"
+  },
+  {
+   "ad": "diger",
+   "tur": "sayi",
+   "etiket": "Aynı aydaki diğer prime esas kazanç (TL)"
+  },
+  {
+   "ad": "tesvik_var",
+   "tur": "sayi",
+   "etiket": "İşveren SGK teşviki seçildi mi (1/0; imalat ya da imalat dışı)"
+  },
+  {
+   "ad": "asgari",
+   "tur": "sayi",
+   "etiket": "Brüt asgari ücret (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isci_orani",
+   "tur": "sayi",
+   "etiket": "SGK işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isci_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isveren_orani",
+   "tur": "sayi",
+   "etiket": "SGK işveren oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isveren_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işveren oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_tavani",
+   "tur": "sayi",
+   "etiket": "SGK prime esas kazanç üst sınırı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "damga_binde",
+   "tur": "sayi",
+   "etiket": "Ücret damga vergisi (binde)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "tesvik_puani",
+   "tur": "sayi",
+   "etiket": "Seçilen işveren SGK teşvik puanı (imalat 5 / imalat dışı 2)",
+   "kaynak": "parametre",
+   "aciklama": "Kullanıcının seçtiği teşvike göre Yıllık Parametreler / Parametre dönemlerinden: imalat sanayii sgk_tesvik_imalat, imalat dışı sgk_tesvik_diger (5510 md. 81/1-ı); aracın kodu okuyup verir (değeri orada değiştirin)."
+  }
+ ],
+ "islevler": [
+  {
+   "ad": "bordro",
+   "parametreler": [
+    "brut",
+    "ay",
+    "kum",
+    "puan",
+    "tavan",
+    "istisna_tabani"
+   ],
+   "aciklama": "Tek ayın bordrosu (App\\Tools\\Maas\\Bordro::ay ile aynı adımlar): brut = brüt ücret, ay = takvim ayı (1–12), kum = bu aydan önceki kümülatif GV matrahı, puan = işveren SGK teşvik puanı. Sonuç kayıttır: b.net, b.gv …",
+   "adimlar": [
+    {
+     "ad": "sgkMatrah",
+     "formul": "min(brut; tavan)",
+     "aciklama": "SGK matrahı: brüt, SGK tavanıyla sınırlı (taban uygulanmaz; kısmi ay)"
+    },
+    {
+     "ad": "sgk",
+     "formul": "kuruş(sgkMatrah * sgk_isci_orani / 100)",
+     "aciklama": "SGK işçi payı"
+    },
+    {
+     "ad": "issizlik",
+     "formul": "kuruş(sgkMatrah * issizlik_isci_orani / 100)",
+     "aciklama": "İşsizlik sigortası işçi payı"
+    },
+    {
+     "ad": "gvMatrah",
+     "formul": "kuruş(brut - sgk - issizlik)",
+     "aciklama": "Gelir vergisi matrahı"
+    },
+    {
+     "ad": "hesGv",
+     "formul": "kuruş(dilim(kum + gvMatrah; param.gv_tarife_ucret) - dilim(kum; param.gv_tarife_ucret))",
+     "aciklama": "Hesaplanan gelir vergisi: kümülatif matraha ücret tarifesi (GVK 103)"
+    },
+    {
+     "ad": "asgariMatrah",
+     "formul": "istisna_tabani - kuruş(istisna_tabani * sgk_isci_orani / 100) - kuruş(istisna_tabani * issizlik_isci_orani / 100)",
+     "aciklama": "Asgari ücretin aylık GV matrahı"
+    },
+    {
+     "ad": "istisnaGv",
+     "formul": "kuruş(dilim(asgariMatrah * (ay - 1) + asgariMatrah; param.gv_tarife_ucret) - dilim(asgariMatrah * (ay - 1); param.gv_tarife_ucret))",
+     "aciklama": "Asgari ücret GV istisnası (GVK 23/18): asgari ücretin bu takvim ayındaki vergisi"
+    },
+    {
+     "ad": "istisnaDv",
+     "formul": "kuruş(istisna_tabani * damga_binde / 1000)",
+     "aciklama": "Asgari ücret damga vergisi istisnası"
+    },
+    {
+     "ad": "gvIstisna",
+     "formul": "min(hesGv; istisnaGv)",
+     "aciklama": "Uygulanan GV istisnası (hesaplanan vergiyi aşamaz)"
+    },
+    {
+     "ad": "gv",
+     "formul": "kuruş(hesGv - gvIstisna)",
+     "aciklama": "Ödenecek gelir vergisi"
+    },
+    {
+     "ad": "hesDv",
+     "formul": "kuruş(brut * damga_binde / 1000)",
+     "aciklama": "Hesaplanan damga vergisi (DVK (1) sayılı tablo IV-1)"
+    },
+    {
+     "ad": "dvIstisna",
+     "formul": "min(hesDv; istisnaDv)",
+     "aciklama": "Uygulanan damga istisnası (damga tutarını aşamaz)"
+    },
+    {
+     "ad": "damga",
+     "formul": "kuruş(hesDv - dvIstisna)",
+     "aciklama": "Ödenecek damga vergisi"
+    },
+    {
+     "ad": "net",
+     "formul": "kuruş(brut - sgk - issizlik - gv - damga)",
+     "aciklama": "Net ücret"
+    },
+    {
+     "ad": "sgkIsveren",
+     "formul": "kuruş(sgkMatrah * max(0; sgk_isveren_orani - puan) / 100)",
+     "aciklama": "İşveren SGK payı (teşvik puanı düşülmüş; 5510 md. 81/ı)"
+    },
+    {
+     "ad": "issizlikIsveren",
+     "formul": "kuruş(sgkMatrah * issizlik_isveren_orani / 100)",
+     "aciklama": "İşveren işsizlik payı"
+    },
+    {
+     "ad": "kumulatif",
+     "formul": "kuruş(kum + gvMatrah)",
+     "aciklama": "Bu ay sonundaki kümülatif GV matrahı"
+    },
+    {
+     "ad": "maliyet",
+     "formul": "kuruş(brut + sgkIsveren + issizlikIsveren)",
+     "aciklama": "Toplam işveren maliyeti"
+    }
+   ]
+  },
+  {
+   "ad": "yeterli",
+   "parametreler": [
+    "kurus",
+    "hedef",
+    "ay",
+    "kum",
+    "puan",
+    "tavan",
+    "istisna_tabani"
+   ],
+   "aciklama": "Netten brüte arama koşulu (Bordro::nettenAy): kurus kuruşluk brütün neti (kuruş) hedefe ulaşıyor mu",
+   "adimlar": [
+    {
+     "ad": "b",
+     "formul": "bordro(kurus / 100; ay; kum; puan; tavan; istisna_tabani)",
+     "aciklama": "Aday brütün bordrosu"
+    }
+   ],
+   "sonuc": "yuvarla_tam(b.net * 100) >= hedef"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "yon = \"brut\" veya yon = \"net\"",
+   "mesaj": "Hesap yönünü seçin.",
+   "alan": "yon"
+  },
+  {
+   "kosul": "yon <> \"net\" veya tutar > 0",
+   "mesaj": "Net huzur hakkı tutarını girin (0'dan büyük olmalı).",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "yon <> \"brut\" veya tutar > 0",
+   "mesaj": "Brüt huzur hakkı tutarını girin (0'dan büyük olmalı).",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "tutar <= 100000000",
+   "mesaj": "Huzur hakkı en fazla 100.000.000 TL olabilir.",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "ay >= 1 ve ay <= 12",
+   "mesaj": "Ödeme ayını seçin.",
+   "alan": "ay"
+  },
+  {
+   "kosul": "kum >= 0 ve kum <= 10000000000",
+   "mesaj": "Önceki kümülatif matrah 0 veya daha büyük olmalıdır.",
+   "alan": "kum"
+  },
+  {
+   "kosul": "diger >= 0 ve diger <= 10000000000",
+   "mesaj": "Aynı aydaki diğer prime esas kazanç 0 veya daha büyük olmalıdır.",
+   "alan": "diger"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "tavan",
+   "formul": "eğer(sgk_var = 1; max(0; sgk_tavani - diger); 0)",
+   "aciklama": "Huzur hakkı için kalan SGK tavanı (prime tabi değilse 0)"
+  },
+  {
+   "ad": "istisna_tabani",
+   "formul": "eğer(istisna_var = 1; asgari; 0)",
+   "aciklama": "Asgari ücret istisnasının tabanı (uygulanmayacaksa 0)"
+  },
+  {
+   "ad": "puan",
+   "formul": "eğer(sgk_var = 1 ve tesvik_var = 1; tesvik_puani; 0)",
+   "aciklama": "İşveren SGK teşvik puanı"
+  },
+  {
+   "ad": "hedef_kurus",
+   "formul": "yuvarla_tam(tutar * 100)",
+   "aciklama": "Netten brüte: hedef net (kuruş)"
+  },
+  {
+   "ad": "ust_sinir_kati",
+   "formul": "2,2",
+   "aciklama": "Arama üst sınırı katsayısı: brüt hiçbir zaman netin 2,2 katını aşmaz (azami kesinti oranı %55'in altında)"
+  },
+  {
+   "ad": "brut",
+   "formul": "eğer(yon = \"net\"; ikili_ara(hedef_kurus; yukarı(hedef_kurus * ust_sinir_kati) + 100; yeterli; hedef_kurus; ay; kum; puan; tavan; istisna_tabani) / 100; tutar)",
+   "aciklama": "Brüt huzur hakkı; netten hesapta neti hedefe ulaştıran en küçük brüt"
+  },
+  {
+   "ad": "r",
+   "formul": "bordro(brut; ay; kum; puan; tavan; istisna_tabani)",
+   "aciklama": "Ödeme ayının bordrosu"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "ay",
+   "formul": "r.ay"
+  },
+  {
+   "ad": "brut",
+   "formul": "r.brut"
+  },
+  {
+   "ad": "sgkMatrah",
+   "formul": "r.sgkMatrah"
+  },
+  {
+   "ad": "sgk",
+   "formul": "r.sgk"
+  },
+  {
+   "ad": "issizlik",
+   "formul": "r.issizlik"
+  },
+  {
+   "ad": "gvMatrah",
+   "formul": "r.gvMatrah"
+  },
+  {
+   "ad": "kumulatif",
+   "formul": "r.kumulatif"
+  },
+  {
+   "ad": "hesGv",
+   "formul": "r.hesGv"
+  },
+  {
+   "ad": "gvIstisna",
+   "formul": "r.gvIstisna"
+  },
+  {
+   "ad": "gv",
+   "formul": "r.gv"
+  },
+  {
+   "ad": "hesDv",
+   "formul": "r.hesDv"
+  },
+  {
+   "ad": "dvIstisna",
+   "formul": "r.dvIstisna"
+  },
+  {
+   "ad": "damga",
+   "formul": "r.damga"
+  },
+  {
+   "ad": "net",
+   "formul": "r.net"
+  },
+  {
+   "ad": "sgkIsveren",
+   "formul": "r.sgkIsveren"
+  },
+  {
+   "ad": "issizlikIsveren",
+   "formul": "r.issizlikIsveren"
+  },
+  {
+   "ad": "maliyet",
+   "formul": "r.maliyet"
+  },
+  {
+   "ad": "tavanKalan",
+   "formul": "tavan",
+   "etiket": "Kalan SGK tavanı"
+  },
+  {
+   "ad": "puan",
+   "formul": "puan",
+   "etiket": "Teşvik puanı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: Ocak, 50.000 brüt, SGK yok, istisna var",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "sgk": 0,
+    "gvMatrah": 50000,
+    "hesGv": 7500,
+    "gvIstisna": 4211.33,
+    "gv": 3288.67,
+    "hesDv": 379.5,
+    "dvIstisna": 250.7,
+    "damga": 128.8,
+    "net": 46582.53,
+    "kumulatif": 50000
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "İstisnasız",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 0,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "gv": 7500,
+    "damga": 379.5,
+    "net": 42120.5
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "SGK var, teşvikli",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 1,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 1,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "sgk": 7000,
+    "issizlik": 500,
+    "net": 40207.53,
+    "sgkIsveren": 8375,
+    "issizlikIsveren": 1000,
+    "maliyet": 59375
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Netten brüte: 40.000 net, Mart, önceki kümülatif 100.000",
+   "girdi": {
+    "yon": "net",
+    "tutar": 40000,
+    "ay": 3,
+    "kum": 100000,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "brut": 42186.07,
+    "gv": 2116.58,
+    "damga": 69.49,
+    "net": 40000,
+    "kumulatif": 142186.07
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Tavanın çoğu aynı ayın ücretiyle dolu (280.000)",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 1,
+    "istisna_var": 1,
+    "diger": 280000,
+    "tesvik_var": 1,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "tavanKalan": 17270,
+    "sgkMatrah": 17270,
+    "sgk": 2417.8,
+    "issizlik": 172.7,
+    "net": 44380.6
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Tavan tamamen dolu: prim yok",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 10000,
+    "ay": 6,
+    "kum": 0,
+    "sgk_var": 1,
+    "istisna_var": 1,
+    "diger": 400000,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "sgk": 0,
+    "issizlik": 0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Üst dilim (%40)",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 10000,
+    "ay": 12,
+    "kum": 6000000,
+    "sgk_var": 0,
+    "istisna_var": 0,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "hesGv": 4000
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "İstisna hesaplanan vergiyi aşmaz",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 1000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "hesGv": 150,
+    "gvIstisna": 150,
+    "gv": 0,
+    "damga": 0,
+    "net": 1000
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "SGK'lı huzur hakkı = maaş bordrosu (60.000)",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 60000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 1,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 1,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "net": 47356.63
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "İmalat dışı 2 puan (5510 md. 81/1-ı; sgk_tesvik_diger)",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 1,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 1,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 2
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "sgkIsveren": 9875,
+    "maliyet": 60875
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Teşviksiz (SGK var): işveren %21,75 + %2",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 1,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 2
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "sgkIsveren": 10875,
+    "maliyet": 61875,
+    "puan": 0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Teşvik seçili ama SGK kesilmez → puan 0",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 50000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 1,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 2
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "puan": 0,
+    "sgkIsveren": 0,
+    "maliyet": 50000,
+    "net": 46582.53
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Hata: sıfır brüt",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 0,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Brüt huzur hakkı tutarını girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: sıfır net",
+   "girdi": {
+    "yon": "net",
+    "tutar": 0,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Net huzur hakkı tutarını girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: ay",
+   "girdi": {
+    "yon": "net",
+    "tutar": 1000,
+    "ay": 13,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Ödeme ayını seçin."
+  },
+  {
+   "ad": "Hata: azami",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 200000000.0,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Huzur hakkı en fazla 100.000.000 TL olabilir."
+  },
+  {
+   "ad": "Hata: kümülatif",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 1000,
+    "ay": 1,
+    "kum": -5,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Önceki kümülatif matrah 0 veya daha büyük olmalıdır."
+  },
+  {
+   "ad": "Hata: diğer kazanç",
+   "girdi": {
+    "yon": "brut",
+    "tutar": 1000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": -1,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Aynı aydaki diğer prime esas kazanç 0 veya daha büyük olmalıdır."
+  },
+  {
+   "ad": "Hata: yön",
+   "girdi": {
+    "yon": "x",
+    "tutar": 1000,
+    "ay": 1,
+    "kum": 0,
+    "sgk_var": 0,
+    "istisna_var": 1,
+    "diger": 0,
+    "tesvik_var": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "tesvik_puani": 5
+   },
+   "hata": "Hesap yönünü seçin."
+  }
+ ]
+}

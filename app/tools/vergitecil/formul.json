@@ -1,0 +1,1077 @@
+{
+ "bicim": 1,
+ "aciklama": "Vergi borcu tecil faizi ve taksit planı (6183 md. 48) = App\\Tools\\Vergitecil\\Plan::hesapla (taksit iskeleti SGK tecil motoruyla aynı). Faiz başlangıcı: başvuru vadeden önce/vade gününde ise vade + 1 gün, değilse başvuru; başlangıç ve ödeme günü dahil (seçenekle hariç). Oran yazılırsa sabit: faiz = ana taksit × oran × gün / 36.000. Oran boşsa vergi_tecil_faizi zaman çizelgesi (Parametre dönemleri; 27.11.2026'dan itibaren %29 — Seri: C No: 10): yeni başvuruda her gün o gün yürürlükteki oranla (A/11-a birinci tire, gün bölüşümü); tecil kararı 27.11.2026'dan önce verilmişse (karar = 1, A/11-a ikinci tire) her taksitte vadesindeki oran × gün.",
+ "girdiler": [
+  {
+   "ad": "borc",
+   "tur": "sayi",
+   "etiket": "Tecil edilecek borç (TL)"
+  },
+  {
+   "ad": "taksit",
+   "tur": "sayi",
+   "etiket": "Taksit sayısı"
+  },
+  {
+   "ad": "oran_turu",
+   "tur": "secim",
+   "secenekler": [
+    "sabit",
+    "cizelge"
+   ],
+   "kaynak": "kod",
+   "etiket": "Oran kaynağı",
+   "aciklama": "Kod belirler: oran alanı doluysa sabit, boşsa çizelge (gün gün yürürlükteki oran)"
+  },
+  {
+   "ad": "oran",
+   "tur": "sayi",
+   "etiket": "Yıllık tecil faizi (%)",
+   "aciklama": "Yalnız oran türü sabitken; çizelgede 0"
+  },
+  {
+   "ad": "basvuru",
+   "tur": "tarih",
+   "etiket": "Tecil başvuru tarihi"
+  },
+  {
+   "ad": "ilk",
+   "tur": "tarih",
+   "etiket": "İlk taksit tarihi"
+  },
+  {
+   "ad": "vade",
+   "tur": "tarih",
+   "etiket": "Borcun vade tarihi (boş olabilir)"
+  },
+  {
+   "ad": "dahil",
+   "tur": "sayi",
+   "etiket": "Başlangıç günü dahil (1/0)"
+  },
+  {
+   "ad": "karar",
+   "tur": "sayi",
+   "etiket": "Tecil kararı 27.11.2026'dan önce verildi (1/0)",
+   "aciklama": "Seri: A No: 1 A/11-a ikinci tire: değişiklikten önce tecil edilmiş ve ödenmekte olan borçta taksit vadesindeki oran (yalnız çizelgede)"
+  },
+  {
+   "ad": "azami_taksit",
+   "tur": "sayi",
+   "kaynak": "parametre",
+   "etiket": "Azami taksit sayısı",
+   "aciklama": "Yıllık Parametreler → vergitecil_azami_taksit (6183 md. 48; 72). Taksit hata mesajındaki '1 ile N' sayısını kod bu parametreyle yazar."
+  },
+  {
+   "ad": "teminatsiz_sinir",
+   "tur": "sayi",
+   "kaynak": "parametre",
+   "etiket": "Teminatsız tecil sınırı (TL)",
+   "aciklama": "vergitecil_teminatsiz_sinir (11414 s. CK: 10 milyon)"
+  },
+  {
+   "ad": "teminat_orani",
+   "tur": "sayi",
+   "kaynak": "parametre",
+   "etiket": "Aşan kısım için teminat oranı (%)",
+   "aciklama": "vergitecil_teminat_orani (6183 md. 48/2: yarısı)"
+  },
+  {
+   "ad": "oranlar",
+   "tur": "liste",
+   "kaynak": "parametre",
+   "etiket": "Tecil faizi oran çizelgesi",
+   "aciklama": "vergi_tecil_faizi temel değeri + Parametre dönemleri (Tax::timeline): [başlangıç YYYY-AA-GG, yıllık %], tarihe göre sıralı; ilk satır 0000-01-01 (temel değer). Kod doğrular; boşsa oranı elle girmek gerekir. Oranın hangi güne/taksite uygulanacağı formülde seçilir.",
+   "sutunlar": [
+    {
+     "ad": "baslangic",
+     "tur": "metin"
+    },
+    {
+     "ad": "oran",
+     "tur": "sayi"
+    }
+   ]
+  }
+ ],
+ "islevler": [
+  {
+   "ad": "yururlukteki_oran",
+   "parametreler": [
+    "gun"
+   ],
+   "aciklama": "Çizelgede gün itibarıyla yürürlükteki yıllık oran (ilk satır her zaman geçerli)",
+   "adimlar": [
+    {
+     "ad": "tarama",
+     "plan": {
+      "satir": "satır_sayısı(oranlar)",
+      "adimlar": [
+       {
+        "ad": "oran",
+        "formul": "eğer(satır() = 1 veya hücre(oranlar; satır(); \"baslangic\") <= gun; hücre(oranlar; satır(); \"oran\"); önceki(oran; 0))"
+       }
+      ]
+     }
+    }
+   ],
+   "sonuc": "son(tarama; \"oran\"; 0)"
+  },
+  {
+   "ad": "donemli_oran_gun",
+   "parametreler": [
+    "ilk_gun",
+    "son_gun"
+   ],
+   "aciklama": "Σ(oran × gün): ilk_gun ile son_gun (ikisi dahil) arasındaki her gün, o gün yürürlükteki oranla (çizelgenin her satırı bir dönem)",
+   "adimlar": [
+    {
+     "ad": "tarama",
+     "plan": {
+      "satir": "satır_sayısı(oranlar)",
+      "adimlar": [
+       {
+        "ad": "bas",
+        "formul": "eğer(satır() = 1; ilk_gun; eğer(hücre(oranlar; satır(); \"baslangic\") > ilk_gun; hücre(oranlar; satır(); \"baslangic\"); ilk_gun))",
+        "aciklama": "Dönemin hesaba giren ilk günü"
+       },
+       {
+        "ad": "sonraki_oncesi",
+        "formul": "eğer(satır() < satır_sayısı(oranlar); gün_ekle(hücre(oranlar; satır() + 1; \"baslangic\"); -1); son_gun)",
+        "aciklama": "Sonraki oranın başlangıcından bir önceki gün"
+       },
+       {
+        "ad": "bit",
+        "formul": "eğer(sonraki_oncesi < son_gun; sonraki_oncesi; son_gun)",
+        "aciklama": "Dönemin hesaba giren son günü"
+       },
+       {
+        "ad": "katki",
+        "formul": "eğer(bas <= bit; hücre(oranlar; satır(); \"oran\") * (gün_farkı(bas; bit) + 1); 0)"
+       },
+       {
+        "ad": "toplam",
+        "formul": "önceki(toplam; 0) + katki"
+       }
+      ]
+     }
+    }
+   ],
+   "sonuc": "son(tarama; \"toplam\"; 0)"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "ilk >= basvuru",
+   "mesaj": "İlk taksit tarihi başvuru tarihinden önce olamaz.",
+   "alan": "basvuru,ilk"
+  },
+  {
+   "kosul": "ilk >= faiz_baslangici",
+   "sonra": "faiz_baslangici",
+   "mesaj": "Başvuru vadeden önce ya da vade gününde yapıldığında ilk taksit tarihi vade tarihinden sonra olmalıdır.",
+   "alan": "ilk,vade"
+  },
+  {
+   "kosul": "oran_turu = \"sabit\" veya satır_sayısı(oranlar) > 0",
+   "sonra": "faiz_baslangici",
+   "mesaj": "Tecil faizi oran tablosu okunamadı; oranı elle girin.",
+   "alan": "oran"
+  },
+  {
+   "kosul": "borc > 0 ve borc <= 1e12",
+   "sonra": "faiz_baslangici",
+   "mesaj": "Borç tutarını girin (0'dan büyük olmalı).",
+   "alan": "borc"
+  },
+  {
+   "kosul": "taksit >= 1 ve taksit <= azami_taksit",
+   "sonra": "faiz_baslangici",
+   "mesaj": "Taksit sayısı 1 ile 72 arasında olmalıdır.",
+   "alan": "taksit"
+  },
+  {
+   "kosul": "oran_turu = \"cizelge\" veya (oran >= 0 ve oran <= 200)",
+   "sonra": "faiz_baslangici",
+   "mesaj": "Tecil faizi oranı 0 ile 200 arasında olmalıdır.",
+   "alan": "oran"
+  },
+  {
+   "kosul": "teminat_orani >= 0 ve teminat_orani <= 100",
+   "sonra": "faiz_baslangici",
+   "mesaj": "Teminat oranı 0 ile 100 arasında olmalıdır."
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "faiz_baslangici",
+   "formul": "eğer(vade <> \"\" ve basvuru <= vade; gün_ekle(vade; 1); basvuru)",
+   "aciklama": "Başvuru vadeden önce ya da vade gününde ise faiz vade + 1 gününden, değilse başvuru tarihinden işler"
+  },
+  {
+   "ad": "ilk_faiz_gunu",
+   "formul": "eğer(dahil = 1; faiz_baslangici; gün_ekle(faiz_baslangici; 1))",
+   "aciklama": "Çizelgede gün sayımına giren ilk gün"
+  },
+  {
+   "ad": "ana_borc_kurus",
+   "formul": "yuvarla_tam(borc * 100)",
+   "aciklama": "Ana borç (kuruş)"
+  },
+  {
+   "ad": "esit_taksit_kurus",
+   "formul": "aşağı(ana_borc_kurus / taksit)",
+   "aciklama": "Eşit ana taksit (kuruş; tam bölme)"
+  },
+  {
+   "ad": "taksitler",
+   "aciklama": "Ödeme planı",
+   "plan": {
+    "satir": "taksit",
+    "adimlar": [
+     {
+      "ad": "no",
+      "formul": "satır()"
+     },
+     {
+      "ad": "tarih",
+      "formul": "ay_ekle(ilk; satır() - 1)",
+      "aciklama": "İlk taksit gününden aylık; ay sonu kırpılır (31.01 → 28/29.02 → 31.03)"
+     },
+     {
+      "ad": "gun",
+      "formul": "gün_farkı(faiz_baslangici; tarih) + dahil",
+      "aciklama": "Faiz günü (başlangıç günü dahilse +1)"
+     },
+     {
+      "ad": "anapara",
+      "formul": "eğer(satır() = taksit; ana_borc_kurus - esit_taksit_kurus * (taksit - 1); esit_taksit_kurus) / 100",
+      "aciklama": "Eşit ana taksit; kuruş farkı son taksitte"
+     },
+     {
+      "ad": "oran_gun",
+      "formul": "eğer(oran_turu = \"sabit\"; 0; eğer(karar = 1; yururlukteki_oran(tarih) * gun; donemli_oran_gun(ilk_faiz_gunu; tarih)))",
+      "aciklama": "Çizelgede Σ(oran × gün): yeni başvuruda gün gün; karar 27.11.2026'dan önceyse taksit vadesindeki oran × gün"
+     },
+     {
+      "ad": "faiz",
+      "formul": "eğer(oran_turu = \"sabit\"; yuvarla_tam(anapara * oran * gun / 36000; 2); yuvarla_tam(anapara * oran_gun / 36000; 2))",
+      "aciklama": "Tecil faizi (kuruşa)"
+     },
+     {
+      "ad": "toplam",
+      "formul": "yuvarla_tam(anapara + faiz; 2)",
+      "aciklama": "Taksitte ödenecek"
+     },
+     {
+      "ad": "faiz_toplami",
+      "formul": "önceki(faiz_toplami; 0) + faiz"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "toplam_faiz",
+   "formul": "son(taksitler; \"faiz_toplami\"; 0)",
+   "aciklama": "Taksit faizlerinin toplamı (yuvarlanmamış)"
+  },
+  {
+   "ad": "sinir_asan",
+   "formul": "max(0; borc - teminatsiz_sinir)",
+   "aciklama": "Teminatsız tecil sınırını aşan kısım"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "anaBorc",
+   "formul": "ana_borc_kurus / 100",
+   "etiket": "Ana borç"
+  },
+  {
+   "ad": "anaTaksit",
+   "formul": "esit_taksit_kurus / 100",
+   "etiket": "Ana taksit"
+  },
+  {
+   "ad": "toplamFaiz",
+   "formul": "yuvarla_tam(toplam_faiz; 2)",
+   "etiket": "Toplam tecil faizi"
+  },
+  {
+   "ad": "toplamOdeme",
+   "formul": "yuvarla_tam(ana_borc_kurus / 100 + toplam_faiz; 2)",
+   "etiket": "Toplam ödeme"
+  },
+  {
+   "ad": "ortalama",
+   "formul": "yuvarla_tam((ana_borc_kurus / 100 + toplam_faiz) / taksit; 2)",
+   "etiket": "Ortalama taksit"
+  },
+  {
+   "ad": "teminatAsan",
+   "formul": "yuvarla_tam(sinir_asan; 2)",
+   "etiket": "Sınırı aşan tutar"
+  },
+  {
+   "ad": "teminat",
+   "formul": "yuvarla_tam(sinir_asan * teminat_orani / 100; 2)",
+   "etiket": "Tahmini teminat"
+  },
+  {
+   "ad": "taksitler",
+   "formul": "taksitler",
+   "etiket": "Ödeme planı (görünüm satırları)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 120.000 TL, 12 taksit, sabit %39, 30.06.2026 → 31.07.2026, günler dahil",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 12,
+    "oran_turu": "sabit",
+    "oran": 39,
+    "basvuru": "2026-06-30",
+    "ilk": "2026-07-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "anaTaksit": 10000,
+    "toplamFaiz": 25924.17,
+    "toplamOdeme": 145924.17,
+    "ortalama": 12160.35,
+    "teminat": 0
+   }
+  },
+  {
+   "ad": "Tek taksit, başvuru günü ödeme, dahil: 1 gün",
+   "girdi": {
+    "borc": 36000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 10,
+    "basvuru": "2026-03-10",
+    "ilk": "2026-03-10",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 10
+   }
+  },
+  {
+   "ad": "Tek taksit, başvuru günü ödeme, hariç: faiz yok",
+   "girdi": {
+    "borc": 5000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 39,
+    "basvuru": "2026-03-10",
+    "ilk": "2026-03-10",
+    "vade": "",
+    "dahil": 0,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 0,
+    "toplamOdeme": 5000
+   }
+  },
+  {
+   "ad": "Tebliğ (A/1) Örnek 1: vade 30.04.2007, talep 26.04.2007, ödeme 30.05.2007 → 30 gün",
+   "girdi": {
+    "borc": 2000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 24,
+    "basvuru": "2007-04-26",
+    "ilk": "2007-05-30",
+    "vade": "2007-04-30",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 40
+   }
+  },
+  {
+   "ad": "Tebliğ Örnek 2: vadeden sonra başvuru, ödeme 24.05.2007 → 50 gün",
+   "girdi": {
+    "borc": 222,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 24,
+    "basvuru": "2007-04-05",
+    "ilk": "2007-05-24",
+    "vade": "2007-02-26",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 7.4
+   }
+  },
+  {
+   "ad": "Vade boş: başvurudan itibaren (35 gün)",
+   "girdi": {
+    "borc": 2000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 24,
+    "basvuru": "2007-04-26",
+    "ilk": "2007-05-30",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 46.67
+   }
+  },
+  {
+   "ad": "Vade günü başvuru: vade + 1'den (34 gün)",
+   "girdi": {
+    "borc": 2000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 24,
+    "basvuru": "2007-04-26",
+    "ilk": "2007-05-30",
+    "vade": "2007-04-26",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 45.33
+   }
+  },
+  {
+   "ad": "Teminat: 12 milyon TL",
+   "girdi": {
+    "borc": 12000000,
+    "taksit": 12,
+    "oran_turu": "sabit",
+    "oran": 39,
+    "basvuru": "2026-06-30",
+    "ilk": "2026-07-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "teminatAsan": 2000000,
+    "teminat": 1000000
+   }
+  },
+  {
+   "ad": "Çizelge: 01.12.2026 başvuru, tamamı %29 (= sabit 29)",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 12,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-12-01",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 19091.66,
+    "toplamOdeme": 139091.66,
+    "ortalama": 11590.97
+   }
+  },
+  {
+   "ad": "Çizelge geçişi (C/10): 20.11.2026 başvuru, 31.12.2026 → 7 gün %39 + 35 gün %29",
+   "girdi": {
+    "borc": 12000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-20",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 429.33
+   }
+  },
+  {
+   "ad": "27.11.2026 öncesi: 26.11 başvuru ve ödeme → 1 gün %39",
+   "girdi": {
+    "borc": 36000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-26",
+    "ilk": "2026-11-26",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 39
+   }
+  },
+  {
+   "ad": "Sınır: 26.11 → 27.11 = 1 gün %39 + 1 gün %29",
+   "girdi": {
+    "borc": 36000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-26",
+    "ilk": "2026-11-27",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 68
+   }
+  },
+  {
+   "ad": "27.11.2026 aynı gün: yalnız %29",
+   "girdi": {
+    "borc": 36000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-27",
+    "ilk": "2026-11-27",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 29
+   }
+  },
+  {
+   "ad": "Başlangıç günü hariç: 26.11 → 27.11 yalnız %29",
+   "girdi": {
+    "borc": 36000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-26",
+    "ilk": "2026-11-27",
+    "vade": "",
+    "dahil": 0,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 29
+   }
+  },
+  {
+   "ad": "Denetim: 120.000/3, başvuru 20.11.2026 (yeni başvuru, gün bölüşümü)",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-20",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 7193.33
+   }
+  },
+  {
+   "ad": "Karar 27.11.2026'dan önce (A/11-a ikinci tire): aynı plan taksit vadesine göre",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-20",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 1,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 6959.99
+   }
+  },
+  {
+   "ad": "Karar önce: 26.11 vadeli taksit tümüyle %39",
+   "girdi": {
+    "borc": 36000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-01",
+    "ilk": "2026-11-26",
+    "vade": "",
+    "dahil": 1,
+    "karar": 1,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 1014
+   }
+  },
+  {
+   "ad": "Karar önce: 27.10 ve 27.11 vadeli taksitler (39 × 1 gün + 29 × 32 gün)",
+   "girdi": {
+    "borc": 72000,
+    "taksit": 2,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-10-27",
+    "ilk": "2026-10-27",
+    "vade": "",
+    "dahil": 1,
+    "karar": 1,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 967
+   }
+  },
+  {
+   "ad": "Karar seçeneği sabit oranda etkisiz",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "sabit",
+    "oran": 39,
+    "basvuru": "2026-11-20",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 1,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "beklenen": {
+    "toplamFaiz": 9360
+   }
+  },
+  {
+   "ad": "Denetim: başvuru 27.11.2026 (tamamı %29)",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-27",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 6283.34
+   }
+  },
+  {
+   "ad": "Başvuru 26.11.2026, dahil: her taksitte 1 gün %39 + kalan günler %29",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-26",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 6413.33
+   }
+  },
+  {
+   "ad": "Başvuru 26.11.2026, hariç: tamamı %29 (= 27.11 başvurusu)",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-26",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 0,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 6283.34
+   }
+  },
+  {
+   "ad": "Denetim: 100.000/1, 01.10.2026 → 31.01.2027",
+   "girdi": {
+    "borc": 100000,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-10-01",
+    "ilk": "2027-01-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 11491.67
+   }
+  },
+  {
+   "ad": "Denetim: 100/1, 20.11 → 26.11.2026 (değişiklikten önce biter)",
+   "girdi": {
+    "borc": 100,
+    "taksit": 1,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-20",
+    "ilk": "2026-11-26",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 29.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 0.76
+   }
+  },
+  {
+   "ad": "Çizelgeden okunur: 27.11.2026 dönemi yokken aynı plan tümüyle %39",
+   "girdi": {
+    "borc": 120000,
+    "taksit": 3,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-11-20",
+    "ilk": "2026-12-31",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": [
+     {
+      "baslangic": "0000-01-01",
+      "oran": 39.0
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamFaiz": 9360
+   }
+  },
+  {
+   "ad": "Hata: vade gününde ilk taksit",
+   "girdi": {
+    "borc": 2000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 24,
+    "basvuru": "2007-04-26",
+    "ilk": "2007-04-30",
+    "vade": "2007-04-30",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "hata": "Başvuru vadeden önce ya da vade gününde yapıldığında ilk taksit tarihi vade tarihinden sonra olmalıdır."
+  },
+  {
+   "ad": "Hata: ilk taksit başvurudan önce",
+   "girdi": {
+    "borc": 2000,
+    "taksit": 1,
+    "oran_turu": "sabit",
+    "oran": 24,
+    "basvuru": "2007-04-26",
+    "ilk": "2007-04-25",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "hata": "İlk taksit tarihi başvuru tarihinden önce olamaz."
+  },
+  {
+   "ad": "Hata: 73 taksit",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 73,
+    "oran_turu": "sabit",
+    "oran": 39,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "hata": "Taksit sayısı 1 ile 72 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: çizelge boş",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 12,
+    "oran_turu": "cizelge",
+    "oran": 0,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "vade": "",
+    "dahil": 1,
+    "karar": 0,
+    "azami_taksit": 72,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "oranlar": []
+   },
+   "hata": "Tecil faizi oran tablosu okunamadı; oranı elle girin."
+  }
+ ]
+}

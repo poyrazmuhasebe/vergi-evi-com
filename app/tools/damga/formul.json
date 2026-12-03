@@ -1,0 +1,208 @@
+{
+  "bicim": 1,
+  "aciklama": "Nispi damga vergisi (488 s. DVK (1) sayılı tablo; üst sınır md. 14): vergi = min(matrah × binde / 1000 → kuruşa yuvarlanır (yarım kuruş yukarı), kâğıt başına üst sınır). Kira sözleşmesinde matrah (aylık kira × ay) ve belge türü oranı Calculator'da belirlenip girdi olarak gelir; üst sınır Yıllık Parametreler'den (damga_ust_sinir). Üst sınırın kuruşa çevrilmesi yuvarla_tam(x; 0) ile (PHP round() ile birebir).",
+  "girdiler": [
+    {
+      "ad": "matrah",
+      "tur": "sayi",
+      "etiket": "Belge tutarı / matrah (TL)"
+    },
+    {
+      "ad": "binde",
+      "tur": "sayi",
+      "etiket": "Damga vergisi oranı (binde)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ust_sinir",
+      "tur": "sayi",
+      "etiket": "Kâğıt başına üst sınır (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "matrah > 0 ve matrah <= 10000000000000",
+      "mesaj": "Belge tutarını girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "binde > 0 ve binde <= 1000",
+      "mesaj": "Damga vergisi oranı binde 0 ile 1000 arasında olmalıdır."
+    },
+    {
+      "kosul": "ust_sinir > 0",
+      "mesaj": "Üst sınır tutarı geçersiz."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "hesaplanan_kurus",
+      "formul": "aşağı(matrah * binde / 10 + 0,5 + 0,000001)",
+      "aciklama": "Hesaplanan vergi (kuruş, yarım kuruş yukarı)"
+    },
+    {
+      "ad": "ust_sinir_kurus_ham",
+      "formul": "ust_sinir * 100",
+      "aciklama": "Üst sınır (kuruş, yuvarlanmamış)"
+    },
+    {
+      "ad": "ust_sinir_kurus",
+      "formul": "yuvarla_tam(ust_sinir_kurus_ham; 0)",
+      "aciklama": "Üst sınır (kuruş; PHP round ile aynı)"
+    },
+    {
+      "ad": "vergi_kurus",
+      "formul": "min(hesaplanan_kurus; ust_sinir_kurus)",
+      "aciklama": "Ödenecek vergi (kuruş)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "hesaplanan",
+      "formul": "hesaplanan_kurus / 100",
+      "etiket": "Hesaplanan vergi"
+    },
+    {
+      "ad": "sinirli",
+      "formul": "eğer(hesaplanan_kurus > ust_sinir_kurus; 1; 0)",
+      "etiket": "Üst sınır uygulandı (1/0)"
+    },
+    {
+      "ad": "ustSinir",
+      "formul": "ust_sinir_kurus / 100",
+      "etiket": "Üst sınır"
+    },
+    {
+      "ad": "vergi",
+      "formul": "vergi_kurus / 100",
+      "etiket": "Ödenecek damga vergisi"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Sözleşme 1.000.000, binde 9,48",
+      "girdi": {
+        "matrah": 1000000,
+        "binde": 9.48,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 9480,
+        "sinirli": 0
+      }
+    },
+    {
+      "ad": "Kira 25.000 × 12 ay, binde 1,89",
+      "girdi": {
+        "matrah": 300000,
+        "binde": 1.89,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 567,
+        "sinirli": 0
+      }
+    },
+    {
+      "ad": "Ücret 50.000, binde 7,59",
+      "girdi": {
+        "matrah": 50000,
+        "binde": 7.59,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 379.5,
+        "sinirli": 0
+      }
+    },
+    {
+      "ad": "Üst sınır",
+      "girdi": {
+        "matrah": 4000000000,
+        "binde": 9.48,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "hesaplanan": 37920000,
+        "vergi": 29115961.1,
+        "sinirli": 1
+      }
+    },
+    {
+      "ad": "Ücret türünde de üst sınır",
+      "girdi": {
+        "matrah": 5000000000,
+        "binde": 7.59,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 29115961.1,
+        "sinirli": 1
+      }
+    },
+    {
+      "ad": "Kuruş: 1.234,56 × binde 9,48",
+      "girdi": {
+        "matrah": 1234.56,
+        "binde": 9.48,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 11.7
+      }
+    },
+    {
+      "ad": "Kuruş: 105,50 × binde 1,89",
+      "girdi": {
+        "matrah": 105.5,
+        "binde": 1.89,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 0.2
+      }
+    },
+    {
+      "ad": "Sınırın tam eşiği sınırlanmış sayılmaz",
+      "girdi": {
+        "matrah": 3071303913.5021095,
+        "binde": 9.48,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "sinirli": 0
+      }
+    },
+    {
+      "ad": "Özel oran: 100.000 × binde 1,89",
+      "girdi": {
+        "matrah": 100000,
+        "binde": 1.89,
+        "ust_sinir": 29115961.1
+      },
+      "beklenen": {
+        "vergi": 189
+      }
+    },
+    {
+      "ad": "Sıfır tutar",
+      "girdi": {
+        "matrah": 0,
+        "binde": 9.48,
+        "ust_sinir": 29115961.1
+      },
+      "hata": "Belge tutarını girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Oran 1000 üstü",
+      "girdi": {
+        "matrah": 1000,
+        "binde": 1001,
+        "ust_sinir": 29115961.1
+      },
+      "hata": "Damga vergisi oranı binde 0 ile 1000 arasında olmalıdır."
+    }
+  ]
+}

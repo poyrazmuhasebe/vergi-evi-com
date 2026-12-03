@@ -1,0 +1,1601 @@
+{
+    "bicim": 1,
+    "aciklama": "Kira geliri (GMSİ) vergisi = App\\Tools\\Kirageliri\\Calculator::hesapla: konut istisnası (GVK 21), götürü/gerçek gider (GVK 74), beyan sınırları (GVK 86/1-c, 86/1-d), ücret dışı tarife (GVK 103), stopaj mahsubu ve iki taksit (GVK 117). Yıllık değerler gelir yılının 31 Aralık tarihindeki parametrelerinden kodda okunur ve girdi olarak gelir. Form doğrulaması (biçim, negatif, üst sınır, kira girilmesi, stopaj ve gider alanları) formda (kodda); açıklama notları ve taksit tarihleri kodda.",
+    "girdiler": [
+        {
+            "ad": "konut",
+            "tur": "sayi",
+            "etiket": "Konut kira geliri (TL)"
+        },
+        {
+            "ad": "isyeri",
+            "tur": "sayi",
+            "etiket": "İşyeri brüt kirası (TL)"
+        },
+        {
+            "ad": "stopajli",
+            "tur": "sayi",
+            "etiket": "İşyeri kirası stopajlı (1/0; 0 eski kullanım: stopajsız işyeri)"
+        },
+        {
+            "ad": "stopajsiz",
+            "tur": "sayi",
+            "etiket": "Stopaj kesilmeyen işyeri kirası (TL)"
+        },
+        {
+            "ad": "stopaj_girildi",
+            "tur": "sayi",
+            "etiket": "Kesilen stopaj girildi (1/0)",
+            "kaynak": "kod",
+            "aciklama": "Stopaj alanı boşsa 0: stopaj brüt kira × stopaj oranı ile hesaplanır."
+        },
+        {
+            "ad": "stopaj",
+            "tur": "sayi",
+            "etiket": "Kesilen stopaj (TL)"
+        },
+        {
+            "ad": "gider",
+            "tur": "secim",
+            "etiket": "Gider yöntemi",
+            "secenekler": [
+                "goturu",
+                "gercek"
+            ]
+        },
+        {
+            "ad": "gercek_gider",
+            "tur": "sayi",
+            "etiket": "Gerçek gider toplamı (TL)"
+        },
+        {
+            "ad": "ticari",
+            "tur": "sayi",
+            "etiket": "Ticari/zirai/mesleki kazanç beyanı zorunlu (1/0)"
+        },
+        {
+            "ad": "diger_gayrisafi",
+            "tur": "sayi",
+            "etiket": "Kira dışındaki gelirlerin gayrisafi toplamı (TL)"
+        },
+        {
+            "ad": "msi",
+            "tur": "sayi",
+            "etiket": "Stopaj kesilmeyen menkul sermaye iradı (TL)"
+        },
+        {
+            "ad": "diger_beyan",
+            "tur": "sayi",
+            "etiket": "Beyan edilecek diğer gelirlerin safi tutarı (TL)"
+        },
+        {
+            "ad": "diger_kesinti",
+            "tur": "sayi",
+            "etiket": "Diğer gelirlerden kesilen vergiler (TL)"
+        },
+        {
+            "ad": "konut_istisna",
+            "tur": "sayi",
+            "etiket": "Konut kira istisnası (TL)",
+            "kaynak": "parametre",
+            "aciklama": "kirageliri_konut_istisna (gelir yılının 31 Aralık değeri)"
+        },
+        {
+            "ad": "stopajsiz_sinir",
+            "tur": "sayi",
+            "etiket": "Stopajsız kira beyan sınırı (TL, GVK 86/1-d)",
+            "kaynak": "parametre",
+            "aciklama": "kirageliri_stopajsiz_sinir"
+        },
+        {
+            "ad": "stopaj_orani",
+            "tur": "sayi",
+            "etiket": "Kira stopaj oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "stopaj_kira"
+        },
+        {
+            "ad": "gelir_siniri",
+            "tur": "sayi",
+            "etiket": "İstisna gelir sınırı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "Ücret tarifesinin 3. dilim üst sınırı (GVK 21/2)"
+        },
+        {
+            "ad": "stopajli_sinir",
+            "tur": "sayi",
+            "etiket": "Stopajlı kira beyan sınırı (TL, GVK 86/1-c)",
+            "kaynak": "parametre",
+            "aciklama": "Ücret dışı tarifenin 2. dilim üst sınırı"
+        },
+        {
+            "ad": "tarife",
+            "tur": "liste",
+            "etiket": "Gelir vergisi tarifesi (ücret dışı)",
+            "kaynak": "parametre",
+            "aciklama": "gv_tarife_diger, gelir yılının 31 Aralık tarihindeki değeri (son dilimin üst sınırı boş)",
+            "sutunlar": [
+                {
+                    "ad": "ust",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [],
+    "adimlar": [
+        {
+            "ad": "goturu_orani",
+            "formul": "param.kira_goturu_gider_orani",
+            "aciklama": "Götürü gider oranı (GVK 74 son fıkra) — Yıllık Parametreler → kira_goturu_gider_orani"
+        },
+        {
+            "ad": "stopajli_mi",
+            "formul": "stopajli = 1"
+        },
+        {
+            "ad": "stopaj_tutari",
+            "formul": "eğer(stopajli_mi; eğer(stopaj_girildi = 1; stopaj; isyeri * stopaj_orani / 100); 0)",
+            "aciklama": "Kesilen stopaj (girilmediyse brüt × oran)"
+        },
+        {
+            "ad": "stopajli_kira",
+            "formul": "eğer(stopajli_mi; isyeri; 0)"
+        },
+        {
+            "ad": "stopajsiz_isyeri",
+            "formul": "eğer(stopajli_mi; 0; isyeri) + stopajsiz",
+            "aciklama": "Stopaj kesilmeyen işyeri kirası"
+        },
+        {
+            "ad": "toplam_gayrisafi",
+            "formul": "konut + stopajli_kira + stopajsiz_isyeri + max(diger_gayrisafi; diger_beyan + msi)",
+            "aciklama": "Gelirlerin gayrisafi toplamı (istisna gelir sınırı kontrolü)"
+        },
+        {
+            "ad": "sinir_asildi",
+            "formul": "konut > konut_istisna ve toplam_gayrisafi > gelir_siniri",
+            "aciklama": "Gelir sınırı yalnız konut kirası istisnayı aşıyorsa aranır (GİB rehberi örnek 1)"
+        },
+        {
+            "ad": "istisna_yok",
+            "formul": "ticari = 1 veya sinir_asildi",
+            "aciklama": "Konut istisnası uygulanmaz (GVK 21)"
+        },
+        {
+            "ad": "konut_istisnasi",
+            "formul": "eğer(istisna_yok; 0; min(konut; konut_istisna))"
+        },
+        {
+            "ad": "konut_asan",
+            "formul": "konut - konut_istisnasi",
+            "aciklama": "Konutun istisnayı aşan kısmı (her zaman beyan edilir)"
+        },
+        {
+            "ad": "konut_dahil",
+            "formul": "konut_asan > 0"
+        },
+        {
+            "ad": "stopajsiz_toplam",
+            "formul": "stopajsiz_isyeri + msi",
+            "aciklama": "86/1-d toplamı: stopajsız işyeri kirası + stopajsız menkul sermaye iradı"
+        },
+        {
+            "ad": "stopajsiz_dahil",
+            "formul": "stopajsiz_toplam > stopajsiz_sinir"
+        },
+        {
+            "ad": "msi_dahil",
+            "formul": "eğer(stopajsiz_dahil; msi; 0)"
+        },
+        {
+            "ad": "kontrol",
+            "formul": "stopajli_kira + eğer(konut_dahil; konut_asan; 0) + eğer(stopajsiz_dahil; stopajsiz_toplam; 0) + diger_beyan",
+            "aciklama": "86/1-c kontrol toplamı"
+        },
+        {
+            "ad": "isyeri_dahil",
+            "formul": "stopajli_kira > 0 ve kontrol > stopajli_sinir",
+            "aciklama": "Stopajlı işyeri kirası beyana girer mi (GİB örnek 3 ve 5)"
+        },
+        {
+            "ad": "beyan",
+            "formul": "konut_dahil veya stopajsiz_dahil veya isyeri_dahil"
+        },
+        {
+            "ad": "hasilat",
+            "formul": "eğer(konut_dahil; konut; 0) + eğer(stopajsiz_dahil; stopajsiz_isyeri; 0) + eğer(isyeri_dahil; stopajli_kira; 0)",
+            "aciklama": "Beyana giren kira hasılatı"
+        },
+        {
+            "ad": "uygulanan_istisna",
+            "formul": "eğer(konut_dahil; konut_istisnasi; 0)"
+        },
+        {
+            "ad": "vergiye_tabi",
+            "formul": "hasilat - uygulanan_istisna"
+        },
+        {
+            "ad": "gider_tutari",
+            "formul": "eğer(gider = \"gercek\"; eğer(hasilat > 0; gercek_gider * vergiye_tabi / hasilat; 0); vergiye_tabi * goturu_orani / 100)",
+            "aciklama": "Gerçek gider istisnaya isabet eden kısım hariç (GVK 21/3) ya da götürü gider"
+        },
+        {
+            "ad": "safi",
+            "formul": "max(0; vergiye_tabi - gider_tutari)"
+        },
+        {
+            "ad": "gider_fazlasi",
+            "formul": "max(0; gider_tutari - vergiye_tabi)"
+        },
+        {
+            "ad": "matrah",
+            "formul": "eğer(beyan; safi + msi_dahil + diger_beyan; 0)",
+            "aciklama": "Matrah (stopajsız menkul sermaye iradında gider indirimi yok)"
+        },
+        {
+            "ad": "dilimler",
+            "aciklama": "Artan oranlı tarife (Tax::incomeTax ile aynı işlem sırası): her dilimde (üst − alt) × oran",
+            "plan": {
+                "satir": "satır_sayısı(tarife)",
+                "dur": "boş_mu(ust) veya matrah <= ust",
+                "adimlar": [
+                    {
+                        "ad": "ust",
+                        "formul": "hücre(tarife; satır(); \"ust\")",
+                        "aciklama": "Dilimin üst sınırı (son dilimde boş)"
+                    },
+                    {
+                        "ad": "alt",
+                        "formul": "önceki(ust; 0)",
+                        "aciklama": "Önceki dilimin üst sınırı"
+                    },
+                    {
+                        "ad": "dilim_ust",
+                        "formul": "eğer(boş_mu(ust); matrah; min(matrah; ust))"
+                    },
+                    {
+                        "ad": "vergi",
+                        "formul": "önceki(vergi; 0) + eğer(dilim_ust > alt; (dilim_ust - alt) * hücre(tarife; satır(); \"oran\") / 100; 0)",
+                        "aciklama": "Birikimli vergi"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "hesaplanan",
+            "formul": "eğer(beyan ve matrah > 0; son(dilimler; \"vergi\"; 0); 0)",
+            "aciklama": "Hesaplanan gelir vergisi"
+        },
+        {
+            "ad": "mahsup_stopaj",
+            "formul": "eğer(isyeri_dahil; stopaj_tutari; 0)"
+        },
+        {
+            "ad": "mahsup_diger",
+            "formul": "eğer(beyan; diger_kesinti; 0)"
+        },
+        {
+            "ad": "mahsup_sonrasi",
+            "formul": "hesaplanan - mahsup_stopaj - mahsup_diger"
+        },
+        {
+            "ad": "odenecek",
+            "formul": "max(0; mahsup_sonrasi)"
+        },
+        {
+            "ad": "taksit1",
+            "formul": "kuruş(odenecek / 2)",
+            "aciklama": "1. taksit (Mart)"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "stopaj",
+            "formul": "stopaj_tutari",
+            "etiket": "Kesilen stopaj"
+        },
+        {
+            "ad": "toplamGayrisafi",
+            "formul": "toplam_gayrisafi",
+            "etiket": "Gayrisafi gelir toplamı"
+        },
+        {
+            "ad": "kontrol",
+            "formul": "kontrol",
+            "etiket": "86/1-c kontrol toplamı"
+        },
+        {
+            "ad": "stopajsizDahil",
+            "formul": "eğer(stopajsiz_dahil; stopajsiz_isyeri; 0)",
+            "etiket": "Beyana giren stopajsız işyeri kirası"
+        },
+        {
+            "ad": "msiDahil",
+            "formul": "msi_dahil",
+            "etiket": "Beyana giren menkul sermaye iradı"
+        },
+        {
+            "ad": "istisna",
+            "formul": "uygulanan_istisna",
+            "etiket": "Uygulanan konut istisnası"
+        },
+        {
+            "ad": "konutDahil",
+            "formul": "eğer(konut_dahil; konut; 0)",
+            "etiket": "Beyana giren konut kirası"
+        },
+        {
+            "ad": "isyeriDahil",
+            "formul": "eğer(isyeri_dahil; stopajli_kira; 0) + eğer(stopajsiz_dahil; stopajsiz_isyeri; 0)",
+            "etiket": "Beyana giren işyeri kirası"
+        },
+        {
+            "ad": "hasilat",
+            "formul": "hasilat",
+            "etiket": "Hasılat"
+        },
+        {
+            "ad": "vergiyeTabi",
+            "formul": "vergiye_tabi",
+            "etiket": "Vergiye tabi hasılat"
+        },
+        {
+            "ad": "gider",
+            "formul": "gider_tutari",
+            "etiket": "İndirilecek gider"
+        },
+        {
+            "ad": "giderFazlasi",
+            "formul": "gider_fazlasi",
+            "etiket": "Gider fazlası"
+        },
+        {
+            "ad": "safi",
+            "formul": "safi",
+            "etiket": "Safi irat"
+        },
+        {
+            "ad": "digerBeyan",
+            "formul": "eğer(beyan; diger_beyan; 0)",
+            "etiket": "Beyana giren diğer gelir"
+        },
+        {
+            "ad": "matrah",
+            "formul": "matrah",
+            "etiket": "Matrah"
+        },
+        {
+            "ad": "hesaplanan",
+            "formul": "hesaplanan",
+            "etiket": "Hesaplanan vergi"
+        },
+        {
+            "ad": "mahsup",
+            "formul": "mahsup_stopaj + mahsup_diger",
+            "etiket": "Mahsup edilen vergiler"
+        },
+        {
+            "ad": "odenecek",
+            "formul": "odenecek",
+            "etiket": "Ödenecek vergi"
+        },
+        {
+            "ad": "iade",
+            "formul": "max(0; -mahsup_sonrasi)",
+            "etiket": "İade"
+        },
+        {
+            "ad": "taksit1",
+            "formul": "taksit1",
+            "etiket": "1. taksit"
+        },
+        {
+            "ad": "taksit2",
+            "formul": "kuruş(odenecek) - taksit1",
+            "etiket": "2. taksit"
+        },
+        {
+            "ad": "beyanVar",
+            "formul": "eğer(beyan; 1; 0)",
+            "etiket": "Beyan gerekir (1/0)"
+        },
+        {
+            "ad": "istisnaYok",
+            "formul": "eğer(istisna_yok; 1; 0)",
+            "etiket": "Konut istisnası uygulanmaz (1/0)"
+        },
+        {
+            "ad": "sinirAsildi",
+            "formul": "eğer(sinir_asildi; 1; 0)",
+            "etiket": "Gelir sınırı aşıldı (1/0; not için)"
+        },
+        {
+            "ad": "konutIstisnasi",
+            "formul": "konut_istisnasi",
+            "etiket": "Konut istisnası (not için)"
+        },
+        {
+            "ad": "konutAsan",
+            "formul": "konut_asan",
+            "etiket": "İstisnayı aşan konut kirası (not için)"
+        },
+        {
+            "ad": "stopajsizToplam",
+            "formul": "stopajsiz_toplam",
+            "etiket": "86/1-d toplamı (not için)"
+        },
+        {
+            "ad": "stopajsizBeyan",
+            "formul": "eğer(stopajsiz_dahil; 1; 0)",
+            "etiket": "86/1-d sınırı aşıldı (1/0; not için)"
+        },
+        {
+            "ad": "isyeriBeyan",
+            "formul": "eğer(isyeri_dahil; 1; 0)",
+            "etiket": "Stopajlı işyeri beyana girdi (1/0; not için)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "GİB ör.1 beyan yok (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 45000.0,
+                "isyeri": 290000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 1220000.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "beyanVar": 0.0,
+                "odenecek": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.2 gerçek gider (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 420000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "gercek",
+                "gercek_gider": 330000.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "gider": 293071.43,
+                "matrah": 79928.57,
+                "hesaplanan": 11989.29,
+                "odenecek": 11989.29
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.3 konut + stopajlı işyeri (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 432000.0,
+                "isyeri": 720000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 1.0,
+                "stopaj": 144000.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "beyanVar": 1.0,
+                "hasilat": 1152000.0,
+                "istisna": 47000.0,
+                "vergiyeTabi": 1105000.0,
+                "gider": 165750.0,
+                "matrah": 939250.0,
+                "hesaplanan": 233737.5,
+                "mahsup": 144000.0,
+                "odenecek": 89737.5,
+                "taksit1": 44868.75,
+                "taksit2": 44868.75
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Stopaj boş → oranla hesaplanır (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 432000.0,
+                "isyeri": 720000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "odenecek": 89737.5
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.5 E işyeri beyana girmez (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 108000.0,
+                "isyeri": 240000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "isyeriDahil": 0.0,
+                "vergiyeTabi": 61000.0,
+                "gider": 9150.0,
+                "matrah": 51850.0,
+                "hesaplanan": 7777.5,
+                "mahsup": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.5 F serbest meslek (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 108000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 1.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 2350000.0,
+                "diger_kesinti": 470000.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna": 0.0,
+                "gider": 16200.0,
+                "safi": 91800.0,
+                "matrah": 2441800.0,
+                "hesaplanan": 759630.0,
+                "odenecek": 289630.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.7 stopajsız işyeri (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 0.0,
+                "isyeri": 40000.0,
+                "stopajli": 0.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "beyanVar": 1.0,
+                "matrah": 34000.0,
+                "hesaplanan": 5100.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.9 istisna sınırı aşımı (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 480000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 1510000.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna": 0.0,
+                "gider": 72000.0,
+                "matrah": 408000.0,
+                "hesaplanan": 79160.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "GİB ör.12 gerçek gider (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 400000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "gercek",
+                "gercek_gider": 140000.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 360000.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "gider": 123550.0,
+                "safi": 229450.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "86/1 kontrol örneği (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 96000.0,
+                "isyeri": 120000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 12000.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "beyanVar": 1.0,
+                "konutDahil": 96000.0,
+                "isyeriDahil": 0.0,
+                "stopajsizDahil": 0.0,
+                "istisna": 47000.0,
+                "vergiyeTabi": 49000.0,
+                "gider": 7350.0,
+                "matrah": 41650.0,
+                "kontrol": 169000.0,
+                "mahsup": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Stopajsız sınır altı + diğer beyan (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 0.0,
+                "isyeri": 15000.0,
+                "stopajli": 0.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 200000.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "beyanVar": 0.0,
+                "isyeriDahil": 0.0,
+                "matrah": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Stopajsız sınır üstü kontrole girer (2025)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 0.0,
+                "isyeri": 300000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 30001.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 47000.0,
+                "stopajsiz_sinir": 18000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1200000.0,
+                "stopajli_sinir": 330000.0,
+                "tarife": [
+                    {
+                        "ust": 158000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 330000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 800000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 4300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "kontrol": 330001.0,
+                "isyeriDahil": 330001.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Gerçek gider karma oranlama (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 200000.0,
+                "isyeri": 500000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "gercek",
+                "gercek_gider": 70000.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "gider": 64200.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Ticari küçük konut dahil (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 10000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 1.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 500000.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "konutDahil": 10000.0,
+                "istisna": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2026 örnek: konut + stopajlı işyeri",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 300000.0,
+                "isyeri": 480000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "stopaj": 96000.0,
+                "vergiyeTabi": 722000.0,
+                "gider": 108300.0,
+                "matrah": 613700.0,
+                "hesaplanan": 128199.0,
+                "odenecek": 32199.0,
+                "taksit1": 16099.5,
+                "taksit2": 16099.5
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Sınır eşit: istisna var (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 100000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 1400000.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna": 58000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Sınır aşımı: istisna yok (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 100000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 1400001.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna": 0.0,
+                "matrah": 85000.0,
+                "hesaplanan": 12750.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Götürü gider (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 200000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "matrah": 120700.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Gerçek gider oranlaması (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 200000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "gercek",
+                "gercek_gider": 50000.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "gider": 35500.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Gider fazlası (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 100000.0,
+                "isyeri": 0.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "gercek",
+                "gercek_gider": 200000.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "safi": 0.0,
+                "hesaplanan": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Stopajsız sınır altı (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 0.0,
+                "isyeri": 15000.0,
+                "stopajli": 0.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "beyanVar": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Stopaj iadesi (2026)",
+            "param": {"kira_goturu_gider_orani": 15},
+            "girdi": {
+                "konut": 0.0,
+                "isyeri": 480000.0,
+                "stopajli": 1.0,
+                "stopajsiz": 0.0,
+                "stopaj_girildi": 0.0,
+                "stopaj": 0.0,
+                "gider": "goturu",
+                "gercek_gider": 0.0,
+                "ticari": 0.0,
+                "diger_gayrisafi": 0.0,
+                "msi": 0.0,
+                "diger_beyan": 0.0,
+                "diger_kesinti": 0.0,
+                "konut_istisna": 58000.0,
+                "stopajsiz_sinir": 22000.0,
+                "stopaj_orani": 20.0,
+                "gelir_siniri": 1500000.0,
+                "stopajli_sinir": 400000.0,
+                "tarife": [
+                    {
+                        "ust": 190000.0,
+                        "oran": 15.0
+                    },
+                    {
+                        "ust": 400000.0,
+                        "oran": 20.0
+                    },
+                    {
+                        "ust": 1000000.0,
+                        "oran": 27.0
+                    },
+                    {
+                        "ust": 5300000.0,
+                        "oran": 35.0
+                    },
+                    {
+                        "ust": null,
+                        "oran": 40.0
+                    }
+                ]
+            },
+            "beklenen": {
+                "matrah": 408000.0,
+                "hesaplanan": 72660.0,
+                "odenecek": 0.0,
+                "iade": 23340.0
+            },
+            "tolerans": 0.005
+        }
+    ]
+}

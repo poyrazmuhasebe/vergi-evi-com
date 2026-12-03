@@ -1,0 +1,1301 @@
+{
+  "bicim": 1,
+  "aciklama": "Vergi cezaları (213 s. VUK). mod: vz = vergi ziyaı (md. 344: 1 kat, 359 kaçakçılık 3 kat; süresinden sonra kendiliğinden beyanda %50; mükellefiyetsiz faaliyette %50 artırım; tekerrürde %50 artırım, önceki kesinleşen cezayı aşamaz; md. 343 en az ceza haddi: damga vergisinde kâğıt başına en az tutar, diğerlerinde altı kesilmez), usul = genel usulsüzlük (md. 352 cetvel tutarı, re'sen takdirde 2 kat, aynı nevi sonrakiler 1/4 (md. 337), tekerrürde %25), ozel = özel usulsüzlük (md. 353/1–4, 7524 s.K. katları, üst sınırlar). İndirim md. 376 %50; usulsüzlükte uzlaşma sınırına kadar %75 (ek md. 1). Cetvel ve sınır tutarları vergicezasi_* parametrelerinden Calculator'a girdi olarak gelir (seçilen mükellef grubu/derecenin ve tespit sırasının tutarı dahil). Evet/hayır girdileri 1/0; evet/hayır çıktıları 1/0.",
+  "girdiler": [
+    {
+      "ad": "mod",
+      "tur": "secim",
+      "etiket": "Ceza türü",
+      "secenekler": [
+        "vz",
+        "usul",
+        "ozel"
+      ]
+    },
+    {
+      "ad": "vergi",
+      "tur": "sayi",
+      "etiket": "Ziyaa uğratılan vergi (TL)"
+    },
+    {
+      "ad": "fiil",
+      "tur": "secim",
+      "etiket": "Fiil",
+      "secenekler": [
+        "normal",
+        "kacakcilik",
+        "istirak"
+      ]
+    },
+    {
+      "ad": "gec_beyan",
+      "tur": "sayi",
+      "etiket": "Süresinden sonra kendiliğinden beyan (1/0)"
+    },
+    {
+      "ad": "kayit_disi",
+      "tur": "sayi",
+      "etiket": "Mükellefiyetsiz faaliyet (1/0)"
+    },
+    {
+      "ad": "damga",
+      "tur": "sayi",
+      "etiket": "Damga vergisi (1/0)"
+    },
+    {
+      "ad": "tekerrur",
+      "tur": "sayi",
+      "etiket": "Tekerrür (1/0)"
+    },
+    {
+      "ad": "onceki_ceza_var",
+      "tur": "sayi",
+      "etiket": "Önceki kesinleşen ceza girildi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "onceki_ceza",
+      "tur": "sayi",
+      "etiket": "Önceki kesinleşen ceza (TL)"
+    },
+    {
+      "ad": "grup",
+      "tur": "secim",
+      "etiket": "Mükellef grubu",
+      "secenekler": [
+        "sermaye",
+        "birinci",
+        "ikinci",
+        "beyan",
+        "basit",
+        "muaf"
+      ]
+    },
+    {
+      "ad": "derece",
+      "tur": "sayi",
+      "etiket": "Usulsüzlük derecesi (1/2)"
+    },
+    {
+      "ad": "resen",
+      "tur": "sayi",
+      "etiket": "Re'sen takdiri gerektiren fiil (1/0)"
+    },
+    {
+      "ad": "cetvel_tutari",
+      "tur": "sayi",
+      "etiket": "1 sayılı cetvel tutarı (seçilen grup ve derece, TL)"
+    },
+    {
+      "ad": "adet",
+      "tur": "sayi",
+      "etiket": "Usulsüzlük / belge / tespit sayısı"
+    },
+    {
+      "ad": "bent",
+      "tur": "secim",
+      "etiket": "353. madde bendi",
+      "secenekler": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "ad": "meblag",
+      "tur": "sayi",
+      "etiket": "Belgeye yazılması gereken tutar (TL)"
+    },
+    {
+      "ad": "tespit",
+      "tur": "sayi",
+      "etiket": "Tespit sırası (1–6)"
+    },
+    {
+      "ad": "katsayi",
+      "tur": "sayi",
+      "etiket": "7524 s.K. katı (1, 2, 3, 6)"
+    },
+    {
+      "ad": "tespit_asgari",
+      "tur": "sayi",
+      "etiket": "2 sayılı cetvel: tespit sırasına göre asgari tutar (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "en_az_ceza",
+      "tur": "sayi",
+      "etiket": "En az ceza haddi (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "en_az_damga",
+      "tur": "sayi",
+      "etiket": "Damga vergisinde kâğıt başına en az ceza (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "uzlasma_siniri",
+      "tur": "sayi",
+      "etiket": "Usulsüzlükte %75 indirim / uzlaşma sınırı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ozel_yillik_ust",
+      "tur": "sayi",
+      "etiket": "353/1-2 yıllık üst sınır (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ozel_tespit_ust",
+      "tur": "sayi",
+      "etiket": "353/2 tespit başına üst sınır (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ozel3_tutari",
+      "tur": "sayi",
+      "etiket": "353/3 belge başına ceza (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ozel3_yillik_ust",
+      "tur": "sayi",
+      "etiket": "353/3 yıllık üst sınır (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ozel4_tutari",
+      "tur": "sayi",
+      "etiket": "353/4 tespit başına ceza (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "mod <> \"vz\" veya fiil = \"normal\" veya fiil = \"kacakcilik\" veya fiil = \"istirak\"",
+      "mesaj": "Geçersiz seçim; formu yeniden doldurun."
+    },
+    {
+      "kosul": "mod <> \"vz\" veya (vergi >= 0,01 ve vergi <= 10000000000000)",
+      "mesaj": "Ziyaa uğratılan vergiyi girin (0'dan büyük olmalı).",
+      "alan": "vergi"
+    },
+    {
+      "kosul": "mod <> \"vz\" veya (tekerrur <> 1 veya onceki_ceza_var <> 1 veya (onceki_ceza >= 0,01 ve onceki_ceza <= 10000000000000))",
+      "mesaj": "Önceki kesinleşen ceza tutarı 0'dan büyük olmalıdır.",
+      "alan": "onceki"
+    },
+    {
+      "kosul": "mod <> \"usul\" veya ((grup = \"sermaye\" veya grup = \"birinci\" veya grup = \"ikinci\" veya grup = \"beyan\" veya grup = \"basit\" veya grup = \"muaf\") ve (derece = 1 veya derece = 2))",
+      "mesaj": "Geçersiz seçim; formu yeniden doldurun."
+    },
+    {
+      "kosul": "mod <> \"usul\" veya (adet >= 1 ve adet <= 100000)",
+      "mesaj": "Adet 1 ile 100.000 arasında bir tam sayı olmalıdır.",
+      "alan": "adet"
+    },
+    {
+      "kosul": "mod <> \"usul\" veya (tekerrur <> 1 veya onceki_ceza_var <> 1 veya (onceki_ceza >= 0,01 ve onceki_ceza <= 10000000000000))",
+      "mesaj": "Önceki kesinleşen ceza tutarı 0'dan büyük olmalıdır.",
+      "alan": "onceki"
+    },
+    {
+      "kosul": "mod <> \"ozel\" veya ((bent = \"1\" veya bent = \"2\" veya bent = \"3\" veya bent = \"4\") ve (katsayi = 1 veya katsayi = 3 veya katsayi = 2 veya katsayi = 6) ve tespit >= 1 ve tespit <= 6)",
+      "mesaj": "Geçersiz seçim; formu yeniden doldurun."
+    },
+    {
+      "kosul": "mod <> \"ozel\" veya (adet >= 1 ve adet <= 100000)",
+      "mesaj": "Adet 1 ile 100.000 arasında bir tam sayı olmalıdır.",
+      "alan": "oadet"
+    },
+    {
+      "kosul": "mod <> \"ozel\" veya bent <> \"1\" veya (meblag >= 0,01 ve meblag <= 10000000000000)",
+      "mesaj": "Belgeye yazılması gereken tutarı girin (0'dan büyük olmalı).",
+      "alan": "meblag"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "kacakcilik_kati",
+      "formul": "3",
+      "aciklama": "VUK md. 344/2: 359. maddedeki fiillerde vergi ziyaı cezası 3 kat (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "gec_beyan_carpani",
+      "formul": "0,5",
+      "aciklama": "VUK md. 344/1: süresinden sonra kendiliğinden beyanda cezanın %50'si (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "kayit_disi_carpani",
+      "formul": "1,5",
+      "aciklama": "VUK md. 344/3: mükellefiyetsiz faaliyette %50 artırım (× 1,5) (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "resen_kati",
+      "formul": "2",
+      "aciklama": "VUK md. 352: re'sen takdirde usulsüzlük cezası 2 kat (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "sonraki_bolen",
+      "formul": "4",
+      "aciklama": "VUK md. 336: aynı nevi sonraki usulsüzlüklerde her biri için 1/4 (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "tekerrur_vz_orani",
+      "formul": "0,5",
+      "aciklama": "VUK md. 339: vergi ziyaında tekerrür artırımı %50 (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "tekerrur_usul_orani",
+      "formul": "0,25",
+      "aciklama": "VUK md. 339: usulsüzlükte tekerrür artırımı %25 (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "belge_orani",
+      "formul": "0,10",
+      "aciklama": "VUK md. 353/1: belge tutarının %10'u (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "uzlasma_alti_indirim",
+      "formul": "75",
+      "aciklama": "VUK ek md. 1 / md. 376: uzlaşma sınırına kadar usulsüzlükte indirim %75 (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "genel_indirim",
+      "formul": "50",
+      "aciklama": "VUK md. 376: genel indirim %50 (yasal sabit; değişirse burada güncelleyin)"
+    },
+    {
+      "ad": "vz_kat",
+      "formul": "eğer(fiil = \"kacakcilik\"; kacakcilik_kati; 1)",
+      "aciklama": "Vergi ziyaı katı (359. madde kaçakçılık 3 kat)"
+    },
+    {
+      "ad": "temel_ceza",
+      "formul": "vergi * vz_kat",
+      "aciklama": "Temel vergi ziyaı cezası"
+    },
+    {
+      "ad": "gec_beyan_sonrasi",
+      "formul": "eğer(gec_beyan = 1; temel_ceza * gec_beyan_carpani; temel_ceza)",
+      "aciklama": "Süresinden sonra kendiliğinden beyanda %50 uygulanır"
+    },
+    {
+      "ad": "kayit_disi_sonrasi",
+      "formul": "eğer(kayit_disi = 1; gec_beyan_sonrasi * kayit_disi_carpani; gec_beyan_sonrasi)",
+      "aciklama": "Mükellefiyetsiz faaliyette %50 artırım"
+    },
+    {
+      "ad": "birim_ceza",
+      "formul": "cetvel_tutari * eğer(resen = 1; resen_kati; 1)",
+      "aciklama": "İlk usulsüzlük cezası (re'sen takdirde 2 kat)"
+    },
+    {
+      "ad": "sonraki_cezalar",
+      "formul": "(adet - 1) * birim_ceza / sonraki_bolen",
+      "aciklama": "Aynı nevi sonraki usulsüzlükler (her biri 1/4)"
+    },
+    {
+      "ad": "usulsuzluk_cezasi",
+      "formul": "birim_ceza + sonraki_cezalar",
+      "aciklama": "Tekerrür öncesi usulsüzlük cezası"
+    },
+    {
+      "ad": "tekerrur_tabani",
+      "formul": "eğer(mod = \"vz\"; kayit_disi_sonrasi * tekerrur_vz_orani; usulsuzluk_cezasi * tekerrur_usul_orani)",
+      "aciklama": "Tekerrür artırımı (vergi ziyaında %50, usulsüzlükte %25)"
+    },
+    {
+      "ad": "tekerrur_artisi",
+      "formul": "eğer(mod <> \"ozel\" ve tekerrur = 1; eğer(onceki_ceza_var = 1; min(tekerrur_tabani; onceki_ceza); tekerrur_tabani); 0)",
+      "aciklama": "Artırım kesinleşen önceki cezayı aşamaz"
+    },
+    {
+      "ad": "ozel_kat",
+      "formul": "eğer(bent = \"1\" veya bent = \"2\"; katsayi; 1)",
+      "aciklama": "7524 s.K. katı yalnız 353/1 ve 353/2'de"
+    },
+    {
+      "ad": "belge_yuzdesi",
+      "formul": "eğer(bent = \"1\"; meblag * belge_orani; 0)",
+      "aciklama": "353/1: belge tutarının %10'u"
+    },
+    {
+      "ad": "belge_basi_ceza",
+      "formul": "eğer(bent = \"1\"; max(belge_yuzdesi; tespit_asgari) * ozel_kat; eğer(bent = \"2\"; tespit_asgari * ozel_kat; eğer(bent = \"3\"; ozel3_tutari; ozel4_tutari)))",
+      "aciklama": "Belge (353/4'te tespit) başına ceza"
+    },
+    {
+      "ad": "ust_sinir",
+      "formul": "eğer(bent = \"1\"; ozel_yillik_ust; eğer(bent = \"2\"; min(ozel_tespit_ust; ozel_yillik_ust); eğer(bent = \"3\"; ozel3_yillik_ust; 0)))",
+      "aciklama": "Üst sınır (353/4'te yok)"
+    },
+    {
+      "ad": "ozel_hesaplanan",
+      "formul": "belge_basi_ceza * adet",
+      "aciklama": "Üst sınır uygulanmadan özel usulsüzlük cezası"
+    },
+    {
+      "ad": "hesaplanan_ceza",
+      "formul": "kuruş(eğer(mod = \"vz\"; kayit_disi_sonrasi + tekerrur_artisi; eğer(mod = \"usul\"; usulsuzluk_cezasi + tekerrur_artisi; eğer(bent = \"4\"; ozel_hesaplanan; min(ozel_hesaplanan; ust_sinir)))))",
+      "aciklama": "Ceza (en az ceza haddi öncesi)"
+    },
+    {
+      "ad": "en_az_tutar",
+      "formul": "eğer(damga = 1; en_az_damga; en_az_ceza)",
+      "aciklama": "Md. 343 en az ceza haddi"
+    },
+    {
+      "ad": "kesilmez",
+      "formul": "mod = \"vz\" ve damga <> 1 ve hesaplanan_ceza > 0 ve hesaplanan_ceza < en_az_tutar",
+      "aciklama": "Haddin altındaki ceza kesilmez (damga dışı)"
+    },
+    {
+      "ad": "damga_asgari",
+      "formul": "mod = \"vz\" ve damga = 1 ve hesaplanan_ceza < en_az_tutar",
+      "aciklama": "Damga vergisinde kâğıt başına en az ceza uygulanır"
+    },
+    {
+      "ad": "ceza_tutari",
+      "formul": "eğer(kesilmez; 0; eğer(damga_asgari; en_az_tutar; hesaplanan_ceza))",
+      "aciklama": "Kesilecek ceza"
+    },
+    {
+      "ad": "usulsuzluk_mu",
+      "formul": "mod <> \"vz\"",
+      "aciklama": "Usulsüzlük ya da özel usulsüzlük"
+    },
+    {
+      "ad": "indirim_yuzdesi",
+      "formul": "eğer(usulsuzluk_mu ve ceza_tutari <= uzlasma_siniri; uzlasma_alti_indirim; genel_indirim)",
+      "aciklama": "Md. 376 indirim oranı (ek md. 1: sınıra kadar usulsüzlükte %75)"
+    },
+    {
+      "ad": "indirim_tutari",
+      "formul": "kuruş(ceza_tutari * indirim_yuzdesi / 100)",
+      "aciklama": "376. madde indirimi"
+    },
+    {
+      "ad": "indirimli_ceza",
+      "formul": "kuruş(ceza_tutari - indirim_tutari)",
+      "aciklama": "İndirimli ödenecek ceza"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "kat",
+      "formul": "eğer(mod = \"vz\"; vz_kat; eğer(mod = \"ozel\"; ozel_kat; 1))",
+      "etiket": "Kat"
+    },
+    {
+      "ad": "temel",
+      "formul": "kuruş(temel_ceza)",
+      "etiket": "Temel ceza"
+    },
+    {
+      "ad": "gecIndirim",
+      "formul": "kuruş(temel_ceza - gec_beyan_sonrasi)",
+      "etiket": "Geç beyan indirimi"
+    },
+    {
+      "ad": "kayitArtis",
+      "formul": "kuruş(kayit_disi_sonrasi - gec_beyan_sonrasi)",
+      "etiket": "Mükellefiyetsiz faaliyet artırımı"
+    },
+    {
+      "ad": "tekerrurArtis",
+      "formul": "kuruş(tekerrur_artisi)",
+      "etiket": "Tekerrür artırımı"
+    },
+    {
+      "ad": "ceza",
+      "formul": "ceza_tutari",
+      "etiket": "Ceza"
+    },
+    {
+      "ad": "kesilmez",
+      "formul": "eğer(kesilmez; 1; 0)",
+      "etiket": "Ceza kesilmez (1/0)"
+    },
+    {
+      "ad": "asgariUyg",
+      "formul": "eğer(damga_asgari; 1; 0)",
+      "etiket": "Damga en az ceza uygulandı (1/0)"
+    },
+    {
+      "ad": "enAz",
+      "formul": "en_az_tutar",
+      "etiket": "En az ceza haddi"
+    },
+    {
+      "ad": "toplam",
+      "formul": "kuruş(vergi + ceza_tutari)",
+      "etiket": "Vergi + ceza"
+    },
+    {
+      "ad": "toplamIndirimli",
+      "formul": "eğer(mod = \"vz\"; kuruş(vergi + indirimli_ceza); 0)",
+      "etiket": "Vergi aslı + indirimli ceza"
+    },
+    {
+      "ad": "indirimOran",
+      "formul": "indirim_yuzdesi",
+      "etiket": "İndirim oranı (%)"
+    },
+    {
+      "ad": "indirim",
+      "formul": "indirim_tutari",
+      "etiket": "376. madde indirimi"
+    },
+    {
+      "ad": "indirimli",
+      "formul": "indirimli_ceza",
+      "etiket": "İndirimli ödenecek ceza"
+    },
+    {
+      "ad": "uzlasma",
+      "formul": "eğer(eğer(usulsuzluk_mu; ceza_tutari > uzlasma_siniri; fiil = \"normal\" ve ceza_tutari > 0); 1; 0)",
+      "etiket": "Uzlaşma başvurusu yapılabilir (1/0)"
+    },
+    {
+      "ad": "birim",
+      "formul": "birim_ceza",
+      "etiket": "Cetvel tutarı (ilk usulsüzlük)"
+    },
+    {
+      "ad": "sonraki",
+      "formul": "kuruş(sonraki_cezalar)",
+      "etiket": "Aynı nevi sonraki usulsüzlükler"
+    },
+    {
+      "ad": "yuzde",
+      "formul": "kuruş(belge_yuzdesi)",
+      "etiket": "Belge tutarının %10'u"
+    },
+    {
+      "ad": "belge",
+      "formul": "kuruş(belge_basi_ceza)",
+      "etiket": "Belge başına ceza"
+    },
+    {
+      "ad": "hesap",
+      "formul": "kuruş(ozel_hesaplanan)",
+      "etiket": "Hesaplanan (üst sınır öncesi)"
+    },
+    {
+      "ad": "ust",
+      "formul": "ust_sinir",
+      "etiket": "Üst sınır (353/4'te 0 = yok)"
+    },
+    {
+      "ad": "sinirlandi",
+      "formul": "eğer(bent <> \"4\" ve ozel_hesaplanan > ust_sinir; 1; 0)",
+      "etiket": "Üst sınır uygulandı (1/0)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Vergi ziyaı 100.000 (içerik)",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 100000,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 100000,
+        "indirim": 50000,
+        "indirimli": 50000,
+        "toplamIndirimli": 150000,
+        "uzlasma": 1
+      }
+    },
+    {
+      "ad": "Kaçakçılık 3 kat",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 100000,
+        "fiil": "kacakcilik",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 300000,
+        "indirim": 150000,
+        "indirimli": 150000,
+        "toplamIndirimli": 250000,
+        "uzlasma": 0
+      }
+    },
+    {
+      "ad": "Usulsüzlük sermaye I. derece",
+      "girdi": {
+        "mod": "usul",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 35000,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 35000,
+        "indirimOran": 75,
+        "indirimli": 8750,
+        "uzlasma": 0
+      }
+    },
+    {
+      "ad": "Usulsüzlük 3 adet",
+      "girdi": {
+        "mod": "usul",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 35000,
+        "adet": 3,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 52500,
+        "indirimOran": 50,
+        "indirimli": 26250,
+        "uzlasma": 1
+      }
+    },
+    {
+      "ad": "353/1 250.000",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 250000,
+        "tespit": 1,
+        "katsayi": 1,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 25000,
+        "indirimli": 6250
+      }
+    },
+    {
+      "ad": "Muaf esnaf II. derece",
+      "girdi": {
+        "mod": "usul",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "muaf",
+        "derece": 2,
+        "resen": 0,
+        "cetvel_tutari": 1700,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 1700
+      }
+    },
+    {
+      "ad": "Geç beyan + kayıt dışı + tekerrür",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 10000,
+        "fiil": "normal",
+        "gec_beyan": 1,
+        "kayit_disi": 1,
+        "damga": 0,
+        "tekerrur": 1,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "temel": 10000,
+        "gecIndirim": 5000,
+        "kayitArtis": 2500,
+        "tekerrurArtis": 3750,
+        "ceza": 11250
+      }
+    },
+    {
+      "ad": "Tekerrür önceki ceza sınırı",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 100000,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 1,
+        "onceki_ceza_var": 1,
+        "onceki_ceza": 20000,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 120000
+      }
+    },
+    {
+      "ad": "En az ceza haddi: kesilmez",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 250,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "kesilmez": 1,
+        "ceza": 0,
+        "uzlasma": 0
+      }
+    },
+    {
+      "ad": "Damga vergisi en az ceza",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 100,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 1,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "kesilmez": 0,
+        "asgariUyg": 1,
+        "ceza": 150,
+        "indirimli": 75,
+        "toplamIndirimli": 175
+      }
+    },
+    {
+      "ad": "Damga asgari üstü",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 1000,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 1,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 1000
+      }
+    },
+    {
+      "ad": "Re'sen + tekerrür",
+      "girdi": {
+        "mod": "usul",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 1,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "birinci",
+        "derece": 1,
+        "resen": 1,
+        "cetvel_tutari": 17000,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "birim": 34000,
+        "ceza": 42500,
+        "indirimOran": 50
+      }
+    },
+    {
+      "ad": "353/1 asgari (2. tespit)",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 50000,
+        "tespit": 2,
+        "katsayi": 1,
+        "tespit_asgari": 35000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 35000
+      }
+    },
+    {
+      "ad": "353/1 3 kat",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 50000,
+        "tespit": 1,
+        "katsayi": 3,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 51000
+      }
+    },
+    {
+      "ad": "353/2 tespit sınırı",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 100,
+        "bent": "2",
+        "meblag": 0,
+        "tespit": 6,
+        "katsayi": 1,
+        "tespit_asgari": 170000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "hesap": 17000000,
+        "ceza": 1700000,
+        "sinirlandi": 1
+      }
+    },
+    {
+      "ad": "353/3 yıllık sınır",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 20,
+        "bent": "3",
+        "meblag": 0,
+        "tespit": 1,
+        "katsayi": 1,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 87000
+      }
+    },
+    {
+      "ad": "353/4",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 2,
+        "bent": "4",
+        "meblag": 0,
+        "tespit": 1,
+        "katsayi": 3,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 6000
+      }
+    },
+    {
+      "ad": "353/1 yıllık sınır",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 2,
+        "bent": "1",
+        "meblag": 1000000000.0,
+        "tespit": 1,
+        "katsayi": 1,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "beklenen": {
+        "ceza": 17000000
+      }
+    },
+    {
+      "ad": "Hata: vergi 0",
+      "girdi": {
+        "mod": "vz",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "hata": "Ziyaa uğratılan vergiyi girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Hata: adet 0",
+      "girdi": {
+        "mod": "usul",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 35000,
+        "adet": 0,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 0,
+        "katsayi": 0,
+        "tespit_asgari": 0,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "hata": "Adet 1 ile 100.000 arasında bir tam sayı olmalıdır."
+    },
+    {
+      "ad": "Hata: meblağ 0",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 1,
+        "bent": "1",
+        "meblag": 0,
+        "tespit": 1,
+        "katsayi": 1,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "hata": "Belgeye yazılması gereken tutarı girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Hata: geçersiz bent",
+      "girdi": {
+        "mod": "ozel",
+        "vergi": 0,
+        "fiil": "normal",
+        "gec_beyan": 0,
+        "kayit_disi": 0,
+        "damga": 0,
+        "tekerrur": 0,
+        "onceki_ceza_var": 0,
+        "onceki_ceza": 0,
+        "grup": "sermaye",
+        "derece": 1,
+        "resen": 0,
+        "cetvel_tutari": 0,
+        "adet": 1,
+        "bent": "5",
+        "meblag": 0,
+        "tespit": 1,
+        "katsayi": 1,
+        "tespit_asgari": 17000,
+        "en_az_ceza": 300,
+        "en_az_damga": 150,
+        "uzlasma_siniri": 40000,
+        "ozel_yillik_ust": 17000000,
+        "ozel_tespit_ust": 1700000,
+        "ozel3_tutari": 8700,
+        "ozel3_yillik_ust": 87000,
+        "ozel4_tutari": 3000
+      },
+      "hata": "Geçersiz seçim; formu yeniden doldurun."
+    }
+  ]
+}

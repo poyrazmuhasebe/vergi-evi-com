@@ -1,0 +1,54 @@
+{
+  "bicim": 1,
+  "aciklama": "Emekli zammı. SSK (4/a) ve Bağ-Kur (4/b): aylık, önceki 6 aylık TÜFE değişimi kadar artırılır (negatif değişimde düşmez); artış sonrası aylık en düşük aylığın altında kalırsa ödeme en düşük aylığa tamamlanır. Memur emeklisi (5434): memur maaş zammıyla aynı (toplu sözleşme artışı + enflasyon farkı). Dönem oranlarını araç toplu sözleşme takviminden bulur ve girdi olarak verir.",
+  "girdiler": [
+    {"ad": "statu", "tur": "secim", "etiket": "Emeklilik statüsü", "secenekler": ["ssk", "bagkur", "memur"]},
+    {"ad": "mevcut_aylik", "tur": "sayi", "etiket": "Mevcut aylık (TL)"},
+    {"ad": "tufe", "tur": "sayi", "etiket": "6 aylık TÜFE değişimi (%)"},
+    {"ad": "en_dusuk_aylik", "tur": "sayi", "etiket": "En düşük emekli aylığı (TL; 0 = uygulanmaz)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."},
+    {"ad": "donem_bicimi_uygun", "tur": "sayi", "etiket": "Zam dönemi YYYY-01 / YYYY-07 biçiminde mi (1 = evet)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."},
+    {"ad": "donem_takvimde", "tur": "sayi", "etiket": "Dönem ve önceki dönem toplu sözleşme takviminde var mı (1 = evet)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."},
+    {"ad": "onceki_donem_orani", "tur": "sayi", "etiket": "Önceki dönemin toplu sözleşme artışı (%; memur)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: toplu sözleşme artış takvimi (dönem takvimdeyse)."},
+    {"ad": "yeni_donem_orani", "tur": "sayi", "etiket": "Zam döneminin toplu sözleşme artışı (%; memur)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler: toplu sözleşme artış takvimi (dönem takvimdeyse)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "statu = \"ssk\" veya statu = \"bagkur\" veya statu = \"memur\"", "mesaj": "Emeklilik statüsünü seçin: SSK, Bağ-Kur ya da memur emeklisi."},
+    {"kosul": "mevcut_aylik > 0 ve mevcut_aylik <= 1000000000", "mesaj": "Mevcut aylığı girin (0'dan büyük olmalı)."},
+    {"kosul": "tufe >= -50 ve tufe <= 200", "mesaj": "6 aylık TÜFE oranı -50 ile 200 arasında bir yüzde olmalıdır (ör. 12,5)."},
+    {"kosul": "statu <> \"memur\" veya donem_takvimde = 1", "mesaj": "Zam dönemi toplu sözleşme takviminde yok; listeden bir dönem seçin."},
+    {"kosul": "statu = \"memur\" veya donem_bicimi_uygun = 1", "mesaj": "Zam dönemini listeden seçin."}
+  ],
+  "adimlar": [
+    {"ad": "memur", "formul": "statu = \"memur\"", "aciklama": "Memur emeklisi mi (5434; toplu sözleşmeye göre artış)"},
+    {"ad": "enflasyon_farki", "formul": "eğer(memur; max(0; yuvarla_tam(((1 + tufe / 100) / (1 + onceki_donem_orani / 100) - 1) * 100 + 0,000000001; 2)); 0)", "aciklama": "Memur: enflasyon farkı (%), 2 haneye yuvarlanır; negatifse 0. Diğer statülerde 0"},
+    {"ad": "memur_carpani", "formul": "(1 + enflasyon_farki / 100) * (1 + yeni_donem_orani / 100)", "aciklama": "Memur: toplam zam çarpanı (1 + fark) × (1 + yeni dönem artışı)"},
+    {"ad": "tufe_artisi", "formul": "max(0; tufe)", "aciklama": "SSK / Bağ-Kur: artış oranı = 6 aylık TÜFE (negatifse 0)"},
+    {"ad": "yeni_aylik", "formul": "eğer(memur; kuruş(mevcut_aylik * memur_carpani); kuruş(mevcut_aylik * (1 + tufe_artisi / 100)))", "aciklama": "Zamlı aylık (kuruşa yuvarlanır)"},
+    {"ad": "en_dusuge_tamamlanir", "formul": "değil memur ve en_dusuk_aylik > 0 ve yeni_aylik < en_dusuk_aylik", "aciklama": "SSK / Bağ-Kur: zamlı aylık en düşük aylığın altında mı (memur emeklisinde uygulanmaz)"}
+  ],
+  "ciktilar": [
+    {"ad": "oran", "formul": "eğer(memur; yuvarla_tam((memur_carpani - 1) * 100 + 0,000000001; 2); tufe_artisi)", "etiket": "Toplam artış oranı (%)"},
+    {"ad": "fark", "formul": "enflasyon_farki", "etiket": "Enflasyon farkı (%; memur)"},
+    {"ad": "tsz", "formul": "eğer(memur; yeni_donem_orani; 0)", "etiket": "Toplu sözleşme artışı (%; memur)"},
+    {"ad": "yeniAylik", "formul": "yeni_aylik", "etiket": "Zamlı aylık"},
+    {"ad": "artisTutari", "formul": "kuruş(yeni_aylik - mevcut_aylik)", "etiket": "Artış tutarı"},
+    {"ad": "enDusukUygulanir", "formul": "eğer(en_dusuge_tamamlanir; 1; 0)", "etiket": "En düşük aylık uygulanır mı (1 = evet)"},
+    {"ad": "odenecek", "formul": "eğer(en_dusuge_tamamlanir; kuruş(en_dusuk_aylik); yeni_aylik)", "etiket": "Ödenecek aylık"},
+    {"ad": "ilave", "formul": "eğer(en_dusuge_tamamlanir; kuruş(en_dusuk_aylik - yeni_aylik); 0)", "etiket": "En düşük aylığa tamamlama tutarı"}
+  ],
+  "testler": [
+    {"ad": "SSK 20.000, Temmuz 2026, TÜFE %17,76", "girdi": {"statu": "ssk", "mevcut_aylik": 20000, "tufe": 17.76, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 11, "yeni_donem_orani": 7}, "beklenen": {"oran": 17.76, "yeniAylik": 23552, "enDusukUygulanir": 0, "ilave": 0, "odenecek": 23552}},
+    {"ad": "Bağ-Kur 15.000 en düşük aylığa tamamlanır", "girdi": {"statu": "bagkur", "mevcut_aylik": 15000, "tufe": 17.76, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 11, "yeni_donem_orani": 7}, "beklenen": {"oran": 17.76, "yeniAylik": 17664, "enDusukUygulanir": 1, "ilave": 5888, "odenecek": 23552}},
+    {"ad": "Memur emeklisi 40.000, Temmuz 2026", "girdi": {"statu": "memur", "mevcut_aylik": 40000, "tufe": 17.76, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 11, "yeni_donem_orani": 7}, "beklenen": {"fark": 6.09, "tsz": 7, "oran": 13.52, "yeniAylik": 45406.52, "odenecek": 45406.52, "enDusukUygulanir": 0}},
+    {"ad": "Memur emeklisi Ocak 2027, enflasyon farkı sıfır", "girdi": {"statu": "memur", "mevcut_aylik": 40000, "tufe": 6.5, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"odenecek": 42000}},
+    {"ad": "Memur emeklisinde en düşük aylık uygulanmaz", "girdi": {"statu": "memur", "mevcut_aylik": 10000, "tufe": 0, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"enDusukUygulanir": 0, "odenecek": 10500}},
+    {"ad": "Negatif TÜFE aylığı düşürmez", "girdi": {"statu": "ssk", "mevcut_aylik": 30000, "tufe": -1, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"oran": 0, "yeniAylik": 30000, "enDusukUygulanir": 0, "ilave": 0, "odenecek": 30000}},
+    {"ad": "En düşük aylık 0 ise tamamlama yok", "girdi": {"statu": "ssk", "mevcut_aylik": 10000, "tufe": 10, "en_dusuk_aylik": 0, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"odenecek": 11000}},
+    {"ad": "Kuruş yuvarlama: 21.345,67 × 1,0815", "girdi": {"statu": "bagkur", "mevcut_aylik": 21345.67, "tufe": 8.15, "en_dusuk_aylik": 0, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "beklenen": {"yeniAylik": 23085.34}},
+    {"ad": "Geçersiz statü", "girdi": {"statu": "diger", "mevcut_aylik": 20000, "tufe": 10, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "hata": "Emeklilik statüsünü seçin: SSK, Bağ-Kur ya da memur emeklisi."},
+    {"ad": "Sıfır aylık", "girdi": {"statu": "ssk", "mevcut_aylik": 0, "tufe": 10, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "hata": "Mevcut aylığı girin (0'dan büyük olmalı)."},
+    {"ad": "TÜFE aralık dışı", "girdi": {"statu": "memur", "mevcut_aylik": 20000, "tufe": -60, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 1, "onceki_donem_orani": 7, "yeni_donem_orani": 5}, "hata": "6 aylık TÜFE oranı -50 ile 200 arasında bir yüzde olmalıdır (ör. 12,5)."},
+    {"ad": "Memur: takvimde olmayan dönem", "girdi": {"statu": "memur", "mevcut_aylik": 20000, "tufe": 10, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 1, "donem_takvimde": 0, "onceki_donem_orani": 0, "yeni_donem_orani": 0}, "hata": "Zam dönemi toplu sözleşme takviminde yok; listeden bir dönem seçin."},
+    {"ad": "SSK: biçimsiz dönem", "girdi": {"statu": "ssk", "mevcut_aylik": 20000, "tufe": 10, "en_dusuk_aylik": 23552, "donem_bicimi_uygun": 0, "donem_takvimde": 0, "onceki_donem_orani": 0, "yeni_donem_orani": 0}, "hata": "Zam dönemini listeden seçin."}
+  ]
+}

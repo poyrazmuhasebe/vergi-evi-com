@@ -1,0 +1,388 @@
+{
+    "bicim": 1,
+    "aciklama": "Proforma fatura kalem ve toplam hesabı. Satır: tutar = miktar × birim fiyat, iskonto = tutar × iskonto %, net = tutar − iskonto, KDV = net × KDV %, satır toplamı = net + KDV; her satır tutarı kuruşa yuvarlanır. Belge toplamları yuvarlanmış satır tutarlarının toplamıdır (yazdırılan belgede satırların toplamı alt toplamla kuruşu kuruşuna tutsun diye); KDV dökümü oran bazında (küçükten büyüğe) matrah ve KDV toplamı. Kalemleri kod okur ve doğrular (iletiler satır numarası içerdiği için kodda: miktar > 0, fiyat ≥ 0, iskonto 0–100, KDV oranı listeden, tutar ≤ 1 trilyon, en çok 50 kalem); formüle yalnız geçerli kalemler liste olarak gelir. Firma/kişi bilgileri hiç gelmez.",
+    "girdiler": [
+        {
+            "ad": "kalemler",
+            "tur": "liste",
+            "etiket": "Kalemler",
+            "kaynak": "kod",
+            "aciklama": "Formdaki dolu satırlar (kod okur ve doğrular): miktar, birim fiyat, iskonto %, KDV %.",
+            "sutunlar": [
+                {
+                    "ad": "miktar",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "fiyat",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "iskonto_orani",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "kdv_orani",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "dogrulamalar": [],
+    "adimlar": [
+        {
+            "ad": "satirlar",
+            "aciklama": "Kalem satırları (her tutar kuruşa yuvarlanır)",
+            "plan": {
+                "satir": "satır_sayısı(kalemler)",
+                "adimlar": [
+                    {
+                        "ad": "kdv_orani",
+                        "formul": "hücre(kalemler; satır(); \"kdv_orani\")"
+                    },
+                    {
+                        "ad": "tutar",
+                        "formul": "kuruş(hücre(kalemler; satır(); \"miktar\") * hücre(kalemler; satır(); \"fiyat\"))",
+                        "aciklama": "Miktar × birim fiyat"
+                    },
+                    {
+                        "ad": "iskonto_tutari",
+                        "formul": "kuruş(tutar * hücre(kalemler; satır(); \"iskonto_orani\") / 100)"
+                    },
+                    {
+                        "ad": "net",
+                        "formul": "kuruş(tutar - iskonto_tutari)",
+                        "aciklama": "KDV matrahı"
+                    },
+                    {
+                        "ad": "kdv_tutari",
+                        "formul": "kuruş(net * kdv_orani / 100)"
+                    },
+                    {
+                        "ad": "toplam",
+                        "formul": "kuruş(net + kdv_tutari)",
+                        "aciklama": "Satır toplamı"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "oran_gruplari",
+            "formul": "grupla(satirlar; \"kdv_orani\"; \"net\"; \"kdv_tutari\")",
+            "aciklama": "KDV oranına göre (küçükten büyüğe) net ve KDV toplamları"
+        },
+        {
+            "ad": "kdv_dokumu",
+            "aciklama": "Oran bazında KDV dökümü (kuruşa yuvarlanmış)",
+            "plan": {
+                "satir": "satır_sayısı(oran_gruplari)",
+                "adimlar": [
+                    {
+                        "ad": "oran",
+                        "formul": "hücre(oran_gruplari; satır(); \"kdv_orani\")"
+                    },
+                    {
+                        "ad": "matrah",
+                        "formul": "kuruş(hücre(oran_gruplari; satır(); \"net\"))"
+                    },
+                    {
+                        "ad": "kdv",
+                        "formul": "kuruş(hücre(oran_gruplari; satır(); \"kdv_tutari\"))"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "matrah",
+            "formul": "kuruş(topla(satirlar; \"net\"))"
+        },
+        {
+            "ad": "kdv_toplami",
+            "formul": "kuruş(topla(satirlar; \"kdv_tutari\"))"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "ara_toplam",
+            "formul": "kuruş(topla(satirlar; \"tutar\"))",
+            "etiket": "Ara toplam"
+        },
+        {
+            "ad": "iskonto_toplami",
+            "formul": "kuruş(topla(satirlar; \"iskonto_tutari\"))",
+            "etiket": "İskonto"
+        },
+        {
+            "ad": "matrah",
+            "etiket": "KDV matrahı"
+        },
+        {
+            "ad": "kdv_toplami",
+            "etiket": "Hesaplanan KDV"
+        },
+        {
+            "ad": "genel_toplam",
+            "formul": "kuruş(matrah + kdv_toplami)",
+            "etiket": "Genel toplam"
+        },
+        {
+            "ad": "satirlar",
+            "etiket": "Kalem satırları (görünüm)"
+        },
+        {
+            "ad": "kdv_dokumu",
+            "etiket": "KDV dökümü (görünüm)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "İçerik örneği: 3 kalem, iki KDV oranı",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 4,
+                        "fiyat": 3750,
+                        "iskonto_orani": 10,
+                        "kdv_orani": 20
+                    },
+                    {
+                        "miktar": 1,
+                        "fiyat": 2000,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 20
+                    },
+                    {
+                        "miktar": 12,
+                        "fiyat": 87.45,
+                        "iskonto_orani": 5,
+                        "kdv_orani": 10
+                    }
+                ]
+            },
+            "beklenen": {
+                "ara_toplam": 18049.4,
+                "iskonto_toplami": 1552.47,
+                "matrah": 16496.93,
+                "kdv_toplami": 3199.69,
+                "genel_toplam": 19696.62,
+                "kdv_dokumu": [
+                    {
+                        "oran": 10,
+                        "matrah": 996.93,
+                        "kdv": 99.69
+                    },
+                    {
+                        "oran": 20,
+                        "matrah": 15500,
+                        "kdv": 3100
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "İçerik örneği: 3. satır",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 12,
+                        "fiyat": 87.45,
+                        "iskonto_orani": 5,
+                        "kdv_orani": 10
+                    }
+                ]
+            },
+            "beklenen": {
+                "satirlar": [
+                    {
+                        "kdv_orani": 10,
+                        "tutar": 1049.4,
+                        "iskonto_tutari": 52.47,
+                        "net": 996.93,
+                        "kdv_tutari": 99.69,
+                        "toplam": 1096.62
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "Kenar: %0 KDV, %100 iskonto, 0,335 × 3 = 1,005 → 1,01",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 3,
+                        "fiyat": 0.335,
+                        "iskonto_orani": 100,
+                        "kdv_orani": 0
+                    },
+                    {
+                        "miktar": 1.5,
+                        "fiyat": 10,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 1
+                    }
+                ]
+            },
+            "beklenen": {
+                "genel_toplam": 15.15,
+                "satirlar": [
+                    {
+                        "kdv_orani": 0,
+                        "tutar": 1.01,
+                        "iskonto_tutari": 1.01,
+                        "net": 0,
+                        "kdv_tutari": 0,
+                        "toplam": 0
+                    },
+                    {
+                        "kdv_orani": 1,
+                        "tutar": 15,
+                        "iskonto_tutari": 0,
+                        "net": 15,
+                        "kdv_tutari": 0.15,
+                        "toplam": 15.15
+                    }
+                ],
+                "kdv_dokumu": [
+                    {
+                        "oran": 0,
+                        "matrah": 0,
+                        "kdv": 0
+                    },
+                    {
+                        "oran": 1,
+                        "matrah": 15,
+                        "kdv": 0.15
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "Döküm sırası küçükten büyüğe",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 1,
+                        "fiyat": 100,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 20
+                    },
+                    {
+                        "miktar": 1,
+                        "fiyat": 100,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 1
+                    },
+                    {
+                        "miktar": 1,
+                        "fiyat": 100,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 10
+                    },
+                    {
+                        "miktar": 1,
+                        "fiyat": 50,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 1
+                    }
+                ]
+            },
+            "beklenen": {
+                "kdv_dokumu": [
+                    {
+                        "oran": 1,
+                        "matrah": 150,
+                        "kdv": 1.5
+                    },
+                    {
+                        "oran": 10,
+                        "matrah": 100,
+                        "kdv": 10
+                    },
+                    {
+                        "oran": 20,
+                        "matrah": 100,
+                        "kdv": 20
+                    }
+                ],
+                "genel_toplam": 381.5
+            }
+        },
+        {
+            "ad": "Kuruş birikimi (satır yuvarlamaları toplanır)",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 1,
+                        "fiyat": 0.105,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 20
+                    },
+                    {
+                        "miktar": 1,
+                        "fiyat": 0.105,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 20
+                    },
+                    {
+                        "miktar": 1,
+                        "fiyat": 0.105,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 20
+                    }
+                ]
+            },
+            "beklenen": {
+                "ara_toplam": 0.33,
+                "kdv_toplami": 0.06,
+                "genel_toplam": 0.39
+            }
+        },
+        {
+            "ad": "Tek kalem iskontolu",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 2,
+                        "fiyat": 1250,
+                        "iskonto_orani": 12.5,
+                        "kdv_orani": 20
+                    }
+                ]
+            },
+            "beklenen": {
+                "ara_toplam": 2500,
+                "iskonto_toplami": 312.5,
+                "matrah": 2187.5,
+                "kdv_toplami": 437.5,
+                "genel_toplam": 2625
+            }
+        },
+        {
+            "ad": "Büyük tutar",
+            "girdi": {
+                "kalemler": [
+                    {
+                        "miktar": 1000,
+                        "fiyat": 1000000000,
+                        "iskonto_orani": 0,
+                        "kdv_orani": 20
+                    }
+                ]
+            },
+            "beklenen": {
+                "genel_toplam": 1200000000000
+            }
+        },
+        {
+            "ad": "Boş liste",
+            "girdi": {
+                "kalemler": []
+            },
+            "beklenen": {
+                "ara_toplam": 0,
+                "genel_toplam": 0,
+                "kdv_dokumu": []
+            }
+        }
+    ]
+}

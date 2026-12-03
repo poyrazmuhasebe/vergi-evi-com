@@ -1,0 +1,372 @@
+{
+ "bicim": 1,
+ "aciklama": "Kira artışı (TBK md. 344) = App\\Tools\\Kiraartis\\Calculator::calc. Yeni kira = kira + kuruş(kira × oran / 100); oran, kararlaştırılan oran yasal sınırı (yenileme ayında açıklanmış TÜFE 12 aylık ortalama değişimi) aşmıyorsa o, aşıyorsa yasal sınırdır. Sözleşme başlangıcı verilirse yenileme günü (yenileme ayında başlangıç günü, ay sonuna kırpılır) en az bir tam kira yılı sonra olmalıdır; tam yıl sayısı 5 ve üstüyse hakkaniyet notu gösterilir. Yasal oran kodda Yıllık Parametreler'deki kira_artis_tablosu'ndan (yenileme ayının satırı) okunur.",
+ "girdiler": [
+  {
+   "ad": "kira",
+   "tur": "sayi",
+   "etiket": "Mevcut aylık kira (TL)"
+  },
+  {
+   "ad": "yil",
+   "tur": "sayi",
+   "etiket": "Yenileme yılı"
+  },
+  {
+   "ad": "ay",
+   "tur": "sayi",
+   "etiket": "Yenileme ayı (1–12)"
+  },
+  {
+   "ad": "yasal",
+   "tur": "sayi",
+   "etiket": "Yasal sınır oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yenileme ayına uygulanan TÜFE 12 aylık ortalama değişimi: Site Ayarları → Yıllık Parametreler → kira_artis_tablosu (veri ayı + 1 = kira ayı)."
+  },
+  {
+   "ad": "karar_var",
+   "tur": "sayi",
+   "etiket": "Kararlaştırılan oran girildi mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: oran alanı doluysa 1."
+  },
+  {
+   "ad": "karar",
+   "tur": "sayi",
+   "etiket": "Kararlaştırılan artış oranı (%)"
+  },
+  {
+   "ad": "baslangic_var",
+   "tur": "sayi",
+   "etiket": "Sözleşme başlangıç tarihi girildi mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: tarih alanı doluysa 1 (biçim denetimi kodda)."
+  },
+  {
+   "ad": "baslangic",
+   "tur": "tarih",
+   "etiket": "Sözleşme başlangıç tarihi"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "kira > 0 ve kira <= 100000000000",
+   "mesaj": "Mevcut kira bedelini girin (0'dan büyük olmalı).",
+   "alan": "kira"
+  },
+  {
+   "kosul": "karar_var = 0 veya (karar >= 0 ve karar <= 1000)",
+   "mesaj": "Kararlaştırılan artış oranı 0 ile 1000 arasında olmalıdır.",
+   "alan": "oran"
+  },
+  {
+   "kosul": "baslangic_var = 0 veya (gün_farkı(baslangic; yenileme_gunu) > 0 ve tam_yil >= 1)",
+   "mesaj": "Sözleşme başlangıç tarihi, seçilen yenileme ayından en az bir yıl önce olmalıdır (kira artışı kira yılı dolunca yapılır).",
+   "alan": "baslangic",
+   "sonra": "tam_yil"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "yenileme_gunu",
+   "formul": "tarih(yil; ay; min(günü(baslangic); günü(ay_sonu(tarih(yil; ay; 1)))))",
+   "aciklama": "Yenileme ayında sözleşme başlangıç günü (ay sonuna kırpılır)"
+  },
+  {
+   "ad": "tam_yil",
+   "formul": "aşağı(ay_farkı(baslangic; yenileme_gunu) / 12)",
+   "aciklama": "Başlangıçtan yenileme gününe tam kira yılı (29 Şubat yıldönümü 28 Şubat)"
+  },
+  {
+   "ad": "asim",
+   "formul": "karar_var = 1 ve karar > yasal",
+   "aciklama": "Kararlaştırılan oran yasal sınırı aşıyor mu"
+  },
+  {
+   "ad": "uygulanan_oran",
+   "formul": "eğer(karar_var = 1 ve değil asim; karar; yasal)"
+  },
+  {
+   "ad": "artis",
+   "formul": "kuruş(kira * uygulanan_oran / 100)"
+  },
+  {
+   "ad": "yeni_kira",
+   "formul": "kuruş(kira + artis)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "oran",
+   "formul": "uygulanan_oran",
+   "etiket": "Uygulanan artış oranı (%)"
+  },
+  {
+   "ad": "asim",
+   "formul": "asim",
+   "etiket": "Sınır aşımı"
+  },
+  {
+   "ad": "artis",
+   "formul": "artis",
+   "etiket": "Aylık artış"
+  },
+  {
+   "ad": "yeni",
+   "formul": "yeni_kira",
+   "etiket": "Yeni aylık kira"
+  },
+  {
+   "ad": "yasalYeni",
+   "formul": "kuruş(kira + kuruş(kira * yasal / 100))",
+   "etiket": "Yasal sınırla yeni kira"
+  },
+  {
+   "ad": "kararYeni",
+   "formul": "eğer(karar_var = 1; kuruş(kira + kuruş(kira * karar / 100)); boş())",
+   "etiket": "Kararlaştırılan oranla yeni kira (girilmediyse boş)"
+  },
+  {
+   "ad": "yillikFark",
+   "formul": "kuruş(artis * 12)",
+   "etiket": "Yıllık fark"
+  },
+  {
+   "ad": "yeniYillik",
+   "formul": "kuruş(yeni_kira * 12)",
+   "etiket": "Yeni yıllık kira"
+  },
+  {
+   "ad": "yil",
+   "formul": "eğer(baslangic_var = 1; tam_yil; boş())",
+   "etiket": "Tam kira yılı (başlangıç girilmediyse boş)"
+  },
+  {
+   "ad": "besYil",
+   "formul": "baslangic_var = 1 ve tam_yil >= 5",
+   "etiket": "Beş yıl doldu mu"
+  },
+  {
+   "ad": "ayFarki",
+   "formul": "baslangic_var = 1 ve ayı(baslangic) <> ay",
+   "etiket": "Yenileme ayı başlangıç ayından farklı mı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 20.000 TL, Kasım 2026, %31,23",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 0,
+    "baslangic": "2000-01-01"
+   },
+   "beklenen": {
+    "oran": 31.23,
+    "artis": 6246,
+    "yeni": 26246,
+    "yillikFark": 74952,
+    "yeniYillik": 314952
+   }
+  },
+  {
+   "ad": "Kararlaştırılan %40 sınırı aşıyor",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 1,
+    "karar": 40,
+    "baslangic_var": 0,
+    "baslangic": "2000-01-01"
+   },
+   "beklenen": {
+    "asim": true,
+    "oran": 31.23,
+    "yeni": 26246,
+    "yasalYeni": 26246,
+    "kararYeni": 28000
+   }
+  },
+  {
+   "ad": "Kararlaştırılan %25 sınırın altında",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 1,
+    "karar": 25,
+    "baslangic_var": 0,
+    "baslangic": "2000-01-01"
+   },
+   "beklenen": {
+    "asim": false,
+    "oran": 25,
+    "yeni": 25000
+   }
+  },
+  {
+   "ad": "Kuruş yuvarlama",
+   "girdi": {
+    "kira": 12345.67,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 0,
+    "baslangic": "2000-01-01"
+   },
+   "beklenen": {
+    "yeni": 16201.22
+   }
+  },
+  {
+   "ad": "Beş yıl: 15.11.2021 → Kasım 2026",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2021-11-15"
+   },
+   "beklenen": {
+    "yil": 5,
+    "besYil": true,
+    "ayFarki": false
+   }
+  },
+  {
+   "ad": "Dört yıl: 30.11.2022 → Kasım 2026",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2022-11-30"
+   },
+   "beklenen": {
+    "yil": 4,
+    "besYil": false
+   }
+  },
+  {
+   "ad": "Ay farkı: Mart başlangıç, Kasım yenileme",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2024-03-01"
+   },
+   "beklenen": {
+    "ayFarki": true
+   }
+  },
+  {
+   "ad": "29 Şubat başlangıç → Şubat 2025: 1 yıl",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2025,
+    "ay": 2,
+    "yasal": 58.51,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2024-02-29"
+   },
+   "beklenen": {
+    "yil": 1,
+    "ayFarki": false
+   }
+  },
+  {
+   "ad": "29 Şubat başlangıç → Şubat 2028: 4 yıl",
+   "girdi": {
+    "kira": 20000,
+    "yil": 2028,
+    "ay": 2,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2024-02-29"
+   },
+   "beklenen": {
+    "yil": 4
+   }
+  },
+  {
+   "ad": "Hata: 29 Şubat başlangıç, Ocak 2025 yenileme",
+   "girdi": {
+    "kira": 1000,
+    "yil": 2025,
+    "ay": 1,
+    "yasal": 58.51,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2024-02-29"
+   },
+   "hata": "Sözleşme başlangıç tarihi, seçilen yenileme ayından en az bir yıl önce olmalıdır (kira artışı kira yılı dolunca yapılır)."
+  },
+  {
+   "ad": "Hata: kira sıfır",
+   "girdi": {
+    "kira": 0,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 0,
+    "baslangic": "2000-01-01"
+   },
+   "hata": "Mevcut kira bedelini girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: negatif oran",
+   "girdi": {
+    "kira": 1000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 1,
+    "karar": -5,
+    "baslangic_var": 0,
+    "baslangic": "2000-01-01"
+   },
+   "hata": "Kararlaştırılan artış oranı 0 ile 1000 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: başlangıç bir yıldan yakın",
+   "girdi": {
+    "kira": 1000,
+    "yil": 2026,
+    "ay": 11,
+    "yasal": 31.23,
+    "karar_var": 0,
+    "karar": 0,
+    "baslangic_var": 1,
+    "baslangic": "2026-01-10"
+   },
+   "hata": "Sözleşme başlangıç tarihi, seçilen yenileme ayından en az bir yıl önce olmalıdır (kira artışı kira yılı dolunca yapılır)."
+  }
+ ]
+}

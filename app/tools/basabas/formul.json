@@ -1,0 +1,57 @@
+{
+  "bicim": 1,
+  "aciklama": "Başabaş noktası (maliyet-hacim-kâr). birim katkı payı = fiyat − birim değişken maliyet; başabaş miktarı = sabit giderler / birim katkı payı (tam adet yukarı yuvarlanır; kayan nokta artığı için 0,000000001 pay); hedef kâr miktarı = (sabit giderler + hedef kâr) / birim katkı payı; güvenlik marjı = (planlanan − başabaş) / planlanan; faaliyet kaldıracı = toplam katkı payı / faaliyet kârı (kâr 0,000000001'den büyükken). Ara değerler yuvarlanmaz. Hedef kâr ve planlanan satış isteğe bağlıdır (hedef_var / plan_var = 0 boş, 1 girildi; boşken ilgili çıktılar 0 ve görünümde '—'). Boş ya da sayı olmayan tutarlar −1 olarak verilir.",
+  "girdiler": [
+    {"ad": "sabit", "tur": "sayi", "etiket": "Sabit giderler (TL)"},
+    {"ad": "fiyat", "tur": "sayi", "etiket": "Birim satış fiyatı (TL)"},
+    {"ad": "degisken", "tur": "sayi", "etiket": "Birim değişken maliyet (TL)"},
+    {"ad": "hedef", "tur": "sayi", "etiket": "Hedef kâr (TL)"},
+    {"ad": "hedef_var", "tur": "sayi", "etiket": "Hedef kâr girildi mi (0 boş, 1 girildi)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."},
+    {"ad": "plan", "tur": "sayi", "etiket": "Planlanan satış miktarı"},
+    {"ad": "plan_var", "tur": "sayi", "etiket": "Planlanan satış girildi mi (0 boş, 1 girildi)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "sabit >= 0 ve sabit <= 10000000000000", "mesaj": "Sabit giderleri girin (0 veya daha büyük olmalı)."},
+    {"kosul": "fiyat > 0 ve fiyat <= 10000000000000", "mesaj": "Birim satış fiyatını girin (0'dan büyük olmalı)."},
+    {"kosul": "degisken >= 0 ve degisken <= 10000000000000", "mesaj": "Birim değişken maliyeti girin (0 veya daha büyük olmalı)."},
+    {"kosul": "fiyat > degisken", "mesaj": "Birim satış fiyatı birim değişken maliyetten büyük olmalıdır; aksi halde her satış zarar ettirir ve başabaş noktası oluşmaz."},
+    {"kosul": "hedef_var = 0 veya (hedef >= 0 ve hedef <= 10000000000000)", "mesaj": "Hedef kâr 0 veya daha büyük olmalıdır."},
+    {"kosul": "plan_var = 0 veya (plan > 0 ve plan <= 10000000000000)", "mesaj": "Planlanan satış miktarı 0'dan büyük olmalıdır."}
+  ],
+  "adimlar": [
+    {"ad": "katki_payi", "formul": "fiyat - degisken", "aciklama": "Birim katkı payı"},
+    {"ad": "basabas_miktari", "formul": "sabit / katki_payi", "aciklama": "Başabaş satış miktarı (kesirli)"},
+    {"ad": "hedef_miktari", "formul": "eğer(hedef_var = 1; (sabit + hedef) / katki_payi; 0)", "aciklama": "Hedef kâra ulaşmak için gereken satış miktarı (kesirli)"},
+    {"ad": "plan_kari", "formul": "eğer(plan_var = 1; plan * katki_payi - sabit; 0)", "aciklama": "Planlanan satışta faaliyet kârı / zararı"},
+    {"ad": "kaldirac_var", "formul": "eğer(plan_var = 1 ve plan_kari > 0,000000001; 1; 0)", "aciklama": "Faaliyet kaldıracı yalnız kâr pozitifken tanımlıdır (1 var, 0 yok)"}
+  ],
+  "ciktilar": [
+    {"ad": "katki_payi", "etiket": "Birim katkı payı"},
+    {"ad": "katki_orani", "formul": "katki_payi / fiyat * 100", "etiket": "Katkı payı oranı (%)"},
+    {"ad": "basabas_miktari", "etiket": "Başabaş miktarı"},
+    {"ad": "basabas_adedi", "formul": "yukarı(basabas_miktari - 0,000000001)", "etiket": "Başabaş miktarı (tam adet)"},
+    {"ad": "basabas_tutari", "formul": "basabas_miktari * fiyat", "etiket": "Başabaş satış tutarı"},
+    {"ad": "hedef_miktari", "etiket": "Hedef kâr için gereken miktar"},
+    {"ad": "hedef_adedi", "formul": "eğer(hedef_var = 1; yukarı(hedef_miktari - 0,000000001); 0)", "etiket": "Hedef kâr için gereken miktar (tam adet)"},
+    {"ad": "hedef_tutari", "formul": "eğer(hedef_var = 1; hedef_miktari * fiyat; 0)", "etiket": "Hedef kâr için gereken satış tutarı"},
+    {"ad": "guvenlik_miktari", "formul": "eğer(plan_var = 1; plan - basabas_miktari; 0)", "etiket": "Güvenlik marjı (miktar)"},
+    {"ad": "guvenlik_orani", "formul": "eğer(plan_var = 1; (plan - basabas_miktari) / plan * 100; 0)", "etiket": "Güvenlik marjı oranı (%)"},
+    {"ad": "plan_satis", "formul": "eğer(plan_var = 1; plan * fiyat; 0)", "etiket": "Planlanan satış tutarı"},
+    {"ad": "plan_kari", "etiket": "Planlanan satışta kâr / zarar"},
+    {"ad": "kaldirac_var", "etiket": "Faaliyet kaldıracı tanımlı mı (1 / 0)"},
+    {"ad": "kaldirac", "formul": "eğer(kaldirac_var = 1; plan * katki_payi / plan_kari; 0)", "etiket": "Faaliyet kaldıracı"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği (hedef ve plan ile)", "girdi": {"sabit": 300000, "fiyat": 250, "degisken": 150, "hedef": 100000, "hedef_var": 1, "plan": 5000, "plan_var": 1}, "beklenen": {"katki_payi": 100, "katki_orani": 40, "basabas_miktari": 3000, "basabas_adedi": 3000, "basabas_tutari": 750000, "hedef_miktari": 4000, "hedef_adedi": 4000, "hedef_tutari": 1000000, "guvenlik_miktari": 2000, "guvenlik_orani": 40, "plan_satis": 1250000, "plan_kari": 200000, "kaldirac_var": 1, "kaldirac": 2.5}, "tolerans": 0.005},
+    {"ad": "Kesirli miktar yukarı yuvarlanır (3.030,30 → 3.031)", "girdi": {"sabit": 100000, "fiyat": 75, "degisken": 42, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "beklenen": {"basabas_miktari": 3030.303, "basabas_adedi": 3031, "kaldirac_var": 0}, "tolerans": 0.001},
+    {"ad": "Sabit gider 0", "girdi": {"sabit": 0, "fiyat": 10, "degisken": 0, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "beklenen": {"basabas_miktari": 0, "basabas_adedi": 0, "katki_orani": 100}, "tolerans": 0.005},
+    {"ad": "Plan başabaşın altında: zarar, kaldıraç yok", "girdi": {"sabit": 300000, "fiyat": 250, "degisken": 150, "hedef": 0, "hedef_var": 0, "plan": 2000, "plan_var": 1}, "beklenen": {"guvenlik_miktari": -1000, "guvenlik_orani": -50, "plan_kari": -100000, "kaldirac_var": 0}, "tolerans": 0.005},
+    {"ad": "Kayan nokta: 0,3 / 0,1 tam 3 adet", "girdi": {"sabit": 0.3, "fiyat": 0.2, "degisken": 0.1, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "beklenen": {"basabas_adedi": 3}},
+    {"ad": "Hata: fiyat ≤ maliyet", "girdi": {"sabit": 1000, "fiyat": 100, "degisken": 100, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "hata": "Birim satış fiyatı birim değişken maliyetten büyük olmalıdır; aksi halde her satış zarar ettirir ve başabaş noktası oluşmaz."},
+    {"ad": "Hata: fiyat 0", "girdi": {"sabit": 1000, "fiyat": 0, "degisken": 0, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "hata": "Birim satış fiyatını girin (0'dan büyük olmalı)."},
+    {"ad": "Hata: sabit gider boş", "girdi": {"sabit": -1, "fiyat": 10, "degisken": 5, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "hata": "Sabit giderleri girin (0 veya daha büyük olmalı)."},
+    {"ad": "Hata: değişken maliyet negatif", "girdi": {"sabit": 1000, "fiyat": 10, "degisken": -1, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 0}, "hata": "Birim değişken maliyeti girin (0 veya daha büyük olmalı)."},
+    {"ad": "Hata: hedef kâr negatif", "girdi": {"sabit": 1000, "fiyat": 10, "degisken": 5, "hedef": -1, "hedef_var": 1, "plan": 0, "plan_var": 0}, "hata": "Hedef kâr 0 veya daha büyük olmalıdır."},
+    {"ad": "Hata: plan 0", "girdi": {"sabit": 1000, "fiyat": 10, "degisken": 5, "hedef": 0, "hedef_var": 0, "plan": 0, "plan_var": 1}, "hata": "Planlanan satış miktarı 0'dan büyük olmalıdır."}
+  ]
+}

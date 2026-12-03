@@ -1,0 +1,5440 @@
+{
+    "bicim": 1,
+    "aciklama": "SMMM aylık asgari defter tutma ücreti (2026 Serbest Muhasebecilik, SMMM ve YMM Asgari Ücret Tarifesi, RG 17.12.2025/33110). Tarife ücreti (Ek-1-A Tablo I; basit usulde Ek-1-B Tablo II-4) il grubu ve işçi aralığına göre Yıllık Parametreler'deki smmmucret_tarife tablosundan kod tarafından okunup girdi olarak gelir. ara = taban × (1 + Σ ilave % / 100) (Not 3.1 şube her biri %20, en fazla %60; 3.2–3.8; 3.4 kooperatif üye; 3.6 nüfus), asgari = ara × indirim katsayıları sırayla (Not 4.2–4.6); KDV hariç = asgari / (1 + KDV/100); stopaj = brüt × stopaj % (basit usulde yok). Seçim girdileri 1/0; evet/hayır çıktıları 1/0. İşlem kipi (kip = \"islem\"): Tablo II, III ve Ek-2 ücretleri param.smmm_islem_tarifesi ve dilim tablolarından; Not 3.9, 4.1, 4.3–4.6.",
+    "girdiler": [
+        {
+            "ad": "il",
+            "tur": "metin",
+            "etiket": "İl"
+        },
+        {
+            "ad": "satir",
+            "tur": "metin",
+            "etiket": "Mükellef türü (tarife satırı)"
+        },
+        {
+            "ad": "isci",
+            "tur": "sayi",
+            "etiket": "İşçi sayısı aralığı (0 işçisiz … 4: 50+)"
+        },
+        {
+            "ad": "sube",
+            "tur": "sayi",
+            "etiket": "Şube sayısı"
+        },
+        {
+            "ad": "nufus",
+            "tur": "sayi",
+            "etiket": "Merkez nüfusu artırımı (%)"
+        },
+        {
+            "ad": "uye",
+            "tur": "sayi",
+            "etiket": "Kooperatif üye sayısı"
+        },
+        {
+            "ad": "ilave_coklukdv",
+            "tur": "sayi",
+            "etiket": "Çoklu KDV oranı uygulanıyor (Not 3.2) (1/0)"
+        },
+        {
+            "ad": "ilave_isyeri",
+            "tur": "sayi",
+            "etiket": "Hizmet müşterinin işyerinde veriliyor (Not 3.3) (1/0)"
+        },
+        {
+            "ad": "ilave_disticaret",
+            "tur": "sayi",
+            "etiket": "Dış ticaret işlemi var (Not 3.5) (1/0)"
+        },
+        {
+            "ad": "ilave_enflasyon",
+            "tur": "sayi",
+            "etiket": "Enflasyon düzeltmesi yapılıyor (Not 3.7) (1/0)"
+        },
+        {
+            "ad": "ilave_teknokent",
+            "tur": "sayi",
+            "etiket": "Teknoloji geliştirme bölgesinde (Not 3.8) (1/0)"
+        },
+        {
+            "ad": "indirim_gayrifaal",
+            "tur": "sayi",
+            "etiket": "Gayrifaal işletme — tarifenin %40'ı (Not 4.2) (1/0)"
+        },
+        {
+            "ad": "indirim_ilce",
+            "tur": "sayi",
+            "etiket": "Nüfusu 50.000'in altındaki ilçe — %25 eksik (Not 4.3) (1/0)"
+        },
+        {
+            "ad": "indirim_ilkiki",
+            "tur": "sayi",
+            "etiket": "2026'da ilk kez gerçek usulde defter tutacak / 10380 sayılı CBK ile gerçek usule alınan, … (1/0)"
+        },
+        {
+            "ad": "indirim_engelli",
+            "tur": "sayi",
+            "etiket": "Müşteri engelli, ilk iki yıl — %25 indirim (Not 4.5) (1/0)"
+        },
+        {
+            "ad": "indirim_yolcu",
+            "tur": "sayi",
+            "etiket": "Şehir içi yolcu taşımacılığı, hasılat esaslı kazanç, bilanço usulü — %25 indirim (Not 4.6) (1/0)"
+        },
+        {
+            "ad": "ilave_gecersiz",
+            "tur": "sayi",
+            "etiket": "Listede olmayan ilave seçildi (1/0)",
+            "kaynak": "kod",
+            "aciklama": "Formdan gelen ilave anahtarlarından biri tanımlı değilse kod 1 verir."
+        },
+        {
+            "ad": "indirim_gecersiz",
+            "tur": "sayi",
+            "etiket": "Listede olmayan indirim seçildi (1/0)",
+            "kaynak": "kod",
+            "aciklama": "Formdan gelen indirim anahtarlarından biri tanımlı değilse kod 1 verir."
+        },
+        {
+            "ad": "stopaj_istendi",
+            "tur": "sayi",
+            "etiket": "Müşteri stopaj (tevkifat) yapıyor (1/0)"
+        },
+        {
+            "ad": "taban",
+            "tur": "sayi",
+            "etiket": "Tarife ücreti (aylık, KDV dahil)",
+            "kaynak": "parametre",
+            "aciklama": "Yıllık Parametreler → smmmucret_tarife (JSON) tablosundan il grubu ve işçi aralığına göre kod okur."
+        },
+        {
+            "ad": "taban_var",
+            "tur": "sayi",
+            "etiket": "Tarifede satır bulundu (1/0)",
+            "kaynak": "kod"
+        },
+        {
+            "ad": "kdv_orani",
+            "tur": "sayi",
+            "etiket": "KDV oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kdv_genel (bozuksa kod varsayılanı)."
+        },
+        {
+            "ad": "stopaj_orani",
+            "tur": "sayi",
+            "etiket": "Serbest meslek stopajı (%)",
+            "kaynak": "parametre",
+            "aciklama": "stopaj_smm (bozuksa kod varsayılanı)."
+        },
+        {
+            "ad": "kip",
+            "tur": "secim",
+            "etiket": "Hesap kipi (defter: defter tutma; islem: beyanname ve işlem ücretleri)",
+            "secenekler": [
+                "defter",
+                "islem"
+            ]
+        },
+        {
+            "ad": "kalem",
+            "tur": "metin",
+            "etiket": "İşlem kalemi (Tablo II/III ya da Ek-2 kodu)"
+        },
+        {
+            "ad": "miktar",
+            "tur": "sayi",
+            "etiket": "Miktar (adet, saat ya da ay)",
+            "kaynak": "kod",
+            "aciklama": "Formdaki miktar; boşsa 1, sayı değilse −1."
+        },
+        {
+            "ad": "matrah",
+            "tur": "sayi",
+            "etiket": "Hesaba esas tutar (iade, vergi, yatırım, aktif toplamı, net satış…)",
+            "kaynak": "kod",
+            "aciklama": "Formdaki tutar; boş ya da sayı değilse −1."
+        },
+        {
+            "ad": "matrah2",
+            "tur": "sayi",
+            "etiket": "Kredi tutarı (yalnız kredi tespiti)",
+            "kaynak": "kod",
+            "aciklama": "Formdaki tutar; boş ya da sayı değilse −1."
+        },
+        {
+            "ad": "isci_yuzden_fazla",
+            "tur": "sayi",
+            "etiket": "İşletmede 100'den fazla işçi var (III-4-A asgarisi uygulanmaz) (1/0)"
+        },
+        {
+            "ad": "ayni",
+            "tur": "sayi",
+            "etiket": "Ayni sermaye artırımı (Not 3.9) (1/0)"
+        }
+    ],
+    "tablolar": {
+        "iller": [
+            [
+                "Adana",
+                1
+            ],
+            [
+                "Ankara",
+                1
+            ],
+            [
+                "Antalya",
+                1
+            ],
+            [
+                "Balıkesir",
+                1
+            ],
+            [
+                "Bursa",
+                1
+            ],
+            [
+                "Denizli",
+                1
+            ],
+            [
+                "Eskişehir",
+                1
+            ],
+            [
+                "Gaziantep",
+                1
+            ],
+            [
+                "Mersin",
+                1
+            ],
+            [
+                "İstanbul",
+                1
+            ],
+            [
+                "İzmir",
+                1
+            ],
+            [
+                "Kayseri",
+                1
+            ],
+            [
+                "Kocaeli",
+                1
+            ],
+            [
+                "Konya",
+                1
+            ],
+            [
+                "Muğla",
+                1
+            ],
+            [
+                "Sakarya",
+                1
+            ],
+            [
+                "Samsun",
+                1
+            ],
+            [
+                "Tekirdağ",
+                1
+            ],
+            [
+                "Aydın",
+                2
+            ],
+            [
+                "Bolu",
+                2
+            ],
+            [
+                "Çanakkale",
+                2
+            ],
+            [
+                "Diyarbakır",
+                2
+            ],
+            [
+                "Edirne",
+                2
+            ],
+            [
+                "Hatay",
+                2
+            ],
+            [
+                "Kahramanmaraş",
+                2
+            ],
+            [
+                "Kırklareli",
+                2
+            ],
+            [
+                "Kütahya",
+                2
+            ],
+            [
+                "Malatya",
+                2
+            ],
+            [
+                "Manisa",
+                2
+            ],
+            [
+                "Trabzon",
+                2
+            ],
+            [
+                "Zonguldak",
+                2
+            ],
+            [
+                "Kırıkkale",
+                2
+            ],
+            [
+                "Bartın",
+                2
+            ],
+            [
+                "Karabük",
+                2
+            ],
+            [
+                "Yalova",
+                2
+            ],
+            [
+                "Düzce",
+                2
+            ],
+            [
+                "Osmaniye",
+                2
+            ],
+            [
+                "Çorum",
+                2
+            ],
+            [
+                "Şanlıurfa",
+                2
+            ],
+            [
+                "Adıyaman",
+                3
+            ],
+            [
+                "Afyonkarahisar",
+                3
+            ],
+            [
+                "Ağrı",
+                3
+            ],
+            [
+                "Amasya",
+                3
+            ],
+            [
+                "Artvin",
+                3
+            ],
+            [
+                "Batman",
+                3
+            ],
+            [
+                "Bilecik",
+                3
+            ],
+            [
+                "Burdur",
+                3
+            ],
+            [
+                "Çankırı",
+                3
+            ],
+            [
+                "Elazığ",
+                3
+            ],
+            [
+                "Erzincan",
+                3
+            ],
+            [
+                "Erzurum",
+                3
+            ],
+            [
+                "Giresun",
+                3
+            ],
+            [
+                "Isparta",
+                3
+            ],
+            [
+                "Nevşehir",
+                3
+            ],
+            [
+                "Van",
+                3
+            ],
+            [
+                "Kars",
+                3
+            ],
+            [
+                "Kastamonu",
+                3
+            ],
+            [
+                "Kırşehir",
+                3
+            ],
+            [
+                "Kilis",
+                3
+            ],
+            [
+                "Niğde",
+                3
+            ],
+            [
+                "Ordu",
+                3
+            ],
+            [
+                "Rize",
+                3
+            ],
+            [
+                "Sinop",
+                3
+            ],
+            [
+                "Sivas",
+                3
+            ],
+            [
+                "Tokat",
+                3
+            ],
+            [
+                "Uşak",
+                3
+            ],
+            [
+                "Yozgat",
+                3
+            ],
+            [
+                "Aksaray",
+                3
+            ],
+            [
+                "Karaman",
+                3
+            ],
+            [
+                "Ardahan",
+                4
+            ],
+            [
+                "Iğdır",
+                4
+            ],
+            [
+                "Bingöl",
+                4
+            ],
+            [
+                "Bitlis",
+                4
+            ],
+            [
+                "Gümüşhane",
+                4
+            ],
+            [
+                "Hakkari",
+                4
+            ],
+            [
+                "Mardin",
+                4
+            ],
+            [
+                "Muş",
+                4
+            ],
+            [
+                "Siirt",
+                4
+            ],
+            [
+                "Tunceli",
+                4
+            ],
+            [
+                "Bayburt",
+                4
+            ],
+            [
+                "Şırnak",
+                4
+            ]
+        ],
+        "satirlar": [
+            [
+                "isletme_ticari",
+                0,
+                0,
+                0,
+                1
+            ],
+            [
+                "isletme_imalat",
+                0,
+                0,
+                0,
+                1
+            ],
+            [
+                "isletme_zirai",
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                "isletme_apartman",
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                "isletme_dernek",
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                "serbest_meslek",
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                "bilanco_sahis_hizmet",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_sahis_alimsatim",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_sahis_imalat",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_ltd_hizmet",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_ltd_alimsatim",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_ltd_imalat",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_as_hizmet",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_as_alimsatim",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "bilanco_as_imalat",
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                "koop_koy",
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                "koop_esnaf",
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                "koop_turizm",
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                "koop_tasima",
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                "koop_ihale",
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                "koop_emanet",
+                0,
+                1,
+                1,
+                0
+            ],
+            [
+                "dernek_merkez",
+                0,
+                0,
+                1,
+                0
+            ],
+            [
+                "dernek_sube",
+                0,
+                0,
+                1,
+                0
+            ],
+            [
+                "basit_iscisiz",
+                1,
+                0,
+                0,
+                0
+            ],
+            [
+                "basit_iscili",
+                1,
+                0,
+                0,
+                0
+            ]
+        ],
+        "indirim_katsayilari": [
+            [
+                "gayrifaal",
+                0.4
+            ],
+            [
+                "ilce",
+                0.75
+            ],
+            [
+                "ilkiki",
+                0.5
+            ],
+            [
+                "engelli",
+                0.75
+            ],
+            [
+                "yolcu",
+                0.75
+            ]
+        ]
+    },
+    "dogrulamalar": [
+        {
+            "kosul": "tablo_tam(il; tablo.iller; 2; 0) > 0",
+            "mesaj": "İşletmenin bulunduğu ili seçin.",
+            "alan": "il"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (tablo_tam(satir; tablo.satirlar; 2; -1) >= 0)",
+            "mesaj": "Mükellef türünü seçin.",
+            "alan": "satir"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (tablo_tam(satir; tablo.satirlar; 2; 0) = 1 veya (isci >= 0 ve isci <= 4))",
+            "mesaj": "İşçi sayısı aralığını seçin.",
+            "alan": "isci"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (sube >= 0 ve sube <= 99)",
+            "mesaj": "Şube sayısını 0 ile 99 arasında tam sayı olarak girin.",
+            "alan": "sube"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (nufus = 0 veya nufus = 5 veya nufus = 10 veya nufus = 20 veya nufus = 35)",
+            "mesaj": "Nüfus artırımı %0, %5, %10, %20 veya %35 olmalıdır.",
+            "alan": "nufus"
+        },
+        {
+            "kosul": "ilave_gecersiz = 0",
+            "mesaj": "Geçersiz ilave seçimi.",
+            "alan": "ilave"
+        },
+        {
+            "kosul": "indirim_gecersiz = 0",
+            "mesaj": "Geçersiz indirim seçimi.",
+            "alan": "indirim"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (değil (tablo_tam(satir; tablo.satirlar; 2; 0) = 1 ve (ilave_enflasyon = 1 veya indirim_ilkiki = 1)))",
+            "mesaj": "Basit usulde enflasyon düzeltmesi ilavesi (Not 3.7) ve gerçek usule geçiş indirimi (Not 4.4) uygulanmaz.",
+            "alan": "ilave,indirim"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (değil (indirim_yolcu = 1 ve değil (tablo_tam(satir; tablo.satirlar; 4; 0) = 1)))",
+            "mesaj": "Şehir içi yolcu taşımacılığı indirimi (Not 4.6) yalnızca bilanço esasındaki satırlarda uygulanır.",
+            "alan": "indirim"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (değil (tablo_tam(satir; tablo.satirlar; 3; 0) = 1 ve (uye < 0 veya uye > 1000000)))",
+            "mesaj": "Üye sayısını 0 ile 1.000.000 arasında tam sayı olarak girin.",
+            "alan": "uye"
+        },
+        {
+            "kosul": "kip = \"islem\" veya (taban_var = 1)",
+            "mesaj": "Tarife parametresinde bu satır bulunamadı; Yıllık Parametreler'deki tarife tablosunu kontrol edin."
+        },
+        {
+            "kosul": "kip <> \"islem\" veya tablo_tam(kalem; param.smmm_islem_tarifesi; 2; 0) > 0",
+            "mesaj": "İşlem kalemini listeden seçin.",
+            "alan": "kalem"
+        },
+        {
+            "kosul": "kip <> \"islem\" veya (miktar > 0 ve miktar <= 100000)",
+            "mesaj": "Miktarı (adet, saat ya da ay) 0'dan büyük ve en çok 100.000 olarak girin.",
+            "alan": "miktar"
+        },
+        {
+            "kosul": "değil (islem_tur = 3 veya islem_tur = 5 veya islem_tur = 6 veya islem_tur = 7 veya islem_tur = 8) veya (matrah > 0 ve matrah <= 1000000000000000)",
+            "mesaj": "Hesaba esas tutarı girin (0'dan büyük).",
+            "alan": "matrah",
+            "sonra": "islem_tur"
+        },
+        {
+            "kosul": "islem_tur <> 7 veya (matrah2 > 0 ve matrah2 <= 1000000000000000)",
+            "mesaj": "Kredi tutarını girin (0'dan büyük).",
+            "alan": "matrah2",
+            "sonra": "islem_tur"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "grup",
+            "formul": "tablo_tam(il; tablo.iller; 2; 0)",
+            "aciklama": "İl grubu (Ek-1 Not 9)"
+        },
+        {
+            "ad": "basit",
+            "formul": "tablo_tam(satir; tablo.satirlar; 2; 0) = 1",
+            "aciklama": "Basit usul (defter-beyan) satırı"
+        },
+        {
+            "ad": "kooperatif",
+            "formul": "tablo_tam(satir; tablo.satirlar; 3; 0) = 1"
+        },
+        {
+            "ad": "bilanco",
+            "formul": "tablo_tam(satir; tablo.satirlar; 4; 0) = 1",
+            "aciklama": "Bilanço esası satırı (Not 4.6 için)"
+        },
+        {
+            "ad": "nufus_satiri",
+            "formul": "tablo_tam(satir; tablo.satirlar; 5; 0) = 1",
+            "aciklama": "Nüfus artırımı uygulanan satır (Not 3.6: 1. Kısım A-B, 3. Kısım A-B-C)"
+        },
+        {
+            "ad": "secilen_ilaveler",
+            "formul": "eğer(ilave_coklukdv = 1; tablo_tam(\"coklukdv\"; param.smmm_ilave_oranlari; 2); 0) + eğer(ilave_isyeri = 1; tablo_tam(\"isyeri\"; param.smmm_ilave_oranlari; 2); 0) + eğer(ilave_disticaret = 1; tablo_tam(\"disticaret\"; param.smmm_ilave_oranlari; 2); 0) + eğer(ilave_enflasyon = 1; tablo_tam(\"enflasyon\"; param.smmm_ilave_oranlari; 2); 0) + eğer(ilave_teknokent = 1; tablo_tam(\"teknokent\"; param.smmm_ilave_oranlari; 2); 0)",
+            "aciklama": "Not 3.2, 3.3, 3.5, 3.7, 3.8 ilaveleri (%) — oranlar Yıllık Parametreler → smmm_ilave_oranlari (JSON [[anahtar, %], …])"
+        },
+        {
+            "ad": "sube_basina_oran",
+            "formul": "param.smmm_sube_ilave_orani",
+            "aciklama": "Not 3.1: her şube için % — Yıllık Parametreler → smmm_sube_ilave_orani"
+        },
+        {
+            "ad": "sube_tavani",
+            "formul": "param.smmm_sube_ilave_tavani",
+            "aciklama": "Not 3.1: şube ilavesi en fazla % — Yıllık Parametreler → smmm_sube_ilave_tavani"
+        },
+        {
+            "ad": "sube_orani",
+            "formul": "eğer(sube > 0; min(sube * sube_basina_oran; sube_tavani); 0)"
+        },
+        {
+            "ad": "koop_taban_uye",
+            "formul": "param.smmm_koop_uye_basamagi",
+            "aciklama": "Not 3.4: ilavesiz üye sayısı ve basamak genişliği — Yıllık Parametreler → smmm_koop_uye_basamagi"
+        },
+        {
+            "ad": "koop_basamak_orani",
+            "formul": "param.smmm_koop_ilave_orani",
+            "aciklama": "Not 3.4: her ilave basamak (kesir tama) için % — Yıllık Parametreler → smmm_koop_ilave_orani"
+        },
+        {
+            "ad": "koop_orani",
+            "formul": "eğer(kooperatif; max(0; yukarı((uye - koop_taban_uye) / koop_taban_uye)) * koop_basamak_orani; 0)"
+        },
+        {
+            "ad": "nufus_uygulandi",
+            "formul": "nufus > 0 ve grup = 1 ve nufus_satiri",
+            "aciklama": "Nüfus artırımı yalnız 1. grup illerde ve uygun satırlarda"
+        },
+        {
+            "ad": "ilave_orani",
+            "formul": "secilen_ilaveler + sube_orani + koop_orani + eğer(nufus_uygulandi; nufus; 0)",
+            "aciklama": "Toplam ilave (%), tarife ücretine birlikte uygulanır"
+        },
+        {
+            "ad": "ara",
+            "formul": "kuruş(taban * (1 + ilave_orani / 100))",
+            "aciklama": "İlaveli ücret"
+        },
+        {
+            "ad": "tutar_gayrifaal",
+            "formul": "kuruş(eğer(indirim_gayrifaal = 1; ara * tablo_tam(\"gayrifaal\"; tablo.indirim_katsayilari; 2); ara))",
+            "aciklama": "İndirimler sırayla çarpılır (Not 4)"
+        },
+        {
+            "ad": "indirim_tutari_gayrifaal",
+            "formul": "kuruş(ara - tutar_gayrifaal)"
+        },
+        {
+            "ad": "tutar_ilce",
+            "formul": "kuruş(eğer(indirim_ilce = 1; tutar_gayrifaal * tablo_tam(\"ilce\"; tablo.indirim_katsayilari; 2); tutar_gayrifaal))",
+            "aciklama": "İndirimler sırayla çarpılır (Not 4)"
+        },
+        {
+            "ad": "indirim_tutari_ilce",
+            "formul": "kuruş(tutar_gayrifaal - tutar_ilce)"
+        },
+        {
+            "ad": "tutar_ilkiki",
+            "formul": "kuruş(eğer(indirim_ilkiki = 1; tutar_ilce * tablo_tam(\"ilkiki\"; tablo.indirim_katsayilari; 2); tutar_ilce))",
+            "aciklama": "İndirimler sırayla çarpılır (Not 4)"
+        },
+        {
+            "ad": "indirim_tutari_ilkiki",
+            "formul": "kuruş(tutar_ilce - tutar_ilkiki)"
+        },
+        {
+            "ad": "tutar_engelli",
+            "formul": "kuruş(eğer(indirim_engelli = 1; tutar_ilkiki * tablo_tam(\"engelli\"; tablo.indirim_katsayilari; 2); tutar_ilkiki))",
+            "aciklama": "İndirimler sırayla çarpılır (Not 4)"
+        },
+        {
+            "ad": "indirim_tutari_engelli",
+            "formul": "kuruş(tutar_ilkiki - tutar_engelli)"
+        },
+        {
+            "ad": "tutar_yolcu",
+            "formul": "kuruş(eğer(indirim_yolcu = 1; tutar_engelli * tablo_tam(\"yolcu\"; tablo.indirim_katsayilari; 2); tutar_engelli))",
+            "aciklama": "İndirimler sırayla çarpılır (Not 4)"
+        },
+        {
+            "ad": "indirim_tutari_yolcu",
+            "formul": "kuruş(tutar_engelli - tutar_yolcu)"
+        },
+        {
+            "ad": "islem_tur",
+            "formul": "eğer(kip = \"islem\"; tablo_tam(kalem; param.smmm_islem_tarifesi; 2; 0); 0)",
+            "aciklama": "smmm_islem_tarifesi 2. sütun: 1 maktu × miktar, 2 saat, 3 yüzde, 5 dilimli, 6 sürekli danışmanlık, 7 kredi tespiti, 8 kontrol ve revizyon, 9 SPK denetimi"
+        },
+        {
+            "ad": "islem_birim",
+            "formul": "eğer(islem_tur > 0; tablo_tam(kalem; param.smmm_islem_tarifesi; grup + 2; 0); 0)",
+            "aciklama": "İl grubunun ücreti (oran türlerinde %)"
+        },
+        {
+            "ad": "islem_asgari",
+            "formul": "eğer(islem_tur > 0; tablo_tam(kalem; param.smmm_islem_tarifesi; 7; 0); 0)",
+            "aciklama": "Tarifedeki en az ücret"
+        },
+        {
+            "ad": "islem_tablo",
+            "formul": "eğer(islem_tur > 0; tablo_tam(kalem; param.smmm_islem_tarifesi; 8; 0); 0)",
+            "aciklama": "2 = Tablo II, 3 = Tablo III, 4 = Ek-2"
+        },
+        {
+            "ad": "islem_matrah",
+            "formul": "max(matrah; 0)"
+        },
+        {
+            "ad": "danismanlik_aylik",
+            "formul": "eğer(islem_tur = 6; eğer(islem_matrah = hücre(param.smmm_danismanlik_ucretleri; 1; 1); hücre(param.smmm_danismanlik_ucretleri; 2; 2); tablo_bul(islem_matrah; param.smmm_danismanlik_ucretleri; 2)); 0)",
+            "aciklama": "Ek-2 1-A: ilk basamak \"… TL'den az\", sonrakiler \"… TL'ye kadar\""
+        },
+        {
+            "ad": "kredi_a",
+            "formul": "eğer(islem_tur = 7; kuruş(dilim(islem_matrah; param.smmm_kredi_aktif_dilimleri)); 0)",
+            "aciklama": "Ek-2 11-A: aktif toplamı üzerinden"
+        },
+        {
+            "ad": "kredi_b",
+            "formul": "eğer(islem_tur = 7; kuruş(dilim(max(matrah2; 0); param.smmm_kredi_tutar_dilimleri)); 0)",
+            "aciklama": "Ek-2 11-B: kredi tutarı üzerinden"
+        },
+        {
+            "ad": "kredi_taraf_secimi",
+            "formul": "islem_tur = 7 ve kredi_a + kredi_b > param.smmm_kredi_esik",
+            "aciklama": "A + B eşiği aşarsa hangisinin uygulanacağını taraflar belirler (araç düşük olanı gösterir)"
+        },
+        {
+            "ad": "islem_hesap",
+            "formul": "eğer(islem_tur = 1 veya islem_tur = 2; kuruş(islem_birim * miktar); eğer(islem_tur = 3; kuruş(islem_matrah * islem_birim / 100); eğer(islem_tur = 5; kuruş(islem_birim + dilim(islem_matrah; eğer(kalem = \"EK2-7\"; param.smmm_fizibilite_dilimleri; eğer(kalem = \"EK2-12\"; param.smmm_sgk_iliksizlik_dilimleri; param.smmm_dernek_denetim_dilimleri)))); eğer(islem_tur = 6; kuruş(danismanlik_aylik * 12 + max(0; miktar - param.smmm_danismanlik_yillik_saat) * param.smmm_danismanlik_ilave_saat_ucreti); eğer(islem_tur = 7; eğer(kredi_taraf_secimi; min(kredi_a; kredi_b); max(kredi_a; kredi_b)); eğer(islem_tur = 8; kuruş(islem_matrah * miktar); eğer(islem_tur = 9; kuruş(islem_birim * min(miktar; param.smmm_spk_denetim_saat) + islem_birim * param.smmm_spk_asan_saat_orani / 100 * max(0; miktar - param.smmm_spk_denetim_saat)); 0)))))))",
+            "aciklama": "Türüne göre ücret (en az ücretten önce)"
+        },
+        {
+            "ad": "islem_asgari_esas",
+            "formul": "eğer(kalem = \"III-4-A\" ve isci_yuzden_fazla = 1; 0; islem_asgari)",
+            "aciklama": "III-4-A: en az ücret yalnız 100 işçiye kadar olan işletmelerde"
+        },
+        {
+            "ad": "islem_tutari",
+            "formul": "max(islem_hesap; islem_asgari_esas)"
+        },
+        {
+            "ad": "islem_asgari_uygulandi",
+            "formul": "islem_tur > 0 ve islem_hesap < islem_asgari_esas"
+        },
+        {
+            "ad": "ayni_ilave",
+            "formul": "eğer(kip = \"islem\" ve ayni = 1 ve (kalem = \"III-2-D-a\" veya kalem = \"III-2-D-b\"); kuruş(islem_tutari * param.smmm_ayni_sermaye_ilave_orani / 100); 0)",
+            "aciklama": "Not 3.9: ayni sermaye artırımında %50 ilave"
+        },
+        {
+            "ad": "islem_ilaveli",
+            "formul": "kuruş(islem_tutari + ayni_ilave)"
+        },
+        {
+            "ad": "isletme_serbest",
+            "formul": "tablo_tam(satir; tablo.satirlar; 2; -1) = 0 ve tablo_tam(satir; tablo.satirlar; 3; 0) = 0 ve tablo_tam(satir; tablo.satirlar; 4; 0) = 0",
+            "aciklama": "Müşteri Tablo I-1 (işletme defteri) ya da I-2 (serbest meslek) mükellefi"
+        },
+        {
+            "ad": "islem_t_isletme",
+            "formul": "kuruş(eğer(kip = \"islem\" ve isletme_serbest ve kalem = \"II-1-A\"; islem_ilaveli * (1 - param.smmm_beyanname_indirim_orani / 100); islem_ilaveli))",
+            "aciklama": "Not 4.1: Tablo I-1/I-2 mükelleflerinin II-1-A beyanname ücreti %50 indirimli"
+        },
+        {
+            "ad": "islem_ind_isletme",
+            "formul": "kuruş(islem_ilaveli - islem_t_isletme)"
+        },
+        {
+            "ad": "islem_maktu",
+            "formul": "islem_tur = 1 veya islem_tur = 2 veya islem_tur = 6 veya islem_tur = 8 veya islem_tur = 9",
+            "aciklama": "Maktu (oransız) ücret"
+        },
+        {
+            "ad": "islem_t_ilce",
+            "formul": "kuruş(eğer(kip = \"islem\" ve indirim_ilce = 1 ve islem_maktu; islem_t_isletme * tablo_tam(\"ilce\"; tablo.indirim_katsayilari; 2); islem_t_isletme))",
+            "aciklama": "Not 4.3: yalnız maktu ücretler"
+        },
+        {
+            "ad": "islem_ind_ilce",
+            "formul": "kuruş(islem_t_isletme - islem_t_ilce)"
+        },
+        {
+            "ad": "islem_t_ilkiki",
+            "formul": "kuruş(eğer(kip = \"islem\" ve indirim_ilkiki = 1 ve islem_tablo = 2; islem_t_ilce * tablo_tam(\"ilkiki\"; tablo.indirim_katsayilari; 2); islem_t_ilce))",
+            "aciklama": "Not 4.4: Tablo II"
+        },
+        {
+            "ad": "islem_ind_ilkiki",
+            "formul": "kuruş(islem_t_ilce - islem_t_ilkiki)"
+        },
+        {
+            "ad": "islem_t_engelli",
+            "formul": "kuruş(eğer(kip = \"islem\" ve indirim_engelli = 1; islem_t_ilkiki * tablo_tam(\"engelli\"; tablo.indirim_katsayilari; 2); islem_t_ilkiki))",
+            "aciklama": "Not 4.5: tüm ücretler"
+        },
+        {
+            "ad": "islem_ind_engelli",
+            "formul": "kuruş(islem_t_ilkiki - islem_t_engelli)"
+        },
+        {
+            "ad": "islem_t_yolcu",
+            "formul": "kuruş(eğer(kip = \"islem\" ve indirim_yolcu = 1 ve islem_tablo = 2 ve bilanco; islem_t_engelli * tablo_tam(\"yolcu\"; tablo.indirim_katsayilari; 2); islem_t_engelli))",
+            "aciklama": "Not 4.6: Tablo II, yalnız bilanço usulünde defter tutanlar"
+        },
+        {
+            "ad": "islem_ind_yolcu",
+            "formul": "kuruş(islem_t_engelli - islem_t_yolcu)"
+        },
+        {
+            "ad": "islem_ucret",
+            "formul": "islem_t_yolcu",
+            "aciklama": "Beyanname / işlem ücreti (KDV dahil)"
+        },
+        {
+            "ad": "aylik",
+            "formul": "eğer(kip = \"islem\"; islem_ucret; tutar_yolcu)",
+            "aciklama": "Defter kipinde aylık asgari ücret, işlem kipinde beyanname / işlem ücreti (KDV dahil)"
+        },
+        {
+            "ad": "brut",
+            "formul": "kuruş(aylik / (1 + kdv_orani / 100))",
+            "aciklama": "KDV hariç tutar kuruşa yuvarlanır; KDV = aylık − brüt (toplam korunur)"
+        },
+        {
+            "ad": "stopaj_var",
+            "formul": "stopaj_istendi = 1 ve değil basit",
+            "aciklama": "Basit usulde stopaj yok"
+        },
+        {
+            "ad": "stopaj",
+            "formul": "kuruş(eğer(stopaj_var; brut * stopaj_orani / 100; 0))"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "grup",
+            "etiket": "İl grubu"
+        },
+        {
+            "ad": "taban",
+            "etiket": "Tarife ücreti"
+        },
+        {
+            "ad": "ilave_orani",
+            "etiket": "Toplam ilave (%)"
+        },
+        {
+            "ad": "sube_orani",
+            "etiket": "Şube ilavesi (%)"
+        },
+        {
+            "ad": "koop_orani",
+            "etiket": "Kooperatif üye ilavesi (%)"
+        },
+        {
+            "ad": "nufus_uygulandi",
+            "formul": "eğer(nufus_uygulandi; 1; 0)",
+            "etiket": "Nüfus artırımı uygulandı (1/0)"
+        },
+        {
+            "ad": "ara",
+            "etiket": "İlaveli ücret"
+        },
+        {
+            "ad": "indirim_tutari_gayrifaal",
+            "etiket": "İndirim tutarı: Gayrifaal işletme — tarifenin %40'ı (Not 4.2)"
+        },
+        {
+            "ad": "indirim_tutari_ilce",
+            "etiket": "İndirim tutarı: Nüfusu 50.000'in altındaki ilçe — %25 eksik (Not 4.3)",
+            "formul": "eğer(kip = \"islem\"; islem_ind_ilce; indirim_tutari_ilce)"
+        },
+        {
+            "ad": "indirim_tutari_ilkiki",
+            "etiket": "İndirim tutarı: 2026'da ilk kez gerçek usulde defter tutacak / 10380 sayılı CBK ile gerçek usul…",
+            "formul": "eğer(kip = \"islem\"; islem_ind_ilkiki; indirim_tutari_ilkiki)"
+        },
+        {
+            "ad": "indirim_tutari_engelli",
+            "etiket": "İndirim tutarı: Müşteri engelli, ilk iki yıl — %25 indirim (Not 4.5)",
+            "formul": "eğer(kip = \"islem\"; islem_ind_engelli; indirim_tutari_engelli)"
+        },
+        {
+            "ad": "indirim_tutari_yolcu",
+            "etiket": "İndirim tutarı: Şehir içi yolcu taşımacılığı, hasılat esaslı kazanç, bilanço usulü — %25 indiri…",
+            "formul": "eğer(kip = \"islem\"; islem_ind_yolcu; indirim_tutari_yolcu)"
+        },
+        {
+            "ad": "aylik",
+            "etiket": "Aylık ücret (KDV dahil)"
+        },
+        {
+            "ad": "brut",
+            "etiket": "KDV hariç (brüt)"
+        },
+        {
+            "ad": "kdv",
+            "formul": "kuruş(aylik - brut)",
+            "etiket": "KDV"
+        },
+        {
+            "ad": "stopaj_var",
+            "formul": "eğer(stopaj_var; 1; 0)",
+            "etiket": "Stopaj uygulanır (1/0)"
+        },
+        {
+            "ad": "stopaj",
+            "etiket": "Stopaj"
+        },
+        {
+            "ad": "tahsil",
+            "formul": "kuruş(aylik - stopaj)",
+            "etiket": "Tahsil edilecek"
+        },
+        {
+            "ad": "yillik",
+            "formul": "kuruş(aylik * 12)",
+            "etiket": "Yıllık ücret"
+        },
+        {
+            "ad": "islem_tur",
+            "etiket": "İşlem kalemi hesap türü"
+        },
+        {
+            "ad": "islem_birim",
+            "etiket": "Kalemin il grubu ücreti / oranı"
+        },
+        {
+            "ad": "islem_tutari",
+            "etiket": "İşlem ücreti (en az ücret dahil, ilave ve indirim öncesi)"
+        },
+        {
+            "ad": "islem_asgari_uygulandi",
+            "formul": "eğer(islem_asgari_uygulandi; 1; 0)",
+            "etiket": "En az ücret uygulandı (1/0)"
+        },
+        {
+            "ad": "ayni_ilave",
+            "etiket": "Ayni sermaye ilavesi (Not 3.9)"
+        },
+        {
+            "ad": "islem_ind_isletme",
+            "etiket": "Not 4.1 indirimi"
+        },
+        {
+            "ad": "danismanlik_aylik",
+            "etiket": "Sürekli danışmanlık aylık ücreti"
+        },
+        {
+            "ad": "kredi_a",
+            "etiket": "Kredi tespiti A (aktif toplamı)"
+        },
+        {
+            "ad": "kredi_b",
+            "etiket": "Kredi tespiti B (kredi tutarı)"
+        },
+        {
+            "ad": "kredi_taraf_secimi",
+            "formul": "eğer(kredi_taraf_secimi; 1; 0)",
+            "etiket": "A + B eşiği aştı, taraflar seçer (1/0)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "İçerik örneği 1: İstanbul limited hizmet 1–3 işçi",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "taban": 3864,
+                "aylik": 3864,
+                "brut": 3220,
+                "kdv": 644,
+                "stopaj": 644,
+                "tahsil": 3220,
+                "yillik": 46368
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Örnek 2: dış ticaret + 1 şube (%30)",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "sube": 1,
+                "ilave_disticaret": 1,
+                "taban": 3864,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "ilave_orani": 30,
+                "aylik": 5023.2,
+                "brut": 4186,
+                "kdv": 837.2
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Örnek 3: basit usul işçisiz 1. grup, stopaj yok",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İzmir",
+                "satir": "basit_iscisiz",
+                "taban": 313,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 313,
+                "brut": 260.83,
+                "stopaj": 0,
+                "stopaj_var": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Örnek 4: Erzurum, ilk iki yıl %50",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Erzurum",
+                "satir": "isletme_ticari",
+                "indirim_ilkiki": 1,
+                "taban": 887,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 443.5,
+                "indirim_tutari_ilkiki": 443.5
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Şube tavanı %60",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Ankara",
+                "satir": "isletme_ticari",
+                "sube": 5,
+                "taban": 1145,
+                "isci": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "ilave_orani": 60,
+                "sube_orani": 60
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Nüfus artırımı 2. grupta uygulanmaz",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Manisa",
+                "satir": "bilanco_as_hizmet",
+                "nufus": 35,
+                "taban": 4608,
+                "isci": 0,
+                "sube": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "nufus_uygulandi": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Nüfus artırımı apartmanda uygulanmaz",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "isletme_apartman",
+                "nufus": 35,
+                "taban": 1345,
+                "isci": 0,
+                "sube": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "nufus_uygulandi": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Nüfus artırımı %35",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_as_hizmet",
+                "nufus": 35,
+                "taban": 5123,
+                "isci": 0,
+                "sube": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 6916.05,
+                "nufus_uygulandi": 1
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İndirim zinciri",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Van",
+                "satir": "serbest_meslek",
+                "indirim_gayrifaal": 1,
+                "indirim_ilce": 1,
+                "taban": 1460,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 438
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Stopaj kapalı",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "serbest_meslek",
+                "isci": 4,
+                "stopaj_istendi": 0,
+                "taban": 3291,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "tahsil": 3291
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Kooperatif 120 üye",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "koop_ihale",
+                "uye": 120,
+                "taban": 4436,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "koop_orani": 20,
+                "ilave_orani": 20,
+                "aylik": 5323.2
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Kooperatif + dış ticaret",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "koop_ihale",
+                "uye": 120,
+                "ilave_disticaret": 1,
+                "taban": 4436,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 5766.8
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Kooperatif dışında üye yok sayılır",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "uye": 500,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 3864
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Not 4.6 yolcu",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_as_hizmet",
+                "indirim_yolcu": 1,
+                "taban": 5123,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 3842.25
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İl yok",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Atlantis",
+                "satir": "serbest_meslek",
+                "taban": 0,
+                "taban_var": 0,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "İşletmenin bulunduğu ili seçin."
+        },
+        {
+            "ad": "Satır yok",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "xx",
+                "taban": 0,
+                "taban_var": 0,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Mükellef türünü seçin."
+        },
+        {
+            "ad": "İşçi 5",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "serbest_meslek",
+                "isci": 5,
+                "taban": 0,
+                "taban_var": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "İşçi sayısı aralığını seçin."
+        },
+        {
+            "ad": "Nüfus %7",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "serbest_meslek",
+                "nufus": 7,
+                "taban": 1773,
+                "isci": 0,
+                "sube": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Nüfus artırımı %0, %5, %10, %20 veya %35 olmalıdır."
+        },
+        {
+            "ad": "Geçersiz ilave",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "serbest_meslek",
+                "ilave_gecersiz": 1,
+                "taban": 1773,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Geçersiz ilave seçimi."
+        },
+        {
+            "ad": "Yolcu işletme defterinde",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "isletme_ticari",
+                "indirim_yolcu": 1,
+                "taban": 1145,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Şehir içi yolcu taşımacılığı indirimi (Not 4.6) yalnızca bilanço esasındaki satırlarda uygulanır."
+        },
+        {
+            "ad": "Basit usulde 4.4",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "basit_iscisiz",
+                "indirim_ilkiki": 1,
+                "taban": 313,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Basit usulde enflasyon düzeltmesi ilavesi (Not 3.7) ve gerçek usule geçiş indirimi (Not 4.4) uygulanmaz."
+        },
+        {
+            "ad": "Basit usulde 3.7",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "basit_iscisiz",
+                "ilave_enflasyon": 1,
+                "taban": 313,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Basit usulde enflasyon düzeltmesi ilavesi (Not 3.7) ve gerçek usule geçiş indirimi (Not 4.4) uygulanmaz."
+        },
+        {
+            "ad": "Şube 100",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "serbest_meslek",
+                "sube": 100,
+                "taban": 1773,
+                "isci": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Şube sayısını 0 ile 99 arasında tam sayı olarak girin."
+        },
+        {
+            "ad": "Tarifede satır yok",
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "serbest_meslek",
+                "taban": 0,
+                "taban_var": 0,
+                "isci": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Tarife parametresinde bu satır bulunamadı; Yıllık Parametreler'deki tarife tablosunu kontrol edin."
+        },
+        {
+            "ad": "İlave coklukdv (%10): İstanbul limited hizmet 1–3 işçi",
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 1,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "ara": 4250.4,
+                "aylik": 4250.4,
+                "brut": 3542,
+                "kdv": 708.4,
+                "stopaj": 708.4,
+                "tahsil": 3542,
+                "yillik": 51004.8,
+                "ilave_orani": 10
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "İlave isyeri (%25): İstanbul limited hizmet 1–3 işçi",
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 1,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "ara": 4830,
+                "aylik": 4830,
+                "brut": 4025,
+                "kdv": 805,
+                "stopaj": 805,
+                "tahsil": 4025,
+                "yillik": 57960,
+                "ilave_orani": 25
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "İlave disticaret (%10): İstanbul limited hizmet 1–3 işçi",
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 1,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "ara": 4250.4,
+                "aylik": 4250.4,
+                "brut": 3542,
+                "kdv": 708.4,
+                "ilave_orani": 10
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "İlave enflasyon (%25): İstanbul limited hizmet 1–3 işçi",
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 1,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "ara": 4830,
+                "aylik": 4830,
+                "brut": 4025,
+                "kdv": 805,
+                "ilave_orani": 25
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "İlave teknokent (%10): İstanbul limited hizmet 1–3 işçi",
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 1,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "ara": 4250.4,
+                "aylik": 4250.4,
+                "brut": 3542,
+                "kdv": 708.4,
+                "ilave_orani": 10
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "Kuruş: Ankara ltd hizmet işçisiz, dış ticaret + ilçe (brüt 2.479,13 + KDV 495,82)",
+            "girdi": {
+                "il": "Ankara",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 0,
+                "taban": 3606,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 1,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 1,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "ara": 3966.6,
+                "indirim_tutari_ilce": 991.65,
+                "aylik": 2974.95,
+                "brut": 2479.13,
+                "kdv": 495.82,
+                "stopaj": 495.83,
+                "tahsil": 2479.12,
+                "yillik": 35699.4
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "Şube 4 (tavan %60) + kooperatif değil: ilave %60",
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 1,
+                "taban": 3864,
+                "sube": 4,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 1,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "defter",
+                "kalem": "",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "param": {
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "beklenen": {
+                "sube_orani": 60,
+                "ilave_orani": 60,
+                "aylik": 6182.4,
+                "brut": 5152,
+                "kdv": 1030.4
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "İşlem kipi: 1 Ankara III-1-D limited kuruluş",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-1-D",
+                        1,
+                        5209,
+                        4637,
+                        4150,
+                        3606,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Ankara",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-1-D",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 5209,
+                "brut": 4340.83,
+                "kdv": 868.17
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 2 Erzurum III-1-E anonim kuruluş",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-1-E",
+                        1,
+                        6440,
+                        5209,
+                        4522,
+                        3892,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Erzurum",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-1-E",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 4522
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 3 Hakkari III-2-D-b ayni sermaye (Not 3.9)",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-2-D-b",
+                        1,
+                        12879,
+                        11620,
+                        10418,
+                        9044,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Hakkari",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-2-D-b",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 1
+            },
+            "beklenen": {
+                "islem_tutari": 9044,
+                "ayni_ilave": 4522,
+                "aylik": 13566
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 4 İzmir II-1-A, I-1/I-2 mükellefi (Not 4.1)",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "II-1-A",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İzmir",
+                "satir": "serbest_meslek",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "II-1-A",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "islem_ind_isletme": 1932,
+                "aylik": 1932
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: II-1-A bilanço mükellefi: Not 4.1 yok",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "II-1-A",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İzmir",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "II-1-A",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "islem_ind_isletme": 0,
+                "aylik": 3864
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 5 Bursa II-3-D-k değerli konut e-beyan",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "II-3-D-k",
+                        1,
+                        2862,
+                        2433,
+                        2433,
+                        2433,
+                        0,
+                        2
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "II-3-D-k",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 2862
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 6 Van III-4-G danışmanlık 3 saat",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-4-G",
+                        2,
+                        2776,
+                        2204,
+                        1774,
+                        1402,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Van",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-4-G",
+                "miktar": 3,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 5322
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 7 III-4-A iade 100.000, 40 işçi: en az 5.130",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-4-A",
+                        3,
+                        3,
+                        3,
+                        3,
+                        3,
+                        5130,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Sivas",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-4-A",
+                "miktar": 1,
+                "matrah": 100000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "islem_asgari_uygulandi": 1,
+                "aylik": 5130
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 8 III-4-A iade 400.000",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-4-A",
+                        3,
+                        3,
+                        3,
+                        3,
+                        3,
+                        5130,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Sivas",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-4-A",
+                "miktar": 1,
+                "matrah": 400000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "islem_asgari_uygulandi": 0,
+                "aylik": 12000
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: III-4-A 100'den fazla işçi: asgari yok",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-4-A",
+                        3,
+                        3,
+                        3,
+                        3,
+                        3,
+                        5130,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Sivas",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-4-A",
+                "miktar": 1,
+                "matrah": 100000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 1,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 3000
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 9 Ek-2 sürekli danışmanlık 50.000.000",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "EK2-1-A",
+                        6,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        4
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_danismanlik_ucretleri": [
+                    [
+                        33017341,
+                        6497
+                    ],
+                    [
+                        88053387,
+                        7785
+                    ],
+                    [
+                        220154840,
+                        13022
+                    ],
+                    [
+                        660496659,
+                        19461
+                    ],
+                    [
+                        null,
+                        25014
+                    ]
+                ],
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "EK2-1-A",
+                "miktar": 1,
+                "matrah": 50000000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "danismanlik_aylik": 7785,
+                "aylik": 93420
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 10 Ek-2 sürekli danışmanlık 700.000.000, 110 saat",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "EK2-1-A",
+                        6,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        4
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_danismanlik_ucretleri": [
+                    [
+                        33017341,
+                        6497
+                    ],
+                    [
+                        88053387,
+                        7785
+                    ],
+                    [
+                        220154840,
+                        13022
+                    ],
+                    [
+                        660496659,
+                        19461
+                    ],
+                    [
+                        null,
+                        25014
+                    ]
+                ],
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "EK2-1-A",
+                "miktar": 110,
+                "matrah": 700000000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "danismanlik_aylik": 25014,
+                "aylik": 312558
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: Ek-2 danışmanlık tam 33.017.341 → ikinci basamak",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "EK2-1-A",
+                        6,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        4
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_danismanlik_ucretleri": [
+                    [
+                        33017341,
+                        6497
+                    ],
+                    [
+                        88053387,
+                        7785
+                    ],
+                    [
+                        220154840,
+                        13022
+                    ],
+                    [
+                        660496659,
+                        19461
+                    ],
+                    [
+                        null,
+                        25014
+                    ]
+                ],
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "EK2-1-A",
+                "miktar": 1,
+                "matrah": 33017341,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "danismanlik_aylik": 7785
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 11 Ek-2 fizibilite 50.000.000: en az 15.542",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "EK2-7",
+                        5,
+                        0,
+                        0,
+                        0,
+                        0,
+                        15542,
+                        4
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_fizibilite_dilimleri": [
+                    [
+                        25969438,
+                        0.04
+                    ],
+                    [
+                        155854485,
+                        0.01
+                    ],
+                    [
+                        null,
+                        0.005
+                    ]
+                ],
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "EK2-7",
+                "miktar": 1,
+                "matrah": 50000000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "islem_asgari_uygulandi": 1,
+                "aylik": 15542
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: 12 Ek-2 kredi aktif 60.000.000, kredi 10.000.000",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "EK2-11",
+                        7,
+                        0,
+                        0,
+                        0,
+                        0,
+                        12914,
+                        4
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_kredi_aktif_dilimleri": [
+                    [
+                        45455981,
+                        0.03
+                    ],
+                    [
+                        136367915,
+                        0.02
+                    ],
+                    [
+                        null,
+                        0.01
+                    ]
+                ],
+                "smmm_kredi_tutar_dilimleri": [
+                    [
+                        6533414,
+                        0.3
+                    ],
+                    [
+                        14659145,
+                        0.1
+                    ],
+                    [
+                        null,
+                        0.05
+                    ]
+                ],
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Bursa",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "EK2-11",
+                "miktar": 1,
+                "matrah": 60000000,
+                "matrah2": 10000000,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "kredi_a": 16545.6,
+                "kredi_b": 23066.83,
+                "kredi_taraf_secimi": 1,
+                "aylik": 16545.6
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: Engelli + ilçe, Tablo III maktu",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-1-D",
+                        1,
+                        5209,
+                        4637,
+                        4150,
+                        3606,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Van",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 1,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 1,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-1-D",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "indirim_tutari_ilce": 1037.5,
+                "indirim_tutari_engelli": 778.12,
+                "aylik": 2334.38
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: Stopajlı",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-1-D",
+                        1,
+                        5209,
+                        4637,
+                        4150,
+                        3606,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Ankara",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 1,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-1-D",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "brut": 4340.83,
+                "stopaj": 868.17,
+                "tahsil": 4340.83
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: yolcu indirimi işletme defterinde yok (Not 4.6, II-2)",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "II-1-A",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ],
+                    [
+                        "II-2",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "isletme_ticari",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 1,
+                "kip": "islem",
+                "kalem": "II-2",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 3864,
+                "indirim_tutari_yolcu": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: yolcu indirimi işletme defterinde yok, II-1-A yalnız Not 4.1",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "II-1-A",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ],
+                    [
+                        "II-2",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "isletme_ticari",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 1,
+                "kip": "islem",
+                "kalem": "II-1-A",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 1932,
+                "indirim_tutari_yolcu": 0,
+                "islem_ind_isletme": 1932
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: yolcu indirimi bilanço usulünde (Not 4.6, II-2)",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "II-1-A",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ],
+                    [
+                        "II-2",
+                        1,
+                        3864,
+                        3606,
+                        3291,
+                        3033,
+                        0,
+                        2
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "İstanbul",
+                "satir": "bilanco_ltd_hizmet",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 1,
+                "kip": "islem",
+                "kalem": "II-2",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "beklenen": {
+                "aylik": 2898,
+                "indirim_tutari_yolcu": 966
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İşlem kipi: Hata: kalem yok",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-1-D",
+                        1,
+                        5209,
+                        4637,
+                        4150,
+                        3606,
+                        0,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Ankara",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "XX",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "İşlem kalemini listeden seçin."
+        },
+        {
+            "ad": "İşlem kipi: Hata: tutar yok",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "III-5",
+                        3,
+                        2,
+                        2,
+                        2,
+                        2,
+                        5130,
+                        3
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Ankara",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "III-5",
+                "miktar": 1,
+                "matrah": -1,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Hesaba esas tutarı girin (0'dan büyük)."
+        },
+        {
+            "ad": "İşlem kipi: Hata: kredi tutarı yok",
+            "param": {
+                "smmm_islem_tarifesi": [
+                    [
+                        "EK2-11",
+                        7,
+                        0,
+                        0,
+                        0,
+                        0,
+                        12914,
+                        4
+                    ]
+                ],
+                "smmm_danismanlik_yillik_saat": 96,
+                "smmm_danismanlik_ilave_saat_ucreti": 885,
+                "smmm_kredi_esik": 26415,
+                "smmm_spk_denetim_saat": 96,
+                "smmm_spk_asan_saat_orani": 50,
+                "smmm_ayni_sermaye_ilave_orani": 50,
+                "smmm_beyanname_indirim_orani": 50,
+                "smmm_kredi_aktif_dilimleri": [
+                    [
+                        45455981,
+                        0.03
+                    ],
+                    [
+                        136367915,
+                        0.02
+                    ],
+                    [
+                        null,
+                        0.01
+                    ]
+                ],
+                "smmm_kredi_tutar_dilimleri": [
+                    [
+                        6533414,
+                        0.3
+                    ],
+                    [
+                        14659145,
+                        0.1
+                    ],
+                    [
+                        null,
+                        0.05
+                    ]
+                ],
+                "smmm_ilave_oranlari": [
+                    [
+                        "coklukdv",
+                        10
+                    ],
+                    [
+                        "isyeri",
+                        25
+                    ],
+                    [
+                        "disticaret",
+                        10
+                    ],
+                    [
+                        "enflasyon",
+                        25
+                    ],
+                    [
+                        "teknokent",
+                        10
+                    ]
+                ],
+                "smmm_sube_ilave_orani": 20,
+                "smmm_sube_ilave_tavani": 60,
+                "smmm_koop_uye_basamagi": 50,
+                "smmm_koop_ilave_orani": 10
+            },
+            "girdi": {
+                "il": "Ankara",
+                "satir": "",
+                "isci": 0,
+                "taban": 0,
+                "sube": 0,
+                "nufus": 0,
+                "uye": 0,
+                "ilave_gecersiz": 0,
+                "indirim_gecersiz": 0,
+                "stopaj_istendi": 0,
+                "taban_var": 0,
+                "kdv_orani": 20,
+                "stopaj_orani": 20,
+                "ilave_coklukdv": 0,
+                "ilave_isyeri": 0,
+                "ilave_disticaret": 0,
+                "ilave_enflasyon": 0,
+                "ilave_teknokent": 0,
+                "indirim_gayrifaal": 0,
+                "indirim_ilce": 0,
+                "indirim_ilkiki": 0,
+                "indirim_engelli": 0,
+                "indirim_yolcu": 0,
+                "kip": "islem",
+                "kalem": "EK2-11",
+                "miktar": 1,
+                "matrah": 60000000,
+                "matrah2": -1,
+                "isci_yuzden_fazla": 0,
+                "ayni": 0
+            },
+            "hata": "Kredi tutarını girin (0'dan büyük)."
+        }
+    ]
+}

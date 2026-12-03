@@ -1,0 +1,2122 @@
+{
+ "bicim": 1,
+ "aciklama": "Yıllık ücretli izin (4857 s. İş K. md. 53–56) = App\\Tools\\Yillikizin\\Calculator::hak ve ::plan. Hak: hizmet süresi giriş ve hesap günü dahil (tam takvim ayı); n. hizmet yılı giriş tarihine 12·n ay eklenen günün bir önceki günü dolar; n. yılın izni kıdem kademesinden (1–5. yıl 14, 6–14. yıl 20, 15. yıl ve sonrası 26 iş günü), o yılın dolduğu tarihte 18 yaş ve altı ya da 50 yaş ve üstüyse en az 20, yer altı işlerinde +4. İzin planı: başlangıçtan itibaren izin günü sayılır; Pazar, (5 günlük çalışmada seçeneğe göre) Cumartesi ve tam gün resmî tatiller atlanır, yarım gün tatil izin günü sayılır; işe dönüş, bitişten sonraki ilk çalışma günüdür. Kullanılmayan izin ücreti kıdem aracının formülüyle hesaplanır (bu tanımda değil). Tatil listesi kodda üretilip liste girdisi olarak verilir; açıklama metinleri ve tarih biçimi kodda.",
+ "girdiler": [
+  {
+   "ad": "islem",
+   "tur": "secim",
+   "etiket": "Hesap türü",
+   "secenekler": [
+    "hak",
+    "plan"
+   ]
+  },
+  {
+   "ad": "giris",
+   "tur": "tarih",
+   "etiket": "İşe giriş tarihi"
+  },
+  {
+   "ad": "hesap",
+   "tur": "tarih",
+   "etiket": "Hesap tarihi"
+  },
+  {
+   "ad": "dogum_var",
+   "tur": "sayi",
+   "etiket": "Doğum tarihi girildi mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir (alan doluysa 1; biçim denetimi kodda)."
+  },
+  {
+   "ad": "dogum",
+   "tur": "tarih",
+   "etiket": "Doğum tarihi"
+  },
+  {
+   "ad": "yeralti",
+   "tur": "sayi",
+   "etiket": "Yer altı işi (1/0)"
+  },
+  {
+   "ad": "kullanilan_var",
+   "tur": "sayi",
+   "etiket": "Kullanılan izin girildi mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir (alan doluysa 1)."
+  },
+  {
+   "ad": "kullanilan",
+   "tur": "sayi",
+   "etiket": "Kullanılan izin (gün)"
+  },
+  {
+   "ad": "bas",
+   "tur": "tarih",
+   "etiket": "İzin başlangıç tarihi"
+  },
+  {
+   "ad": "gun",
+   "tur": "sayi",
+   "etiket": "İzin gün sayısı"
+  },
+  {
+   "ad": "calisma",
+   "tur": "sayi",
+   "etiket": "Haftalık çalışma günü (5 ya da 6)"
+  },
+  {
+   "ad": "cumartesi",
+   "tur": "sayi",
+   "etiket": "5 günlük çalışmada Cumartesi izinden sayılsın (1/0)"
+  },
+  {
+   "ad": "tatiller",
+   "tur": "liste",
+   "etiket": "İzin başlangıç yılı ve sonraki yılın resmî tatilleri",
+   "kaynak": "kod",
+   "aciklama": "Kodda üretilir (Isgunu\\Calculator::tatiller): sabit tatiller + dinî bayramlar (Yıllık Parametreler → isgunu_dini_bayramlar); değer 0 tam gün, 0,5 yarım gün.",
+   "sutunlar": [
+    {
+     "ad": "tarih",
+     "tur": "tarih"
+    },
+    {
+     "ad": "deger",
+     "tur": "sayi"
+    }
+   ]
+  }
+ ],
+ "tablolar": {
+  "kademeler": [
+   [
+    5,
+    14
+   ],
+   [
+    14,
+    20
+   ],
+   [
+    null,
+    26
+   ]
+  ]
+ },
+ "islevler": [
+  {
+   "ad": "yil_basi",
+   "parametreler": [
+    "n"
+   ],
+   "aciklama": "n. hizmet yılının ilk günü",
+   "adimlar": [],
+   "sonuc": "ay_ekle(giris; 12 * (n - 1))"
+  },
+  {
+   "ad": "yil_sonu",
+   "parametreler": [
+    "n"
+   ],
+   "aciklama": "n. hizmet yılının dolduğu gün (giriş + 12·n ay − 1 gün)",
+   "adimlar": [],
+   "sonuc": "gün_ekle(ay_ekle(giris; 12 * n); -1)"
+  },
+  {
+   "ad": "yas_at",
+   "parametreler": [
+    "t"
+   ],
+   "aciklama": "t tarihindeki tamamlanmış yaş (doğum günü gelmediyse bir eksik)",
+   "adimlar": [],
+   "sonuc": "yılı(t) - yılı(dogum) - eğer(ayı(t) < ayı(dogum) veya (ayı(t) = ayı(dogum) ve günü(t) < günü(dogum)); 1; 0)"
+  },
+  {
+   "ad": "yil_izni",
+   "parametreler": [
+    "n"
+   ],
+   "aciklama": "n. hizmet yılının izni (iş günü)",
+   "adimlar": [
+    {
+     "ad": "kademe",
+     "formul": "tablo_bul(n; tablo.kademeler; 2)",
+     "aciklama": "Kıdem kademesi: 1–5. yıl 14, 6–14. yıl 20, 15+ 26"
+    },
+    {
+     "ad": "yas",
+     "formul": "eğer(dogum_var = 1; yas_at(yil_sonu(n)); 30)",
+     "aciklama": "Yılın dolduğu tarihteki yaş (doğum tarihi yoksa kuralı etkilemeyen 30)"
+    },
+    {
+     "ad": "yas_alt_siniri",
+     "formul": "18",
+     "aciklama": "Bu yaş ve altı en az 20 gün (md. 53/4)"
+    },
+    {
+     "ad": "yas_ust_siniri",
+     "formul": "50",
+     "aciklama": "Bu yaş ve üstü en az 20 gün"
+    },
+    {
+     "ad": "yas_en_az_izin",
+     "formul": "20"
+    },
+    {
+     "ad": "yeralti_ek",
+     "formul": "4",
+     "aciklama": "Yer altı işlerinde eklenen gün"
+    },
+    {
+     "ad": "yas_kurali",
+     "formul": "dogum_var = 1 ve (yas <= yas_alt_siniri veya yas >= yas_ust_siniri) ve kademe < yas_en_az_izin"
+    }
+   ],
+   "sonuc": "eğer(yas_kurali; yas_en_az_izin; kademe) + eğer(yeralti = 1; yeralti_ek; 0)"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "islem <> \"hak\" veya gün_farkı(giris; hesap) >= 0",
+   "mesaj": "Hesap tarihi işe giriş tarihinden önce olamaz.",
+   "alan": "giris,hesap"
+  },
+  {
+   "kosul": "islem <> \"hak\" veya dogum_var = 0 veya gün_farkı(dogum; giris) > 0",
+   "mesaj": "Doğum tarihi işe giriş tarihinden önce olmalıdır.",
+   "alan": "dogum,giris"
+  },
+  {
+   "kosul": "islem <> \"hak\" veya kullanilan_var = 0 veya (kullanilan >= 0 ve kullanilan <= 10000)",
+   "mesaj": "Kullanılan izin günü 0 ile 10.000 arasında olmalıdır.",
+   "alan": "kullanilan"
+  },
+  {
+   "kosul": "islem <> \"hak\" veya hizmet_yili <= 60",
+   "mesaj": "Hizmet süresi en fazla 60 yıl olabilir.",
+   "alan": "giris,hesap",
+   "sonra": "hizmet_yili"
+  },
+  {
+   "kosul": "islem <> \"plan\" veya (gun >= 1 ve gun <= 120)",
+   "mesaj": "İzin gün sayısı 1 ile 120 arasında tam sayı olmalıdır.",
+   "alan": "gun"
+  },
+  {
+   "kosul": "islem <> \"plan\" veya calisma = 5 veya calisma = 6",
+   "mesaj": "Haftalık çalışma gününü seçin: 6 gün ya da 5 gün.",
+   "alan": "calisma"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "hesap_sonu",
+   "formul": "gün_ekle(hesap; 1)",
+   "aciklama": "Hesap günü dahil sayılır"
+  },
+  {
+   "ad": "hizmet_ayi",
+   "formul": "eğer(islem = \"hak\"; ay_farkı(giris; hesap_sonu); 0)",
+   "aciklama": "Tam takvim ayı"
+  },
+  {
+   "ad": "hizmet_yili",
+   "formul": "aşağı(hizmet_ayi / 12)"
+  },
+  {
+   "ad": "hizmet_artan_ay",
+   "formul": "hizmet_ayi - 12 * hizmet_yili"
+  },
+  {
+   "ad": "hizmet_artan_gun",
+   "formul": "gün_farkı(ay_ekle(giris; hizmet_ayi); hesap_sonu)"
+  },
+  {
+   "ad": "yillar",
+   "aciklama": "Dolan hizmet yılları ve izinleri",
+   "plan": {
+    "satir": "eğer(islem = \"hak\"; hizmet_yili; 0)",
+    "adimlar": [
+     {
+      "ad": "n",
+      "formul": "satır()"
+     },
+     {
+      "ad": "yil_bas",
+      "formul": "yil_basi(n)"
+     },
+     {
+      "ad": "yil_son",
+      "formul": "yil_sonu(n)"
+     },
+     {
+      "ad": "yas",
+      "formul": "eğer(dogum_var = 1; yas_at(yil_son); boş())",
+      "aciklama": "Yılın dolduğu tarihteki yaş"
+     },
+     {
+      "ad": "izin",
+      "formul": "yil_izni(n)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "toplam_izin",
+   "formul": "topla(yillar; \"izin\")",
+   "aciklama": "Hak edilen toplam izin"
+  },
+  {
+   "ad": "doldu",
+   "formul": "hizmet_yili >= 1 ve hizmet_artan_ay = 0 ve hizmet_artan_gun = 0",
+   "aciklama": "Hesap günü tam bir hizmet yılının son günü mü"
+  },
+  {
+   "ad": "bu_yil",
+   "formul": "eğer(doldu; hizmet_yili; hizmet_yili + 1)",
+   "aciklama": "İçinde bulunulan hizmet yılı"
+  },
+  {
+   "ad": "bu_yil_izni",
+   "formul": "yil_izni(bu_yil)"
+  },
+  {
+   "ad": "sonraki_yillar",
+   "aciklama": "İzin süresinin değiştiği ilk sonraki yıl (en çok 60 yıl ileri)",
+   "plan": {
+    "satir": "eğer(islem = \"hak\"; 60; 0)",
+    "dur": "izin <> bu_yil_izni",
+    "adimlar": [
+     {
+      "ad": "n",
+      "formul": "bu_yil + satır()"
+     },
+     {
+      "ad": "izin",
+      "formul": "yil_izni(n)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "sonraki_var",
+   "formul": "son(sonraki_yillar; \"izin\"; bu_yil_izni) <> bu_yil_izni"
+  },
+  {
+   "ad": "sonraki_yil",
+   "formul": "son(sonraki_yillar; \"n\"; 0)"
+  },
+  {
+   "ad": "cumartesi_sayilir",
+   "formul": "calisma = 6 veya cumartesi = 1",
+   "aciklama": "Cumartesi izin gününden sayılır mı"
+  },
+  {
+   "ad": "izin_gunleri",
+   "aciklama": "İzin planı: gün gün; izin günü sayısına ulaşınca biter",
+   "plan": {
+    "satir": "eğer(islem = \"plan\"; 400; 0)",
+    "dur": "sayilan >= gun",
+    "adimlar": [
+     {
+      "ad": "tarih",
+      "formul": "gün_ekle(bas; satır() - 1)"
+     },
+     {
+      "ad": "hafta_gunu",
+      "formul": "haftanın_günü(tarih)",
+      "aciklama": "1 = Pazartesi … 7 = Pazar"
+     },
+     {
+      "ad": "tatil",
+      "formul": "tablo_tam(tarih; tatiller; \"deger\"; -1)",
+      "aciklama": "0 tam gün, 0,5 yarım gün, −1 tatil değil"
+     },
+     {
+      "ad": "atlanan",
+      "formul": "eğer(hafta_gunu = 7; 1; eğer(hafta_gunu = 6 ve değil cumartesi_sayilir; 2; eğer(tatil >= 0 ve tatil < 0,5; 3; 0)))",
+      "aciklama": "İzinden sayılmayan gün: 1 Pazar, 2 Cumartesi, 3 tam gün tatil (0: sayılır)"
+     },
+     {
+      "ad": "sayilir",
+      "formul": "atlanan = 0"
+     },
+     {
+      "ad": "sayilan",
+      "formul": "önceki(sayilan; 0) + eğer(sayilir; 1; 0)"
+     },
+     {
+      "ad": "pazar",
+      "formul": "eğer(atlanan = 1 ve sayilan > 0; 1; 0)",
+      "aciklama": "İzin başladıktan sonra atlanan Pazar"
+     },
+     {
+      "ad": "cumartesi_gunu",
+      "formul": "eğer(atlanan = 2 ve sayilan > 0; 1; 0)"
+     },
+     {
+      "ad": "tatil_gunu",
+      "formul": "eğer(atlanan = 3 ve sayilan > 0; 1; 0)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "fiili_baslangic",
+   "formul": "eğer(islem = \"plan\"; hücre(izin_gunleri; ilk_satır(izin_gunleri; \"sayilir\"); \"tarih\"); bas)",
+   "aciklama": "İlk sayılan izin günü"
+  },
+  {
+   "ad": "izin_bitis",
+   "formul": "son(izin_gunleri; \"tarih\"; bas)"
+  },
+  {
+   "ad": "donus_gunleri",
+   "aciklama": "İşe dönüş: bitişten sonraki ilk çalışma günü (en çok 30 gün ileri)",
+   "plan": {
+    "satir": "eğer(islem = \"plan\"; 30; 0)",
+    "dur": "calisilir",
+    "adimlar": [
+     {
+      "ad": "tarih",
+      "formul": "gün_ekle(izin_bitis; satır())"
+     },
+     {
+      "ad": "hafta_gunu",
+      "formul": "haftanın_günü(tarih)"
+     },
+     {
+      "ad": "tatil",
+      "formul": "tablo_tam(tarih; tatiller; \"deger\"; -1)"
+     },
+     {
+      "ad": "calisilir",
+      "formul": "hafta_gunu <> 7 ve değil (hafta_gunu = 6 ve calisma = 5) ve değil (tatil >= 0 ve tatil < 0,5)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "donus",
+   "formul": "eğer(son(donus_gunleri; \"calisilir\"; yanlış); son(donus_gunleri; \"tarih\"; izin_bitis); gün_ekle(izin_bitis; 31))"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "sureYil",
+   "formul": "hizmet_yili"
+  },
+  {
+   "ad": "sureAy",
+   "formul": "hizmet_artan_ay"
+  },
+  {
+   "ad": "sureGun",
+   "formul": "hizmet_artan_gun"
+  },
+  {
+   "ad": "sureAylar",
+   "formul": "hizmet_ayi"
+  },
+  {
+   "ad": "sureGunToplam",
+   "formul": "gün_farkı(giris; hesap_sonu)"
+  },
+  {
+   "ad": "yillar",
+   "formul": "yillar",
+   "etiket": "Dolan yıllar (görünüm satırları)"
+  },
+  {
+   "ad": "toplam",
+   "formul": "toplam_izin"
+  },
+  {
+   "ad": "kalan",
+   "formul": "eğer(kullanilan_var = 1; toplam_izin - kullanilan; boş())"
+  },
+  {
+   "ad": "buYil",
+   "formul": "bu_yil"
+  },
+  {
+   "ad": "buYilGun",
+   "formul": "bu_yil_izni"
+  },
+  {
+   "ad": "buYilSon",
+   "formul": "yil_sonu(bu_yil)"
+  },
+  {
+   "ad": "buYilYas",
+   "formul": "eğer(dogum_var = 1; yas_at(yil_sonu(bu_yil)); boş())"
+  },
+  {
+   "ad": "doldu",
+   "formul": "doldu"
+  },
+  {
+   "ad": "sonrakiYil",
+   "formul": "eğer(sonraki_var; sonraki_yil; boş())"
+  },
+  {
+   "ad": "sonrakiGun",
+   "formul": "eğer(sonraki_var; yil_izni(sonraki_yil); boş())"
+  },
+  {
+   "ad": "sonrakiBas",
+   "formul": "eğer(sonraki_var; yil_basi(sonraki_yil); boş())"
+  },
+  {
+   "ad": "sonrakiSon",
+   "formul": "eğer(sonraki_var; yil_sonu(sonraki_yil); boş())"
+  },
+  {
+   "ad": "fiiliBas",
+   "formul": "fiili_baslangic"
+  },
+  {
+   "ad": "bitis",
+   "formul": "izin_bitis"
+  },
+  {
+   "ad": "donus",
+   "formul": "donus"
+  },
+  {
+   "ad": "takvim",
+   "formul": "gün_farkı(fiili_baslangic; izin_bitis) + 1"
+  },
+  {
+   "ad": "pazar",
+   "formul": "topla(izin_gunleri; \"pazar\")"
+  },
+  {
+   "ad": "cumartesi",
+   "formul": "topla(izin_gunleri; \"cumartesi_gunu\")"
+  },
+  {
+   "ad": "tatil",
+   "formul": "topla(izin_gunleri; \"tatil_gunu\")"
+  },
+  {
+   "ad": "izinGunleri",
+   "formul": "izin_gunleri",
+   "etiket": "İzin günleri (tatil listesi görünümde bundan)"
+  },
+  {
+   "ad": "donusGunleri",
+   "formul": "donus_gunleri"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği 1: 15.03.2012 giriş, 23.11.2026, 180 gün kullanılmış",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2012-03-15",
+    "hesap": "2026-11-23",
+    "dogum_var": 1,
+    "dogum": "1977-06-10",
+    "yeralti": 0,
+    "kullanilan_var": 1,
+    "kullanilan": 180,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "sureYil": 14,
+    "sureAy": 8,
+    "sureGun": 9,
+    "toplam": 250,
+    "kalan": 70,
+    "buYil": 15,
+    "buYilGun": 26,
+    "buYilSon": "2027-03-14",
+    "sonrakiYil": null
+   }
+  },
+  {
+   "ad": "50 yaş kuralı (içerik örneği 2)",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2023-02-01",
+    "hesap": "2026-11-23",
+    "dogum_var": 1,
+    "dogum": "1975-01-20",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "toplam": 54,
+    "buYilGun": 20,
+    "sonrakiYil": 15,
+    "sonrakiGun": 26,
+    "sonrakiBas": "2037-02-01",
+    "sonrakiSon": "2038-01-31"
+   }
+  },
+  {
+   "ad": "50. doğum günü yılın son günü",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2025-02-01",
+    "hesap": "2026-01-31",
+    "dogum_var": 1,
+    "dogum": "1976-01-31",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "toplam": 20
+   }
+  },
+  {
+   "ad": "49 yaş sınırı",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2025-02-01",
+    "hesap": "2026-01-31",
+    "dogum_var": 1,
+    "dogum": "1976-02-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "toplam": 14
+   }
+  },
+  {
+   "ad": "Tam 5 yıl → 14, sonraki 6. yıl 20",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2021-01-01",
+    "hesap": "2025-12-31",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "sureYil": 5,
+    "sureAy": 0,
+    "sureGun": 0,
+    "buYilGun": 14,
+    "buYil": 5,
+    "toplam": 70,
+    "sonrakiYil": 6,
+    "sonrakiGun": 20
+   }
+  },
+  {
+   "ad": "5 yıl 1 gün → 20",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2021-01-01",
+    "hesap": "2026-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "sureGun": 1,
+    "buYilGun": 20,
+    "buYil": 6,
+    "toplam": 70,
+    "sonrakiYil": 15
+   }
+  },
+  {
+   "ad": "Tam 15 yıl",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2021-01-01",
+    "hesap": "2035-12-31",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "toplam": 276,
+    "buYilGun": 26,
+    "sonrakiYil": null
+   }
+  },
+  {
+   "ad": "18 yaş",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2024-09-01",
+    "hesap": "2026-11-23",
+    "dogum_var": 1,
+    "dogum": "2008-03-10",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "toplam": 40,
+    "buYilGun": 14,
+    "sonrakiYil": 6,
+    "sonrakiGun": 20
+   }
+  },
+  {
+   "ad": "Yer altı 15 yıl",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2021-01-01",
+    "hesap": "2035-12-31",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 1,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "toplam": 336
+   }
+  },
+  {
+   "ad": "29 Şubat girişi: 1 yıl 27.02.2025'te",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2024-02-29",
+    "hesap": "2025-02-27",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "sureYil": 1
+   }
+  },
+  {
+   "ad": "1 yıl dolmadı",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2026-03-01",
+    "hesap": "2026-11-23",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "sureYil": 0,
+    "toplam": 0,
+    "buYil": 1,
+    "buYilSon": "2027-02-28"
+   }
+  },
+  {
+   "ad": "Kalan negatif ve ondalık",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2024-01-01",
+    "hesap": "2026-11-23",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 1,
+    "kullanilan": 30.5,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "beklenen": {
+    "kalan": -2.5
+   }
+  },
+  {
+   "ad": "Plan: Kurban 2026, 5 günlük çalışma",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-05-25",
+    "gun": 10,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "fiiliBas": "2026-05-25",
+    "bitis": "2026-06-10",
+    "donus": "2026-06-11",
+    "takvim": 17,
+    "pazar": 2,
+    "cumartesi": 2,
+    "tatil": 3
+   }
+  },
+  {
+   "ad": "Plan: Kurban 2026, 6 günlük çalışma",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-05-25",
+    "gun": 10,
+    "calisma": 6,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "bitis": "2026-06-09",
+    "donus": "2026-06-10",
+    "takvim": 16,
+    "pazar": 2,
+    "cumartesi": 0,
+    "tatil": 4
+   }
+  },
+  {
+   "ad": "Plan: 5 gün, Cumartesi sayılır",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-05-25",
+    "gun": 10,
+    "calisma": 5,
+    "cumartesi": 1,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "bitis": "2026-06-09",
+    "donus": "2026-06-10",
+    "cumartesi": 0
+   }
+  },
+  {
+   "ad": "Plan: bayramda başlangıç",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-05-27",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "fiiliBas": "2026-06-01",
+    "bitis": "2026-06-01",
+    "donus": "2026-06-02",
+    "takvim": 1,
+    "tatil": 0
+   }
+  },
+  {
+   "ad": "Plan: arifede dönüş",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-05-25",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "donus": "2026-05-26"
+   }
+  },
+  {
+   "ad": "Plan: yılbaşı",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-12-28",
+    "gun": 5,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "beklenen": {
+    "bitis": "2027-01-04",
+    "donus": "2027-01-05",
+    "tatil": 1
+   }
+  },
+  {
+   "ad": "Hata: hesap tarihi girişten önce",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2026-01-01",
+    "hesap": "2025-12-31",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "hata": "Hesap tarihi işe giriş tarihinden önce olamaz."
+  },
+  {
+   "ad": "Hata: doğum girişten sonra",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2026-01-01",
+    "hesap": "2026-06-01",
+    "dogum_var": 1,
+    "dogum": "2026-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "hata": "Doğum tarihi işe giriş tarihinden önce olmalıdır."
+  },
+  {
+   "ad": "Hata: 60 yıl",
+   "girdi": {
+    "islem": "hak",
+    "giris": "1950-01-01",
+    "hesap": "2026-06-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "hata": "Hizmet süresi en fazla 60 yıl olabilir."
+  },
+  {
+   "ad": "Hata: kullanılan −1",
+   "girdi": {
+    "islem": "hak",
+    "giris": "2020-01-01",
+    "hesap": "2026-06-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 1,
+    "kullanilan": -1,
+    "bas": "2000-01-01",
+    "gun": 1,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": []
+   },
+   "hata": "Kullanılan izin günü 0 ile 10.000 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: izin günü 121",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-01-05",
+    "gun": 121,
+    "calisma": 5,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "hata": "İzin gün sayısı 1 ile 120 arasında tam sayı olmalıdır."
+  },
+  {
+   "ad": "Hata: çalışma 7",
+   "girdi": {
+    "islem": "plan",
+    "giris": "2000-01-01",
+    "hesap": "2000-01-01",
+    "dogum_var": 0,
+    "dogum": "2000-01-01",
+    "yeralti": 0,
+    "kullanilan_var": 0,
+    "kullanilan": 0,
+    "bas": "2026-01-05",
+    "gun": 5,
+    "calisma": 7,
+    "cumartesi": 0,
+    "tatiller": [
+     {
+      "tarih": "2026-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-19",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-03-20",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-21",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-03-22",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-26",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-05-27",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-28",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-05-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2026-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2026-10-29",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-01-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-08",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-03-09",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-10",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-03-11",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-04-23",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-01",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-15",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-05-16",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-17",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-18",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-05-19",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-07-15",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-08-30",
+      "deger": 0
+     },
+     {
+      "tarih": "2027-10-28",
+      "deger": 0.5
+     },
+     {
+      "tarih": "2027-10-29",
+      "deger": 0
+     }
+    ]
+   },
+   "hata": "Haftalık çalışma gününü seçin: 6 gün ya da 5 gün."
+  }
+ ]
+}

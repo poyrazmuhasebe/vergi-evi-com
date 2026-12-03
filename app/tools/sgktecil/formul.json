@@ -1,0 +1,359 @@
+{
+ "bicim": 1,
+ "aciklama": "SGK / Bağ-Kur prim borcu tecil ve taksitlendirme (6183 md. 48) = App\\Tools\\Sgktecil\\Calculator::plan. Ana borç taksit sayısına eşit bölünür (kuruş farkı son taksitte); her taksitte faiz = ana taksit × yıllık oran × gün / 36.000 (kuruşa), gün = başvuru ile taksit tarihi arası (başvuru günü dahilse +1). Oran SGK'nın tecil faizidir (sgk_tecil_faizi; vergi dairesi oranından ayrı, 5510 md. 88/3).",
+ "girdiler": [
+  {
+   "ad": "borc",
+   "tur": "sayi",
+   "etiket": "Borç (TL)"
+  },
+  {
+   "ad": "taksit",
+   "tur": "sayi",
+   "etiket": "Taksit sayısı"
+  },
+  {
+   "ad": "oran",
+   "tur": "sayi",
+   "etiket": "Yıllık tecil faizi (%)",
+   "aciklama": "Formda; varsayılanı Yıllık Parametreler → sgk_tecil_faizi"
+  },
+  {
+   "ad": "basvuru",
+   "tur": "tarih",
+   "etiket": "Başvuru tarihi"
+  },
+  {
+   "ad": "ilk",
+   "tur": "tarih",
+   "etiket": "İlk taksit tarihi"
+  },
+  {
+   "ad": "dahil",
+   "tur": "sayi",
+   "etiket": "Başvuru günü dahil (1/0)"
+  },
+  {
+   "ad": "teminatsiz_sinir",
+   "tur": "sayi",
+   "etiket": "Teminatsız tecil sınırı (TL)",
+   "aciklama": "Formda; varsayılanı sgk_teminatsiz_sinir"
+  },
+  {
+   "ad": "teminat_orani",
+   "tur": "sayi",
+   "etiket": "Aşan kısım için teminat oranı (%)",
+   "aciklama": "Formda; varsayılanı sgk_teminat_orani"
+  },
+  {
+   "ad": "azami_taksit",
+   "tur": "sayi",
+   "kaynak": "parametre",
+   "etiket": "Azami taksit sayısı",
+   "aciklama": "Yıllık Parametreler → sgk_tecil_azami_taksit (6183 md. 48; 72). Taksit hata mesajındaki '1 ile N' sayısını kod bu parametreyle yazar."
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "borc > 0 ve borc <= 1e12",
+   "mesaj": "Borç tutarını girin (0'dan büyük olmalı).",
+   "alan": "borc"
+  },
+  {
+   "kosul": "taksit >= 1 ve taksit <= azami_taksit",
+   "mesaj": "Taksit sayısı 1 ile 72 arasında olmalıdır.",
+   "alan": "taksit"
+  },
+  {
+   "kosul": "oran >= 0 ve oran <= 200",
+   "mesaj": "Tecil faizi oranı 0 ile 200 arasında olmalıdır.",
+   "alan": "oran"
+  },
+  {
+   "kosul": "ilk >= basvuru",
+   "mesaj": "İlk taksit tarihi başvuru tarihinden önce olamaz.",
+   "alan": "basvuru,ilk"
+  },
+  {
+   "kosul": "teminat_orani >= 0 ve teminat_orani <= 100",
+   "mesaj": "Teminat oranı 0 ile 100 arasında olmalıdır.",
+   "alan": "teminat"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "ana_borc_kurus",
+   "formul": "yuvarla_tam(borc * 100)",
+   "aciklama": "Ana borç (kuruş)"
+  },
+  {
+   "ad": "esit_taksit_kurus",
+   "formul": "aşağı(ana_borc_kurus / taksit)",
+   "aciklama": "Eşit ana taksit (kuruş; tam bölme)"
+  },
+  {
+   "ad": "taksitler",
+   "aciklama": "Ödeme planı",
+   "plan": {
+    "satir": "taksit",
+    "adimlar": [
+     {
+      "ad": "no",
+      "formul": "satır()"
+     },
+     {
+      "ad": "tarih",
+      "formul": "ay_ekle(ilk; satır() - 1)",
+      "aciklama": "İlk taksit gününden aylık; ay sonu kırpılır (31.01 → 28/29.02 → 31.03)"
+     },
+     {
+      "ad": "gun",
+      "formul": "gün_farkı(basvuru; tarih) + dahil",
+      "aciklama": "Faiz günü (başlangıç günü dahilse +1)"
+     },
+     {
+      "ad": "anapara",
+      "formul": "eğer(satır() = taksit; ana_borc_kurus - esit_taksit_kurus * (taksit - 1); esit_taksit_kurus) / 100",
+      "aciklama": "Eşit ana taksit; kuruş farkı son taksitte"
+     },
+     {
+      "ad": "faiz",
+      "formul": "yuvarla_tam(anapara * oran * gun / 36000; 2)",
+      "aciklama": "Tecil faizi (kuruşa)"
+     },
+     {
+      "ad": "toplam",
+      "formul": "yuvarla_tam(anapara + faiz; 2)",
+      "aciklama": "Taksitte ödenecek"
+     },
+     {
+      "ad": "faiz_toplami",
+      "formul": "önceki(faiz_toplami; 0) + faiz"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "toplam_faiz",
+   "formul": "son(taksitler; \"faiz_toplami\"; 0)",
+   "aciklama": "Taksit faizlerinin toplamı (yuvarlanmamış)"
+  },
+  {
+   "ad": "sinir_asan",
+   "formul": "max(0; borc - teminatsiz_sinir)",
+   "aciklama": "Teminatsız tecil sınırını aşan kısım"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "anaBorc",
+   "formul": "ana_borc_kurus / 100",
+   "etiket": "Ana borç"
+  },
+  {
+   "ad": "anaTaksit",
+   "formul": "esit_taksit_kurus / 100",
+   "etiket": "Ana taksit"
+  },
+  {
+   "ad": "toplamFaiz",
+   "formul": "yuvarla_tam(toplam_faiz; 2)",
+   "etiket": "Toplam tecil faizi"
+  },
+  {
+   "ad": "toplamOdeme",
+   "formul": "yuvarla_tam(ana_borc_kurus / 100 + toplam_faiz; 2)",
+   "etiket": "Toplam ödeme"
+  },
+  {
+   "ad": "ortalama",
+   "formul": "yuvarla_tam((ana_borc_kurus / 100 + toplam_faiz) / taksit; 2)",
+   "etiket": "Ortalama taksit"
+  },
+  {
+   "ad": "teminatAsan",
+   "formul": "yuvarla_tam(sinir_asan; 2)",
+   "etiket": "Sınırı aşan tutar"
+  },
+  {
+   "ad": "teminat",
+   "formul": "yuvarla_tam(sinir_asan * teminat_orani / 100; 2)",
+   "etiket": "Tahmini teminat"
+  },
+  {
+   "ad": "taksitler",
+   "formul": "taksitler",
+   "etiket": "Ödeme planı (görünüm satırları)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Referans tablo: 50.000 TL, 32 taksit, %39, başvuru günü dahil",
+   "girdi": {
+    "borc": 50000,
+    "taksit": 32,
+    "oran": 39,
+    "basvuru": "2026-06-30",
+    "ilk": "2026-07-31",
+    "dahil": 1,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "beklenen": {
+    "anaTaksit": 1562.5,
+    "toplamFaiz": 27303.4,
+    "toplamOdeme": 77303.4,
+    "ortalama": 2415.73,
+    "teminat": 0
+   }
+  },
+  {
+   "ad": "Başvuru günü hariç: 12 taksit",
+   "girdi": {
+    "borc": 50000,
+    "taksit": 12,
+    "oran": 39,
+    "basvuru": "2026-06-30",
+    "ilk": "2026-07-31",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "beklenen": {
+    "anaTaksit": 4166.66
+   }
+  },
+  {
+   "ad": "Kuruş farkı son taksitte: 100 TL / 3",
+   "girdi": {
+    "borc": 100,
+    "taksit": 3,
+    "oran": 39,
+    "basvuru": "2026-01-15",
+    "ilk": "2026-01-31",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "beklenen": {
+    "anaBorc": 100,
+    "anaTaksit": 33.33
+   }
+  },
+  {
+   "ad": "Teminat: 12 milyon TL, sınır 10 milyon, %50",
+   "girdi": {
+    "borc": 12000000,
+    "taksit": 10,
+    "oran": 39,
+    "basvuru": "2026-11-22",
+    "ilk": "2026-12-31",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "beklenen": {
+    "teminatAsan": 2000000,
+    "teminat": 1000000
+   }
+  },
+  {
+   "ad": "Faiz yok (oran 0)",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 2,
+    "oran": 0,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "dahil": 1,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "beklenen": {
+    "toplamFaiz": 0,
+    "toplamOdeme": 1000,
+    "ortalama": 500
+   }
+  },
+  {
+   "ad": "Hata: 73 taksit",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 73,
+    "oran": 39,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "hata": "Taksit sayısı 1 ile 72 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: ilk taksit başvurudan önce",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 2,
+    "oran": 39,
+    "basvuru": "2026-02-01",
+    "ilk": "2026-01-01",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "hata": "İlk taksit tarihi başvuru tarihinden önce olamaz."
+  },
+  {
+   "ad": "Hata: borç 0",
+   "girdi": {
+    "borc": 0,
+    "taksit": 2,
+    "oran": 39,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "hata": "Borç tutarını girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: oran 201",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 2,
+    "oran": 201,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 50,
+    "azami_taksit": 72
+   },
+   "hata": "Tecil faizi oranı 0 ile 200 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: teminat oranı 101",
+   "girdi": {
+    "borc": 1000,
+    "taksit": 2,
+    "oran": 39,
+    "basvuru": "2026-01-01",
+    "ilk": "2026-02-01",
+    "dahil": 0,
+    "teminatsiz_sinir": 10000000,
+    "teminat_orani": 101,
+    "azami_taksit": 72
+   },
+   "hata": "Teminat oranı 0 ile 100 arasında olmalıdır."
+  }
+ ]
+}

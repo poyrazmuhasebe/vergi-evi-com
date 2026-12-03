@@ -1,0 +1,1956 @@
+{
+  "bicim": 1,
+  "aciklama": "Kıdem tazminatı (1475 md. 14). Esas ücret = min(giydirilmiş aylık brüt ücret, kıdem tavanı); kıdem = esas × (yıl + ay / 12 + gün / 365), yalnız damga vergisi kesilir. Hak: en az 1 yıl hizmet ve hak doğuran çıkış nedeni. İsteğe bağlı ek kalemler: ihbar tazminatı (yalnız işverenin bildirimsiz feshinde; 4857/17) ve kullanılmamış izin ücreti (çıplak ücretle; SGK işçi + işsizlik payı; SGK matrahı 5510 md. 82'ye göre çıkış ayının prim günü × günlük üst sınır (asgari ücret × tavan katsayısı / 30) tutarından o ayın diğer matrahı düşülerek sınırlanır); ikisi kümülatif GV matrahına sırayla eklenerek ücret tarifesinden vergilendirilir. Hizmet süresi (takvim ayı sayımı), çıkış tarihindeki kıdem tavanı (tarih tablosu) ve girilmemişse çıkış ayının prim günü aracın kodunda bulunup girdi olarak verilir.",
+  "girdiler": [
+    {
+      "ad": "giris",
+      "tur": "tarih",
+      "etiket": "İşe giriş tarihi"
+    },
+    {
+      "ad": "cikis",
+      "tur": "tarih",
+      "etiket": "İşten çıkış tarihi"
+    },
+    {
+      "ad": "hizmet_ay",
+      "tur": "sayi",
+      "etiket": "Hizmet süresi: tam ay sayısı",
+      "kaynak": "kod",
+      "aciklama": "Kodda hesaplanır: giriş–çıkış tarihleri arasındaki tam takvim ayı (formülden değiştirilemez)."
+    },
+    {
+      "ad": "kalan_gun",
+      "tur": "sayi",
+      "etiket": "Hizmet süresi: tam aylardan artan gün",
+      "kaynak": "kod",
+      "aciklama": "Kodda hesaplanır: tam aylardan artan gün."
+    },
+    {
+      "ad": "brut_ucret",
+      "tur": "sayi",
+      "etiket": "Aylık brüt ücret (TL)"
+    },
+    {
+      "ad": "ekler",
+      "tur": "sayi",
+      "etiket": "Düzenli ek ödemeler (TL)"
+    },
+    {
+      "ad": "neden",
+      "tur": "secim",
+      "etiket": "Çıkış nedeni",
+      "secenekler": [
+        "isveren",
+        "isveren_bildirimli",
+        "isveren_25",
+        "isci_hakli",
+        "emeklilik",
+        "askerlik",
+        "evlilik",
+        "olum",
+        "istifa",
+        "isveren_hakli"
+      ]
+    },
+    {
+      "ad": "ek_kalemler",
+      "tur": "sayi",
+      "etiket": "İhbar ve izin ücreti de hesaplansın mı (1 = evet)"
+    },
+    {
+      "ad": "izin_gun",
+      "tur": "sayi",
+      "etiket": "Kullanılmamış yıllık izin (gün)"
+    },
+    {
+      "ad": "kumulatif_matrah",
+      "tur": "sayi",
+      "etiket": "Yıl içi kümülatif GV matrahı (TL)"
+    },
+    {
+      "ad": "tavan_elle_var",
+      "tur": "sayi",
+      "etiket": "Kıdem tavanı elle girildi mi (1 = evet)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "tavan_elle",
+      "tur": "sayi",
+      "etiket": "Elle girilen kıdem tavanı (TL)"
+    },
+    {
+      "ad": "cikis_tavani",
+      "tur": "sayi",
+      "etiket": "Çıkış tarihinde yürürlükteki kıdem tavanı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Parametre dönemleri → kidem_tavani_1 / kidem_tavani_2 (çıkış tarihinde yürürlükteki tavan; kod seçip verir)."
+    },
+    {
+      "ad": "sgk_ay_matrahi",
+      "tur": "sayi",
+      "etiket": "Çıkış ayının diğer SGK matrahı (TL)"
+    },
+    {
+      "ad": "sgk_gun",
+      "tur": "sayi",
+      "etiket": "Çıkış ayının prim günü",
+      "kaynak": "kod",
+      "aciklama": "Formdaki prim günü (0–30); boşsa kodda çıkış tarihinden bulunur: ayın günü, en çok 30, ay sonunda 30; giriş aynı aydaysa giriş gününden itibaren."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "brut_ucret > 0 ve brut_ucret <= 1000000000",
+      "mesaj": "Aylık brüt ücreti girin (0'dan büyük olmalı).",
+      "alan": "brut"
+    },
+    {
+      "kosul": "ekler >= 0 ve ekler <= 1000000000",
+      "mesaj": "Düzenli ek ödemeler 0 veya pozitif olmalıdır.",
+      "alan": "ekler"
+    },
+    {
+      "kosul": "neden = \"isveren\" veya neden = \"isveren_bildirimli\" veya neden = \"isveren_25\" veya neden = \"isci_hakli\" veya neden = \"emeklilik\" veya neden = \"askerlik\" veya neden = \"evlilik\" veya neden = \"olum\" veya neden = \"istifa\" veya neden = \"isveren_hakli\"",
+      "mesaj": "Geçerli bir çıkış nedeni seçin.",
+      "alan": "neden"
+    },
+    {
+      "kosul": "izin_gun >= 0 ve izin_gun <= 365",
+      "mesaj": "Kullanılmamış izin günü 0 ile 365 arasında olmalıdır.",
+      "alan": "izin"
+    },
+    {
+      "kosul": "kumulatif_matrah >= 0 ve kumulatif_matrah <= 100000000000",
+      "mesaj": "Kümülatif gelir vergisi matrahı 0 veya pozitif olmalıdır.",
+      "alan": "kum"
+    },
+    {
+      "kosul": "tavan_elle_var = 0 veya (tavan_elle > 0 ve tavan_elle <= 1000000000)",
+      "mesaj": "Kıdem tavanı 0'dan büyük olmalıdır.",
+      "alan": "tavan"
+    },
+    {
+      "kosul": "sgk_ay_matrahi >= 0 ve sgk_ay_matrahi <= 1000000000",
+      "mesaj": "Çıkış ayının SGK matrahı 0 veya pozitif olmalıdır.",
+      "alan": "sgkAy"
+    },
+    {
+      "kosul": "sgk_gun >= 0 ve sgk_gun <= 30 ve sgk_gun = aşağı(sgk_gun)",
+      "mesaj": "Çıkış ayının prim günü 0 ile 30 arasında tam sayı olmalıdır.",
+      "alan": "sgkGun"
+    },
+    {
+      "kosul": "gün_farkı(giris; cikis) >= 0",
+      "mesaj": "Çıkış tarihi giriş tarihinden önce olamaz.",
+      "alan": "giris,cikis"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "neden_kidem_hakki",
+      "formul": "değil (neden = \"istifa\" veya neden = \"isveren_hakli\")",
+      "aciklama": "Çıkış nedeni kıdem hakkı doğurur mu (istifa ve 25/II hariç)"
+    },
+    {
+      "ad": "neden_ihbar_hakki",
+      "formul": "neden = \"isveren\"",
+      "aciklama": "Çıkış nedeni ihbar hakkı doğurur mu (yalnız işverenin bildirimsiz feshi)"
+    },
+    {
+      "ad": "bir_yil_sarti",
+      "formul": "hizmet_ay >= 12",
+      "aciklama": "En az 1 yıl hizmet"
+    },
+    {
+      "ad": "kidem_hakki",
+      "formul": "neden_kidem_hakki ve bir_yil_sarti",
+      "aciklama": "Kıdem tazminatı hakkı"
+    },
+    {
+      "ad": "hizmet_yil",
+      "formul": "aşağı(hizmet_ay / 12)",
+      "aciklama": "Hizmet süresi: tam yıl"
+    },
+    {
+      "ad": "hizmet_yil_ay",
+      "formul": "hizmet_ay - hizmet_yil * 12",
+      "aciklama": "Hizmet süresi: tam yıldan artan ay"
+    },
+    {
+      "ad": "giydirilmis_ucret",
+      "formul": "brut_ucret + ekler",
+      "aciklama": "Giydirilmiş aylık brüt ücret"
+    },
+    {
+      "ad": "kidem_tavani",
+      "formul": "eğer(tavan_elle_var = 1; tavan_elle; cikis_tavani)",
+      "aciklama": "Uygulanan kıdem tavanı (elle girildiyse o)"
+    },
+    {
+      "ad": "esas_ucret",
+      "formul": "min(giydirilmis_ucret; kidem_tavani)",
+      "aciklama": "Kıdeme esas ücret (tavanla sınırlı)"
+    },
+    {
+      "ad": "kidem_carpani",
+      "formul": "hizmet_yil + hizmet_yil_ay / 12 + kalan_gun / 365",
+      "aciklama": "Yıl + ay / 12 + gün / 365"
+    },
+    {
+      "ad": "kidem_brut",
+      "formul": "eğer(kidem_hakki; kuruş(esas_ucret * kidem_carpani); 0)",
+      "aciklama": "Brüt kıdem tazminatı (GV istisna, GVK 25/7)"
+    },
+    {
+      "ad": "kidem_damga",
+      "formul": "kuruş(kidem_brut * param.damga_ucret_binde / 1000)",
+      "aciklama": "Kıdem: damga vergisi"
+    },
+    {
+      "ad": "kidem_net",
+      "formul": "kuruş(kidem_brut - kidem_damga)",
+      "aciklama": "Net kıdem tazminatı"
+    },
+    {
+      "ad": "ihbar_hafta",
+      "formul": "eğer(hizmet_ay < 6; 2; eğer(hizmet_ay < 18; 4; eğer(hizmet_ay < 36 veya (hizmet_ay = 36 ve kalan_gun = 0); 6; 8)))",
+      "aciklama": "4857/17 bildirim süresi (hafta): 6 aydan az 2, 1,5 yıla kadar 4, tam 3 yıla kadar 6, fazlası 8"
+    },
+    {
+      "ad": "ihbar_brut",
+      "formul": "eğer(neden_ihbar_hakki; kuruş(giydirilmis_ucret / 30 * ihbar_hafta * 7); 0)",
+      "aciklama": "Brüt ihbar tazminatı (giydirilmiş ücretle)"
+    },
+    {
+      "ad": "ihbar_gv",
+      "formul": "kuruş(dilim(kumulatif_matrah + max(0; ihbar_brut); param.gv_tarife_ucret) - dilim(kumulatif_matrah; param.gv_tarife_ucret))",
+      "aciklama": "İhbar: gelir vergisi (kümülatif matraha eklenerek)"
+    },
+    {
+      "ad": "ihbar_damga",
+      "formul": "kuruş(ihbar_brut * param.damga_ucret_binde / 1000)",
+      "aciklama": "İhbar: damga vergisi"
+    },
+    {
+      "ad": "ihbar_net",
+      "formul": "kuruş(ihbar_brut - ihbar_gv - ihbar_damga)",
+      "aciklama": "Net ihbar tazminatı"
+    },
+    {
+      "ad": "izin_brut",
+      "formul": "kuruş(brut_ucret / 30 * izin_gun)",
+      "aciklama": "Kullanılmamış izin ücreti (çıplak ücret / 30 × gün)"
+    },
+    {
+      "ad": "sgk_tavani",
+      "formul": "param.asgari_ucret_brut * param.sgk_tavan_katsayi",
+      "aciklama": "Aylık SGK tavanı (asgari ücret × tavan katsayısı)"
+    },
+    {
+      "ad": "sgk_gun_siniri",
+      "formul": "kuruş(sgk_tavani / 30 * sgk_gun)",
+      "aciklama": "Çıkış ayının SGK üst sınırı: prim günü × günlük üst sınır (5510 md. 82)"
+    },
+    {
+      "ad": "izin_sgk_matrahi",
+      "formul": "kuruş(min(izin_brut; max(0; sgk_gun_siniri - sgk_ay_matrahi)))",
+      "aciklama": "İzin ücretinin SGK matrahı (prim günü sınırından çıkış ayının diğer matrahı düşülür)"
+    },
+    {
+      "ad": "izin_sgk",
+      "formul": "kuruş(izin_sgk_matrahi * (param.sgk_isci_orani + param.issizlik_isci_orani) / 100)",
+      "aciklama": "İzin: SGK işçi + işsizlik işçi payı"
+    },
+    {
+      "ad": "izin_gv_matrahi",
+      "formul": "kuruş(izin_brut - izin_sgk)",
+      "aciklama": "İzin: gelir vergisi matrahı"
+    },
+    {
+      "ad": "izin_oncesi_kumulatif",
+      "formul": "kumulatif_matrah + ihbar_brut",
+      "aciklama": "İzin ücretinden önceki kümülatif matrah (ihbar dahil)"
+    },
+    {
+      "ad": "izin_gv",
+      "formul": "kuruş(dilim(izin_oncesi_kumulatif + max(0; izin_gv_matrahi); param.gv_tarife_ucret) - dilim(izin_oncesi_kumulatif; param.gv_tarife_ucret))",
+      "aciklama": "İzin: gelir vergisi"
+    },
+    {
+      "ad": "izin_damga",
+      "formul": "kuruş(izin_brut * param.damga_ucret_binde / 1000)",
+      "aciklama": "İzin: damga vergisi"
+    },
+    {
+      "ad": "izin_net",
+      "formul": "kuruş(izin_brut - izin_sgk - izin_gv - izin_damga)",
+      "aciklama": "Net izin ücreti"
+    },
+    {
+      "ad": "ek_var",
+      "formul": "ek_kalemler = 1",
+      "aciklama": "İhbar ve izin ücreti toplama eklenir mi"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "hak",
+      "formul": "eğer(kidem_hakki; 1; 0)",
+      "etiket": "Kıdem hakkı (1 = var)"
+    },
+    {
+      "ad": "yilSarti",
+      "formul": "eğer(bir_yil_sarti; 1; 0)",
+      "etiket": "1 yıl şartı (1 = sağlandı)"
+    },
+    {
+      "ad": "nedenHak",
+      "formul": "eğer(neden_kidem_hakki; 1; 0)",
+      "etiket": "Çıkış nedeni kıdem hakkı doğurur (1 = evet)"
+    },
+    {
+      "ad": "giydirilmis",
+      "formul": "kuruş(giydirilmis_ucret)",
+      "etiket": "Giydirilmiş aylık brüt ücret"
+    },
+    {
+      "ad": "tavan",
+      "formul": "kidem_tavani",
+      "etiket": "Kıdem tavanı"
+    },
+    {
+      "ad": "tavanUygulandi",
+      "formul": "eğer(giydirilmis_ucret > kidem_tavani; 1; 0)",
+      "etiket": "Tavan uygulandı (1 = evet)"
+    },
+    {
+      "ad": "esas",
+      "formul": "kuruş(esas_ucret)",
+      "etiket": "Kıdeme esas ücret"
+    },
+    {
+      "ad": "carpan",
+      "formul": "kidem_carpani",
+      "etiket": "Kıdem çarpanı (yıl)"
+    },
+    {
+      "ad": "kidemBrut",
+      "formul": "kidem_brut",
+      "etiket": "Brüt kıdem tazminatı"
+    },
+    {
+      "ad": "kidemDamga",
+      "formul": "kidem_damga",
+      "etiket": "Kıdem damga vergisi"
+    },
+    {
+      "ad": "kidemNet",
+      "formul": "kidem_net",
+      "etiket": "Net kıdem tazminatı"
+    },
+    {
+      "ad": "ihbarHak",
+      "formul": "eğer(neden_ihbar_hakki; 1; 0)",
+      "etiket": "İhbar hakkı (1 = var)"
+    },
+    {
+      "ad": "ihbarHafta",
+      "formul": "ihbar_hafta",
+      "etiket": "İhbar süresi (hafta)"
+    },
+    {
+      "ad": "ihbarBrut",
+      "formul": "ihbar_brut",
+      "etiket": "Brüt ihbar tazminatı"
+    },
+    {
+      "ad": "ihbarGv",
+      "formul": "ihbar_gv",
+      "etiket": "İhbar gelir vergisi"
+    },
+    {
+      "ad": "ihbarDamga",
+      "formul": "ihbar_damga",
+      "etiket": "İhbar damga vergisi"
+    },
+    {
+      "ad": "ihbarNet",
+      "formul": "ihbar_net",
+      "etiket": "Net ihbar tazminatı"
+    },
+    {
+      "ad": "izinBrut",
+      "formul": "izin_brut",
+      "etiket": "Brüt izin ücreti"
+    },
+    {
+      "ad": "sgkTavan",
+      "formul": "kuruş(sgk_tavani)",
+      "etiket": "Aylık SGK tavanı"
+    },
+    {
+      "ad": "sgkGun",
+      "formul": "sgk_gun",
+      "etiket": "Çıkış ayının prim günü"
+    },
+    {
+      "ad": "sgkSinir",
+      "formul": "sgk_gun_siniri",
+      "etiket": "Çıkış ayının SGK üst sınırı (prim günü × günlük üst sınır)"
+    },
+    {
+      "ad": "izinSgkMatrah",
+      "formul": "izin_sgk_matrahi",
+      "etiket": "İzin SGK matrahı"
+    },
+    {
+      "ad": "izinSgkTavanUygulandi",
+      "formul": "eğer(izin_sgk_matrahi < izin_brut; 1; 0)",
+      "etiket": "İzin SGK matrahı prim günü sınırıyla sınırlandı (1 = evet)"
+    },
+    {
+      "ad": "izinSgk",
+      "formul": "izin_sgk",
+      "etiket": "İzin SGK + işsizlik kesintisi"
+    },
+    {
+      "ad": "izinMatrah",
+      "formul": "izin_gv_matrahi",
+      "etiket": "İzin GV matrahı"
+    },
+    {
+      "ad": "izinGv",
+      "formul": "izin_gv",
+      "etiket": "İzin gelir vergisi"
+    },
+    {
+      "ad": "izinDamga",
+      "formul": "izin_damga",
+      "etiket": "İzin damga vergisi"
+    },
+    {
+      "ad": "izinNet",
+      "formul": "izin_net",
+      "etiket": "Net izin ücreti"
+    },
+    {
+      "ad": "toplamBrut",
+      "formul": "eğer(ek_var; kuruş(kidem_brut + ihbar_brut + izin_brut); kidem_brut)",
+      "etiket": "Toplam brüt"
+    },
+    {
+      "ad": "toplamNet",
+      "formul": "eğer(ek_var; kuruş(kidem_net + ihbar_net + izin_net); kidem_net)",
+      "etiket": "Toplam net"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 8 yıl 6 ay 6 gün, 45.000 + 3.000 TL, ihbar + 12 gün izin",
+      "girdi": {
+        "giris": "2018-03-15",
+        "cikis": "2026-09-20",
+        "hizmet_ay": 102,
+        "kalan_gun": 6,
+        "brut_ucret": 45000,
+        "ekler": 3000,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 12,
+        "kumulatif_matrah": 344250,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 73729.87,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 20
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 1,
+        "tavan": 73729.87,
+        "esas": 48000,
+        "kidemBrut": 408789.04,
+        "kidemDamga": 3102.71,
+        "kidemNet": 405686.33,
+        "ihbarHafta": 8,
+        "ihbarBrut": 89600,
+        "ihbarGv": 20289.5,
+        "ihbarDamga": 680.06,
+        "ihbarNet": 68630.44,
+        "izinBrut": 18000,
+        "izinSgk": 2700,
+        "izinGv": 4131,
+        "izinDamga": 136.62,
+        "izinNet": 11032.38,
+        "toplamBrut": 516389.04,
+        "toplamNet": 485349.15
+      }
+    },
+    {
+      "ad": "Tavan 1. dönem (30.06.2026 çıkış, 5 yıl 6 ay)",
+      "girdi": {
+        "giris": "2021-01-01",
+        "cikis": "2026-06-30",
+        "hizmet_ay": 66,
+        "kalan_gun": 0,
+        "brut_ucret": 100000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "tavan": 64948.77,
+        "tavanUygulandi": 1,
+        "kidemBrut": 357218.24
+      }
+    },
+    {
+      "ad": "Tavan elle",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2024-12-31",
+        "hizmet_ay": 60,
+        "kalan_gun": 0,
+        "brut_ucret": 100000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 1,
+        "tavan_elle": 41828.42,
+        "cikis_tavani": 0,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "kidemBrut": 209142.1
+      }
+    },
+    {
+      "ad": "1 yıl tam: hak var",
+      "girdi": {
+        "giris": "2025-01-01",
+        "cikis": "2025-12-31",
+        "hizmet_ay": 12,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 1
+      }
+    },
+    {
+      "ad": "1 yıl eksik: hak yok",
+      "girdi": {
+        "giris": "2025-01-02",
+        "cikis": "2025-12-31",
+        "hizmet_ay": 11,
+        "kalan_gun": 30,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 0,
+        "yilSarti": 0
+      }
+    },
+    {
+      "ad": "İstifa: hak yok",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2025-12-31",
+        "hizmet_ay": 72,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "istifa",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 0,
+        "nedenHak": 0
+      }
+    },
+    {
+      "ad": "25/II: hak yok",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2025-12-31",
+        "hizmet_ay": 72,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren_hakli",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 0
+      }
+    },
+    {
+      "ad": "Emeklilik: hak var",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2025-12-31",
+        "hizmet_ay": 72,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "emeklilik",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 1
+      }
+    },
+    {
+      "ad": "Hak yoksa tutar 0",
+      "girdi": {
+        "giris": "2025-06-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 10,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "istifa",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "kidemBrut": 0,
+        "kidemDamga": 0,
+        "kidemNet": 0
+      }
+    },
+    {
+      "ad": "İşçinin haklı feshi: ihbar yok, izin ücreti var",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isci_hakli",
+        "ek_kalemler": 1,
+        "izin_gun": 10,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "ihbarBrut": 0,
+        "ihbarNet": 0,
+        "izinBrut": 10000,
+        "izinSgk": 1500,
+        "izinGv": 1275,
+        "izinDamga": 75.9,
+        "izinNet": 7149.1
+      }
+    },
+    {
+      "ad": "Bildirim süresi kullandırılan fesih: ihbar yok",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren_bildirimli",
+        "ek_kalemler": 1,
+        "izin_gun": 10,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 1,
+        "ihbarHak": 0,
+        "ihbarHafta": 8,
+        "ihbarBrut": 0,
+        "izinBrut": 10000
+      }
+    },
+    {
+      "ad": "25/I-III-IV fesih: ihbar yok",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren_25",
+        "ek_kalemler": 1,
+        "izin_gun": 10,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "hak": 1,
+        "ihbarHak": 0,
+        "ihbarHafta": 8,
+        "ihbarBrut": 0,
+        "izinBrut": 10000
+      }
+    },
+    {
+      "ad": "İşveren bildirimsiz fesih: ihbar var",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "ihbarHak": 1,
+        "ihbarBrut": 56000
+      }
+    },
+    {
+      "ad": "İzin SGK matrahı tavanla sınırlı (diğer matrah 250.000)",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 100000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 30,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 250000,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "izinBrut": 100000,
+        "sgkTavan": 297270,
+        "izinSgkMatrah": 47270,
+        "izinSgkTavanUygulandi": 1,
+        "izinSgk": 7090.5,
+        "izinMatrah": 92909.5
+      }
+    },
+    {
+      "ad": "İzin SGK tavanı dolu (diğer matrah 300.000)",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 100000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 30,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 300000,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "izinSgkMatrah": 0,
+        "izinSgk": 0,
+        "izinMatrah": 100000
+      }
+    },
+    {
+      "ad": "İzin SGK tavan altı",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-03-31",
+        "hizmet_ay": 75,
+        "kalan_gun": 0,
+        "brut_ucret": 100000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 30,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "izinSgkMatrah": 100000,
+        "izinSgkTavanUygulandi": 0,
+        "izinSgk": 15000
+      }
+    },
+    {
+      "ad": "Kısmi ay: SGK sınırı prim günü × günlük üst sınır (Y1 örnek 3, 10 gün)",
+      "girdi": {
+        "giris": "2023-07-01",
+        "cikis": "2026-07-10",
+        "hizmet_ay": 36,
+        "kalan_gun": 10,
+        "brut_ucret": 250000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 20,
+        "kumulatif_matrah": 1275000,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 73729.87,
+        "sgk_ay_matrahi": 83333.33,
+        "sgk_gun": 10
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "kidemBrut": 223209.61,
+        "ihbarBrut": 466666.67,
+        "izinBrut": 166666.67,
+        "sgkTavan": 297270,
+        "sgkGun": 10,
+        "sgkSinir": 99090,
+        "izinSgkMatrah": 15756.67,
+        "izinSgkTavanUygulandi": 1,
+        "izinSgk": 2363.5,
+        "izinMatrah": 164303.17,
+        "izinNet": 105532.06,
+        "toplamNet": 644838.85
+      }
+    },
+    {
+      "ad": "Prim günü 30 elle: aylık tavan",
+      "girdi": {
+        "giris": "2023-07-01",
+        "cikis": "2026-07-10",
+        "hizmet_ay": 36,
+        "kalan_gun": 10,
+        "brut_ucret": 250000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 20,
+        "kumulatif_matrah": 1275000,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 73729.87,
+        "sgk_ay_matrahi": 83333.33,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "sgkSinir": 297270,
+        "izinSgkMatrah": 166666.67,
+        "izinSgkTavanUygulandi": 0,
+        "izinSgk": 25000
+      }
+    },
+    {
+      "ad": "Prim günü 0: SGK kesintisi yok",
+      "girdi": {
+        "giris": "2023-07-01",
+        "cikis": "2026-07-10",
+        "hizmet_ay": 36,
+        "kalan_gun": 10,
+        "brut_ucret": 250000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 20,
+        "kumulatif_matrah": 1275000,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 73729.87,
+        "sgk_ay_matrahi": 83333.33,
+        "sgk_gun": 0
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "sgkSinir": 0,
+        "izinSgkMatrah": 0,
+        "izinSgk": 0,
+        "izinMatrah": 166666.67
+      }
+    },
+    {
+      "ad": "2025 tavanı (31.12.2025 çıkış, 11 yıl)",
+      "girdi": {
+        "giris": "2015-01-01",
+        "cikis": "2025-12-31",
+        "hizmet_ay": 132,
+        "kalan_gun": 0,
+        "brut_ucret": 120000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 53919.68,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 30
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "beklenen": {
+        "tavan": 53919.68,
+        "kidemBrut": 593116.48
+      }
+    },
+    {
+      "ad": "Tarih sırası",
+      "girdi": {
+        "giris": "2026-02-01",
+        "cikis": "2026-01-01",
+        "hizmet_ay": 0,
+        "kalan_gun": 0,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 1
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Çıkış tarihi giriş tarihinden önce olamaz."
+    },
+    {
+      "ad": "Geçersiz çıkış nedeni",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-01-01",
+        "hizmet_ay": 72,
+        "kalan_gun": 1,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "x",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 1
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Geçerli bir çıkış nedeni seçin."
+    },
+    {
+      "ad": "İzin 400 gün",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-01-01",
+        "hizmet_ay": 72,
+        "kalan_gun": 1,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 400,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 1
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Kullanılmamış izin günü 0 ile 365 arasında olmalıdır."
+    },
+    {
+      "ad": "SGK matrahı negatif",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-01-01",
+        "hizmet_ay": 72,
+        "kalan_gun": 1,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": -1,
+        "sgk_gun": 1
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Çıkış ayının SGK matrahı 0 veya pozitif olmalıdır."
+    },
+    {
+      "ad": "Brüt ücret 0",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-01-01",
+        "hizmet_ay": 72,
+        "kalan_gun": 1,
+        "brut_ucret": 0,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 1
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Aylık brüt ücreti girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Elle tavan 0",
+      "girdi": {
+        "giris": "2020-01-01",
+        "cikis": "2026-01-01",
+        "hizmet_ay": 72,
+        "kalan_gun": 1,
+        "brut_ucret": 30000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 0,
+        "izin_gun": 0,
+        "kumulatif_matrah": 0,
+        "tavan_elle_var": 1,
+        "tavan_elle": 0,
+        "cikis_tavani": 64948.77,
+        "sgk_ay_matrahi": 0,
+        "sgk_gun": 1
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Kıdem tavanı 0'dan büyük olmalıdır."
+    },
+    {
+      "ad": "Prim günü 31",
+      "girdi": {
+        "giris": "2023-07-01",
+        "cikis": "2026-07-10",
+        "hizmet_ay": 36,
+        "kalan_gun": 10,
+        "brut_ucret": 250000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 20,
+        "kumulatif_matrah": 1275000,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 73729.87,
+        "sgk_ay_matrahi": 83333.33,
+        "sgk_gun": 31
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Çıkış ayının prim günü 0 ile 30 arasında tam sayı olmalıdır."
+    },
+    {
+      "ad": "Prim günü kesirli",
+      "girdi": {
+        "giris": "2023-07-01",
+        "cikis": "2026-07-10",
+        "hizmet_ay": 36,
+        "kalan_gun": 10,
+        "brut_ucret": 250000,
+        "ekler": 0,
+        "neden": "isveren",
+        "ek_kalemler": 1,
+        "izin_gun": 20,
+        "kumulatif_matrah": 1275000,
+        "tavan_elle_var": 0,
+        "tavan_elle": 0,
+        "cikis_tavani": 73729.87,
+        "sgk_ay_matrahi": 83333.33,
+        "sgk_gun": 10.5
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ],
+        "damga_ucret_binde": 7.59,
+        "asgari_ucret_brut": 33030,
+        "sgk_tavan_katsayi": 9,
+        "sgk_isci_orani": 14,
+        "issizlik_isci_orani": 1
+      },
+      "hata": "Çıkış ayının prim günü 0 ile 30 arasında tam sayı olmalıdır."
+    }
+  ]
+}

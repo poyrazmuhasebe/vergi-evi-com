@@ -1,0 +1,75 @@
+{
+  "bicim": 1,
+  "aciklama": "Amortisman tablosu (VUK md. 315, mük. 315, 320). Hesap kuruş (tam sayı) üzerinden yapılır. Normal yöntem: her yıl maliyet × (1 / faydalı ömür); azalan bakiyeler: her yıl kalan değer × normal oranın 2 katı (en fazla %50). Kıst amortisman (md. 320/2): ilk yıl yıllık tutar × kalan ay / 12; ilk yıl ayrılmayan kısım ve tüm yuvarlama farkı faydalı ömrün son yılında (kalan değerin tamamı) ayrılır, tablo uzamaz. Satır açıklamaları (Kıst: n/12 ay vb.) aracın kodunda yazılır.",
+  "girdiler": [
+    {"ad": "maliyet", "tur": "sayi", "etiket": "Maliyet bedeli (TL)"},
+    {"ad": "omur", "tur": "sayi", "etiket": "Faydalı ömür (yıl)"},
+    {"ad": "yontem", "tur": "secim", "etiket": "Amortisman yöntemi", "secenekler": ["normal", "azalan"]},
+    {"ad": "baslangic_yili", "tur": "sayi", "etiket": "Aktifleştirme yılı"},
+    {"ad": "kist", "tur": "sayi", "etiket": "Kıst amortisman uygulansın mı (1 = evet)"},
+    {"ad": "edinim_ayi", "tur": "sayi", "etiket": "Edinim ayı (1–12)"},
+    {"ad": "azami_omur", "tur": "sayi", "etiket": "Kabul edilen en uzun faydalı ömür (yıl)", "kaynak": "kod",
+     "aciklama": "Kodda belirlenir: 50 yıl; listeden amortisman türü seçildiyse en az listedeki faydalı ömür (ör. tüneller 100 yıl). Bu durumda faydalı ömür listedeki değerdir."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "maliyet >= 0,01 ve maliyet <= 10000000000000", "mesaj": "Maliyet bedelini girin (0'dan büyük olmalı).", "alan": "maliyet"},
+    {"kosul": "omur >= 1 ve omur <= azami_omur", "mesaj": "Faydalı ömür 1 ile 50 yıl arasında olmalıdır.", "alan": "omur"},
+    {"kosul": "yontem = \"normal\" veya yontem = \"azalan\"", "mesaj": "Amortisman yöntemini seçin.", "alan": "yontem"},
+    {"kosul": "baslangic_yili >= 1900 ve baslangic_yili <= 2200", "mesaj": "Aktifleştirme yılı 1900 ile 2200 arasında olmalıdır.", "alan": "yil"},
+    {"kosul": "kist = 0 veya (edinim_ayi >= 1 ve edinim_ayi <= 12)", "mesaj": "Edinim ayı 1 ile 12 arasında olmalıdır.", "alan": "ay"}
+  ],
+  "adimlar": [
+    {"ad": "maliyet_kurus", "formul": "yuvarla_tam(maliyet * 100)", "aciklama": "Maliyet (kuruş, tam sayı)"},
+    {"ad": "normal_oran", "formul": "1 / omur", "aciklama": "Normal amortisman oranı (VUK md. 315)"},
+    {"ad": "azalan_azami_oran", "formul": "param.amortisman_azalan_azami_oran / 100", "aciklama": "Azalan bakiyeler oranı en fazla % (VUK mük. 315; Yıllık Parametreler → amortisman_azalan_azami_oran, varsayılan 50)"},
+    {"ad": "oran", "formul": "eğer(yontem = \"azalan\"; min(2 * normal_oran; azalan_azami_oran); normal_oran)", "aciklama": "Uygulanan oran: azalan bakiyelerde normal oranın 2 katı"},
+    {"ad": "kist_ay", "formul": "eğer(kist = 1; 13 - edinim_ayi; 12)", "aciklama": "İlk yıl amortisman ayrılan ay sayısı (edinim ayı dahil)"},
+    {"ad": "yillik_kurus", "formul": "yuvarla_tam(maliyet_kurus * normal_oran)", "aciklama": "Normal yöntemde yıllık tutar (kuruş)"},
+    {"ad": "amortisman_tablosu", "aciklama": "Yıllara göre amortisman tablosu (faydalı ömür kadar satır)",
+     "plan": {"satir": "omur", "adimlar": [
+       {"ad": "yil", "formul": "baslangic_yili + satır() - 1"},
+       {"ad": "bas_kurus", "formul": "önceki(kalan_kurus; maliyet_kurus)", "aciklama": "Dönem başı net değer (kuruş)"},
+       {"ad": "tam_kurus", "formul": "eğer(yontem = \"azalan\"; yuvarla_tam(bas_kurus * oran); yillik_kurus)", "aciklama": "Kıst uygulanmadan yıllık tutar"},
+       {"ad": "hesaplanan_kurus", "formul": "eğer(satır() = omur; bas_kurus; eğer(satır() = 1 ve kist_ay < 12; yuvarla_tam(tam_kurus * kist_ay / 12); tam_kurus))", "aciklama": "Son yıl kalan değerin tamamı; ilk yıl kıst"},
+       {"ad": "ayrilan_kurus", "formul": "min(hesaplanan_kurus; bas_kurus)", "aciklama": "Kalan değeri aşamaz"},
+       {"ad": "kalan_kurus", "formul": "bas_kurus - ayrilan_kurus"},
+       {"ad": "birikmis_kurus", "formul": "önceki(birikmis_kurus; 0) + ayrilan_kurus"},
+       {"ad": "bas", "formul": "bas_kurus / 100", "aciklama": "Dönem başı değer (TL)"},
+       {"ad": "amortisman", "formul": "ayrilan_kurus / 100", "aciklama": "Ayrılan amortisman (TL)"},
+       {"ad": "birikmis", "formul": "birikmis_kurus / 100", "aciklama": "Birikmiş amortisman (TL)"},
+       {"ad": "net", "formul": "kalan_kurus / 100", "aciklama": "Net değer (TL)"}
+     ]}}
+  ],
+  "ciktilar": [
+    {"ad": "oran", "formul": "yuvarla_tam(oran * 100; 4)", "etiket": "Amortisman oranı (%)"},
+    {"ad": "ilkYil", "formul": "hücre(amortisman_tablosu; 1; \"amortisman\")", "etiket": "İlk yıl amortismanı"},
+    {"ad": "toplam", "formul": "son(amortisman_tablosu; \"birikmis_kurus\"; 0) / 100", "etiket": "Toplam amortisman"},
+    {"ad": "kistAy", "formul": "kist_ay", "etiket": "İlk yıl ay sayısı"},
+    {"ad": "rows", "formul": "amortisman_tablosu", "etiket": "Amortisman tablosu (görünüm satırları)"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği: 500.000 TL, 5 yıl, normal", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 500000, "omur": 5, "yontem": "normal", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50},
+     "beklenen": {"oran": 20, "ilkYil": 100000, "toplam": 500000, "kistAy": 12}},
+    {"ad": "Azalan bakiyeler: 500.000 TL, 5 yıl (son yıl kalan bakiye 64.800)", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 500000, "omur": 5, "yontem": "azalan", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50},
+     "beklenen": {"oran": 40, "ilkYil": 200000, "toplam": 500000}},
+    {"ad": "Kıst: 1.200.000 TL, 5 yıl, Eylül (4 ay)", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1200000, "omur": 5, "yontem": "normal", "baslangic_yili": 2026, "kist": 1, "edinim_ayi": 9, "azami_omur": 50},
+     "beklenen": {"ilkYil": 80000, "toplam": 1200000, "kistAy": 4}},
+    {"ad": "GİB Binek Oto Rehberi Örnek 9: 2.100.000 TL, Haziran 2025 (7 ay)", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 2100000, "omur": 5, "yontem": "normal", "baslangic_yili": 2025, "kist": 1, "edinim_ayi": 6, "azami_omur": 50},
+     "beklenen": {"ilkYil": 245000, "kistAy": 7}},
+    {"ad": "Kıst + azalan bakiyeler", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1200000, "omur": 5, "yontem": "azalan", "baslangic_yili": 2026, "kist": 1, "edinim_ayi": 9, "azami_omur": 50},
+     "beklenen": {"ilkYil": 160000, "toplam": 1200000}},
+    {"ad": "%50 sınırı (3 yıl)", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 90000, "omur": 3, "yontem": "azalan", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50},
+     "beklenen": {"oran": 50, "ilkYil": 45000}},
+    {"ad": "Kuruş farkı son yılda", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000, "omur": 3, "yontem": "normal", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50},
+     "beklenen": {"ilkYil": 333.33, "toplam": 1000}},
+    {"ad": "Kıst + 1 yıllık ömür: tamamı ilk yılda", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000, "omur": 1, "yontem": "normal", "baslangic_yili": 2026, "kist": 1, "edinim_ayi": 9, "azami_omur": 50},
+     "beklenen": {"ilkYil": 1000, "toplam": 1000}},
+    {"ad": "Listeden tür: tüneller 100 yıl", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000000, "omur": 100, "yontem": "normal", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 100},
+     "beklenen": {"oran": 1, "ilkYil": 10000, "toplam": 1000000}},
+    {"ad": "Hata: ömür 0", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000, "omur": 0, "yontem": "normal", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50}, "hata": "Faydalı ömür 1 ile 50 yıl arasında olmalıdır."},
+    {"ad": "Hata: maliyet 0", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 0, "omur": 5, "yontem": "normal", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50}, "hata": "Maliyet bedelini girin (0'dan büyük olmalı)."},
+    {"ad": "Hata: edinim ayı 13", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000, "omur": 5, "yontem": "normal", "baslangic_yili": 2026, "kist": 1, "edinim_ayi": 13, "azami_omur": 50}, "hata": "Edinim ayı 1 ile 12 arasında olmalıdır."},
+    {"ad": "Hata: yöntem", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000, "omur": 5, "yontem": "xx", "baslangic_yili": 2026, "kist": 0, "edinim_ayi": 1, "azami_omur": 50}, "hata": "Amortisman yöntemini seçin."},
+    {"ad": "Hata: yıl 1800", "param": {"amortisman_azalan_azami_oran": 50}, "girdi": {"maliyet": 1000, "omur": 5, "yontem": "normal", "baslangic_yili": 1800, "kist": 0, "edinim_ayi": 1, "azami_omur": 50}, "hata": "Aktifleştirme yılı 1900 ile 2200 arasında olmalıdır."}
+  ]
+}

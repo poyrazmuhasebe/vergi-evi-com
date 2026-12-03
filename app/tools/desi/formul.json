@@ -1,0 +1,413 @@
+{
+  "bicim": 1,
+  "aciklama": "Desi (hacimsel ağırlık): hacim = en × boy × yükseklik (cm³); koli başı desi = hacim / bölen; yuvarlama koli başına (yukarı tam sayı, yukarı 0,5 ya da yuvarlamasız; kayan nokta artığı için önce 6 basamağa yuvarlanır); toplam = koli başı × adet; ücrete esas = max(toplam desi, toplam ağırlık). IATA kuralı (yalnız \"Hava kargo (IATA)\" seçeneğinde; IATA TACT Rules 3.9.4): ölçüler en yakın tam cm'ye, hacim/bölen 3 ondalığa, sonra bir üst 0,5 kg'a yuvarlanır. Resmî standart yoktur: bölen ve yuvarlama kullanıcı seçimidir (yaygın bölenler Yıllık Parametreler → desi_bolen_secenekleri). Boş ya da sayı olmayan ölçü, adet ve bölen −1.",
+  "girdiler": [
+    {
+      "ad": "en",
+      "tur": "sayi",
+      "etiket": "En (cm)"
+    },
+    {
+      "ad": "boy",
+      "tur": "sayi",
+      "etiket": "Boy (cm)"
+    },
+    {
+      "ad": "yukseklik",
+      "tur": "sayi",
+      "etiket": "Yükseklik (cm)"
+    },
+    {
+      "ad": "agirlik",
+      "tur": "sayi",
+      "etiket": "Koli başı gerçek ağırlık (kg; boşsa 0)"
+    },
+    {
+      "ad": "adet",
+      "tur": "sayi",
+      "etiket": "Koli adedi"
+    },
+    {
+      "ad": "bolen",
+      "tur": "sayi",
+      "etiket": "Desi böleni (cm³)",
+      "aciklama": "Kullanıcının seçtiği yaygın bölen (Yıllık Parametreler → desi_bolen_secenekleri) ya da girdiği özel bölen."
+    },
+    {
+      "ad": "yuvarlama",
+      "tur": "secim",
+      "etiket": "Yuvarlama",
+      "secenekler": [
+        "tam",
+        "yarim",
+        "yok",
+        "iata"
+      ],
+      "aciklama": "Kullanıcının seçtiği yuvarlama (tam, yarim, yok); \"Hava kargo (IATA)\" seçeneğinde kod \"iata\" verir (IATA TACT Rules 3.9.4)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "en > 0 ve en <= 10000",
+      "mesaj": "Koli enini girin (0'dan büyük, en fazla 10.000 cm).",
+      "alan": "en"
+    },
+    {
+      "kosul": "boy > 0 ve boy <= 10000",
+      "mesaj": "Koli boyunu girin (0'dan büyük, en fazla 10.000 cm).",
+      "alan": "boy"
+    },
+    {
+      "kosul": "yukseklik > 0 ve yukseklik <= 10000",
+      "mesaj": "Koli yüksekliğini girin (0'dan büyük, en fazla 10.000 cm).",
+      "alan": "yukseklik"
+    },
+    {
+      "kosul": "agirlik >= 0 ve agirlik <= 100000",
+      "mesaj": "Koli ağırlığı 0 ile 100.000 kg arasında olmalıdır (boş bırakılabilir).",
+      "alan": "agirlik"
+    },
+    {
+      "kosul": "adet >= 1 ve adet <= 1000 ve adet = aşağı(adet)",
+      "mesaj": "Koli adedi 1 ile 1.000 arasında tam sayı olmalıdır.",
+      "alan": "adet"
+    },
+    {
+      "kosul": "bolen > 0 ve bolen <= 100000",
+      "mesaj": "Desi bölenini girin (0'dan büyük, en fazla 100.000; ör. 3000).",
+      "alan": "ozel_bolen"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "uyari_siniri",
+      "formul": "1000",
+      "aciklama": "Bu ölçüyü (cm) aşan kenar için 'ölçüyü kontrol edin' uyarısı"
+    },
+    {
+      "ad": "en_olcu",
+      "formul": "eğer(yuvarlama = \"iata\"; yuvarla_tam(en; 0); en)",
+      "aciklama": "En (cm): IATA kuralında en yakın tam cm (0,5 ve üstü yukarı), diğerlerinde girilen ölçü"
+    },
+    {
+      "ad": "boy_olcu",
+      "formul": "eğer(yuvarlama = \"iata\"; yuvarla_tam(boy; 0); boy)",
+      "aciklama": "Boy (cm): IATA kuralında en yakın tam cm (0,5 ve üstü yukarı), diğerlerinde girilen ölçü"
+    },
+    {
+      "ad": "yukseklik_olcu",
+      "formul": "eğer(yuvarlama = \"iata\"; yuvarla_tam(yukseklik; 0); yukseklik)",
+      "aciklama": "Yükseklik (cm): IATA kuralında en yakın tam cm (0,5 ve üstü yukarı), diğerlerinde girilen ölçü"
+    },
+    {
+      "ad": "hacim_cm3",
+      "formul": "en_olcu * boy_olcu * yukseklik_olcu",
+      "aciklama": "Koli hacmi (cm³)"
+    },
+    {
+      "ad": "desi_ham",
+      "formul": "hacim_cm3 / bolen",
+      "aciklama": "Yuvarlanmamış koli başı desi"
+    },
+    {
+      "ad": "desi_koli",
+      "formul": "eğer(yuvarlama = \"tam\"; yukarı(yuvarla_tam(desi_ham; 6)); eğer(yuvarlama = \"yarim\"; yukarı(yuvarla_tam(desi_ham * 2; 6)) / 2; eğer(yuvarlama = \"iata\"; yukarı(yuvarla_tam(yuvarla_tam(desi_ham; 3) * 2; 6)) / 2; desi_ham)))",
+      "aciklama": "Koli başı desi / hacimsel ağırlık (seçilen yuvarlamayla; IATA: 3 ondalık, sonra bir üst 0,5 kg)"
+    },
+    {
+      "ad": "toplam_desi",
+      "formul": "desi_koli * adet",
+      "aciklama": "Tüm kolilerin desisi"
+    },
+    {
+      "ad": "toplam_kg",
+      "formul": "agirlik * adet",
+      "aciklama": "Tüm kolilerin gerçek ağırlığı"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "hacim",
+      "formul": "hacim_cm3",
+      "etiket": "Koli hacmi (cm³)"
+    },
+    {
+      "ad": "hacimM3",
+      "formul": "hacim_cm3 / 1000000",
+      "etiket": "Koli hacmi (m³)"
+    },
+    {
+      "ad": "desiHam",
+      "formul": "desi_ham",
+      "etiket": "Yuvarlanmamış desi"
+    },
+    {
+      "ad": "desiKoli",
+      "formul": "desi_koli",
+      "etiket": "Koli başı desi"
+    },
+    {
+      "ad": "toplamDesi",
+      "formul": "toplam_desi",
+      "etiket": "Toplam desi"
+    },
+    {
+      "ad": "toplamKg",
+      "formul": "toplam_kg",
+      "etiket": "Toplam gerçek ağırlık (kg)"
+    },
+    {
+      "ad": "esas",
+      "formul": "max(toplam_desi; toplam_kg)",
+      "etiket": "Ücrete esas değer (desi/kg hangisi büyükse)"
+    },
+    {
+      "ad": "desiEsas",
+      "formul": "eğer(toplam_desi >= toplam_kg; 1; 0)",
+      "etiket": "Esas desi mi (1) ağırlık mı (0)"
+    },
+    {
+      "ad": "buyukOlcu",
+      "formul": "eğer(max(en; boy; yukseklik) > uyari_siniri; 1; 0)",
+      "etiket": "Bir kenar 1.000 cm'yi aşıyor (uyarı)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Örnek 1: 40×30×20, 5 kg, 3000",
+      "girdi": {
+        "en": 40,
+        "boy": 30,
+        "yukseklik": 20,
+        "agirlik": 5,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "hacim": 24000,
+        "desiKoli": 8,
+        "toplamDesi": 8,
+        "esas": 8,
+        "desiEsas": 1
+      }
+    },
+    {
+      "ad": "Örnek 2: 60×40×40, 35 kg — ağırlık esas",
+      "girdi": {
+        "en": 60,
+        "boy": 40,
+        "yukseklik": 40,
+        "agirlik": 35,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "desiKoli": 32,
+        "esas": 35,
+        "desiEsas": 0
+      }
+    },
+    {
+      "ad": "Örnek 3: 25×18×12 yukarı tam (1,8 → 2)",
+      "girdi": {
+        "en": 25,
+        "boy": 18,
+        "yukseklik": 12,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "desiHam": 1.8,
+        "desiKoli": 2
+      }
+    },
+    {
+      "ad": "Yukarı 0,5: 39×10×10 = 1,3 → 1,5",
+      "girdi": {
+        "en": 39,
+        "boy": 10,
+        "yukseklik": 10,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "yarim"
+      },
+      "beklenen": {
+        "desiHam": 1.3,
+        "desiKoli": 1.5
+      }
+    },
+    {
+      "ad": "Örnek 4: 3 koli × (30×20×15)",
+      "girdi": {
+        "en": 30,
+        "boy": 20,
+        "yukseklik": 15,
+        "agirlik": 0,
+        "adet": 3,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "desiKoli": 3,
+        "toplamDesi": 9,
+        "esas": 9
+      }
+    },
+    {
+      "ad": "Örnek 5: uluslararası 5000 (4,8 kg)",
+      "girdi": {
+        "en": 40,
+        "boy": 30,
+        "yukseklik": 20,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 5000,
+        "yuvarlama": "yok"
+      },
+      "beklenen": {
+        "desiKoli": 4.8,
+        "esas": 4.8
+      }
+    },
+    {
+      "ad": "Kayan nokta artığı yukarı yuvarlamayı bozmaz",
+      "girdi": {
+        "en": 30,
+        "boy": 10,
+        "yukseklik": 10,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "desiKoli": 1
+      }
+    },
+    {
+      "ad": "Büyük ölçü uyarısı",
+      "girdi": {
+        "en": 1200,
+        "boy": 10,
+        "yukseklik": 10,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "buyukOlcu": 1,
+        "desiKoli": 40
+      }
+    },
+    {
+      "ad": "IATA: 40×30×21 → 4,2 → 4,5 kg (TACT 3.9.4)",
+      "girdi": {
+        "en": 40,
+        "boy": 30,
+        "yukseklik": 21,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 6000,
+        "yuvarlama": "iata"
+      },
+      "beklenen": {
+        "hacim": 25200,
+        "desiHam": 4.2,
+        "desiKoli": 4.5,
+        "esas": 4.5
+      }
+    },
+    {
+      "ad": "IATA: ölçüler tam cm (40,4×30,5×20,6 → 40×31×21)",
+      "girdi": {
+        "en": 40.4,
+        "boy": 30.5,
+        "yukseklik": 20.6,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 6000,
+        "yuvarlama": "iata"
+      },
+      "beklenen": {
+        "hacim": 26040,
+        "desiKoli": 4.5
+      }
+    },
+    {
+      "ad": "IATA: önce 3 ondalık (24.002 cm³ → 4,000 → 4 kg)",
+      "girdi": {
+        "en": 1091,
+        "boy": 22,
+        "yukseklik": 1,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 6000,
+        "yuvarlama": "iata"
+      },
+      "beklenen": {
+        "hacim": 24002,
+        "desiKoli": 4
+      }
+    },
+    {
+      "ad": "Aynı ölçü 6000 yukarı tam (IATA dışı) → 5",
+      "girdi": {
+        "en": 40,
+        "boy": 30,
+        "yukseklik": 21,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 6000,
+        "yuvarlama": "tam"
+      },
+      "beklenen": {
+        "desiKoli": 5
+      }
+    },
+    {
+      "ad": "Hata: en 0",
+      "girdi": {
+        "en": 0,
+        "boy": 10,
+        "yukseklik": 10,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "hata": "Koli enini girin (0'dan büyük, en fazla 10.000 cm)."
+    },
+    {
+      "ad": "Hata: adet kesirli",
+      "girdi": {
+        "en": 10,
+        "boy": 10,
+        "yukseklik": 10,
+        "agirlik": 0,
+        "adet": 1.5,
+        "bolen": 3000,
+        "yuvarlama": "tam"
+      },
+      "hata": "Koli adedi 1 ile 1.000 arasında tam sayı olmalıdır."
+    },
+    {
+      "ad": "Hata: bölen 0",
+      "girdi": {
+        "en": 10,
+        "boy": 10,
+        "yukseklik": 10,
+        "agirlik": 0,
+        "adet": 1,
+        "bolen": 0,
+        "yuvarlama": "tam"
+      },
+      "hata": "Desi bölenini girin (0'dan büyük, en fazla 100.000; ör. 3000)."
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "bicim": 1,
+  "aciklama": "KDV tevkifatı (3065 s. KDV K. md. 9, KDVGUT I/C-2.1). Her tutar kuruşa yuvarlanır (Num::round2), toplamlar yuvarlanmış tutarlardan: matrah, KDV, tevkifat = KDV × pay / 10 (kısmi tevkifatta KDV dahil toplam alt sınırı aşmıyorsa 0).",
+  "girdiler": [
+    {
+      "ad": "tutar",
+      "tur": "sayi",
+      "etiket": "Tutar (TL)"
+    },
+    {
+      "ad": "tip",
+      "tur": "secim",
+      "etiket": "Tutar KDV",
+      "secenekler": [
+        "haric",
+        "dahil"
+      ]
+    },
+    {
+      "ad": "oran",
+      "tur": "sayi",
+      "etiket": "KDV oranı (%)"
+    },
+    {
+      "ad": "pay",
+      "tur": "sayi",
+      "etiket": "Tevkifat oranı (x/10)"
+    },
+    {
+      "ad": "altSinir",
+      "tur": "sayi",
+      "etiket": "Kısmi tevkifat alt sınırı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "sinir",
+      "tur": "sayi",
+      "etiket": "Alt sınır uygulanır (1/0)"
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "tutar > 0 ve tutar <= 10000000000000",
+      "mesaj": "Tutarı girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "oran = 1 veya oran = 10 veya oran = 20",
+      "mesaj": "KDV oranı %1, %10 veya %20 olmalıdır."
+    },
+    {
+      "kosul": "pay >= 1 ve pay <= 10",
+      "mesaj": "Tevkifat oranı 1/10 ile 10/10 arasında olmalıdır."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "t_y",
+      "formul": "kuruş(tutar)",
+      "aciklama": "Girilen tutar (kuruş)"
+    },
+    {
+      "ad": "d_matrah",
+      "formul": "kuruş(tutar / (1 + oran / 100))",
+      "aciklama": "KDV dahil girişte matrah (kuruş)"
+    },
+    {
+      "ad": "d_kdv",
+      "formul": "kuruş(t_y - d_matrah)",
+      "aciklama": "KDV dahil girişte KDV = toplam − matrah"
+    },
+    {
+      "ad": "h_kdv",
+      "formul": "kuruş(t_y * oran / 100)",
+      "aciklama": "KDV hariç girişte KDV (kuruş)"
+    },
+    {
+      "ad": "h_toplam",
+      "formul": "kuruş(t_y + h_kdv)",
+      "aciklama": "KDV hariç girişte toplam"
+    },
+    {
+      "ad": "matrah",
+      "formul": "eğer(tip = \"dahil\"; d_matrah; t_y)",
+      "aciklama": "Matrah (KDV hariç)"
+    },
+    {
+      "ad": "kdv",
+      "formul": "eğer(tip = \"dahil\"; d_kdv; h_kdv)",
+      "aciklama": "KDV"
+    },
+    {
+      "ad": "toplam",
+      "formul": "eğer(tip = \"dahil\"; t_y; h_toplam)",
+      "aciklama": "Fatura toplamı (KDV dahil)"
+    },
+    {
+      "ad": "sinirAlti",
+      "formul": "eğer(sinir = 1 ve pay < 10 ve toplam <= altSinir; 1; 0)",
+      "aciklama": "Kısmi tevkifatta toplam alt sınırı aşmıyor (1/0)"
+    },
+    {
+      "ad": "tev_y",
+      "formul": "kuruş(kdv * pay / 10)",
+      "aciklama": "Tevkifat (kuruş)"
+    },
+    {
+      "ad": "tevkifat",
+      "formul": "eğer(sinirAlti = 1; 0; tev_y)",
+      "aciklama": "Tevkifat tutarı"
+    },
+    {
+      "ad": "saticiKdv",
+      "formul": "kuruş(kdv - tevkifat)",
+      "aciklama": "Satıcının tahsil edeceği KDV"
+    },
+    {
+      "ad": "odenecek",
+      "formul": "kuruş(toplam - tevkifat)",
+      "aciklama": "Alıcının satıcıya ödeyeceği"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "matrah",
+      "etiket": "Matrah"
+    },
+    {
+      "ad": "kdv",
+      "etiket": "Hesaplanan KDV"
+    },
+    {
+      "ad": "tevkifat",
+      "etiket": "Tevkif edilen KDV"
+    },
+    {
+      "ad": "saticiKdv",
+      "etiket": "Satıcının tahsil edeceği KDV"
+    },
+    {
+      "ad": "toplam",
+      "etiket": "Fatura toplamı"
+    },
+    {
+      "ad": "odenecek",
+      "etiket": "Alıcının ödeyeceği"
+    },
+    {
+      "ad": "sinirAlti",
+      "etiket": "Alt sınır altı (1/0)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 612, 9/10, 50.000 + %20",
+      "girdi": {
+        "tutar": 50000.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 9,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "matrah": 50000,
+        "kdv": 10000,
+        "tevkifat": 9000,
+        "saticiKdv": 1000,
+        "toplam": 60000,
+        "odenecek": 51000
+      }
+    },
+    {
+      "ad": "KDV dahil giriş aynı sonuç",
+      "girdi": {
+        "tutar": 60000.0,
+        "tip": "dahil",
+        "oran": 20,
+        "pay": 9,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "matrah": 50000,
+        "kdv": 10000,
+        "tevkifat": 9000,
+        "saticiKdv": 1000,
+        "toplam": 60000,
+        "odenecek": 51000
+      }
+    },
+    {
+      "ad": "624, 2/10, 9.600 ≤ 12.000 → tevkifat yok",
+      "girdi": {
+        "tutar": 8000.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 2,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "sinirAlti": 1,
+        "tevkifat": 0,
+        "odenecek": 9600
+      }
+    },
+    {
+      "ad": "Alt sınır kapalı: 2/10",
+      "girdi": {
+        "tutar": 8000.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 2,
+        "altSinir": 12000.0,
+        "sinir": 0
+      },
+      "beklenen": {
+        "tevkifat": 320
+      }
+    },
+    {
+      "ad": "Tam tevkifat 10/10",
+      "girdi": {
+        "tutar": 1000.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 10,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "sinirAlti": 0,
+        "tevkifat": 200,
+        "saticiKdv": 0,
+        "odenecek": 1000
+      }
+    },
+    {
+      "ad": "Sınıra eşit → tevkifat yok",
+      "girdi": {
+        "tutar": 12000.0,
+        "tip": "dahil",
+        "oran": 20,
+        "pay": 9,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "sinirAlti": 1
+      }
+    },
+    {
+      "ad": "Sınırı 1 kuruş aşan",
+      "girdi": {
+        "tutar": 12000.01,
+        "tip": "dahil",
+        "oran": 20,
+        "pay": 9,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "sinirAlti": 0
+      }
+    },
+    {
+      "ad": "Kuruş: 1.234,57 dahil %10, 7/10",
+      "girdi": {
+        "tutar": 1234.57,
+        "tip": "dahil",
+        "oran": 10,
+        "pay": 7,
+        "altSinir": 0.0,
+        "sinir": 0
+      },
+      "beklenen": {
+        "matrah": 1122.34,
+        "kdv": 112.23,
+        "tevkifat": 78.56,
+        "toplam": 1234.57,
+        "odenecek": 1156.01
+      }
+    },
+    {
+      "ad": "812 tam tevkifat, sınır altı",
+      "girdi": {
+        "tutar": 5000.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 10,
+        "altSinir": 12000.0,
+        "sinir": 1
+      },
+      "beklenen": {
+        "sinirAlti": 0,
+        "tevkifat": 1000,
+        "odenecek": 5000
+      }
+    },
+    {
+      "ad": "Hata: sıfır tutar",
+      "girdi": {
+        "tutar": 0.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 9,
+        "altSinir": 0.0,
+        "sinir": 0
+      },
+      "hata": "Tutarı girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Hata: oran %18",
+      "girdi": {
+        "tutar": 100.0,
+        "tip": "haric",
+        "oran": 18,
+        "pay": 9,
+        "altSinir": 0.0,
+        "sinir": 0
+      },
+      "hata": "KDV oranı %1, %10 veya %20 olmalıdır."
+    },
+    {
+      "ad": "Hata: pay 11",
+      "girdi": {
+        "tutar": 100.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 11,
+        "altSinir": 0.0,
+        "sinir": 0
+      },
+      "hata": "Tevkifat oranı 1/10 ile 10/10 arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: oran 0",
+      "girdi": {
+        "tutar": 100.0,
+        "tip": "haric",
+        "oran": 0,
+        "pay": 9,
+        "altSinir": 0.0,
+        "sinir": 0
+      },
+      "hata": "KDV oranı %1, %10 veya %20 olmalıdır."
+    },
+    {
+      "ad": "Hata: pay 0",
+      "girdi": {
+        "tutar": 100.0,
+        "tip": "haric",
+        "oran": 20,
+        "pay": 0,
+        "altSinir": 0.0,
+        "sinir": 0
+      },
+      "hata": "Tevkifat oranı 1/10 ile 10/10 arasında olmalıdır."
+    }
+  ]
+}

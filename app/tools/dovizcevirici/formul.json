@@ -1,0 +1,41 @@
+{
+    "bicim": 1,
+    "aciklama": "Döviz çevirici: TCMB gösterge kurlarıyla (seçilen tarih ve kur türü: döviz/efektif alış/satış) TL üzerinden çapraz çevirme. Kurlar aracın kodunca TCMB'nin tarihli XML dosyasından sunucuda alınır ve formüle hazır verilir (formül ağa çıkmaz; kur yoksa hesap yapılmaz). Birim kur = kur / birim (ör. JPY 100 birim); TL karşılığı = kuruş(tutar × birim kaynak kur); sonuç = kuruş(tutar × birim kaynak kur / birim hedef kur); çapraz kur 6 haneye yuvarlanır. TL'nin kuru ve birimi 1'dir.",
+    "girdiler": [
+        {"ad": "tutar", "tur": "sayi", "etiket": "Çevrilecek tutar (kaynak döviz)"},
+        {"ad": "kaynak_kur", "tur": "sayi", "kaynak": "kod", "etiket": "Kaynak dövizin TCMB kuru (TL)", "aciklama": "Aracın kodu TCMB'nin seçilen tarihli kur dosyasından, seçilen kur türünde okur; TL için 1. 2005 öncesi TRL kurları 1.000.000'a bölünmüş gelir."},
+        {"ad": "kaynak_birim", "tur": "sayi", "kaynak": "kod", "etiket": "Kaynak dövizin kotasyon birimi", "aciklama": "TCMB dosyasındaki Unit alanı (çoğunlukla 1; JPY 100). TL için 1."},
+        {"ad": "hedef_kur", "tur": "sayi", "kaynak": "kod", "etiket": "Hedef dövizin TCMB kuru (TL)", "aciklama": "Kaynak kurla aynı tarih ve kur türünden; TL için 1."},
+        {"ad": "hedef_birim", "tur": "sayi", "kaynak": "kod", "etiket": "Hedef dövizin kotasyon birimi", "aciklama": "TCMB dosyasındaki Unit alanı; TL için 1."}
+    ],
+    "dogrulamalar": [
+        {"kosul": "tutar > 0 ve tutar <= 1000000000000", "mesaj": "Çevrilecek tutarı girin; 0'dan büyük olmalı.", "alan": "tutar"},
+        {"kosul": "kaynak_kur > 0 ve kaynak_kur <= 1000000 ve kaynak_birim >= 1 ve kaynak_birim <= 10000", "mesaj": "Kaynak döviz için geçerli bir TCMB kuru yok.", "alan": "kaynak"},
+        {"kosul": "hedef_kur > 0 ve hedef_kur <= 1000000 ve hedef_birim >= 1 ve hedef_birim <= 10000", "mesaj": "Hedef döviz için geçerli bir TCMB kuru yok.", "alan": "hedef"}
+    ],
+    "adimlar": [
+        {"ad": "birim_kaynak_kur", "formul": "kaynak_kur / kaynak_birim", "aciklama": "Kaynak dövizin 1 biriminin TL karşılığı"},
+        {"ad": "birim_hedef_kur", "formul": "hedef_kur / hedef_birim", "aciklama": "Hedef dövizin 1 biriminin TL karşılığı"},
+        {"ad": "tl_ham", "formul": "tutar * birim_kaynak_kur", "aciklama": "Yuvarlanmamış TL karşılığı (çapraz çevirme TL üzerinden)"},
+        {"ad": "tl_tutari", "formul": "kuruş(tl_ham)", "aciklama": "TL karşılığı"},
+        {"ad": "sonuc", "formul": "kuruş(tl_ham / birim_hedef_kur)", "aciklama": "Hedef döviz cinsinden tutar"},
+        {"ad": "capraz_kur", "formul": "yuvarla_tam(birim_kaynak_kur / birim_hedef_kur; 6)", "aciklama": "1 kaynak döviz = ? hedef döviz"},
+        {"ad": "ters_kur", "formul": "yuvarla_tam(birim_hedef_kur / birim_kaynak_kur; 6)", "aciklama": "1 hedef döviz = ? kaynak döviz"}
+    ],
+    "ciktilar": [
+        {"ad": "tl_tutari", "etiket": "TL karşılığı"},
+        {"ad": "sonuc", "etiket": "Hedef döviz tutarı"},
+        {"ad": "capraz_kur", "etiket": "Çapraz kur"},
+        {"ad": "ters_kur", "etiket": "Ters çapraz kur"}
+    ],
+    "testler": [
+        {"ad": "1.000 USD → TL, 02.12.2026 döviz alış 50,7677", "girdi": {"tutar": 1000, "kaynak_kur": 50.7677, "kaynak_birim": 1, "hedef_kur": 1, "hedef_birim": 1}, "beklenen": {"tl_tutari": 50767.7, "sonuc": 50767.7, "capraz_kur": 50.7677, "ters_kur": 0.019698}},
+        {"ad": "100.000 TL → USD, 02.12.2026 döviz satış 50,8592", "girdi": {"tutar": 100000, "kaynak_kur": 1, "kaynak_birim": 1, "hedef_kur": 50.8592, "hedef_birim": 1}, "beklenen": {"tl_tutari": 100000, "sonuc": 1966.21, "capraz_kur": 0.019662, "ters_kur": 50.8592}},
+        {"ad": "500 EUR → USD çapraz, 31.12.2025 döviz alış", "girdi": {"tutar": 500, "kaynak_kur": 50.2859, "kaynak_birim": 1, "hedef_kur": 42.8457, "hedef_birim": 1}, "beklenen": {"tl_tutari": 25142.95, "sonuc": 586.83, "capraz_kur": 1.173651}},
+        {"ad": "10.000 JPY (100 birim kotasyon) → TL", "girdi": {"tutar": 10000, "kaynak_kur": 31.4298, "kaynak_birim": 100, "hedef_kur": 1, "hedef_birim": 1}, "beklenen": {"tl_tutari": 3142.98, "sonuc": 3142.98, "capraz_kur": 0.314298}},
+        {"ad": "Aynı döviz: sonuç = tutar", "girdi": {"tutar": 123.45, "kaynak_kur": 42.5, "kaynak_birim": 1, "hedef_kur": 42.5, "hedef_birim": 1}, "beklenen": {"sonuc": 123.45, "capraz_kur": 1, "ters_kur": 1}},
+        {"ad": "Hata: tutar yok", "girdi": {"tutar": -1, "kaynak_kur": 42.5, "kaynak_birim": 1, "hedef_kur": 1, "hedef_birim": 1}, "hata": "Çevrilecek tutarı girin; 0'dan büyük olmalı."},
+        {"ad": "Hata: kaynak kuru yok", "girdi": {"tutar": 10, "kaynak_kur": 0, "kaynak_birim": 1, "hedef_kur": 1, "hedef_birim": 1}, "hata": "Kaynak döviz için geçerli bir TCMB kuru yok."},
+        {"ad": "Hata: hedef birimi geçersiz", "girdi": {"tutar": 10, "kaynak_kur": 1, "kaynak_birim": 1, "hedef_kur": 42.5, "hedef_birim": 0}, "hata": "Hedef döviz için geçerli bir TCMB kuru yok."}
+    ]
+}

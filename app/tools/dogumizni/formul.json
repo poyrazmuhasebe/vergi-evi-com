@@ -1,0 +1,1054 @@
+{
+ "bicim": 1,
+ "aciklama": "Doğum (analık) izni planı — 4857 md. 74 ve 5510 md. 18 (7578 s.K., RG 01.05.2026: doğum öncesi 8, sonrası 16 hafta; çoğulda öncesi +2 hafta). İzin doğumdan 8 (çoğulda 10) hafta önce başlar; doktor onayıyla doğuma 2 hafta kalana kadar çalışılabilir, çalışılan ve erken doğumda kullanılamayan günler doğum sonrasına eklenir. Bitiş = doğum + (16 hafta + aktarılan) − 1 gün. Yarım çalışma (md. 74/2): 1./2./3.+ doğumda 60/120/180 gün, çoğulda +30, engelli çocukta 360 gün. Analık ödeneği rapor parası kuralıyla (5510 md. 17–18): günlük kazanç = son 12 ay PEK / prim günü (alt/üst sınır, 180 gün kuralı), günlük ödenek = GK × 2/3; 90 gün prim şartı. Yarım çalışma ödeneği (4447 ek md. 5) = yarım çalışma gününün yarısı × günlük brüt asgari ücret, yalnız damga vergisi.",
+ "girdiler": [
+  {
+   "ad": "tahmini",
+   "tur": "tarih",
+   "etiket": "Tahmini doğum tarihi"
+  },
+  {
+   "ad": "gercek_var",
+   "tur": "sayi",
+   "etiket": "Gerçekleşen doğum tarihi girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: alan boşsa 0 (doğum tahmini tarihte varsayılır)."
+  },
+  {
+   "ad": "gercek",
+   "tur": "tarih",
+   "etiket": "Gerçekleşen doğum tarihi"
+  },
+  {
+   "ad": "cogul",
+   "tur": "sayi",
+   "etiket": "Çoğul gebelik (1 = evet)"
+  },
+  {
+   "ad": "baslama_var",
+   "tur": "sayi",
+   "etiket": "İzne başlama tarihi girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: alan boşsa 0 (doğumdan 8/10 hafta önce)."
+  },
+  {
+   "ad": "baslama",
+   "tur": "tarih",
+   "etiket": "İzne başlama tarihi (doktor onayıyla geç başlama)"
+  },
+  {
+   "ad": "dogum_sirasi",
+   "tur": "sayi",
+   "etiket": "Kaçıncı doğum"
+  },
+  {
+   "ad": "engelli",
+   "tur": "sayi",
+   "etiket": "Çocuk engelli doğdu (1 = evet)"
+  },
+  {
+   "ad": "odenek_var",
+   "tur": "sayi",
+   "etiket": "Analık ödeneği hesaplansın mı (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: kazanç alanı doluysa 1."
+  },
+  {
+   "ad": "pek",
+   "tur": "sayi",
+   "etiket": "Son 12 ayın prime esas kazanç toplamı (TL)"
+  },
+  {
+   "ad": "prim_gun",
+   "tur": "sayi",
+   "etiket": "Son 12 aydaki prim gün sayısı"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "cogul = 0 veya cogul = 1",
+   "mesaj": "Gebelik türünü seçin (tekil ya da çoğul).",
+   "alan": "cogul"
+  },
+  {
+   "kosul": "dogum_sirasi >= 1 ve dogum_sirasi <= 20 ve aşağı(dogum_sirasi) = dogum_sirasi",
+   "mesaj": "Kaçıncı doğum olduğunu seçin.",
+   "alan": "sira"
+  },
+  {
+   "kosul": "gercek_var = 0 veya mutlak(gün_farkı(tahmini; gercek)) <= 210",
+   "mesaj": "Gerçekleşen doğum tarihi tahmini doğum tarihinden en çok 30 hafta farklı olabilir.",
+   "alan": "gercek"
+  },
+  {
+   "kosul": "baslama_var = 0 veya gün_farkı(baslama; tahmini) <= (param.dogumizni_oncesi_hafta + eğer(cogul = 1; param.dogumizni_cogul_ek_hafta; 0)) * 7",
+   "mesaj": "İzne başlama tarihi tahmini doğumdan en çok 8 hafta (çoğul gebelikte 10 hafta) önce olabilir.",
+   "alan": "baslama"
+  },
+  {
+   "kosul": "baslama_var = 0 veya gün_farkı(baslama; tahmini) >= param.dogumizni_calisma_sinir_hafta * 7",
+   "mesaj": "Doktor onayıyla en geç tahmini doğumdan 2 hafta önce izne çıkılır.",
+   "alan": "baslama"
+  },
+  {
+   "kosul": "odenek_var = 0 veya (pek > 0 ve pek <= 1000000000)",
+   "mesaj": "Son 12 ayın prime esas kazanç toplamını girin (0'dan büyük olmalı).",
+   "alan": "pek"
+  },
+  {
+   "kosul": "odenek_var = 0 veya (prim_gun >= 1 ve prim_gun <= 360 ve aşağı(prim_gun) = prim_gun)",
+   "mesaj": "Son 12 aydaki prim gün sayısı 1 ile 360 arasında tam sayı olmalıdır.",
+   "alan": "prim"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "oncesi_gun",
+   "formul": "(param.dogumizni_oncesi_hafta + eğer(cogul = 1; param.dogumizni_cogul_ek_hafta; 0)) * 7",
+   "aciklama": "Doğum öncesi izin süresi (gün): 8 hafta, çoğulda 10 hafta (4857 md. 74/1)"
+  },
+  {
+   "ad": "sonrasi_temel_gun",
+   "formul": "param.dogumizni_sonrasi_hafta * 7",
+   "aciklama": "Doğum sonrası izin süresi (gün): 16 hafta (7578 s.K.)"
+  },
+  {
+   "ad": "planli_baslama",
+   "formul": "eğer(baslama_var = 1; baslama; gün_ekle(tahmini; -oncesi_gun))",
+   "aciklama": "Planlanan izne başlama günü"
+  },
+  {
+   "ad": "dogum",
+   "formul": "eğer(gercek_var = 1; gercek; tahmini)",
+   "aciklama": "Doğum tarihi (gerçekleşen yoksa tahmini)"
+  },
+  {
+   "ad": "izin_baslangic",
+   "formul": "eğer(gün_farkı(planli_baslama; dogum) < 0; dogum; planli_baslama)",
+   "aciklama": "İznin fiilen başladığı gün (doğum planlanan başlangıçtan önceyse doğum günü)"
+  },
+  {
+   "ad": "kullanilan_oncesi",
+   "formul": "max(0; gün_farkı(planli_baslama; dogum))",
+   "aciklama": "Doğumdan önce kullanılan izin günü"
+  },
+  {
+   "ad": "aktarilan",
+   "formul": "max(0; oncesi_gun - kullanilan_oncesi)",
+   "aciklama": "Doğum sonrasına eklenen gün (doktor onayıyla çalışılan ve erken doğumda kullanılamayan günler)"
+  },
+  {
+   "ad": "uzayan",
+   "formul": "max(0; kullanilan_oncesi - oncesi_gun)",
+   "aciklama": "Geç doğumda uzayan doğum öncesi gün (doğum sonrası süre kısalmaz)"
+  },
+  {
+   "ad": "sonrasi_gun",
+   "formul": "sonrasi_temel_gun + aktarilan",
+   "aciklama": "Doğum sonrası izin (gün); doğum günü 1. gün"
+  },
+  {
+   "ad": "izin_bitis",
+   "formul": "gün_ekle(dogum; sonrasi_gun - 1)",
+   "aciklama": "Analık izninin son günü"
+  },
+  {
+   "ad": "ise_donus",
+   "formul": "gün_ekle(izin_bitis; 1)",
+   "aciklama": "İşe dönüş günü"
+  },
+  {
+   "ad": "toplam_gun",
+   "formul": "kullanilan_oncesi + sonrasi_gun",
+   "aciklama": "Toplam analık izni (gün)"
+  },
+  {
+   "ad": "yarim_gun",
+   "formul": "eğer(engelli = 1; param.dogumizni_yarim_engelli_gun; tablo_bul(dogum_sirasi; param.dogumizni_yarim_calisma; 2) + eğer(cogul = 1; param.dogumizni_yarim_cogul_ek_gun; 0))",
+   "aciklama": "Yarım çalışma süresi (4857 md. 74/2)"
+  },
+  {
+   "ad": "yarim_bitis",
+   "formul": "gün_ekle(ise_donus; yarim_gun - 1)",
+   "aciklama": "Yarım çalışma son günü"
+  },
+  {
+   "ad": "ucretsiz_bitis",
+   "formul": "gün_ekle(ay_ekle(ise_donus; param.dogumizni_ucretsiz_ay); -1)",
+   "aciklama": "İsteğe bağlı ücretsiz iznin en geç bitişi (md. 74/6: 6 ay)"
+  },
+  {
+   "ad": "gunluk_asgari",
+   "formul": "param.asgari_ucret_brut / 30",
+   "aciklama": "Günlük brüt asgari ücret (günlük PEK alt sınırı)"
+  },
+  {
+   "ad": "gunluk_tavan",
+   "formul": "param.asgari_ucret_brut * param.sgk_tavan_katsayi / 30",
+   "aciklama": "Günlük PEK üst sınırı"
+  },
+  {
+   "ad": "ham_kazanc",
+   "formul": "eğer(odenek_var = 1; pek / prim_gun; 0)",
+   "aciklama": "Günlük kazanç (sınırlar öncesi)"
+  },
+  {
+   "ad": "sinirli_kazanc",
+   "formul": "min(max(ham_kazanc; gunluk_asgari); gunluk_tavan)",
+   "aciklama": "Alt ve üst sınır uygulanmış günlük kazanç"
+  },
+  {
+   "ad": "gunluk_kazanc",
+   "formul": "kuruş(eğer(prim_gun < param.raporparasi_sinir_gun ve sinirli_kazanc > 2 * gunluk_asgari; 2 * gunluk_asgari; sinirli_kazanc))",
+   "aciklama": "Günlük kazanç (5510 md. 17/1: 180 günden az primde alt sınırın 2 katı)"
+  },
+  {
+   "ad": "odenek_hakki",
+   "formul": "odenek_var = 1 ve prim_gun >= param.raporparasi_prim_sarti",
+   "aciklama": "Doğumdan önceki 1 yılda en az 90 gün kısa vadeli prim"
+  },
+  {
+   "ad": "gunluk_odenek",
+   "formul": "kuruş(gunluk_kazanc * 2 / 3)",
+   "aciklama": "Günlük analık ödeneği (GK × 2/3)"
+  },
+  {
+   "ad": "odenek_gun",
+   "formul": "eğer(cogul = 1; param.raporparasi_analik_cogul_gun; param.raporparasi_analik_gun)",
+   "aciklama": "Ödenek gün sayısı (tekil 168, çoğul 182)"
+  },
+  {
+   "ad": "analik_odenegi",
+   "formul": "eğer(odenek_hakki; kuruş(gunluk_odenek * odenek_gun); 0)",
+   "aciklama": "Toplam analık ödeneği"
+  },
+  {
+   "ad": "yarim_odenek_gun",
+   "formul": "yarim_gun / 2",
+   "aciklama": "Yarım çalışma ödeneği gün sayısı (4447 ek md. 5)"
+  },
+  {
+   "ad": "yarim_odenek_brut",
+   "formul": "kuruş(yarim_odenek_gun * gunluk_asgari)",
+   "aciklama": "Yarım çalışma ödeneği (brüt asgari ücret üzerinden)"
+  },
+  {
+   "ad": "yarim_odenek_damga",
+   "formul": "kuruş(yarim_odenek_brut * param.damga_ucret_binde / 1000)",
+   "aciklama": "Yarım çalışma ödeneğinden kesilen damga vergisi"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "planliBaslama",
+   "formul": "planli_baslama",
+   "etiket": "Planlanan izne başlama"
+  },
+  {
+   "ad": "dogum",
+   "formul": "dogum",
+   "etiket": "Doğum tarihi"
+  },
+  {
+   "ad": "izinBaslangic",
+   "formul": "izin_baslangic",
+   "etiket": "İzin başlangıcı"
+  },
+  {
+   "ad": "izinBitis",
+   "formul": "izin_bitis",
+   "etiket": "İzin bitişi"
+  },
+  {
+   "ad": "iseDonus",
+   "formul": "ise_donus",
+   "etiket": "İşe dönüş"
+  },
+  {
+   "ad": "yarimBitis",
+   "formul": "yarim_bitis",
+   "etiket": "Yarım çalışma son günü"
+  },
+  {
+   "ad": "ucretsizBitis",
+   "formul": "ucretsiz_bitis",
+   "etiket": "Ücretsiz izin en geç bitiş"
+  },
+  {
+   "ad": "oncesiGun",
+   "formul": "oncesi_gun",
+   "etiket": "Doğum öncesi süre (gün)"
+  },
+  {
+   "ad": "kullanilanOncesi",
+   "formul": "kullanilan_oncesi",
+   "etiket": "Doğumdan önce kullanılan (gün)"
+  },
+  {
+   "ad": "aktarilan",
+   "formul": "aktarilan",
+   "etiket": "Doğum sonrasına aktarılan (gün)"
+  },
+  {
+   "ad": "uzayan",
+   "formul": "uzayan",
+   "etiket": "Geç doğumda uzayan (gün)"
+  },
+  {
+   "ad": "sonrasiGun",
+   "formul": "sonrasi_gun",
+   "etiket": "Doğum sonrası süre (gün)"
+  },
+  {
+   "ad": "toplamGun",
+   "formul": "toplam_gun",
+   "etiket": "Toplam izin (gün)"
+  },
+  {
+   "ad": "yarimGun",
+   "formul": "yarim_gun",
+   "etiket": "Yarım çalışma (gün)"
+  },
+  {
+   "ad": "babalikGun",
+   "formul": "param.dogumizni_babalik_gun",
+   "etiket": "Babalık izni (gün)"
+  },
+  {
+   "ad": "eskiKural",
+   "formul": "eğer(gün_farkı(param.dogumizni_gecis_tarihi; dogum) < 0; 1; 0)",
+   "etiket": "Doğum 7578 s.K. yürürlüğünden önce (1 = evet)"
+  },
+  {
+   "ad": "gunlukKazanc",
+   "formul": "gunluk_kazanc",
+   "etiket": "Günlük kazanç"
+  },
+  {
+   "ad": "odenekHakki",
+   "formul": "eğer(odenek_hakki; 1; 0)",
+   "etiket": "Analık ödeneği hakkı (1 = var)"
+  },
+  {
+   "ad": "gunlukOdenek",
+   "formul": "gunluk_odenek",
+   "etiket": "Günlük analık ödeneği"
+  },
+  {
+   "ad": "odenekGun",
+   "formul": "odenek_gun",
+   "etiket": "Ödenek günü"
+  },
+  {
+   "ad": "analikOdenegi",
+   "formul": "analik_odenegi",
+   "etiket": "Toplam analık ödeneği"
+  },
+  {
+   "ad": "yarimOdenekGun",
+   "formul": "yarim_odenek_gun",
+   "etiket": "Yarım çalışma ödeneği günü"
+  },
+  {
+   "ad": "yarimOdenekBrut",
+   "formul": "yarim_odenek_brut",
+   "etiket": "Yarım çalışma ödeneği (brüt)"
+  },
+  {
+   "ad": "yarimOdenekDamga",
+   "formul": "yarim_odenek_damga",
+   "etiket": "Damga vergisi"
+  },
+  {
+   "ad": "yarimOdenekNet",
+   "formul": "kuruş(yarim_odenek_brut - yarim_odenek_damga)",
+   "etiket": "Yarım çalışma ödeneği (net)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: tekil, standart",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "izinBaslangic": "2027-01-18",
+    "izinBitis": "2027-07-04",
+    "iseDonus": "2027-07-05",
+    "toplamGun": 168,
+    "yarimGun": 60,
+    "yarimBitis": "2027-09-02"
+   }
+  },
+  {
+   "ad": "Örnek 2: erken doğum",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 1,
+    "gercek": "2027-03-01",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "kullanilanOncesi": 42,
+    "aktarilan": 14,
+    "sonrasiGun": 126,
+    "izinBitis": "2027-07-04",
+    "toplamGun": 168
+   }
+  },
+  {
+   "ad": "Örnek 3: doğuma 2 hafta kalana kadar çalışma",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 1,
+    "baslama": "2027-03-01",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "aktarilan": 42,
+    "sonrasiGun": 154,
+    "izinBitis": "2027-08-15",
+    "iseDonus": "2027-08-16"
+   }
+  },
+  {
+   "ad": "Örnek 4: çoğul",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 1,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "izinBaslangic": "2027-01-04",
+    "izinBitis": "2027-07-04",
+    "toplamGun": 182,
+    "yarimGun": 90
+   }
+  },
+  {
+   "ad": "Örnek 5: analık ödeneği tekil (asgari ücretli)",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 1,
+    "pek": 396360,
+    "prim_gun": 360
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "gunlukKazanc": 1101,
+    "gunlukOdenek": 734,
+    "analikOdenegi": 123312
+   }
+  },
+  {
+   "ad": "Örnek 5: analık ödeneği çoğul",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 1,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 1,
+    "pek": 396360,
+    "prim_gun": 360
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "analikOdenegi": 133588
+   }
+  },
+  {
+   "ad": "Örnek 6: yarım çalışma ödeneği 1. doğum",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "yarimOdenekGun": 30,
+    "yarimOdenekBrut": 33030,
+    "yarimOdenekDamga": 250.7,
+    "yarimOdenekNet": 32779.3
+   }
+  },
+  {
+   "ad": "Geç doğum: öncesi uzar",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 1,
+    "gercek": "2027-03-25",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "kullanilanOncesi": 66,
+    "uzayan": 10,
+    "sonrasiGun": 112,
+    "izinBitis": "2027-07-14",
+    "toplamGun": 178
+   }
+  },
+  {
+   "ad": "Engelli doğum 360 gün",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 2,
+    "engelli": 1,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "yarimGun": 360
+   }
+  },
+  {
+   "ad": "7578 öncesi doğum uyarısı",
+   "girdi": {
+    "tahmini": "2026-04-20",
+    "gercek_var": 0,
+    "gercek": "2026-04-20",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2026-04-20",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "eskiKural": 1
+   }
+  },
+  {
+   "ad": "Prim şartı yok",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 0,
+    "baslama": "2027-03-15",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 1,
+    "pek": 100000,
+    "prim_gun": 60
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "beklenen": {
+    "odenekHakki": 0,
+    "analikOdenegi": 0
+   }
+  },
+  {
+   "ad": "Geç başlama sınırı",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 1,
+    "baslama": "2027-03-05",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "Doktor onayıyla en geç tahmini doğumdan 2 hafta önce izne çıkılır."
+  },
+  {
+   "ad": "Erken başlama",
+   "girdi": {
+    "tahmini": "2027-03-15",
+    "gercek_var": 0,
+    "gercek": "2027-03-15",
+    "cogul": 0,
+    "baslama_var": 1,
+    "baslama": "2027-01-01",
+    "dogum_sirasi": 1,
+    "engelli": 0,
+    "odenek_var": 0,
+    "pek": 0,
+    "prim_gun": 0
+   },
+   "param": {
+    "dogumizni_oncesi_hafta": 8,
+    "dogumizni_cogul_ek_hafta": 2,
+    "dogumizni_sonrasi_hafta": 16,
+    "dogumizni_calisma_sinir_hafta": 2,
+    "dogumizni_yarim_calisma": [
+     [
+      1,
+      60
+     ],
+     [
+      2,
+      120
+     ],
+     [
+      null,
+      180
+     ]
+    ],
+    "dogumizni_yarim_cogul_ek_gun": 30,
+    "dogumizni_yarim_engelli_gun": 360,
+    "dogumizni_ucretsiz_ay": 6,
+    "dogumizni_babalik_gun": 10,
+    "dogumizni_gecis_tarihi": "2026-05-01",
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "raporparasi_sinir_gun": 180,
+    "raporparasi_prim_sarti": 90,
+    "raporparasi_analik_gun": 168,
+    "raporparasi_analik_cogul_gun": 182,
+    "damga_ucret_binde": 7.59
+   },
+   "hata": "İzne başlama tarihi tahmini doğumdan en çok 8 hafta (çoğul gebelikte 10 hafta) önce olabilir."
+  }
+ ]
+}

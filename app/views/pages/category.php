@@ -1,0 +1,12 @@
+<?php /** @var App\Core\View $this */ $this->layout('layouts/main', ['seo' => $seo]); ?>
+<div class="container">
+  <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
+  <div class="page-head"><div><h1><?= e($category['name']) ?></h1><p class="lead"><?= e($category['short_desc']) ?></p></div></div>
+  <?php if ($tools): ?>
+    <h2 class="sr-only">Araçlar</h2>
+    <div class="grid"><?php foreach ($tools as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t]) ?><?php endforeach; ?></div>
+  <?php else: ?>
+    <p class="muted">Bu kategoride yayında araç bulunmuyor.</p>
+  <?php endif; ?>
+  <?php if (!empty($category['content'])): ?><div class="prose section"><?= $this->insert('partials/prose', ['html' => safe_html($category['content'])]) ?></div><?php endif; ?>
+</div>

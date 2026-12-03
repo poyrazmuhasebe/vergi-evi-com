@@ -1,0 +1,1873 @@
+{
+ "bicim": 1,
+ "aciklama": "e-Tebligat tebliğ tarihi ve süre sonları. VUK md. 107/A (7587 s. K.): tebligat iletimi izleyen 5. günün sonunda yapılmış sayılır (araç uzatmaz). Son gün = tebliğ + gün (VUK md. 18, İYUK md. 8/1). Mali tatil (5604 s. K. md. 1, 1–20 Temmuz): tebliğ tatildeyse süre tatil sonundan işler (1/5); vergi davası süresi tatilde işlemez (1/3); uzlaşma ve 376 başvurusunun son günü tatildeyse 7 gün uzar (1/2-c); tatil bitimini izleyen 5 günde biten süre 5. günde biter (1/6); ÖTV, BSMV, ÖİV, gümrük ve yerel vergilerde yok (1/7). İYUK dava sürelerinde son gün 20 Temmuz–31 Ağustos adli ara vermeye rastlarsa bitimden itibaren 7 gün uzar (İYUK 8/3, 61). Son gün hafta sonu ya da tam gün resmî tatilse izleyen ilk iş günü. Süreler, tebliğ günü, mali tatil ve ara verme Yıllık Parametreler'de (etebligat_*); tatiller kodda (İş günü aracı + isgunu_dini_bayramlar).",
+ "girdiler": [
+  {
+   "ad": "iletim",
+   "tur": "tarih",
+   "etiket": "e-Tebligatın iletildiği tarih"
+  },
+  {
+   "ad": "belge",
+   "tur": "secim",
+   "secenekler": [
+    "ihbarname",
+    "odeme_emri",
+    "idari"
+   ],
+   "etiket": "Belge türü"
+  },
+  {
+   "ad": "cumartesi_tatil",
+   "tur": "secim",
+   "secenekler": [
+    "evet",
+    "hayir"
+   ],
+   "etiket": "Cumartesi tatil sayılsın"
+  },
+  {
+   "ad": "mali_tatil",
+   "tur": "secim",
+   "secenekler": [
+    "evet",
+    "hayir"
+   ],
+   "etiket": "Mali tatil uygulanır (5604; ÖTV, BSMV, ÖİV, gümrük ve belediye vergisinde hayır)",
+   "aciklama": "5604 s. K. md. 1/7: ÖTV, BSMV, ÖİV, şans oyunları vergisi ile gümrük, il özel idaresi ve belediye vergi, resim ve harçlarında mali tatil uygulanmaz (formdaki kutu)."
+  },
+  {
+   "ad": "tatiller",
+   "tur": "liste",
+   "kaynak": "kod",
+   "etiket": "Tam gün resmî tatiller",
+   "aciklama": "Kodda üretilir (Isgunu\\Calculator::tatiller): iletim yılı ve izleyen yılın sabit tatilleri ile dinî bayramları (Yıllık Parametreler → isgunu_dini_bayramlar); yarım günler (arife, 28 Ekim) iş günü sayılır.",
+   "sutunlar": [
+    {
+     "ad": "tarih",
+     "tur": "tarih"
+    }
+   ]
+  }
+ ],
+ "islevler": [
+  {
+   "ad": "is_gunu",
+   "parametreler": [
+    "t"
+   ],
+   "aciklama": "t tatil ya da hafta sonuysa izleyen ilk iş günü (en çok 20 gün ileri bakar)",
+   "adimlar": [
+    {
+     "ad": "gunler",
+     "plan": {
+      "satir": "20",
+      "dur": "değil tatil_mi",
+      "adimlar": [
+       {
+        "ad": "gun",
+        "formul": "gün_ekle(t; satır() - 1)"
+       },
+       {
+        "ad": "hafta_sonu",
+        "formul": "haftanın_günü(gun) = 7 veya (haftanın_günü(gun) = 6 ve cumartesi_tatil = \"evet\")"
+       },
+       {
+        "ad": "tatil_mi",
+        "formul": "hafta_sonu veya tablo_tam(gun; tatiller; \"tarih\"; \"yok\") <> \"yok\""
+       }
+      ]
+     }
+    }
+   ],
+   "sonuc": "son(gunler; \"gun\"; t)"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "yılı(iletim) >= 2010 ve yılı(iletim) <= 2098",
+   "mesaj": "İletim tarihi 2010 ile 2098 arasında olmalı.",
+   "alan": "iletim"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "teblig_tarihi",
+   "formul": "gün_ekle(iletim; aşağı(param.etebligat_teblig_gunu))",
+   "aciklama": "Tebliğ sayılan gün: iletimi izleyen 5. gün (VUK 107/A)"
+  },
+  {
+   "ad": "teblig_tatil",
+   "formul": "eğer(is_gunu(teblig_tarihi) <> teblig_tarihi; 1; 0)",
+   "aciklama": "Tebliğ günü tatile rastlıyor mu (bilgi; uzatılmaz)"
+  },
+  {
+   "ad": "mt_yasal_bas",
+   "formul": "tarih(yılı(teblig_tarihi); hücre(param.etebligat_mali_tatil; 1; 1); hücre(param.etebligat_mali_tatil; 1; 2))",
+   "aciklama": "Mali tatilin başlangıcı (1 Temmuz; 5604 md. 1/1)"
+  },
+  {
+   "ad": "mt_bas",
+   "formul": "eğer(is_gunu(gün_ekle(mt_yasal_bas; -1)) <> gün_ekle(mt_yasal_bas; -1); gün_ekle(is_gunu(mt_yasal_bas); 1); mt_yasal_bas)",
+   "aciklama": "Haziranın son günü tatilse mali tatil temmuzun ilk iş gününü izleyen gün başlar (md. 1/1)"
+  },
+  {
+   "ad": "mt_bit",
+   "formul": "tarih(yılı(teblig_tarihi); hücre(param.etebligat_mali_tatil; 1; 3); hücre(param.etebligat_mali_tatil; 1; 4))",
+   "aciklama": "Mali tatilin son günü (20 Temmuz)"
+  },
+  {
+   "ad": "teblig_mali_tatilde",
+   "formul": "mali_tatil = \"evet\" ve gün_farkı(mt_bas; teblig_tarihi) >= 0 ve gün_farkı(teblig_tarihi; mt_bit) >= 0",
+   "aciklama": "Tebliğ mali tatilde: süre tatilin son gününden itibaren işler (md. 1/5)"
+  },
+  {
+   "ad": "sureler",
+   "aciklama": "Süre tablosunun her satırı için son gün",
+   "plan": {
+    "satir": "satır_sayısı(param.etebligat_sureler)",
+    "adimlar": [
+     {
+      "ad": "kod",
+      "formul": "hücre(param.etebligat_sureler; satır(); 1)"
+     },
+     {
+      "ad": "gun_sayisi",
+      "formul": "aşağı(hücre(param.etebligat_sureler; satır(); 2))"
+     },
+     {
+      "ad": "ilgili",
+      "formul": "hücre(param.etebligat_sureler; satır(); 4) = belge",
+      "aciklama": "Seçilen belge türünün süresi mi"
+     },
+     {
+      "ad": "ham_son",
+      "formul": "gün_ekle(teblig_tarihi; gun_sayisi)",
+      "aciklama": "Başlangıç günü sayılmaz: tebliğ + gün"
+     },
+     {
+      "ad": "mt_tur",
+      "formul": "hücre(param.etebligat_sureler; satır(); 5)",
+      "aciklama": "Mali tatil kuralı: basvuru (md. 1/2-c), dava (md. 1/3) ya da yok"
+     },
+     {
+      "ad": "mt_var",
+      "formul": "mali_tatil = \"evet\" ve mt_tur <> \"yok\""
+     },
+     {
+      "ad": "mt_ham",
+      "formul": "eğer(mt_var ve teblig_mali_tatilde; gün_ekle(mt_bit; gun_sayisi); eğer(mt_var ve mt_tur = \"dava\" ve gün_farkı(teblig_tarihi; mt_bas) > 0 ve gün_farkı(mt_bas; ham_son) >= 0; gün_ekle(ham_son; gün_farkı(mt_bas; mt_bit) + 1); eğer(mt_var ve mt_tur = \"basvuru\" ve gün_farkı(mt_bas; ham_son) >= 0 ve gün_farkı(ham_son; mt_bit) >= 0; gün_ekle(mt_bit; aşağı(hücre(param.etebligat_mali_tatil; 1; 5))); ham_son)))",
+      "aciklama": "Tebliğ tatilde → tatil sonundan say (1/5); dava süresi tatilde işlemez (1/3); başvuru son günü tatilde → +7 gün (1/2-c)"
+     },
+     {
+      "ad": "mt_son",
+      "formul": "eğer(mt_var ve gün_farkı(mt_bit; mt_ham) > 0 ve gün_farkı(mt_ham; gün_ekle(mt_bit; aşağı(hücre(param.etebligat_mali_tatil; 1; 6)))) >= 0; gün_ekle(mt_bit; aşağı(hücre(param.etebligat_mali_tatil; 1; 6))); mt_ham)",
+      "aciklama": "Tatil bitimini izleyen 5 gün içinde biten süre 5. günde biter (md. 1/6)"
+     },
+     {
+      "ad": "ara_icinde",
+      "formul": "hücre(param.etebligat_sureler; satır(); 3) = 1 ve gün_farkı(tarih(yılı(mt_son); hücre(param.etebligat_ara_verme; 1; 1); hücre(param.etebligat_ara_verme; 1; 2)); mt_son) >= 0 ve gün_farkı(mt_son; tarih(yılı(mt_son); hücre(param.etebligat_ara_verme; 1; 3); hücre(param.etebligat_ara_verme; 1; 4))) >= 0",
+      "aciklama": "İYUK süresi ve son gün adli ara vermede"
+     },
+     {
+      "ad": "ara_son",
+      "formul": "eğer(ara_icinde; gün_ekle(tarih(yılı(mt_son); hücre(param.etebligat_ara_verme; 1; 3); hücre(param.etebligat_ara_verme; 1; 4)); aşağı(hücre(param.etebligat_ara_verme; 1; 5))); mt_son)",
+      "aciklama": "Ara vermenin bitiminden itibaren 7 gün (İYUK 8/3)"
+     },
+     {
+      "ad": "son_gun",
+      "formul": "eğer(ilgili; is_gunu(ara_son); ara_son)",
+      "aciklama": "Tatile rastlarsa izleyen ilk iş günü"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "ilk_satir",
+   "formul": "ilk_satır(sureler; \"ilgili\")",
+   "aciklama": "Seçilen belge türünün ilk süresi (dava / itiraz)"
+  },
+  {
+   "ad": "ilk_son_gun",
+   "formul": "eğer(ilk_satir > 0; hücre(sureler; ilk_satir; \"son_gun\"); boş())"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "teblig_tarihi",
+   "etiket": "Tebliğ sayılan tarih"
+  },
+  {
+   "ad": "teblig_tatil",
+   "etiket": "Tebliğ günü tatil (1/0)"
+  },
+  {
+   "ad": "ilk_son_gun",
+   "etiket": "Seçilen belgenin ilk süresinin son günü (dava / itiraz)"
+  },
+  {
+   "ad": "sureler",
+   "etiket": "Süre satırları (görünüm seçilen belge türünün satırlarını gösterir)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: ihbarname, iletim 03.12.2026",
+   "girdi": {
+    "iletim": "2026-12-03",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2026-12-08",
+    "teblig_tatil": 0,
+    "ilk_son_gun": "2027-01-07"
+   }
+  },
+  {
+   "ad": "Örnek 6: iletim 27.12.2026, 5. gün 01.01.2027 (uzatılmaz)",
+   "girdi": {
+    "iletim": "2026-12-27",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2027-01-01",
+    "teblig_tatil": 1,
+    "ilk_son_gun": "2027-02-01"
+   }
+  },
+  {
+   "ad": "Örnek 3: iletim 11.04.2027",
+   "girdi": {
+    "iletim": "2027-04-11",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2027-04-16",
+    "teblig_tatil": 0,
+    "ilk_son_gun": "2027-05-20"
+   }
+  },
+  {
+   "ad": "Örnek 2: ödeme emri, iletim 25.12.2026",
+   "girdi": {
+    "iletim": "2026-12-25",
+    "belge": "odeme_emri",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2026-12-30",
+    "ilk_son_gun": "2027-01-14"
+   }
+  },
+  {
+   "ad": "Örnek 4: ara verme, iletim 02.07.2027",
+   "girdi": {
+    "iletim": "2027-07-02",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2027-07-07",
+    "ilk_son_gun": "2027-09-07"
+   }
+  },
+  {
+   "ad": "Örnek 5: ödeme emri, iletim 28.01.2027",
+   "girdi": {
+    "iletim": "2027-01-28",
+    "belge": "odeme_emri",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2027-02-02",
+    "ilk_son_gun": "2027-02-17"
+   }
+  },
+  {
+   "ad": "İdari işlem 60 gün, iletim 03.12.2026",
+   "girdi": {
+    "iletim": "2026-12-03",
+    "belge": "idari",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2026-12-08",
+    "ilk_son_gun": "2027-02-08"
+   }
+  },
+  {
+   "ad": "Denetim M2: tebliğ 13.06.2026, dava (mali tatil + adli ara verme)",
+   "girdi": {
+    "iletim": "2026-06-08",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2026-06-13",
+    "ilk_son_gun": "2026-09-07"
+   }
+  },
+  {
+   "ad": "Denetim M1: tebliğ 15.06.2027, dava",
+   "girdi": {
+    "iletim": "2027-06-10",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2027-06-15",
+    "ilk_son_gun": "2027-09-07"
+   }
+  },
+  {
+   "ad": "ÖTV/BSMV: mali tatil yok, tebliğ 13.06.2026",
+   "girdi": {
+    "iletim": "2026-06-08",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [
+     {
+      "tarih": "2026-01-01"
+     },
+     {
+      "tarih": "2026-03-20"
+     },
+     {
+      "tarih": "2026-03-21"
+     },
+     {
+      "tarih": "2026-03-22"
+     },
+     {
+      "tarih": "2026-04-23"
+     },
+     {
+      "tarih": "2026-05-01"
+     },
+     {
+      "tarih": "2026-05-19"
+     },
+     {
+      "tarih": "2026-05-27"
+     },
+     {
+      "tarih": "2026-05-28"
+     },
+     {
+      "tarih": "2026-05-29"
+     },
+     {
+      "tarih": "2026-05-30"
+     },
+     {
+      "tarih": "2026-07-15"
+     },
+     {
+      "tarih": "2026-08-30"
+     },
+     {
+      "tarih": "2026-10-29"
+     },
+     {
+      "tarih": "2027-01-01"
+     },
+     {
+      "tarih": "2027-03-09"
+     },
+     {
+      "tarih": "2027-03-10"
+     },
+     {
+      "tarih": "2027-03-11"
+     },
+     {
+      "tarih": "2027-04-23"
+     },
+     {
+      "tarih": "2027-05-01"
+     },
+     {
+      "tarih": "2027-05-16"
+     },
+     {
+      "tarih": "2027-05-17"
+     },
+     {
+      "tarih": "2027-05-18"
+     },
+     {
+      "tarih": "2027-05-19"
+     },
+     {
+      "tarih": "2027-07-15"
+     },
+     {
+      "tarih": "2027-08-30"
+     },
+     {
+      "tarih": "2027-10-29"
+     }
+    ],
+    "mali_tatil": "hayir"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "beklenen": {
+    "teblig_tarihi": "2026-06-13",
+    "ilk_son_gun": "2026-07-13"
+   }
+  },
+  {
+   "ad": "Hata: 2009",
+   "girdi": {
+    "iletim": "2009-12-31",
+    "belge": "ihbarname",
+    "cumartesi_tatil": "evet",
+    "tatiller": [],
+    "mali_tatil": "evet"
+   },
+   "param": {
+    "etebligat_teblig_gunu": 5,
+    "etebligat_sureler": [
+     [
+      "vergi_dava",
+      30,
+      1,
+      "ihbarname",
+      "dava"
+     ],
+     [
+      "ceza_indirim",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "uzlasma",
+      30,
+      0,
+      "ihbarname",
+      "basvuru"
+     ],
+     [
+      "odeme_emri_itiraz",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "odeme_emri_odeme",
+      15,
+      0,
+      "odeme_emri",
+      "yok"
+     ],
+     [
+      "idari_dava",
+      60,
+      1,
+      "idari",
+      "yok"
+     ]
+    ],
+    "etebligat_ara_verme": [
+     [
+      7,
+      20,
+      8,
+      31,
+      7
+     ]
+    ],
+    "etebligat_mali_tatil": [
+     [
+      7,
+      1,
+      7,
+      20,
+      7,
+      5
+     ]
+    ]
+   },
+   "hata": "İletim tarihi 2010 ile 2098 arasında olmalı."
+  }
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "data": {
+  "id": 58291,
+  "date": "2026-11-03T10:00:00",
+  "number": 58291,
+  "title": "Tüketici Fiyat Endeksi",
+  "period": "Ekim 2026",
+  "contactEmail": "sektorelfiyat@tuik.gov.tr",
+  "content": "<span style=\"font-size:14pt\"><strong>Tüketici Fiyat Endeksi, Ekim 2026</strong></span>\r\n<br>\r\n<br> \r\n<span style=\"font-size:12pt\"><strong>Tüketici fiyat endeksi (TÜFE) yıllık %29,77 arttı, aylık %2,58 arttı</strong></span>\r\n<br>\r\n<br> \r\nTÜFE'deki (2025=100) değişim 2026 yılı Ekim ayında \r\nbir önceki aya göre %2,58 artış, \r\nbir önceki yılın Aralık ayına göre %27,52 artış, \r\nbir önceki yılın aynı ayına göre %29,77 artış ve \r\non iki aylık ortalamalara göre %31,23 artış olarak gerçekleşti.\r\n<br>\r\n<br>\r\n<strong>TÜFE değişim oranları (%), Ekim 2026</strong>\r\n<br>\r\n<table class=\"bulten-table\">\r\n    <thead>\r\n        <tr>\r\n            <th></th>\r\n            <th class=\"text-right\">Ekim 2026</th>\r\n            <th class=\"text-right\">Ekim 2025</th>\r\n            <th class=\"text-right\">Ekim 2024</th>\r\n        </tr>\r\n    </thead>\r\n    <tbody>\r\n        <tr>\r\n            <td class=\"text-left\">Bir önceki aya göre değişim oranı</td>\r\n            <td class=\"text-right\">2,58</td>\r\n            <td class=\"text-right\">2,55</td>\r\n            <td class=\"text-right\">2,88</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-left\">Bir önceki yılın Aralık ayına göre değişim oranı</td>\r\n            <td class=\"text-right\">27,52</td>\r\n            <td class=\"text-right\">28,63</td>\r\n            <td class=\"text-right\">39,77</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-left\">Bir önceki yılın aynı ayına göre değişim oranı</td>\r\n            <td class=\"text-right\">29,77</td>\r\n            <td class=\"text-right\">32,87</td>\r\n            <td class=\"text-right\">48,58</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-left\">On iki aylık ortalamalara göre değişim oranı</td>\r\n            <td class=\"text-right\">31,23</td>\r\n            <td class=\"text-right\">37,15</td>\r\n            <td class=\"text-right\">62,02</td>\r\n        </tr>\r\n    </tbody>\r\n</table>\r\n<br>\r\n<br>\r\n<strong>TÜFE yıllık değişim oranları (%), Ekim 2026</strong>\r\n<br>\r\n<div class=\"grafik\" id=\"GRAFIK1-TR\" \n                  data-name=\"GRAFIK1\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK1',\n  'name': 'TÜFE yıllık değişim oranları (%), Ekim 2026',\n  'type': 'line',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': null,\n  'isShowLabels': null,\n  'label': null,\n  'yAxesPosition': null,\n  'xAxesPosition': null,\n  'axesMax': 100.0,\n  'axesMin': 0.0,\n  'labels': [\n    '2024-10',\n    '2024-11',\n    '2024-12',\n    '2025-01',\n    '2025-02',\n    '2025-03',\n    '2025-04',\n    '2025-05',\n    '2025-06',\n    '2025-07',\n    '2025-08',\n    '2025-09',\n    '2025-10',\n    '2025-11',\n    '2025-12',\n    '2026-01',\n    '2026-02',\n    '2026-03',\n    '2026-04',\n    '2026-05',\n    '2026-06',\n    '2026-07',\n    '2026-08',\n    '2026-09',\n    '2026-10'\n  ],\n  'islegend': false,\n  'order': null,\n  'isGrid': false,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': 'TÜFE yıllık değişim oranları (%)',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 24,\n          'value': 29.77,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 23,\n          'value': 29.73,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 32.87,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 0,\n          'value': 48.58,\n          'backgroundColor': '#AB1419'\n        }\n      ],\n      'data': [\n        48.58,\n        47.09,\n        44.38,\n        42.12,\n        39.05,\n        38.10,\n        37.86,\n        35.41,\n        35.05,\n        33.52,\n        32.95,\n        33.29,\n        32.87,\n        31.07,\n        30.89,\n        30.65,\n        31.53,\n        30.87,\n        32.37,\n        32.61,\n        32.11,\n        31.75,\n        31.51,\n        29.73,\n        29.77\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': '',\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': '',\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': null,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n<br>\r\n<span style=\"font-size:12pt\"><strong>TÜFE gıda ve alkolsüz içeceklerde yıllık %27,73 arttı</strong></span>\r\n<br>\r\n<br>\r\nEn yüksek ağırlığa sahip üç ana harcama grubunun yıllık değişimleri; \r\ngıda ve alkolsüz içeceklerde %27,73 artış, \r\nulaştırmada %36,39 artış ve \r\nkonut, su, elektrik, gaz ve diğer yakıtlarda  %40,24 artış olarak gerçekleşti. \r\nİlgili ana harcama gruplarının yıllık değişime olan katkıları ise \r\ngıda ve alkolsüz içeceklerde 6,81, \r\nulaştırmada 6,10 ve \r\nkonut, su, elektrik, gaz ve diğer yakıtlarda 4,71 yüzde puan oldu.\r\n<br>\r\n<br>\r\n<strong>TÜFE ana harcama gruplarının yıllık değişim oranları ve genel endeks değişimine katkıları, Ekim 2026</strong>\r\n\r\n<div class=\"d-flex flex-row w-100\">\r\n\r\n<div class=\"grafik\" id=\"GRAFIK2-TR\" \n                  data-name=\"GRAFIK2\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK2',\n  'name': 'Yıllık değişim oranları(%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 40.0,\n  'isShowLabels': false,\n  'label': 'Yıllık değişim oranları (%)',\n  'yAxesPosition': 'center',\n  'xAxesPosition': null,\n  'axesMax': 80.0,\n  'axesMin': -80.0,\n  'labels': [\n    'TÜFE',\n    'Gıda ve alkolsüz içecekler',\n    'Alkollü içecekler ve tütün',\n    'Giyim ve ayakkabı',\n    'Konut',\n    'Mobilya ve ev eşyası',\n    'Sağlık',\n    'Ulaştırma',\n    'Bilgi ve iletişim',\n    'Eğlence ve kültür',\n    'Eğitim',\n    'Lokanta ve konaklama',\n    'Sigort ve finansal hizmetler',\n    'Çeşitli mal ve hizmetler'\n  ],\n  'islegend': true,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': 'Yıllık değişim oranları (%)',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 0,\n          'value': 29.77,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 1,\n          'value': 27.73,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 28.73,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': 13.38,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 40.24,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 23.00,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 43.29,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 36.39,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 27.33,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 23.21,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 10,\n          'value': 48.86,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 11,\n          'value': 28.42,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 31.41,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 13,\n          'value': 20.86,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        29.77,\n        27.73,\n        28.73,\n        13.38,\n        40.24,\n        23.00,\n        43.29,\n        36.39,\n        27.33,\n        23.21,\n        48.86,\n        28.42,\n        31.41,\n        20.86\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 540,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n\r\n<div class=\"d-flex flex-column  w-100  \" style=\"margin-top: 48px; margin-bottom: 12px; height:440px\">\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\"><strong>TÜFE</strong></h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Gıda ve alkolsüz içecekler</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Alkollü içecekler ve tütün</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Giyim ve ayakkabı</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Konut</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Mobilya ve ev eşyası</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Sağlık</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Ulaştırma</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Bilgi ve iletişim</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Eğlence ve kültür</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Eğitim</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Lokanta ve konaklama</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Sigorta ve finansal hizmetler</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Çeşitli mal ve hizmetler</h5>\r\n</div>\r\n\r\n<div class=\"grafik\" id=\"GRAFIK3-TR\" \n                  data-name=\"GRAFIK3\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK3',\n  'name': 'Yıllık etki(%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 40.0,\n  'isShowLabels': false,\n  'label': 'Yıllık katkılar (% puan)',\n  'yAxesPosition': 'center',\n  'xAxesPosition': null,\n  'axesMax': 80.0,\n  'axesMin': -80.0,\n  'labels': [\n    'TÜFE',\n    'Gıda ve alkolsüz içecekler',\n    'Alkollü içecekler ve tütün',\n    'Giyim ve ayakkabı',\n    'Konut',\n    'Mobilya ve ev eşyası',\n    'Sağlık',\n    'Ulaştırma',\n    'Bilgi ve iletişim',\n    'Eğlence ve kültür',\n    'Eğitim',\n    'Lokanta ve konaklama',\n    'Sigorta ve finansal hizmetler',\n    'Çeşitli mal ve hizmetler'\n  ],\n  'islegend': true,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': 'Yıllık katkılar (% puan)',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 0,\n          'value': 29.77,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 1,\n          'value': 6.81,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 0.80,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': 1.15,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 4.71,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 1.79,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 1.23,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 6.10,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 0.88,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 0.93,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 10,\n          'value': 1.00,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 11,\n          'value': 3.08,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 0.36,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 13,\n          'value': 0.91,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        29.77,\n        6.81,\n        0.80,\n        1.15,\n        4.71,\n        1.79,\n        1.23,\n        6.10,\n        0.88,\n        0.93,\n        1.00,\n        3.08,\n        0.36,\n        0.91\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 540,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n\r\n</div>\r\n<br>\r\n<span style=\"font-size:12pt\"><strong>TÜFE gıda ve alkolsüz içeceklerde aylık %3,50 arttı</strong></span>\r\n<br><br>\r\nEn yüksek ağırlığa sahip üç ana harcama grubunun aylık değişimleri; \r\ngıda ve alkolsüz içeceklerde %3,50 artış, \r\nulaştırmada %2,02 artış ve \r\nkonut, su, elektrik, gaz ve diğer yakıtlarda %2,84 artış olarak gerçekleşti.\r\nİlgili ana grupların aylık değişime olan katkıları ise \r\ngıda ve alkolsüz içeceklerde 0,84, \r\nulaştırmada 0,36 ve \r\nkonutta 0,34 yüzde puan oldu.\r\n<i>(Ana harcama gruplarına göre endeksler, ağırlıklar ve değişim oranları Ek Tablo-1'de, ana harcama gruplarının genel endeksteki aylık ve yıllık değişime olan katkıları Ek Tablo-3'tedir)</i>.\r\n<br>\r\n<br>\r\n<strong>TÜFE ana harcama gruplarının aylık değişim oranları ve genel endeks değişimine katkıları (%), Ekim 2026</strong>\r\n<br>\r\n<div class=\"d-flex flex-row w-100\">\r\n<div class=\"grafik\" id=\"GRAFIK4-TR\" \n                  data-name=\"GRAFIK4\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK4',\n  'name': 'Aylık değişim oranları(%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 5.0,\n  'isShowLabels': false,\n  'label': 'Aylık değişim oranları (%)',\n  'yAxesPosition': 'center',\n  'xAxesPosition': null,\n  'axesMax': 20.0,\n  'axesMin': -20.0,\n  'labels': [\n    'TÜFE',\n    'Gıda ve alkolsüz içecekler',\n    'Alkollü içecekler ve tütün',\n    'Giyim ve ayakkabı',\n    'Konut',\n    'Mobilya ve ev eşyası',\n    'Sağlık',\n    'Ulaştırma',\n    'Bilgi ve iletişim',\n    'Eğlence ve kültür',\n    'Eğitim',\n    'Lokanta ve konaklama',\n    'Sigorta ve finansal hizmetler',\n    'Çeşitli mal ve hizmetler'\n  ],\n  'islegend': true,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': 'Aylık değişim oranları (%)',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 0,\n          'value': 2.58,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 1,\n          'value': 3.50,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 0.18,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': 12.58,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 2.84,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 0.82,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 0.50,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 2.02,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 1.15,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 0.33,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 10,\n          'value': 0.24,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 11,\n          'value': 0.47,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 0.59,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 13,\n          'value': 0.32,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        2.58,\n        3.50,\n        0.18,\n        12.58,\n        2.84,\n        0.82,\n        0.50,\n        2.02,\n        1.15,\n        0.33,\n        0.24,\n        0.47,\n        0.59,\n        0.32\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 540,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n\r\n<div class=\"d-flex flex-column  w-100  \" style=\"margin-top: 48px; margin-bottom: 12px; height:440px\">\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\"><strong>TÜFE</strong></h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Gıda ve alkolsüz içecekler</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Alkollü içecekler ve tütün</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Giyim ve ayakkabı</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Konut</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Mobilya ve ev eşyası</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Sağlık</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Ulaştırma</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Bilgi ve iletişim</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Eğlence ve kültür</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Eğitim</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Lokanta ve konaklama</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Sigorta ve finansal hizmetler</h5>\r\n    <h5 class=\"text-center\" style=\"flex: 1 1 0%;\">Çeşitli mal ve hizmetler</h5>\r\n</div>\r\n\r\n<div class=\"grafik\" id=\"GRAFIK5-TR\" \n                  data-name=\"GRAFIK5\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK5',\n  'name': 'Aylık etki(%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 5.0,\n  'isShowLabels': false,\n  'label': 'Aylık katkılar (% puan)',\n  'yAxesPosition': 'center',\n  'xAxesPosition': null,\n  'axesMax': 15.0,\n  'axesMin': -15.0,\n  'labels': [\n    'TÜFE',\n    'Gıda ve alkolsüz içecekler',\n    'Alkollü içecekler ve tütün',\n    'Giyim ve ayakkabı',\n    'Konut',\n    'Mobilya ve ev eşyası',\n    'Sağlık',\n    'Ulaştırma',\n    'Bilgi ve iletişim',\n    'Eğlence ve kültür',\n    'Eğitim',\n    'Lokanta ve konaklama',\n    'Sigorta ve finansal hizmetler',\n    'Çeşitli mal ve hizmetler'\n  ],\n  'islegend': true,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': 'Aylık katkılar (% puan)',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 0,\n          'value': 2.58,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 1,\n          'value': 0.84,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 0.01,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': 0.82,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 0.34,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 0.06,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 0.02,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 0.36,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 0.03,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 0.01,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 10,\n          'value': 0.01,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 11,\n          'value': 0.05,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 0.01,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 13,\n          'value': 0.01,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        2.58,\n        0.84,\n        0.01,\n        0.82,\n        0.34,\n        0.06,\n        0.02,\n        0.36,\n        0.03,\n        0.01,\n        0.01,\n        0.05,\n        0.01,\n        0.01\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 540,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n</div>\r\n<br>\r\nEndekste kapsanan 174 alt sınıftan (Amaca Göre Bireysel Tüketim Sınıflaması-COICOP 2018 5'li Düzey) 2026 yılı Ekim ayı itibarıyla, 29 alt sınıfın endeksinde düşüş gerçekleşirken, 11 alt sınıfın endeksinde değişim olmadı. 134 alt sınıfın endeksinde ise artış gerçekleşti.\r\n<br>\r\n<br>\r\n<strong>Özel kapsamlı TÜFE göstergesi (B) yıllık %28,46 arttı, aylık %2,00 arttı</strong>\r\n<br><br>\r\nİşlenmemiş gıda ürünleri, enerji, alkollü içkiler ve tütün ile altın hariç TÜFE'deki değişim, 2026 yılı Ekim ayında \r\nbir önceki aya göre %2,00 artış, \r\nbir önceki yılın Aralık ayına göre %25,87 artış, \r\nbir önceki yılın aynı ayına göre %28,46 artış ve \r\non iki aylık ortalamalara göre %30,45 artış olarak gerçekleşti.\r\n<br>\r\n<br>\r\n<strong>Özel kapsamlı TÜFE göstergeleri ve değişim oranları (%), Ekim 2026</strong>\r\n<br>\r\n<table class=\"bulten-table\">\r\n    <thead>\r\n        <tr>\r\n            <th colspan=\"2\"></th>\r\n            <th class=\"text-center\" colspan=\"4\">Değişim oranları (%)</th>\r\n            <th></th>\r\n        </tr>\r\n        <tr>\r\n            <th>Grup</th>\r\n            <th>Kapsam</th>\r\n            <th class=\"text-right\">Bir önceki<br>aya göre</th>\r\n            <th class=\"text-right\">Bir önceki<br>yılın Aralık<br>ayına göre</th>\r\n            <th class=\"text-right\">Bir önceki<br>yılın aynı<br>ayına göre</th>\r\n            <th class=\"text-right\">On iki aylık<br>ortalamalara<br>göre</th>\r\n            <th class=\"text-right\">Endeks</th>\r\n        </tr>\r\n    </thead>\r\n    <tbody>\r\n        <tr>\r\n            <td class=\"text-center\">A</td>\r\n            <td class=\"text-left\">Mevsimlik ürünler hariç TÜFE</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">1,42</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">28,28</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">31,39</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">32,92</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">142,42</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-center\">B</td>\r\n            <td class=\"text-left\">İşlenmemiş gıda ürünleri, enerji, alkollü içkiler ve tütün ile altın hariç TÜFE</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">2,00</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">25,87</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">28,46</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">30,45</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">139,41</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-center\">C</td>\r\n            <td class=\"text-left\">Enerji, gıda ve alkolsüz içecekler, alkollü içkiler ile tütün ürünleri ve altın hariç TÜFE</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">2,07</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">25,95</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">28,28</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">29,84</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">139,01</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-center\">D</td>\r\n            <td class=\"text-left\">İşlenmemiş gıda, alkollü içecekler ve tütün ürünleri hariç TÜFE</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">2,25</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">27,65</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">30,28</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">31,22</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">141,40</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-center\">E</td>\r\n            <td class=\"text-left\">Alkollü içecekler ve tütün hariç TÜFE</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">2,64</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">27,57</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">29,79</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">31,22</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">140,75</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-center\">F</td>\r\n            <td class=\"text-left\">Yönetilen-yönlendirilen fiyatlar hariç TÜFE</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">2,77</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">26,03</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">28,19</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">29,98</td>\r\n            <td class=\"text-right\" style=\"width: 12%\">138,97</td>\r\n        </tr>\r\n    </tbody>\r\n</table>\r\n<br>\r\n<br>\r\n<strong>Bu konu ile ilgili bir sonraki haber bülteninin yayımlanma tarihi: 03 Aralık 2026</strong>\r\n<br>\r\n<br>\r\n<div></div>",
+  "isIncluded": true,
+  "isSdmx": true,
+  "relatedInstitutions": [],
+  "statisticalTables": [
+   {
+    "type": "dataflow",
+    "title": "Ana harcama gruplarına göre tüketici fiyat endeksi (TÜFE) ve değişim oranları",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT01,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "COICOP 2018 alt sınıflarına göre TÜFE aylık ve yıllık değişim oranları",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT02,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "TÜFE ana harcama gruplarının yıllık ve aylık değişim oranları ve genel endeks değişimine katkıları",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT03,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Tüketici fiyat endeksi (TÜFE) mal ve hizmet sepeti ve ağırlıklar",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT04,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Mevsim etkisinden arındırılmış TÜFE göstergeleri",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT05,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Özel Kapsamlı TÜFE Göstergeleri",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT06,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Tüketici fiyat endeksi seçilmiş maddelere ait ortalama fiyatlar",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT07,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Ana grup ağırlıkları",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT08,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Harcama gruplarına göre endeks sonuçları",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT09,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Tüketici fiyat endeksi ve değişim oranları",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT10,1.0"
+   }
+  ],
+  "tables": [
+   {
+    "type": "xls",
+    "title": "Ana harcama gruplarına göre ağırlıklar, tüketici fiyat endeksi (TÜFE) ve değişim oranları",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=P8MoPefJTcf7zxh5kKgb55Yck6ZwKdEf13xx72RffIiOMEYJfsvS81JqXt2r9oBmPcPxSuw7nwBBYA0da8I9ZUQBGih8Eu5cwdbE50cvMvtEJRT51uat%2BQpKTuGPhkSKXW5nKoaleiQffHXfnuLpHXLYfUKEdZ76XAld0I1gd4zVxRkFSofoyYLqxxlUuC%2FIwqwGTcuxDRxsXeUb%2BtHOxg%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "COICOP 2018 alt sınıflarına göre TÜFE aylık ve yıllık değişim oranları",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=4DNkI8LZ4FPt1iZb9TVV5%2FCpMKVvxbAodEay18ncweJ3y5rtxKaQhV%2BckeJVCail%2BpVSxwFk4CkRMwYrMbJjsA7wup%2FJWi39z4CPOGJXW6vFpIz4x0q7gyGcdRWHHcMV0%2FpinRFBxYJWprnOYRWl1Xom61gEMWW95qOo4zupQqROzuXJZRy%2F7wLw%2FX4JwsGk"
+   },
+   {
+    "type": "xls",
+    "title": "TÜFE ana harcama gruplarının yıllık ve aylık değişim oranları ve genel endeks değişimine katkıları",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=DZWDeAUmfl1bA5MI9p67818zIYLYKDze1FCAoSBIw3%2FqtDFyPdbqOxuwXjahkbXvYNmIPmArLkc26Ek31%2FbSP1TSIHU4gaYqiB1xZK5SFgzp%2BHVRJ5EKSb50M6AS5qzzoY578bIwFFVA%2Btg6hJdL18WQdwSkJsPcEQRohZWEDnjwOn%2BYH41Rt2QybrssFZc2aHHMLsViHiprphGE%2BPW1B%2BFCIw0HGXyze8rI2CGS3OY%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Tüketici fiyat endeksi (TÜFE) mal ve hizmet sepeti ve ağırlıklar",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=1YGMWq07MUynWy1Qpvv3iqGg%2FaH7D34bqACT74KhcDePJaXCc5%2BgVmwBsP8NTHXyrK5MNEcQGBIp6IOtOmO%2FhN5FeGuPe9w9gFq1ZUxEmjoRZ3iisqOYSrSK1HBy634TmgcVP8JkKRRi42KGE3ofBSp%2F2Ki74P74BBgMPPND9Ho%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Tüketici fiyat endeksi ve değişim oranları",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=Qafi9AlizT8klyJQIEAh63LbeIFukgc2wi7zOWgJ9%2Bq3I0w88hf5RmeD%2F98h5o1JaRy8mGS5MfGe7jBBLAINBBKiRiOA4eHXPI4XmSr6%2FfLWwIp6BX2yXqWjvCgAjn8u7kZrZwojnmb%2BYUvrp5SwLA%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Mevsim etkisinden arındırılmış TÜFE göstergeleri",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=u44wbkkuf4H59vAts1ZBuObAn7bxXl5TTjqnjnSTanu%2B6FqF0zZAhO4aeeA0Otunq8REpYaf56Rc5TipqX4n5cWZ22ZBvQv02sW9tdxUAcs%2F79XnJvbWAoyWo1049L8e69h3mkMN2AHkrQnAt1T42Q%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Özel Kapsamlı TÜFE Göstergeleri",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=Ig5PK9yD%2FMW%2BMx6xf07QmIbRRlpqyCNAjJJSlVKbrGFDgAXPNELGGZ0SQNF79R%2F%2FcJlcLT790DKpYRF9fUtSkjgCkzNtRabYQ1kZm0ZwQ5EDg%2F8o%2Bkl6e0N2kMdax6GY"
+   },
+   {
+    "type": "xls",
+    "title": "Tüketici fiyat endeksi seçilmiş maddelere ait ortalama fiyatlar",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=VNeEGya0pr2Wll6YKj90w%2FL2UjJ%2BGuHU96dclqxUxqKXBGP8tySsm6FR7UgiIjlJRCcleZFR4vcQQz6F0s85plOpeq2ILJ3tnDNlD6pVoqKXVCjUTOdF19ABtc0E22BOVOoA24DMWHSTfLReFm4i1G56z6BzS8Jx4uBpjNMo0eE%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Ana grup ağırlıkları ve ilgili sayısal bilgiler",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=OopmL5QMerhstMXxjphKkjJje48SbY2DgmaOEIqoMpsHv8thPFhqmDV3Gu9Sn%2FvObT1kstTsVXoZOl7ZI2MOduciGTAnllxutC0oac3FNiRpOMdRiu4spQuJMp3iuPP%2BlLvkYGNqtUM2Mj%2FT6rs83g%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Harcama gruplarına göre endeks sonuçları",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=YgmjTzzHyoOAxIyD3FcZqe%2BJWUu%2Bfmh%2FkK3cKh1FqD7CsXlE6p1KEvXaSZWBkg044B9zIMnTStI%2FBiVas%2Fq4yHLhMvZbeV3PMgi7%2BRXLZvpCdN%2FXxWARSAF32lD6Ut2BCO0UWYDuwE%2BcVTOqNNX0Pw%3D%3D"
+   },
+   {
+    "type": "pdf",
+    "title": "TÜFE metodoloji dokümanı",
+    "url": "/api/tr/data/downloads?t=t&pid=58291&p=MgbomRxM933ZSaXSAyAIG8Ta8rNRq2E5TX%2FSLw6aEHfpUVd2H9aoCPSIzhQy9HQCp3cTL3toqABZJoHXQsg26dD4voXHw3chadBuPEmS5KJAYql1pfZfs2PT9ZtoIdX5"
+   }
+  ],
+  "reports": [],
+  "metadatas": [
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "data": [
+     {
+      "title": "1. İletişim",
+      "detail": [
+       {
+        "title": "1.1. Kurum Adı",
+        "content": "<div style=\"text-align: justify;\">Türkiye İstatistik Kurumu (TÜİK)</div>"
+       },
+       {
+        "title": "1.5. İletişim Kurulacak Birimin Adresi",
+        "content": "<div style=\"text-align: justify;\">Devlet Mahallesi Necatibey Caddesi No:114 06420 Çankaya/Ankara</div>"
+       }
+      ]
+     },
+     {
+      "title": "2. Metaveri Güncelleme",
+      "detail": [
+       {
+        "title": "2.1. Metaverinin Onaylanma Tarihi",
+        "content": ""
+       },
+       {
+        "title": "2.2. Metaverinin Son Gönderilme Tarihi",
+        "content": ""
+       },
+       {
+        "title": "2.3. Metaveri Güncelleme Tarihi",
+        "content": "28.03.2025 16:32:13"
+       }
+      ]
+     },
+     {
+      "title": "3. İstatistiksel Sunum",
+      "detail": [
+       {
+        "title": "3.1. Verinin Tanımı",
+        "content": "<p style=\"text-align: justify; \"><span style=\"color: rgb(33, 37, 41); font-family: Poppins;\"><b>Verinin tanımı:&nbsp;</b></span><span style=\"text-align: left; font-family: Arial;\"><font color=\"#212529\" face=\"Poppins\">Tüketici fiyat endeksi (TÜFE), hanehalklarının tüketimine yönelik mal ve hizmet fiyatlarının zaman içindeki değişimini ölçen bir fiyat endeksidir.</font></span><span style=\"font-size: 1rem; color: rgb(33, 37, 41); font-family: Arial;\">&nbsp;</span></p><p style=\"text-align: justify; \"><span style=\"color: rgb(33, 37, 41); font-family: Poppins;\"><b>Çalışmanın amacı:</b>&nbsp;</span><span style=\"font-size: 1rem; text-align: left;\">Tüketici Fiyat Endeksi (TÜFE), tüketici tarafından satın alınan mal ve hizmetlerdeki fiyat\nhareketlerini izlemeyi amaçlayan temel bir göstergedir. Bu gösterge, ülkenin ekonomik\ndurumunu yansıtan ve kamuoyu ile karar alıcılara yol gösteren önemli veriler sunmaktadır. U</span><span style=\"font-size: 1rem; text-align: left;\">luslararası standartlarla uyumlu istatistiksel yöntemler\nkullanılarak hesaplanan TÜFE, toplumsal tüketim kalıplarını yansıtmayı hedefler. Ayrıca</span><span style=\"font-size: 1rem; text-align: left;\">&nbsp;TÜFE değerleri; enflasyon düzeyi, fiyat istikrarı ve tüketim eğilimleri gibi pek çok alanda\ndeğerlendirmeler yapmaya imkan tanımaktadır.</span></p><p style=\"text-align: justify; \"><br></p>"
+       },
+       {
+        "title": "3.2. Sınıflama Sistemi",
+        "content": "<p style=\"text-align: justify; \"><span style=\"color: rgb(33, 37, 41); font-family: Poppins; font-size: 13px; font-weight: bolder;\">Sınıflamalar:&nbsp;</span><span style=\"color: rgb(33, 37, 41); font-family: Poppins; font-size: 13px;\">Ağırlıkların tespitinde ve endeks hesaplamasında Amaca Göre Bireysel Tüketim Sınıflaması (COICOP) kullanılmış ve bu harcamalar 12 ana grup 43 alt grup altında toplanmıştır.&nbsp;</span></p>"
+       },
+       {
+        "title": "3.3. Sektörel Kapsam",
+        "content": "<p style=\"text-align: justify;\"><b>Sektörel Kapsam:</b>&nbsp;&nbsp;<span style=\"font-family: Poppins; font-size: 10pt;\">Amaca Yönelik Bireysel Tüket</span><span style=\"font-size: 10pt;\">﻿</span><span style=\"font-family: Poppins; font-size: 10pt;\">im Sınıflaması (Gıda ve Alkolsüz İçecekler, Alkollü İçecekler ve Tütün, Giyim ve Ayakkabı, Konut, Ev Eşyası, Sağlık, Ulaştırma, Haberleşme, Eğlence ve Kültür, Eğitim, Lokanta ve Oteller, Çeşitli Mal ve Hizmetler)</span></p><p style=\"text-align: justify; \"><span style=\"font-family: Poppins; font-size: 10pt;\"><b>Nüfus Kapsamı:</b>&nbsp;</span><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\">TÜFE hesaplamalarında belirli bir sosyo-ekonomik grup ayrımı yapılmaz, dolayısıyla endeks tüm gelir gruplarını ve nüfusun genelini temsil edecek şekilde hesaplanır. Bu kapsamda:&nbsp;</span></font></p><ul><li style=\"text-align: justify; \"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\">Akrabalık bağı olup olmadığına bakılmaksızın aynı konutta yaşayan tüm bireyler,</span></font></li><li style=\"text-align: justify;\"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\">Kurumsal nüfus olarak adlandırılan huzurevlerinde, öğrenci yurtlarında, askeri kışlalarda ve cezaevlerinde kalan bireyler,</span></font></li><li style=\"text-align: justify;\"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\">Yurt içinde yerleşik olmayan ancak Türkiye’de belirli bir süre ikamet eden ziyaretçiler tüketim harcamaları itibarıyla TÜFE kapsamına dahil edilir.</span></font></li></ul><p style=\"text-align: justify; \"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\"><b>Tüketim Harcaması Kapsamı:&nbsp;</b>2003 temel yıllı TÜFE, harcamayı yapan kişilerin uyruğuna ve yurtiçinde yerleşik olup olmadıklarına bakılmaksızın ülke sınırları içerisinde yapılan bütün tüketim harcamalarını kapsamaktadır.</span></font></p>"
+       },
+       {
+        "title": "3.4. İstatistiksel Kavramlar ve Tanımlar",
+        "content": "<p style=\"text-align: justify; \"><b>Endeks Formülü:</b>&nbsp;<span style=\"font-family: Poppins; font-size: 10pt; text-align: left;\">Belirli bir dönem için mal ve hizmet sepetine\ndayanan, ağırlık ve miktarların sabit olduğu, fiyat değişimlerinin endekse\nyansıtıldığı yöntem olan&nbsp;</span><span style=\"font-size: 10pt; font-family: Poppins;\">Laspeyres veya Sabit Ağırlıklı Toplam Fiyat Endeksidir.&nbsp;</span></p><p style=\"text-align: justify; \"><b><span style=\"font-size: 8pt;\">﻿</span><span style=\"font-size: 1rem;\">Zincirleme Laspeyres Endeksi:&nbsp;</span></b><span style=\"font-family: Poppins; font-size: 10pt; text-align: left;\">Laspeyres formülü ile hesaplanan endeks\nserisinin bir önceki döneme göre ilişkilendirilerek devam ettirilmesidir. Bu\nyöntemle endeks hesaplamak için fiyatları takip edilen maddelerin her yıl\nağırlıkları ve madde sepeti güncellenmektedir. Bunun için her yıl Aralık ayı\nitibari ile, yeni maddeler endekse dahil edilmekte ve yeni ağırlıklar endeks\nhesabında kullanılmaktadır.</span></p><p style=\"text-align: justify;\"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\"><b>Ağırlık:</b> Her bir ürün veya ürün grubunun tüketim içindeki payını ifade eder.</span></font><b style=\"font-size: 13.3333px; font-family: Poppins;\">&nbsp;</b><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\">TÜFE sepetinin ve ağırlıklarının oluşturulmasında kullanılan temel veri kaynağı Hanehalkı Bütçe Anketi’dir (HBA). HBA ile hanehalklarının tüketim harcamalarına ilişkin detaylı veriler elde edilmekte ve hanehalklarının tüketim alışkanlıklarının zaman içerisindeki değişiminin izlenmesine yönelik önemli bilgiler sağlanmaktadır.</span></font></p><p style=\"text-align: justify;\"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\"><b>Fiyat:&nbsp;</b></span></font><font face=\"Poppins\" style=\"font-size: 1rem;\"><span style=\"font-size: 13.3333px;\">TÜFE’de kullanılan fiyatlar, tüketicinin nihai olarak ödediği fiyatlar olup, ürün üzerindeki tüm dolaylı vergileri (KDV, ÖTV gibi) içerir. Fiyatlar peşin ödeme esasına göre alınır.</span></font><span style=\"font-size: 13.3333px; font-family: Poppins;\">Fiyat kaydı yapılırken \"edinim\" yaklaşımı benimsenmiştir. Bu, bir malın fiyatının tüketici tarafından satın alındığı anda kaydedildiği anlamına gelir. Taksitli satışlar veya ilerleyen dönemlerde ödenmesi gereken fiyatlar, TÜFE hesaplamalarına dahil edilmez.</span></p><p style=\"text-align: justify;\"><font face=\"Poppins\"><span style=\"font-size: 13.3333px;\"><b>Tüketim (Madde) Sepeti:&nbsp;&nbsp;</b></span></font><span style=\"text-align: left; font-size: 13.3333px;\"><font face=\"Poppins\">TÜFE, toplumun tüketim kalıplarını mümkün olduğunca gerçeğe yakın bir şekilde yansıtmayı hedefleyen bir mal ve hizmet sepeti üzerinden hesaplanır. Piyasada mevcut olan tüm mal ve hizmet fiyatlarının takip edilmesi mümkün olmadığından, TÜFE hesaplamaları için hanehalklarının tüketim harcamalarında önemli yer tutan mal ve hizmetler dikkate alınarak bir sepet oluşturulur ve bu sepette kapsanan maddelerin fiyatı takip edilir.</font></span></p>"
+       },
+       {
+        "title": "3.5. İstatistiki Birim",
+        "content": "<p><span style=\"color: rgb(33, 37, 41); font-family: Poppins;\">Hanehalklarının tüketimine yönelik mal ve hizmet fiyatları</span></p>"
+       },
+       {
+        "title": "3.6. Kitle",
+        "content": "<p style=\"text-align: justify; \"><span style=\"font-weight: bold; font-family: Poppins; font-size: 13px;\">Kitle:&nbsp;</span><font color=\"#212529\" face=\"Poppins\">Türkiye geneli için tahmin veren TÜFE’de 2025&nbsp;</font><span style=\"color: rgb(33, 37, 41); font-family: Poppins; font-size: 1rem;\">yılında 81 ilin tamamı ve 233 ilçe&nbsp;</span><span style=\"color: rgb(33, 37, 41); font-family: Poppins; font-size: 1rem;\">kapsamında, 29 941 işyeri ve 5 246 konuttan (kira) 407 madde, 951 madde çeşidi için&nbsp;</span><span style=\"color: rgb(33, 37, 41); font-family: Poppins; font-size: 1rem;\">her ay yaklaşık 609 382 fiyat derlenecektir.</span></p>"
+       },
+       {
+        "title": "3.7. Coğrafi Kapsam",
+        "content": "<p><span style=\"text-align: justify; font-weight: bolder; color: rgb(33, 37, 41); font-family: Poppins;\">Coğrafi kapsam:&nbsp;</span><font color=\"#212529\" face=\"Poppins\">Türkiye’de TÜFE, ülke genelini kapsayacak şekilde hesaplanmaktadır. 2003=100 temel yıllı TÜFE tüm Türkiye’yi temsil edecek bir örnekleme planına dayanarak oluşturulmuştur. Bu kapsamda fiyat verileri, 26 bölge müdürlüğü tarafından farklı illerde ve yerleşim yerlerinde düzenli olarak toplanmaktadır.</font></p>"
+       },
+       {
+        "title": "3.8. Zaman Kapsamı",
+        "content": "<p style=\"text-align: justify; \"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 13px; font-family: Poppins;\">1982 yılından itibaren veri mevcuttur.</span></font></p>"
+       },
+       {
+        "title": "3.9. Temel Dönem/Yıl",
+        "content": "<p>2003=100</p>"
+       }
+      ]
+     },
+     {
+      "title": "4. Ölçü Birimi",
+      "detail": [
+       {
+        "title": "4. Ölçü Birimi",
+        "content": "<p>Bir önceki aya göre değişim oranı : Yüzde</p><p>Bir önceki yılın Aralık ayına göre değişim oranı : Yüzde</p><p>Bir önceki yılın aynı ayına göre değişim oranı : Yüzde</p><p>On iki aylık ortalamalara&nbsp;<span style=\"font-size: 1rem;\">göre değişim oranı : Yüzde</span></p><p>Tüketici fiyat endeksi : Sayı</p><p><span style=\"font-size: 13px;\">Seçilmiş maddelere ait ortalama fiyatlar : Türk Lirası (TL)</span></p><p><span style=\"font-size: 13px;\">Tüketici fiyat endeksi (TÜFE) ana grup ağırlıkları : Yüzde</span></p><p><span style=\"font-size: 13px;\">Madde sayısı : Sayı</span></p><p><span style=\"font-size: 13px;\">Çeşit sayısı : Sayı</span></p><p><span style=\"font-size: 13px;\">İşyeri sayısı : Sayı</span></p><p><span style=\"font-size: 13px;\">Fiyat sayısı : Sayı</span></p><p><span style=\"font-size: 13px;\">Gözlem sayısı : Sayı</span></p><p><span style=\"font-size: 13px;\">Kira sayısı : Sayı</span></p>"
+       }
+      ]
+     },
+     {
+      "title": "5. Referans Dönemi",
+      "detail": [
+       {
+        "title": "5. Referans Dönemi",
+        "content": "<p style=\"margin-top: 0cm; text-align: justify; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 1rem;\">Referans dönem, sonuçların açıklandığı tarihten bir önceki ayı kapsamaktadır.</span></p>"
+       }
+      ]
+     },
+     {
+      "title": "6. Kurumsal Sorumluluk",
+      "detail": [
+       {
+        "title": "6.1. Yasal Dayanak ve Diğer Anlaşmalar",
+        "content": "<div style=\"text-align: justify; \">Verilerin derlenmesi ve dağıtılması 10 Kasım 2005 tarihli ve 5429 sayılı Türkiye İstatistik Kanunu'na tabidir.</div><div style=\"text-align: justify; \">Bu Kanunun amacı; resmî istatistiklerin üretimine ve organizasyonuna ilişkin temel ilkeleri ve standartları belirlemek; ülkenin ihtiyaç duyduğu alanlarda veri ve bilgilerin derlenmesini, değerlendirilmesini, gerekli istatistiklerin üretilmesini, yayımlanmasını, dağıtımını ve Resmî İstatistik Programında istatistik sürecine dâhil kurum ve kuruluşlar arasında koordinasyonu sağlamaktır (Madde 1).</div><div style=\"text-align: justify;\">Resmî İstatistik Programı, ulusal ve uluslararası düzeyde ihtiyaç duyulan konularda üretilecek resmî istatistiklere ilişkin çerçeveyi oluşturur. Sayım ve araştırmalar Program çerçevesinde yapılır (Madde 3).</div><div><br></div>"
+       },
+       {
+        "title": "6.2. Veri Paylaşımı",
+        "content": "<p style=\"text-align: justify; \"><font color=\"#212529\" face=\"Poppins\"><span style=\"font-family: Poppins; font-size: 13px;\">Harmonize Tüketici Fiyat Endeksi (HICP) hesaplamaları kapsamında TÜFE endeks değerleri EUROSTAT'a iletilir. T</span></font><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\">alep edilmesi durumunda endeksler veri gizliliği kuralları çerçevesinde tüm uluslararası ve ulusal kurum ve araştırmacılarla paylaşılmaktadır.</span></p>"
+       }
+      ]
+     },
+     {
+      "title": "7. Gizlilik",
+      "detail": [
+       {
+        "title": "7.1. Gizlilik Politikası",
+        "content": "<div style=\"text-align: justify; \">Türkiye İstatistik Kurumu tarafından üretilen istatistiklere ilişkin veri gizliliği ve gizli veri güvenliği, 5429 sayılı Türkiye İstatistik Kanunu ve Resmî İstatistiklerde Veri Gizliliği ve Gizli Veri Güvenliğine İlişkin Usul Ve Esaslar Hakkında Yönetmelik kapsamında güvence altındadır. İstatistikler ayrıca, Avrupa Birliğine uyum çalışmaları kapsamında, Avrupa Birliği İstatistik Ofisi (Eurostat) tarafından 11 Mart 2009 tarih ve 223/2009 sayı ile yayımlanan düzenlemeye ve Avrupa İstatistikleri Uygulama Esaslarına (The European Statistics Code of Practice) uygun olarak hazırlanır. İlgili mevzuat ve düzenlemelerle verilerin yalnızca istatistiksel amaçlarla toplanması ve bireysel yanıtların gizliliği garanti edilir.&nbsp;</div><div><br></div>"
+       },
+       {
+        "title": "7.2. Gizlilik Kuralları",
+        "content": "<p style=\"text-align: justify; margin: 0.5rem 0px 0px; color: rgb(52, 58, 64);\" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;=\"\" text-align:=\"\" justify;\"=\"\"><span style=\"font-family: Poppins; font-size: 13px;\">Resmi istatistik üretimi amacıyla derlene﻿n, işlenen ve saklanan gizli veriler, hiçbir idari, adli veya askeri makam veya kişiye verilemez, istatistik amacı dışında veya ispat aracı olarak kullanılamaz. Gizli verilere, yalnızca resmi istatistik üretiminde yer alan kişiler, görevlerinin gereğini yerine getirebilmeleri için ihtiyaç duydukları ölçüde erişebilirler.</span></p><p style=\"margin: 0.5rem 0px 0px; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;=\"\" text-align:=\"\" justify;\"=\"\"><br></p>"
+       }
+      ]
+     },
+     {
+      "title": "8. Dağıtım Politikası",
+      "detail": [
+       {
+        "title": "8.1. Yayımlama Takvimi",
+        "content": "<p style=\"text-align: justify; \">TÜİK'te istatistiksel çıktılar için&nbsp; yayın takvimi yıllık bazda hazırlanır ve bu takvim herkese açık olarak web sitesinde ilan edilir.</p><p><br></p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;margin-bottom:.0001pt;line-height:\nnormal\"><br></p>"
+       },
+       {
+        "title": "8.2. Yayımlama Takvimine Erişim",
+        "content": "<p style=\"text-align: justify; \">Türkiye İstatistik Kurumu tarafından yayımlanan haber bültenlerinin yayım tarih ve saatleri <a href=\"https://www.tuik.gov.tr/Kurumsal/Veri_Takvimi\" target=\"_blank\">Ulusal Veri Yayınlama Takvimi</a> adresinde yer almaktadır.</p>"
+       },
+       {
+        "title": "8.3. Kullanıcı Erişimi",
+        "content": "<div style=\"text-align: justify;\">Türkiye İstatistik Kurumu tarafından üretilen istatistiklerin yayın ve dağıtımına ilişkin ilke, standart ve usuller, Yayın ve Dağıtım Kurulu tarafından belirlenir.&nbsp; İstatistiklerin kullanıcılara, doğru, güvenilir, tutarlı, güncel, şeffaf, gizlilik esaslarına uygun ve eşit erişim ilkesi doğrultusunda ulaştırılmasını sağlamak için haber bültenlerinin yayımlanma tarihleri, Türkiye İstatistik Kurumu Başkanlığı Çalışma Takvimlerine İlişkin Usul ve Esaslar Hakkında Yönerge çerçevesinde hazırlanır ve her yılın başında kurumsal web sitesinden&nbsp; kamuoyuna duyurulur.</div>"
+       }
+      ]
+     },
+     {
+      "title": "9. Yayımlama Sıklığı",
+      "detail": [
+       {
+        "title": "9. Yayımlama Sıklığı",
+        "content": "<p>Aylık</p>"
+       }
+      ]
+     },
+     {
+      "title": "10. Erişilebilirlik ve Açıklık",
+      "detail": [
+       {
+        "title": "10.1. Haber Bülteni",
+        "content": "<a href=\"https://data.tuik.gov.tr/Kategori/GetKategori?p=enflasyon-ve-fiyat-106&amp;dil=1\" target=\"_blank\">Haber Bülteni</a>"
+       },
+       {
+        "title": "10.2. Yayın",
+        "content": "<p><a href=\"https://data.tuik.gov.tr/Kategori/GetKategori?p=enflasyon-ve-fiyat-106&amp;dil=1\" target=\"_blank\">İstatistiksel Tablolar</a></p><p><span style=\"font-size: 13px;\"><br></span></p>"
+       },
+       {
+        "title": "10.3. Çevrimiçi Veritabanı",
+        "content": "<p><a href=\"https://biruni.tuik.gov.tr/medas/?kn=84&amp;locale=tr\" target=\"_blank\">Merkezi Dağıtım Sistemi</a></p>"
+       },
+       {
+        "title": "10.4. Mikro Veri Erişimi",
+        "content": "<p><span style=\"font-family: Poppins; font-size: 13px;\">Mikro veri erişimi b</span><span style=\"font-size: 13px; font-family: Poppins;\">ulunmamaktadır.</span></p>"
+       },
+       {
+        "title": "10.5. Diğer Veri Dağıtım Kanalları",
+        "content": "<p><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px; text-align: justify;\">Ulusal ve Uluslararası düzeyde bilgi talepleri karşılanmaktadır. Eurostat vb kuruluşlar tarafından istenilen bilgiler paylaşılmaktadır.</span></p>"
+       },
+       {
+        "title": "10.6. Metodolojiye İlişkin Dokümanlar",
+        "content": "<p><b style=\"font-family: Poppins;\">Eurostat&nbsp;&nbsp;</b></p><p><span style=\"font-family: Poppins; font-size: 1rem;\"><a href=\"https://ec.europa.eu/eurostat/en/web/products-manuals-and-guidelines/w/ks-gq-24-003\" target=\"_blank\">Harmonised Index of Consumer Prices (HICP) Methodological manual – 2024 edition</a></span></p><p><br></p><p><font face=\"Poppins\"><span style=\"font-size: 13px;\"><b>ILO (International Labour Organization)&nbsp;</b></span></font></p><p><font face=\"Poppins\"><span style=\"font-size: 13px;\"><a href=\"https://www.ilo.org/publications/consumer-price-index-manual-concepts-and-methods-2020\" target=\"_blank\">Consumer Price Index Manual - Concepts and Methods</a></span></font></p><p><font face=\"Poppins\"></font></p>"
+       },
+       {
+        "title": "10.7. Kaliteye İlişkin Dokümanlar",
+        "content": "<div style=\"text-align: justify;\"><b>Avrupa İstatistikleri Uygulama Esasları (Code of Practice-CoP)</b></div><div style=\"text-align: justify;\"><b>&nbsp;</b></div><div style=\"text-align: justify; \">Avrupa İstatistikleri Uygulama Esasları (Code of Practice-CoP), Avrupa Birliği tarafından oluşturulmuş kalite ilke ve standartlarıdır. CoP; kurumsal çevre, istatistiksel süreçler ve istatistiksel çıktılar olmak üzere 3 ana bölümden oluşmakta olup, 16 kalite ilkesi ve bu ilkeler altındaki 84 kalite göstergesinden oluşur. TÜİK, çalışmalarını CoP'in kalite ilke ve göstergelerine uygun şekilde yürütmektedir. CoP'in Türkçe çevirisi <a href=\"https://www.tuik.gov.tr/Kurumsal/Avrupa_Istatistikleri_Uygulama_Esaslari\" target=\"_blank\">TÜİK internet sayfasında</a> yer almaktadır.</div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify; \"><b>Kurumsal Kalite Raporları</b></div><div style=\"text-align: justify;\"><b><br></b></div><div style=\"text-align: justify; \">Yıllık çalışmalar için kurumsal kalite raporu düzenlenmektedir. İlgili kalite raporuna <a href=\"https://data.tuik.gov.tr/\" target=\"_blank\">İstatistik Veri Portalı</a>&nbsp;sayfasında Metaveri sekmesi altında erişilebilmektedir.&nbsp;</div><div style=\"text-align: justify; \"><br></div><div style=\"text-align: justify; \"><br></div><div><p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; text-align: justify; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><b><span style=\"font-family: \" times=\"\" new=\"\" roman\",=\"\" serif;\"=\"\"><span style=\"font-size: 13px;\">I</span><span style=\"font-family: Poppins; font-size: 13px;\">SO 9001:2015 Kalite\nYönetimi Dokümantasyonu</span><o:p></o:p></span></b></p>\n\n<p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; text-align: justify; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-family: \" times=\"\" new=\"\" roman\",=\"\" serif;\"=\"\">&nbsp;</span></p>\n\n<p class=\"MsoNormal\" style=\"text-align: justify; margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-family: \" times=\"\" new=\"\" roman\",=\"\" serif;\"=\"\"><span style=\"font-family: Poppins; font-size: 13px;\">Kaliteye ilişkin dokümanlar ISO 9001:2015 Kalite Yönetim Standardı\nkapsamında oluşturulmuştur. Prosedürler, kılavuzlar, talimatlar, planlar,\nlisteler, formlar standart kodlama sistemi ile birlikte kalite yönetim\nsisteminde yer almaktadır. Dokümanların oluşturulması ve güncellenmesine\nyönelik “Doküman Kontrolü Prosedürü” bulunmaktadır. Ayrıca ISO 9001:2015 Kalite\nYönetim Standardı kapsamında hazırlanan “Kalite El Kitabı”nda standardın\nmaddeleri bazında tüm çalışmalar detaylandırılmıştır.&nbsp;</span><o:p></o:p></span></p></div>"
+       }
+      ]
+     },
+     {
+      "title": "11. Kalite Yönetimi",
+      "detail": [
+       {
+        "title": "11.1. Kalite Güvencesi",
+        "content": "<p style=\"text-align: justify; \"><b>TÜİK Kalite Politikası</b></p><p style=\"text-align: justify; \">TÜİK, Avrupa İstatistik Ofisi (Eurostat) tarafından belirlenen Avrupa İstatistikleri Uygulama Esasları (ES-CoP), Avrupa İstatistik Sistemi Kalite Güvence Çerçevesi (ESS-QAF) ve diğer uluslararası kabul görmüş iyi uygulama belgelerine dayalı bir kalite politikasının uygulanması kararlılığındadır. Bu çerçevede TÜİK, ISO 9001:2015 Kalite Yönetim Sistemi standardına uygun olarak sürekli iyileştirme ve mükemmeliyet ilkesini benimseyerek istatistik üretim süreçlerinde kalite standartlarını sıkı bir şekilde takip etmekte ve uygulamaktadır.</p><p style=\"text-align: justify; \">TÜİK Kalite Politikası<a href=\"https://www.tuik.gov.tr/Kurumsal/Kalite_Politikasi\" target=\"_blank\"> TÜİK internet sayfasında</a> yer almaktadır.</p><p style=\"text-align: justify; \"><br></p><p style=\"text-align: justify; \"><b>Kalite Güvence Çerçevesi</b></p><p style=\"text-align: justify; \">Avrupa İstatistik Sistemi’nin Kalite Güvence Çerçevesi (ESS QAF), Avrupa İstatistikleri Uygulama Esasları (Code of Practice-CoP) uygulanmasına yardımcı olmayı amaçlayan destekleyici bir belgedir. CoP'in göstergelerinin uygulanması için rehberlik ve kanıt sunabilecek olası faaliyetleri, yöntemleri ve araçları belirler. TÜİK, QAF doğrultusunda kendi kalite güvence çerçevesini belirlemiştir ve <a href=\"https://www.tuik.gov.tr/Kurumsal/Tuik_Kalite_Guvence_Cercevesi_Belgesi\" target=\"_blank\">TÜİK internet sitesinde</a> tüm kullanıcılar ile paylaşmaktadır. TÜİK kalite güvence çerçevesi CoP ilkeleri doğrultusunda, TÜİK tarafından yapılan çalışmalar, araçlar, yasal düzenlemeler yer almaktadır.</p><p style=\"text-align: justify; \"><br></p><p style=\"text-align: justify; \"><b>ISO 9001:2015 Kalite Yönetim Sistemi</b></p><p style=\"text-align: justify; \">TÜİK, ISO 9001:2015 Kalite Yönetim Sistemi standardı ile belgelendirilmiştir. Standardın tüm gerekli şartlarını yerine getirerek, bütünsel bir kalite yönetim sistemi uygulamaktadır.</p>"
+       },
+       {
+        "title": "11.2. Kalite Değerlendirmesi",
+        "content": "<div style=\"text-align: justify;\"><b>Kalite İzleme ve Değerlendirme Aracı (KİDA)</b></div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\">TÜİK tarafından üretilen resmi istatistiklerin, Avrupa İstatistikleri Uygulama Esaslarına&nbsp; (Code of Practice-CoP) dayanan kalite ilke ve standartlarına uygunluğunun değerlendirilerek istatistiklerin kalitesinin artırılması amaçlanmaktadır. KİDA ile gerçekleştirilen kalite değerlendirmesi sonucunda iyileştirmeye açık alanlar belirlenir ve iyileştirme eylem planları oluşturulur. İyileştirme eylem planında takvimlendirilen eylemler düzenli olarak izlenerek resmi istatistiklerin kalitesinde sürekli iyileştirme sağlanır.&nbsp;</div>"
+       }
+      ]
+     },
+     {
+      "title": "12. Uygunluk",
+      "detail": [
+       {
+        "title": "12.1. Kullanıcı İhtiyaçları",
+        "content": "<div style=\"text-align: justify; \"><span style=\"font-size: 13px;\">Kurumumuz web sitesinde gerek genel bilgiye gerekse ayrıntılı bilgiye erişmek isteyen kullanıcılar için bölümler mevcuttur. \"İstatistikler\" bölümündeki başlıkların, \"Alt Kategoriler\" kısmından ilgilenilen konu seçildikten sonra, \"Ara\" butonu aracılığıyla \"Haber Bülteni\", \"İstatistiksel Tablolar\", \"Veritabanları\", \"Raporlar\" ve \"Metaveri\" içeriklerine ulaşılabilmektedir.</span></div><div style=\"text-align: justify;\"><span style=\"font-size: 13px;\">\"E-Hizmetler\" bölümünde yer alan \"Bölgesel İstatistikler\", \"İl Göstergeleri\", \"Uluslararası Seçilmiş Göstergeler\", \"TÜİK Kütüphane\" uygulamaları aracılığı ile uluslararası ve bölgesel düzeyde birçok bilgiye erişilebilmektedir.</span></div><div style=\"text-align: justify;\"><span style=\"font-size: 13px;\">Karşılanamayan bilgi talepleri düzenli olarak derlenmekte ve bu bilgiler ışığında üretim süreçlerine yön verilmektedir.</span></div><div style=\"text-align: justify;\"><span style=\"font-size: 13px;\">Erişilmek istenen bilgilere web sitesinden ulaşılamaması halinde; https://ty.tuik.gov.tr adresi üzerinden bilgi talebi başvurusunda bulunulabilir.&nbsp;</span></div>"
+       },
+       {
+        "title": "12.2. Kullanıcı Memnuniyeti",
+        "content": "<div style=\"text-align: justify; \"><span style=\"font-size: 13px;\">Türkiye İstatistik Kurumu tarafından üretilen istatistikler kullanıcılara çeşitli kanallar yoluyla sunulmakta, hizmet kalitesini arttırmak ve kullanıcı ihtiyaçlarını karşılamak amacıyla da pek çok çalışma yürütülmektedir. Bu çalışmalardan bir tanesi olan memnuniyet anketi, kullanıcı ihtiyaçlarını ve profilini belirlemek, beklentilerini tespit etmek amacıyla kurumsal web sitesi sayfası yoluyla yapılmakta olup araştırmanın sonuçları yıllık olarak raporlanmaktadır.&nbsp;</span></div><div style=\"text-align: justify; \"><span style=\"font-size: 13px;\"><br></span></div><div><span style=\"font-size: 13px;\"> </span></div><div><a href=\"https://anket.tuik.gov.tr/tr/MAnket/b588756c1a9049a09668a26020053334\" target=\"_blank\">Kullanıcı Memnuniyet Araştırması</a><span style=\"font-size: 13px;\"></span></div><div><br></div><div><br></div><div><br></div><div><br></div>"
+       }
+      ]
+     },
+     {
+      "title": "13. Doğruluk ",
+      "detail": [
+       {
+        "title": "13.1. Doğruluk - Genel",
+        "content": "<p>Uygulanabilir değil.</p>"
+       },
+       {
+        "title": "13.2. Örneklem Hatası",
+        "content": "<p>Uygulanabilir değil.</p>"
+       },
+       {
+        "title": "13.3. Örneklem Dışı Hata",
+        "content": "<p>Uygulanabilir değil.</p>"
+       }
+      ]
+     },
+     {
+      "title": "14. Zamanlılık ve Dakiklik",
+      "detail": [
+       {
+        "title": "14.1. Zamanlılık",
+        "content": "<p style=\"margin-top:0cm\"><span style=\"color:gray\">Nihai sonuçların\nyayımlandığı tarih ile referans döneminin son tarihi arasındaki fark (gün):\nOrtalama 3 gün<o:p></o:p></span></p>"
+       },
+       {
+        "title": "14.2. Dakiklik",
+        "content": "<div class=\"note-placeholder\" style=\"display: block;\"><p>Kullanıcılara önceden duyurulan tarih ve zamana uyulmaktadır.</p></div><div class=\"note-handle\" style=\"box-sizing: border-box;\"></div>"
+       }
+      ]
+     },
+     {
+      "title": "15. Uyumluluk ve Karşılaştırılabilirlik",
+      "detail": [
+       {
+        "title": "15.1. Karşılaştırılabilirlik - Coğrafi (Uluslararası)",
+        "content": "<p style=\"margin-top:0cm\"><span style=\"font-size: 13px;\">İstatistiki Bölge Birimleri Sınıflamasına göre üretilen istatistik için coğrafi bölgeler arasındaki karşılaştırılabilirlik sorunu bulunmamaktadır. Ülkeler arası karşılaştırılabilirlik mümkündür.</span></p>"
+       },
+       {
+        "title": "15.2. Karşılaştırılabilirlik - Zaman",
+        "content": "<p style=\"text-align: justify; \"><span style=\"font-family: Poppins; font-size: 10pt;\">2017\nyılından itibaren TÜFE hesaplamalarında, mevsimsel ürünler için ağırlık sistemi\ndeğiştirilmiştir. 2017 yılı Ocak ayı itibariyle mevsimsel ürünlerin her ay\nfarklı bir ağırlığa sahip olduğu değişken ağırlık yöntemi yerine, Eurostat tarafından önerilen, her ürünün yıl boyunca ve bütün aylarda aynı\nağırlığa sahip olduğu sabit ağırlık yöntemi kullanılmaya başlanmıştır.</span></p>"
+       },
+       {
+        "title": "15.3. Uyumluluk - Diğer İstatistikler",
+        "content": "<p>Uygulanabilir değil.</p>"
+       },
+       {
+        "title": "15.4. Uyumluluk - İçsel",
+        "content": "<div style=\"text-align: justify;\"><span style=\"font-family: Poppins;\">Veri kendi içinde tutarlıdır.&nbsp;</span><span style=\"line-height: 150%; font-family: Poppins;\">TÜFE Endeks hesaplamasında madde çeşidinden, maddeye, temel başlığa, sınıfa, alt ana gruba, ana gruba\nve genel endekse kadar a</span><span style=\"color: rgb(52, 58, 64); font-family: Poppins; text-align: justify;\">lt düzey fiyat endeksleri toplulaştırılarak, üst düzey endekslere ulaşılmaktadır.</span></div>"
+       }
+      ]
+     },
+     {
+      "title": "16. Maliyet ve Cevaplayıcı Yükü",
+      "detail": [
+       {
+        "title": "16. Maliyet ve Cevaplayıcı Yükü",
+        "content": "<p><span style=\"color: rgb(128, 128, 128);\">İstatistiğe özel bir maliyet hesaplaması ve cevaplayıcı yükü analizi bulunmamaktadır.</span></p>"
+       }
+      ]
+     },
+     {
+      "title": "17. Veri Revizyonu",
+      "detail": [
+       {
+        "title": "17.1. Veri Revizyon Politikası",
+        "content": "<div style=\"text-align: justify;\"><b>Revizyon Politikası</b></div><div style=\"text-align: justify;\">Mevcut istatistiklerin güvenilir, karşılaştırılabilir, uyumlu, tutarlı ve veri entegrasyonu sağlanarak üretilmesi için yayımlanan verilerde revizyon yapılmasına ilişkin stratejiler \"Türkiye İstatistik Kurumu Başkanlığı Tarafından Üretilen İstatistiki Verilerde Revizyon Yapılmasına İlişkin Usul ve Esaslar Hakkında Yönerge\" ile belirlenmiştir. Bu kapsamda, uzunluk ve derinlik detayında hangi istatistiklerin, hangi nedenden dolayı revize edileceğine ilişkin genel çerçeveyi çizen yönergeye <a href=\"https://www.tuik.gov.tr/Kurumsal/Revizyon_Politikasi#\" target=\"_blank\">web sitesinden</a> ulaşılabilir.</div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\"><b>Cari Yıl Revizyon Planı</b></div><div style=\"text-align: justify;\">Cari dönemde uygulanacak olan rutin/ana revizyon uygulamalarına ilişkin bilgiler, verinin zaman içinde geçerliliğinin anlaşılması açısından önem taşımaktadır. Bu kapsamda TÜİK, her takvim yılının başında ilgili yılda yayımlanacak tüm istatistiki konu başlıkları için rutin ve/veya ana revizyon durumlarının kamuoyu ile <a href=\"https://www.tuik.gov.tr/Kurumsal/Cari_Yil_Revizyon_Plani\" target=\"_blank\">web sitesinde</a> paylaşmaktadır.</div><div><br></div><div><br></div>"
+       },
+       {
+        "title": "17.2. Veri Revizyon Uygulaması",
+        "content": "<div class=\"note-placeholder\" style=\"display: block;\"><p>Veride revizyon uygulanmamaktadır.</p></div><div class=\"note-editable card-block\" role=\"textbox\" aria-multiline=\"true\" spellcheck=\"true\" autocorrect=\"true\" style=\"height: 250px;\"><p><br></p></div><div class=\"note-handle\" style=\"box-sizing: border-box;\"></div>"
+       }
+      ]
+     },
+     {
+      "title": "18. İstatistiksel İşleme",
+      "detail": [
+       {
+        "title": "18.1. Veri Kaynağı",
+        "content": "<p style=\"text-align: justify; \">TÜFE hesaplamasında, anketlerden elde edilen verilerin (Aylık Soru Formu, Hizmet Sektörü Anketi, Kira Araştırması, Sağlık ve Eğitim Araştırma Anketi) yanı sıra alternatif veri kaynakları ve idari kayıtlar da kullanılmaktadır.</p>"
+       },
+       {
+        "title": "18.2. Veri Toplama Sıklığı",
+        "content": "<p style=\"text-align: justify; \"><font color=\"#343a40\" face=\"Poppins\">TÜFE kapsamında alandan fiyat derleme sıklığı piyasadaki fiyat gelişimini yansıtacak şekilde yapılmaktadır. Fiyat hareketliliği yüksek olan ürünlerde daha sık fiyat derlenmektedir. TÜFE’de fiyatların derlenme sıklığı, ayda 2 kez, 4 kez ve günlük olmak üzere farklılık göstermektedir. Ay içinde meydana gelebilecek fiyat farklılaşmasının yakalanabilmesi amacıyla, taze sebze ve meyve, tüp gaz, LPG, futbol maçına giriş ücreti ile seçilmiş gıda ürünleri haftada 1 kez olmak üzere, ayda 4 defa derlenmektedir. Sigaralar, benzin-mazot, altın fiyatları günlük, bunların dışında kalan diğer tüm madde çeşitlerinin fiyatları ayda iki kez derlenmektedir.</font></p>"
+       },
+       {
+        "title": "18.3.Veri Toplama Yöntemi",
+        "content": "<ul style=\"padding-left: 2rem; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><li style=\"text-align: justify; \"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Bilgisayar Destekli Kişisel Görüşme Yöntemi (CAPI) ile alandan veri derleme:</span><span style=\"font-family: Poppins; font-size: 13px;\">&nbsp;TÜİK 26 bölge müdürlüğünde görevli anketörlerin, seçilen işyerlerini bizzat ziyaret ederek, mal ve hizmet fiyatlarını tablet bilgisayarlara kaydetmelerine dayalı geleneksel veri derleme yöntemidir.</span></li><li style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Barkod (satış) verilerinin kullanımı:&nbsp;</span><span style=\"font-family: Poppins; font-size: 13px;\">Perakende ticaret sektöründe önemli paya sahip zincir marketlerden sağlanan verilerin 2020 yılında analiz süreçleri gerçekleştirilmiş ve&nbsp;TÜFE hesaplamalarında ilk olarak 2021 yılında kullanılmaya başlanmıştır.</span></li><li style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Veri kazıma (Web scraping ) yöntemiyle fiyat derleme:&nbsp;</span><span style=\"font-family: Poppins; font-size: 13px;\">&nbsp;Otomatik olarak bir web kaynağından veri derlemeye web scraping denilmektedir. Bir kazıyıcı (scraper) yardımıyla yapılan bu işlem ham veriyi derleyip temizlemektedir.&nbsp;Web scraping yönteminde amaç, web sitesinde yer alan HTML formatındaki bilgiyi analiz ve hesaplamalar için daha uygun yapılara dönüştürmektir.</span></li><li><div style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Bilgisayar Destekli İnternet Anketi yoluyla veri derleme (CAWI):&nbsp;</span><span style=\"font-family: Poppins; font-size: 13px;\">CAWI metodu cevaplayıcıların internet tabanlı özel olarak tasarlanmış anket formlarını çevrimiçi olarak doldurmaları temel prensibine dayanmaktadır.</span></div><span style=\"font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">TÜFE’de, sağlık ve eğitim sektörleri grubundan seçilmiş madde çeşitleri için fiyatların firma yetkilileri tarafından 'www.tuik.gov.tr' sitesindeki web anketi üzerinden doldurulması şeklinde uygulanmaktadır.</div></span></li><li style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Bilgisayar Destekli Telefon Görüşmesi (CATI) ile kira fiyatlarının derlenmesi:&nbsp;</span><span style=\"font-family: Poppins; font-size: 13px;\">TÜFE kapsamında kira fiyatlarının takibi için Bilgisayar Destekli Telefon Görüşmesi (CATI) yöntemi ile Merkezde görevli operatörler tarafından veri derlenmekte, haneler ile kurumsal iletişim hattı olan Alo124 üzerinden telefon ile görüşülerek kira anketi gerçekleştirilmektedir.</span></li><li style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Bilgisayar Destekli Telefon Görüşmesi (CATI) ile derlenen diğer fiyatlar:&nbsp;</span><span style=\"font-family: Poppins; font-size: 13px;\">Bölge Müdürlüklerinde görevli anketörler kurumsal iletişim hattı olan Alo124 üzerinden işyerleri ile görüşme gerçekleştirmekte, bu görüşmeler kayıt altına alınmaktadır.</span></li><li style=\"text-align: justify; \"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">İdari kayıtlar ve resmi kurumlardan veri alımı:&nbsp;</span><span style=\"font-family: Poppins; font-size: 13px;\">TÜFE’de idari kaynaklardan tam kapsamda ve güncel olarak derlenebilecek fiyatların doğrudan ilgili kurumlardan temini yoluna gidilmektedir.</span></li></ul>"
+       },
+       {
+        "title": "18.4. Veri Doğrulama",
+        "content": "<p style=\"text-align: justify; \"><span style=\"font-size: 10pt; line-height: 150%; font-family: Poppins;\"><b>Alandan veri derleme yönteminde,</b>&nbsp;cari\nfiyatlar belirlenen dönemlerde ve sıklıklarda işyerlerinden, anketörler\naracılığı ile tablet bilgisayarlar üzerinden derlenmekte ve veri gönder\nişlemi ile veri tabanına aktarılmaktadır. Aktarılan fiyatlar Bölge Müdürlüğü\npersoneli tarafından kontrol edilmektedir. Merkez personeli, Bölge Müdürlükleri\npersonelince internet üzerinden girilen ve kontrolleri yapılan fiyatların analizini yapar</span><span style=\"font-size: 10pt; line-height: 150%; font-family: Poppins;\">. Bu analizler&nbsp;</span><span style=\"font-size: 1rem;\">TÜİK Bilgi Sistemi (TBS),&nbsp;</span><span style=\"font-size: 1rem;\">SAS Enterprise Guide ve Microsoft Office programları ile yapılmakta,</span><span style=\"font-family: Poppins; font-size: 10pt;\">&nbsp;tekrar irdelenmesi istenen maddeler için&nbsp;</span><span style=\"font-size: 1rem;\">TBS programı aracılığı ile&nbsp;</span><span style=\"font-family: Poppins; font-size: 10pt;\">Bölge Müdürlüklerine sorular sorulmaktadır. Ayrıca tablet bilgisayarlar aracılığı ile fiyatı derlenen ürünlerin barkodları ve fotoğrafları sisteme aktarılmakta ve bu sayede kontrollerin daha somut bir şekilde yapılmasına olanak sağlanmaktadır.</span></p><p style=\"text-align: justify; \"><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><b>Barkod v</b></span><span style=\"text-align: left;\"><font color=\"#343a40\" face=\"Poppins\"><b><span style=\"font-family: Poppins; font-size: 13px;\">erileri,</span></b><span style=\"font-family: Poppins; font-size: 13px;\"> tüm girişimlerden haftalık olarak (bölgesel temsili de sağlayabilmek için şube bazında) temin edilmektedir. Bu veriler analizlere tabi tutulduktan sonra, tüketim</span></font></span><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\">&nbsp;</span><span style=\"text-align: left; font-family: Poppins; font-size: 13px;\"><font color=\"#343a40\" face=\"Poppins\">harcaması kodları atanarak sisteme dahil edilmektedir. Bu atama işlemlerinin çoğu bilgisayar yazılımları yardımıyla gerçekleştirilmekte ve düzenli olarak kontrol edilmektedir. Her ayın 1'i ile 24'ü arasındaki tüm barkod tarama verileri, her bir barkod için satış cirosu ve satış miktarını dikkate alarak birim fiyatlara dönüştürülmektedir. Ayın ilk üç haftası içindeki analizlerde ürünler tek tek incelenmekte, hesaplanan fiyatlardaki tutarsızlıklar, yeni gelen ve sistemden çıkan ürünler kontrol edilmektedir. Gelen ürünlerin hepsinin ölçü, miktar, marka, fiyat bilgileri sistematik şekilde analiz edilmekte ve doğrulanmaktadır.</font></span></p><p style=\"text-align: justify; \"><span style=\"text-align: left; font-family: Poppins; font-size: 13px;\"><font color=\"#343a40\" face=\"Poppins\"><b><span style=\"font-size: 13px;\">Web kazıma yönteminde ise,</span></b><span style=\"font-size: 13px;\">&nbsp;h</span></font></span><span style=\"text-align: left; font-size: 13px;\"><font color=\"#343a40\" face=\"Poppins\">am verinin, fiyat derlenebilecek hale getirilmesi için TÜİK personeli tarafından analiz çalışmaları gerçekleştirilmiş, belirlenen madde tanımlarına uygun olan ürünler için madde kodu (COICOP) atamaları yapılmış, yazılım kodları geliştirilerek fiyatı derlenecek ürünün aynı olmasını temin edecek prosedürler tanımlanmıştır. Kod güncelleme çalışmaları durağan bir süreç olmayıp web siteleri değiştikçe tekrarlanmaktadır.</font></span></p>"
+       },
+       {
+        "title": "18.5. Veri Derleme",
+        "content": "<p style=\"text-align: justify; \"><b><span style=\"font-family: Poppins; font-size: 13px;\">Mevsimsel Ürünler:&nbsp;</span></b><span style=\"text-align: left; font-family: Poppins; font-size: 13px;\">Mevsimsel ürünlerin TÜFE hesaplamalarında kullanımı belirli bir mevsimsel çetele üzerinden takip edilmektedir. Çetelede mevsimsel ürünlerin fiyatlarının hangi aylar için derleneceği önceden belirlenmektedir. Mevsimsel ürün olarak ele alınan maddeler, gıda ve giyim grupları altında yer alan, iklim ve mevsimsel koşullara göre satış dönemleri değişkenlik gösterebilen ürünlerdir.</span></p><p style=\"text-align: justify;\"><span style=\"text-align: left; font-family: Poppins; font-size: 13px;\"><b>Kalite Düzeltmesi:<span style=\"font-family: Helvetica;\">&nbsp;</span></b></span><span style=\"font-size:12.0pt;mso-bidi-font-size:11.0pt;\nline-height:150%;font-family:\" times=\"\" new=\"\" roman\",serif;mso-fareast-font-family:=\"\" calibri;mso-fareast-theme-font:minor-latin;mso-ansi-language:tr;mso-fareast-language:=\"\" en-us;mso-bidi-language:ar-sa\"=\"\"><span style=\"font-family: Poppins; font-size: 13px;\">Madde çeşidinin takip edilen işyerinde\ntükenmesi, işyerinin kapanması, maddenin kalitesinin değişmesi veya takip\nedilen maddenin piyasadan kalkması durumunda ikame yoluna gidilmektedir. TÜFE, kalite etkilerinden arındırılmış, saf fiyat değişimlerini tespit etmektedir</span><span style=\"font-size: 13px; font-family: Poppins;\">.</span></span><b style=\"text-align: left; font-size: 1rem;\"><span style=\"font-size: 13px; font-family: Poppins;\">&nbsp;</span></b><span style=\"text-align: left; font-family: Poppins; font-size: 13px;\"><font face=\"Poppins\">Uygulanan kalite düzeltme yöntemleri, tüm dünya ülkeleri tarafından kullanılan ve Uluslararası Çalışma Örgütü (ILO), IMF ve Eurostat tarafından hazırlanmış ve internet sitelerinden kolaylıkla ulaşılabilen fiyat endeksleri kılavuzlarında yer alan, uluslararası alanda kabul gören yöntemlerdir ve 2003=100 temel yıllı TÜFE endeksinin kurulumundan itibaren hesaplamalarda kullanılmaktadır.</font></span></p><p style=\"text-align: justify;\"><b style=\"font-family: Poppins; text-align: left; font-size: 1rem;\">Fiyat güncelleme (price update) işlemi:&nbsp;</b><span style=\"font-family: Poppins; text-align: left; font-size: 1rem;\">Zincirleme (Laspeyres tipi) endeks yapısı gereği Aralık ayında güncellenen mal ve hizmet sepeti için Eurostat’ın yukarıda bahsedilen önerisi doğrultusunda “t-1=2024” yılı harcama değerleri kullanılarak ağırlıklar oluşturulur. Fiyat güncelleme işleminde ise; “t-1=2024” ağırlık yapısı, TÜFE endeks değerleri kullanılarak Aralık 2024 dönemine çekilir. Böylelikle “t=2025” dönemi için kullanılacak olan ağırlıklar 2024 yılı Aralık ayına güncellenmiş olur. 2025 yılı ağırlık yapısı 2024 Aralık ayında oluşturularak, 2025 yılı boyunca sabit tutulmaktadır.</span></p><p style=\"text-align: justify;\"><span style=\"text-align: left;\"><font face=\"Poppins\"></font></span></p><p style=\"text-align: justify;\"><font face=\"Poppins\">Yapılan bu işlem ile referans endeks, referans fiyat ve referans ağırlık dönemlerinin her biri, bir önceki yılın Aralık ayına getirilerek, Laspeyres endeks formülünün kullanımı için tüm koşullar sağlanmaktadır.</font></p>"
+       },
+       {
+        "title": "18.6. Düzeltme",
+        "content": "<p></p><div style=\"text-align: justify;\"><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px; font-weight: bolder;\">Özel Kapsamlı TÜFE Göstergelerinin Mevsim Etkilerinden Arındırılması</span></div><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Mevsim ve takvimden kaynaklanan etkiler, geçici nitelikte olduklarından, verinin genel eğiliminin gözlemlenmesini engellemektedirler. Bu nedenle, kısa dönemli göstergelerdeki mevsimsel yapının belirlenmesi; ardışık dönemler arasında güvenilir karşılaştırmalar yapmak için son derece önemli rol oynar.</div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"font-weight: bolder; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><div style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Kullanılan Yöntem</span></div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Özel Kapsamlı TÜFE Göstergelerinin mevsim ve takvim etkilerinden arındırılması TRAMO-SEATS (Gomez ve Maravall, 1996) yöntemi ile gerçekleştirilmektedir. Bu yöntemin uygulanmasında Almanya Merkez Bankası ve Avrupa Birliği İstatistik Ofisi işbirliği ile Belçika Merkez Bankası tarafından Avrupa İstatistik Sistemi yönergeleri doğrultusunda geliştirilmiş olan JDemetra+ 2.2.2 yazılımı kullanılmaktadır.</div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"font-weight: bolder; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><div style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Mevsimsel Düzeltme Süreci</span></div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Özel Kapsamlı TÜFE Göstergelerinin mevsimsel düzeltme süreci, her yılın sonunda bir sonraki yılın model spesifikasyonlarının belirlenmesi ile başlamaktadır. Mevsim ve/veya takvim etkilerinden arındırma işlemi için belirlenen bu model yapısı yıl boyunca sabit tutulmaktadır. Yıl sonunda ise bir önceki yıla benzer şekilde gelecek yılın ekonometrik model spesifikasyonları belirlenmektedir. Bu işlem her yıl döngüsel bir şekilde tekrarlanmaktadır.</div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">2017 yılı Ocak döneminden itibaren TÜFE’de taze meyve ve sebze ile giyim ve ayakkabı ürünleri gibi mevsimsel ürünlerin ağırlık yapısında yöntemsel değişikliğe gidilmiştir. Tüketimi mevsimsel yapı arz eden söz konusu ürünlerde 2017 öncesinde değişken ağırlık yöntemi kullanılırken, bu değişiklik ile birlikte 2017 sonrasında sabit ağırlık yöntemi kullanılmaya başlanmıştır. Bu tip metodolojik değişiklikler zaman serisinin mevsimsel yapısını etkilemektedir. Bu nedenle daha sağlıklı ve tutarlı mevsimsel modeller belirleyebilmek için ilgili zaman serileri 2005:01-2016:12 ve 2016:12-2024:09 olmak üzere iki döneme ayrılmıştır.</div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"font-weight: bolder; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><div style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Doğrudan ya da Dolaylı Yaklaşım</span></div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Arındırılmamış veri iki ya da daha fazla alt bileşenin toplamından (genellikle ağırlıklı toplamından) oluşabilir. Alt bileşenlerin toplulaştırılmasıyla elde edilmiş arındırılmamış verinin mevsim etkilerinden arındırılması konusunda iki temel yaklaşım kullanılmaktadır. Bunlar doğrudan ve dolaylı yaklaşımlardır. Doğrudan yaklaşımda, toplulaştırılmış veri ile alt bileşenler arasındaki matematiksel ilişki göz ardı edilir ve her bir arındırılmamış veri bağımsız olarak ele alınır. Dolaylı yaklaşımda ise önce alt bileşenler mevsim etkilerinden arındırılır. Daha sonra, arındırılmış veriler toplulaştırılarak mevsim etkilerinden arındırılmış toplulaştırılmış veriler elde edilir. Dolaylı yaklaşımın; alt bileşenlerin toplam büyümeye katkılarını kolaylıkla hesaplayabilme ve toplamsallık ilişkisini sağlama avantajları vardır. Daha detaylı bilgiye “Mevsim ve Takvim Etkilerinden Arındırma Metaveri Dokümanı”ndan ulaşılabilir.</div></span><span style=\"color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><div style=\"text-align: justify;\">&nbsp;</div></span><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Özel Kapsamlı TÜFE Göstergeleri için dolaylı yöntem benimsenmiştir. “TÜFE”,“B”, “C”, “Mallar”, “Hizmet”, “Gıda ve Alkolsüz İçecekler”, “Enerji ve Gıda Dışı Mallar”, “İşlenmemiş Gıda”, “İşlenmiş Gıda” ve “Temel Mallar”&nbsp; dolaylı olarak elde edilmektedir. Mevsimsel düzeltme uygulanan serilere ait detaylı bilgilere “Mevsim ve Takvim Etkilerinden Arındırma Metaveri Tablosu” dan ulaşılabilir.</div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"font-weight: bolder; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><div style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Revizyon Politikası</span></div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Mevsimsel düzeltme prosedürü, seriye yeni gözlemler eklendiğinde mevsimsel bileşenin yeniden tahmin edilmesi nedeniyle zaman içinde revizyonlara maruz kalmaktadır. Bu revizyonlar, cari yıl hariç son üç yıllık veriye uygulanmaktadır.</div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"font-weight: bolder; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><div style=\"text-align: justify;\"><span style=\"font-weight: bolder; font-family: Poppins; font-size: 13px;\">Yayımlama</span></div></span><div style=\"text-align: justify;\"><font color=\"#343a40\" face=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji\"><span style=\"font-size: 12px;\"><br></span></font></div><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\"><div style=\"text-align: justify;\">Avrupa Birliği İstatistik Ofisi Mevsimsel Düzeltme El Kitabı’nda da belirtildiği üzere arındırılmış veri 3 farklı şekilde kamuoyu ile paylaşılabilmektedir.</div></span><p></p><ul style=\"padding-left: 2rem; color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><li style=\"text-align: justify;\"><span style=\"font-family: Poppins; font-size: 13px;\">Arındırılmamış veriden, takvim ve tatilden kaynaklanan etkiler arındırıldığında&nbsp;</span><span style=\"font-weight: bolder; font-size: 13px;\">“takvim etkisinden arındırılmış”</span><span style=\"font-family: Poppins; font-size: 13px;\">&nbsp;veri elde edilmektedir. Takvim etkisinden arındırılmış veriler, bir önceki yılın aynı ayına/dönemine göre yapılan kıyaslamalarda kullanılmalıdır.</span></li><li style=\"text-align: justify;\"><span style=\"font-family: Poppins; font-size: 13px;\">Arındırılmamış veriden, mevsimsel etkilerden kaynaklanan hareketler arındırıldığında&nbsp;</span><span style=\"font-weight: bolder; font-size: 13px;\">“mevsim etkilerinden arındırılmış”</span><span style=\"font-family: Poppins; font-size: 13px;\">&nbsp;veri elde edilmektedir. Mevsim etkilerinden arındırılmış veriler, bir önceki aya/döneme göre yapılan kıyaslamalarda kullanılmalıdır.</span></li><li style=\"text-align: justify;\"><span style=\"font-family: Poppins; font-size: 13px;\">Arındırılmamış veri, hem mevsim hem de takvim ve tatil etkilerinden arındırıldığında&nbsp;</span><span style=\"font-weight: bolder; font-size: 13px;\">“mevsim ve takvim etkilerinden arındırılmış”</span><span style=\"font-family: Poppins; font-size: 13px;\">&nbsp;veri elde edilmektedir. Mevsim ve takvim etkilerinden arındırılmış veriler, bir önceki aya/döneme göre yapılan kıyaslamalarda kullanılmalıdır.</span></li></ul><p style=\"text-align: justify; \"><span style=\"color: rgb(52, 58, 64); font-family: Poppins; font-size: 13px;\">Özel kapsamlı TÜFE Göstergeleri sadece mevsim etkilerinden arındırılmış olarak yayımlamaktadır.</span></p><p><a href=\"https://www.tuik.gov.tr/indir/m_t_metaveri/tfe_mv.pdf\" style=\"color: rgb(0, 123, 255); background-color: rgb(255, 255, 255); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><span style=\"font-family: Poppins; font-size: 13px;\">Mevsim ve Takvim Etkilerinden Arındırma Metaveri Dokümanı</span></a><br style=\"color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><br style=\"color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><a href=\"https://www.tuik.gov.tr/indir/m_t_metaveri/tfee_mv_tb.xlsx\" style=\"color: rgb(0, 123, 255); background-color: rgb(255, 255, 255); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><span style=\"font-family: Poppins; font-size: 13px;\">Mevsim ve Takvim Etkilerinden Arındırma Metaveri Tablosu</span></a></p><p><span style=\"color: rgb(52, 58, 64); font-family: -apple-system, BlinkMacSystemFont, \" segoe=\"\" ui\",=\"\" roboto,=\"\" \"helvetica=\"\" neue\",=\"\" arial,=\"\" \"noto=\"\" sans\",=\"\" sans-serif,=\"\" \"apple=\"\" color=\"\" emoji\",=\"\" \"segoe=\"\" ui=\"\" symbol\",=\"\" emoji\";=\"\" font-size:=\"\" 12px;\"=\"\"><br></span></p>"
+       }
+      ]
+     },
+     {
+      "title": "19. Ek Bilgi",
+      "detail": [
+       {
+        "title": "19. Ek Bilgi",
+        "content": "<p>Bulunmamaktadır.</p>"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "previousPresses": [
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Eylül 2026",
+    "url": "/tr/press/58298"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Ağustos 2026",
+    "url": "/tr/press/58290"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Temmuz 2026",
+    "url": "/tr/press/58297"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Haziran 2026",
+    "url": "/tr/press/58289"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Mayıs 2026",
+    "url": "/tr/press/58296"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Nisan 2026",
+    "url": "/tr/press/58288"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Mart 2026",
+    "url": "/tr/press/58295"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Şubat 2026",
+    "url": "/tr/press/58287"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Ocak 2026",
+    "url": "/tr/press/58293"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Aralık 2025",
+    "url": "/tr/press/58294"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Kasım 2025",
+    "url": "/tr/press/54186"
+   },
+   {
+    "title": "Tüketici Fiyat Endeksi",
+    "period": "Ekim 2025",
+    "url": "/tr/press/54185"
+   }
+  ]
+ },
+ "isError": false,
+ "message": "ok",
+ "_fikstur_notu": "GET https://veriportali.tuik.gov.tr/api/tr/press/58291 (X-Requested-With: XMLHttpRequest), alindi 2026-12-02; yalniz base64 gorseller cikarildi"
+}

@@ -1,0 +1,83 @@
+<?php
+declare(strict_types=1);
+
+return [
+    'slug' => 'isten-cikis-hesaplama',
+    'status' => 'live',
+    'is_active' => 1,
+    'name' => 'İşten Çıkış Hesaplama (Kıdem, İhbar, İzin, Son Maaş)',
+    'category' => 'bordro-sgk-tazminat',
+    'icon' => 'users',
+    'short_desc' => 'İşten çıkışta kıdem, ihbar tazminatı, kullanılmamış izin ücreti ve son ay maaşını tek hesapta brüt ve net bulun; SGK, gelir ve damga vergisi kesintileri.',
+    'intro' => 'Giriş ve çıkış tarihi, çıkış nedeni ve ücretinizi girin; kıdem tazminatı, ihbar tazminatı, kullanılmamış yıllık izin ücreti ve çıkış ayının kıst maaşını kesintileriyle birlikte tek tabloda görün.',
+    'content' => <<<'HTML'
+<h2>İşten çıkışta hangi ödemeler yapılır?</h2>
+<p>İş sözleşmesi sona erdiğinde işçiye çıkış nedenine göre dört kalem ödenebilir: <strong>kıdem tazminatı</strong> (1475 sayılı Kanun md. 14), <strong>ihbar tazminatı</strong> (4857 md. 17), <strong>kullanılmamış yıllık izin ücreti</strong> (4857 md. 59) ve çıkış ayında çalışılan günlerin <strong>kıst ücreti</strong>. Bu araç dördünü aynı anda hesaplar. Kıdem tazminatından yalnız damga vergisi kesilir; diğer üç kalem ücret sayılır ve çıkış ayının bordrosunda birlikte vergilendirilir.</p>
+<table>
+<thead><tr><th>Çıkış nedeni</th><th>Kıdem</th><th>İhbar</th><th>İzin ücreti ve son maaş</th></tr></thead>
+<tbody>
+<tr><td>İşveren bildirim süresi vermeden feshetti</td><td>Var (1 yıl şartıyla)</td><td>Var</td><td>Var</td></tr>
+<tr><td>İşveren bildirim süresini kullandırdı; emeklilik, askerlik, evlilik, işçinin haklı feshi, ölüm</td><td>Var (1 yıl şartıyla)</td><td>Yok</td><td>Var</td></tr>
+<tr><td>İstifa ya da işverenin 25/II (ahlak ve iyi niyet) feshi</td><td>Yok</td><td>Yok</td><td>Var</td></tr>
+</tbody>
+</table>
+
+<h2>Nasıl hesaplanır?</h2>
+<ol>
+<li><strong>Hizmet süresi:</strong> giriş ve çıkış günü dahil yıl, ay, gün olarak bulunur.</li>
+<li><strong>Kıdem tazminatı:</strong> min(giydirilmiş ücret, çıkış tarihindeki tavan) × (yıl + ay/12 + gün/365). Brüt tutardan binde 7,59 damga vergisi düşülür.</li>
+<li><strong>İhbar tazminatı:</strong> giydirilmiş ücret / 30 × bildirim süresi (hizmet 6 aydan az 2 hafta, 1,5 yıla kadar 4, 3 yıla kadar 6, daha fazlası 8 hafta) × 7.</li>
+<li><strong>İzin ücreti:</strong> çıplak brüt ücret / 30 × kullanılmamış izin günü.</li>
+<li><strong>Çıkış ayı ücreti:</strong> çıplak brüt ücret / 30 × çalışılan gün (ay 30 gün kabul edilir).</li>
+<li><strong>Çıkış ayı bordrosu:</strong> son maaş, izin ücreti ve ihbar tek bordroda toplanır. SGK primi yalnız son maaş ve izin ücretinden kesilir; prime esas kazanç üst sınırı <strong>günlük üst sınır × çalışılan gün</strong> olarak uygulanır (5510 md. 82; 2026'da 9.909 TL × gün). Gelir vergisi kümülatif matrahla ücret tarifesinden bulunur; çıkış ayının asgari ücret gelir ve damga vergisi istisnası bir kez düşülür.</li>
+</ol>
+
+<h2>Formül</h2>
+<table>
+<thead><tr><th>Kalem</th><th>Hesap</th><th>Kesinti</th></tr></thead>
+<tbody>
+<tr><td>Kıdem</td><td>min(ücret + ekler, tavan) × (yıl + ay/12 + gün/365)</td><td>Damga vergisi</td></tr>
+<tr><td>İhbar</td><td>(ücret + ekler) / 30 × hafta × 7</td><td>GV + damga (SGK yok)</td></tr>
+<tr><td>İzin ücreti</td><td>ücret / 30 × gün</td><td>SGK + işsizlik + GV + damga</td></tr>
+<tr><td>Son maaş</td><td>ücret / 30 × çalışılan gün</td><td>SGK + işsizlik + GV + damga</td></tr>
+<tr><td>SGK matrahı</td><td colspan="2">min(son maaş + izin, günlük üst sınır × çalışılan gün)</td></tr>
+</tbody>
+</table>
+
+<h2>Örnek hesaplamalar</h2>
+<p><strong>Örnek 1 (işveren bildirimsiz feshetti):</strong> Giriş 15.03.2018, çıkış 20.09.2026, brüt 45.000 TL, düzenli ek 3.000 TL, Eylül'de 20 gün çalışma, 12 gün kullanılmamış izin, önceki kümülatif matrah 306.000 TL. Hizmet 8 yıl 6 ay 6 gün; kıdem 408.789,04 TL (net 405.686,33 TL). Son maaş 30.000 TL, izin 18.000 TL, ihbar 89.600 TL. SGK matrahı 48.000 TL (sınır 9.909 × 20 = 198.180 TL); SGK ve işsizlik 7.200 TL. Gelir vergisi 28.628,00 − 5.615,10 istisna = 23.012,90 TL; damga 1.044,38 − 250,70 = 793,68 TL. Ücret kalemlerinin neti 106.593,42 TL; <strong>toplam net 512.279,75 TL</strong>.</p>
+<p><strong>Örnek 2 (istifa, asgari ücret):</strong> Çıkış 15.04.2026, 15 gün, 10 gün izin. Kıdem ve ihbar yoktur. Son maaş 16.515 TL, izin 11.010 TL; kesintiler sonrası gelir ve damga vergisi istisnayla sıfırlanır, <strong>net 23.396,25 TL</strong>.</p>
+<p><strong>Örnek 3 (yüksek ücret, kısmi ay):</strong> Giriş 01.07.2023, çıkış 10.07.2026, brüt 250.000 TL, 20 gün izin. Kıdem tavanla 223.209,61 TL; SGK matrahı 99.090 TL ile sınırlanır (9.909 × 10 gün). Aylık tavan (297.270 TL) kullanılsaydı SGK ve işsizlik kesintisi 2.413,65 TL fazla çıkardı. <strong>Toplam net 695.036,46 TL</strong>.</p>
+
+<h2>Sık yapılan hatalar</h2>
+<ul>
+<li><strong>İhbar tazminatından SGK primi kesmek:</strong> İhbar tazminatı prime esas kazanca girmez (5510 md. 80); yalnız gelir ve damga vergisi kesilir.</li>
+<li><strong>İzin ücretini giydirilmiş ücretle hesaplamak:</strong> Kullanılmamış izin ücreti çıplak ücretle hesaplanır.</li>
+<li><strong>Kısmi ayda aylık SGK tavanını kullanmak:</strong> Üst sınır günlüktür; ayın bir kısmında çalışılmışsa sınır gün sayısıyla orantılı düşer.</li>
+<li><strong>Asgari ücret istisnasını her kaleme ayrı uygulamak:</strong> İstisna aynı ayda ödenen tüm ücretlerin toplamına bir kez uygulanır (319 Seri No.lu GVK Genel Tebliği md. 4/5).</li>
+<li><strong>Kümülatif matrahı unutmak:</strong> Yıl içinde yüksek dilime geçildiyse vergi artar; boş bırakırsanız önceki ayların aynı ücretle geçtiği varsayılır.</li>
+</ul>
+
+<h2>Yasal dayanak</h2>
+<ul>
+<li>1475 sayılı İş Kanunu md. 14 (kıdem tazminatı; 4857 geçici md. 6 ile yürürlükte).</li>
+<li>4857 sayılı İş Kanunu md. 17 (bildirim süreleri), md. 59 (kullanılmamış izin ücreti).</li>
+<li>5510 sayılı Kanun md. 80 (prime esas kazanç), md. 82 (alt ve üst sınır; 7566 s.K. ile üst sınır 9 kat).</li>
+<li>193 sayılı GVK md. 23/18 (asgari ücret istisnası), md. 25/7 (kıdem tazminatı istisnası), md. 61 ve 103; 319 Seri No.lu GVK Genel Tebliği (RG 27.01.2022).</li>
+<li>488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV/1-b.</li>
+</ul>
+<p>Hesaplama bilgilendirme amaçlıdır; kesin tutar bordro ve iş sözleşmesine göre işverence belirlenir. Fazla mesai, hafta tatili ve bayram alacakları, iş arama izni ücreti, kötü niyet ve işe iade tazminatı, engelli indirimi, teşvikler ve emekli çalışanların SGDP kesintisi hesaba girmez. İşçinin bildirim süresine uymadan istifasında işçinin işverene ihbar tazminatı borcu doğabilir; araç bunu hesaplamaz. Son kontrol: 01.12.2026.</p>
+<p>İlgili araçlar: <a href="/araclar/kidem-tazminati-hesaplama">Kıdem Tazminatı Hesaplama</a>, <a href="/araclar/ihbar-tazminati-hesaplama">İhbar Tazminatı Hesaplama</a>, <a href="/araclar/yillik-izin-hesaplama">Yıllık İzin Hesaplama</a>, <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a>, <a href="/araclar/sgk-isten-cikis-kodlari">SGK İşten Çıkış Kodları</a>, <a href="/araclar/asgari-ucret-hesaplama">Asgari Ücret Hesaplama</a>.</p>
+HTML,
+    'faq' => [
+        ['q' => 'İstifa eden işçi hangi hakları alır?', 'a' => 'Haklı bir neden olmadan istifa eden işçi kıdem ve ihbar tazminatı alamaz; çalıştığı günlerin ücretini ve kullanmadığı yıllık izinlerin ücretini alır. Emeklilik, askerlik, evlilik (kadın işçi, 1 yıl içinde) ve haklı nedenle fesihte kıdem tazminatı da ödenir.'],
+        ['q' => 'Yıllık izin ücreti net mi brüt mü hesaplanır?', 'a' => 'Brüt hesaplanır: çıplak brüt ücret / 30 × izin günü. Bu tutardan SGK işçi payı, işsizlik sigortası primi, gelir vergisi ve damga vergisi kesilir.'],
+        ['q' => 'İhbar tazminatından hangi kesintiler yapılır?', 'a' => 'Gelir vergisi ve damga vergisi kesilir; SGK primi kesilmez. Gelir vergisi, yıl içi kümülatif matraha eklenerek ücret tarifesinden bulunur.'],
+        ['q' => 'Kıdem tazminatından vergi kesilir mi?', 'a' => 'Kıdem tazminatı gelir vergisinden istisnadır ve SGK primine tabi değildir; yalnız binde 7,59 damga vergisi kesilir.'],
+        ['q' => 'Ay ortasında çıkışta SGK tavanı nasıl uygulanır?', 'a' => 'Prime esas kazanç üst sınırı günlüktür. 2026 için günlük 9.909 TL; ayın 10 günü çalışılmışsa izin ücreti ve son maaşın SGK matrahı en çok 99.090 TL olur.'],
+        ['q' => 'Asgari ücret istisnası çıkış ayında uygulanır mı?', 'a' => 'Evet. Kıst çalışılan ayda da istisna tam uygulanır ve o ay ödenen tüm ücret kalemlerinin toplam vergisine bir kez mahsup edilir; vergiyi aşamaz.'],
+        ['q' => 'Kümülatif matrahı bilmiyorsam ne olur?', 'a' => 'Alan boş bırakılırsa yılın önceki aylarında aynı çıplak ücretin ödendiği varsayılır. Ücretiniz yıl içinde değiştiyse son bordronuzdaki kümülatif matrahı girin.'],
+        ['q' => 'İhbar süresi ne kadardır?', 'a' => 'Hizmeti 6 aydan az olana 2 hafta, 6 ay–1,5 yıl arası 4 hafta, 1,5–3 yıl arası 6 hafta, 3 yıldan fazla olana 8 haftadır. İşveren bu süreyi kullandırmadan feshederse süreye ait ücreti ihbar tazminatı olarak öder.'],
+    ],
+    'settings' => [],
+];

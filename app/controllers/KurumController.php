@@ -1,0 +1,489 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use App\Core\Database;
+use App\Core\KurumRehberi;
+use App\Core\KurumTalep;
+use App\Core\Request;
+use App\Core\Seo;
+use App\Core\Session;
+use App\Core\Settings;
+
+/**
+ * /kurum-numaralari: resmî kurum numaraları "telefon rehberi". Süzme her zaman sunucuda (GET filtreleri). İki görünüm:
+ *  - Dizin (arama/servis/kurum süzgeci yokken): tüm kurumlar türe göre gruplu, kart başına öne çıkan (santral) numaralar +
+ *    "Tüm numaralar (N)" bağlantısı (?kurum=ID). Sayfalama yok (112 kurum ≈ 1.400 DOM öğesi; tüm numaralar basılsaydı ≈ 20.000).
+ *    Eski ?sayfa=N adresleri dizinde 301 ile sayfasız adrese gider (çapa korunur).
+ *  - Ayrıntı (?q=, ?servis=, ?kurum=): eşleşen kurumlar tüm/eşleşen numaralarıyla, SAYFA_BOYUTU kurumluk sayfalar (?sayfa=N).
+ * JS açıkken form değiştikçe aynı adres ?parca=1 ile istenir ve yalnız sonuç bölümü (partials/kurum-sonuc) değiştirilir;
+ * dizindeki "Tüm numaralar" ?kurum=ID&parca=1 ile kartın içine açılır. JS kapalıyken form ve bağlantılar normal GET ile çalışır.
+ *
+ * Numara ekleme talebi (sayfanın altında, #numara-talebi): form yalnız ?talep=yeni_numara|dahili|duzeltme ile basılır — CSRF
+ * belirteci oturum gerektirdiği için oturum yalnız formu açan ziyaretçide başlar; düz rehber sayfası çerezsiz ve önbelleklenebilir
+ * kalır. Gönderim POST /kurum-numaralari/talep (App\Core\KurumTalep); hata → aynı sayfa alan bazlı hatalarla (422), başarı → PRG.
+ */
+final class KurumController extends Controller
+{
+    public const SAYFA_BOYUTU = 10;
+
+    public function index(Request $req): void
+    {
+        $this->sayfa($req, self::talepGet($req));
+    }
+
+    /** POST /kurum-numaralari/talep (CSRF ara katmanı App::routes'ta). */
+    public function talep(Request $req): void
+    {
+        $db = Database::instance();
+        $in = [];
+        foreach (KurumTalep::ALANLAR as $k) {
+            $in[$k] = mb_substr($req->str($k), 0, 400);
+        }
+        // Gizli tuzak alan: insanlar görmez; doluysa bot kabul edilir (başarılı gibi yanıtlanır, kaydedilmez)
+        if ($req->str('web_adresi') !== '') {
+            $this->basari();
+        }
+        [$d, $err] = KurumTalep::dogrula($in, $db);
+        $genel = null;
+        $tok = KurumTalep::tokenHata($req->str('_t'));
+        if ($tok === 'sure') {
+            $genel = 'Formun süresi doldu. Girdiğiniz bilgiler korundu; lütfen yeniden gönderin.';
+        } elseif ($tok === 'kullanildi') {
+            $genel = 'Bu form zaten gönderildi. Yeni bir talep için formu yeniden gönderin.';
+        } elseif ($tok !== null) {
+            $genel = 'Form çok hızlı ya da eksik gönderildi. Lütfen alanları gözden geçirip yeniden gönderin.';
+        } elseif (!$err) {
+            $ipHash = KurumTalep::ipHash($req->ip());
+            if (!KurumTalep::sinirIcinde($db, $ipHash)) {
+                $genel = 'Kısa sürede çok fazla talep gönderildi. Lütfen bir süre sonra yeniden deneyin.';
+            } elseif (KurumTalep::yineleniyor($db, $d)) {
+                $genel = 'Bu numara için incelemede bekleyen bir talep zaten var. Yönetici incelemesinden sonra yayımlanır.';
+            } else {
+                KurumTalep::kaydet($db, $d, $ipHash);
+                KurumTalep::tokenKullanildi($req->str('_t'));
+                $this->basari();
+            }
+        }
+        // "Listede yok" seçimi türü yeni numaraya çevirmiş olabilir: yeniden basımda eski hedef numara kurumu ezmesin
+        $eski = $in;
+        if ($d['tur'] === 'yeni_numara' && $eski['numara_id'] !== '0') {
+            $eski['numara_id'] = '';
+        }
+        $t = self::talepDurumu($d['tur'], ['tur' => $d['tur']] + $eski);
+        if (isset(KurumTalep::TURLER[$in['tur']]) && $in['tur'] !== $d['tur']) {
+            $t['bilgi'] = 'Kurum ya da numara listede olmadığı için talep türü "Yeni numara" olarak değiştirildi. Birimi ve telefonu yazın'
+                . ($in['kurum_id'] === '0' ? ', kurumun adını ve ilini ekleyin' : '') . '.';
+        }
+        $t['hata'] = $err;
+        $t['genel'] = $genel ?? ($err ? 'Talep gönderilemedi. İşaretli alanları düzeltin.' : null);
+        $this->sayfa($req, $t, 422);
+    }
+
+    /** GET /kurum-numaralari/numaralar?kurum=ID: kurumun yayımlanan numaraları (talep formunda hedef numara seçimi). Oturumsuz JSON. */
+    public function numaralar(Request $req): void
+    {
+        $kid = is_string($req->query('kurum')) && ctype_digit((string) $req->query('kurum')) ? (int) $req->query('kurum') : 0;
+        $out = [];
+        foreach (KurumRehberi::publicData() as $k) {
+            if ((int) $k['id'] === $kid) {
+                foreach ($k['numaralar'] as $n) {
+                    $out[] = ['id' => (int) $n['id'], 'ad' => self::numaraEtiketi($n), 'birim' => (string) $n['birim'],
+                        'telefon' => (string) $n['telefon'], 'dahili' => (string) $n['dahili']];
+                }
+                break;
+            }
+        }
+        http_response_code(200);
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: public, max-age=300');
+        header('X-Robots-Tag: noindex');
+        echo json_encode(['numaralar' => $out], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        exit;
+    }
+
+    /** Hedef numara seçeneğinin etiketi: "Sicil Servisi · 0212 453 82 00 · dahili 8539". */
+    public static function numaraEtiketi(array $n): string
+    {
+        $p = array_filter([trim((string) $n['birim']) ?: 'Birim belirtilmemiş', trim((string) $n['telefon']),
+            trim((string) $n['dahili']) !== '' ? 'dahili ' . trim((string) $n['dahili']) : '']);
+        return mb_substr(implode(' · ', $p), 0, 160);
+    }
+
+    private function basari(): never
+    {
+        Session::flash('kurum_talep', 'Talebiniz alındı, yönetici incelemesinden sonra yayımlanır.');
+        $this->redirect(path('/kurum-numaralari') . '?talep=tamam#numara-talebi');
+    }
+
+    /** GET ?talep=…[&numara=ID][&kurum=ID] → form durumu; ?talep=tamam → PRG bildirimi. */
+    private static function talepGet(Request $req): array
+    {
+        $tur = is_string($req->query('talep')) ? (string) $req->query('talep') : '';
+        if ($tur === 'tamam') {
+            $msg = Session::pullFlash('kurum_talep');
+            if (is_string($msg)) {
+                return ['acik' => false, 'tamam' => $msg];
+            }
+            $tur = 'yeni_numara';
+        }
+        if (!isset(KurumTalep::TURLER[$tur])) {
+            return ['acik' => false, 'tamam' => null];
+        }
+        $q = static fn (string $k): string => is_string($req->query($k)) && ctype_digit((string) $req->query($k)) ? (string) $req->query($k) : '';
+        return self::talepDurumu($tur, ['tur' => $tur, 'kurum_id' => $q('kurum'), 'numara_id' => $q('numara')], true);
+    }
+
+    /**
+     * Formun görünüm verisi: eski değerler, hedef numara (düzeltmede ilk açılışta şimdiki değerleriyle doldurulur), kurum seçenekleri
+     * (türe göre gruplu), seçili kurumun numaraları, imzalı zaman damgası.
+     */
+    private static function talepDurumu(string $tur, array $old, bool $ilk = false): array
+    {
+        $tur = isset(KurumTalep::TURLER[$tur]) ? $tur : 'yeni_numara';
+        $old = array_map(static fn ($v): string => is_string($v) ? $v : '', $old + array_fill_keys(KurumTalep::ALANLAR, ''));
+        $old['tur'] = $tur;
+        $all = KurumRehberi::publicData();
+        $hedef = null;
+        if ($old['numara_id'] !== '' && $old['numara_id'] !== '0') { // "0" = "Listede yok" seçeneği, korunur
+            foreach ($all as $k) {
+                foreach ($k['numaralar'] as $n) {
+                    if ((string) $n['id'] === $old['numara_id']) {
+                        $hedef = $n + ['kurum_ad' => $k['ad']];
+                        $old['kurum_id'] = (string) $k['id'];
+                    }
+                }
+            }
+            if ($hedef === null) {
+                $old['numara_id'] = '';
+            }
+        }
+        $secenek = [];
+        $kurumlar = [];
+        foreach ($all as $k) {
+            if ((string) $k['id'] === $old['kurum_id']) {
+                $secenek = array_map(static fn (array $n): array => ['id' => (int) $n['id'], 'ad' => self::numaraEtiketi($n)], $k['numaralar']);
+            }
+            $ek = $k['ilce'] !== '' && !str_contains(KurumRehberi::norm($k['ad']), KurumRehberi::norm($k['ilce'])) ? ' (' . $k['ilce'] . ')' : '';
+            $kurumlar[$k['tur']][] = ['id' => (int) $k['id'], 'ad' => $k['ad'] . $ek];
+        }
+        if ($ilk && $hedef && $tur === 'duzeltme') {
+            foreach (['birim', 'telefon', 'dahili'] as $f) {
+                $old[$f] = (string) $hedef[$f];
+            }
+        }
+        Session::start(); // zaman damgası oturum kimliğine bağlıdır (formdaki CSRF alanı da oturumu zaten açar)
+        return ['acik' => true, 'tamam' => null, 'old' => $old, 'hata' => [], 'genel' => null, 'hedef' => $hedef, 'secenek' => $secenek,
+            'kurumlar' => $kurumlar, 'token' => KurumTalep::formToken()];
+    }
+
+    private function sayfa(Request $req, array $talep, int $status = 200): void
+    {
+        $f = self::filters($req);
+        if ($status === 200 && !$talep['acik'] && $talep['tamam'] === null && ($eski = self::eskiSayfaAdresi($f, $_GET)) !== null) {
+            \App\Core\Response::redirect($eski, 301);
+        }
+        $all = KurumRehberi::publicData();
+        if ($status === 200 && !$talep['acik'] && $talep['tamam'] === null && ($yeni = self::kurumAdresi($all, $f, $_GET)) !== null) {
+            \App\Core\Response::redirect($yeni, 301);
+        }
+        $sonuc = self::filter($all, $f);
+        $boyut = $f['detay'] ? self::SAYFA_BOYUTU : max(1, count($sonuc));
+        $toplamSayfa = max(1, (int) ceil(count($sonuc) / $boyut));
+        $sayfa = is_string($req->query('sayfa')) && ctype_digit((string) $req->query('sayfa')) ? (int) $req->query('sayfa') : 1;
+        $sayfa = min(max(1, $sayfa), $toplamSayfa);
+        $gorunen = array_slice($sonuc, ($sayfa - 1) * $boyut, $boyut);
+        $sayKurum = count($sonuc);
+        $sayNo = array_sum(array_map(static fn ($k) => count($k['numaralar']), $sonuc));
+        $sonucData = ['f' => $f, 'gorunen' => $gorunen, 'sayfa' => $sayfa, 'toplamSayfa' => $toplamSayfa, 'sayKurum' => $sayKurum, 'sayNo' => $sayNo,
+            'vurgu' => $sonuc ? KurumRehberi::vurguTerimleri($f['q']) : [], 'oneri' => $sonuc ? null : self::oneri($all, $f),
+            'santral' => $f['detay'] ? self::santraller($all, $gorunen) : []];
+        if ($req->query('parca') === '1') {
+            // JS'in istediği sonuç bölümü (tam sayfa değil); arama motoru dizinlemez.
+            header('X-Robots-Tag: noindex');
+            header('Cache-Control: no-store');
+            \App\Core\Response::text(\App\Core\View::render('partials/kurum-sonuc', $sonucData), 'text/html');
+        }
+
+        $ilceler = [];
+        $iller = [];
+        $turSay = [];
+        foreach ($all as $k) {
+            if ($k['ilce'] !== '') {
+                $ilceler[KurumRehberi::norm($k['ilce'])] = $k['ilce'];
+            }
+            if ($k['il'] !== '') {
+                $iller[KurumRehberi::norm($k['il'])] = $k['il'];
+            }
+            $turSay[$k['tur']] = ($turSay[$k['tur']] ?? 0) + 1;
+        }
+        uasort($ilceler, static fn ($a, $b) => strcmp(KurumRehberi::norm($a), KurumRehberi::norm($b)));
+        uasort($iller, static fn ($a, $b) => strcmp(KurumRehberi::norm($a), KurumRehberi::norm($b)));
+        $toplamNo = array_sum(array_map(static fn ($k) => count($k['numaralar']), $all));
+
+        $seo = Seo::for('page:kurum-numaralari', [
+            'title' => 'Resmî Kurum Numaraları: Vergi Dairesi ve SGK Telefonları',
+            'description' => 'İstanbul vergi daireleri, SGK merkezleri ve diğer resmî kurumların santral, servis ve dahili numaraları; ALO 170 ve VİMER 189 gibi kısa hatlar. Kuruma, ilçeye ve servise göre arayın.',
+            'canonical' => '/kurum-numaralari' . ($sayfa > 1 ? '?sayfa=' . $sayfa : ''),
+        ]);
+        if ($sayfa > 1) {
+            $seo->title .= ' (Sayfa ' . $sayfa . ')';
+        }
+        if ($f['aktif'] || $talep['acik'] || $talep['tamam'] !== null) {
+            $seo->robots = 'noindex,follow';
+        }
+        if ($talep['acik'] || $talep['tamam'] !== null) {
+            header('Cache-Control: no-store');
+        }
+        $seo->breadcrumbs([['Ana Sayfa', '/'], ['Kurum Numaraları', '/kurum-numaralari']]);
+        // Yalnızca resmî kaynaklı kurumlar yapılandırılmış veri olarak işaretlenir (doğrulanmamış numara şemaya girmez).
+        $items = [];
+        foreach ($gorunen as $k) {
+            if ($k['kaynak_turu'] !== 'resmi') {
+                continue;
+            }
+            $tel = '';
+            foreach ($k['numaralar'] as $n) {
+                if ($n['kaynak_turu'] === 'resmi' && $n['telefon'] !== '' && in_array('santral', $n['servis'], true)) {
+                    $tel = (string) preg_split('/\s*[,\/–-]\s+/u', $n['telefon'])[0];
+                    break;
+                }
+            }
+            // Dizinde (tüm kurumlar) yalnız ad + santral: <head>'deki JSON-LD ilk boyamayı geciktirmesin (112 tam kayıt ≈ 27 KB)
+            $items[] = array_filter(['@type' => 'GovernmentOffice', 'name' => $k['ad'], 'telephone' => $tel ?: null,
+                'email' => $f['detay'] && $k['eposta'] ? $k['eposta'] : null, 'address' => $f['detay'] && $k['adres'] ? $k['adres'] : null], static fn ($v) => $v !== null);
+        }
+        $seo->addSchema([
+            '@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Resmî Kurum Numaraları',
+            'url' => url('/kurum-numaralari'), 'inLanguage' => 'tr-TR',
+            'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($items),
+                'itemListElement' => array_map(static fn ($it, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $it], $items, array_keys($items))],
+            'publisher' => \App\Core\Seo::orgRef(),
+        ]);
+
+        $this->view('pages/kurumlar', $sonucData + [
+            'seo' => $seo, 'ilceler' => $ilceler, 'iller' => $iller, 'turSay' => $turSay, 'kisaHatlar' => KurumRehberi::kisaHatlar($all),
+            'toplamKurum' => count($all), 'toplamNo' => $toplamNo, 'talep' => $talep,
+        ], $status);
+    }
+
+    /**
+     * Eski sayfalı dizin adresi (?sayfa=N, süzgeçsiz ya da yalnız tür/il/ilçe/resmî): dizin artık tek sayfa → sayfasız adres
+     * (diğer parametreler korunur; tarayıcı #kurum-N çapasını yönlendirmede taşır). Ayrıntı görünümünde ?sayfa= geçerlidir → null.
+     */
+    public static function eskiSayfaAdresi(array $f, array $get): ?string
+    {
+        if ($f['detay'] || !array_key_exists('sayfa', $get)) {
+            return null;
+        }
+        $q = array_filter(array_diff_key($get, ['sayfa' => 1, 'parca' => 1]), static fn ($v): bool => is_string($v) && $v !== '');
+        return path('/kurum-numaralari') . ($q ? '?' . http_build_query($q, '', '&', PHP_QUERY_RFC3986) : '');
+    }
+
+    /**
+     * Eski tek kurum adresi (?kurum=ID, başka süzgeç ve ?parca= yokken) → kurum sayfası /kurum-numaralari/{slug}; kurum yayında
+     * değilse dizin. JS'in kartta açtığı ?kurum=ID&parca=1 ve aramayla birlikte ?kurum= yönlenmez. Gerekmiyorsa null.
+     */
+    public static function kurumAdresi(array $all, array $f, array $get): ?string
+    {
+        if ($f['kurum'] <= 0 || array_diff(array_keys(array_filter($get, static fn ($v) => $v !== '')), ['kurum', 'sayfa']) !== []) {
+            return null;
+        }
+        foreach ($all as $k) {
+            if ((int) $k['id'] === $f['kurum']) {
+                return path(KurumRehberi::sayfaYolu($k));
+            }
+        }
+        return path('/kurum-numaralari');
+    }
+
+    /**
+     * GET /kurum-numaralari/{slug}: kurum sayfası. Eski slug (ad değişti) → 301 yeni adres; pasif ya da yayımlanan numarası
+     * olmayan kurum → 301 dizin (404/410 değil: rehberdeki karşılığı dizindir); bilinmeyen slug → 404.
+     */
+    public function goster(Request $req, string $slug): void
+    {
+        $all = KurumRehberi::publicData();
+        foreach ($all as $k) {
+            if ((string) ($k['slug'] ?? '') === $slug) {
+                $this->kurumSayfasi($k, $all);
+                return;
+            }
+        }
+        $db = Database::instance();
+        try {
+            $id = $db->value('SELECT kurum_id FROM kurum_slug_gecmisi WHERE slug = ?', [$slug]);
+            $id = $id !== null && $id !== false ? (int) $id : (int) ($db->value('SELECT id FROM kurumlar WHERE slug = ?', [$slug]) ?: 0);
+        } catch (\Throwable) {
+            $id = 0;
+        }
+        if ($id > 0) {
+            foreach ($all as $k) {
+                if ((int) $k['id'] === $id) {
+                    \App\Core\Response::redirect(path(KurumRehberi::sayfaYolu($k)), 301);
+                }
+            }
+            \App\Core\Response::redirect(path('/kurum-numaralari'), 301);
+        }
+        \App\Core\App::notFound();
+    }
+
+    private function kurumSayfasi(array $k, array $all): void
+    {
+        $yol = KurumRehberi::sayfaYolu($k);
+        $santral = KurumRehberi::oneCikan($k, 2);
+        $n = count($k['numaralar']);
+        $tur = KurumRehberi::TURLER[$k['tur']] ?? '';
+        $yer = trim($k['ilce'] . ($k['ilce'] !== '' && $k['il'] !== '' ? ', ' : '') . $k['il']);
+        $servisler = [];
+        foreach ($k['numaralar'] as $x) {
+            $b = trim((string) $x['birim']);
+            if ($b !== '' && !in_array('santral', $x['servis'] ?? [], true) && !in_array('faks', $x['servis'] ?? [], true)) {
+                $servisler[mb_strtolower(preg_replace('/\s*\d+\s*/u', ' ', $b) ?? $b)] = preg_replace('/\s+\d+(\s|$)/u', '$1', $b) ?? $b;
+            }
+        }
+        $ilkBirim = $santral ? trim($santral[0]['birim']) : '';
+        unset($servisler[mb_strtolower($ilkBirim)]);
+        $servisMetni = implode(', ', array_slice(array_values($servisler), 0, 3));
+        $dahiliVar = (bool) array_filter($k['numaralar'], static fn ($x) => trim((string) $x['dahili']) !== '');
+        // Benzersiz açıklama (≤ 158): ad + ilk numara + servisler + yer; sığmayan isteğe bağlı parça atılır (yarım cümle yok)
+        $ilk = $santral ? (($ilkBirim === '' || in_array(KurumRehberi::norm($ilkBirim), ['telefon', 'birim belirtilmemiş'], true) || str_contains(preg_replace('/\D/', '', $ilkBirim) ?? '', preg_replace('/\D/', '', $santral[0]['telefon']) ?? 'x')
+            ? '' : mb_strtolower($ilkBirim) . ' ') . $santral[0]['telefon']) : 'dahili numaralar';
+        $desc = $k['ad'] . ' telefon numaraları: ' . $ilk;
+        foreach ([$servisMetni !== '' ? ', ' . $servisMetni . ($dahiliVar ? ' ve diğer servislerin dahili numaraları' : ' numaraları') : '',
+            $k['adres'] !== '' ? '; adres ve hizmet binası (' . $yer . ')' : ($yer !== '' ? ' (' . $yer . ')' : '')] as $ek) {
+            if ($ek !== '' && mb_strlen($desc . $ek) <= 157) {
+                $desc .= $ek;
+            }
+        }
+        $desc .= '.';
+        $seo = Seo::for('kurum:' . $k['slug'], [
+            'title' => $k['ad'] . ' Telefon Numaraları',
+            'description' => $desc,
+            'canonical' => $yol,
+        ]);
+        if (KurumRehberi::inceMi($k)) {
+            $seo->robots = 'noindex,follow';
+        }
+        $seo->breadcrumbs([['Ana Sayfa', '/'], ['Kurum Numaraları', '/kurum-numaralari'], [$k['ad'], $yol]]);
+        // Yapılandırılmış veri: doğrulanmamış (derleme) numara şemaya girmez
+        $resmiTel = [];
+        foreach ($k['numaralar'] as $x) {
+            if ($x['kaynak_turu'] === 'resmi' && !in_array('faks', $x['servis'] ?? [], true)) {
+                foreach (KurumRehberi::telParcala((string) $x['telefon']) as $t) {
+                    $resmiTel[] = ['@type' => 'ContactPoint', 'telephone' => $t, 'contactType' => trim((string) $x['birim']) ?: 'Genel'];
+                }
+            }
+        }
+        $org = array_filter([
+            '@context' => 'https://schema.org', '@type' => 'GovernmentOrganization', '@id' => url($yol) . '#kurum', 'name' => $k['ad'],
+            'telephone' => $resmiTel[0]['telephone'] ?? null,
+            'contactPoint' => count($resmiTel) > 1 ? array_slice($resmiTel, 0, 10) : null,
+            'email' => $k['eposta'] ?: null,
+            'url' => $k['web'] !== '' && preg_match('#^https?://#i', $k['web']) ? $k['web'] : null,
+            'address' => $k['adres'] !== '' ? array_filter(['@type' => 'PostalAddress', 'streetAddress' => $k['adres'], 'addressLocality' => $k['ilce'] ?: null,
+                'addressRegion' => $k['il'] ?: null, 'addressCountry' => 'TR']) : null,
+        ], static fn ($v) => $v !== null);
+        $seo->addSchema($org);
+        $seo->addSchema(['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $seo->title, 'url' => url($yol), 'inLanguage' => 'tr-TR',
+            'about' => ['@id' => url($yol) . '#kurum'], 'publisher' => Seo::orgRef()]
+            + (($d = KurumRehberi::sonGuncelleme($k)) ? ['dateModified' => date('Y-m-d', (int) strtotime($d))] : []));
+
+        $this->view('pages/kurum', ['seo' => $seo, 'k' => $k, 'santral' => $santral, 'yakin' => KurumRehberi::yakinKurumlar($all, $k),
+            'tur' => $tur, 'sonGuncelleme' => KurumRehberi::sonGuncelleme($k)]);
+    }
+
+    /**
+     * Ayrıntı kartlarının başlığındaki santral (kurumun SÜZÜLMEMİŞ numaralarından; "kadıköy sicil" yalnız dahili döndürse de
+     * aranacak santral görünür). @return array<int, list<array{birim:string, telefon:string}>>
+     */
+    public static function santraller(array $all, array $gorunen): array
+    {
+        $ids = array_fill_keys(array_map(static fn ($k) => (int) $k['id'], $gorunen), true);
+        $out = [];
+        foreach ($all as $k) {
+            if (isset($ids[(int) $k['id']])) {
+                $out[(int) $k['id']] = KurumRehberi::oneCikan($k, 1);
+            }
+        }
+        return $out;
+    }
+
+    /** Sonuç sayısı metni (sayfadaki canlı bölge ve ?parca=1 yanıtı aynı metni kullanır). */
+    public static function sayiMetni(array $f, int $sayKurum, int $sayNo, int $sayfa, int $toplamSayfa): string
+    {
+        return number_format($sayKurum, 0, ',', '.') . ' kurum, ' . number_format($sayNo, 0, ',', '.') . ' numara' . ($f['aktif'] ? ' bulundu.' : '.')
+            . ($toplamSayfa > 1 ? ' Sayfa ' . $sayfa . ' / ' . $toplamSayfa . '.' : '');
+    }
+
+    /**
+     * detay: arama, servis ya da tek kurum süzgeci var → ayrıntı görünümü (numaralar açık, sayfalı); yoksa dizin.
+     * ?kurum= talep formunun ?talep=…&kurum= ön doldurmasında da kullanılır: talep açıkken liste süzgeci sayılmaz.
+     * @return array{q:string,tur:string,il:string,ilce:string,servis:string,resmi:bool,kurum:int,aktif:bool,detay:bool}
+     */
+    public static function filters(Request $req): array
+    {
+        $s = static fn (string $k, int $max): string => is_string($req->query($k)) ? mb_substr(trim((string) $req->query($k)), 0, $max) : '';
+        $f = [
+            // ?q= (form) ya da site aramasının derin bağlantısı ?ara= (kişisel veri biçimi doldurulmaz)
+            'q' => \App\Core\TextMatch::adresSorgusu($req->query('q'), $req->query('ara'), 80),
+            'tur' => isset(KurumRehberi::TURLER[$s('tur', 20)]) ? $s('tur', 20) : '',
+            'ilce' => KurumRehberi::norm($s('ilce', 60)),
+            'servis' => isset(KurumRehberi::SERVISLER[$s('servis', 20)]) ? $s('servis', 20) : '',
+            'resmi' => $s('resmi', 1) === '1',
+            'il' => KurumRehberi::norm($s('il', 60)),
+            'kurum' => $req->query('talep') === null && ctype_digit($s('kurum', 9)) ? (int) $s('kurum', 9) : 0,
+        ];
+        $f['aktif'] = $f['q'] !== '' || $f['tur'] !== '' || $f['ilce'] !== '' || $f['servis'] !== '' || $f['resmi'] || $f['il'] !== '' || $f['kurum'] > 0;
+        $f['detay'] = self::detayMi($f);
+        return $f;
+    }
+
+    /** Ayrıntı görünümü mü (numaralar açık, sayfalı): arama, servis ya da tek kurum süzgeci. Eksik anahtarlar boş sayılır. */
+    public static function detayMi(array $f): bool
+    {
+        return ($f['q'] ?? '') !== '' || ($f['servis'] ?? '') !== '' || (int) ($f['kurum'] ?? 0) > 0;
+    }
+
+    /** Kurum düzeyi süzgeçleri: tür, il, ilçe, tek kurum. */
+    private static function kurumSuzgeci(array $all, array $f): array
+    {
+        return array_values(array_filter($all, static fn (array $k): bool => (($f['tur'] ?? '') === '' || $k['tur'] === $f['tur'])
+            && (($f['ilce'] ?? '') === '' || KurumRehberi::norm((string) $k['ilce']) === $f['ilce'])
+            && (($f['il'] ?? '') === '' || KurumRehberi::norm((string) $k['il']) === $f['il'])
+            && ((int) ($f['kurum'] ?? 0) === 0 || (int) $k['id'] === (int) $f['kurum'])));
+    }
+
+    /**
+     * Sunucu tarafı süzme: kurum türü ve ilçe kurumu, resmîlik ve servis numarayı süzer; arama KurumRehberi::ara
+     * (TextMatch: Türkçe katlama, kök/önek, eş anlamlılar, yazım hatası, telefonda bitişik rakam). Arama kurum adı/ilçe/kod
+     * ile eşleşirse kurumun (servis filtresine uyan) tüm numaraları, aksi hâlde eksik terimleri karşılayan numaraları gösterilir.
+     */
+    public static function filter(array $all, array $f): array
+    {
+        $adaylar = self::kurumSuzgeci($all, $f);
+        return KurumRehberi::ara($adaylar, (string) $f['q'], self::numaraSuzgeci($f));
+    }
+
+    /** "Bunu mu demek istediniz?" (yalnız sonuç yokken çağrılır): aynı süzgeçlerle sonuç veren düzeltilmiş sorgu ya da null. */
+    public static function oneri(array $all, array $f): ?string
+    {
+        if ($f['q'] === '') {
+            return null;
+        }
+        $adaylar = self::kurumSuzgeci($all, $f);
+        // Tür/ilçe süzgeçleri tüm kurumları eliyorsa öneri üretilmez (öneri de sonuç vermez)
+        return $adaylar ? KurumRehberi::oneri($adaylar, (string) $f['q'], self::numaraSuzgeci($f)) : null;
+    }
+
+    /** Resmîlik ve servis süzgeci (numara düzeyinde). */
+    private static function numaraSuzgeci(array $f): ?callable
+    {
+        if (empty($f['resmi']) && ($f['servis'] ?? '') === '') {
+            return null;
+        }
+        return static fn (array $n): bool => (empty($f['resmi']) || $n['kaynak_turu'] === 'resmi')
+            && (($f['servis'] ?? '') === '' || in_array($f['servis'], $n['servis'] ?? [], true));
+    }
+}

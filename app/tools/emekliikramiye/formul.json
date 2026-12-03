@@ -1,0 +1,1049 @@
+{
+ "bicim": 1,
+ "aciklama": "Memur (4/c) emekli ikramiyesi (5434 md. 89, ek md. 82; 5510 geç. md. 4). Bir yıllık tutar = (gösterge + ek gösterge + kıdem göstergesi) × aylık katsayı + taban gösterge × taban katsayı + (en yüksek devlet memuru göstergesi + ek göstergesi) × aylık katsayı × ek md. 70/b oranı. İkramiye = kuruşa yuvarlanmış yıllık tutar × ikramiyeye esas tam hizmet yılı (daha önce ikramiye alınan yıllar düşülür; AYM 2014/195 kararıyla 30 yıl sınırı yok). Katsayılar emeklilik tarihindeki yarıyıla göre Parametre tablosundan seçilir.",
+ "girdiler": [
+  {
+   "ad": "tarih",
+   "tur": "tarih",
+   "etiket": "Emeklilik (ilişik kesme) tarihi"
+  },
+  {
+   "ad": "derece",
+   "tur": "sayi",
+   "etiket": "Derece (1–15)"
+  },
+  {
+   "ad": "kademe",
+   "tur": "sayi",
+   "etiket": "Kademe (1–9)"
+  },
+  {
+   "ad": "ek_gosterge",
+   "tur": "sayi",
+   "etiket": "Ek gösterge"
+  },
+  {
+   "ad": "hizmet_yil",
+   "tur": "sayi",
+   "etiket": "İkramiyeye esas fiili hizmet: tam yıl"
+  },
+  {
+   "ad": "hizmet_ay",
+   "tur": "sayi",
+   "etiket": "Tam yıldan artan ay (ikramiyeye girmez)"
+  },
+  {
+   "ad": "onceki_yil",
+   "tur": "sayi",
+   "etiket": "Daha önce ikramiyesi ödenmiş yıl"
+  },
+  {
+   "ad": "kidem_yil_var",
+   "tur": "sayi",
+   "etiket": "Kıdem aylığı yılı ayrıca girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: alan boşsa 0 (kıdem yılı = hizmet yılı)."
+  },
+  {
+   "ad": "kidem_yil",
+   "tur": "sayi",
+   "etiket": "Kıdem aylığına esas hizmet yılı"
+  }
+ ],
+ "tablolar": {
+  "gosterge": [
+   [
+    1,
+    1320,
+    1380,
+    1440,
+    1500,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    2,
+    1155,
+    1210,
+    1265,
+    1320,
+    1380,
+    1440,
+    null,
+    null,
+    null
+   ],
+   [
+    3,
+    1020,
+    1065,
+    1110,
+    1155,
+    1210,
+    1265,
+    1320,
+    1380,
+    null
+   ],
+   [
+    4,
+    915,
+    950,
+    985,
+    1020,
+    1065,
+    1110,
+    1155,
+    1210,
+    1265
+   ],
+   [
+    5,
+    835,
+    865,
+    895,
+    915,
+    950,
+    985,
+    1020,
+    1065,
+    1110
+   ],
+   [
+    6,
+    760,
+    785,
+    810,
+    835,
+    865,
+    895,
+    915,
+    950,
+    985
+   ],
+   [
+    7,
+    705,
+    720,
+    740,
+    760,
+    785,
+    810,
+    835,
+    865,
+    895
+   ],
+   [
+    8,
+    660,
+    675,
+    690,
+    705,
+    720,
+    740,
+    760,
+    785,
+    810
+   ],
+   [
+    9,
+    620,
+    630,
+    645,
+    660,
+    675,
+    690,
+    705,
+    720,
+    740
+   ],
+   [
+    10,
+    590,
+    600,
+    610,
+    620,
+    630,
+    645,
+    660,
+    675,
+    690
+   ],
+   [
+    11,
+    560,
+    570,
+    580,
+    590,
+    600,
+    610,
+    620,
+    630,
+    645
+   ],
+   [
+    12,
+    545,
+    550,
+    555,
+    560,
+    570,
+    580,
+    590,
+    600,
+    610
+   ],
+   [
+    13,
+    530,
+    535,
+    540,
+    545,
+    550,
+    555,
+    560,
+    570,
+    580
+   ],
+   [
+    14,
+    515,
+    520,
+    525,
+    530,
+    535,
+    540,
+    545,
+    550,
+    555
+   ],
+   [
+    15,
+    500,
+    505,
+    510,
+    515,
+    520,
+    525,
+    530,
+    535,
+    540
+   ]
+  ]
+ },
+ "dogrulamalar": [
+  {
+   "kosul": "derece >= 1 ve derece <= 15 ve aşağı(derece) = derece",
+   "mesaj": "Dereceyi seçin (1–15).",
+   "alan": "derece"
+  },
+  {
+   "kosul": "kademe >= 1 ve kademe <= 9 ve aşağı(kademe) = kademe",
+   "mesaj": "Kademeyi seçin (1–9).",
+   "alan": "kademe"
+  },
+  {
+   "kosul": "değil boş_mu(hücre(tablo.gosterge; derece; kademe + 1))",
+   "mesaj": "Seçilen derecede bu kademe yok (657 sayılı Kanun md. 43, I sayılı cetvel).",
+   "alan": "kademe"
+  },
+  {
+   "kosul": "ek_gosterge >= 0 ve ek_gosterge <= 10000",
+   "mesaj": "Ek göstergeyi 0 ile 10.000 arasında girin (ek göstergesiz kadroda 0).",
+   "alan": "ek"
+  },
+  {
+   "kosul": "hizmet_yil >= 0 ve hizmet_yil <= 50 ve aşağı(hizmet_yil) = hizmet_yil",
+   "mesaj": "Hizmet süresinin tam yılını 0 ile 50 arasında tam sayı olarak girin.",
+   "alan": "yil"
+  },
+  {
+   "kosul": "hizmet_ay >= 0 ve hizmet_ay <= 11 ve aşağı(hizmet_ay) = hizmet_ay",
+   "mesaj": "Artan ayı 0 ile 11 arasında tam sayı olarak girin.",
+   "alan": "ay"
+  },
+  {
+   "kosul": "onceki_yil >= 0 ve onceki_yil <= hizmet_yil ve aşağı(onceki_yil) = onceki_yil",
+   "mesaj": "Daha önce ikramiye alınan yıl 0 ile hizmet yılı arasında tam sayı olmalıdır.",
+   "alan": "onceki"
+  },
+  {
+   "kosul": "kidem_yil_var = 0 veya (kidem_yil >= 0 ve kidem_yil <= 60 ve aşağı(kidem_yil) = kidem_yil)",
+   "mesaj": "Kıdem aylığına esas yılı 0 ile 60 arasında tam sayı olarak girin.",
+   "alan": "kidem"
+  },
+  {
+   "kosul": "gün_farkı(hücre(param.emekliikramiye_katsayilar; 1; 1); tarih) >= 0",
+   "mesaj": "Emeklilik tarihi kayıtlı ilk katsayı döneminden önce; bu tarih için katsayı kaydı yok.",
+   "alan": "tarih"
+  },
+  {
+   "kosul": "gün_farkı(tarih; ay_ekle(hücre(param.emekliikramiye_katsayilar; satır_sayısı(param.emekliikramiye_katsayilar); 1); 6)) > 0",
+   "mesaj": "Bu tarih için memur maaş katsayıları henüz yayımlanmadı; kayıtlı son katsayı dönemi sona eriyor.",
+   "alan": "tarih"
+  },
+  {
+   "kosul": "hizmet_yil - onceki_yil >= 1",
+   "mesaj": "Emekli ikramiyesi her tam fiili hizmet yılı için ödenir; 1 yıldan az hizmet için ikramiye hesaplanmaz.",
+   "alan": "yil"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "aylik_katsayi",
+   "formul": "tablo_tarih(tarih; param.emekliikramiye_katsayilar; 2)",
+   "aciklama": "Emeklilik tarihindeki memur aylık katsayısı (HMB mali ve sosyal haklar genelgesi)"
+  },
+  {
+   "ad": "taban_katsayi",
+   "formul": "tablo_tarih(tarih; param.emekliikramiye_katsayilar; 3)",
+   "aciklama": "Emeklilik tarihindeki taban aylık katsayısı"
+  },
+  {
+   "ad": "gosterge",
+   "formul": "hücre(tablo.gosterge; derece; kademe + 1)",
+   "aciklama": "Derece ve kademenin aylık göstergesi (657 md. 43, I sayılı cetvel)"
+  },
+  {
+   "ad": "kidem_yili",
+   "formul": "eğer(kidem_yil_var = 1; kidem_yil; hizmet_yil)",
+   "aciklama": "Kıdem aylığına esas yıl (girilmediyse hizmet yılı)"
+  },
+  {
+   "ad": "kidem_gostergesi",
+   "formul": "min(kidem_yili; param.emekliikramiye_kidem_azami_yil) * param.emekliikramiye_kidem_gosterge",
+   "aciklama": "Kıdem aylığı göstergesi: yıl başına 20, en çok 25 yıl (500)"
+  },
+  {
+   "ad": "ek70_orani",
+   "formul": "tablo_bul_alt(ek_gosterge; param.emekliikramiye_ek70_oranlari; 2)",
+   "aciklama": "5434 ek md. 70/b: memurun ek göstergesine göre oran (%; eşik tablosu, ≥ araması)"
+  },
+  {
+   "ad": "unsur_gosterge",
+   "formul": "gosterge * aylik_katsayi",
+   "aciklama": "1. Aylık gösterge × aylık katsayı"
+  },
+  {
+   "ad": "unsur_ek_gosterge",
+   "formul": "ek_gosterge * aylik_katsayi",
+   "aciklama": "2. Ek gösterge × aylık katsayı"
+  },
+  {
+   "ad": "unsur_kidem",
+   "formul": "kidem_gostergesi * aylik_katsayi",
+   "aciklama": "3. Kıdem aylığı göstergesi × aylık katsayı"
+  },
+  {
+   "ad": "unsur_taban",
+   "formul": "param.emekliikramiye_taban_gosterge * taban_katsayi",
+   "aciklama": "4. Taban aylık göstergesi × taban aylık katsayısı"
+  },
+  {
+   "ad": "unsur_ek70",
+   "formul": "(param.emekliikramiye_eym_gosterge + param.emekliikramiye_eym_ek_gosterge) * aylik_katsayi * ek70_orani / 100",
+   "aciklama": "5. En yüksek devlet memuru aylığı (gösterge + ek gösterge) × aylık katsayı × ek md. 70/b oranı"
+  },
+  {
+   "ad": "yillik_ham",
+   "formul": "unsur_gosterge + unsur_ek_gosterge + unsur_kidem + unsur_taban + unsur_ek70",
+   "aciklama": "Bir yıllık ikramiye tutarı (yuvarlanmamış)"
+  },
+  {
+   "ad": "yillik_tutar",
+   "formul": "kuruş(yillik_ham)",
+   "aciklama": "Bir yıllık tutar, kuruşa yuvarlanmış (ÇSGB tavan hesabındaki gibi)"
+  },
+  {
+   "ad": "ikramiye_yili",
+   "formul": "hizmet_yil - onceki_yil",
+   "aciklama": "İkramiyeye esas tam yıl (küsurat ay ve gün girmez; 30 yıl sınırı yok)"
+  },
+  {
+   "ad": "ikramiye",
+   "formul": "kuruş(yillik_tutar * ikramiye_yili)",
+   "aciklama": "Brüt emekli ikramiyesi"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "donemBaslangic",
+   "formul": "tablo_tarih(tarih; param.emekliikramiye_katsayilar; 1)",
+   "etiket": "Uygulanan katsayı döneminin başlangıcı"
+  },
+  {
+   "ad": "aylikKatsayi",
+   "formul": "aylik_katsayi",
+   "etiket": "Aylık katsayı"
+  },
+  {
+   "ad": "tabanKatsayi",
+   "formul": "taban_katsayi",
+   "etiket": "Taban aylık katsayısı"
+  },
+  {
+   "ad": "gosterge",
+   "formul": "gosterge",
+   "etiket": "Aylık gösterge"
+  },
+  {
+   "ad": "kidemGosterge",
+   "formul": "kidem_gostergesi",
+   "etiket": "Kıdem aylığı göstergesi"
+  },
+  {
+   "ad": "ek70Orani",
+   "formul": "ek70_orani",
+   "etiket": "Ek md. 70/b oranı (%)"
+  },
+  {
+   "ad": "unsurGosterge",
+   "formul": "unsur_gosterge",
+   "etiket": "Gösterge tutarı"
+  },
+  {
+   "ad": "unsurEk",
+   "formul": "unsur_ek_gosterge",
+   "etiket": "Ek gösterge tutarı"
+  },
+  {
+   "ad": "unsurKidem",
+   "formul": "unsur_kidem",
+   "etiket": "Kıdem aylığı tutarı"
+  },
+  {
+   "ad": "unsurTaban",
+   "formul": "unsur_taban",
+   "etiket": "Taban aylığı tutarı"
+  },
+  {
+   "ad": "unsurEk70",
+   "formul": "unsur_ek70",
+   "etiket": "Ek md. 70/b tutarı"
+  },
+  {
+   "ad": "yillikHam",
+   "formul": "yillik_ham",
+   "etiket": "Bir yıllık tutar (yuvarlanmamış)"
+  },
+  {
+   "ad": "yillik",
+   "formul": "yillik_tutar",
+   "etiket": "Bir yıllık tutar"
+  },
+  {
+   "ad": "yilSayisi",
+   "formul": "ikramiye_yili",
+   "etiket": "İkramiyeye esas yıl"
+  },
+  {
+   "ad": "ikramiye",
+   "formul": "ikramiye",
+   "etiket": "Brüt emekli ikramiyesi"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Resmî (ÇSGB): en yüksek devlet memuru, Temmuz 2026, 30 yıl = kıdem tavanı",
+   "girdi": {
+    "tarih": "2026-07-01",
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 8000,
+    "hizmet_yil": 30,
+    "hizmet_ay": 0,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "beklenen": {
+    "yillik": 73729.87,
+    "ikramiye": 2211896.1
+   }
+  },
+  {
+   "ad": "Ocak 2026 tavanı",
+   "girdi": {
+    "tarih": "2026-06-30",
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 8000,
+    "hizmet_yil": 30,
+    "hizmet_ay": 0,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "beklenen": {
+    "yillik": 64948.77,
+    "ikramiye": 1948463.1
+   }
+  },
+  {
+   "ad": "Öğretmen 1/4, ek 3600, 30 yıl, Temmuz 2026",
+   "girdi": {
+    "tarih": "2026-09-15",
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yil": 30,
+    "hizmet_ay": 0,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "beklenen": {
+    "ek70Orani": 145,
+    "yillik": 56320.46,
+    "ikramiye": 1689613.8
+   }
+  },
+  {
+   "ad": "3/5, ek göstergesiz, 22 yıl, Ocak 2026",
+   "girdi": {
+    "tarih": "2026-03-01",
+    "derece": 3,
+    "kademe": 5,
+    "ek_gosterge": 0,
+    "hizmet_yil": 22,
+    "hizmet_ay": 0,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "beklenen": {
+    "gosterge": 1210,
+    "kidemGosterge": 440,
+    "yillik": 32264.41,
+    "ikramiye": 709817.02
+   }
+  },
+  {
+   "ad": "1/1, ek 2200, 24 yıl 8 ay (küsurat girmez, 7417 eşikleri)",
+   "girdi": {
+    "tarih": "2026-08-01",
+    "derece": 1,
+    "kademe": 1,
+    "ek_gosterge": 2200,
+    "hizmet_yil": 24,
+    "hizmet_ay": 8,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "beklenen": {
+    "ek70Orani": 55,
+    "yilSayisi": 24,
+    "yillik": 40329.01,
+    "ikramiye": 967896.24
+   }
+  },
+  {
+   "ad": "Daha önce 10 yıl ikramiye alınmış",
+   "girdi": {
+    "tarih": "2026-08-01",
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yil": 30,
+    "hizmet_ay": 0,
+    "onceki_yil": 10,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "beklenen": {
+    "yilSayisi": 20,
+    "ikramiye": 1126409.2
+   }
+  },
+  {
+   "ad": "1 yıldan az hizmet",
+   "girdi": {
+    "tarih": "2026-08-01",
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 0,
+    "hizmet_yil": 0,
+    "hizmet_ay": 11,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "hata": "Emekli ikramiyesi her tam fiili hizmet yılı için ödenir; 1 yıldan az hizmet için ikramiye hesaplanmaz."
+  },
+  {
+   "ad": "2027 katsayısı yayımlanmadı",
+   "girdi": {
+    "tarih": "2027-01-01",
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 0,
+    "hizmet_yil": 25,
+    "hizmet_ay": 0,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "hata": "Bu tarih için memur maaş katsayıları henüz yayımlanmadı; kayıtlı son katsayı dönemi sona eriyor."
+  },
+  {
+   "ad": "Olmayan kademe",
+   "girdi": {
+    "tarih": "2026-08-01",
+    "derece": 1,
+    "kademe": 5,
+    "ek_gosterge": 0,
+    "hizmet_yil": 25,
+    "hizmet_ay": 0,
+    "onceki_yil": 0,
+    "kidem_yil_var": 0,
+    "kidem_yil": 0
+   },
+   "param": {
+    "emekliikramiye_katsayilar": [
+     [
+      "2026-01-01",
+      1.387871,
+      22.722793
+     ],
+     [
+      "2026-07-01",
+      1.575512,
+      25.794915
+     ]
+    ],
+    "emekliikramiye_ek70_oranlari": [
+     [
+      8400,
+      255
+     ],
+     [
+      7800,
+      215
+     ],
+     [
+      7000,
+      195
+     ],
+     [
+      5400,
+      165
+     ],
+     [
+      3600,
+      145
+     ],
+     [
+      2800,
+      85
+     ],
+     [
+      0,
+      55
+     ]
+    ],
+    "emekliikramiye_eym_gosterge": 1500,
+    "emekliikramiye_eym_ek_gosterge": 8000,
+    "emekliikramiye_taban_gosterge": 1000,
+    "emekliikramiye_kidem_gosterge": 20,
+    "emekliikramiye_kidem_azami_yil": 25
+   },
+   "hata": "Seçilen derecede bu kademe yok (657 sayılı Kanun md. 43, I sayılı cetvel)."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "bicim": 1,
+  "aciklama": "İhbar tazminatı (4857 md. 17). Bildirim süresi: 6 aydan az 2 hafta; 6 ay – 1,5 yıl 4 hafta; 1,5 – 3 yıl 6 hafta; 3 yıldan fazla 8 hafta. Sözleşmeyle süre yalnız artırılabilir. Brüt = giydirilmiş aylık ücret / 30 × hafta × 7; gelir vergisi yıl içi kümülatif matraha eklenerek ücret tarifesinden, damga vergisi brüt × binde oran. Brüt, vergi ve damga kuruşa yuvarlanır. Hizmet süresi (giriş ve çıkış günü dahil tam ay + kalan gün; ay sonu kırpmalı takvim ayı sayımı) aracın kodunda bulunup girdi olarak verilir.",
+  "girdiler": [
+    {"ad": "giris", "tur": "tarih", "etiket": "İşe giriş tarihi"},
+    {"ad": "cikis", "tur": "tarih", "etiket": "İşten çıkış tarihi"},
+    {"ad": "hizmet_ay", "tur": "sayi", "etiket": "Hizmet süresi: tam ay sayısı", "kaynak": "kod", "aciklama": "Kodda hesaplanır: giriş–çıkış tarihleri arasındaki tam takvim ayı (formülden değiştirilemez)."},
+    {"ad": "kalan_gun", "tur": "sayi", "etiket": "Hizmet süresi: tam aylardan artan gün", "kaynak": "kod", "aciklama": "Kodda hesaplanır: tam aylardan artan gün."},
+    {"ad": "brut_ucret", "tur": "sayi", "etiket": "Aylık brüt ücret (TL)"},
+    {"ad": "ekler", "tur": "sayi", "etiket": "Düzenli ek ödemeler (TL)"},
+    {"ad": "kumulatif_matrah", "tur": "sayi", "etiket": "Yıl içi kümülatif GV matrahı (TL)"},
+    {"ad": "hafta_elle_var", "tur": "sayi", "etiket": "Sözleşmedeki bildirim süresi girildi mi (1 = evet)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."},
+    {"ad": "hafta_elle", "tur": "sayi", "etiket": "Sözleşmedeki bildirim süresi (hafta)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "brut_ucret > 0 ve brut_ucret <= 1000000000", "mesaj": "Aylık brüt ücreti girin (0'dan büyük olmalı).", "alan": "brut"},
+    {"kosul": "ekler >= 0 ve ekler <= 1000000000", "mesaj": "Düzenli ek ödemeler 0 veya pozitif olmalıdır.", "alan": "ekler"},
+    {"kosul": "kumulatif_matrah >= 0 ve kumulatif_matrah <= 100000000000", "mesaj": "Kümülatif gelir vergisi matrahı 0 veya pozitif olmalıdır.", "alan": "kum"},
+    {"kosul": "hafta_elle_var = 0 veya (hafta_elle >= 1 ve hafta_elle <= 52)", "mesaj": "Bildirim süresi 1 ile 52 hafta arasında olmalıdır.", "alan": "hafta"},
+    {"kosul": "gün_farkı(giris; cikis) >= 0", "mesaj": "Çıkış tarihi giriş tarihinden önce olamaz.", "alan": "giris,cikis"}
+  ],
+  "adimlar": [
+    {"ad": "yasal_hafta", "formul": "eğer(hizmet_ay < 6; 2; eğer(hizmet_ay < 18; 4; eğer(hizmet_ay < 36 veya (hizmet_ay = 36 ve kalan_gun = 0); 6; 8)))", "aciklama": "4857/17 yasal bildirim süresi (hafta): 6 aydan az 2, 1,5 yıla kadar 4, tam 3 yıla kadar 6, fazlası 8"},
+    {"ad": "hafta", "formul": "eğer(hafta_elle_var = 1; max(yasal_hafta; hafta_elle); yasal_hafta)", "aciklama": "Uygulanan süre: sözleşmedeki süre yasal süreden uzunsa o (md. 17/son)"},
+    {"ad": "giydirilmis_ucret", "formul": "brut_ucret + ekler", "aciklama": "Giydirilmiş aylık brüt ücret"},
+    {"ad": "bildirim_gunu", "formul": "hafta * 7", "aciklama": "Bildirim süresi (gün)"},
+    {"ad": "brut_tazminat", "formul": "kuruş(giydirilmis_ucret / 30 * bildirim_gunu)", "aciklama": "Brüt ihbar tazminatı"},
+    {"ad": "gelir_vergisi", "formul": "kuruş(dilim(kumulatif_matrah + max(0; brut_tazminat); param.gv_tarife_ucret) - dilim(kumulatif_matrah; param.gv_tarife_ucret))", "aciklama": "Gelir vergisi: kümülatif matraha eklenerek ücret tarifesinden (tarife(K + brüt) − tarife(K))"},
+    {"ad": "damga_vergisi", "formul": "kuruş(brut_tazminat * param.damga_ucret_binde / 1000)", "aciklama": "Damga vergisi (ücretlerde binde oran)"}
+  ],
+  "ciktilar": [
+    {"ad": "hafta", "etiket": "Uygulanan bildirim süresi (hafta)"},
+    {"ad": "yasalHafta", "formul": "yasal_hafta", "etiket": "Yasal bildirim süresi (hafta)"},
+    {"ad": "gun", "formul": "bildirim_gunu", "etiket": "Bildirim süresi (gün)"},
+    {"ad": "giydirilmis", "formul": "kuruş(giydirilmis_ucret)", "etiket": "Giydirilmiş aylık brüt ücret"},
+    {"ad": "gunluk", "formul": "kuruş(giydirilmis_ucret / 30)", "etiket": "Günlük giydirilmiş ücret"},
+    {"ad": "brut", "formul": "brut_tazminat", "etiket": "Brüt ihbar tazminatı"},
+    {"ad": "gv", "formul": "gelir_vergisi", "etiket": "Gelir vergisi"},
+    {"ad": "damga", "formul": "damga_vergisi", "etiket": "Damga vergisi"},
+    {"ad": "net", "formul": "kuruş(brut_tazminat - gelir_vergisi - damga_vergisi)", "etiket": "Net ihbar tazminatı"},
+    {"ad": "kumulatifSonra", "formul": "kuruş(kumulatif_matrah + brut_tazminat)", "etiket": "Ödeme sonrası kümülatif matrah"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği: 01.02.2024 → 31.10.2026 (2 yıl 9 ay), 40.000 + 2.000 TL, kümülatif 340.000", "girdi": {"giris": "2024-02-01", "cikis": "2026-10-31", "hizmet_ay": 33, "kalan_gun": 0, "brut_ucret": 40000, "ekler": 2000, "kumulatif_matrah": 340000, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"hafta": 6, "gun": 42, "gunluk": 1400, "brut": 58800, "gv": 11760, "damga": 446.29, "net": 46593.71}},
+    {"ad": "Sözleşmeyle 10 hafta", "girdi": {"giris": "2024-02-01", "cikis": "2026-10-31", "hizmet_ay": 33, "kalan_gun": 0, "brut_ucret": 40000, "ekler": 2000, "kumulatif_matrah": 0, "hafta_elle_var": 1, "hafta_elle": 10}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"hafta": 10, "yasalHafta": 6, "gun": 70}},
+    {"ad": "Sözleşmedeki kısa süre dikkate alınmaz", "girdi": {"giris": "2024-02-01", "cikis": "2026-10-31", "hizmet_ay": 33, "kalan_gun": 0, "brut_ucret": 40000, "ekler": 2000, "kumulatif_matrah": 0, "hafta_elle_var": 1, "hafta_elle": 2}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"hafta": 6}},
+    {"ad": "Dilim geçişi: kümülatif 380.000", "girdi": {"giris": "2024-02-01", "cikis": "2026-10-31", "hizmet_ay": 33, "kalan_gun": 0, "brut_ucret": 40000, "ekler": 2000, "kumulatif_matrah": 380000, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"gv": 14476}},
+    {"ad": "Kümülatif yoksa ilk dilim", "girdi": {"giris": "2024-02-01", "cikis": "2026-10-31", "hizmet_ay": 33, "kalan_gun": 0, "brut_ucret": 40000, "ekler": 2000, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"gv": 8820}},
+    {"ad": "Sınır: 5 ay 29 gün → 2 hafta", "girdi": {"giris": "2026-01-01", "cikis": "2026-06-29", "hizmet_ay": 5, "kalan_gun": 29, "brut_ucret": 30000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"yasalHafta": 2}},
+    {"ad": "Sınır: tam 6 ay → 4 hafta", "girdi": {"giris": "2026-01-01", "cikis": "2026-06-30", "hizmet_ay": 6, "kalan_gun": 0, "brut_ucret": 30000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"yasalHafta": 4}},
+    {"ad": "Sınır: tam 1,5 yıl → 6 hafta", "girdi": {"giris": "2025-01-01", "cikis": "2026-06-30", "hizmet_ay": 18, "kalan_gun": 0, "brut_ucret": 30000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"yasalHafta": 6}},
+    {"ad": "Sınır: tam 3 yıl → 6 hafta", "girdi": {"giris": "2023-01-01", "cikis": "2025-12-31", "hizmet_ay": 36, "kalan_gun": 0, "brut_ucret": 30000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"yasalHafta": 6}},
+    {"ad": "Sınır: 3 yıl 1 gün → 8 hafta", "girdi": {"giris": "2023-01-01", "cikis": "2026-01-01", "hizmet_ay": 36, "kalan_gun": 1, "brut_ucret": 30000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "param": {"gv_tarife_ucret": [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]], "damga_ucret_binde": 7.59}, "beklenen": {"yasalHafta": 8}},
+    {"ad": "Tarih sırası", "girdi": {"giris": "2026-02-01", "cikis": "2026-01-01", "hizmet_ay": 0, "kalan_gun": 0, "brut_ucret": 40000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "hata": "Çıkış tarihi giriş tarihinden önce olamaz."},
+    {"ad": "Ücret 0", "girdi": {"giris": "2025-01-01", "cikis": "2026-01-01", "hizmet_ay": 12, "kalan_gun": 1, "brut_ucret": 0, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "hata": "Aylık brüt ücreti girin (0'dan büyük olmalı)."},
+    {"ad": "Hafta 53", "girdi": {"giris": "2025-01-01", "cikis": "2026-01-01", "hizmet_ay": 12, "kalan_gun": 1, "brut_ucret": 1000, "ekler": 0, "kumulatif_matrah": 0, "hafta_elle_var": 1, "hafta_elle": 53}, "hata": "Bildirim süresi 1 ile 52 hafta arasında olmalıdır."},
+    {"ad": "Negatif ek ödeme", "girdi": {"giris": "2025-01-01", "cikis": "2026-01-01", "hizmet_ay": 12, "kalan_gun": 1, "brut_ucret": 1000, "ekler": -1, "kumulatif_matrah": 0, "hafta_elle_var": 0, "hafta_elle": 0}, "hata": "Düzenli ek ödemeler 0 veya pozitif olmalıdır."},
+    {"ad": "Kümülatif 100 milyar üstü", "girdi": {"giris": "2025-01-01", "cikis": "2026-01-01", "hizmet_ay": 12, "kalan_gun": 1, "brut_ucret": 1000, "ekler": 0, "kumulatif_matrah": 100000000001, "hafta_elle_var": 0, "hafta_elle": 0}, "hata": "Kümülatif gelir vergisi matrahı 0 veya pozitif olmalıdır."}
+  ]
+}

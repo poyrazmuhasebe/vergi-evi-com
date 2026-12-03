@@ -1,0 +1,657 @@
+{
+  "bicim": 1,
+  "aciklama": "Borçlanma tutarı (5510 md. 41; yurt dışı 3201 s.K. md. 4) = borçlanılan gün × günlük kazanç × prim oranı / 100. Gün sınırları: doğumda doğum başına 720 gün ve en çok 3 doğum; askerlik 2.190; avukatlık stajı 360; doktora / tıpta uzmanlık 2.520; yurt dışı, kısmi süreli ve diğer md. 41 türleri 18.000 (teknik sınır). Prim oranını türe göre aracın kodu Yıllık Parametreler'den seçip girdi verir (kullanıcı elle de girebilir). Ödeme süresi yurt dışında 3 ay, diğerlerinde 1 ay (param). Günlük kazanç alt/üst sınırı koddan girdi; sınır dışı uyarı metni kodda, formül yalnız 'kazancAralikDisi' işaretini verir.",
+  "girdiler": [
+    {
+      "ad": "tur",
+      "tur": "secim",
+      "etiket": "Borçlanma türü",
+      "secenekler": [
+        "dogum",
+        "askerlik",
+        "yurtdisi",
+        "doktora",
+        "avukatlik",
+        "kismi",
+        "diger"
+      ]
+    },
+    {
+      "ad": "dogum_sayisi",
+      "tur": "sayi",
+      "etiket": "Doğum sayısı"
+    },
+    {
+      "ad": "gun",
+      "tur": "sayi",
+      "etiket": "Gün (doğum başına ya da borçlanılan süre)"
+    },
+    {
+      "ad": "gunluk_kazanc",
+      "tur": "sayi",
+      "etiket": "Seçilen günlük kazanç (TL)"
+    },
+    {
+      "ad": "prim_orani",
+      "tur": "sayi",
+      "etiket": "Prim oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Türe göre Yıllık Parametreler / Parametre dönemlerinden (doğum borclanma_prim_orani, yurt dışı borclanma_prim_orani_yurtdisi, kısmi süreli + GSS borclanma_prim_orani_kismi_gss, diğerleri borclanma_prim_orani_askerlik); aracın kodu okuyup verir, kullanıcı elle de girebilir."
+    },
+    {
+      "ad": "kazanc_alt_siniri",
+      "tur": "sayi",
+      "etiket": "Günlük kazanç alt sınırı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "kazanc_ust_siniri",
+      "tur": "sayi",
+      "etiket": "Günlük kazanç üst sınırı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "tur = \"dogum\" veya tur = \"askerlik\" veya tur = \"yurtdisi\" veya tur = \"doktora\" veya tur = \"avukatlik\" veya tur = \"kismi\" veya tur = \"diger\"",
+      "mesaj": "Borçlanma türünü listeden seçin."
+    },
+    {
+      "kosul": "tur <> \"dogum\" veya (dogum_sayisi >= 1 ve dogum_sayisi <= 3)",
+      "mesaj": "Doğum sayısı 1 ile 3 arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"dogum\" veya (gun >= 1 ve gun <= 720)",
+      "mesaj": "Her doğum için borçlanılacak gün 1 ile 720 arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"askerlik\" veya (gun >= 1 ve gun <= 2190)",
+      "mesaj": "Askerlik süresi 1 ile 2.190 gün arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"yurtdisi\" veya (gun >= 1 ve gun <= 18000)",
+      "mesaj": "Yurt dışı borçlanmasında gün 1 ile 18.000 arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"doktora\" veya (gun >= 1 ve gun <= 2520)",
+      "mesaj": "Doktora / tıpta uzmanlık borçlanmasında gün 1 ile 2.520 arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"avukatlik\" veya (gun >= 1 ve gun <= 360)",
+      "mesaj": "Avukatlık stajı borçlanmasında gün 1 ile 360 arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"kismi\" veya (gun >= 1 ve gun <= 18000)",
+      "mesaj": "Kısmi süreli çalışma borçlanmasında gün 1 ile 18.000 arasında olmalıdır."
+    },
+    {
+      "kosul": "tur <> \"diger\" veya (gun >= 1 ve gun <= 18000)",
+      "mesaj": "Borçlanılacak gün 1 ile 18.000 arasında olmalıdır."
+    },
+    {
+      "kosul": "prim_orani > 0 ve prim_orani <= 100",
+      "mesaj": "Prim oranı 0 ile 100 arasında olmalıdır."
+    },
+    {
+      "kosul": "kazanc_alt_siniri > 0 ve kazanc_ust_siniri >= kazanc_alt_siniri",
+      "mesaj": "Günlük kazanç alt ve üst sınırı geçersiz."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "toplam_gun",
+      "formul": "eğer(tur = \"dogum\"; dogum_sayisi * gun; gun)",
+      "aciklama": "Borçlanılan toplam gün (doğumda doğum sayısı × gün)"
+    },
+    {
+      "ad": "odeme_suresi_ay",
+      "formul": "eğer(tur = \"yurtdisi\"; aşağı(param.borclanma_odeme_suresi_yurtdisi_ay); aşağı(param.borclanma_odeme_suresi_ay))",
+      "aciklama": "Borcun tebliğden itibaren ödeme süresi (ay): yurt dışı 3201 md. 4 (3 ay), diğerleri 5510 md. 41 (1 ay)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "toplamGun",
+      "formul": "toplam_gun",
+      "etiket": "Toplam gün"
+    },
+    {
+      "ad": "gunlukKazanc",
+      "formul": "kuruş(gunluk_kazanc)",
+      "etiket": "Günlük kazanç"
+    },
+    {
+      "ad": "gunlukPrim",
+      "formul": "kuruş(gunluk_kazanc * prim_orani / 100)",
+      "etiket": "Günlük prim"
+    },
+    {
+      "ad": "toplam",
+      "formul": "kuruş(toplam_gun * gunluk_kazanc * prim_orani / 100)",
+      "etiket": "Borçlanma tutarı"
+    },
+    {
+      "ad": "asgariToplam",
+      "formul": "kuruş(toplam_gun * kazanc_alt_siniri * prim_orani / 100)",
+      "etiket": "Alt sınırla borçlanma tutarı"
+    },
+    {
+      "ad": "azamiToplam",
+      "formul": "kuruş(toplam_gun * kazanc_ust_siniri * prim_orani / 100)",
+      "etiket": "Üst sınırla borçlanma tutarı"
+    },
+    {
+      "ad": "aylikPrim",
+      "formul": "kuruş(30 * gunluk_kazanc * prim_orani / 100)",
+      "etiket": "Aylık (30 gün) prim"
+    },
+    {
+      "ad": "yil",
+      "formul": "kuruş(toplam_gun / 360)",
+      "etiket": "Yıl karşılığı (360 gün = 1 yıl)"
+    },
+    {
+      "ad": "kazancAralikDisi",
+      "formul": "eğer(gunluk_kazanc < kazanc_alt_siniri - 0,005 veya gunluk_kazanc > kazanc_ust_siniri + 0,005; 1; 0)",
+      "etiket": "Günlük kazanç sınırların dışında mı (1 = evet; araç uyarı verir)"
+    },
+    {
+      "ad": "odemeSuresiAy",
+      "formul": "odeme_suresi_ay",
+      "etiket": "Ödeme süresi (ay, tebliğden itibaren)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 1 doğum × 720 gün, alt sınır, %32",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 1,
+        "gun": 720,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "toplamGun": 720,
+        "gunlukKazanc": 1101,
+        "gunlukPrim": 352.32,
+        "toplam": 253670.4,
+        "aylikPrim": 10569.6,
+        "kazancAralikDisi": 0
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "2 doğum",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 2,
+        "gun": 720,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "toplam": 507340.8
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Askerlik 180 gün (doğum sayısı yok sayılır)",
+      "girdi": {
+        "tur": "askerlik",
+        "dogum_sayisi": 3,
+        "gun": 180,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "toplam": 63417.6
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Üst sınır kazanç",
+      "girdi": {
+        "tur": "askerlik",
+        "dogum_sayisi": 1,
+        "gun": 180,
+        "gunluk_kazanc": 9909,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "toplam": 570758.4,
+        "azamiToplam": 570758.4,
+        "asgariToplam": 63417.6
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "3 doğum × 720 gün, ara kazanç",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 3,
+        "gun": 720,
+        "gunluk_kazanc": 2500,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "toplamGun": 2160,
+        "toplam": 1728000,
+        "yil": 6
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Kısmi gün",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 1,
+        "gun": 1,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "toplam": 352.32
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Askerlik %45",
+      "girdi": {
+        "tur": "askerlik",
+        "dogum_sayisi": 1,
+        "gun": 180,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 45,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "gunlukPrim": 495.45,
+        "toplam": 89181,
+        "azamiToplam": 802629
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Alt sınırın altındaki kazanç işaretlenir",
+      "girdi": {
+        "tur": "askerlik",
+        "dogum_sayisi": 1,
+        "gun": 100,
+        "gunluk_kazanc": 1000,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "beklenen": {
+        "kazancAralikDisi": 1
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "721 gün",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 1,
+        "gun": 721,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "hata": "Her doğum için borçlanılacak gün 1 ile 720 arasında olmalıdır.",
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "4 doğum",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 4,
+        "gun": 100,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "hata": "Doğum sayısı 1 ile 3 arasında olmalıdır.",
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Askerlik 2.191 gün",
+      "girdi": {
+        "tur": "askerlik",
+        "dogum_sayisi": 1,
+        "gun": 2191,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "hata": "Askerlik süresi 1 ile 2.190 gün arasında olmalıdır.",
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Prim oranı 0",
+      "girdi": {
+        "tur": "askerlik",
+        "dogum_sayisi": 1,
+        "gun": 100,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 0,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "hata": "Prim oranı 0 ile 100 arasında olmalıdır.",
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Geçersiz tür",
+      "girdi": {
+        "tur": "xyz",
+        "dogum_sayisi": 1,
+        "gun": 100,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909
+      },
+      "hata": "Borçlanma türünü listeden seçin.",
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Geçersiz sınırlar",
+      "girdi": {
+        "tur": "dogum",
+        "dogum_sayisi": 1,
+        "gun": 100,
+        "gunluk_kazanc": 1101,
+        "prim_orani": 32,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 1000
+      },
+      "hata": "Günlük kazanç alt ve üst sınırı geçersiz.",
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      }
+    },
+    {
+      "ad": "Yurt dışı 720 gün, alt sınır, %45",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "yurtdisi",
+        "gun": 720,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 356724,
+        "gunlukPrim": 495.45,
+        "azamiToplam": 3210516,
+        "odemeSuresiAy": 3
+      }
+    },
+    {
+      "ad": "Yurt dışı 720 gün, üst sınır",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 9909,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "yurtdisi",
+        "gun": 720,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 3210516
+      }
+    },
+    {
+      "ad": "Yurt dışı 1.800 gün, 2.000 TL",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 2000,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "yurtdisi",
+        "gun": 1800,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 1620000,
+        "yil": 5
+      }
+    },
+    {
+      "ad": "Doktora 1.440 gün, alt sınır",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "doktora",
+        "gun": 1440,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 713448,
+        "odemeSuresiAy": 1
+      }
+    },
+    {
+      "ad": "Avukatlık stajı 360 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "avukatlik",
+        "gun": 360,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 178362
+      }
+    },
+    {
+      "ad": "Avukatlık stajı 361 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "avukatlik",
+        "gun": 361,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "hata": "Avukatlık stajı borçlanmasında gün 1 ile 360 arasında olmalıdır."
+    },
+    {
+      "ad": "Kısmi süreli, GSS ödenmiş (%39), 100 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "kismi",
+        "gun": 100,
+        "prim_orani": 39
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 42939,
+        "gunlukPrim": 429.39
+      }
+    },
+    {
+      "ad": "Kısmi süreli, %45, 100 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "kismi",
+        "gun": 100,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "beklenen": {
+        "toplam": 49545
+      }
+    },
+    {
+      "ad": "Yurt dışı 18.001 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "yurtdisi",
+        "gun": 18001,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "hata": "Yurt dışı borçlanmasında gün 1 ile 18.000 arasında olmalıdır."
+    },
+    {
+      "ad": "Doktora 2.521 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "doktora",
+        "gun": 2521,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "hata": "Doktora / tıpta uzmanlık borçlanmasında gün 1 ile 2.520 arasında olmalıdır."
+    },
+    {
+      "ad": "Diğer md. 41, 0 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "diger",
+        "gun": 0,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "hata": "Borçlanılacak gün 1 ile 18.000 arasında olmalıdır."
+    },
+    {
+      "ad": "Kısmi süreli 18.001 gün",
+      "girdi": {
+        "dogum_sayisi": 1,
+        "gunluk_kazanc": 1101,
+        "kazanc_alt_siniri": 1101,
+        "kazanc_ust_siniri": 9909,
+        "tur": "kismi",
+        "gun": 18001,
+        "prim_orani": 45
+      },
+      "param": {
+        "borclanma_odeme_suresi_ay": 1,
+        "borclanma_odeme_suresi_yurtdisi_ay": 3
+      },
+      "hata": "Kısmi süreli çalışma borçlanmasında gün 1 ile 18.000 arasında olmalıdır."
+    }
+  ]
+}

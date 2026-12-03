@@ -1,0 +1,426 @@
+{
+  "bicim": 1,
+  "aciklama": "Tahmini emekli aylığı (5510 md. 29, 2008 sonrası hizmet, basitleştirilmiş): ABO = min(üst sınır, gün / 360 × oran); aylık = kazanç × ABO / 100; ödenecek = max(aylık, en düşük aylık). Tutarlar kuruşa yuvarlanır (Num::round2). 4/b (Bağ-Kur) kipi: 2008 sonrası hizmette formül 4/a ile aynıdır; yalnız yaşlılık aylığı genel prim günü şartı (4/b'de 9.000 gün, md. 28/2-a; param.emeklimaasi_gun_sarti_4b) karşılanmıyorsa gunSartUyari = 1 (hesap yine yapılır). 2008 öncesi 4/b hizmeti (geç. md. 2) hesaplanmaz.",
+  "girdiler": [
+    {
+      "ad": "gun",
+      "tur": "sayi",
+      "etiket": "Toplam prim günü"
+    },
+    {
+      "ad": "kazanc",
+      "tur": "sayi",
+      "etiket": "Ortalama aylık brüt kazanç (TL)"
+    },
+    {
+      "ad": "oran360",
+      "tur": "sayi",
+      "etiket": "Her 360 gün için bağlama oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "aboUst",
+      "tur": "sayi",
+      "etiket": "Bağlama oranı üst sınırı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "taban",
+      "tur": "sayi",
+      "etiket": "En düşük emekli aylığı (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "statu",
+      "tur": "secim",
+      "etiket": "Sigortalılık statüsü",
+      "secenekler": [
+        "4a",
+        "4b"
+      ]
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "gun >= 1 ve gun <= 20000",
+      "mesaj": "Prim gün sayısı 1 ile 20.000 arasında olmalıdır."
+    },
+    {
+      "kosul": "kazanc > 0 ve kazanc <= 1000000000",
+      "mesaj": "Ortalama aylık kazancı girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "oran360 > 0 ve oran360 <= 10",
+      "mesaj": "Her 360 gün için bağlama oranı 0 ile 10 arasında olmalıdır."
+    },
+    {
+      "kosul": "aboUst > 0 ve aboUst <= 100",
+      "mesaj": "Bağlama oranı üst sınırı 0 ile 100 arasında olmalıdır."
+    },
+    {
+      "kosul": "taban >= 0",
+      "mesaj": "En düşük aylık tutarı 0 veya daha büyük olmalıdır."
+    },
+    {
+      "kosul": "statu = \"4a\" veya statu = \"4b\"",
+      "mesaj": "Sigortalılık statüsünü seçin (4/a veya 4/b).",
+      "alan": "statu"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "abo_h",
+      "formul": "min(aboUst; gun / 360 * oran360)",
+      "aciklama": "Aylık bağlama oranı (yuvarlanmamış)"
+    },
+    {
+      "ad": "aylik",
+      "formul": "kuruş(kazanc * abo_h / 100)",
+      "aciklama": "Formülle hesaplanan aylık (kuruş)"
+    },
+    {
+      "ad": "taban_y",
+      "formul": "kuruş(taban)",
+      "aciklama": "En düşük aylık (kuruş)"
+    },
+    {
+      "ad": "odenecek",
+      "formul": "max(aylik; taban_y)",
+      "aciklama": "Ödenecek aylık"
+    },
+    {
+      "ad": "abo",
+      "formul": "kuruş(abo_h)",
+      "aciklama": "Aylık bağlama oranı (gösterim)"
+    },
+    {
+      "ad": "tamamlama",
+      "formul": "kuruş(odenecek - aylik)",
+      "aciklama": "En düşük aylığa tamamlama"
+    },
+    {
+      "ad": "yil",
+      "formul": "kuruş(gun / 360)",
+      "aciklama": "Prim günü (yıl karşılığı)"
+    },
+    {
+      "ad": "gun_sarti",
+      "formul": "eğer(statu = \"4b\"; aşağı(param.emeklimaasi_gun_sarti_4b); 0)",
+      "aciklama": "4/b'de yaşlılık aylığı için genel prim günü şartı (5510 md. 28/2-a; 4/a'da bu kipte denetlenmez: 0)"
+    },
+    {
+      "ad": "gun_sart_uyari",
+      "formul": "eğer(statu = \"4b\" ve gun < gun_sarti; 1; 0)",
+      "aciklama": "4/b'de prim günü şartın altında mı (1 = evet; hesap yine yapılır, araç uyarı gösterir)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "abo",
+      "etiket": "Aylık bağlama oranı (%)"
+    },
+    {
+      "ad": "aylik",
+      "etiket": "Formülle hesaplanan aylık"
+    },
+    {
+      "ad": "taban",
+      "formul": "taban_y",
+      "etiket": "En düşük aylık"
+    },
+    {
+      "ad": "odenecek",
+      "etiket": "Tahmini ödenecek aylık"
+    },
+    {
+      "ad": "tamamlama",
+      "etiket": "En düşük aylığa tamamlama"
+    },
+    {
+      "ad": "yil",
+      "etiket": "Prim günü (yıl)"
+    },
+    {
+      "ad": "gunSarti",
+      "formul": "gun_sarti",
+      "etiket": "4/b prim günü şartı (4/a'da 0)"
+    },
+    {
+      "ad": "gunSartUyari",
+      "formul": "gun_sart_uyari",
+      "etiket": "Gün şartı uyarısı (1 = 4/b'de gün şartın altında)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 7200 gün, 65.000 TL",
+      "girdi": {
+        "gun": 7200,
+        "kazanc": 65000.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "statu": "4a"
+      },
+      "beklenen": {
+        "abo": 40,
+        "aylik": 26000,
+        "tamamlama": 0,
+        "odenecek": 26000,
+        "yil": 20
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Tamamlama: 30.000 TL",
+      "girdi": {
+        "gun": 7200,
+        "kazanc": 30000.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "statu": "4a"
+      },
+      "beklenen": {
+        "aylik": 12000,
+        "tamamlama": 11552,
+        "odenecek": 23552
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Üst sınır %90 (16.200 gün)",
+      "girdi": {
+        "gun": 16200,
+        "kazanc": 50000.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 0.0,
+        "statu": "4a"
+      },
+      "beklenen": {
+        "abo": 90
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Üst sınır (20.000 gün)",
+      "girdi": {
+        "gun": 20000,
+        "kazanc": 50000.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 0.0,
+        "statu": "4a"
+      },
+      "beklenen": {
+        "aylik": 45000
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Kesirli oran, taban kapalı",
+      "girdi": {
+        "gun": 5475,
+        "kazanc": 33333.33,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 0.0,
+        "statu": "4a"
+      },
+      "beklenen": {
+        "abo": 30.42,
+        "aylik": 10138.89,
+        "odenecek": 10138.89
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "5400 gün kısmi",
+      "girdi": {
+        "gun": 5400,
+        "kazanc": 40000.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "statu": "4a"
+      },
+      "beklenen": {
+        "abo": 30
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Hata: gün 0",
+      "girdi": {
+        "gun": 0,
+        "kazanc": 30000.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 0.0,
+        "statu": "4a"
+      },
+      "hata": "Prim gün sayısı 1 ile 20.000 arasında olmalıdır.",
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Hata: kazanç 0",
+      "girdi": {
+        "gun": 7200,
+        "kazanc": 0.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 0.0,
+        "statu": "4a"
+      },
+      "hata": "Ortalama aylık kazancı girin (0'dan büyük olmalı).",
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "Hata: taban eksi",
+      "girdi": {
+        "gun": 7200,
+        "kazanc": 100.0,
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": -1.0,
+        "statu": "4a"
+      },
+      "hata": "En düşük aylık tutarı 0 veya daha büyük olmalıdır.",
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      }
+    },
+    {
+      "ad": "4/b: 9.000 gün, 40.000 TL — en düşük aylığa tamamlama",
+      "girdi": {
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "gun": 9000,
+        "kazanc": 40000.0,
+        "statu": "4b"
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      },
+      "beklenen": {
+        "abo": 50,
+        "aylik": 20000,
+        "odenecek": 23552,
+        "tamamlama": 3552,
+        "gunSarti": 9000,
+        "gunSartUyari": 0
+      }
+    },
+    {
+      "ad": "4/b: 7.200 gün, 65.000 TL — gün şartı uyarısı",
+      "girdi": {
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "gun": 7200,
+        "kazanc": 65000.0,
+        "statu": "4b"
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      },
+      "beklenen": {
+        "abo": 40,
+        "aylik": 26000,
+        "odenecek": 26000,
+        "gunSartUyari": 1
+      }
+    },
+    {
+      "ad": "4/b: 10.800 gün, 60.000 TL",
+      "girdi": {
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "gun": 10800,
+        "kazanc": 60000.0,
+        "statu": "4b"
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      },
+      "beklenen": {
+        "abo": 60,
+        "aylik": 36000,
+        "odenecek": 36000,
+        "gunSartUyari": 0
+      }
+    },
+    {
+      "ad": "4/b: 8.999 gün (sınır)",
+      "girdi": {
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "gun": 8999,
+        "kazanc": 60000.0,
+        "statu": "4b"
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      },
+      "beklenen": {
+        "gunSartUyari": 1
+      }
+    },
+    {
+      "ad": "4/a: gün şartı denetlenmez",
+      "girdi": {
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "gun": 100,
+        "kazanc": 60000.0,
+        "statu": "4a"
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      },
+      "beklenen": {
+        "gunSarti": 0,
+        "gunSartUyari": 0
+      }
+    },
+    {
+      "ad": "Hata: statü 4c",
+      "girdi": {
+        "oran360": 2.0,
+        "aboUst": 90.0,
+        "taban": 23552.0,
+        "gun": 7200,
+        "kazanc": 65000.0,
+        "statu": "4c"
+      },
+      "param": {
+        "emeklimaasi_gun_sarti_4b": 9000
+      },
+      "hata": "Sigortalılık statüsünü seçin (4/a veya 4/b)."
+    }
+  ]
+}

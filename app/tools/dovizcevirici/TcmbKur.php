@@ -1,0 +1,669 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Tools\Dovizcevirici;
+
+use App\Core\Cache;
+use App\Core\Config;
+use App\Core\Logger;
+use App\Core\RateLimit;
+use App\Core\Request;
+use App\Core\Response;
+use App\Controllers\ToolController;
+
+/**
+ * TCMB gösterge niteliğindeki döviz kurları — sunucu tarafı istemci, ayrıştırıcı ve önbellek.
+ * Kullananlar: döviz çevirici (bu modül) ve döviz değerleme aracının "TCMB kurunu doldur" kipi (app/tools/dovizdegerleme).
+ *
+ * Kaynak: https://www.tcmb.gov.tr/kurlar/YYYYAA/GGAAYYYY.xml (her iş günü ~15.30'da ilan edilen günün dosyası; hafta sonu/tatilde
+ * dosya yoktur → 404). Tarayıcı TCMB'ye istek atmaz (CSP connect-src 'self'): kurlar bu sınıfla sunucuda çekilir, istemciye
+ * aracın kendi adresinden (/araclar/{slug}/kur) JSON olarak verilir.
+ *
+ * İki tarih esası:
+ *  - 'ilan'    : D günü ilan edilen kurlar (D'nin dosyası; yoksa önceki iş günü).
+ *  - 'gecerli' : D günü geçerli olan kurlar = D'den ÖNCEKİ son iş günü ilan edilen (Resmî Gazete'de D günü yayımlanan) kurlar.
+ *                VUK 280 değerlemesinde kullanılan kurlar budur: 590 s. VUK GT'deki 31.12.2025 kurları (USD döviz alış 42,8623)
+ *                TCMB'nin 30.12.2025 dosyasıyla aynıdır (docs/arastirma/yeni-araclar/doviz-cevirici.md §3).
+ *
+ * Güvenlik: adres yalnız doğrulanmış tarihten kurulur (sabit https://www.tcmb.gov.tr, yönlendirme izlenmez, yalnız HTTPS), yanıt ≤256 KB,
+ * yalnız IPv4 (OG istemcisi App\Core\Guncelleme\Istemci ile aynı), zaman aşımı istek başına 8 sn (bağlantı 5 sn; OG istemcisiyle aynı
+ * sınırlar) ve çağrı başına toplam 12 sn (TCMB'de TLS el sıkışması ~3,1 sn: geri gün taraması turlarla, tur içi paralel); XML yalnız UTF-8 / ISO-8859-9 kodlamada
+ * kabul edilir (UTF-16 ile DOCTYPE süzgecinin atlanması önlenir), DOCTYPE/ENTITY reddedilir, LIBXML_NONET, varlık genişletme yok.
+ * Tarih: YYYY-AA-GG, takvimde geçerli, 16.04.1996 (TCMB XML arşivinin ilk günü) ile bugün arası; gelecek tarih reddedilir.
+ * 2005 öncesi kurlar eski TL'dir (TRL): 5083 s. Kanun md. 2 uyarınca 1.000.000'a bölünerek bugünkü TL'ye çevrilir.
+ * Önbellek (App\Core\Cache, storage/cache): bulunan gün kalıcı; dosyası olmayan ya da boş (kur satırı olmayan, ör. 17.08.1999) geçmiş gün
+ * 30 gün, bugün 30 dk (15.00–16.30 ilan aralığında 5 dk); ayrıca son başarılı
+ * gün ("son") — TCMB'ye ulaşılamazsa yalnız güncel tarihler için açık uyarıyla kullanılır. Asla kur uydurulmaz.
+ * Dışa giden istek sınırı: site genelinde dakikada 120 (RateLimit); önbellekte olmayan GEÇMİŞ günler için ayrıca IP başına dakikada 10 ağa çıkan sorgu
+ * (çok sorgu atan tek istemci ortak sınırı tüketip herkesi "alınamadı"ya düşüremesin; istenen tarih bugün/dün ise — 'gecerli' esasında da — muaf;
+ * aşımda 'sinir' durumu ve açık mesaj). Aynı tarihe eşzamanlı istekler dosya kilidiyle tek dış isteğe iner (bekleyen işçi kilit açılınca
+ * önbellekten okur); ağ hatası alınan gün 60 sn negatif önbellekte kalır (php-fpm işçisi her istekte 12 sn tutulmasın). Test kipinde (Config::isTest) ağa çıkılmaz: dev/tests/dovizcevirici-fikstur/.
+ */
+final class TcmbKur
+{
+    public const ADRES = 'https://www.tcmb.gov.tr/kurlar/';
+    public const HOST = 'www.tcmb.gov.tr';
+    /** TCMB XML arşivinin ilk dosyası (16.04.1996; daha öncesi 404). */
+    public const ILK_TARIH = '1996-04-16';
+    /** 5083 s. Kanun: 01.01.2005'ten önceki kurlar TRL (1.000.000 TRL = 1 YTL). */
+    public const YTL_GECIS = '2005-01-01';
+    public const TRL_BOLEN = 1000000;
+    /** İstek başına süre sınırları — App\Core\Guncelleme\Istemci ile aynı (ZAMAN_ASIMI 8, BAGLANTI_ZAMAN_ASIMI 5). */
+    public const ZAMAN_ASIMI = 8;
+    public const BAGLANTI_ASIMI = 5;
+    /**
+     * Çağrı başına (geri gün taraması dahil) toplam süre; kalan süre her isteğin zaman aşımına yansıtılır. TCMB'de TLS el sıkışması
+     * ~3,1 sn ve sunucu bağlantıyı 2 istekte bir kapatıyor: tarama turlarla (TUR_BOYUTLARI) yapılır, bayram zinciri 3 tur ≈ 9,6 sn
+     * (9 günlük zincir de 3 turda: son sığan tur kalan günlerin hepsini sorar).
+     */
+    public const TOPLAM_SURE = 12;
+    /**
+     * Sayfa çizimi sırasında (oran sayfası {{tablo:doviz-kurlari}}) en çok bekleme (sn). Güncel kurlar bakım cron'unda
+     * (app/cli/bakim.php → onceden()) önceden çekilir; sayfa normalde yalnız önbellekten okur, önbellek yoksa en çok bu kadar bekler,
+     * yetişmezse önbellekteki son kuru (uyarıyla) ya da "ulaşılamadı" notunu basar.
+     */
+    public const SAYFA_SURE = 2;
+    /**
+     * Geri gün taraması: tur başına (paralel) istenen gün sayısı — 1 (istenen gün), 2 (hafta sonu), 4 (bayram), 6 (kalan).
+     * Bir tur daha sığmayacaksa (kalan süre − en uzun tur < MIN_TUR_SURESI) o tur kalan günlerin hepsini ister: gerçek ağda
+     * (tur ~3,1 sn) 3. tur 4.–13. günleri birlikte sorar, 9 günlük dosyasız zincir (Kurban 2010) de ≈9,6 sn'de çözülür.
+     */
+    public const TUR_BOYUTLARI = [1, 2, 4, 6];
+    /** Bir turun başlaması için gereken en az kalan süre (sn; TCMB TLS el sıkışması ~3,1 sn). Yetmezse "zaman" hatası, kur uydurulmaz. */
+    public const MIN_TUR_SURESI = 4;
+    /** Ağ hatası / 5xx / bozuk yanıt alınan günün kısa süreli negatif önbelleği (sn): art arda istekler işçiyi 12 sn tutmasın. */
+    public const NEGATIF_TTL = 60;
+    /** Tarih kilidi yuva sayısı (storage/cache/tcmbkur_kilit_N.lock; aynı tarihe eşzamanlı istekler tek dış isteğe iner). */
+    public const KILIT_YUVASI = 32;
+    public const MESAJ_HATA = 'TCMB kurları şu an alınamadı. Lütfen biraz sonra yeniden deneyin; kur tahmin edilmez.';
+    public const MESAJ_ZAMAN = 'TCMB yanıtı süre sınırı içinde tamamlanamadı (uzun tatil zinciri olabilir). Taranan günler kaydedildi; '
+        . 'yeniden denediğinizde sonuç daha hızlı gelir. Kur tahmin edilmez.';
+    public const MESAJ_SINIR = 'Kısa sürede çok sayıda geçmiş tarih sorguladınız; bir dakika sonra yeniden deneyin.';
+    public const MESAJ_YOGUN = 'Şu an çok sayıda kur sorgusu var; bir dakika sonra yeniden deneyin. Kur tahmin edilmez.';
+    public const AZAMI_BOYUT = 262144;
+    /** Bayram + hafta sonu zinciri (en uzun 9 gün) için geriye bakılan takvim günü. */
+    public const GERI_GUN = 12;
+    public const BUGUN_TTL = 1800;
+    /** Bugünün dosyası 15.00–16.30 (TCMB ilan aralığı) arasında yoksa yalnız bu kadar önbellekte kalır. */
+    public const ILAN_ARALIGI_TTL = 300;
+    public const YOK_TTL = 2592000;
+    public const DIS_SINIR = 120;
+    /** Önbellekte olmayan geçmiş günler için IP başına dakikada ağa çıkan sorgu (gun() çağrısı). */
+    public const IP_DIS_SINIR = 10;
+    /** Kur türü → [XML alanı, etiket]. */
+    public const TURLER = [
+        'doviz_alis' => ['ForexBuying', 'Döviz alış'],
+        'doviz_satis' => ['ForexSelling', 'Döviz satış'],
+        'efektif_alis' => ['BanknoteBuying', 'Efektif alış'],
+        'efektif_satis' => ['BanknoteSelling', 'Efektif satış'],
+    ];
+    public const ESASLAR = ['ilan', 'gecerli'];
+
+    /** @var null|\Closure(string): array{0:int,1:string} test/sahte istemci: adres → [HTTP kodu (0 = ağ hatası), gövde] */
+    private static ?\Closure $istemci = null;
+    private static ?int $simdi = null;
+    /** Son çağrıda yapılan dış istek sayısı (test). */
+    public static int $istekSayisi = 0;
+    /** Son çağrıda ağa çıkan tur sayısı (test). */
+    public static int $turSayisi = 0;
+    /** @var null|\Closure(): float sahte saat (test) */
+    private static ?\Closure $saat = null;
+    /** @var null|\Closure(): bool sahte IP sınırı (test) */
+    private static ?\Closure $ipSiniriTest = null;
+
+    /** Sahte istemci (test); null → gerçek istemci (test kipinde fikstür klasörü). */
+    public static function istemciAyarla(?\Closure $f): void
+    {
+        self::$istemci = $f;
+    }
+
+    /** Sabit "şimdi" (test); null → gerçek saat. */
+    public static function simdiAyarla(?int $ts): void
+    {
+        self::$simdi = $ts;
+    }
+
+    public static function simdi(): int
+    {
+        return self::$simdi ?? time();
+    }
+
+    public static function bugun(): string
+    {
+        return (new \DateTimeImmutable('@' . self::simdi()))->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('Y-m-d');
+    }
+
+    /** Tarih hatası (sırayla ilk), geçerliyse null. */
+    public static function tarihHatasi(string $iso): ?string
+    {
+        if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $iso, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return 'Kur tarihini GG.AA.YYYY biçiminde seçin.';
+        }
+        if ($iso < self::ILK_TARIH) {
+            return 'TCMB kur arşivi 16.04.1996\'da başlar; daha eski bir tarih seçilemez.';
+        }
+        if ($iso > self::bugun()) {
+            return 'Gelecek tarihin kuru yoktur; bugün ya da daha eski bir tarih seçin.';
+        }
+        return null;
+    }
+
+    public static function dmy(string $iso): string
+    {
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/D', $iso) ? substr($iso, 8, 2) . '.' . substr($iso, 5, 2) . '.' . substr($iso, 0, 4) : '';
+    }
+
+    private static function gunEkle(string $iso, int $n): string
+    {
+        return (new \DateTimeImmutable($iso . ' 12:00:00', new \DateTimeZone('Europe/Istanbul')))->modify(($n >= 0 ? '+' : '') . $n . ' day')->format('Y-m-d');
+    }
+
+    /**
+     * İstenen tarihin kurları.
+     * @param 'ilan'|'gecerli' $esas
+     * durum: ok | eski (TCMB'ye ulaşılamadı, güncel tarihte önbellekteki son kur) | yok | hata (ağ/süre) | sinir (IP başına geçmiş gün
+     * sınırı; JSON 429) | yogun (site geneli dış istek sınırı ya da aynı tarihin kilidi süre içinde açılmadı; JSON 503 + Retry-After).
+     * @return array{durum: 'ok'|'eski'|'yok'|'hata'|'sinir'|'yogun', istenen: string, esas: string, tarih: ?string, bulten: string, trl: bool,
+     *   kurlar: array<string, array{birim:int, isim:string, doviz_alis:?float, doviz_satis:?float, efektif_alis:?float, efektif_satis:?float}>,
+     *   notlar: string[], mesaj: ?string}
+     * @throws \InvalidArgumentException geçersiz tarih (tarihHatasi metni)
+     */
+    public static function gun(string $iso, string $esas = 'ilan', int $toplamSure = self::TOPLAM_SURE): array
+    {
+        $toplamSure = max(1, min(self::TOPLAM_SURE, $toplamSure));
+        // Kısa bütçede (sayfa çizimi, SAYFA_SURE) "bir tur daha sığar mı" eşiği bütçenin yarısı: ilk tur her zaman denenir, istek
+        // zaman aşımı kalan süreyle sınırlıdır (getirCoklu). Tam bütçede eski kural (MIN_TUR_SURESI) aynen geçerli.
+        $minTur = $toplamSure < self::MIN_TUR_SURESI ? $toplamSure / 2 : (float) self::MIN_TUR_SURESI;
+        $h = self::tarihHatasi($iso);
+        if ($h !== null) {
+            throw new \InvalidArgumentException($h);
+        }
+        $esas = in_array($esas, self::ESASLAR, true) ? $esas : 'ilan';
+        self::$istekSayisi = 0;
+        $bos = ['istenen' => $iso, 'esas' => $esas, 'tarih' => null, 'bulten' => '', 'trl' => false, 'kurlar' => [], 'notlar' => [], 'mesaj' => null];
+        $bugun = self::bugun();
+        $bas = $esas === 'gecerli' ? self::gunEkle($iso, -1) : $iso;
+        self::$turSayisi = 0;
+        $baslangic = self::an();
+        /** @var null|'ag'|'zaman'|'sinir'|'yogun' $sorun ağa çıkılamadı / yanıt alınamadı (kur uydurulmaz) */
+        $sorun = null;
+        $dun = self::gunEkle($bugun, -1);
+        $gunler = [];
+        for ($i = 0, $d = $bas; $i <= self::GERI_GUN && $d >= self::ILK_TARIH; $i++, $d = self::gunEkle($d, -1)) {
+            $gunler[] = $d;
+        }
+        /** @var array<string, array|'yok'|'hata'> $bilinen bu çağrıda alınan sonuçlar */
+        $bilinen = [];
+        $durum = static function (string $d) use (&$bilinen): array|string|null {
+            if (isset($bilinen[$d])) {
+                return $bilinen[$d];
+            }
+            $k = str_replace('-', '', $d);
+            $c = Cache::get('tcmbkur_g_' . $k);
+            if (is_array($c) && isset($c['tarih'], $c['kurlar'])) {
+                return $c;
+            }
+            $yok = Cache::get('tcmbkur_y_' . $k); // değer: geçerlilik sonu (simdi() saatiyle; test saati de geçerli)
+            if (is_int($yok) && $yok > self::simdi()) {
+                return 'yok';
+            }
+            $hata = Cache::get('tcmbkur_h_' . $k); // kısa süreli negatif önbellek (ağ hatası / 5xx / bozuk yanıt)
+            return is_int($hata) && $hata > self::simdi() ? 'hata' : null;
+        };
+        $kilit = null;
+        $ipBakildi = false;
+        $enUzunTur = 0.0;
+        try {
+            for ($tur = 0; ; $tur++) {
+                // Sırayla yürü: ilk bulunan gün sonuçtur; bilinmeyen günler bu turda (paralel) istenir.
+                $istenecek = [];
+                $kalan = $toplamSure - (self::an() - $baslangic);
+                $boyut = self::TUR_BOYUTLARI[min($tur, count(self::TUR_BOYUTLARI) - 1)];
+                if ($enUzunTur > 0 && $kalan - $enUzunTur < $minTur) {
+                    // Bu turdan sonra bir tur daha sığmayacak (uzun bayram zinciri, ör. Kurban 2010: 9 gün dosyasız): kalan günlerin hepsi bu turda.
+                    $boyut = PHP_INT_MAX;
+                }
+                foreach ($gunler as $d) {
+                    $s = $durum($d);
+                    if (is_array($s)) {
+                        if ($istenecek === []) {
+                            return self::sonuc($s, $iso, $esas, 'ok');
+                        }
+                        break; // önceki bilinmeyen günler önce sorulur
+                    }
+                    if ($s === 'hata') {
+                        if ($istenecek === []) {
+                            $sorun = 'ag';
+                            break 2;
+                        }
+                        break;
+                    }
+                    if ($s === null) {
+                        $istenecek[] = $d;
+                        if (count($istenecek) >= $boyut) {
+                            break;
+                        }
+                    }
+                }
+                if ($istenecek === []) {
+                    break; // hepsi "yok"
+                }
+                if (!$ipBakildi) {
+                    $ipBakildi = true;
+                    if (!self::ipSiniri($iso < $dun)) {
+                        $sorun = 'sinir';
+                        break;
+                    }
+                }
+                if ($kilit === null) {
+                    // Aynı tarih için eşzamanlı istekler tek dış isteğe iner: kilidi alan sorar, bekleyen kilit açılınca önbellekten okur.
+                    $kilit = self::kilitAl($bas, $baslangic, $bekledi, $toplamSure, $minTur);
+                    if ($kilit === null) {
+                        $sorun = 'yogun';
+                        break;
+                    }
+                    if ($bekledi) {
+                        $tur = -1; // başka işçi bu günleri sordu: önbellekten yeniden değerlendir
+                        continue;
+                    }
+                    $kalan = $toplamSure - (self::an() - $baslangic);
+                }
+                if ($kalan < $minTur) {
+                    $sorun = 'zaman'; // TCMB'de bir tur ~3,1 sn: başlasa da tamamlanamaz
+                    break;
+                }
+                foreach ($istenecek as $d) {
+                    if (!RateLimit::hit('tcmb-kur-dis-istek', self::DIS_SINIR, 60)) {
+                        $sorun = 'yogun';
+                        break 2;
+                    }
+                }
+                $turBas = self::an();
+                $yanitlar = self::getirCoklu(array_map(self::adres(...), $istenecek), (int) ceil($kalan));
+                self::$turSayisi++;
+                $enUzunTur = max($enUzunTur, self::an() - $turBas);
+                foreach ($istenecek as $j => $d) {
+                    $k = str_replace('-', '', $d);
+                    [$kod, $govde] = $yanitlar[$j];
+                    if ($kod === 200 && self::bosDosya($govde, $d)) {
+                        // TCMB o gün dosya yayımlamış ama kur satırı yok (ör. 17.08.1999): kalıcı durum → "kur yok" gibi önceki iş gününe geçilir.
+                        Cache::set('tcmbkur_b_' . $k, 1, self::YOK_TTL);
+                        $kod = 404;
+                    }
+                    if ($kod === 200) {
+                        $v = self::ayristir($govde, $d);
+                        if ($v === null) {
+                            Logger::error('TCMB kur dosyası ayrıştırılamadı.', ['tarih' => $d]);
+                            $bilinen[$d] = 'hata';
+                            Cache::set('tcmbkur_h_' . $k, self::simdi() + self::NEGATIF_TTL, self::NEGATIF_TTL);
+                            continue;
+                        }
+                        Cache::set('tcmbkur_g_' . $k, $v, 0);
+                        $son = Cache::get('tcmbkur_son');
+                        if (!is_array($son) || ($son['tarih'] ?? '') <= $v['tarih']) {
+                            Cache::set('tcmbkur_son', $v, 0);
+                        }
+                        $bilinen[$d] = $v;
+                    } elseif ($kod === 404) {
+                        $ttl = $d >= $bugun ? self::bugunTtl() : self::YOK_TTL;
+                        Cache::set('tcmbkur_y_' . $k, self::simdi() + $ttl, $ttl);
+                        $bilinen[$d] = 'yok';
+                    } else {
+                        Logger::error('TCMB kur dosyası alınamadı.', ['tarih' => $d, 'http' => $kod]);
+                        $bilinen[$d] = 'hata';
+                        Cache::set('tcmbkur_h_' . $k, self::simdi() + self::NEGATIF_TTL, self::NEGATIF_TTL);
+                    }
+                }
+            }
+        } finally {
+            if (is_resource($kilit)) {
+                flock($kilit, LOCK_UN);
+                fclose($kilit);
+            }
+        }
+        if ($sorun === 'sinir') {
+            return ['durum' => 'sinir', 'mesaj' => self::MESAJ_SINIR] + $bos;
+        }
+        if ($sorun !== null) {
+            // Yalnız güncel kur istenirken (bugün / dün) önbellekteki son kur, açık uyarıyla
+            $son = Cache::get('tcmbkur_son');
+            if ($iso >= $dun && is_array($son) && isset($son['tarih'], $son['kurlar']) && $son['tarih'] <= $bas) {
+                $r = self::sonuc($son, $iso, $esas, 'eski');
+                array_unshift($r['notlar'], 'TCMB\'ye şu an ulaşılamadı. Önbellekteki son kur (' . self::dmy($son['tarih']) . ' tarihli) gösteriliyor; '
+                    . 'bu tarihten sonra yeni kur ilan edilmiş olabilir.');
+                return $r;
+            }
+            return match ($sorun) {
+                'yogun' => ['durum' => 'yogun', 'mesaj' => self::MESAJ_YOGUN] + $bos,
+                'zaman' => ['durum' => 'hata', 'mesaj' => self::MESAJ_ZAMAN] + $bos,
+                default => ['durum' => 'hata', 'mesaj' => self::MESAJ_HATA] + $bos,
+            };
+        }
+        return ['durum' => 'yok', 'mesaj' => self::dmy($iso) . ' ve önceki ' . self::GERI_GUN . ' gün için TCMB kur dosyası bulunamadı.'] + $bos;
+    }
+
+    /**
+     * Bakım cron'u: güncel kurları (bugün ilan ve bugün geçerli esasları) tam süre bütçesiyle önceden önbelleğe alır; oran sayfası
+     * çizimde TCMB'yi beklemez. @return array<string, string> esas => durum
+     */
+    public static function onceden(): array
+    {
+        $out = [];
+        foreach (self::ESASLAR as $esas) {
+            try {
+                $out[$esas] = self::gun(self::bugun(), $esas)['durum'];
+            } catch (\Throwable $e) {
+                $out[$esas] = 'hata';
+            }
+        }
+        return $out;
+    }
+
+    /** Geçen süre ölçümü için saat (sn); test sahte saati verebilir. */
+    private static function an(): float
+    {
+        return self::$saat !== null ? (float) (self::$saat)() : microtime(true);
+    }
+
+    /** Sahte saat (test; geçen süre ve tur bütçesi); null → microtime(true). */
+    public static function saatAyarla(?\Closure $f): void
+    {
+        self::$saat = $f;
+    }
+
+    /** Tarih kilidinin dosyası (sınırlı sayıda yuva: tarih özetinden; çakışan iki tarih yalnız sıraya girer). */
+    public static function kilitDosyasi(string $bas): string
+    {
+        $dir = STORAGE_PATH . (Config::isTest() ? Config::testCacheDir() : '/cache');
+        return $dir . '/tcmbkur_kilit_' . (crc32($bas) % self::KILIT_YUVASI) . '.lock';
+    }
+
+    /**
+     * Tarih kilidini alır. Başka işçi tutuyorsa kilit açılana dek (toplam süre bütçesi içinde) bekler; $bekledi = true olur.
+     * Kilit dosyası açılamazsa hizmet kesilmez (true: kilitsiz devam).
+     * @param-out bool $bekledi
+     * @return resource|true|null null → süre doldu (yoğunluk)
+     */
+    private static function kilitAl(string $bas, float $baslangic, ?bool &$bekledi, int $toplamSure = self::TOPLAM_SURE, float $minTur = self::MIN_TUR_SURESI): mixed
+    {
+        $bekledi = false;
+        $dir = dirname(self::kilitDosyasi($bas));
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        $fh = @fopen(self::kilitDosyasi($bas), 'c');
+        if ($fh === false) {
+            return true; // depolama yazılamıyor: kilitsiz devam
+        }
+        while (!flock($fh, LOCK_EX | LOCK_NB)) {
+            $bekledi = true;
+            if ($toplamSure - (self::an() - $baslangic) < $minTur) {
+                fclose($fh);
+                return null;
+            }
+            usleep(self::$saat !== null ? 1000 : 100000);
+        }
+        return $fh;
+    }
+
+    /**
+     * Bugünün dosyası için "yok" önbellek süresi: TCMB ilan aralığında (15.00–16.30, İstanbul) 5 dk, diğer saatlerde 30 dk.
+     */
+    public static function bugunTtl(): int
+    {
+        $s = (new \DateTimeImmutable('@' . self::simdi()))->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('H:i');
+        return $s >= '15:00' && $s < '16:30' ? self::ILAN_ARALIGI_TTL : self::BUGUN_TTL;
+    }
+
+    /** Sahte IP sınırı (test; CLI'da gerçek sınır uygulanmaz): null → gerçek. */
+    public static function ipSiniriAyarla(?\Closure $f): void
+    {
+        self::$ipSiniriTest = $f;
+    }
+
+    /** Geçmiş gün (istenen tarih dünden eski) dış isteğinde IP başına sınır (CLI/test dışı; IP yoksa uygulanmaz). */
+    private static function ipSiniri(bool $gecmis): bool
+    {
+        if ($gecmis && self::$ipSiniriTest !== null) {
+            return (bool) (self::$ipSiniriTest)();
+        }
+        if (!$gecmis || PHP_SAPI === 'cli' || !isset($_SERVER['REMOTE_ADDR'])) {
+            return true;
+        }
+        return RateLimit::hit('tcmb-kur-ip:' . ToolController::istemciAnahtari(Request::clientIp()), self::IP_DIS_SINIR, 60);
+    }
+
+    /**
+     * Geçerli TCMB kök öğesi ve beklenen tarih var ama hiç <Currency> satırı yok (TCMB arşivindeki boş gün dosyaları).
+     * Bozuk/beklenmeyen yanıt boş sayılmaz (o durumda ayrıştırma hatası → "alınamadı").
+     */
+    public static function bosDosya(string $xml, string $beklenen): bool
+    {
+        if ($xml === '' || strlen($xml) > self::AZAMI_BOYUT || !self::kodlamaUygun($xml) || preg_match('/<!(DOCTYPE|ENTITY)/i', $xml) || stripos($xml, '<Currency') !== false) {
+            return false;
+        }
+        $eski = libxml_use_internal_errors(true);
+        try {
+            $x = simplexml_load_string($xml, \SimpleXMLElement::class, LIBXML_NONET | LIBXML_NOCDATA);
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($eski);
+        }
+        if (!$x instanceof \SimpleXMLElement || $x->getName() !== 'Tarih_Date' || count($x->Currency) > 0) {
+            return false;
+        }
+        return trim((string) $x['Tarih']) === self::dmy($beklenen);
+    }
+
+    /**
+     * Belge UTF-8 ya da ISO-8859-9 mu? UTF-16/32 (BOM ya da NUL baytları) ve XML bildiriminde başka kodlama → red.
+     * Böylece DOCTYPE/ENTITY süzgeci baytlar üzerinde güvenle çalışır.
+     */
+    public static function kodlamaUygun(string $xml): bool
+    {
+        if (str_contains($xml, "\0") || str_starts_with($xml, "\xFE\xFF") || str_starts_with($xml, "\xFF\xFE")) {
+            return false;
+        }
+        if (preg_match('/^(?:\xEF\xBB\xBF)?\s*<\?xml\b[^>]*?\bencoding\s*=\s*["\']([^"\']*)["\']/i', $xml, $m)) {
+            return in_array(strtoupper($m[1]), ['UTF-8', 'ISO-8859-9'], true);
+        }
+        return true; // bildirimsiz → XML varsayılanı UTF-8
+    }
+
+    /** @param array{tarih:string, bulten:string, trl:bool, kurlar:array} $v */
+    private static function sonuc(array $v, string $iso, string $esas, string $durum): array
+    {
+        $notlar = [];
+        if ($esas === 'gecerli') {
+            $notlar[] = self::dmy($iso) . ' günü geçerli kurlar: TCMB\'nin ' . self::dmy($v['tarih']) . ' günü saat 15.30 civarında ilan ettiği'
+                . ' (Resmî Gazete\'de izleyen iş günü yayımlanan) kurlar.';
+        } elseif ($v['tarih'] < $iso) {
+            $notlar[] = $iso === self::bugun()
+                ? 'Bugünün kurları henüz ilan edilmedi (TCMB her iş günü saat 15.30 civarında ilan eder) ya da bugün iş günü değil; '
+                    . 'son ilan edilen ' . self::dmy($v['tarih']) . ' kurları kullanıldı.'
+                : (Cache::get('tcmbkur_b_' . str_replace('-', '', $iso)) === 1
+                    ? self::dmy($iso) . ' tarihli TCMB kur dosyası boş (o gün kur ilan edilmedi); önceki iş günü '
+                    : self::dmy($iso) . ' tarihinde TCMB kur ilan etmedi (hafta sonu ya da resmî tatil); önceki iş günü ')
+                    . self::dmy($v['tarih']) . ' kurları kullanıldı.';
+        }
+        if ($v['trl']) {
+            $notlar[] = '2005 öncesi kurlar eski Türk lirası (TRL) cinsindendir; 5083 sayılı Kanun uyarınca 1.000.000\'a bölünerek bugünkü TL\'ye çevrildi.';
+        }
+        return ['durum' => $durum, 'istenen' => $iso, 'esas' => $esas, 'tarih' => $v['tarih'], 'bulten' => $v['bulten'], 'trl' => $v['trl'],
+            'kurlar' => $v['kurlar'], 'notlar' => $notlar, 'mesaj' => null];
+    }
+
+    /** Doğrulanmış tarihten arşiv adresi (sabit sunucu). */
+    public static function adres(string $iso): string
+    {
+        return self::ADRES . substr($iso, 0, 4) . substr($iso, 5, 2) . '/' . substr($iso, 8, 2) . substr($iso, 5, 2) . substr($iso, 0, 4) . '.xml';
+    }
+
+    /**
+     * Adresleri (aynı turdaki günler) paralel alır; sıra korunur.
+     * @param string[] $urls
+     * @return list<array{0:int, 1:string}> [HTTP kodu (0 = ağ hatası/zaman aşımı/boyut aşımı/izinsiz adres), gövde]
+     */
+    private static function getirCoklu(array $urls, int $sure = self::ZAMAN_ASIMI): array
+    {
+        $out = [];
+        $gercek = [];
+        foreach (array_values($urls) as $j => $url) {
+            self::$istekSayisi++;
+            if (!preg_match('#^https://www\.tcmb\.gov\.tr/kurlar/\d{6}/\d{8}\.xml$#D', $url) || parse_url($url, PHP_URL_HOST) !== self::HOST) {
+                $out[$j] = [0, ''];
+            } elseif (self::$istemci !== null) {
+                $out[$j] = (self::$istemci)($url);
+            } elseif (Config::isTest()) {
+                $out[$j] = self::fikstur($url); // testler ağa çıkmaz
+            } elseif (!function_exists('curl_multi_init')) {
+                $out[$j] = [0, ''];
+            } else {
+                $gercek[$j] = $url;
+            }
+        }
+        if ($gercek !== []) {
+            // www.tcmb.gov.tr'de TLS el sıkışması sunucu tarafında ~3,1 sn (IPv4 ve IPv6; 2026-12-02 ölçümü) ve sunucu bağlantıyı
+            // 2 istekte bir kapatıyor: aynı turdaki günler paralel istenir, tur süresi ≈ tek istek süresi.
+            $mh = curl_multi_init();
+            $tut = [];
+            $govde = [];
+            $asim = [];
+            foreach ($gercek as $j => $url) {
+                $govde[$j] = '';
+                $asim[$j] = false;
+                $ch = curl_init($url);
+                curl_setopt_array($ch, [
+                    CURLOPT_RETURNTRANSFER => false,
+                    CURLOPT_FOLLOWLOCATION => false,
+                    CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+                    // Yalnız IPv4 (OG istemcisi App\Core\Guncelleme\Istemci ile aynı; denetimde IPv6 el sıkışması zaman aşımına düşüyordu).
+                    CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+                    CURLOPT_CONNECTTIMEOUT => max(1, min(self::BAGLANTI_ASIMI, $sure)),
+                    CURLOPT_TIMEOUT => max(1, min(self::ZAMAN_ASIMI, $sure)),
+                    CURLOPT_SSL_VERIFYPEER => true,
+                    CURLOPT_SSL_VERIFYHOST => 2,
+                    CURLOPT_USERAGENT => 'VergiEvi-KurIstemcisi/1.0',
+                    CURLOPT_HTTPHEADER => ['Accept: application/xml, text/xml'],
+                    CURLOPT_WRITEFUNCTION => static function ($c, string $parca) use (&$govde, &$asim, $j): int {
+                        if (strlen($govde[$j]) + strlen($parca) > self::AZAMI_BOYUT) {
+                            $asim[$j] = true;
+                            return 0; // aktarımı keser
+                        }
+                        $govde[$j] .= $parca;
+                        return strlen($parca);
+                    },
+                ]);
+                curl_multi_add_handle($mh, $ch);
+                $tut[$j] = $ch;
+            }
+            do {
+                $st = curl_multi_exec($mh, $calisan);
+                if ($calisan > 0 && $st === CURLM_OK) {
+                    curl_multi_select($mh, 1.0);
+                }
+            } while ($calisan > 0 && $st === CURLM_OK);
+            $hatali = [];
+            while (($bilgi = curl_multi_info_read($mh)) !== false) {
+                if ($bilgi['result'] !== CURLE_OK) {
+                    $hatali[spl_object_id($bilgi['handle'])] = true;
+                }
+            }
+            foreach ($tut as $j => $ch) {
+                $kod = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+                $out[$j] = isset($hatali[spl_object_id($ch)]) || $asim[$j] || $st !== CURLM_OK ? [0, ''] : [$kod, $govde[$j]];
+                curl_multi_remove_handle($mh, $ch);
+                curl_close($ch);
+            }
+            curl_multi_close($mh);
+        }
+        ksort($out);
+        return array_values($out);
+    }
+
+    /** Test kipi: dev/tests/dovizcevirici-fikstur/GGAAYYYY.xml varsa 200, yoksa 404. */
+    private static function fikstur(string $url): array
+    {
+        $f = ROOT_PATH . '/dev/tests/dovizcevirici-fikstur/' . basename($url);
+        return is_file($f) ? [200, (string) file_get_contents($f)] : [404, ''];
+    }
+
+    /**
+     * TCMB kur XML'ini ayrıştırır; beklenmeyen yapıda null.
+     * @return array{tarih:string, bulten:string, trl:bool, kurlar:array}|null
+     */
+    public static function ayristir(string $xml, ?string $beklenen = null): ?array
+    {
+        if ($xml === '' || strlen($xml) > self::AZAMI_BOYUT || !self::kodlamaUygun($xml) || preg_match('/<!(DOCTYPE|ENTITY)/i', $xml)) {
+            return null;
+        }
+        $eski = libxml_use_internal_errors(true);
+        try {
+            $x = simplexml_load_string($xml, \SimpleXMLElement::class, LIBXML_NONET | LIBXML_NOCDATA);
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($eski);
+        }
+        if (!$x instanceof \SimpleXMLElement || $x->getName() !== 'Tarih_Date') {
+            return null;
+        }
+        if (!preg_match('/^(\d{2})\.(\d{2})\.(\d{4})$/D', trim((string) $x['Tarih']), $m) || !checkdate((int) $m[2], (int) $m[1], (int) $m[3])) {
+            return null;
+        }
+        $tarih = $m[3] . '-' . $m[2] . '-' . $m[1];
+        if (($beklenen !== null && $tarih !== $beklenen) || $tarih < self::ILK_TARIH) {
+            return null;
+        }
+        $trl = $tarih < self::YTL_GECIS;
+        $bulten = trim((string) $x['Bulten_No']);
+        $kurlar = [];
+        foreach ($x->Currency as $c) {
+            $kod = trim((string) ($c['CurrencyCode'] ?? $c['Kod']));
+            $birim = trim((string) $c->Unit);
+            if (!preg_match('/^[A-Z]{3}$/D', $kod) || !preg_match('/^\d{1,5}$/D', $birim) || (int) $birim < 1 || isset($kurlar[$kod])) {
+                continue; // eski Avro bileşenleri (birimsiz) ve bozuk satırlar atlanır
+            }
+            $satir = ['birim' => (int) $birim, 'isim' => mb_substr(trim(preg_replace('/\s+/u', ' ', (string) $c->Isim) ?? ''), 0, 60)];
+            $var = false;
+            foreach (self::TURLER as $tur => [$alan]) {
+                $s = trim((string) $c->{$alan});
+                $v = preg_match('/^\d{1,9}(\.\d{1,8})?$/D', $s) ? (float) $s : null;
+                if ($v !== null && $trl) {
+                    $v = $v / self::TRL_BOLEN;
+                }
+                $satir[$tur] = $v !== null && $v > 0 ? $v : null;
+                $var = $var || $satir[$tur] !== null;
+            }
+            if ($var) {
+                $kurlar[$kod] = $satir;
+            }
+        }
+        if ($kurlar === []) {
+            return null;
+        }
+        return ['tarih' => $tarih, 'bulten' => preg_match('#^[0-9/]{1,12}$#D', $bulten) ? $bulten : '', 'trl' => $trl, 'kurlar' => $kurlar];
+    }
+
+    /**
+     * GET /araclar/{slug}/kur?tarih=YYYY-AA-GG&esas=ilan|gecerli — aracın kendi adresinden JSON (tarayıcı TCMB'ye gitmez).
+     * IP başına dakikada 30 istek; aşımda 429.
+     */
+    public static function jsonYanit(Request $req): never
+    {
+        if (!RateLimit::hit('doviz-kur:' . ToolController::istemciAnahtari(Request::clientIp()), 30, 60)) {
+            header('Retry-After: 60');
+            Response::json(['durum' => 'hata', 'mesaj' => 'Çok fazla istek; bir dakika sonra yeniden deneyin.'], 429);
+        }
+        $t = $req->query('tarih');
+        $e = $req->query('esas');
+        try {
+            $r = self::gun(is_string($t) ? mb_substr(trim($t), 0, 20) : '', is_string($e) ? $e : 'ilan');
+        } catch (\InvalidArgumentException $ex) {
+            Response::json(['durum' => 'gecersiz', 'mesaj' => $ex->getMessage()], 400);
+        }
+        if (in_array($r['durum'], ['sinir', 'yogun'], true)) {
+            header('Retry-After: 60');
+        }
+        Response::json($r, match ($r['durum']) { 'hata', 'yogun' => 503, 'sinir' => 429, default => 200 });
+    }
+}

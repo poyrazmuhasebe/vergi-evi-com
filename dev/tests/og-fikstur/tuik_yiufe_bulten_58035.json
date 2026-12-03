@@ -1,0 +1,471 @@
+{
+ "data": {
+  "id": 58035,
+  "date": "2026-11-03T10:00:00",
+  "number": 58035,
+  "title": "Yurt İçi Üretici Fiyat Endeksi",
+  "period": "Ekim 2026",
+  "contactEmail": "ureticifiyatlari@tuik.gov.tr",
+  "content": "<span style=\"font-size:14pt\"><strong>Yurt İçi Üretici Fiyat Endeksi, Ekim 2026</strong></span>\r\n<br>\r\n<br>\r\n<strong>Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE) yıllık %27,41 arttı, aylık %1,65 arttı</strong>\r\n<br><br>\r\nYİ-ÜFE (2003=100) 2026 yılı Ekim ayında\r\nbir önceki aya göre %1,65 artış, \r\nbir önceki yılın Aralık ayına göre %25,41 artış, \r\nbir önceki yılın aynı ayına göre %27,41 artış \r\nve on iki aylık ortalamalara göre %27,83 artış gösterdi.\r\n<br><br>\r\n<strong style=\"font-size:10pt\">Yİ-ÜFE değişim oranları(%), Ekim 2026</strong>\r\n<table class=\"bulten-table\" style=\"font-size:10pt\">\r\n    <thead style=\"font-size:10pt\">\r\n        <tr>\r\n            <th></th>\r\n            <th class=\"text-right\">Ekim 2026</th>\r\n            <th class=\"text-right\">Ekim 2025</th>\r\n            <th class=\"text-right\">Ekim 2024</th>\r\n        </tr>\r\n    </thead>\r\n    <tbody style=\"font-size:10pt\">\r\n    <tr>\r\n    <td>Bir önceki aya göre değişim oranı</td>\r\n    <td class=\"text-right\">1,65</td>\r\n    <td class=\"text-right\">1,63</td>\r\n    <td class=\"text-right\">1,29</td>\r\n    </tr>\r\n    <tr>\r\n    <td>Bir önceki yılın Aralık ayına göre değişim oranı</td>\r\n    <td class=\"text-right\">25,41</td>\r\n    <td class=\"text-right\">25,67</td>\r\n    <td class=\"text-right\">27,17</td>\r\n    </tr>\r\n    <tr>\r\n    <td>Bir önceki yılın aynı ayına göre değişim oranı</td>\r\n    <td class=\"text-right\">27,41</td>\r\n    <td class=\"text-right\">27,00</td>\r\n    <td class=\"text-right\">32,24</td>\r\n    </tr>\r\n    <tr>\r\n    <td>On iki aylık ortalamalara göre değişim oranı</td>\r\n    <td class=\"text-right\">27,83</td>\r\n    <td class=\"text-right\">25,49</td>\r\n    <td class=\"text-right\">43,93</td>\r\n    </tr>\r\n    </tbody>\r\n    </table>\r\n    <br><br>\r\n<p style=\"font-size:10pt; font-weight:bold;margin-bottom:-20px\">Yİ-ÜFE yıllık değişim oranı(%), Ekim 2026</p>\r\n<div class=\"grafik\" id=\"GRAFIK1-TR\" \n                  data-name=\"GRAFIK1\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK1',\n  'name': 'Yİ-ÜFE yıllık değişim oranı(%), Ekim 2026',\n  'type': 'line',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': true,\n  'axesStep': null,\n  'isShowLabels': null,\n  'label': null,\n  'yAxesPosition': null,\n  'xAxesPosition': null,\n  'axesMax': 60.0,\n  'axesMin': 0.0,\n  'labels': [\n    '2024-10',\n    '2024-11',\n    '2024-12',\n    '2025-01',\n    '2025-02',\n    '2025-03',\n    '2025-04',\n    '2025-05',\n    '2025-06',\n    '2025-07',\n    '2025-08',\n    '2025-09',\n    '2025-10',\n    '2025-11',\n    '2025-12',\n    '2026-01',\n    '2026-02',\n    '2026-03',\n    '2026-04',\n    '2026-05',\n    '2026-06',\n    '2026-07',\n    '2026-08',\n    '2026-09',\n    '2026-10'\n  ],\n  'islegend': null,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': 'Yİ-ÜFE yıllık değişim oranı(%)',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 24,\n          'value': 27.41,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 23,\n          'value': 27.38,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 27.00,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 0,\n          'value': 32.24,\n          'backgroundColor': '#AB1419'\n        }\n      ],\n      'data': [\n        32.24,\n        29.47,\n        28.52,\n        27.20,\n        25.21,\n        23.50,\n        22.50,\n        23.13,\n        24.45,\n        24.19,\n        25.16,\n        26.59,\n        27.00,\n        27.23,\n        27.67,\n        27.17,\n        27.56,\n        28.08,\n        28.59,\n        28.93,\n        28.09,\n        27.83,\n        27.95,\n        27.38,\n        27.41\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': '',\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': null,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n<br><br>\r\n\r\n<strong>Yİ-ÜFE imalat ürünlerinde yıllık %29,04 arttı</strong>\r\n<br><br>\r\nSanayinin dört sektörünün yıllık değişimleri; \r\nmadencilik ve taş ocakçılığında %35,12 artış,\r\nimalatta %29,04 artış,\r\nelektrik, gaz üretimi ve dağıtımında %9,07 artış\r\nve su temininde %28,91 artış olarak gerçekleşti.\r\n<br><br>\r\nAna sanayi gruplarının yıllık değişimleri; \r\nara mallarında %28,66 artış,\r\ndayanıklı tüketim mallarında %23,25 artış,\r\ndayanıksız tüketim mallarında %25,12 artış,\r\nenerjide %33,42 artış\r\nve sermaye mallarında  %21,24 artış olarak gerçekleşti.\r\n<br><br>\r\n<p style=\"font-size:10pt; font-weight:bold;margin-bottom:-20px\">Yİ-ÜFE yıllık değişim oranları (%), Ekim 2026</p>\r\n<div class=\"grafik\" id=\"GRAFIK2-TR\" \n                  data-name=\"GRAFIK2\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK2',\n  'name': 'Yİ-ÜFE yıllık değişim oranları (%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 10.0,\n  'isShowLabels': null,\n  'label': null,\n  'yAxesPosition': null,\n  'xAxesPosition': null,\n  'axesMax': 40.0,\n  'axesMin': 0.0,\n  'labels': [\n    'Yİ-ÜFE',\n    'Madencilik ve taş ocakcılığı',\n    'İmalat',\n    'Elektrik, gaz, buhar',\n    'Su temini',\n    'Ara malları',\n    'Dayanıklı tüketim malları',\n    'Dayanıksız tüketim malları',\n    'Enerji',\n    'Sermaye malları'\n  ],\n  'islegend': null,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': '%',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 0,\n          'value': 27.41,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 1,\n          'value': 35.12,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 29.04,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': 9.07,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 28.91,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 28.66,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 23.25,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 25.12,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 33.42,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 21.24,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        27.41,\n        35.12,\n        29.04,\n        9.07,\n        28.91,\n        28.66,\n        23.25,\n        25.12,\n        33.42,\n        21.24\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 300,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n<br><br>\r\n<p style=\"font-size:10pt; font-weight:bold;margin-bottom:-20px\">Sektörlere göre Yİ-ÜFE yıllık değişim oranları (%), Ekim 2026</p>\r\n<div class=\"grafik\" id=\"GRAFIK3-TR\" \n                  data-name=\"GRAFIK3\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK3',\n  'name': 'Sektörlere göre Yİ-ÜFE yıllık değişim oranları(%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 10.0,\n  'isShowLabels': null,\n  'label': null,\n  'yAxesPosition': null,\n  'xAxesPosition': null,\n  'axesMax': 140.0,\n  'axesMin': 0.0,\n  'labels': [\n    'Elektrik, gaz, buhar ve iklimlendirme',\n    'Diğer ulaşım araçları',\n    'Motorlu kara taşıtları, römork ve yarı römork',\n    'Diğer madencilik ve taş ocakçılığı ürünleri',\n    'Diğer mamul eşyalar',\n    'Deri ve ilgili ürünler',\n    'B.y.s. makine ve ekipmanlar',\n    'Fabrikasyon metal ürünler, makine ve ekipmanlar hariç',\n    'Gıda ürünleri',\n    'Mobilya',\n    'Tekstil ürünleri',\n    'Diğer metalik olmayan mineral ürünler',\n    'Ağaç ve mantar ürünleri (mobilya hariç)',\n    'Yurt İçi ÜFE',\n    'Kauçuk ve plastik ürünler',\n    'Kağıt ve kağıt ürünleri',\n    'Su ve suyun arıtılması ve dağıtılması',\n    'Ana metaller',\n    'Basım ve kayıt hizmetleri',\n    'Elektrikli teçhizat',\n    'Kömür ve linyit',\n    'Bilgisayarlar ile elektronik ve optik ürünler',\n    'Giyim eşyası',\n    'İçecekler',\n    'Temel eczacılık ürünleri ve müstahzarları',\n    'Kimyasallar ve kimyasal ürünler',\n    'Metal cevherleri',\n    'Tütün ürünleri',\n    'Ham petrol ve doğal gaz',\n    'Kok ve rafine petrol ürünleri'\n  ],\n  'islegend': null,\n  'order': 'asc',\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': '%',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 13,\n          'value': 27.41,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 20,\n          'value': 31.20,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 28,\n          'value': 62.09,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 26,\n          'value': 39.34,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': 17.29,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 24.26,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 23,\n          'value': 35.75,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 27,\n          'value': 43.31,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 10,\n          'value': 24.77,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 22,\n          'value': 32.50,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 21.07,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 26.82,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 15,\n          'value': 28.91,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 18,\n          'value': 29.36,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 29,\n          'value': 124.41,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 25,\n          'value': 36.43,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 24,\n          'value': 36.16,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 14,\n          'value': 28.09,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 11,\n          'value': 26.14,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 17,\n          'value': 28.96,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 23.82,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 21,\n          'value': 32.39,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 19,\n          'value': 30.52,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 22.54,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 16.66,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 1,\n          'value': 15.90,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 24.53,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 20.49,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 0,\n          'value': 9.07,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 16,\n          'value': 28.91,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        9.07,\n        15.90,\n        16.66,\n        17.29,\n        20.49,\n        21.07,\n        22.54,\n        23.82,\n        24.26,\n        24.53,\n        24.77,\n        26.14,\n        26.82,\n        27.41,\n        28.09,\n        28.91,\n        28.91,\n        28.96,\n        29.36,\n        30.52,\n        31.20,\n        32.39,\n        32.50,\n        35.75,\n        36.16,\n        36.43,\n        39.34,\n        43.31,\n        62.09,\n        124.41\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 700,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n<br><br>\r\n<strong>Yİ-ÜFE imalat ürünlerinde aylık %1,79 arttı</strong>\r\n<br><br>\r\nSanayinin dört sektörünün aylık değişimleri; \r\nmadencilik ve taş ocakçılığında %4,00 artış,\r\nimalatta %1,79 artış,\r\nelektrik, gaz üretimi ve dağıtımında %0,80 azalış\r\nve su temininde %1,73 artış olarak gerçekleşti.\r\n<br><br>\r\nAna sanayi gruplarının aylık değişimleri; \r\nara mallarında %2,00 artış,\r\ndayanıklı tüketim mallarında %0,91 artış,\r\ndayanıksız tüketim mallarında %1,74 artış,\r\nenerjide %1,33 artış\r\nve sermaye mallarında  %0,92 artış olarak gerçekleşti.\r\n<br><br>\r\n<p style=\"font-size:10pt; font-weight:bold;margin-bottom:-20px\">Yİ-ÜFE aylık değişim oranları (%), Ekim 2026</p>\r\n<div class=\"grafik\" id=\"GRAFIK4-TR\" \n                  data-name=\"GRAFIK4\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK4',\n  'name': 'Yİ-ÜFE aylık değişim oranları (%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 1.0,\n  'isShowLabels': null,\n  'label': null,\n  'yAxesPosition': null,\n  'xAxesPosition': null,\n  'axesMax': 5.0,\n  'axesMin': -2.0,\n  'labels': [\n    'Yİ-ÜFE',\n    'Madencilik ve taş ocakcılığı',\n    'İmalat',\n    'Elektrik, gaz, buhar',\n    'Su temini',\n    'Ara malları',\n    'Dayanıklı tüketim malları',\n    'Dayanıksız tüketim malları',\n    'Enerji',\n    'Sermaye malları'\n  ],\n  'islegend': null,\n  'order': null,\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': '%',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 0,\n          'value': 1.65,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 1,\n          'value': 4.00,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': 1.79,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': -0.80,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 1.73,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 2.00,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 0.91,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 1.74,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 1.33,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 0.92,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        1.65,\n        4.00,\n        1.79,\n        -0.80,\n        1.73,\n        2.00,\n        0.91,\n        1.74,\n        1.33,\n        0.92\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 300,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n<br><br>\r\n<p style=\"font-size:10pt; font-weight:bold;margin-bottom:-20px\">Sektörlere göre Yİ-ÜFE aylık değişim oranları (%), Ekim 2026</p>\r\n<div class=\"grafik\" id=\"GRAFIK5-TR\" \n                  data-name=\"GRAFIK5\" \n                  data-width=\"12\" \n                  data-lang=\"tr\" \n                  data-options=\"{\n  'id': 'GRAFIK5',\n  'name': 'Sektörlere göre Yİ-ÜFE aylık değişim oranları(%)',\n  'type': 'horizontalBar',\n  'dataLines': null,\n  'decimalPointCount': 2,\n  'decimalPointChar': ',',\n  'textPointIsAbove': null,\n  'axesStep': 2.0,\n  'isShowLabels': null,\n  'label': null,\n  'yAxesPosition': null,\n  'xAxesPosition': null,\n  'axesMax': 14.0,\n  'axesMin': -2.0,\n  'labels': [\n    'Diğer mamul eşyalar',\n    'Elektrik, gaz, buhar ve iklimlendirme',\n    'Basım ve kayıt hizmetleri',\n    'Tütün ürünleri',\n    'Temel eczacılık ürünleri ve müstahzarları',\n    'Ağaç ve mantar ürünleri (mobilya hariç)',\n    'Kauçuk ve plastik ürünler',\n    'Motorlu kara taşıtları, römork ve yarı römork',\n    'Diğer madencilik ve taş ocakçılığı ürünleri',\n    'Metal cevherleri',\n    'B.y.s. makine ve ekipmanlar',\n    'Fabrikasyon metal ürünler, makine ve ekipmanlar hariç',\n    'Mobilya',\n    'Tekstil ürünleri',\n    'Yurt İçi ÜFE',\n    'Diğer metalik olmayan mineral ürünler',\n    'Diğer ulaşım araçları',\n    'Elektrikli teçhizat',\n    'Su ve suyun arıtılması ve dağıtılması',\n    'Ana metaller',\n    'Kimyasallar ve kimyasal ürünler',\n    'Gıda ürünleri',\n    'Bilgisayarlar ile elektronik ve optik ürünler',\n    'İçecekler',\n    'Kağıt ve kağıt ürünleri',\n    'Kok ve rafine petrol ürünleri',\n    'Kömür ve linyit',\n    'Deri ve ilgili ürünler',\n    'Giyim eşyası',\n    'Ham petrol ve doğal gaz'\n  ],\n  'islegend': null,\n  'order': 'asc',\n  'isGrid': null,\n  'fractionDigit': null,\n  'divisorValue': null,\n  'isNumberFormat': null,\n  'labelPosition': null,\n  'data': [\n    {\n      'label': '%',\n      'color': '#317DB7',\n      'dataViews': [\n        {\n          'index': 14,\n          'value': 1.65,\n          'backgroundColor': '#AB1419'\n        },\n        {\n          'index': 26,\n          'value': 3.00,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 29,\n          'value': 12.79,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 9,\n          'value': 0.65,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 8,\n          'value': 0.48,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 21,\n          'value': 2.35,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 23,\n          'value': 2.58,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 3,\n          'value': -0.02,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 13,\n          'value': 1.47,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 28,\n          'value': 5.51,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 27,\n          'value': 3.86,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 5,\n          'value': 0.30,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 24,\n          'value': 2.59,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 2,\n          'value': -0.50,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 25,\n          'value': 2.78,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 20,\n          'value': 2.15,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 4,\n          'value': 0.09,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 6,\n          'value': 0.42,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 15,\n          'value': 1.67,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 19,\n          'value': 1.85,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 11,\n          'value': 1.31,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 22,\n          'value': 2.44,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 17,\n          'value': 1.72,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 10,\n          'value': 0.94,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 7,\n          'value': 0.46,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 16,\n          'value': 1.69,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 12,\n          'value': 1.44,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 0,\n          'value': -1.10,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 1,\n          'value': -0.80,\n          'backgroundColor': '#317DB7'\n        },\n        {\n          'index': 18,\n          'value': 1.73,\n          'backgroundColor': '#317DB7'\n        }\n      ],\n      'data': [\n        -1.10,\n        -0.80,\n        -0.50,\n        -0.02,\n        0.09,\n        0.30,\n        0.42,\n        0.46,\n        0.48,\n        0.65,\n        0.94,\n        1.31,\n        1.44,\n        1.47,\n        1.65,\n        1.67,\n        1.69,\n        1.72,\n        1.73,\n        1.85,\n        2.15,\n        2.35,\n        2.44,\n        2.58,\n        2.59,\n        2.78,\n        3.00,\n        3.86,\n        5.51,\n        12.79\n      ],\n      'type': null,\n      'axesMin': null,\n      'axesMax': null,\n      'yAxisID': null,\n      'yAxesPosition': null,\n      'xAxesPosition': null,\n      'yAxisTitle': null,\n      'isLegend': null,\n      'isGrid': null,\n      'dataViewColorDefault': null,\n      'dataViewColorLastMonth': null\n    }\n  ],\n  'labelBolds': [],\n  'height': 700,\n  'takeCount': 0,\n  'layoutPadding': {\n    'right': null,\n    'left': null,\n    'top': null\n  },\n  'isDataViewRotate': null\n}\">Yükleniyor...</div>\r\n\r\n<br><br>\r\n<strong>Bu konu ile ilgili bir sonraki haber bülteninin yayımlanma tarihi: 03 Aralık 2026</strong>",
+  "isIncluded": true,
+  "isSdmx": true,
+  "relatedInstitutions": [],
+  "statisticalTables": [
+   {
+    "type": "dataflow",
+    "title": "Yurt İçi Üretici Fiyat Endeksi ve Değişim Oranları [2003=100]",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_YIUFE_EDO_V1,1.0"
+   },
+   {
+    "type": "dataflow",
+    "title": "Yurt İçi Üretici Fiyat Endeksi - Bölümlerin ağırlıkları ve endeks değişimine etkileri",
+    "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_UFE_V6,1.0"
+   }
+  ],
+  "tables": [
+   {
+    "type": "xls",
+    "title": "Sektörlere göre yurt içi üretici fiyat endeksi ve değişim oranı",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=OFTnBQChV2dvhS%2BEG2E4JOCXi%2Fbm4WDU5%2BZWRI71mOboJmdRpEPfWv6X0Q7LbjZtb8XfzCyLPG1Y2LSv5mmFlIVnZ8z1j3LB82CeU2wBQaCGQqGziZGsPYTGJnMr6OPO9kOpWURQ2das4xu53owmCC8O3y12vhhVvwgjmNNqgbo%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Ana sanayi gruplarına göre yurt içi üretici fiyat endeksi ve değişim oranı",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=Ok6%2FSQOZmbr8r9v3bVEg2nLqQjfnx7NnB4Rg5tpB02lQn72zGrzjskrEzzVl1CezDGptMOEyfu54AzmuCVlatS4iqRBOCllqNpINWIyS7vRQVNRqe0ufrnmtzXPg6sGmTu3wzOrZF5CdI7XZM7sPvJEmg5Wxhxx5xdQebhTmXf%2B6nm%2Fx2b3ObxNIeK0wW5Iy"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt içi üretici fiyat endeksi ve değişim oranı",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=8S9W8P9MTFEI5M7xRQNTU%2BCkr0LJvXex3aBpxbw5NhNSn7CX6Gzl0yufv7Fgkbs4aba2O%2BrLAxSya%2BfIo%2BXZuYSxltgMynxK32lz%2FOHT54So6mq0joeH%2Fo7VLivChHxLOfGZCF%2BEa4HDV%2FAhQZSjeg%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi (2003=100)",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=vPPVTEpoUauECvG12WZlcV5gJ12ZvN4t8aBEsvP2eAdL8uGDc1RRaJDo45NSJs97zAJzteM9FJq6qCu0kPG0T%2B4E3WSau2onr%2BBwRLeWf74VJn%2FiF0QO4E3AsIEdGxptHCaxbyOhbNhw8e8QytH2ag%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi ve Değişim Oranları (Tarihsel Seri)",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=Kh2rVyAGRqWaD3Dn5CjZ%2BU8khTmw7CyxPcloybbvOx0B%2Fe3pCQIjW7LtGJVfA1bzIqwHVcrp9o3m3hjnGT797U5axn42mU1MuQ2WuOlOLrgAz%2By%2BuerhFJ2Jc9ZkHROv11huj6SAOrdk1WqwnQYXgFSmla5hKJ4vLBjkbKPN5XQ%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi- Bölümlerin Toplam Endeks Değişimine Etkisi (2003=100)",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=%2FN%2F%2FkgQMx1MC37aY6tXVDmwfQ%2FX09yBBvkvrQY6okG0ebJl%2FrVwdh1CHJG%2FWeZuMCwydCnBPSM4u3w8otuYbBTbCiMXPxIB9HsE%2FVbIC%2FhxbJHxGUZMFg5o5QLXqE20J3t%2BLupKKAyJltwkfZrJzowlvUutvzocL1yCbgXwGXItev%2Bk9%2BRhNFyUinilQVfGTFfRWKETMtw27JloUmkUUgg%3D%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi- Ana Sanayi Grupları (2003=100)",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=gWMR92N0xcLig4znMP2l5wwsPKREdv5FXLBgcc5APFuAkOei2qvJK4KOeRpO9U6c%2BBS6kwDD8w%2BFbm6t7JNFzcArnmL6thhWmK9t8ObUc2spkMmTpJUSID7s%2FiP%2F4Kn7KUw%2BSPAtn1Lq%2Ba7kDVgOoTJF%2FnDuczRFN0oKTMoCe%2FI%3D"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi- Kısım, Bölüm ve Gruplar (2003=100) CPA 2008",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=mddxyWR2eXc5RmtHgMFxlZuH0gqmUrkfF3Mv0TNcCU8J562S8UvJh6t%2FgW3k8C9bb6kkJ%2Blf9fIfmmyxraqUKPQep%2BDrtaVK4WvgPBDVHrFTCKXcnjX4sctQZj7IOSXJnbjmx9ShfWutHK8rw5C%2BSkktUVJOKhqkY2Y4AQz2DBVknfEU%2F1hMoauVBiW%2BKOBv"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi, 2003=100, CPA 2008 seçilmiş sınıflar",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=8kuQ8dS645r1JxMqcZU2C3rG1BqYZlv%2FsRzD32cUzyGYJQsY1FUZ1xkO%2FDd1UYwG4W5eT1etYEBC0Vz6BY9Tigbt7dQK84%2Fm8b%2Bq3JFMO7DkLwgcpzKektDuaOARNB1tYIqitd2s9d%2BH7X9IiLWrZScbfx05NGZnW%2FkuqimRQqLvwa6QtLCIc9UiPmPPrCVx"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi- Kısım Ağırlıkları ve Kapsamla İlgili Bilgiler",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=WP1SK0Q91VvEtTSvvkwfzUDyYH9mQkUseSGUGSboGpdrgvuH%2FCHKsmIu3GvOug5Ugb3zA73bCXG70If%2Fge0RNyPh%2BgQhJ%2BEh9WRuWNBxi0UaA%2FOB1n2HZZQYzAQytXcgZQ6%2FwDXXzYdkCq7uapQOGLwuTzzYQMVjMCKSE%2FTgctk3CpU9%2BMa3%2BCNOhQQm%2F4HB"
+   },
+   {
+    "type": "xls",
+    "title": "Yurt İçi Üretici Fiyat Endeksi- Madde Sepeti, CPA 2008",
+    "url": "/api/tr/data/downloads?t=t&pid=58035&p=tNQj8tborVdAoH8QtMCFVaQZhzYHeVudxHF6B5CRO4w0l1MesIhc%2BKMD0zvTnmS%2FgiXWj1ZyU9V9eyBQGuXJjEM1EMvFLK9YyiqqLgcdfS3Wm8bwg%2F4RlnewB6WlQVAo5uxmMpTEXGAUrV3mZrnSFD4Znuz9sZGG%2F%2BxsUFO%2BKzM%3D"
+   }
+  ],
+  "reports": [],
+  "metadatas": [
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "data": [
+     {
+      "title": "1. İletişim",
+      "detail": [
+       {
+        "title": "1.1. Kurum Adı",
+        "content": "<div style=\"text-align: justify;\">Türkiye İstatistik Kurumu (TÜİK)</div>"
+       },
+       {
+        "title": "1.5. İletişim Kurulacak Birimin Adresi",
+        "content": "<div style=\"text-align: justify;\">Devlet Mahallesi Necatibey Caddesi No:114 06420 Çankaya/Ankara</div>"
+       }
+      ]
+     },
+     {
+      "title": "2. Metaveri Güncelleme",
+      "detail": [
+       {
+        "title": "2.1. Metaverinin Onaylanma Tarihi",
+        "content": ""
+       },
+       {
+        "title": "2.2. Metaverinin Son Gönderilme Tarihi",
+        "content": ""
+       },
+       {
+        "title": "2.3. Metaveri Güncelleme Tarihi",
+        "content": "13.05.2026 17:04:44"
+       }
+      ]
+     },
+     {
+      "title": "3. İstatistiksel Sunum",
+      "detail": [
+       {
+        "title": "3.1. Verinin Tanımı",
+        "content": "<p><b>Çalışmanın Amacı: </b>Belirli bir dönemde ülke içerisinde üretimi yapılıp üreticiler tarafından yurt içinde satışı gerçekleştirilen ürünlerin üretici fiyat değişimlerini ölçmeyi amaçlamaktadır. </p><p><b>Verinin Tanımı: </b>Yurt İçi Üretici Fiyat Endeksi, belirli bir referans döneminde ülke ekonomisinde üretimi yapılan ve yurt içine satışa konu olan ürünlerin üretici fiyatlarını zaman içinde karşılaştırarak fiyat değişimlerini ölçen fiyat endeksidir.</p>"
+       },
+       {
+        "title": "3.2. Sınıflama Sistemi",
+        "content": "<p>Sınıflama: CPA 2008</p>"
+       },
+       {
+        "title": "3.3. Sektörel Kapsam",
+        "content": "<p>Sektörel Kapsam: CPA 2008 (B. Madencilik ve taş ocakçılığı, C. İmalat, D. Elektrik ve gaz, E36.Su temini)</p><p> Fiyat kapsamı: Üretici fiyatı, yurt içinde üretimi yapılan ürünlerin, KDV, ÖTV vb. dolaylı vergiler hariç, peşin satış fiyatıdır.</p>"
+       },
+       {
+        "title": "3.4. İstatistiksel Kavramlar ve Tanımlar",
+        "content": "<p>Endeks formülü : Laspeyres. </p><p>Ağırlıkların kaynağı: Sanayi Ürün İstatistikleri, Sanayi Üretim, Ulusal Hesaplar ve Ciro Verisi.</p><p><span style=\"color: rgb(52, 58, 64); font-family: Arial; font-size: 13.3333px; text-align: justify;\"><span style=\"font-family: Poppins; font-size: 13px;\">Derlenen Fiyatlar:&nbsp;</span></span><span style=\"font-size: 1rem;\">Üretici fiyatı, yurt içinde üretimi yapılan ürünlerin, KDV, ÖTV vb. dolaylı vergiler hariç, peşin satış fiyatıdır.</span></p>"
+       },
+       {
+        "title": "3.5. İstatistiki Birim",
+        "content": "<p>Girişim ve yerel birimler</p>"
+       },
+       {
+        "title": "3.6. Kitle",
+        "content": "<p class=\"MsoNormal\" style=\"background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10pt; font-family: Poppins; color: rgb(52, 58, 64); background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">Kitle, </span><span style=\"font-size: 10pt; color: rgb(52, 58, 64); background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><font face=\"Helvetica, sans-serif\">r</font></span><span style=\"font-size: 10pt; font-family: Poppins;\">eferans dönemde&nbsp; m<span style=\"background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">adencilik\nve taş ocakçılığı, imalat, elektrik ve gaz, su temini sektörlerinde </span></span><span style=\"font-size: 10pt; font-family: Poppins; color: rgb(52, 58, 64); background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\">Türkiye'de\nüretim yapan ve yurt içi satış değerinde önemli paya sahip girişimlerdir.<o:p></o:p></span></p><p><br></p>"
+       },
+       {
+        "title": "3.7. Coğrafi Kapsam",
+        "content": "<p>Coğrafi kapsam: Türkiye.</p>"
+       },
+       {
+        "title": "3.8. Zaman Kapsamı",
+        "content": "1982 yılından itibaren veri mevcuttur."
+       },
+       {
+        "title": "3.9. Temel Dönem/Yıl",
+        "content": "<p>Temel dönem: 2003=100</p>"
+       }
+      ]
+     },
+     {
+      "title": "4. Ölçü Birimi",
+      "detail": [
+       {
+        "title": "4. Ölçü Birimi",
+        "content": "<p>Endeks ve değişim oranları</p>"
+       }
+      ]
+     },
+     {
+      "title": "5. Referans Dönemi",
+      "detail": [
+       {
+        "title": "5. Referans Dönemi",
+        "content": "<p>Aylık</p>"
+       }
+      ]
+     },
+     {
+      "title": "6. Kurumsal Sorumluluk",
+      "detail": [
+       {
+        "title": "6.1. Yasal Dayanak ve Diğer Anlaşmalar",
+        "content": "<div style=\"text-align: justify; \">Verilerin derlenmesi ve dağıtılması 10 Kasım 2005 tarihli ve 5429 sayılı Türkiye İstatistik Kanunu'na tabidir.</div><div style=\"text-align: justify; \">Bu Kanunun amacı; resmî istatistiklerin üretimine ve organizasyonuna ilişkin temel ilkeleri ve standartları belirlemek; ülkenin ihtiyaç duyduğu alanlarda veri ve bilgilerin derlenmesini, değerlendirilmesini, gerekli istatistiklerin üretilmesini, yayımlanmasını, dağıtımını ve Resmî İstatistik Programında istatistik sürecine dâhil kurum ve kuruluşlar arasında koordinasyonu sağlamaktır (Madde 1).</div><div style=\"text-align: justify;\">Resmî İstatistik Programı, ulusal ve uluslararası düzeyde ihtiyaç duyulan konularda üretilecek resmî istatistiklere ilişkin çerçeveyi oluşturur. Sayım ve araştırmalar Program çerçevesinde yapılır (Madde 3).</div><div><br></div>"
+       },
+       {
+        "title": "6.2. Veri Paylaşımı",
+        "content": "Talep edilmesi halinde tüm uluslararası ve ulusal kurum ve araştırmacılarla veri gizliliği kuralları çerçevesinde endeks değerleri paylaşılmaktadır."
+       }
+      ]
+     },
+     {
+      "title": "7. Gizlilik",
+      "detail": [
+       {
+        "title": "7.1. Gizlilik Politikası",
+        "content": "<div style=\"text-align: justify; \">Türkiye İstatistik Kurumu tarafından üretilen istatistiklere ilişkin veri gizliliği ve gizli veri güvenliği, 5429 sayılı Türkiye İstatistik Kanunu ve Resmî İstatistiklerde Veri Gizliliği ve Gizli Veri Güvenliğine İlişkin Usul Ve Esaslar Hakkında Yönetmelik kapsamında güvence altındadır. İstatistikler ayrıca, Avrupa Birliğine uyum çalışmaları kapsamında, Avrupa Birliği İstatistik Ofisi (Eurostat) tarafından 11 Mart 2009 tarih ve 223/2009 sayı ile yayımlanan düzenlemeye ve Avrupa İstatistikleri Uygulama Esaslarına (The European Statistics Code of Practice) uygun olarak hazırlanır. İlgili mevzuat ve düzenlemelerle verilerin yalnızca istatistiksel amaçlarla toplanması ve bireysel yanıtların gizliliği garanti edilir.&nbsp;</div><div><br></div>"
+       },
+       {
+        "title": "7.2. Gizlilik Kuralları",
+        "content": "<p>Gizlilik </p><p>TÜİK tarafından toplanan ve yayınlanan tüm istatistikler, 10 Kasım 2005 tarih ve 5429 sayılı Türkiye İstatistik Kanununa tabidir. </p><p>İstatistik Kanunu hükümlerine göre: TÜİK, sorumlu olduğu istatistiklerin metodolojisini ve yayınlanma tarihlerini belirlemede bağımsızdır. </p><p>Veriler sadece istatistiksel amaçlar için toplanır ve gizlilik sağlanır. </p><p>Bireysel yanıtların gizliliği garanti edilir.</p><p> Kanun kapsamında yayınlanan tüm istatistiklerde TÜİK logosu kullanılmaktadır.</p><p>Ekonomik istatistiklerin kamuya açıklanması gereklidir.</p>"
+       }
+      ]
+     },
+     {
+      "title": "8. Dağıtım Politikası",
+      "detail": [
+       {
+        "title": "8.1. Yayımlama Takvimi",
+        "content": "<p style=\"text-align: justify; \">TÜİK'te istatistiksel çıktılar için&nbsp; yayın takvimi yıllık bazda hazırlanır ve bu takvim herkese açık olarak web sitesinde ilan edilir.</p><p><br></p><p class=\"MsoNormal\" style=\"margin-bottom:0cm;margin-bottom:.0001pt;line-height:\nnormal\"><br></p>"
+       },
+       {
+        "title": "8.2. Yayımlama Takvimine Erişim",
+        "content": "<p style=\"text-align: justify; \">Türkiye İstatistik Kurumu tarafından yayımlanan haber bültenlerinin yayım tarih ve saatleri <a href=\"https://www.tuik.gov.tr/Kurumsal/Veri_Takvimi\" target=\"_blank\">Ulusal Veri Yayınlama Takvimi</a> adresinde yer almaktadır.</p>"
+       },
+       {
+        "title": "8.3. Kullanıcı Erişimi",
+        "content": "<div style=\"text-align: justify;\">Türkiye İstatistik Kurumu tarafından üretilen istatistiklerin yayın ve dağıtımına ilişkin ilke, standart ve usuller, Yayın ve Dağıtım Kurulu tarafından belirlenir.&nbsp; İstatistiklerin kullanıcılara, doğru, güvenilir, tutarlı, güncel, şeffaf, gizlilik esaslarına uygun ve eşit erişim ilkesi doğrultusunda ulaştırılmasını sağlamak için haber bültenlerinin yayımlanma tarihleri, Türkiye İstatistik Kurumu Başkanlığı Çalışma Takvimlerine İlişkin Usul ve Esaslar Hakkında Yönerge çerçevesinde hazırlanır ve her yılın başında kurumsal web sitesinden&nbsp; kamuoyuna duyurulur.</div>"
+       }
+      ]
+     },
+     {
+      "title": "9. Yayımlama Sıklığı",
+      "detail": [
+       {
+        "title": "9. Yayımlama Sıklığı",
+        "content": "<p>Aylık</p>"
+       }
+      ]
+     },
+     {
+      "title": "10. Erişilebilirlik ve Açıklık",
+      "detail": [
+       {
+        "title": "10.1. Haber Bülteni",
+        "content": "<p>Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE) Aylık Haber Bülteni&nbsp;</p><p><a href=\"https://data.tuik.gov.tr/Kategori/GetKategori?p=Enflasyon-ve-Fiyat-106\" target=\"_blank\">İstatistik Veri Portalı, Enflasyon ve Fiyat</a></p><br>"
+       },
+       {
+        "title": "10.2. Yayın",
+        "content": "<p style=\"color: rgb(128, 128, 128);\"><span style=\"font-family: Poppins;\">Haber bülteni ve excel tablolar</span></p><p style=\"color: rgb(128, 128, 128);\"><a href=\"https://data.tuik.gov.tr/Kategori/GetKategori?p=Enflasyon-ve-Fiyat-106\" target=\"_blank\">İstatistik Veri Portalı, Haber Bülteni ve Tablolar</a></p>"
+       },
+       {
+        "title": "10.3. Çevrimiçi Veritabanı",
+        "content": "<p><span style=\"font-weight: 600;\">Veri Portalı: Tablo ve Grafikler</span></p><p><a href=\"https://veriportali.tuik.gov.tr/tr/databrowser/tuik/categories/6/6_7/TR,DF_YIUFE_EDO_V1,1.0\" target=\"_blank\">Yurt İçi Üretici Fiyat Endeksi ve Değişim Oranları&nbsp;</a></p><p><span style=\"font-weight: 600;\">Merkezi Dağıtım Sistemi</span></p><p><a href=\"https://biruni.tuik.gov.tr/medas/?kn=81&amp;locale=tr\" target=\"_blank\">https://biruni.tuik.gov.tr/medas/?kn=81&amp;locale=tr</a></p>"
+       },
+       {
+        "title": "10.4. Mikro Veri Erişimi",
+        "content": "<p>Mikro veri erişimi bulunmamaktadır.</p>"
+       },
+       {
+        "title": "10.5. Diğer Veri Dağıtım Kanalları",
+        "content": "<p>Ulusal ve Uluslararası düzeyde bilgi talepleri karşılanmaktadır. Eurostat vb kuruluşlar tarafından istenilen bilgiler paylaşılmaktadır.</p>"
+       },
+       {
+        "title": "10.6. Metodolojiye İlişkin Dokümanlar",
+        "content": "<p>Avrupa İstatistik Ofisi (<span style=\"font-size: 1rem;\">Eurostat)</span></p><p> Metaveri:&nbsp;<a href=\"https://ec.europa.eu/eurostat/cache/metadata/EN/sts_ind_pric_esms_tr.htm\" target=\"_blank\">https://ec.europa.eu/eurostat/cache/metadata/EN/sts_ind_pric_esms_tr.htm</a><a href=\"https://ec.europa.eu/eurostat/cache/metadata/EN/sts_ind_pric_esms_tr.htm\" target=\"_blank\"></a></p><p>El kitabı: <a href=\"https://ec.europa.eu/eurostat/documents/3859598/5923093/KS-RA-12-020-EN.PDF.pdf/8953c29e-b62c-409a-93f2-a51a482523db?t=1414781877000\" target=\"_blank\">https://ec.europa.eu/eurostat/documents/3859598/5923093/KS-RA-12-020-EN.PDF.pdf/8953c29e-b62c-409a-93f2-a51a482523db?t=1414781877000</a></p><p>Uluslararası Para Fonu (IMF)</p><p>Kılavuz:&nbsp;<a href=\"https://www.elibrary.imf.org/display/book/9781589063044/ch001.xml\" target=\"_blank\">https://www.elibrary.imf.org/display/book/9781589063044/ch001.xml</a></p><p><br></p>"
+       },
+       {
+        "title": "10.7. Kaliteye İlişkin Dokümanlar",
+        "content": "<div style=\"text-align: justify;\"><b>Avrupa İstatistikleri Uygulama Esasları (Code of Practice-CoP)</b></div><div style=\"text-align: justify;\"><b>&nbsp;</b></div><div style=\"text-align: justify; \">Avrupa İstatistikleri Uygulama Esasları (Code of Practice-CoP), Avrupa Birliği tarafından oluşturulmuş kalite ilke ve standartlarıdır. CoP; kurumsal çevre, istatistiksel süreçler ve istatistiksel çıktılar olmak üzere 3 ana bölümden oluşmakta olup, 16 kalite ilkesi ve bu ilkeler altındaki 84 kalite göstergesinden oluşur. TÜİK, çalışmalarını CoP'in kalite ilke ve göstergelerine uygun şekilde yürütmektedir. CoP'in Türkçe çevirisi <a href=\"https://www.tuik.gov.tr/Kurumsal/Avrupa_Istatistikleri_Uygulama_Esaslari\" target=\"_blank\">TÜİK internet sayfasında</a> yer almaktadır.</div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify; \"><b>Kurumsal Kalite Raporları</b></div><div style=\"text-align: justify;\"><b><br></b></div><div style=\"text-align: justify; \">Yıllık çalışmalar için kurumsal kalite raporu düzenlenmektedir. İlgili kalite raporuna <a href=\"https://data.tuik.gov.tr/\" target=\"_blank\">İstatistik Veri Portalı</a>&nbsp;sayfasında Metaveri sekmesi altında erişilebilmektedir.&nbsp;</div><div style=\"text-align: justify; \"><br></div><div style=\"text-align: justify; \"><br></div><div><p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; text-align: justify; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><b><span style=\"font-family: \" times=\"\" new=\"\" roman\",=\"\" serif;\"=\"\"><span style=\"font-size: 13px;\">I</span><span style=\"font-family: Poppins; font-size: 13px;\">SO 9001:2015 Kalite\nYönetimi Dokümantasyonu</span><o:p></o:p></span></b></p>\n\n<p class=\"MsoNormal\" style=\"margin-bottom: 0.0001pt; text-align: justify; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-family: \" times=\"\" new=\"\" roman\",=\"\" serif;\"=\"\">&nbsp;</span></p>\n\n<p class=\"MsoNormal\" style=\"text-align: justify; margin-bottom: 0.0001pt; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-family: \" times=\"\" new=\"\" roman\",=\"\" serif;\"=\"\"><span style=\"font-family: Poppins; font-size: 13px;\">Kaliteye ilişkin dokümanlar ISO 9001:2015 Kalite Yönetim Standardı\nkapsamında oluşturulmuştur. Prosedürler, kılavuzlar, talimatlar, planlar,\nlisteler, formlar standart kodlama sistemi ile birlikte kalite yönetim\nsisteminde yer almaktadır. Dokümanların oluşturulması ve güncellenmesine\nyönelik “Doküman Kontrolü Prosedürü” bulunmaktadır. Ayrıca ISO 9001:2015 Kalite\nYönetim Standardı kapsamında hazırlanan “Kalite El Kitabı”nda standardın\nmaddeleri bazında tüm çalışmalar detaylandırılmıştır.&nbsp;</span><o:p></o:p></span></p></div>"
+       }
+      ]
+     },
+     {
+      "title": "11. Kalite Yönetimi",
+      "detail": [
+       {
+        "title": "11.1. Kalite Güvencesi",
+        "content": "<p style=\"text-align: justify; \"><b>TÜİK Kalite Politikası</b></p><p style=\"text-align: justify; \">TÜİK, Avrupa İstatistik Ofisi (Eurostat) tarafından belirlenen Avrupa İstatistikleri Uygulama Esasları (ES-CoP), Avrupa İstatistik Sistemi Kalite Güvence Çerçevesi (ESS-QAF) ve diğer uluslararası kabul görmüş iyi uygulama belgelerine dayalı bir kalite politikasının uygulanması kararlılığındadır. Bu çerçevede TÜİK, ISO 9001:2015 Kalite Yönetim Sistemi standardına uygun olarak sürekli iyileştirme ve mükemmeliyet ilkesini benimseyerek istatistik üretim süreçlerinde kalite standartlarını sıkı bir şekilde takip etmekte ve uygulamaktadır.</p><p style=\"text-align: justify; \">TÜİK Kalite Politikası<a href=\"https://www.tuik.gov.tr/Kurumsal/Kalite_Politikasi\" target=\"_blank\"> TÜİK internet sayfasında</a> yer almaktadır.</p><p style=\"text-align: justify; \"><br></p><p style=\"text-align: justify; \"><b>Kalite Güvence Çerçevesi</b></p><p style=\"text-align: justify; \">Avrupa İstatistik Sistemi’nin Kalite Güvence Çerçevesi (ESS QAF), Avrupa İstatistikleri Uygulama Esasları (Code of Practice-CoP) uygulanmasına yardımcı olmayı amaçlayan destekleyici bir belgedir. CoP'in göstergelerinin uygulanması için rehberlik ve kanıt sunabilecek olası faaliyetleri, yöntemleri ve araçları belirler. TÜİK, QAF doğrultusunda kendi kalite güvence çerçevesini belirlemiştir ve <a href=\"https://www.tuik.gov.tr/Kurumsal/Tuik_Kalite_Guvence_Cercevesi_Belgesi\" target=\"_blank\">TÜİK internet sitesinde</a> tüm kullanıcılar ile paylaşmaktadır. TÜİK kalite güvence çerçevesi CoP ilkeleri doğrultusunda, TÜİK tarafından yapılan çalışmalar, araçlar, yasal düzenlemeler yer almaktadır.</p><p style=\"text-align: justify; \"><br></p><p style=\"text-align: justify; \"><b>ISO 9001:2015 Kalite Yönetim Sistemi</b></p><p style=\"text-align: justify; \">TÜİK, ISO 9001:2015 Kalite Yönetim Sistemi standardı ile belgelendirilmiştir. Standardın tüm gerekli şartlarını yerine getirerek, bütünsel bir kalite yönetim sistemi uygulamaktadır.</p>"
+       },
+       {
+        "title": "11.2. Kalite Değerlendirmesi",
+        "content": "<div style=\"text-align: justify;\"><b>Kalite İzleme ve Değerlendirme Aracı (KİDA)</b></div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\">TÜİK tarafından üretilen resmi istatistiklerin, Avrupa İstatistikleri Uygulama Esaslarına&nbsp; (Code of Practice-CoP) dayanan kalite ilke ve standartlarına uygunluğunun değerlendirilerek istatistiklerin kalitesinin artırılması amaçlanmaktadır. KİDA ile gerçekleştirilen kalite değerlendirmesi sonucunda iyileştirmeye açık alanlar belirlenir ve iyileştirme eylem planları oluşturulur. İyileştirme eylem planında takvimlendirilen eylemler düzenli olarak izlenerek resmi istatistiklerin kalitesinde sürekli iyileştirme sağlanır.&nbsp;</div>"
+       }
+      ]
+     },
+     {
+      "title": "12. Uygunluk",
+      "detail": [
+       {
+        "title": "12.1. Kullanıcı İhtiyaçları",
+        "content": "<div style=\"text-align: justify; \"><span style=\"font-size: 13px;\">Kurumumuz web sitesinde gerek genel bilgiye gerekse ayrıntılı bilgiye erişmek isteyen kullanıcılar için bölümler mevcuttur. \"İstatistikler\" bölümündeki başlıkların, \"Alt Kategoriler\" kısmından ilgilenilen konu seçildikten sonra, \"Ara\" butonu aracılığıyla \"Haber Bülteni\", \"İstatistiksel Tablolar\", \"Veritabanları\", \"Raporlar\" ve \"Metaveri\" içeriklerine ulaşılabilmektedir.</span></div><div style=\"text-align: justify;\"><span style=\"font-size: 13px;\">\"E-Hizmetler\" bölümünde yer alan \"Bölgesel İstatistikler\", \"İl Göstergeleri\", \"Uluslararası Seçilmiş Göstergeler\", \"TÜİK Kütüphane\" uygulamaları aracılığı ile uluslararası ve bölgesel düzeyde birçok bilgiye erişilebilmektedir.</span></div><div style=\"text-align: justify;\"><span style=\"font-size: 13px;\">Karşılanamayan bilgi talepleri düzenli olarak derlenmekte ve bu bilgiler ışığında üretim süreçlerine yön verilmektedir.</span></div><div style=\"text-align: justify;\"><span style=\"font-size: 13px;\">Erişilmek istenen bilgilere web sitesinden ulaşılamaması halinde; https://ty.tuik.gov.tr adresi üzerinden bilgi talebi başvurusunda bulunulabilir.&nbsp;</span></div>"
+       },
+       {
+        "title": "12.2. Kullanıcı Memnuniyeti",
+        "content": "<div style=\"text-align: justify; \"><span style=\"font-size: 13px;\">Türkiye İstatistik Kurumu tarafından üretilen istatistikler kullanıcılara çeşitli kanallar yoluyla sunulmakta, hizmet kalitesini arttırmak ve kullanıcı ihtiyaçlarını karşılamak amacıyla da pek çok çalışma yürütülmektedir. Bu çalışmalardan bir tanesi olan memnuniyet anketi, kullanıcı ihtiyaçlarını ve profilini belirlemek, beklentilerini tespit etmek amacıyla kurumsal web sitesi sayfası yoluyla yapılmakta olup araştırmanın sonuçları yıllık olarak raporlanmaktadır.&nbsp;</span></div><div style=\"text-align: justify; \"><span style=\"font-size: 13px;\"><br></span></div><div><span style=\"font-size: 13px;\"> </span></div><div><a href=\"https://anket.tuik.gov.tr/tr/MAnket/b588756c1a9049a09668a26020053334\" target=\"_blank\">Kullanıcı Memnuniyet Araştırması</a><span style=\"font-size: 13px;\"></span></div><div><br></div><div><br></div><div><br></div><div><br></div>"
+       },
+       {
+        "title": "12.3. Tamlık",
+        "content": "<p><span style=\"font-family: Poppins;\">STS yönetmeliğine göre veri tamlık oranı %100'dür.&nbsp;</span></p>"
+       }
+      ]
+     },
+     {
+      "title": "13. Doğruluk ",
+      "detail": [
+       {
+        "title": "13.1. Doğruluk - Genel",
+        "content": "<p>Uygulanabilir değil</p>"
+       },
+       {
+        "title": "13.2. Örneklem Hatası",
+        "content": "<p>Uygulanabilir değil</p>"
+       },
+       {
+        "title": "13.3. Örneklem Dışı Hata",
+        "content": "<p>Uygulanabilir değil</p>"
+       }
+      ]
+     },
+     {
+      "title": "14. Zamanlılık ve Dakiklik",
+      "detail": [
+       {
+        "title": "14.1. Zamanlılık",
+        "content": "<p>Yurt içi ÜFE için yayım tarihi referans periyodunun bitiminden itibaren 3. gündür.</p>"
+       },
+       {
+        "title": "14.2. Dakiklik",
+        "content": "<div class=\"note-placeholder\" style=\"display: block;\"><p><span style=\"font-family: Poppins;\">Kullanıcılara önceden duyurulan tarih ve zam</span><span style=\"font-family: Poppins;\">﻿</span><span style=\"font-family: Poppins;\">ana uyulmaktadır.&nbsp;</span><span style=\"color: rgb(126, 130, 153); font-family: Poppins;\">0 gündür.</span></p></div><div class=\"note-editable card-block\" role=\"textbox\" aria-multiline=\"true\" spellcheck=\"true\" autocorrect=\"true\" style=\"height: 250px;\"><p><br></p></div>"
+       }
+      ]
+     },
+     {
+      "title": "15. Uyumluluk ve Karşılaştırılabilirlik",
+      "detail": [
+       {
+        "title": "15.1. Karşılaştırılabilirlik - Coğrafi (Uluslararası)",
+        "content": "<p>Yİ-ÜFE AB ile karşılaştırılabilir niteliktedir. Metodolojik çalışmalar Eurostat ile yakın işbirliği ile yürütülmektedir. Aynı istatistiksel kavramlar, tüm Türkiye'ye uygulanmaktadır. Coğrafi farklılık bulunmamaktadır.</p>"
+       },
+       {
+        "title": "15.2. Karşılaştırılabilirlik - Zaman",
+        "content": "<p>2005 yılına kadar seriden kırılma yoktur. 2005 yılından sonra Yİ-ÜFE için zincirleme laspayres endeks formülü kullanmaya başlanmıştır.&nbsp;<span style=\"font-size: 1rem;\">CPA 2008'e göre</span><span style=\"font-size: 1rem;\">&nbsp;1994 yılından itibaren kısım, bölüm ve gruplara ait zaman serisi mevcuttur.</span></p>"
+       },
+       {
+        "title": "15.3. Uyumluluk - Diğer İstatistikler",
+        "content": "<p><span style=\"color: rgb(0, 0, 0); font-family: Poppins;\">Diğer veri setleri için (sınırlı çapraz kontroller mümkündür): ÜFE ile TÜFE için geçici bir karşılaştırma yapılır. Diğer araştırmaların önceki verileri ile çapraz kontroller yapılır.</span></p>"
+       },
+       {
+        "title": "15.4. Uyumluluk - İçsel",
+        "content": "<p>Yİ-ÜFE kendi içinde tutarlıdır. Alt düzey fiyat endeksleri toplulaştırılarak , üst düzey endekslere ve endekslerin toplamı elde edilir</p>"
+       }
+      ]
+     },
+     {
+      "title": "16. Maliyet ve Cevaplayıcı Yükü",
+      "detail": [
+       {
+        "title": "16. Maliyet ve Cevaplayıcı Yükü",
+        "content": "<p>Cevaplayıcı, anketi doldurmak için&nbsp; ortalama olarak süre 15 dakika süre harcamaktadır.</p>"
+       }
+      ]
+     },
+     {
+      "title": "17. Veri Revizyonu",
+      "detail": [
+       {
+        "title": "17.1. Veri Revizyon Politikası",
+        "content": "<div style=\"text-align: justify;\"><b>Revizyon Politikası</b></div><div style=\"text-align: justify;\">Mevcut istatistiklerin güvenilir, karşılaştırılabilir, uyumlu, tutarlı ve veri entegrasyonu sağlanarak üretilmesi için yayımlanan verilerde revizyon yapılmasına ilişkin stratejiler \"Türkiye İstatistik Kurumu Başkanlığı Tarafından Üretilen İstatistiki Verilerde Revizyon Yapılmasına İlişkin Usul ve Esaslar Hakkında Yönerge\" ile belirlenmiştir. Bu kapsamda, uzunluk ve derinlik detayında hangi istatistiklerin, hangi nedenden dolayı revize edileceğine ilişkin genel çerçeveyi çizen yönergeye <a href=\"https://www.tuik.gov.tr/Kurumsal/Revizyon_Politikasi#\" target=\"_blank\">web sitesinden</a> ulaşılabilir.</div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\"><br></div><div style=\"text-align: justify;\"><b>Cari Yıl Revizyon Planı</b></div><div style=\"text-align: justify;\">Cari dönemde uygulanacak olan rutin/ana revizyon uygulamalarına ilişkin bilgiler, verinin zaman içinde geçerliliğinin anlaşılması açısından önem taşımaktadır. Bu kapsamda TÜİK, her takvim yılının başında ilgili yılda yayımlanacak tüm istatistiki konu başlıkları için rutin ve/veya ana revizyon durumlarının kamuoyu ile <a href=\"https://www.tuik.gov.tr/Kurumsal/Cari_Yil_Revizyon_Plani\" target=\"_blank\">web sitesinde</a> paylaşmaktadır.</div><div><br></div><div><br></div>"
+       },
+       {
+        "title": "17.2. Veri Revizyon Uygulaması",
+        "content": "<p>Referans yılında herhangi bir revizyon yapılmamaktadır.</p>"
+       }
+      ]
+     },
+     {
+      "title": "18. İstatistiksel İşleme",
+      "detail": [
+       {
+        "title": "18.1. Veri Kaynağı",
+        "content": "<p>Yurt İçi Üretici Fiyat Endeksi hesabında kullanılan veriler Yurt İçi Üretici Fiyat İstatistikleri Aylık Soru Formu’ndan elde edilen verilerden oluşmaktadır.</p><p class=\"MsoNormal\" style=\"background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;\"><span style=\"font-size: 10pt; font-family: Poppins;\">Kapsama alınacak girişimlerin belirlenmesinde “Yıllık Sanayi Ürün (PRODCOM)\nİstatistikleri” verileri kullanılmaktadır.&nbsp; Kapsam belirlenmesinde ilgili\nsanayi sektörünün ülke ekonomisi içerisindeki payı ve ilgili sektördeki\ngirişimlerin payları gözetilmektedir.<o:p></o:p></span></p>"
+       },
+       {
+        "title": "18.2. Veri Toplama Sıklığı",
+        "content": "<p>Aylık</p>"
+       },
+       {
+        "title": "18.3.Veri Toplama Yöntemi",
+        "content": "<p>Yurt İçi Üretici Fiyat Endeksi hesabında kullanılan veriler Yurt İçi Üretici Fiyat İstatistikleri Aylık Soru Formu’ndan elde edilmektedir. Referans ayda maddelerin ağırlıklı ortalama fiyatı veya&nbsp;<span style=\"font-size: 1rem;\">5.,15. ve 24. gün fiyatları derlenmektedir. (Kömür, elektrik, ham petrol, doğalgaz vb. ürünler için aylık ortalama fiyat kullanılmaktadır.)</span></p>"
+       },
+       {
+        "title": "18.4. Veri Doğrulama",
+        "content": "<p>Raporlayıcı birimler ve bölge müdürlükleri veri giriş programı üzerinden gelen editler üzerinden veri girişini kontrol etmektedirler.</p><p><span style=\"font-weight: 600;\">Fiyatların doğrulanması:</span>&nbsp;Uzmanlar, raporlanan fiyat değişikliklerini ve nedenlerini gelen yorumlar ve açıklamalar çerçevesinde analiz ederler. Bölge ofisleri raporlama birimleriyle yakın temas halindedir.</p><p><span style=\"font-size: 1rem;\"><span style=\"font-weight: 600;\">Verilerin işlenmesi ve analizi:</span>&nbsp;Fiyat değişiklikleri önceki dönemlerle ve CPA kategorilerinde karşılaştırılır. Raporlama birimleri ve bölge müdürlükleri tarafından iletilen gerekçeler, açıklamalar ve yorumlar incelenmekte; diğer yerel birimlerden gelen veriler, uluslararası fiyatlar ve idari kayıt verileri ile karşılaştırılmaktadır. Tahmin ve kalite değişikliklerine yönelik hesaplamalar sektör uzmanları tarafından yapılmakta ve kontrol edilmektedir. Ürün bazında ve gruplardaki fiyat değişimlerinin endeksin gelişimine etkisi analiz edilmektedir. Ağırlıklar ve hesaplamaların doğruluğu kontrol edilmektedir.</span></p><p><span style=\"font-size: 1rem;\">Yılda bir kez ağırlıklandırma yapısı en güncel verilerle karşılaştırılmaktadır.</span></p>"
+       },
+       {
+        "title": "18.5. Veri Derleme",
+        "content": "<p style=\"margin: 1.5pt 0cm;\"><span style=\"font-weight: 600;\">Eksik veriler için tahmininde kullanılan yöntemler:</span></p><ul><li style=\"margin: 1.5pt 0cm;\">İdari kayıt verileri (e-fatura)</li><li style=\"margin: 1.5pt 0cm;\">Aynı yerel birime ait ortalama fiyat değişimi</li><li style=\"margin: 1.5pt 0cm;\">CPA 6'lı düzeydeki ağırlıklı ortalama fiyat değişimi</li><li style=\"margin: 1.5pt 0cm;\">CPA 6'lı düzeyde başka cevaplayıcı birim yoksa, CPA 4'lü düzeydeki ağırlıklı ortalama fiyat değişimi</li><li style=\"margin: 1.5pt 0cm;\">Önceki dönem fiyatının değişmediği varsayımı ile 0 değişim</li><li style=\"margin: 1.5pt 0cm;\">Cevaplayıcı birimin model fiyat ve ana girdi bileşen fiyatlaması yöntemleri ile yaptığı tahminler</li></ul><p><b>Kalite değişikliği durumunda kullanılan yöntemler:</b></p><ul><li>Çakışan fiyatlar (Overlapping prices) </li><li>Sadece Eşleşen Modeller (Matched models only) </li><li>Opsiyon fiyatları (Option prices) </li><li>Değişiklik olmayacak şekilde bağlama (Link to show no change)</li><li> Aynı yerel birime ait ortalama fiyat değişimini kullanma</li><li> CPA 6'lı düzeydeki ağırlıklı ortalama fiyat değişimini kullanma</li><li> CPA 6'lı düzeyde başka cevaplayıcı birim yoksa,&nbsp;<span style=\"font-size: 1rem;\">CPA 4'lü düzeydeki ağırlıklı ortalama fiyat değişimini kullanma</span></li></ul><p><span style=\"font-size: 1rem;\"><b>Endeksin türü: </b>Zincirleme laspeyres</span></p><p><b>Ağırlıkların kaynağı:</b>&nbsp; Endeks hesaplamasında kullanılan ağırlıkların kaynakları; Ulusal Hesaplar, Ciro, Yıllık Sanayi Ürün istatistikleri ve Sanayi Üretim verilerinden oluşmaktadır.</p><p><b>Üretim yöntemlerinde planlanan değişiklikler:</b> Yoktur.</p>"
+       },
+       {
+        "title": "18.6. Düzeltme",
+        "content": "<p>Çalışılmayan gün veya&nbsp; mevsim düzeltmesi yapılmamaktadır. Endeksleri derlemek için tek bir hesaplama yöntemi kullanılmaktadır.</p>"
+       }
+      ]
+     },
+     {
+      "title": "19. Ek Bilgi",
+      "detail": [
+       {
+        "title": "19. Ek Bilgi",
+        "content": "<p><a href=\"https://www.tuik.gov.tr/indir/m_t_metaveri/YI-UFE_Madde Sepet_CPA_2008.xls\" target=\"_blank\">Yurt İçi Üretici Fiyat Endeksi- Madde Sepeti, CPA 2008, 2026</a></p><p><a href=\"https://www.tuik.gov.tr/indir/m_t_metaveri/YI-UFE_18_Kasim_agirlik_Kapsam_Bilgileri.xls\" target=\"_blank\">Yurt içi üretici fiyat endeksi kapsamıyla ilgili sayısal bilgiler</a><br><br></p>"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "previousPresses": [
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Eylül 2026",
+    "url": "/tr/press/58034"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Ağustos 2026",
+    "url": "/tr/press/58040"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Temmuz 2026",
+    "url": "/tr/press/58033"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Haziran 2026",
+    "url": "/tr/press/58032"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Mayıs 2026",
+    "url": "/tr/press/58031"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Nisan 2026",
+    "url": "/tr/press/58030"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Mart 2026",
+    "url": "/tr/press/58029"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Şubat 2026",
+    "url": "/tr/press/58039"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Ocak 2026",
+    "url": "/tr/press/58038"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Aralık 2025",
+    "url": "/tr/press/53871"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Kasım 2025",
+    "url": "/tr/press/53863"
+   },
+   {
+    "title": "Yurt İçi Üretici Fiyat Endeksi",
+    "period": "Ekim 2025",
+    "url": "/tr/press/53870"
+   }
+  ]
+ },
+ "isError": false,
+ "message": "ok",
+ "_fikstur_notu": "GET https://veriportali.tuik.gov.tr/api/tr/press/58035 (X-Requested-With: XMLHttpRequest), alindi 2026-12-02; yalniz base64 gorseller cikarildi"
+}

@@ -1,0 +1,477 @@
+{
+  "bicim": 1,
+  "aciklama": "Bağ-Kur (5510 md. 4/1-b) ve isteğe bağlı sigorta primi. Prime esas kazanç taban ile tavan arasına çekilir (md. 82); zorunlu 4/b: MYÖ + GSS + kısa vade (md. 81/1-g), prim borcu yoksa MYÖ'nün indirim puanı Hazinece karşılanır (md. 81/1-j); isteğe bağlı: md. 52 (MYÖ + GSS). Oranlar ve sınırlar Calculator::params() ile Yıllık Parametreler'den girdi olarak gelir; her kalem ayrı kuruşa yuvarlanır. Kuruş yuvarlaması kuruş(x) işleviyle (koddaki Num::round2 ile birebir).",
+  "girdiler": [
+    {
+      "ad": "kazanc",
+      "tur": "sayi",
+      "etiket": "Prime esas kazanç (TL)"
+    },
+    {
+      "ad": "ay",
+      "tur": "sayi",
+      "etiket": "Ay sayısı"
+    },
+    {
+      "ad": "statu",
+      "tur": "secim",
+      "etiket": "Sigortalılık türü",
+      "secenekler": [
+        "zorunlu",
+        "istege"
+      ]
+    },
+    {
+      "ad": "indirimli",
+      "tur": "sayi",
+      "etiket": "5 puan indirimi (1 evet, 0 hayır)"
+    },
+    {
+      "ad": "taban",
+      "tur": "sayi",
+      "etiket": "Prime esas kazanç alt sınırı (asgari ücret)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "tavan",
+      "tur": "sayi",
+      "etiket": "Prime esas kazanç üst sınırı",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "myo",
+      "tur": "sayi",
+      "etiket": "MYÖ oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "gss",
+      "tur": "sayi",
+      "etiket": "GSS oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "kv",
+      "tur": "sayi",
+      "etiket": "Kısa vadeli sigorta oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "indirim_puani",
+      "tur": "sayi",
+      "etiket": "Hazine indirim puanı",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "istege",
+      "tur": "sayi",
+      "etiket": "İsteğe bağlı sigorta oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "istege_gss",
+      "tur": "sayi",
+      "etiket": "İsteğe bağlı sigortada GSS payı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "kazanc > 0 ve kazanc <= 1000000000",
+      "mesaj": "Prime esas kazancı girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "ay >= 1 ve ay <= 12",
+      "mesaj": "Ay sayısı 1 ile 12 arasında olmalıdır."
+    },
+    {
+      "kosul": "statu = \"zorunlu\" veya statu = \"istege\"",
+      "mesaj": "Sigortalılık türünü seçin: zorunlu Bağ-Kur (4/b) ya da isteğe bağlı sigorta."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "zorunlu",
+      "formul": "statu = \"zorunlu\"",
+      "aciklama": "Zorunlu 4/b mi (değilse isteğe bağlı)"
+    },
+    {
+      "ad": "indirim_etkin",
+      "formul": "zorunlu ve indirimli = 1",
+      "aciklama": "5 puan indirimi uygulanır mı (isteğe bağlıda uygulanmaz)"
+    },
+    {
+      "ad": "pek",
+      "formul": "min(max(kazanc; taban); tavan)",
+      "aciklama": "Prime esas kazanç (taban ile tavan arasına çekilir)"
+    },
+    {
+      "ad": "oran",
+      "formul": "eğer(zorunlu; myo + gss + kv; istege)",
+      "aciklama": "Toplam prim oranı (%)"
+    },
+    {
+      "ad": "pek_kurus",
+      "formul": "kuruş(pek)",
+      "aciklama": "Prime esas kazanç (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "myo_primi",
+      "formul": "kuruş(eğer(zorunlu; pek * myo / 100; pek * (istege - istege_gss) / 100))",
+      "aciklama": "MYÖ primi (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "gss_primi",
+      "formul": "kuruş(eğer(zorunlu; pek * gss / 100; pek * istege_gss / 100))",
+      "aciklama": "GSS primi (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "kisa_vade_hesap",
+      "formul": "kuruş(pek * kv / 100)",
+      "aciklama": "Kısa vadeli sigorta primi (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "kisa_vade_primi",
+      "formul": "eğer(zorunlu; kisa_vade_hesap; 0)",
+      "aciklama": "Kısa vadeli sigorta primi (isteğe bağlıda 0)"
+    },
+    {
+      "ad": "hazine_indirimi_hesap",
+      "formul": "kuruş(pek * indirim_puani / 100)",
+      "aciklama": "Hazine indirimi (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "hazine_indirimi",
+      "formul": "eğer(indirim_etkin; hazine_indirimi_hesap; 0)",
+      "aciklama": "Hazine indirimi (uygulanmıyorsa 0)"
+    },
+    {
+      "ad": "toplam",
+      "formul": "kuruş(pek * oran / 100)",
+      "aciklama": "Toplam prim (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "aylik",
+      "formul": "kuruş(toplam - hazine_indirimi)",
+      "aciklama": "Aylık ödenecek prim (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "yillik",
+      "formul": "kuruş(aylik * ay)",
+      "aciklama": "Dönem toplamı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "yillik_indirim",
+      "formul": "kuruş(hazine_indirimi * ay)",
+      "aciklama": "Dönem indirimi (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "pek",
+      "formul": "pek_kurus",
+      "etiket": "Prime esas kazanç"
+    },
+    {
+      "ad": "altinda",
+      "formul": "eğer(kazanc < taban; 1; 0)",
+      "etiket": "Kazanç tabanın altında (1/0)"
+    },
+    {
+      "ad": "ustunde",
+      "formul": "eğer(kazanc > tavan; 1; 0)",
+      "etiket": "Kazanç tavanın üstünde (1/0)"
+    },
+    {
+      "ad": "oran",
+      "etiket": "Toplam prim oranı (%)"
+    },
+    {
+      "ad": "odemeOrani",
+      "formul": "eğer(indirim_etkin; oran - indirim_puani; oran)",
+      "etiket": "Ödenen oran (%)"
+    },
+    {
+      "ad": "myo",
+      "formul": "myo_primi",
+      "etiket": "MYÖ primi"
+    },
+    {
+      "ad": "gss",
+      "formul": "gss_primi",
+      "etiket": "GSS primi"
+    },
+    {
+      "ad": "kv",
+      "formul": "kisa_vade_primi",
+      "etiket": "Kısa vadeli sigorta primi"
+    },
+    {
+      "ad": "toplam",
+      "etiket": "Toplam prim"
+    },
+    {
+      "ad": "indirim",
+      "formul": "hazine_indirimi",
+      "etiket": "Hazine indirimi"
+    },
+    {
+      "ad": "aylik",
+      "etiket": "Aylık ödenecek"
+    },
+    {
+      "ad": "yillik",
+      "etiket": "Dönem toplamı"
+    },
+    {
+      "ad": "yillikIndirim",
+      "formul": "yillik_indirim",
+      "etiket": "Dönem indirimi"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: taban, indirimli, 12 ay",
+      "girdi": {
+        "kazanc": 33030,
+        "ay": 12,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "pek": 33030,
+        "myo": 6936.3,
+        "gss": 4128.75,
+        "kv": 743.18,
+        "toplam": 11808.23,
+        "indirim": 1651.5,
+        "aylik": 10156.73,
+        "yillik": 121880.76
+      }
+    },
+    {
+      "ad": "İndirimsiz (prim borcu var)",
+      "girdi": {
+        "kazanc": 33030,
+        "ay": 12,
+        "statu": "zorunlu",
+        "indirimli": 0,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "indirim": 0,
+        "aylik": 11808.23,
+        "yillik": 141698.76
+      }
+    },
+    {
+      "ad": "50.000 TL indirimli",
+      "girdi": {
+        "kazanc": 50000,
+        "ay": 1,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "aylik": 15375
+      }
+    },
+    {
+      "ad": "Tavan",
+      "girdi": {
+        "kazanc": 297270,
+        "ay": 1,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "toplam": 106274.03,
+        "aylik": 91410.53,
+        "ustunde": 0
+      }
+    },
+    {
+      "ad": "Tavan üstü tavana çekilir",
+      "girdi": {
+        "kazanc": 400000,
+        "ay": 1,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "pek": 297270,
+        "ustunde": 1,
+        "aylik": 91410.53
+      }
+    },
+    {
+      "ad": "Taban altı tabana çekilir",
+      "girdi": {
+        "kazanc": 20000,
+        "ay": 1,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "pek": 33030,
+        "altinda": 1,
+        "aylik": 10156.73
+      }
+    },
+    {
+      "ad": "İsteğe bağlı taban (indirim işaretli olsa da yok)",
+      "girdi": {
+        "kazanc": 33030,
+        "ay": 2,
+        "statu": "istege",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "myo": 6936.3,
+        "gss": 3963.6,
+        "kv": 0,
+        "toplam": 10899.9,
+        "indirim": 0,
+        "aylik": 10899.9,
+        "yillik": 21799.8
+      }
+    },
+    {
+      "ad": "İsteğe bağlı tavan",
+      "girdi": {
+        "kazanc": 297270,
+        "ay": 1,
+        "statu": "istege",
+        "indirimli": 0,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "beklenen": {
+        "aylik": 98099.1
+      }
+    },
+    {
+      "ad": "Sıfır kazanç",
+      "girdi": {
+        "kazanc": 0,
+        "ay": 1,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "hata": "Prime esas kazancı girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "13 ay",
+      "girdi": {
+        "kazanc": 33030,
+        "ay": 13,
+        "statu": "zorunlu",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "hata": "Ay sayısı 1 ile 12 arasında olmalıdır."
+    },
+    {
+      "ad": "Geçersiz statü",
+      "girdi": {
+        "kazanc": 33030,
+        "ay": 1,
+        "statu": "ssk",
+        "indirimli": 1,
+        "taban": 33030,
+        "tavan": 297270,
+        "myo": 21,
+        "gss": 12.5,
+        "kv": 2.25,
+        "indirim_puani": 5,
+        "istege": 33,
+        "istege_gss": 12
+      },
+      "hata": "Sigortalılık türünü seçin: zorunlu Bağ-Kur (4/b) ya da isteğe bağlı sigorta."
+    }
+  ]
+}

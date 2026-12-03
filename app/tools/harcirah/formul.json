@@ -1,0 +1,1243 @@
+{
+    "bicim": 1,
+    "aciklama": "Harcırah. mod = kamu: yurt içi geçici görev yolluğu (6245 s.K.): gündelik G ilk 90 gün tam, 91–180. günler 2/3 (md. 42); konaklama her gece min(belgeli gecelik ücret, sınır), sınır = gündeliğin (91. geceden sonra müstehak gündelik G × 2/3) konaklama oranı % ((H) cetveli dipnotu, md. 33/d; oran tablosu [son gece, %], gece numarasının ≤ olduğu ilk satır); dönem dökümü orana göre (her gecede kuruşa yuvarlanan birikimli tutar); yol gideri belgeli tutar (md. 14). mod = ozel: özel sektörde gündelik istisnası (GVK md. 24): brüt aylık ücretin ≥ olduğu ilk basamağın tutarı (hiçbirine ulaşmıyorsa en düşük basamak). Gündelikler, konaklama oranları ve basamaklar Yıllık Parametreler'den (harcirah_*) kod tarafından okunup girdi olarak gelir. Tutarlar kuruşa yuvarlanır.",
+    "girdiler": [
+        {
+            "ad": "mod",
+            "tur": "secim",
+            "etiket": "Hesap",
+            "secenekler": [
+                "kamu",
+                "ozel"
+            ]
+        },
+        {
+            "ad": "grup",
+            "tur": "secim",
+            "etiket": "Kadro / ek gösterge grubu ((H) cetveli satırı)",
+            "secenekler": [
+                "a1",
+                "a2",
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5"
+            ]
+        },
+        {
+            "ad": "gundelik",
+            "tur": "sayi",
+            "etiket": "Grubun gündeliği (TL)",
+            "kaynak": "parametre",
+            "aciklama": "harcirah_gundelikler (seçilen grubun tutarı; yoksa 0)."
+        },
+        {
+            "ad": "gun",
+            "tur": "sayi",
+            "etiket": "Görev / gündelik gün sayısı"
+        },
+        {
+            "ad": "gece",
+            "tur": "sayi",
+            "etiket": "Konaklama gecesi"
+        },
+        {
+            "ad": "otel",
+            "tur": "sayi",
+            "etiket": "Belgeli gecelik konaklama ücreti (TL)"
+        },
+        {
+            "ad": "yol",
+            "tur": "sayi",
+            "etiket": "Yol gideri (TL)"
+        },
+        {
+            "ad": "konaklama",
+            "tur": "liste",
+            "etiket": "Konaklama sınırı oranları",
+            "kaynak": "parametre",
+            "aciklama": "harcirah_konaklama_oranlari: [son gece, gündeliğin %'si] satırları.",
+            "sutunlar": [
+                {
+                    "ad": "son",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "oran",
+                    "tur": "sayi"
+                }
+            ]
+        },
+        {
+            "ad": "brut",
+            "tur": "sayi",
+            "etiket": "Brüt aylık ücret (TL; özel sektör)"
+        },
+        {
+            "ad": "odenen",
+            "tur": "sayi",
+            "etiket": "Ödenen günlük gündelik (TL; özel sektör)"
+        },
+        {
+            "ad": "basamaklar",
+            "tur": "liste",
+            "etiket": "Özel sektör istisna basamakları",
+            "kaynak": "parametre",
+            "aciklama": "harcirah_ozel_basamaklar: [brüt aylık ücret alt sınırı, istisna gündelik] (kod büyükten küçüğe sıralar).",
+            "sutunlar": [
+                {
+                    "ad": "alt",
+                    "tur": "sayi"
+                },
+                {
+                    "ad": "tutar",
+                    "tur": "sayi"
+                }
+            ]
+        }
+    ],
+    "islevler": [
+        {
+            "ad": "konaklama_orani",
+            "parametreler": [
+                "gece_no"
+            ],
+            "aciklama": "Gece numarasının ≤ olduğu ilk satırın oranı (yoksa 0)",
+            "adimlar": [
+                {
+                    "ad": "tarama",
+                    "plan": {
+                        "satir": "satır_sayısı(konaklama)",
+                        "dur": "bulundu",
+                        "adimlar": [
+                            {
+                                "ad": "bulundu",
+                                "formul": "gece_no <= hücre(konaklama; satır(); \"son\")"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "sonuc": "eğer(son(tarama; \"bulundu\"; yanlış); hücre(konaklama; satır_sayısı(tarama); \"oran\"); 0)"
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "mod <> \"kamu\" veya ((grup = \"a1\" veya grup = \"a2\" veya grup = \"b1\" veya grup = \"b2\" veya grup = \"b3\" veya grup = \"b4\" veya grup = \"b5\") ve gundelik > 0)",
+            "mesaj": "Kadro ve ek gösterge grubunu seçin.",
+            "alan": "grup"
+        },
+        {
+            "kosul": "mod <> \"kamu\" veya (gun >= 1 ve gun <= 180)",
+            "mesaj": "Görev gün sayısı 1 ile 180 arasında tam sayı olmalıdır.",
+            "alan": "gun"
+        },
+        {
+            "kosul": "mod <> \"kamu\" veya (gece >= 0 ve gece <= gun)",
+            "mesaj": "Konaklama gecesi 0 ile görev gün sayısı arasında olmalıdır.",
+            "alan": "gece"
+        },
+        {
+            "kosul": "mod <> \"kamu\" veya (otel >= 0 ve otel <= 1000000)",
+            "mesaj": "Gecelik konaklama ücreti 0 ile 1.000.000 TL arasında olmalıdır.",
+            "alan": "otel"
+        },
+        {
+            "kosul": "mod <> \"kamu\" veya (yol >= 0 ve yol <= 100000000)",
+            "mesaj": "Yol gideri 0 ile 100.000.000 TL arasında olmalıdır.",
+            "alan": "yol"
+        },
+        {
+            "kosul": "mod <> \"ozel\" veya (brut > 0 ve brut <= 100000000)",
+            "mesaj": "Çalışanın brüt aylık ücretini girin (0'dan büyük olmalı).",
+            "alan": "brut"
+        },
+        {
+            "kosul": "mod <> \"ozel\" veya (odenen > 0 ve odenen <= 1000000)",
+            "mesaj": "İşverenin ödediği günlük gündeliği girin (0'dan büyük olmalı).",
+            "alan": "odenen"
+        },
+        {
+            "kosul": "mod <> \"ozel\" veya (gun >= 1 ve gun <= 366)",
+            "mesaj": "Gündelik ödenen gün sayısı 1 ile 366 arasında tam sayı olmalıdır.",
+            "alan": "gun"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "tam_gundelik_gun",
+            "formul": "aşağı(param.harcirah_tam_gundelik_gun)",
+            "aciklama": "md. 42: ilk bu kadar gün tam gündelik — Yıllık Parametreler → harcirah_tam_gundelik_gun (90)"
+        },
+        {
+            "ad": "azalan_pay",
+            "formul": "param.harcirah_azalan_gundelik_pay",
+            "aciklama": "md. 42: sonraki günlerde gündeliğin pay/payda'sı (2/3) — Yıllık Parametreler → harcirah_azalan_gundelik_pay"
+        },
+        {
+            "ad": "azalan_payda",
+            "formul": "param.harcirah_azalan_gundelik_payda",
+            "aciklama": "(payda) — Yıllık Parametreler → harcirah_azalan_gundelik_payda (3)"
+        },
+        {
+            "ad": "tam_gun",
+            "formul": "eğer(mod = \"kamu\"; min(gun; tam_gundelik_gun); 0)"
+        },
+        {
+            "ad": "az_gun",
+            "formul": "eğer(mod = \"kamu\"; max(0; gun - tam_gundelik_gun); 0)"
+        },
+        {
+            "ad": "gundelik_tutari",
+            "formul": "kuruş(gundelik * tam_gun + gundelik * azalan_pay / azalan_payda * az_gun)",
+            "aciklama": "Gündelik ödemesi"
+        },
+        {
+            "ad": "geceler",
+            "aciklama": "Gece gece konaklama sınırı ve ödenen",
+            "plan": {
+                "satir": "eğer(mod = \"kamu\"; gece; 0)",
+                "adimlar": [
+                    {
+                        "ad": "gece_no",
+                        "formul": "satır()"
+                    },
+                    {
+                        "ad": "oran",
+                        "formul": "konaklama_orani(satır())",
+                        "aciklama": "Gündeliğin %'si"
+                    },
+                    {
+                        "ad": "sinir",
+                        "formul": "kuruş(eğer(satır() > tam_gundelik_gun; gundelik * azalan_pay / azalan_payda; gundelik) * oran / 100)",
+                        "aciklama": "91. geceden sonra müstehak gündelik G × 2/3"
+                    },
+                    {
+                        "ad": "odenen_tutar",
+                        "formul": "min(otel; sinir)"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "konaklama_tutari",
+            "formul": "kuruş(topla(geceler; \"odenen_tutar\"))"
+        },
+        {
+            "ad": "oran_sirali",
+            "formul": "sırala(geceler; \"oran\")",
+            "aciklama": "Aynı oranlı geceler yan yana (gece sırası korunur)"
+        },
+        {
+            "ad": "birikim",
+            "aciklama": "Oran dönemi içinde her gecede kuruşa yuvarlanan birikimli tutar",
+            "plan": {
+                "satir": "satır_sayısı(oran_sirali)",
+                "adimlar": [
+                    {
+                        "ad": "oran",
+                        "formul": "hücre(oran_sirali; satır(); \"oran\")"
+                    },
+                    {
+                        "ad": "ilk_gece",
+                        "formul": "hücre(oran_sirali; satır(); \"gece_no\")"
+                    },
+                    {
+                        "ad": "sinir",
+                        "formul": "hücre(oran_sirali; satır(); \"sinir\")"
+                    },
+                    {
+                        "ad": "tutar",
+                        "formul": "kuruş(eğer(satır() > 1 ve önceki(oran; 0) = oran; önceki(tutar; 0); 0) + hücre(oran_sirali; satır(); \"odenen_tutar\"))"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "donemler",
+            "formul": "sırala(grupla(birikim; \"oran\"; \"son:tutar\"); \"ilk_gece\")",
+            "aciklama": "Oran dönemleri (ilk gecesine göre sıralı): oran, sınır, gece (adet), tutar"
+        },
+        {
+            "ad": "yol_tutari",
+            "formul": "kuruş(yol)"
+        },
+        {
+            "ad": "istisna_gunluk",
+            "formul": "eğer(mod <> \"ozel\" veya satır_sayısı(basamaklar) = 0; 0; eğer(brut >= hücre(basamaklar; en_küçük_satır(basamaklar; \"alt\"); \"alt\"); tablo_bul_alt(brut; basamaklar; \"tutar\"); son(basamaklar; \"tutar\")))",
+            "aciklama": "Brüt ücretin ≥ olduğu ilk basamak; hiçbirine ulaşmıyorsa son basamak"
+        },
+        {
+            "ad": "istisna_gunluk_uygulanan",
+            "formul": "min(odenen; istisna_gunluk)"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "gundelik",
+            "etiket": "Gündelik"
+        },
+        {
+            "ad": "tam_gun",
+            "etiket": "Tam gündelik gün"
+        },
+        {
+            "ad": "az_gun",
+            "etiket": "2/3 gündelik gün"
+        },
+        {
+            "ad": "gundelik_tutari",
+            "etiket": "Gündelik ödemesi"
+        },
+        {
+            "ad": "konaklama_tutari",
+            "etiket": "Konaklama"
+        },
+        {
+            "ad": "yol_tutari",
+            "etiket": "Yol gideri"
+        },
+        {
+            "ad": "toplam",
+            "formul": "kuruş(gundelik_tutari + konaklama_tutari + yol_tutari)",
+            "etiket": "Toplam yolluk"
+        },
+        {
+            "ad": "donemler",
+            "etiket": "Konaklama dönemleri (görünüm satırları)"
+        },
+        {
+            "ad": "istisna_gunluk",
+            "etiket": "İstisna gündelik"
+        },
+        {
+            "ad": "toplam_odenen",
+            "formul": "kuruş(odenen * gun)",
+            "etiket": "Toplam ödenen gündelik"
+        },
+        {
+            "ad": "istisna",
+            "formul": "kuruş(istisna_gunluk_uygulanan * gun)",
+            "etiket": "İstisna tutarı"
+        },
+        {
+            "ad": "vergili",
+            "formul": "kuruş((odenen - istisna_gunluk_uygulanan) * gun)",
+            "etiket": "Vergiye tabi kısım"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "İçerik örneği: derece 1–4, 5 gün, 4 gece × 1.500, yol 2.400",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "grup": "b4",
+                "gundelik": 860,
+                "gun": 5,
+                "gece": 4,
+                "otel": 1500,
+                "yol": 2400,
+                "mod": "kamu",
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "gundelik_tutari": 4300,
+                "konaklama_tutari": 5504,
+                "yol_tutari": 2400,
+                "toplam": 12204
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "30 günlük örnek",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "gun": 30,
+                "gece": 30,
+                "otel": 1000,
+                "mod": "kamu",
+                "grup": "b5",
+                "gundelik": 850,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "gundelik_tutari": 25500,
+                "konaklama_tutari": 18500
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "100 gün: 2/3 gündelik ve müstehak gündeliğin %40'ı",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "gun": 100,
+                "gece": 100,
+                "otel": 1000,
+                "mod": "kamu",
+                "grup": "b5",
+                "gundelik": 850,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "tam_gun": 90,
+                "az_gun": 10,
+                "gundelik_tutari": 82166.67,
+                "konaklama_tutari": 46266.7
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Dönem dökümü (100 gece)",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "gun": 100,
+                "gece": 100,
+                "otel": 1000,
+                "mod": "kamu",
+                "grup": "b5",
+                "gundelik": 850,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "donemler": {
+                    "sutunlar": [
+                        "oran",
+                        "ilk_gece",
+                        "sinir",
+                        "tutar",
+                        "adet"
+                    ],
+                    "satirlar": [
+                        {
+                            "oran": 160,
+                            "ilk_gece": 1,
+                            "sinir": 1360,
+                            "tutar": 10000,
+                            "adet": 10
+                        },
+                        {
+                            "oran": 50,
+                            "ilk_gece": 11,
+                            "sinir": 425,
+                            "tutar": 34000,
+                            "adet": 80
+                        },
+                        {
+                            "oran": 40,
+                            "ilk_gece": 91,
+                            "sinir": 226.67,
+                            "tutar": 2266.7,
+                            "adet": 10
+                        }
+                    ]
+                }
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Konaklama belgesi yok",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "grup": "a1",
+                "gundelik": 925,
+                "gun": 3,
+                "gece": 2,
+                "mod": "kamu",
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "konaklama_tutari": 0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Özel sektör örneği",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 45000,
+                "odenen": 1200,
+                "gun": 5,
+                "grup": "b5",
+                "gundelik": 850,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna_gunluk": 900,
+                "istisna": 4500,
+                "vergili": 1500,
+                "toplam_odenen": 6000
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Basamak sınırı 40.762,28",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 40762.28,
+                "odenen": 1000,
+                "grup": "b5",
+                "gundelik": 850,
+                "gun": 1,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna_gunluk": 900
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Basamak 40.762,27",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 40762.27,
+                "odenen": 1000,
+                "grup": "b5",
+                "gundelik": 850,
+                "gun": 1,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna_gunluk": 890
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "En düşük basamak",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 27236.5,
+                "odenen": 1000,
+                "grup": "b5",
+                "gundelik": 850,
+                "gun": 1,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna_gunluk": 850
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Orta basamaklar",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 37500,
+                "odenen": 1000,
+                "grup": "b5",
+                "gundelik": 850,
+                "gun": 1,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "beklenen": {
+                "istisna_gunluk": 870
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "181 gün",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "gun": 181,
+                "mod": "kamu",
+                "grup": "b5",
+                "gundelik": 850,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "hata": "Görev gün sayısı 1 ile 180 arasında tam sayı olmalıdır."
+        },
+        {
+            "ad": "Gece gün sayısından fazla",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "gun": 3,
+                "gece": 4,
+                "mod": "kamu",
+                "grup": "b5",
+                "gundelik": 850,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "hata": "Konaklama gecesi 0 ile görev gün sayısı arasında olmalıdır."
+        },
+        {
+            "ad": "Grup yok",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "grup": "x",
+                "gundelik": 0,
+                "mod": "kamu",
+                "gun": 1,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "brut": 0,
+                "odenen": 0,
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "hata": "Kadro ve ek gösterge grubunu seçin."
+        },
+        {
+            "ad": "Özel: gün 367",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 45000,
+                "odenen": 1200,
+                "gun": 367,
+                "grup": "b5",
+                "gundelik": 850,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "hata": "Gündelik ödenen gün sayısı 1 ile 366 arasında tam sayı olmalıdır."
+        },
+        {
+            "ad": "Özel: brüt 0",
+            "param": {"harcirah_tam_gundelik_gun": 90, "harcirah_azalan_gundelik_pay": 2, "harcirah_azalan_gundelik_payda": 3},
+            "girdi": {
+                "mod": "ozel",
+                "brut": 0,
+                "odenen": 1200,
+                "grup": "b5",
+                "gundelik": 850,
+                "gun": 1,
+                "gece": 0,
+                "otel": 0,
+                "yol": 0,
+                "konaklama": [
+                    {
+                        "son": 10,
+                        "oran": 160
+                    },
+                    {
+                        "son": 90,
+                        "oran": 50
+                    },
+                    {
+                        "son": 180,
+                        "oran": 40
+                    }
+                ],
+                "basamaklar": [
+                    {
+                        "alt": 40762.28,
+                        "tutar": 900
+                    },
+                    {
+                        "alt": 40478.69,
+                        "tutar": 890
+                    },
+                    {
+                        "alt": 37957.87,
+                        "tutar": 880
+                    },
+                    {
+                        "alt": 33546.43,
+                        "tutar": 870
+                    },
+                    {
+                        "alt": 27236.51,
+                        "tutar": 860
+                    },
+                    {
+                        "alt": 0,
+                        "tutar": 850
+                    }
+                ]
+            },
+            "hata": "Çalışanın brüt aylık ücretini girin (0'dan büyük olmalı)."
+        }
+    ]
+}

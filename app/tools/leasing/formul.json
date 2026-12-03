@@ -1,0 +1,688 @@
+{
+ "bicim": 1,
+ "aciklama": "Leasing ile kredinin net bugünkü değer (NBD) karşılaştırması. Kredi: tutar = varlık bedeli; taksit ve ödeme planı kredi aracının yöntemiyle (vergili oran = faiz × (1 + (KKDF + BSMV) / 100), anüite, son taksitte kuruş farkı); KKDF/BSMV kredi türüne göre Yıllık Parametreler. Ay 0: malın KDV'si + tahsis ücreti (BSMV dahil; tüketici kredisinde %15, ticari %5); ay 1…n taksit; KDV indirimi seçiliyse malın KDV'si ay 1'de geri gelir. Leasing: ay 0 peşinat + dosya masrafı (KDV'leriyle, leasing oranı), ay 1…n kira + KDV, ay n satın alma opsiyonu + KDV; KDV indirimi seçiliyse her KDV ertesi ay geri gelir. NBD = Σ nakit çıkışı × iskonto çarpanı (d₀ = 1, dₜ = dₜ₋₁ / (1 + iskonto)). Düşük NBD daha ucuzdur.",
+ "girdiler": [
+  {
+   "ad": "bedel",
+   "tur": "sayi",
+   "etiket": "Varlık bedeli (KDV hariç, TL) — kredi tutarı"
+  },
+  {
+   "ad": "kdv_orani",
+   "tur": "sayi",
+   "etiket": "Varlığın KDV oranı (%)"
+  },
+  {
+   "ad": "kredi_tur",
+   "tur": "secim",
+   "etiket": "Kredi türü",
+   "secenekler": [
+    "ticari",
+    "tuketici"
+   ]
+  },
+  {
+   "ad": "faiz",
+   "tur": "sayi",
+   "etiket": "Kredinin aylık faiz oranı (%)"
+  },
+  {
+   "ad": "vade",
+   "tur": "sayi",
+   "etiket": "Vade (ay; kredi ve leasing)"
+  },
+  {
+   "ad": "tahsis",
+   "tur": "sayi",
+   "etiket": "Kredi tahsis ücreti (BSMV hariç, TL; boşsa 0)"
+  },
+  {
+   "ad": "kira",
+   "tur": "sayi",
+   "etiket": "Leasing aylık kirası (KDV hariç, TL)"
+  },
+  {
+   "ad": "pesinat",
+   "tur": "sayi",
+   "etiket": "Leasing peşinatı (KDV hariç, TL; boşsa 0)"
+  },
+  {
+   "ad": "dosya",
+   "tur": "sayi",
+   "etiket": "Leasing dosya masrafı (KDV hariç, TL; boşsa 0)"
+  },
+  {
+   "ad": "opsiyon",
+   "tur": "sayi",
+   "etiket": "Satın alma opsiyonu bedeli (KDV hariç, TL; boşsa 0)"
+  },
+  {
+   "ad": "leasing_kdv_orani",
+   "tur": "sayi",
+   "etiket": "Leasing kirasının KDV oranı (%)"
+  },
+  {
+   "ad": "iskonto",
+   "tur": "sayi",
+   "etiket": "Aylık iskonto oranı (%) — paranın alternatif getirisi"
+  },
+  {
+   "ad": "kdv_indirim",
+   "tur": "sayi",
+   "etiket": "KDV ertesi ay indirilebiliyor (1/0)"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "bedel > 0 ve bedel <= 1000000000000",
+   "mesaj": "Varlık bedelini girin (KDV hariç, 0'dan büyük; ondalık için virgül).",
+   "alan": "bedel"
+  },
+  {
+   "kosul": "kdv_orani >= 0 ve kdv_orani <= 100",
+   "mesaj": "Varlığın KDV oranını seçin.",
+   "alan": "kdv"
+  },
+  {
+   "kosul": "faiz >= 0 ve faiz <= 20",
+   "mesaj": "Kredinin aylık faiz oranını 0 ile 20 arasında girin (ör. 3,5).",
+   "alan": "faiz"
+  },
+  {
+   "kosul": "vade >= 1 ve vade <= 360 ve vade = aşağı(vade)",
+   "mesaj": "Vadeyi 1 ile 360 ay arasında tam sayı olarak girin.",
+   "alan": "vade"
+  },
+  {
+   "kosul": "tahsis >= 0 ve tahsis < bedel",
+   "mesaj": "Tahsis ücreti 0 veya daha büyük ve varlık bedelinden küçük olmalıdır (boş bırakılabilir).",
+   "alan": "tahsis"
+  },
+  {
+   "kosul": "kira > 0 ve kira <= 1000000000000",
+   "mesaj": "Leasing teklifindeki aylık kirayı girin (KDV hariç, 0'dan büyük).",
+   "alan": "kira"
+  },
+  {
+   "kosul": "pesinat >= 0 ve pesinat <= 1000000000000",
+   "mesaj": "Leasing peşinatı 0 veya daha büyük olmalıdır (boş bırakılabilir).",
+   "alan": "pesinat"
+  },
+  {
+   "kosul": "dosya >= 0 ve dosya <= 1000000000000",
+   "mesaj": "Dosya masrafı 0 veya daha büyük olmalıdır (boş bırakılabilir).",
+   "alan": "dosya"
+  },
+  {
+   "kosul": "opsiyon >= 0 ve opsiyon <= 1000000000000",
+   "mesaj": "Satın alma opsiyonu bedeli 0 veya daha büyük olmalıdır (boş bırakılabilir).",
+   "alan": "opsiyon"
+  },
+  {
+   "kosul": "leasing_kdv_orani >= 0 ve leasing_kdv_orani <= 100",
+   "mesaj": "Leasing kirasının KDV oranını seçin.",
+   "alan": "leasing_kdv"
+  },
+  {
+   "kosul": "iskonto >= 0 ve iskonto <= 20",
+   "mesaj": "Aylık iskonto oranını 0 ile 20 arasında girin (ör. 3).",
+   "alan": "iskonto"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "kkdf",
+   "formul": "eğer(kredi_tur = \"tuketici\"; param.kkdf_tuketici; param.kkdf_ticari)",
+   "aciklama": "Kredi türüne göre KKDF oranı (%)"
+  },
+  {
+   "ad": "bsmv",
+   "formul": "eğer(kredi_tur = \"tuketici\"; param.bsmv_tuketici; param.bsmv_ticari)",
+   "aciklama": "Kredi türüne göre BSMV oranı (%; faiz üzerinden)"
+  },
+  {
+   "ad": "aylik_faiz",
+   "formul": "faiz / 100",
+   "aciklama": "Aylık akdi faiz (ondalık)"
+  },
+  {
+   "ad": "vergili_oran",
+   "formul": "aylik_faiz * (1 + (kkdf + bsmv) / 100)",
+   "aciklama": "KKDF ve BSMV eklenmiş aylık oran (taksit hesabı)"
+  },
+  {
+   "ad": "taksit",
+   "formul": "kuruş(eğer(vergili_oran > 0; bedel * vergili_oran / (1 - üs(1 + vergili_oran; -vade)); bedel / vade))",
+   "aciklama": "Eşit kredi taksiti (kredi aracıyla aynı)"
+  },
+  {
+   "ad": "odeme_plani",
+   "aciklama": "Kredi ödeme planı (kredi aracıyla aynı adımlar)",
+   "plan": {
+    "satir": "vade",
+    "adimlar": [
+     {
+      "ad": "kalan_once",
+      "formul": "önceki(kalan; bedel)"
+     },
+     {
+      "ad": "faiz_tutari",
+      "formul": "kuruş(kalan_once * aylik_faiz)"
+     },
+     {
+      "ad": "kkdf_tutari",
+      "formul": "kuruş(faiz_tutari * kkdf / 100)"
+     },
+     {
+      "ad": "bsmv_tutari",
+      "formul": "kuruş(faiz_tutari * bsmv / 100)"
+     },
+     {
+      "ad": "anapara",
+      "formul": "eğer(satır() = vade; kuruş(kalan_once); kuruş(taksit - faiz_tutari - kkdf_tutari - bsmv_tutari))",
+      "aciklama": "Son taksitte kalanın tamamı"
+     },
+     {
+      "ad": "taksit_tutari",
+      "formul": "eğer(satır() = vade; kuruş(anapara + faiz_tutari + kkdf_tutari + bsmv_tutari); taksit)",
+      "aciklama": "Son taksit kuruş farkıyla düzelir"
+     },
+     {
+      "ad": "kalan",
+      "formul": "kuruş(kalan_once - anapara)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "tahsis_bsmv",
+   "formul": "eğer(kredi_tur = \"tuketici\"; param.bsmv_tuketici; param.kredi_tahsis_bsmv)",
+   "aciklama": "Tahsis ücretinin BSMV oranı: tüketici kredisinde lehe alınan paralar %15 (98/11591 md. 1/1-ğ, 7345 s. CK), diğerlerinde %5"
+  },
+  {
+   "ad": "tahsis_odenen",
+   "formul": "kuruş(tahsis * (1 + tahsis_bsmv / 100))",
+   "aciklama": "Ödenen tahsis ücreti (BSMV dahil)"
+  },
+  {
+   "ad": "kredi_kdv",
+   "formul": "kuruş(bedel * kdv_orani / 100)",
+   "aciklama": "Kredili alımda peşin ödenen KDV"
+  },
+  {
+   "ad": "leasing_kdv",
+   "formul": "leasing_kdv_orani / 100",
+   "aciklama": "Leasing ödemelerinin KDV oranı (ondalık)"
+  },
+  {
+   "ad": "pesinat_kdv",
+   "formul": "kuruş(pesinat * leasing_kdv)"
+  },
+  {
+   "ad": "dosya_kdv",
+   "formul": "kuruş(dosya * leasing_kdv)",
+   "aciklama": "Dosya masrafı kiralama işleminin parçası: leasing KDV oranı (KDVK md. 24)"
+  },
+  {
+   "ad": "kira_kdv",
+   "formul": "kuruş(kira * leasing_kdv)"
+  },
+  {
+   "ad": "opsiyon_kdv",
+   "formul": "kuruş(opsiyon * leasing_kdv)"
+  },
+  {
+   "ad": "indirim",
+   "formul": "kdv_indirim = 1",
+   "aciklama": "Ödenen KDV ertesi ay indirilir (geri gelir)"
+  },
+  {
+   "ad": "nakit_akisi",
+   "aciklama": "Ay 0 … vade + 1 nakit çıkışları ve iskonto çarpanı",
+   "plan": {
+    "satir": "vade + 2",
+    "adimlar": [
+     {
+      "ad": "ay",
+      "formul": "satır() - 1"
+     },
+     {
+      "ad": "iskonto_carpani",
+      "formul": "eğer(ay = 0; 1; önceki(iskonto_carpani; 1) / (1 + iskonto / 100))",
+      "aciklama": "1 / (1 + iskonto)^ay, ardışık bölmeyle"
+     },
+     {
+      "ad": "kredi_cikis",
+      "formul": "eğer(ay = 0; kredi_kdv + tahsis_odenen; 0) + eğer(ay >= 1 ve ay <= vade; hücre(odeme_plani; ay; \"taksit_tutari\"); 0) - eğer(ay = 1 ve indirim; kredi_kdv; 0)",
+      "aciklama": "Kredi yolunda o ayın net nakit çıkışı"
+     },
+     {
+      "ad": "leasing_cikis",
+      "formul": "eğer(ay = 0; pesinat + pesinat_kdv + dosya + dosya_kdv; 0) + eğer(ay >= 1 ve ay <= vade; kira + kira_kdv; 0) + eğer(ay = vade; opsiyon + opsiyon_kdv; 0) - eğer(indirim; eğer(ay = 1; pesinat_kdv + dosya_kdv; 0) + eğer(ay >= 2 ve ay <= vade + 1; kira_kdv; 0) + eğer(ay = vade + 1; opsiyon_kdv; 0); 0)",
+      "aciklama": "Leasing yolunda o ayın net nakit çıkışı"
+     },
+     {
+      "ad": "kredi_bd",
+      "formul": "kredi_cikis * iskonto_carpani"
+     },
+     {
+      "ad": "leasing_bd",
+      "formul": "leasing_cikis * iskonto_carpani"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "kredi_nbd",
+   "formul": "kuruş(topla(nakit_akisi; \"kredi_bd\"))",
+   "aciklama": "Kredi yolunun net bugünkü değeri"
+  },
+  {
+   "ad": "leasing_nbd",
+   "formul": "kuruş(topla(nakit_akisi; \"leasing_bd\"))",
+   "aciklama": "Leasing yolunun net bugünkü değeri"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "rows",
+   "formul": "nakit_akisi",
+   "etiket": "Aylık nakit akışı"
+  },
+  {
+   "ad": "vergiliOran",
+   "formul": "vergili_oran * 100",
+   "etiket": "Kredinin vergili aylık oranı (%)"
+  },
+  {
+   "ad": "kkdfOrani",
+   "formul": "kkdf",
+   "etiket": "KKDF oranı (%)"
+  },
+  {
+   "ad": "bsmvOrani",
+   "formul": "bsmv",
+   "etiket": "BSMV oranı (%)"
+  },
+  {
+   "ad": "taksit",
+   "etiket": "Kredi taksiti"
+  },
+  {
+   "ad": "krediToplamTaksit",
+   "formul": "kuruş(topla(odeme_plani; \"taksit_tutari\"))",
+   "etiket": "Kredi taksitleri toplamı"
+  },
+  {
+   "ad": "krediFaiz",
+   "formul": "kuruş(topla(odeme_plani; \"faiz_tutari\"))",
+   "etiket": "Toplam kredi faizi"
+  },
+  {
+   "ad": "krediKkdf",
+   "formul": "kuruş(topla(odeme_plani; \"kkdf_tutari\"))",
+   "etiket": "Toplam KKDF"
+  },
+  {
+   "ad": "krediBsmv",
+   "formul": "kuruş(topla(odeme_plani; \"bsmv_tutari\"))",
+   "etiket": "Toplam BSMV"
+  },
+  {
+   "ad": "krediKdv",
+   "formul": "kredi_kdv",
+   "etiket": "Kredili alımda KDV"
+  },
+  {
+   "ad": "tahsisOdenen",
+   "formul": "tahsis_odenen",
+   "etiket": "Tahsis ücreti (BSMV dahil)"
+  },
+  {
+   "ad": "tahsisBsmvOrani",
+   "formul": "tahsis_bsmv",
+   "etiket": "Tahsis ücreti BSMV oranı (%)"
+  },
+  {
+   "ad": "krediNakit",
+   "formul": "kuruş(topla(nakit_akisi; \"kredi_cikis\"))",
+   "etiket": "Kredi yolunda toplam net nakit çıkışı"
+  },
+  {
+   "ad": "krediNbd",
+   "formul": "kredi_nbd",
+   "etiket": "Kredi NBD"
+  },
+  {
+   "ad": "leasingToplamKira",
+   "formul": "kuruş(kira * vade)",
+   "etiket": "Leasing kiraları toplamı (KDV hariç)"
+  },
+  {
+   "ad": "leasingKdv",
+   "formul": "kuruş(pesinat_kdv + dosya_kdv + kira_kdv * vade + opsiyon_kdv)",
+   "etiket": "Leasing ödemelerinin KDV'si"
+  },
+  {
+   "ad": "leasingNakit",
+   "formul": "kuruş(topla(nakit_akisi; \"leasing_cikis\"))",
+   "etiket": "Leasing yolunda toplam net nakit çıkışı"
+  },
+  {
+   "ad": "leasingNbd",
+   "formul": "leasing_nbd",
+   "etiket": "Leasing NBD"
+  },
+  {
+   "ad": "fark",
+   "formul": "kuruş(kredi_nbd - leasing_nbd)",
+   "etiket": "Kredi NBD − leasing NBD (pozitifse leasing ucuz)"
+  },
+  {
+   "ad": "kiraAz",
+   "formul": "eğer(pesinat + kira * vade + opsiyon < bedel; 1; 0)",
+   "etiket": "Leasing ödemeleri varlık bedelinden az (teklifi kontrol edin)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: kredi 1.000.000, %3,5, 24 ay, ticari",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "taksit": 63422.77,
+    "vergiliOran": 3.675,
+    "krediToplamTaksit": 1522146.65
+   },
+   "tolerans": 1e-06
+  },
+  {
+   "ad": "Örnek 3–4: NBD (iskonto %3, tahsis 5.000 + BSMV; son taksit kuruş farkı dahil)",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 5000,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "tahsisOdenen": 5250,
+    "krediNbd": 1085174.32,
+    "leasingNbd": 1022051.75,
+    "fark": 63122.57
+   }
+  },
+  {
+   "ad": "Örnek 2: BSMV hariç kontrol (tüketici %0 pinli)",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "tuketici",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 0,
+    "bsmv_tuketici": 0,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "taksit": 62272.83
+   }
+  },
+  {
+   "ad": "KDV indirimi yok: KDV maliyet olur",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 0
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "krediKdv": 200000,
+    "leasingKdv": 288000
+   }
+  },
+  {
+   "ad": "Opsiyon ve peşinat",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 100000,
+    "dosya": 2000,
+    "opsiyon": 1000,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "leasingKdv": 308600,
+    "kiraAz": 0
+   }
+  },
+  {
+   "ad": "Kira toplamı bedelden az uyarısı",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": 30000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "kiraAz": 1
+   }
+  },
+  {
+   "ad": "Faizsiz kredi",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 0,
+    "vade": 10,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "taksit": 100000,
+    "krediFaiz": 0
+   }
+  },
+  {
+   "ad": "Hata: vade 0",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 0,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "hata": "Vadeyi 1 ile 360 ay arasında tam sayı olarak girin."
+  },
+  {
+   "ad": "Hata: kira boş",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": -1,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "hata": "Leasing teklifindeki aylık kirayı girin (KDV hariç, 0'dan büyük)."
+  },
+  {
+   "ad": "Hata: iskonto 25",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "ticari",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 0,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 25,
+    "kdv_indirim": 1
+   },
+   "hata": "Aylık iskonto oranını 0 ile 20 arasında girin (ör. 3)."
+  },
+  {
+   "ad": "Tüketici kredisi: tahsis BSMV %15 (5.000 → 5.750)",
+   "girdi": {
+    "bedel": 1000000,
+    "kdv_orani": 20,
+    "kredi_tur": "tuketici",
+    "faiz": 3.5,
+    "vade": 24,
+    "tahsis": 5000,
+    "kira": 60000,
+    "pesinat": 0,
+    "dosya": 0,
+    "opsiyon": 0,
+    "leasing_kdv_orani": 20,
+    "iskonto": 3,
+    "kdv_indirim": 1
+   },
+   "param": {
+    "kkdf_ticari": 0,
+    "bsmv_ticari": 5,
+    "kkdf_tuketici": 15,
+    "bsmv_tuketici": 15,
+    "kredi_tahsis_bsmv": 5,
+    "kdv_genel": 20
+   },
+   "beklenen": {
+    "tahsisOdenen": 5750,
+    "tahsisBsmvOrani": 15
+   }
+  }
+ ]
+}

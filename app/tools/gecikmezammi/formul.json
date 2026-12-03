@@ -1,0 +1,1563 @@
+{
+ "bicim": 1,
+ "aciklama": "6183 sayılı Kanun md. 51 gecikme zammı (App\\Tools\\Gecikmezammi\\Calculator::hesapla). Zam vadenin ertesi gününden ödeme gününe (dahil) kadar işler; süre oran tarihçesinin değişiklik tarihlerinde dönemlere bölünür (27.11.2026'dan itibaren %3,2 — 12028 s. CK; geçmiş günler kendi dönemlerinin oranıyla). Her dönemde: tam ay × aylık oran + kalan gün × günlük oran; günlük oran = aylık / 30, kesir olarak 6 haneye yukarı yuvarlanır (TÜRMOB). Dönem zammı kuruşa yuvarlanır; toplam bu tutarların toplamıdır. Alacak türü (kip): aylık orana 'katsayi' uygulanır (vergi/belediye/vergi ziyaı cezası 1; mahkemelerce verilen ceza nitelikli alacaklar oranın yarısı; diğer para cezaları 0 = gecikme zammı uygulanmaz — 6183 md. 51/3); köylerde tahsildarca toplanan alacaklarda (md. 53) süreye bağlı olmayan tek seferlik 'tek_sefer_orani'. Katsayı ve tek seferlik oranı aracın kodu alacak türünden ve Yıllık Parametreler'den (gecikmezammi_mahkeme_ceza_katsayi, gecikmezammi_koy_orani) verir.",
+ "girdiler": [
+  {
+   "ad": "tutar",
+   "tur": "sayi",
+   "etiket": "Vadesinde ödenmeyen borç (asıl)"
+  },
+  {
+   "ad": "vade",
+   "tur": "tarih",
+   "etiket": "Vade tarihi (son ödeme günü)"
+  },
+  {
+   "ad": "odeme",
+   "tur": "tarih",
+   "etiket": "Ödeme tarihi"
+  },
+  {
+   "ad": "oranlar",
+   "tur": "liste",
+   "kaynak": "parametre",
+   "etiket": "Gecikme zammı oran tarihçesi",
+   "aciklama": "Yıllık Parametreler → gecikmezammi_oran_tarihcesi ([[başlangıç, aylık %], …]). Kod JSON'u doğrular, tarihe göre sıralar, bozuksa varsayılan tarihçeyi verir. Hangi güne hangi oranın düştüğü formülde seçilir; yeni oran için tarihçeye satır ekleyin.",
+   "sutunlar": [
+    {
+     "ad": "baslangic",
+     "tur": "tarih"
+    },
+    {
+     "ad": "oran",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "katsayi",
+   "tur": "sayi",
+   "kaynak": "kod",
+   "etiket": "Aylık orana katsayı (alacak türü)",
+   "aciklama": "Aracın kodu alacak türünden verir: vergi, belediye, vergi ziyaı cezası, ecrimisil 1; mahkemelerce verilen ceza nitelikli alacaklar Yıllık Parametreler → gecikmezammi_mahkeme_ceza_katsayi (0,5; 6183 md. 51/3); diğer para cezaları 0 (gecikme zammı uygulanmaz)."
+  },
+  {
+   "ad": "tek_sefer_orani",
+   "tur": "sayi",
+   "kaynak": "kod",
+   "etiket": "Tek seferlik zam oranı (%)",
+   "aciklama": "Aracın kodu verir: köylerde tahsildarca toplanan alacaklarda Yıllık Parametreler → gecikmezammi_koy_orani (%10; 6183 md. 53), diğer türlerde 0."
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "tutar > 0 ve tutar <= 1e13",
+   "mesaj": "Borç tutarını girin (0'dan büyük olmalı).",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "odeme > vade",
+   "mesaj": "Ödeme tarihi vade tarihinden sonra olmalıdır; vadesinde yapılan ödemeye gecikme zammı uygulanmaz.",
+   "alan": "vade,odeme"
+  },
+  {
+   "kosul": "satır_sayısı(oranlar) > 0 ve vade >= gün_ekle(hücre(oranlar; 1; \"baslangic\"); -1)",
+   "mesaj": "Oran tablosu 19.11.2009 tarihinden başlıyor; daha eski vadeler için hesap yapılamaz.",
+   "alan": "vade"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "ilk_gun",
+   "formul": "gün_ekle(vade; 1)",
+   "aciklama": "Zammın işlemeye başladığı gün (vadenin ertesi günü)"
+  },
+  {
+   "ad": "donemler",
+   "aciklama": "Oran tarihçesinin her satırı bir dönem; borcun gecikme süresine düşmeyen dönemler hesaba katılmaz (uygulanir = yanlış)",
+   "plan": {
+    "satir": "satır_sayısı(oranlar)",
+    "adimlar": [
+     {
+      "ad": "oran_baslangic",
+      "formul": "hücre(oranlar; satır(); \"baslangic\")",
+      "aciklama": "Oranın yürürlüğe girdiği gün"
+     },
+     {
+      "ad": "oran_bitis",
+      "formul": "eğer(satır() < satır_sayısı(oranlar); gün_ekle(hücre(oranlar; satır() + 1; \"baslangic\"); -1); odeme)",
+      "aciklama": "Sonraki oranın başlangıcından bir önceki gün (son oranda ödeme günü)"
+     },
+     {
+      "ad": "baslangic",
+      "formul": "eğer(oran_baslangic > ilk_gun; oran_baslangic; ilk_gun)",
+      "aciklama": "Dönemin borca uygulanan ilk günü"
+     },
+     {
+      "ad": "bitis",
+      "formul": "eğer(oran_bitis < odeme; oran_bitis; odeme)",
+      "aciklama": "Dönemin borca uygulanan son günü"
+     },
+     {
+      "ad": "uygulanir",
+      "formul": "baslangic <= bitis",
+      "aciklama": "Dönem gecikme süresine düşüyor mu"
+     },
+     {
+      "ad": "ay",
+      "formul": "eğer(uygulanir; ay_farkı(gün_ekle(baslangic; -1); bitis); 0)",
+      "aciklama": "Tam takvim ayı (ay sonu kırpmalı)"
+     },
+     {
+      "ad": "gun",
+      "formul": "eğer(uygulanir; gün_farkı(ay_ekle(gün_ekle(baslangic; -1); ay); bitis); 0)",
+      "aciklama": "Tam aylardan artan gün"
+     },
+     {
+      "ad": "oran",
+      "formul": "hücre(oranlar; satır(); \"oran\") * katsayi",
+      "aciklama": "Aylık oran (%); alacak türü katsayısıyla (mahkeme cezalarında yarısı, uygulanmayan türde 0)"
+     },
+     {
+      "ad": "gunluk_oran",
+      "formul": "yukarı(yuvarla_tam(oran * 10000 / 30; 6)) / 10000",
+      "aciklama": "Aylık oran / 30, kesir olarak 6 haneye yukarı yuvarlanır (3,2 → 0,1067; 3,7 → 0,1234)"
+     },
+     {
+      "ad": "uygulanan_ham",
+      "formul": "ay * oran + gun * gunluk_oran",
+      "aciklama": "Dönemde uygulanan toplam oran (%)"
+     },
+     {
+      "ad": "uygulanan",
+      "formul": "yuvarla_tam(uygulanan_ham; 4)"
+     },
+     {
+      "ad": "zam",
+      "formul": "eğer(uygulanir; yuvarla_tam(tutar * uygulanan_ham / 100; 2); 0)",
+      "aciklama": "Dönemin gecikme zammı (kuruşa)"
+     },
+     {
+      "ad": "zam_toplami",
+      "formul": "önceki(zam_toplami; 0) + zam"
+     },
+     {
+      "ad": "oran_toplami",
+      "formul": "önceki(oran_toplami; 0) + uygulanan_ham"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "tek_sefer",
+   "formul": "tek_sefer_orani > 0",
+   "aciklama": "Süreye bağlı olmayan tek seferlik zam mı (6183 md. 53)"
+  },
+  {
+   "ad": "toplam_zam",
+   "formul": "eğer(tek_sefer; yuvarla_tam(tutar * tek_sefer_orani / 100; 2); yuvarla_tam(son(donemler; \"zam_toplami\"; 0); 2))",
+   "aciklama": "Dönem zamlarının toplamı; tek seferlik zamda tutar × oran"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "toplamZam",
+   "formul": "toplam_zam",
+   "etiket": "Gecikme zammı"
+  },
+  {
+   "ad": "toplamOran",
+   "formul": "eğer(tek_sefer; tek_sefer_orani; yuvarla_tam(son(donemler; \"oran_toplami\"; 0); 4))",
+   "etiket": "Toplam uygulanan oran (%)"
+  },
+  {
+   "ad": "odenecek",
+   "formul": "yuvarla_tam(tutar + toplam_zam; 2)",
+   "etiket": "Ödenecek toplam (asıl + zam)"
+  },
+  {
+   "ad": "toplamGun",
+   "formul": "gün_farkı(vade; odeme)",
+   "etiket": "Gecikilen süre (gün)"
+  },
+  {
+   "ad": "donemler",
+   "formul": "donemler",
+   "etiket": "Dönem dökümü (görünüm satırları: uygulanir = doğru olanlar)"
+  },
+  {
+   "ad": "uygulanmaz",
+   "formul": "değil tek_sefer ve katsayi = 0",
+   "etiket": "Gecikme zammı uygulanmaz (diğer para cezaları)"
+  },
+  {
+   "ad": "tekSefer",
+   "formul": "tek_sefer",
+   "etiket": "Tek seferlik zam (köy alacağı, md. 53)"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 10.000 TL, vade 26.03.2025, ödeme 15.01.2026 (%4,5 → %3,7)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2025-03-26",
+    "odeme": "2026-01-15",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 4182.02,
+    "odenecek": 14182.02,
+    "toplamGun": 295,
+    "toplamOran": 41.8202
+   }
+  },
+  {
+   "ad": "Tek gün gecikme (31.01 → 01.02.2026)",
+   "girdi": {
+    "tutar": 1000,
+    "vade": "2026-01-31",
+    "odeme": "2026-02-01",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 1.23
+   }
+  },
+  {
+   "ad": "Üç dönem: vade 31.03.2024 (%3,5 → %4,5 → %3,7)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2024-03-31",
+    "odeme": "2026-01-15",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 9355.42
+   }
+  },
+  {
+   "ad": "2019 dönemleri (1266, 1592, 1947 s. CK)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2019-06-30",
+    "odeme": "2019-12-31",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 1355.78
+   }
+  },
+  {
+   "ad": "05.09.2018 %2 (62 s. CK): 1 tam ay",
+   "girdi": {
+    "tutar": 1000,
+    "vade": "2018-09-04",
+    "odeme": "2018-10-04",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 20
+   }
+  },
+  {
+   "ad": "12028 s. CK öncesi: 25.11 → 26.11.2026, 1 gün %3,7",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-11-25",
+    "odeme": "2026-11-26",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 12.34
+   }
+  },
+  {
+   "ad": "12028 s. CK aynı gün: 26.11 → 27.11.2026, 1 gün %3,2 (27.11 yeni oran)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-11-26",
+    "odeme": "2026-11-27",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 10.67
+   }
+  },
+  {
+   "ad": "12028 s. CK geçişi: 25.11 → 28.11.2026 = 1 gün %3,7 + 2 gün %3,2",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-11-25",
+    "odeme": "2026-11-28",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 33.68
+   }
+  },
+  {
+   "ad": "İçerik örneği: vade 15.10.2026, ödeme 15.12.2026 = 505,74 + 202,73",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-10-15",
+    "odeme": "2026-12-15",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 708.47,
+    "toplamOran": 7.0847
+   }
+  },
+  {
+   "ad": "12028 s. CK sonrası: 26.11 → 26.12.2026 tam ay %3,2",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-11-26",
+    "odeme": "2026-12-26",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 320
+   }
+  },
+  {
+   "ad": "12028 s. CK sonrası: 27.11 → 27.12.2026",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-11-27",
+    "odeme": "2026-12-27",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 320
+   }
+  },
+  {
+   "ad": "12028 s. CK sonrası: 10.12.2026 → 10.03.2027 (3 ay)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-12-10",
+    "odeme": "2027-03-10",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 960
+   }
+  },
+  {
+   "ad": "Tarihçeden okunur: 27.11.2026 satırı yokken aynı süre %3,7",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-11-27",
+    "odeme": "2026-12-27",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 370
+   }
+  },
+  {
+   "ad": "Hata: ödeme vade gününde",
+   "girdi": {
+    "tutar": 1000,
+    "vade": "2026-02-01",
+    "odeme": "2026-02-01",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "hata": "Ödeme tarihi vade tarihinden sonra olmalıdır; vadesinde yapılan ödemeye gecikme zammı uygulanmaz."
+  },
+  {
+   "ad": "Hata: tarihçe öncesi vade",
+   "girdi": {
+    "tutar": 1000,
+    "vade": "2005-01-01",
+    "odeme": "2026-02-01",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "hata": "Oran tablosu 19.11.2009 tarihinden başlıyor; daha eski vadeler için hesap yapılamaz."
+  },
+  {
+   "ad": "Hata: sıfır tutar",
+   "girdi": {
+    "tutar": 0,
+    "vade": "2026-01-01",
+    "odeme": "2026-02-01",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "hata": "Borç tutarını girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Belediye: 10.000, 31.01.2026 → 30.04.2026 (kip örneği 1)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-01-31",
+    "odeme": "2026-04-30",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 1110,
+    "odenecek": 11110,
+    "uygulanmaz": false,
+    "tekSefer": false
+   }
+  },
+  {
+   "ad": "Belediye: 10.000, 31.10.2026 → 15.12.2026, oran değişimi (kip örneği 2)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-10-31",
+    "odeme": "2026-12-15",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 523.57
+   }
+  },
+  {
+   "ad": "Mahkeme cezası yarım oran (kip örneği 3)",
+   "girdi": {
+    "tutar": 10000,
+    "vade": "2026-10-31",
+    "odeme": "2026-12-15",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 0.5,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 261.88
+   }
+  },
+  {
+   "ad": "Belediye 2. taksit: 2.500, 30.11.2026 → 30.01.2027 (kip örneği 4)",
+   "girdi": {
+    "tutar": 2500,
+    "vade": "2026-11-30",
+    "odeme": "2027-01-30",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 160,
+    "toplamOran": 6.4
+   }
+  },
+  {
+   "ad": "Diğer para cezası: uygulanmaz (kip örneği 5)",
+   "girdi": {
+    "tutar": 5000,
+    "vade": "2026-01-31",
+    "odeme": "2026-06-30",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 0,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 0,
+    "odenecek": 5000,
+    "toplamOran": 0,
+    "uygulanmaz": true
+   }
+  },
+  {
+   "ad": "Köy alacağı md. 53: tek sefer %10 (kip örneği 6)",
+   "girdi": {
+    "tutar": 1000,
+    "vade": "2026-01-31",
+    "odeme": "2026-06-30",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 10
+   },
+   "beklenen": {
+    "toplamZam": 100,
+    "odenecek": 1100,
+    "toplamOran": 10,
+    "tekSefer": true,
+    "uygulanmaz": false
+   }
+  },
+  {
+   "ad": "Belediye: 5.000, 31.03.2026 → 15.05.2026 (kip örneği 7)",
+   "girdi": {
+    "tutar": 5000,
+    "vade": "2026-03-31",
+    "odeme": "2026-05-15",
+    "oranlar": [
+     {
+      "baslangic": "2009-11-19",
+      "oran": 1.95
+     },
+     {
+      "baslangic": "2010-10-19",
+      "oran": 1.4
+     },
+     {
+      "baslangic": "2018-09-05",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-07-01",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2019-10-02",
+      "oran": 2.0
+     },
+     {
+      "baslangic": "2019-12-30",
+      "oran": 1.6
+     },
+     {
+      "baslangic": "2022-07-21",
+      "oran": 2.5
+     },
+     {
+      "baslangic": "2023-11-14",
+      "oran": 3.5
+     },
+     {
+      "baslangic": "2024-05-21",
+      "oran": 4.5
+     },
+     {
+      "baslangic": "2025-11-13",
+      "oran": 3.7
+     },
+     {
+      "baslangic": "2026-11-27",
+      "oran": 3.2
+     }
+    ],
+    "katsayi": 1,
+    "tek_sefer_orani": 0
+   },
+   "beklenen": {
+    "toplamZam": 277.55
+   }
+  }
+ ]
+}

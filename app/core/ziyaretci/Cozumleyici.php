@@ -1,0 +1,186 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Core\Ziyaretci;
+
+/**
+ * Ziyaretçi kaydı için yerel, kütüphanesiz çözümleme (düzenli ifadeler):
+ *  - tarayıcı kimliği (User-Agent) → cihaz türü, tarayıcı, işletim sistemi, bilinen bot adı;
+ *  - yönlendiren adres → yalnız alan adı (www. atılır) ve arama motoru / yapay zekâ asistanı adı. Tam referrer ve sorgu
+ *    parametreleri (arama terimi, e-posta bağlantılarındaki kişisel değerler…) hiçbir yere yazılmaz.
+ * Kapsam bilerek sınırlıdır: sürüm numaraları tutulmaz (tarayıcılar UA'yı dondurdu; Windows 10/11 ayırt edilemez).
+ */
+final class Cozumleyici
+{
+    /** Bilinen botlar: [desen, görünen ad]. İlk eşleşen kazanır; genel desenler en sonda. */
+    private const BOTLAR = [
+        ['Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google', 'Googlebot'],
+        ['AdsBot-Google|Mediapartners-Google|APIs-Google|FeedFetcher-Google|Google-Read-Aloud|Google-Site-Verification', 'Google (diğer)'],
+        ['bingbot|BingPreview|msnbot|adidxbot', 'Bingbot'],
+        ['YandexBot|YandexImages|YandexMobileBot|YandexMetrika|YandexAccessibilityBot|Yandex(?:[A-Z][a-z]+)+', 'YandexBot'],
+        ['DuckDuckBot|DuckAssistBot', 'DuckDuckBot'],
+        ['Baiduspider', 'Baiduspider'],
+        ['Applebot', 'Applebot'],
+        ['GPTBot', 'GPTBot (OpenAI)'],
+        ['ChatGPT-User|OAI-SearchBot', 'ChatGPT (OpenAI)'],
+        ['ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai', 'Claude (Anthropic)'],
+        ['PerplexityBot|Perplexity-User', 'Perplexity'],
+        ['CCBot', 'Common Crawl'],
+        ['Bytespider|TikTokSpider', 'Bytespider'],
+        ['meta-externalagent|meta-externalfetcher|FacebookBot', 'Meta'],
+        ['facebookexternalhit|facebookcatalog', 'Facebook önizleme'],
+        ['Twitterbot', 'X (Twitter) önizleme'],
+        ['LinkedInBot', 'LinkedIn önizleme'],
+        ['WhatsApp', 'WhatsApp önizleme'],
+        ['TelegramBot', 'Telegram önizleme'],
+        ['Slackbot|Slack-ImgProxy', 'Slack önizleme'],
+        ['Discordbot', 'Discord önizleme'],
+        ['AhrefsBot|AhrefsSiteAudit', 'AhrefsBot'],
+        ['SemrushBot|SiteAuditBot', 'SemrushBot'],
+        ['MJ12bot', 'MJ12bot'],
+        ['DotBot', 'DotBot'],
+        ['PetalBot', 'PetalBot'],
+        ['SeznamBot', 'SeznamBot'],
+        ['Amazonbot', 'Amazonbot'],
+        ['DataForSeoBot', 'DataForSeoBot'],
+        ['BLEXBot', 'BLEXBot'],
+        ['UptimeRobot|Pingdom|StatusCake|Better Uptime|Site24x7|HetrixTools', 'Erişilebilirlik izleme'],
+        ['Chrome-Lighthouse|Lighthouse|PageSpeed|GTmetrix', 'Hız ölçümü'],
+        ['HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|electron', 'Başsız tarayıcı'],
+        ['curl/|Wget/|python-requests|python-urllib|aiohttp|httpx|Go-http-client|Java/|okhttp|libwww-perl|Apache-HttpClient|node-fetch|axios/|undici|GuzzleHttp|Scrapy|PostmanRuntime|HTTPie', 'Betik / HTTP istemcisi'],
+        ['zgrab|masscan|Nmap|Nuclei|sqlmap|Nikto|WPScan|Expanse|CensysInspect|InternetMeasurement|Palo Alto|ModatScanner|l9explore|fasthttp', 'Tarayıcı / zafiyet tarayıcısı'],
+        ['bot\b|bot/|crawl|spider|slurp|scrap|fetch|archiver|monitor|checker|preview|scan', 'Diğer bot'],
+    ];
+
+    /** Arama motorları ve yapay zekâ asistanları: [alan adı deseni, görünen ad]. */
+    private const MOTORLAR = [
+        ['(^|\.)google\.[a-z.]+$|^googlequicksearchbox$|^com\.google\.android', 'Google'],
+        ['(^|\.)bing\.com$', 'Bing'],
+        ['(^|\.)yandex\.[a-z.]+$|^ya\.ru$', 'Yandex'],
+        ['(^|\.)duckduckgo\.com$', 'DuckDuckGo'],
+        ['(^|\.)search\.yahoo\.com$|(^|\.)yahoo\.com$', 'Yahoo'],
+        ['(^|\.)ecosia\.org$', 'Ecosia'],
+        ['(^|\.)search\.brave\.com$', 'Brave Search'],
+        ['(^|\.)qwant\.com$', 'Qwant'],
+        ['(^|\.)startpage\.com$', 'Startpage'],
+        ['(^|\.)baidu\.com$', 'Baidu'],
+        ['(^|\.)yaani\.com\.tr$', 'Yaani'],
+        ['(^|\.)chatgpt\.com$|(^|\.)openai\.com$', 'ChatGPT'],
+        ['(^|\.)perplexity\.ai$', 'Perplexity'],
+        ['(^|\.)gemini\.google\.com$', 'Gemini'],
+        ['(^|\.)copilot\.microsoft\.com$', 'Copilot'],
+        ['(^|\.)claude\.ai$', 'Claude'],
+    ];
+
+    /**
+     * @return array{cihaz: string, tarayici: string, os: string, bot: string}
+     *         cihaz: masaustu | mobil | tablet | bot | diger
+     */
+    public static function ua(string $ua, bool $dilVar = true): array
+    {
+        $ua = trim($ua);
+        $bot = self::bot($ua);
+        if ($bot === '' && ($ua === '' || !$dilVar)) {
+            // Tarayıcılar her sayfa isteğinde Accept-Language gönderir; göndermeyen ya da UA'sız istemci otomasyon sayılır.
+            $bot = $ua === '' ? 'Tarayıcı kimliği yok' : 'Dil başlığı yok (otomasyon)';
+        }
+        return [
+            'cihaz' => $bot !== '' ? 'bot' : self::cihaz($ua),
+            'tarayici' => self::tarayici($ua),
+            'os' => self::os($ua),
+            'bot' => $bot,
+        ];
+    }
+
+    public static function bot(string $ua): string
+    {
+        foreach (self::BOTLAR as [$desen, $ad]) {
+            if (preg_match('#' . $desen . '#i', $ua)) {
+                return $ad;
+            }
+        }
+        return '';
+    }
+
+    public static function cihaz(string $ua): string
+    {
+        if ($ua === '') {
+            return 'diger';
+        }
+        if (preg_match('/iPad|Tablet|PlayBook|Silk\/|Kindle|SM-T\d|Tab\b/i', $ua) || (str_contains($ua, 'Android') && !str_contains($ua, 'Mobile'))) {
+            return 'tablet';
+        }
+        if (preg_match('/Mobi|iPhone|iPod|Android|Windows Phone|Opera Mini|BlackBerry/i', $ua)) {
+            return 'mobil';
+        }
+        if (preg_match('/Windows NT|Macintosh|X11|Linux|CrOS/i', $ua)) {
+            return 'masaustu';
+        }
+        return 'diger';
+    }
+
+    public static function tarayici(string $ua): string
+    {
+        $liste = [
+            ['Edg(?:e|A|iOS)?/', 'Edge'], ['OPR/|Opera', 'Opera'], ['YaBrowser', 'Yandex Browser'], ['SamsungBrowser', 'Samsung Internet'],
+            ['UCBrowser', 'UC Browser'], ['Vivaldi', 'Vivaldi'], ['Brave', 'Brave'], ['FxiOS|Firefox/', 'Firefox'],
+            ['CriOS|Chrome/|Chromium', 'Chrome'], ['Version/[\d.]+.*Safari/|Mobile/\w+ Safari', 'Safari'], ['MSIE |Trident/', 'Internet Explorer'],
+        ];
+        foreach ($liste as [$d, $ad]) {
+            if (preg_match('#' . $d . '#', $ua)) {
+                return $ad;
+            }
+        }
+        return $ua === '' ? '' : 'Diğer';
+    }
+
+    public static function os(string $ua): string
+    {
+        $liste = [
+            ['Windows Phone', 'Windows Phone'], ['Windows', 'Windows'], ['iPhone|iPod', 'iOS'], ['iPad', 'iPadOS'], ['Android', 'Android'],
+            ['CrOS', 'ChromeOS'], ['Mac OS X|Macintosh', 'macOS'], ['Ubuntu|Fedora|Debian|Linux|X11', 'Linux'],
+        ];
+        foreach ($liste as [$d, $ad]) {
+            if (preg_match('#' . $d . '#', $ua)) {
+                return $ad;
+            }
+        }
+        return $ua === '' ? '' : 'Diğer';
+    }
+
+    /**
+     * Yönlendiren adres → [alan adı, motor]. Kendi sitemizden gelen (iç gezinti) ya da geçersiz adres → ['', ''].
+     * Yalnız alan adı döner: yol, sorgu dizesi ve parça atılır.
+     *
+     * @return array{0: string, 1: string}
+     */
+    public static function kaynak(string $referer, string $kendiHost): array
+    {
+        $referer = trim($referer);
+        if ($referer === '') {
+            return ['', ''];
+        }
+        if (str_starts_with($referer, 'android-app://')) {
+            $host = strtolower((string) strtok(substr($referer, 14), '/'));
+        } else {
+            $host = strtolower((string) parse_url($referer, PHP_URL_HOST));
+        }
+        $host = (string) preg_replace('/^www\d?\./', '', rtrim($host, '.'));
+        if ($host === '' || strlen($host) > 100 || !preg_match('/^[a-z0-9.\-_\[\]:]+$/', $host)) {
+            return ['', ''];
+        }
+        $kendi = (string) preg_replace('/^www\d?\./', '', strtolower((string) preg_replace('/:\d+$/', '', $kendiHost)));
+        if ($kendi !== '' && ($host === $kendi || str_ends_with($host, '.' . $kendi))) {
+            return ['', ''];
+        }
+        foreach (self::MOTORLAR as [$d, $ad]) {
+            if (preg_match('#' . $d . '#', $host)) {
+                return [$host, $ad];
+            }
+        }
+        return [$host, ''];
+    }
+
+    /** Panel etiketleri */
+    public const CIHAZLAR = ['masaustu' => 'Masaüstü', 'mobil' => 'Mobil', 'tablet' => 'Tablet', 'bot' => 'Bot', 'diger' => 'Diğer'];
+}

@@ -1,0 +1,60 @@
+name: Hata bildirimi
+description: Sayfa, yönetim paneli, kurulum ya da görünüm hatası (hesap sonucu yanlışsa "Hesaplama hatası" şablonunu kullanın)
+title: "[Hata] "
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler. Lütfen **kişisel veri** (TCKN, VKN, IBAN, ad-soyad, e-posta), parola, GİB bilgisi ya da `config.php` içeriği paylaşmayın.
+        Güvenlik açığıysa bu formu kullanmayın: Security → Report a vulnerability.
+  - type: textarea
+    id: ne-oldu
+    attributes:
+      label: Ne oldu?
+      description: Gördüğünüz davranış ve varsa hata mesajı.
+    validations:
+      required: true
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Yeniden üretme adımları
+      placeholder: |
+        1. /araclar/... sayfasını aç
+        2. ... alanına ... yaz
+        3. Hesapla'ya bas
+    validations:
+      required: true
+  - type: textarea
+    id: beklenen
+    attributes:
+      label: Ne bekliyordunuz?
+    validations:
+      required: true
+  - type: dropdown
+    id: ortam
+    attributes:
+      label: Nerede?
+      options:
+        - Kendi kurulumum (VDS / sunucu)
+        - Kendi kurulumum (cPanel / paylaşımlı hosting)
+        - Yerel geliştirme ortamı
+        - Diğer
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Sürüm
+      description: "CHANGELOG.md'deki sürüm ya da commit (git rev-parse --short HEAD)"
+  - type: input
+    id: tarayici
+    attributes:
+      label: PHP / veritabanı / tarayıcı
+      placeholder: "PHP 8.3, MariaDB 10.11, Firefox 133"
+  - type: textarea
+    id: gunluk
+    attributes:
+      label: Günlük kaydı (isteğe bağlı)
+      description: storage/logs/ içinden ilgili satırlar — kişisel veri ve yol bilgisi içermediğinden emin olun.
+      render: text

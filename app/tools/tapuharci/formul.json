@@ -1,0 +1,258 @@
+{
+  "bicim": 1,
+  "aciklama": "Tapu harcı (492 s. HK (4) sayılı tarife I-20/a): matrah = max(beyan edilen bedel, emlak vergisi değeri); alıcı ve satıcı için ayrı ayrı matrah × binde / 1000 (kuruşa yuvarlanır). Döner sermaye = gösterge × yöresel katsayı (katsayı girilmezse 0). Binde oranı ve gösterge Yıllık Parametreler'den (tapuharci_*) girdi olarak gelir; boş alanlar *_var = 0 ile bildirilir. Kuruş yuvarlaması kuruş(x) işleviyle (koddaki Num::round2 ile birebir).",
+  "girdiler": [
+    {
+      "ad": "bedel",
+      "tur": "sayi",
+      "etiket": "Satış bedeli (TL)"
+    },
+    {
+      "ad": "evd_var",
+      "tur": "sayi",
+      "etiket": "Emlak vergisi değeri girildi mi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "evd",
+      "tur": "sayi",
+      "etiket": "Emlak vergisi değeri (TL)"
+    },
+    {
+      "ad": "katsayi_var",
+      "tur": "sayi",
+      "etiket": "Yöresel katsayı girildi mi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "katsayi",
+      "tur": "sayi",
+      "etiket": "Yöresel katsayı"
+    },
+    {
+      "ad": "binde",
+      "tur": "sayi",
+      "etiket": "Tapu harcı oranı (binde, her taraf)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "gosterge",
+      "tur": "sayi",
+      "etiket": "Döner sermaye göstergesi (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "bedel > 0 ve bedel <= 10000000000000",
+      "mesaj": "Satış bedelini girin (0'dan büyük, ondalık için virgül: 3.000.000,00)."
+    },
+    {
+      "kosul": "evd_var = 0 veya (evd >= 0 ve evd <= 10000000000000)",
+      "mesaj": "Emlak vergisi değeri 0 veya daha büyük olmalıdır (boş bırakılabilir)."
+    },
+    {
+      "kosul": "katsayi_var = 0 veya (katsayi > 0 ve katsayi <= 5)",
+      "mesaj": "Yöresel katsayı 0'dan büyük ve en fazla 5 olmalıdır (boş bırakılabilir)."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "evd_esas",
+      "formul": "evd_var = 1 ve evd > bedel",
+      "aciklama": "Emlak vergisi değeri bedelden yüksek mi"
+    },
+    {
+      "ad": "matrah",
+      "formul": "eğer(evd_esas; evd; bedel)",
+      "aciklama": "Harç matrahı"
+    },
+    {
+      "ad": "taraf_basina_harc",
+      "formul": "kuruş(matrah * binde / 1000)",
+      "aciklama": "Taraf başına harç (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "doner_sermaye_hesap",
+      "formul": "kuruş(gosterge * katsayi)",
+      "aciklama": "Döner sermaye ücreti (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "doner",
+      "formul": "eğer(katsayi_var = 1; doner_sermaye_hesap; 0)",
+      "aciklama": "Döner sermaye (katsayı yoksa 0)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "matrah",
+      "etiket": "Harç matrahı"
+    },
+    {
+      "ad": "evdEsas",
+      "formul": "eğer(evd_esas; 1; 0)",
+      "etiket": "Emlak vergisi değeri esas alındı (1/0)"
+    },
+    {
+      "ad": "alici",
+      "formul": "taraf_basina_harc",
+      "etiket": "Alıcı harcı"
+    },
+    {
+      "ad": "satici",
+      "formul": "taraf_basina_harc",
+      "etiket": "Satıcı harcı"
+    },
+    {
+      "ad": "harc",
+      "formul": "taraf_basina_harc * 2",
+      "etiket": "Toplam tapu harcı"
+    },
+    {
+      "ad": "doner",
+      "etiket": "Döner sermaye ücreti"
+    },
+    {
+      "ad": "aliciToplam",
+      "formul": "taraf_basina_harc + doner",
+      "etiket": "Alıcının ödeyeceği"
+    },
+    {
+      "ad": "toplam",
+      "formul": "taraf_basina_harc * 2 + doner",
+      "etiket": "Toplam"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 3.000.000, EVD 2.400.000, katsayı 1,5",
+      "girdi": {
+        "bedel": 3000000,
+        "evd_var": 1,
+        "evd": 2400000,
+        "katsayi_var": 1,
+        "katsayi": 1.5,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "beklenen": {
+        "matrah": 3000000,
+        "alici": 60000,
+        "satici": 60000,
+        "harc": 120000,
+        "doner": 3340.5,
+        "aliciToplam": 63340.5,
+        "toplam": 123340.5,
+        "evdEsas": 0
+      }
+    },
+    {
+      "ad": "Düşük beyan: EVD esas",
+      "girdi": {
+        "bedel": 1500000,
+        "evd_var": 1,
+        "evd": 1800000,
+        "katsayi_var": 0,
+        "katsayi": 0,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "beklenen": {
+        "matrah": 1800000,
+        "alici": 36000,
+        "harc": 72000,
+        "toplam": 72000,
+        "evdEsas": 1,
+        "doner": 0
+      }
+    },
+    {
+      "ad": "EVD bedele eşit: bedel esas",
+      "girdi": {
+        "bedel": 1000000,
+        "evd_var": 1,
+        "evd": 1000000,
+        "katsayi_var": 0,
+        "katsayi": 0,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "beklenen": {
+        "evdEsas": 0
+      }
+    },
+    {
+      "ad": "Kuruşlu bedel",
+      "girdi": {
+        "bedel": 1234567.89,
+        "evd_var": 0,
+        "evd": 0,
+        "katsayi_var": 1,
+        "katsayi": 1,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "beklenen": {
+        "alici": 24691.36
+      }
+    },
+    {
+      "ad": "Katsayı 1",
+      "girdi": {
+        "bedel": 100000,
+        "evd_var": 0,
+        "evd": 0,
+        "katsayi_var": 1,
+        "katsayi": 1,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "beklenen": {
+        "doner": 2227
+      }
+    },
+    {
+      "ad": "Bedel 0",
+      "girdi": {
+        "bedel": 0,
+        "evd_var": 0,
+        "evd": 0,
+        "katsayi_var": 0,
+        "katsayi": 0,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "hata": "Satış bedelini girin (0'dan büyük, ondalık için virgül: 3.000.000,00)."
+    },
+    {
+      "ad": "Negatif EVD",
+      "girdi": {
+        "bedel": 1000,
+        "evd_var": 1,
+        "evd": -1,
+        "katsayi_var": 0,
+        "katsayi": 0,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "hata": "Emlak vergisi değeri 0 veya daha büyük olmalıdır (boş bırakılabilir)."
+    },
+    {
+      "ad": "Katsayı 6",
+      "girdi": {
+        "bedel": 1000,
+        "evd_var": 0,
+        "evd": 0,
+        "katsayi_var": 1,
+        "katsayi": 6,
+        "binde": 20,
+        "gosterge": 2227
+      },
+      "hata": "Yöresel katsayı 0'dan büyük ve en fazla 5 olmalıdır (boş bırakılabilir)."
+    }
+  ]
+}

@@ -1,0 +1,4009 @@
+{
+ "bicim": 1,
+ "aciklama": "YMM asgari tasdik ücreti (2026 SM/SMMM/YMM Asgari Ücret Tarifesi, RG 17.12.2025/33110, Ek-3; tutarlar KDV dahil, Not 4). Tam tasdik (I-1): net satışlara artan oranlı dilimler; GV mükellefinde nispi ücrette %10 indirim; en az KV 186.036 / GV 168.878 TL, inşaat-sanayide bu asgari tutarlar %20 artırılır (lafzi okuma). KDV/ÖTV iadesi (II-1): iade tutarına dilimler; en az 17.005 TL; sözleşmesizlikte bulunan ücret +%20, rapor tanzimi gerektirmeyen iadede %25'i (asgari önce). Maktu kalemler: tutar × miktar. Not 12-A hasılat %50; 12-B il grubu indirimi (asgari dahil) ve yalnız nispi ücrete a/b/c; Not 12 taban; Not 11 kıst. Dilim tablolarında son dilim tarifede yazılı \"aşan\" eşiğinden başlar. Oran ve tutarlar Yıllık Parametreler'de (ymm_*).",
+ "girdiler": [
+  {
+   "ad": "kip",
+   "tur": "secim",
+   "etiket": "Hesap türü",
+   "secenekler": [
+    "tam",
+    "kdv",
+    "maktu"
+   ]
+  },
+  {
+   "ad": "matrah",
+   "tur": "sayi",
+   "etiket": "Net satışlar (tam tasdik) ya da iade ve mahsup tutarı (KDV iadesi), TL",
+   "kaynak": "kod",
+   "aciklama": "Formdaki tutar; boş ya da sayı değilse −1."
+  },
+  {
+   "ad": "mukellef",
+   "tur": "secim",
+   "etiket": "Mükellefiyet",
+   "secenekler": [
+    "kv",
+    "gv"
+   ]
+  },
+  {
+   "ad": "insaat",
+   "tur": "sayi",
+   "etiket": "İnşaat veya sanayi işletmesi (1/0)"
+  },
+  {
+   "ad": "ay",
+   "tur": "sayi",
+   "etiket": "Faaliyet ay sayısı (yıl içinde işe başlayanlarda; ay kesri tam)"
+  },
+  {
+   "ad": "hasilat",
+   "tur": "sayi",
+   "etiket": "Hasılat esasında indirim kapsamında (Not 12-A) (1/0)"
+  },
+  {
+   "ad": "gayrifaal",
+   "tur": "sayi",
+   "etiket": "Gayrifaal kurum (1/0)"
+  },
+  {
+   "ad": "il",
+   "tur": "metin",
+   "etiket": "İşletmenin bulunduğu il (boş = seçilmedi)"
+  },
+  {
+   "ad": "il_indirim",
+   "tur": "sayi",
+   "etiket": "İl grubu indirimi (%, Not 12-B)",
+   "kaynak": "kod",
+   "aciklama": "Formdaki oran; boşsa 0, sayı değilse −1."
+  },
+  {
+   "ad": "nispi_indirim",
+   "tur": "secim",
+   "etiket": "Nispi ücret indirimi (Not 12-B a/b/c)",
+   "secenekler": [
+    "yok",
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "ad": "sozlesmesiz",
+   "tur": "sayi",
+   "etiket": "Yıllık denetleme ve tasdik sözleşmesi yok (1/0)"
+  },
+  {
+   "ad": "raporsuz",
+   "tur": "sayi",
+   "etiket": "Rapor tanzimi gerektirmeyen iade talebi (1/0)"
+  },
+  {
+   "ad": "kalem",
+   "tur": "metin",
+   "etiket": "Maktu hizmet kalemi (Ek-3 kodu)"
+  },
+  {
+   "ad": "adet",
+   "tur": "sayi",
+   "etiket": "Miktar (adet, ay, saat ya da dilim)",
+   "kaynak": "kod",
+   "aciklama": "Formdaki miktar; boşsa 1, sayı değilse −1."
+  },
+  {
+   "ad": "stopaj_istendi",
+   "tur": "sayi",
+   "etiket": "Müşteri stopaj (tevkifat) yapıyor (1/0)"
+  },
+  {
+   "ad": "kdv_orani",
+   "tur": "sayi",
+   "etiket": "KDV oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "kdv_genel (bozuksa kod varsayılanı 20)."
+  },
+  {
+   "ad": "stopaj_orani",
+   "tur": "sayi",
+   "etiket": "Serbest meslek stopajı (%)",
+   "kaynak": "parametre",
+   "aciklama": "stopaj_smm (bozuksa kod varsayılanı 20)."
+  }
+ ],
+ "tablolar": {
+  "iller": [
+   [
+    "Adana",
+    1,
+    0
+   ],
+   [
+    "Ankara",
+    1,
+    1
+   ],
+   [
+    "Antalya",
+    1,
+    0
+   ],
+   [
+    "Balıkesir",
+    1,
+    0
+   ],
+   [
+    "Bursa",
+    1,
+    0
+   ],
+   [
+    "Denizli",
+    1,
+    0
+   ],
+   [
+    "Eskişehir",
+    1,
+    0
+   ],
+   [
+    "Gaziantep",
+    1,
+    0
+   ],
+   [
+    "Mersin",
+    1,
+    0
+   ],
+   [
+    "İstanbul",
+    1,
+    1
+   ],
+   [
+    "İzmir",
+    1,
+    1
+   ],
+   [
+    "Kayseri",
+    1,
+    0
+   ],
+   [
+    "Kocaeli",
+    1,
+    0
+   ],
+   [
+    "Konya",
+    1,
+    0
+   ],
+   [
+    "Muğla",
+    1,
+    0
+   ],
+   [
+    "Sakarya",
+    1,
+    0
+   ],
+   [
+    "Samsun",
+    1,
+    0
+   ],
+   [
+    "Tekirdağ",
+    1,
+    0
+   ],
+   [
+    "Aydın",
+    2,
+    0
+   ],
+   [
+    "Bolu",
+    2,
+    0
+   ],
+   [
+    "Çanakkale",
+    2,
+    0
+   ],
+   [
+    "Diyarbakır",
+    2,
+    0
+   ],
+   [
+    "Edirne",
+    2,
+    0
+   ],
+   [
+    "Hatay",
+    2,
+    0
+   ],
+   [
+    "Kahramanmaraş",
+    2,
+    0
+   ],
+   [
+    "Kırklareli",
+    2,
+    0
+   ],
+   [
+    "Kütahya",
+    2,
+    0
+   ],
+   [
+    "Malatya",
+    2,
+    0
+   ],
+   [
+    "Manisa",
+    2,
+    0
+   ],
+   [
+    "Trabzon",
+    2,
+    0
+   ],
+   [
+    "Zonguldak",
+    2,
+    0
+   ],
+   [
+    "Kırıkkale",
+    2,
+    0
+   ],
+   [
+    "Bartın",
+    2,
+    0
+   ],
+   [
+    "Karabük",
+    2,
+    0
+   ],
+   [
+    "Yalova",
+    2,
+    0
+   ],
+   [
+    "Düzce",
+    2,
+    0
+   ],
+   [
+    "Osmaniye",
+    2,
+    0
+   ],
+   [
+    "Çorum",
+    2,
+    0
+   ],
+   [
+    "Şanlıurfa",
+    2,
+    0
+   ],
+   [
+    "Adıyaman",
+    3,
+    0
+   ],
+   [
+    "Afyonkarahisar",
+    3,
+    0
+   ],
+   [
+    "Ağrı",
+    3,
+    0
+   ],
+   [
+    "Amasya",
+    3,
+    0
+   ],
+   [
+    "Artvin",
+    3,
+    0
+   ],
+   [
+    "Batman",
+    3,
+    0
+   ],
+   [
+    "Bilecik",
+    3,
+    0
+   ],
+   [
+    "Burdur",
+    3,
+    0
+   ],
+   [
+    "Çankırı",
+    3,
+    0
+   ],
+   [
+    "Elazığ",
+    3,
+    0
+   ],
+   [
+    "Erzincan",
+    3,
+    0
+   ],
+   [
+    "Erzurum",
+    3,
+    0
+   ],
+   [
+    "Giresun",
+    3,
+    0
+   ],
+   [
+    "Isparta",
+    3,
+    0
+   ],
+   [
+    "Nevşehir",
+    3,
+    0
+   ],
+   [
+    "Van",
+    3,
+    0
+   ],
+   [
+    "Kars",
+    3,
+    0
+   ],
+   [
+    "Kastamonu",
+    3,
+    0
+   ],
+   [
+    "Kırşehir",
+    3,
+    0
+   ],
+   [
+    "Kilis",
+    3,
+    0
+   ],
+   [
+    "Niğde",
+    3,
+    0
+   ],
+   [
+    "Ordu",
+    3,
+    0
+   ],
+   [
+    "Rize",
+    3,
+    0
+   ],
+   [
+    "Sinop",
+    3,
+    0
+   ],
+   [
+    "Sivas",
+    3,
+    0
+   ],
+   [
+    "Tokat",
+    3,
+    0
+   ],
+   [
+    "Uşak",
+    3,
+    0
+   ],
+   [
+    "Yozgat",
+    3,
+    0
+   ],
+   [
+    "Aksaray",
+    3,
+    0
+   ],
+   [
+    "Karaman",
+    3,
+    0
+   ],
+   [
+    "Ardahan",
+    4,
+    0
+   ],
+   [
+    "Iğdır",
+    4,
+    0
+   ],
+   [
+    "Bingöl",
+    4,
+    0
+   ],
+   [
+    "Bitlis",
+    4,
+    0
+   ],
+   [
+    "Gümüşhane",
+    4,
+    0
+   ],
+   [
+    "Hakkari",
+    4,
+    0
+   ],
+   [
+    "Mardin",
+    4,
+    0
+   ],
+   [
+    "Muş",
+    4,
+    0
+   ],
+   [
+    "Siirt",
+    4,
+    0
+   ],
+   [
+    "Tunceli",
+    4,
+    0
+   ],
+   [
+    "Bayburt",
+    4,
+    0
+   ],
+   [
+    "Şırnak",
+    4,
+    0
+   ]
+  ]
+ },
+ "dogrulamalar": [
+  {
+   "kosul": "kip <> \"maktu\" veya tablo_tam(kalem; param.ymm_maktu_kalemler; 2; -1) >= 0",
+   "mesaj": "Hizmet kalemini listeden seçin.",
+   "alan": "kalem"
+  },
+  {
+   "kosul": "kip <> \"maktu\" veya (adet > 0 ve adet <= 100000)",
+   "mesaj": "Miktarı 0'dan büyük ve en çok 100.000 olarak girin.",
+   "alan": "adet"
+  },
+  {
+   "kosul": "kip <> \"tam\" veya (matrah > 0 ve matrah <= 1000000000000000)",
+   "mesaj": "Önceki yılın net satış tutarını girin (0'dan büyük).",
+   "alan": "matrah"
+  },
+  {
+   "kosul": "kip <> \"kdv\" veya (matrah > 0 ve matrah <= 1000000000000000)",
+   "mesaj": "İade ve mahsup tutarını girin (0'dan büyük).",
+   "alan": "matrah"
+  },
+  {
+   "kosul": "kip <> \"tam\" veya (ay >= 1 ve ay <= 12 ve ay = aşağı(ay))",
+   "mesaj": "Faaliyet ay sayısını 1 ile 12 arasında tam sayı olarak girin.",
+   "alan": "ay"
+  },
+  {
+   "kosul": "il = \"\" veya tablo_tam(il; tablo.iller; 2; 0) > 0",
+   "mesaj": "İli listeden seçin.",
+   "alan": "il"
+  },
+  {
+   "kosul": "il_indirim >= 0 ve il_indirim <= eğer(il = \"\"; 0; eğer(tablo_tam(il; tablo.iller; 3; 0) = 1; 0; tablo_tam(tablo_tam(il; tablo.iller; 2; 0); param.ymm_il_indirim_azami; 2; 0)))",
+   "mesaj": "İl grubu indirimi, ilin grubu için tarifedeki azami oranı aşamaz (Ankara, İstanbul ve İzmir'de uygulanmaz; önce ili seçin).",
+   "alan": "il_indirim"
+  },
+  {
+   "kosul": "değil (kip = \"tam\" ve nispi_indirim = \"b\")",
+   "mesaj": "Not 12-B (b) indirimi gelir ve kurumlar vergisi beyannamesi tasdik ücretine uygulanmaz.",
+   "alan": "nispi_indirim"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "grup",
+   "formul": "eğer(il = \"\"; 0; tablo_tam(il; tablo.iller; 2; 0))",
+   "aciklama": "İl grubu (Ek-1-C Not 9); il seçilmediyse 0"
+  },
+  {
+   "ad": "il_azami",
+   "formul": "eğer(grup = 0; 0; eğer(tablo_tam(il; tablo.iller; 3; 0) = 1; 0; tablo_tam(grup; param.ymm_il_indirim_azami; 2; 0)))",
+   "aciklama": "Not 12-B: ilin grubu için en çok indirim (%); Ankara, İstanbul, İzmir 0"
+  },
+  {
+   "ad": "hasilat_payi",
+   "formul": "eğer(hasilat = 1 veya gayrifaal = 1; param.ymm_hasilat_esasi_orani; 100)",
+   "aciklama": "Not 12-A: sayılan sektörlerde ve gayrifaal kurumlarda hasılat %50 olarak dikkate alınır"
+  },
+  {
+   "ad": "esas_matrah",
+   "formul": "eğer(kip = \"maktu\"; 0; kuruş(matrah * hasilat_payi / 100))",
+   "aciklama": "Ücrete esas tutar"
+  },
+  {
+   "ad": "nispi_ham",
+   "formul": "eğer(kip = \"tam\"; kuruş(dilim(esas_matrah; param.ymm_tam_tasdik_dilimleri)); eğer(kip = \"kdv\"; kuruş(dilim(esas_matrah; param.ymm_kdv_iade_dilimleri)); 0))",
+   "aciklama": "Ek-3 I-1 ya da II-1 artan oranlı dilimler"
+  },
+  {
+   "ad": "gv_indirimi",
+   "formul": "eğer(kip = \"tam\" ve mukellef = \"gv\"; kuruş(nispi_ham * param.ymm_gv_nispi_indirim_orani / 100); 0)",
+   "aciklama": "Ek-3 I-1: gelir vergisi beyanname tasdiklerinde nispi ücrette %10 indirim"
+  },
+  {
+   "ad": "nispi",
+   "formul": "kuruş(nispi_ham - gv_indirimi)"
+  },
+  {
+   "ad": "asgari_baz",
+   "formul": "eğer(kip = \"tam\"; eğer(mukellef = \"gv\"; param.ymm_tam_tasdik_asgari_gv; param.ymm_tam_tasdik_asgari_kv); eğer(kip = \"kdv\"; param.ymm_kdv_iade_asgari; 0))",
+   "aciklama": "Tarifedeki en az ücret"
+  },
+  {
+   "ad": "insaat_artisi",
+   "formul": "eğer(kip = \"tam\" ve insaat = 1; kuruş(asgari_baz * param.ymm_insaat_sanayi_artis_orani / 100); 0)",
+   "aciklama": "Ek-3 I-1 lafzi okuma: \"bu rakamlar\" bir önceki cümledeki asgari tutarlardır; %20 artış asgariye uygulanır"
+  },
+  {
+   "ad": "asgari",
+   "formul": "kuruş(asgari_baz + insaat_artisi)"
+  },
+  {
+   "ad": "il_indirim_nispi",
+   "formul": "kuruş(nispi * il_indirim / 100)",
+   "aciklama": "Not 12-B: il grubu indirimi (asgari maktu ücretler dahil)"
+  },
+  {
+   "ad": "nispi_il",
+   "formul": "kuruş(nispi - il_indirim_nispi)"
+  },
+  {
+   "ad": "nispi_indirim_orani",
+   "formul": "eğer(kip = \"maktu\" veya nispi_indirim = \"yok\"; 0; tablo_tam(nispi_indirim; param.ymm_nispi_indirim_oranlari; 2; 0))",
+   "aciklama": "Not 12-B a) %20, b) %35, c) %35 — yalnız nispi tasdik ücretine, il indiriminden sonra"
+  },
+  {
+   "ad": "nispi_indirim_tutari",
+   "formul": "kuruş(nispi_il * nispi_indirim_orani / 100)"
+  },
+  {
+   "ad": "nispi_son",
+   "formul": "kuruş(nispi_il - nispi_indirim_tutari)"
+  },
+  {
+   "ad": "asgari_il_indirimi",
+   "formul": "kuruş(asgari * il_indirim / 100)"
+  },
+  {
+   "ad": "asgari_taban",
+   "formul": "eğer(gayrifaal = 1; kuruş(asgari * param.ymm_gayrifaal_asgari_orani / 100); kuruş(asgari - asgari_il_indirimi))",
+   "aciklama": "Not 12: indirimli ücret maktu ücretin (gayrifaal kurumlarda asgari maktu ücretin %50'sinin) altına inemez"
+  },
+  {
+   "ad": "asgari_uygulandi",
+   "formul": "kip <> \"maktu\" ve nispi_son < asgari_taban"
+  },
+  {
+   "ad": "maktu_birim",
+   "formul": "eğer(kip = \"maktu\"; tablo_tam(kalem; param.ymm_maktu_kalemler; 2; 0); 0)",
+   "aciklama": "Ek-3 maktu kalem tutarı"
+  },
+  {
+   "ad": "maktu_tutar",
+   "formul": "kuruş(maktu_birim * eğer(kip = \"maktu\"; adet; 0))"
+  },
+  {
+   "ad": "maktu_il_indirimi",
+   "formul": "kuruş(maktu_tutar * il_indirim / 100)"
+  },
+  {
+   "ad": "tarife_ucreti",
+   "formul": "eğer(kip = \"maktu\"; kuruş(maktu_tutar - maktu_il_indirimi); max(nispi_son; asgari_taban))"
+  },
+  {
+   "ad": "sozlesmesiz_artis",
+   "formul": "eğer(kip = \"kdv\" ve sozlesmesiz = 1; kuruş(tarife_ucreti * param.ymm_kdv_sozlesmesiz_artis_orani / 100); 0)",
+   "aciklama": "Ek-3 II-1 lafzi okuma: \"bu tarifeye göre bulunacak ücret\" asgari uygulanmış ücrettir; %20 artış ondan sonra"
+  },
+  {
+   "ad": "artisli_ucret",
+   "formul": "kuruş(tarife_ucreti + sozlesmesiz_artis)"
+  },
+  {
+   "ad": "raporsuz_indirimi",
+   "formul": "eğer(kip = \"kdv\" ve raporsuz = 1; kuruş(artisli_ucret - kuruş(artisli_ucret * param.ymm_kdv_raporsuz_orani / 100)); 0)",
+   "aciklama": "Ek-3 II-1: rapor tanzimi gerektirmeyen iadede bulunan ücretin %25'i alınır"
+  },
+  {
+   "ad": "kist_oncesi",
+   "formul": "kuruş(artisli_ucret - raporsuz_indirimi)"
+  },
+  {
+   "ad": "kist_indirimi",
+   "formul": "eğer(kip = \"tam\" ve ay < 12; kuruş(kist_oncesi - kuruş(kist_oncesi * ay / 12)); 0)",
+   "aciklama": "Not 11: yıl içinde işe başlayanlarda kıst (ay kesri tam)"
+  },
+  {
+   "ad": "ucret",
+   "formul": "kuruş(kist_oncesi - kist_indirimi)",
+   "aciklama": "Asgari tasdik ücreti (KDV dahil, Not 4)"
+  },
+  {
+   "ad": "kdv_haric",
+   "formul": "kuruş(ucret / (1 + kdv_orani / 100))"
+  },
+  {
+   "ad": "kdv",
+   "formul": "kuruş(ucret - kdv_haric)"
+  },
+  {
+   "ad": "stopaj",
+   "formul": "kuruş(eğer(stopaj_istendi = 1; kdv_haric * stopaj_orani / 100; 0))"
+  },
+  {
+   "ad": "tahsil",
+   "formul": "kuruş(ucret - stopaj)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "grup"
+  },
+  {
+   "ad": "il_azami"
+  },
+  {
+   "ad": "esas_matrah"
+  },
+  {
+   "ad": "nispi_ham"
+  },
+  {
+   "ad": "gv_indirimi"
+  },
+  {
+   "ad": "nispi"
+  },
+  {
+   "ad": "asgari_baz"
+  },
+  {
+   "ad": "insaat_artisi"
+  },
+  {
+   "ad": "asgari"
+  },
+  {
+   "ad": "il_indirim_nispi"
+  },
+  {
+   "ad": "nispi_il"
+  },
+  {
+   "ad": "nispi_indirim_orani"
+  },
+  {
+   "ad": "nispi_indirim_tutari"
+  },
+  {
+   "ad": "nispi_son"
+  },
+  {
+   "ad": "asgari_il_indirimi"
+  },
+  {
+   "ad": "asgari_taban"
+  },
+  {
+   "ad": "asgari_uygulandi",
+   "formul": "eğer(asgari_uygulandi; 1; 0)"
+  },
+  {
+   "ad": "maktu_birim"
+  },
+  {
+   "ad": "maktu_tutar"
+  },
+  {
+   "ad": "maktu_il_indirimi"
+  },
+  {
+   "ad": "tarife_ucreti"
+  },
+  {
+   "ad": "sozlesmesiz_artis"
+  },
+  {
+   "ad": "raporsuz_indirimi"
+  },
+  {
+   "ad": "kist_oncesi"
+  },
+  {
+   "ad": "kist_indirimi"
+  },
+  {
+   "ad": "ucret"
+  },
+  {
+   "ad": "kdv_haric"
+  },
+  {
+   "ad": "kdv"
+  },
+  {
+   "ad": "stopaj"
+  },
+  {
+   "ad": "tahsil"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Tam tasdik KV 100.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 200000
+   }
+  },
+  {
+   "ad": "Tam tasdik KV 50.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 50000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 186036
+   }
+  },
+  {
+   "ad": "Tam tasdik KV 500.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 500000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 803879.31
+   }
+  },
+  {
+   "ad": "Tam tasdik GV 100.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "gv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 180000
+   }
+  },
+  {
+   "ad": "Tam tasdik GV 80.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 80000000.0,
+    "mukellef": "gv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 168878
+   }
+  },
+  {
+   "ad": "Tam tasdik KV inşaat 60.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 60000000.0,
+    "mukellef": "kv",
+    "insaat": 1,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 223243.2
+   }
+  },
+  {
+   "ad": "Tam tasdik KV 5.000.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 5000000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 1251310.35
+   }
+  },
+  {
+   "ad": "KDV iade 100.000",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 100000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 17005
+   }
+  },
+  {
+   "ad": "KDV iade 500.000",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 500000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 35000
+   }
+  },
+  {
+   "ad": "KDV iade 2.000.000",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 2000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 121591.33
+   }
+  },
+  {
+   "ad": "KDV iade 20.000.000",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 20000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 305490.34
+   }
+  },
+  {
+   "ad": "KDV iade 2.000.000 sözleşmesiz",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 2000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 1,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 145909.6
+   }
+  },
+  {
+   "ad": "KDV iade 2.000.000 raporsuz",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 2000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 1,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "ucret": 30397.83
+   }
+  },
+  {
+   "ad": "Tam tasdik KV 100.000.000, 8 ay kıst",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 8,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "kist_oncesi": 200000,
+    "kist_indirimi": 66666.67,
+    "ucret": 133333.33
+   }
+  },
+  {
+   "ad": "Tam tasdik KV 300.000.000 Bursa %10 + (a) %20",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 300000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "Bursa",
+    "il_indirim": 10,
+    "nispi_indirim": "a",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "nispi": 553879.31,
+    "il_indirim_nispi": 55387.93,
+    "nispi_il": 498491.38,
+    "nispi_indirim_tutari": 99698.28,
+    "nispi_son": 398793.1,
+    "asgari_taban": 167432.4,
+    "ucret": 398793.1,
+    "kdv_haric": 332327.58,
+    "kdv": 66465.52
+   }
+  },
+  {
+   "ad": "Tam tasdik KV 100.000.000 Van %20 + (c) asgariye takılır",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "Van",
+    "il_indirim": 20,
+    "nispi_indirim": "c",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "nispi_son": 104000,
+    "asgari_taban": 148828.8,
+    "asgari_uygulandi": 1,
+    "ucret": 148828.8
+   }
+  },
+  {
+   "ad": "Gayrifaal KV 50.000.000: hasılat %50, taban asgari %50",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 50000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 1,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "esas_matrah": 25000000,
+    "nispi": 50000,
+    "asgari_taban": 93018,
+    "ucret": 93018
+   }
+  },
+  {
+   "ad": "Hasılat esaslı (akaryakıt) KV 400.000.000",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 400000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 1,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "esas_matrah": 200000000.0,
+    "nispi": 385775.86,
+    "ucret": 385775.86
+   }
+  },
+  {
+   "ad": "KDV iade 2.000.000 İstanbul (b) %35, stopajlı",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 2000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "İstanbul",
+    "il_indirim": 0,
+    "nispi_indirim": "b",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 1,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "beklenen": {
+    "il_azami": 0,
+    "nispi_son": 79034.36,
+    "ucret": 79034.36,
+    "kdv_haric": 65861.97,
+    "kdv": 13172.39,
+    "stopaj": 13172.39,
+    "tahsil": 65861.97
+   }
+  },
+  {
+   "ad": "Maktu: münferit beyanname tasdiki",
+   "girdi": {
+    "kip": "maktu",
+    "matrah": -1,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "EK3-I-4",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50,
+    "ymm_maktu_kalemler": [
+     [
+      "EK3-I-3-g",
+      29197
+     ],
+     [
+      "EK3-I-3-h",
+      19462
+     ],
+     [
+      "EK3-I-4",
+      31969
+     ],
+     [
+      "EK3-I-5-b",
+      25955
+     ],
+     [
+      "EK3-III-2-a",
+      12908
+     ],
+     [
+      "EK3-III-2-b",
+      17172
+     ],
+     [
+      "EK3-III-3-a-i",
+      20864
+     ],
+     [
+      "EK3-III-3-a-ii",
+      30596
+     ],
+     [
+      "EK3-III-3-b-I",
+      20864
+     ],
+     [
+      "EK3-III-4-b-i",
+      20864
+     ],
+     [
+      "EK3-III-4-b-ii",
+      3720
+     ],
+     [
+      "EK3-III-13",
+      12909
+     ],
+     [
+      "EK3-III-16-i",
+      12650
+     ],
+     [
+      "EK3-III-16-ii",
+      3807
+     ],
+     [
+      "EK3-III-16-iii",
+      6325
+     ],
+     [
+      "EK3-III-16-iv",
+      6325
+     ],
+     [
+      "EK3-III-16-v",
+      12650
+     ],
+     [
+      "EK3-III-16-vi",
+      12650
+     ],
+     [
+      "EK3-III-16-vii",
+      12650
+     ],
+     [
+      "EK3-III-16-viii",
+      12650
+     ],
+     [
+      "EK3-III-16-ix",
+      12650
+     ],
+     [
+      "EK3-V-1-A",
+      1918
+     ],
+     [
+      "EK3-V-1-B",
+      2547
+     ],
+     [
+      "EK3-V-1-C",
+      6440
+     ],
+     [
+      "EK3-V-1-D",
+      9731
+     ],
+     [
+      "EK3-V-2-A",
+      3864
+     ],
+     [
+      "EK3-V-2-B",
+      5123
+     ],
+     [
+      "EK3-V-2-C-a",
+      6497
+     ],
+     [
+      "EK3-V-2-C-b",
+      7785
+     ],
+     [
+      "EK3-V-2-C-c",
+      10447
+     ],
+     [
+      "EK3-V-2-C-d",
+      12908
+     ],
+     [
+      "EK3-V-2-D",
+      46709
+     ],
+     [
+      "EK3-V-2-E",
+      30968
+     ],
+     [
+      "EK3-V-2-F",
+      46709
+     ],
+     [
+      "EK3-V-2-G",
+      77848
+     ],
+     [
+      "EK3-V-3-A-a",
+      7785
+     ],
+     [
+      "EK3-V-3-A-b",
+      12765
+     ],
+     [
+      "EK3-V-3-A-c",
+      25701
+     ],
+     [
+      "EK3-V-3-B-a",
+      2662
+     ],
+     [
+      "EK3-V-3-B-b",
+      3921
+     ],
+     [
+      "EK3-V-3-D-a",
+      12908
+     ],
+     [
+      "EK3-V-3-D-b",
+      25959
+     ],
+     [
+      "EK3-V-5",
+      12914
+     ],
+     [
+      "EK3-V-6-a",
+      3089
+     ],
+     [
+      "EK3-V-6-c-i",
+      16111
+     ],
+     [
+      "EK3-V-6-c-ii",
+      19344
+     ],
+     [
+      "EK3-V-8",
+      9356
+     ],
+     [
+      "EK3-NOT-10",
+      3089
+     ]
+    ]
+   },
+   "beklenen": {
+    "maktu_birim": 31969,
+    "ucret": 31969
+   }
+  },
+  {
+   "ad": "Maktu: YMM arızi danışmanlık büroda 3 saat, Erzurum %20",
+   "girdi": {
+    "kip": "maktu",
+    "matrah": -1,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "Erzurum",
+    "il_indirim": 20,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "EK3-V-3-B-a",
+    "adet": 3,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50,
+    "ymm_maktu_kalemler": [
+     [
+      "EK3-I-3-g",
+      29197
+     ],
+     [
+      "EK3-I-3-h",
+      19462
+     ],
+     [
+      "EK3-I-4",
+      31969
+     ],
+     [
+      "EK3-I-5-b",
+      25955
+     ],
+     [
+      "EK3-III-2-a",
+      12908
+     ],
+     [
+      "EK3-III-2-b",
+      17172
+     ],
+     [
+      "EK3-III-3-a-i",
+      20864
+     ],
+     [
+      "EK3-III-3-a-ii",
+      30596
+     ],
+     [
+      "EK3-III-3-b-I",
+      20864
+     ],
+     [
+      "EK3-III-4-b-i",
+      20864
+     ],
+     [
+      "EK3-III-4-b-ii",
+      3720
+     ],
+     [
+      "EK3-III-13",
+      12909
+     ],
+     [
+      "EK3-III-16-i",
+      12650
+     ],
+     [
+      "EK3-III-16-ii",
+      3807
+     ],
+     [
+      "EK3-III-16-iii",
+      6325
+     ],
+     [
+      "EK3-III-16-iv",
+      6325
+     ],
+     [
+      "EK3-III-16-v",
+      12650
+     ],
+     [
+      "EK3-III-16-vi",
+      12650
+     ],
+     [
+      "EK3-III-16-vii",
+      12650
+     ],
+     [
+      "EK3-III-16-viii",
+      12650
+     ],
+     [
+      "EK3-III-16-ix",
+      12650
+     ],
+     [
+      "EK3-V-1-A",
+      1918
+     ],
+     [
+      "EK3-V-1-B",
+      2547
+     ],
+     [
+      "EK3-V-1-C",
+      6440
+     ],
+     [
+      "EK3-V-1-D",
+      9731
+     ],
+     [
+      "EK3-V-2-A",
+      3864
+     ],
+     [
+      "EK3-V-2-B",
+      5123
+     ],
+     [
+      "EK3-V-2-C-a",
+      6497
+     ],
+     [
+      "EK3-V-2-C-b",
+      7785
+     ],
+     [
+      "EK3-V-2-C-c",
+      10447
+     ],
+     [
+      "EK3-V-2-C-d",
+      12908
+     ],
+     [
+      "EK3-V-2-D",
+      46709
+     ],
+     [
+      "EK3-V-2-E",
+      30968
+     ],
+     [
+      "EK3-V-2-F",
+      46709
+     ],
+     [
+      "EK3-V-2-G",
+      77848
+     ],
+     [
+      "EK3-V-3-A-a",
+      7785
+     ],
+     [
+      "EK3-V-3-A-b",
+      12765
+     ],
+     [
+      "EK3-V-3-A-c",
+      25701
+     ],
+     [
+      "EK3-V-3-B-a",
+      2662
+     ],
+     [
+      "EK3-V-3-B-b",
+      3921
+     ],
+     [
+      "EK3-V-3-D-a",
+      12908
+     ],
+     [
+      "EK3-V-3-D-b",
+      25959
+     ],
+     [
+      "EK3-V-5",
+      12914
+     ],
+     [
+      "EK3-V-6-a",
+      3089
+     ],
+     [
+      "EK3-V-6-c-i",
+      16111
+     ],
+     [
+      "EK3-V-6-c-ii",
+      19344
+     ],
+     [
+      "EK3-V-8",
+      9356
+     ],
+     [
+      "EK3-NOT-10",
+      3089
+     ]
+    ]
+   },
+   "beklenen": {
+    "maktu_tutar": 7986,
+    "maktu_il_indirimi": 1597.2,
+    "ucret": 6388.8
+   }
+  },
+  {
+   "ad": "Hata: tutar yok",
+   "girdi": {
+    "kip": "tam",
+    "matrah": -1,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "Önceki yılın net satış tutarını girin (0'dan büyük)."
+  },
+  {
+   "ad": "Hata: iade tutarı yok",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "İade ve mahsup tutarını girin (0'dan büyük)."
+  },
+  {
+   "ad": "Hata: ay 13",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 13,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "Faaliyet ay sayısını 1 ile 12 arasında tam sayı olarak girin."
+  },
+  {
+   "ad": "Hata: İzmir il indirimi",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "İzmir",
+    "il_indirim": 5,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "İl grubu indirimi, ilin grubu için tarifedeki azami oranı aşamaz (Ankara, İstanbul ve İzmir'de uygulanmaz; önce ili seçin)."
+  },
+  {
+   "ad": "Hata: 2. grupta %16",
+   "girdi": {
+    "kip": "kdv",
+    "matrah": 1000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "Manisa",
+    "il_indirim": 16,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_kdv_iade_dilimleri": [
+     [
+      772755,
+      7.0
+     ],
+     [
+      2295363,
+      5.5
+     ],
+     [
+      4556399,
+      3.5
+     ],
+     [
+      7624535,
+      1.5
+     ],
+     [
+      11476897,
+      0.55
+     ],
+     [
+      null,
+      0.25
+     ]
+    ],
+    "ymm_kdv_iade_asgari": 17005,
+    "ymm_kdv_sozlesmesiz_artis_orani": 20,
+    "ymm_kdv_raporsuz_orani": 25,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "İl grubu indirimi, ilin grubu için tarifedeki azami oranı aşamaz (Ankara, İstanbul ve İzmir'de uygulanmaz; önce ili seçin)."
+  },
+  {
+   "ad": "Hata: tam tasdikte (b)",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "b",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "Not 12-B (b) indirimi gelir ve kurumlar vergisi beyannamesi tasdik ücretine uygulanmaz."
+  },
+  {
+   "ad": "Hata: maktu kalem yok",
+   "girdi": {
+    "kip": "maktu",
+    "matrah": -1,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "XX",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50,
+    "ymm_maktu_kalemler": [
+     [
+      "EK3-I-3-g",
+      29197
+     ],
+     [
+      "EK3-I-3-h",
+      19462
+     ],
+     [
+      "EK3-I-4",
+      31969
+     ],
+     [
+      "EK3-I-5-b",
+      25955
+     ],
+     [
+      "EK3-III-2-a",
+      12908
+     ],
+     [
+      "EK3-III-2-b",
+      17172
+     ],
+     [
+      "EK3-III-3-a-i",
+      20864
+     ],
+     [
+      "EK3-III-3-a-ii",
+      30596
+     ],
+     [
+      "EK3-III-3-b-I",
+      20864
+     ],
+     [
+      "EK3-III-4-b-i",
+      20864
+     ],
+     [
+      "EK3-III-4-b-ii",
+      3720
+     ],
+     [
+      "EK3-III-13",
+      12909
+     ],
+     [
+      "EK3-III-16-i",
+      12650
+     ],
+     [
+      "EK3-III-16-ii",
+      3807
+     ],
+     [
+      "EK3-III-16-iii",
+      6325
+     ],
+     [
+      "EK3-III-16-iv",
+      6325
+     ],
+     [
+      "EK3-III-16-v",
+      12650
+     ],
+     [
+      "EK3-III-16-vi",
+      12650
+     ],
+     [
+      "EK3-III-16-vii",
+      12650
+     ],
+     [
+      "EK3-III-16-viii",
+      12650
+     ],
+     [
+      "EK3-III-16-ix",
+      12650
+     ],
+     [
+      "EK3-V-1-A",
+      1918
+     ],
+     [
+      "EK3-V-1-B",
+      2547
+     ],
+     [
+      "EK3-V-1-C",
+      6440
+     ],
+     [
+      "EK3-V-1-D",
+      9731
+     ],
+     [
+      "EK3-V-2-A",
+      3864
+     ],
+     [
+      "EK3-V-2-B",
+      5123
+     ],
+     [
+      "EK3-V-2-C-a",
+      6497
+     ],
+     [
+      "EK3-V-2-C-b",
+      7785
+     ],
+     [
+      "EK3-V-2-C-c",
+      10447
+     ],
+     [
+      "EK3-V-2-C-d",
+      12908
+     ],
+     [
+      "EK3-V-2-D",
+      46709
+     ],
+     [
+      "EK3-V-2-E",
+      30968
+     ],
+     [
+      "EK3-V-2-F",
+      46709
+     ],
+     [
+      "EK3-V-2-G",
+      77848
+     ],
+     [
+      "EK3-V-3-A-a",
+      7785
+     ],
+     [
+      "EK3-V-3-A-b",
+      12765
+     ],
+     [
+      "EK3-V-3-A-c",
+      25701
+     ],
+     [
+      "EK3-V-3-B-a",
+      2662
+     ],
+     [
+      "EK3-V-3-B-b",
+      3921
+     ],
+     [
+      "EK3-V-3-D-a",
+      12908
+     ],
+     [
+      "EK3-V-3-D-b",
+      25959
+     ],
+     [
+      "EK3-V-5",
+      12914
+     ],
+     [
+      "EK3-V-6-a",
+      3089
+     ],
+     [
+      "EK3-V-6-c-i",
+      16111
+     ],
+     [
+      "EK3-V-6-c-ii",
+      19344
+     ],
+     [
+      "EK3-V-8",
+      9356
+     ],
+     [
+      "EK3-NOT-10",
+      3089
+     ]
+    ]
+   },
+   "hata": "Hizmet kalemini listeden seçin."
+  },
+  {
+   "ad": "Hata: il yok",
+   "girdi": {
+    "kip": "tam",
+    "matrah": 100000000.0,
+    "mukellef": "kv",
+    "insaat": 0,
+    "ay": 12,
+    "hasilat": 0,
+    "gayrifaal": 0,
+    "il": "Atlantis",
+    "il_indirim": 0,
+    "nispi_indirim": "yok",
+    "sozlesmesiz": 0,
+    "raporsuz": 0,
+    "kalem": "",
+    "adet": 1,
+    "stopaj_istendi": 0,
+    "kdv_orani": 20,
+    "stopaj_orani": 20
+   },
+   "param": {
+    "ymm_tam_tasdik_dilimleri": [
+     [
+      143103449,
+      0.2
+     ],
+     [
+      286206898,
+      0.175
+     ],
+     [
+      500862071,
+      0.125
+     ],
+     [
+      715517244,
+      0.075
+     ],
+     [
+      1287931039,
+      0.0375
+     ],
+     [
+      4293103466,
+      0.002
+     ],
+     [
+      null,
+      0.0015
+     ]
+    ],
+    "ymm_tam_tasdik_asgari_kv": 186036,
+    "ymm_tam_tasdik_asgari_gv": 168878,
+    "ymm_insaat_sanayi_artis_orani": 20,
+    "ymm_gv_nispi_indirim_orani": 10,
+    "ymm_il_indirim_azami": [
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      20
+     ],
+     [
+      4,
+      25
+     ]
+    ],
+    "ymm_nispi_indirim_oranlari": [
+     [
+      "a",
+      20
+     ],
+     [
+      "b",
+      35
+     ],
+     [
+      "c",
+      35
+     ]
+    ],
+    "ymm_hasilat_esasi_orani": 50,
+    "ymm_gayrifaal_asgari_orani": 50
+   },
+   "hata": "İli listeden seçin."
+  }
+ ]
+}

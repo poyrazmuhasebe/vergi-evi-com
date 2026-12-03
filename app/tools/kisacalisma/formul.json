@@ -1,0 +1,635 @@
+{
+  "bicim": 1,
+  "aciklama": "Kısa çalışma ödeneği (4447 ek md. 2): günlük = min(ortalama × oran %, brüt asgari × tavan % / 30); aylık brüt = günlük × 30 × azalma; damga binde; tutarlar kuruşa yuvarlanır (Num::round2). Hak şartı nedenlerinin metni koddadır.",
+  "girdiler": [
+    {
+      "ad": "kazanc",
+      "tur": "sayi",
+      "etiket": "Son 12 ayın prime esas kazanç toplamı (TL)"
+    },
+    {
+      "ad": "primGun",
+      "tur": "sayi",
+      "etiket": "Son 12 aydaki prim günü"
+    },
+    {
+      "ad": "normal",
+      "tur": "sayi",
+      "etiket": "Normal haftalık süre (saat)"
+    },
+    {
+      "ad": "kisa",
+      "tur": "sayi",
+      "etiket": "Kısa çalışmadaki haftalık süre (saat)"
+    },
+    {
+      "ad": "ay",
+      "tur": "sayi",
+      "etiket": "Kısa çalışma süresi (ay)"
+    },
+    {
+      "ad": "prim3",
+      "tur": "sayi",
+      "etiket": "Son 3 yıldaki prim günü"
+    },
+    {
+      "ad": "prim3Var",
+      "tur": "sayi",
+      "etiket": "Son 3 yıl prim günü girildi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "hizmet120",
+      "tur": "sayi",
+      "etiket": "Son 120 gün hizmet akdi (1/0)"
+    },
+    {
+      "ad": "asgari",
+      "tur": "sayi",
+      "etiket": "Brüt asgari ücret (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "oran",
+      "tur": "sayi",
+      "etiket": "Ödenek oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "tavanOrani",
+      "tur": "sayi",
+      "etiket": "Üst sınır: asgari ücretin yüzdesi (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "esikPrimGun",
+      "tur": "sayi",
+      "etiket": "Son 3 yılda gereken prim günü",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "azamiAy",
+      "tur": "sayi",
+      "etiket": "Azami süre (ay)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "uzatmaAy",
+      "tur": "sayi",
+      "etiket": "Uzatmayla azami süre (ay)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "damgaBinde",
+      "tur": "sayi",
+      "etiket": "Damga vergisi (binde)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "kazanc > 0 ve kazanc <= 1000000000",
+      "mesaj": "Son 12 ayın prime esas kazanç toplamını girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "primGun >= 1 ve primGun <= 360",
+      "mesaj": "Son 12 aydaki prim gün sayısı 1 ile 360 arasında tam sayı olmalıdır."
+    },
+    {
+      "kosul": "normal > 0 ve normal <= 45",
+      "mesaj": "Normal haftalık çalışma süresi 0'dan büyük ve en çok 45 saat olmalıdır."
+    },
+    {
+      "kosul": "kisa >= 0 ve kisa < normal",
+      "mesaj": "Kısa çalışmadaki haftalık süre 0 ile normal süre arasında olmalıdır (0 = faaliyet durdu)."
+    },
+    {
+      "kosul": "uzatmaAy <> 1 veya (ay >= 1 ve ay <= 1)",
+      "mesaj": "Kısa çalışma süresi 1 ile 1 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 2 veya (ay >= 1 ve ay <= 2)",
+      "mesaj": "Kısa çalışma süresi 1 ile 2 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 3 veya (ay >= 1 ve ay <= 3)",
+      "mesaj": "Kısa çalışma süresi 1 ile 3 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 4 veya (ay >= 1 ve ay <= 4)",
+      "mesaj": "Kısa çalışma süresi 1 ile 4 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 5 veya (ay >= 1 ve ay <= 5)",
+      "mesaj": "Kısa çalışma süresi 1 ile 5 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 6 veya (ay >= 1 ve ay <= 6)",
+      "mesaj": "Kısa çalışma süresi 1 ile 6 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 7 veya (ay >= 1 ve ay <= 7)",
+      "mesaj": "Kısa çalışma süresi 1 ile 7 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 8 veya (ay >= 1 ve ay <= 8)",
+      "mesaj": "Kısa çalışma süresi 1 ile 8 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 9 veya (ay >= 1 ve ay <= 9)",
+      "mesaj": "Kısa çalışma süresi 1 ile 9 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 10 veya (ay >= 1 ve ay <= 10)",
+      "mesaj": "Kısa çalışma süresi 1 ile 10 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 11 veya (ay >= 1 ve ay <= 11)",
+      "mesaj": "Kısa çalışma süresi 1 ile 11 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "uzatmaAy <> 12 veya (ay >= 1 ve ay <= 12)",
+      "mesaj": "Kısa çalışma süresi 1 ile 12 ay arasında olmalıdır."
+    },
+    {
+      "kosul": "(ay >= 1 ve ay <= uzatmaAy) veya 1 / 0 = 0",
+      "mesaj": "Kısa çalışma süresi geçersiz."
+    },
+    {
+      "kosul": "prim3Var = 0 veya (prim3 >= 0 ve prim3 <= 1080)",
+      "mesaj": "Son 3 yıldaki prim gün sayısı 0 ile 1.080 arasında olmalıdır."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "ortalama_h",
+      "formul": "kazanc / primGun",
+      "aciklama": "Günlük ortalama brüt kazanç"
+    },
+    {
+      "ad": "ham_h",
+      "formul": "ortalama_h * oran / 100",
+      "aciklama": "Ortalamanın oranı"
+    },
+    {
+      "ad": "tavan_h",
+      "formul": "asgari * tavanOrani / 100 / 30",
+      "aciklama": "Günlük üst sınır"
+    },
+    {
+      "ad": "gunluk",
+      "formul": "kuruş(min(ham_h; tavan_h))",
+      "aciklama": "Günlük ödenek (kuruş)"
+    },
+    {
+      "ad": "azalma",
+      "formul": "(normal - kisa) / normal",
+      "aciklama": "Haftalık süredeki azalma oranı"
+    },
+    {
+      "ad": "azalmaYetersiz",
+      "formul": "eğer(azalma < 1 / 3 - 0,000000001; 1; 0)",
+      "aciklama": "Azalma üçte birden az (1/0)"
+    },
+    {
+      "ad": "hizmetYok",
+      "formul": "eğer(hizmet120 = 1; 0; 1)",
+      "aciklama": "Son 120 gün hizmet akdi yok (1/0)"
+    },
+    {
+      "ad": "primYetersiz",
+      "formul": "eğer(prim3Var = 1 ve prim3 < esikPrimGun; 1; 0)",
+      "aciklama": "Son 3 yıl prim günü yetersiz (1/0)"
+    },
+    {
+      "ad": "hak",
+      "formul": "eğer(azalmaYetersiz = 0 ve hizmetYok = 0 ve primYetersiz = 0; 1; 0)",
+      "aciklama": "Ödeneğe hak var (1/0)"
+    },
+    {
+      "ad": "aylikBrut",
+      "formul": "kuruş(gunluk * 30 * azalma)",
+      "aciklama": "Aylık brüt ödenek"
+    },
+    {
+      "ad": "aylikDamga",
+      "formul": "kuruş(aylikBrut * damgaBinde / 1000)",
+      "aciklama": "Aylık damga vergisi"
+    },
+    {
+      "ad": "aylikNet",
+      "formul": "kuruş(aylikBrut - aylikDamga)",
+      "aciklama": "Aylık net ödenek"
+    },
+    {
+      "ad": "ortalama",
+      "formul": "kuruş(ortalama_h)",
+      "aciklama": "Günlük ortalama (gösterim)"
+    },
+    {
+      "ad": "ham",
+      "formul": "kuruş(ham_h)",
+      "aciklama": "Kuruşa yuvarlanmış: kuruş(x) = Num::round2"
+    },
+    {
+      "ad": "tavan",
+      "formul": "kuruş(tavan_h)",
+      "aciklama": "Kuruşa yuvarlanmış: kuruş(x) = Num::round2"
+    },
+    {
+      "ad": "odenekGun",
+      "formul": "kuruş(30 * azalma)",
+      "aciklama": "Ödenek gün karşılığı"
+    },
+    {
+      "ad": "toplamBrut_y",
+      "formul": "kuruş(aylikBrut * ay)",
+      "aciklama": "Kuruşa yuvarlanmış: kuruş(x) = Num::round2"
+    },
+    {
+      "ad": "toplamDamga_y",
+      "formul": "kuruş(aylikDamga * ay)",
+      "aciklama": "Kuruşa yuvarlanmış: kuruş(x) = Num::round2"
+    },
+    {
+      "ad": "toplamNet_y",
+      "formul": "kuruş(aylikNet * ay)",
+      "aciklama": "Kuruşa yuvarlanmış: kuruş(x) = Num::round2"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "hak",
+      "etiket": "Hak var (1/0)"
+    },
+    {
+      "ad": "azalmaYetersiz",
+      "etiket": "Azalma yetersiz (1/0)"
+    },
+    {
+      "ad": "hizmetYok",
+      "etiket": "Hizmet akdi şartı yok (1/0)"
+    },
+    {
+      "ad": "primYetersiz",
+      "etiket": "Prim günü yetersiz (1/0)"
+    },
+    {
+      "ad": "ortalama",
+      "etiket": "Günlük ortalama brüt kazanç"
+    },
+    {
+      "ad": "ham",
+      "etiket": "Ortalamanın oranı"
+    },
+    {
+      "ad": "tavan",
+      "etiket": "Günlük üst sınır"
+    },
+    {
+      "ad": "tavanUygulandi",
+      "formul": "eğer(ham_h > tavan_h; 1; 0)",
+      "etiket": "Üst sınır uygulandı (1/0)"
+    },
+    {
+      "ad": "gunluk",
+      "etiket": "Günlük ödenek"
+    },
+    {
+      "ad": "azalma",
+      "etiket": "Azalma oranı"
+    },
+    {
+      "ad": "odenekGun",
+      "etiket": "Ödenek gün karşılığı"
+    },
+    {
+      "ad": "aylikBrut",
+      "etiket": "Aylık brüt ödenek"
+    },
+    {
+      "ad": "aylikDamga",
+      "etiket": "Aylık damga vergisi"
+    },
+    {
+      "ad": "aylikNet",
+      "etiket": "Aylık net ödenek"
+    },
+    {
+      "ad": "uzatma",
+      "formul": "eğer(ay > azamiAy; 1; 0)",
+      "etiket": "Uzatma gerekir (1/0)"
+    },
+    {
+      "ad": "toplamBrut",
+      "formul": "eğer(hak = 1; toplamBrut_y; 0)",
+      "etiket": "Toplam brüt"
+    },
+    {
+      "ad": "toplamDamga",
+      "formul": "eğer(hak = 1; toplamDamga_y; 0)",
+      "etiket": "Toplam damga"
+    },
+    {
+      "ad": "toplamNet",
+      "formul": "eğer(hak = 1; toplamNet_y; 0)",
+      "etiket": "Toplam net"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 480.000 / 360, faaliyet durdu, 3 ay",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 3,
+        "prim3": 900,
+        "prim3Var": 1,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "beklenen": {
+        "ortalama": 1333.33,
+        "gunluk": 800,
+        "aylikBrut": 24000,
+        "aylikDamga": 182.16,
+        "aylikNet": 23817.84,
+        "toplamNet": 71453.52
+      },
+      "tolerans": 0.005
+    },
+    {
+      "ad": "45 → 30 saat (üçte bir azalma)",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 30.0,
+        "ay": 1,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "beklenen": {
+        "hak": 1,
+        "odenekGun": 10,
+        "aylikBrut": 8000,
+        "aylikNet": 7939.28
+      },
+      "tolerans": 0.005
+    },
+    {
+      "ad": "Üst sınır 49.545",
+      "girdi": {
+        "kazanc": 1200000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 1,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "beklenen": {
+        "gunluk": 1651.5,
+        "aylikBrut": 49545,
+        "aylikDamga": 376.05,
+        "aylikNet": 49168.95,
+        "tavanUygulandi": 1
+      },
+      "tolerans": 0.005
+    },
+    {
+      "ad": "Hak yok: azalma az ve 449 gün",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 31.0,
+        "ay": 1,
+        "prim3": 449,
+        "prim3Var": 1,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "beklenen": {
+        "hak": 0,
+        "azalmaYetersiz": 1,
+        "primYetersiz": 1,
+        "hizmetYok": 0,
+        "toplamNet": 0
+      }
+    },
+    {
+      "ad": "4 ay → uzatma",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 4,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "beklenen": {
+        "uzatma": 1
+      }
+    },
+    {
+      "ad": "Hata: 7 ay",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 7,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "hata": "Kısa çalışma süresi 1 ile 6 ay arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: kısa = normal",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 45.0,
+        "ay": 1,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "hata": "Kısa çalışmadaki haftalık süre 0 ile normal süre arasında olmalıdır (0 = faaliyet durdu)."
+    },
+    {
+      "ad": "Hizmet akdi yok → hak yok",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 2,
+        "prim3": 900,
+        "prim3Var": 1,
+        "hizmet120": 0,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "beklenen": {
+        "hak": 0,
+        "hizmetYok": 1,
+        "toplamBrut": 0,
+        "aylikBrut": 24000
+      }
+    },
+    {
+      "ad": "Hata: kazanç 0",
+      "girdi": {
+        "kazanc": 0.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 1,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "hata": "Son 12 ayın prime esas kazanç toplamını girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Hata: prim günü 361",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 361,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 1,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "hata": "Son 12 aydaki prim gün sayısı 1 ile 360 arasında tam sayı olmalıdır."
+    },
+    {
+      "ad": "Hata: 3 yıl prim 1.081",
+      "girdi": {
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 1,
+        "prim3": 1081,
+        "prim3Var": 1,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "uzatmaAy": 6,
+        "damgaBinde": 7.59
+      },
+      "hata": "Son 3 yıldaki prim gün sayısı 0 ile 1.080 arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: uzatma 3 ay iken 4 ay",
+      "girdi": {
+        "uzatmaAy": 3,
+        "kazanc": 480000.0,
+        "primGun": 360,
+        "normal": 45.0,
+        "kisa": 0.0,
+        "ay": 4,
+        "prim3": 0,
+        "prim3Var": 0,
+        "hizmet120": 1,
+        "asgari": 33030.0,
+        "oran": 60.0,
+        "tavanOrani": 150.0,
+        "esikPrimGun": 450,
+        "azamiAy": 3,
+        "damgaBinde": 7.59
+      },
+      "hata": "Kısa çalışma süresi 1 ile 3 ay arasında olmalıdır."
+    }
+  ]
+}

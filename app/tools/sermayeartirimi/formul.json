@@ -1,0 +1,65 @@
+{
+  "bicim": 1,
+  "aciklama": "Limited ve anonim şirkette sermaye artırımı masrafları. Rekabet Kurumu payı = kuruş(artış × param.rekabet_payi_onbinde / 10000) (4054 md. 39/1-c: artan kısmın on binde dördü). Ticaret sicil harcı (HK 123 son fıkra) ve damga vergisi (DVK 2 sayılı tablo IV-16) istisna olduğu için 0; oda, ilan (TTSG), noter ve diğer ücretler kullanıcı girdisidir ve toplama eklenir. Anonim şirkette (kayıtlı sermayeli dahil) nakdi artırılan payların param.sermaye_anonim_on_odeme_orani yüzdesi tescilden önce ödenir; limitedde ön ödeme şartı yoktur. Yeni sermaye asgari sermayenin (param.asgari_sermaye_limited / param.asgari_sermaye_anonim / kayıtlı sermayede param.asgari_sermaye_anonim_kayitli) altındaysa uyarı. Boş ya da sayı olmayan zorunlu tutar −1, boş isteğe bağlı ücret 0 (kod).",
+  "girdiler": [
+    {"ad": "sirket", "tur": "secim", "etiket": "Şirket türü", "secenekler": ["limited", "anonim", "anonim_kayitli"]},
+    {"ad": "mevcut", "tur": "sayi", "etiket": "Mevcut sermaye"},
+    {"ad": "yeni", "tur": "sayi", "etiket": "Yeni sermaye"},
+    {"ad": "artirim", "tur": "secim", "etiket": "Artırım türü", "secenekler": ["nakdi", "ic", "karma"]},
+    {"ad": "nakdi", "tur": "sayi", "etiket": "Nakdi kısım (karma artırımda)"},
+    {"ad": "oda", "tur": "sayi", "etiket": "Ticaret odası / sicil ücretleri"},
+    {"ad": "ilan", "tur": "sayi", "etiket": "TTSG ilan ücreti"},
+    {"ad": "noter", "tur": "sayi", "etiket": "Noter ücretleri"},
+    {"ad": "diger", "tur": "sayi", "etiket": "Diğer masraflar"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "mevcut > 0 ve mevcut <= 10000000000000", "mesaj": "Mevcut (tescilli) sermayeyi girin (0'dan büyük).", "alan": "mevcut"},
+    {"kosul": "yeni > mevcut ve yeni <= 10000000000000", "mesaj": "Yeni sermaye mevcut sermayeden büyük olmalı.", "alan": "yeni"},
+    {"kosul": "artirim <> \"karma\" veya (nakdi > 0 ve nakdi < yeni - mevcut)", "mesaj": "Karma artırımda nakdi kısım 0'dan büyük ve artış tutarından küçük olmalı.", "alan": "nakdi"},
+    {"kosul": "oda >= 0 ve oda <= 10000000000000 ve ilan >= 0 ve ilan <= 10000000000000 ve noter >= 0 ve noter <= 10000000000000 ve diger >= 0 ve diger <= 10000000000000", "mesaj": "Oda, ilan, noter ve diğer masraflar 0 veya daha büyük olmalı.", "alan": "oda,ilan,noter,diger"}
+  ],
+  "adimlar": [
+    {"ad": "artis", "formul": "kuruş(yeni - mevcut)", "aciklama": "Artırılan sermaye (artan kısım)"},
+    {"ad": "rekabet_payi", "formul": "kuruş(artis * param.rekabet_payi_onbinde / 10000)", "aciklama": "Rekabet Kurumu payı (4054 md. 39/1-c, on binde)"},
+    {"ad": "nakdi_kisim", "formul": "eğer(artirim = \"nakdi\"; artis; eğer(artirim = \"karma\"; nakdi; 0))", "aciklama": "Nakit taahhüt edilen kısım"},
+    {"ad": "ic_kaynak_kisim", "formul": "kuruş(artis - nakdi_kisim)", "aciklama": "İç kaynaklardan (yedekler, düzeltme farkları) karşılanan kısım"},
+    {"ad": "on_odeme", "formul": "eğer(sirket <> \"limited\"; kuruş(nakdi_kisim * param.sermaye_anonim_on_odeme_orani / 100); 0)", "aciklama": "Tescilden önce ödenmesi gereken asgari tutar (anonim; TTK 344/1, 459/3)"},
+    {"ad": "ucretler", "formul": "kuruş(oda + ilan + noter + diger)", "aciklama": "Kullanıcının girdiği oda, ilan, noter ve diğer ücretler"},
+    {"ad": "toplam_masraf", "formul": "kuruş(rekabet_payi + ucretler)", "aciklama": "Toplam masraf (harç ve damga vergisi istisna)"},
+    {"ad": "asgari_sermaye", "formul": "eğer(sirket = \"limited\"; param.asgari_sermaye_limited; eğer(sirket = \"anonim\"; param.asgari_sermaye_anonim; param.asgari_sermaye_anonim_kayitli))", "aciklama": "Asgari sermaye tutarı (7887 s. CK; kayıtlı sermaye sisteminde başlangıç sermayesi)"},
+    {"ad": "asgari_alti", "formul": "eğer(yeni < asgari_sermaye; 1; 0)", "aciklama": "Yeni sermaye asgari tutarın altında mı (1/0)"}
+  ],
+  "ciktilar": [
+    {"ad": "artis"}, {"ad": "rekabet_payi"}, {"ad": "nakdi_kisim"}, {"ad": "ic_kaynak_kisim"}, {"ad": "on_odeme"}, {"ad": "ucretler"},
+    {"ad": "toplam_masraf"}, {"ad": "asgari_sermaye"}, {"ad": "asgari_alti"}
+  ],
+  "testler": [
+    {"ad": "Örnek 1: limited 10.000 → 50.000 nakdi", "girdi": {"sirket": "limited", "mevcut": 10000, "yeni": 50000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000},
+     "beklenen": {"artis": 40000, "rekabet_payi": 16, "on_odeme": 0, "toplam_masraf": 16, "asgari_alti": 0}},
+    {"ad": "Örnek 2: limited 50.000 → 250.000", "girdi": {"sirket": "limited", "mevcut": 50000, "yeni": 250000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000},
+     "beklenen": {"artis": 200000, "rekabet_payi": 80}},
+    {"ad": "Örnek 3: AŞ 250.000 → 1.000.000 nakdi", "girdi": {"sirket": "anonim", "mevcut": 250000, "yeni": 1000000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000},
+     "beklenen": {"artis": 750000, "rekabet_payi": 300, "on_odeme": 187500}},
+    {"ad": "Örnek 5: iç kaynak 100.000 → 600.000, ücretlerle", "girdi": {"sirket": "limited", "mevcut": 100000, "yeni": 600000, "artirim": "ic", "nakdi": -1, "oda": 1500, "ilan": 750.5, "noter": 1200, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000},
+     "beklenen": {"rekabet_payi": 200, "nakdi_kisim": 0, "ic_kaynak_kisim": 500000, "ucretler": 3450.5, "toplam_masraf": 3650.5}},
+    {"ad": "Karma AŞ: nakdi 300.000", "girdi": {"sirket": "anonim", "mevcut": 250000, "yeni": 1000000, "artirim": "karma", "nakdi": 300000, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000},
+     "beklenen": {"nakdi_kisim": 300000, "ic_kaynak_kisim": 450000, "on_odeme": 75000}},
+    {"ad": "Asgari altı uyarısı: limited 10.000 → 30.000", "girdi": {"sirket": "limited", "mevcut": 10000, "yeni": 30000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000},
+     "beklenen": {"asgari_alti": 1, "rekabet_payi": 8}},
+    {"ad": "Kayıtlı sermayeli AŞ 250.000 → 400.000: 500.000 altı", "girdi": {"sirket": "anonim_kayitli", "mevcut": 250000, "yeni": 400000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "param": {"rekabet_payi_onbinde": 4, "sermaye_anonim_on_odeme_orani": 25, "asgari_sermaye_limited": 50000, "asgari_sermaye_anonim": 250000, "asgari_sermaye_anonim_kayitli": 500000},
+     "beklenen": {"asgari_sermaye": 500000, "asgari_alti": 1, "on_odeme": 37500}},
+    {"ad": "Örnek 4 hata: 50.000 → 40.000", "girdi": {"sirket": "limited", "mevcut": 50000, "yeni": 40000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "hata": "Yeni sermaye mevcut sermayeden büyük olmalı."},
+    {"ad": "Hata: karma nakdi artışa eşit", "girdi": {"sirket": "limited", "mevcut": 50000, "yeni": 60000, "artirim": "karma", "nakdi": 10000, "oda": 0, "ilan": 0, "noter": 0, "diger": 0},
+     "hata": "Karma artırımda nakdi kısım 0'dan büyük ve artış tutarından küçük olmalı."},
+    {"ad": "Hata: negatif ücret", "girdi": {"sirket": "limited", "mevcut": 50000, "yeni": 60000, "artirim": "nakdi", "nakdi": -1, "oda": 0, "ilan": -1, "noter": 0, "diger": 0},
+     "hata": "Oda, ilan, noter ve diğer masraflar 0 veya daha büyük olmalı."}
+  ]
+}

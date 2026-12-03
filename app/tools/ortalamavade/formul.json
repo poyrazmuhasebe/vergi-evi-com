@@ -1,0 +1,57 @@
+{
+  "bicim": 1,
+  "aciklama": "Çek / senet listesinin ağırlıklı ortalama vadesi. gün = vade − baz tarih (takvim günü; baz tarihten önceki vadeler eksi); ortalama = Σ (tutar × gün) / Σ tutar; ortalama vade tarihi = baz tarih + yuvarlanmış ortalama (yarım gün mutlak değerce yukarı). Ortalama vade tarihi baz tarihten bağımsızdır (yuvarlama hariç); baz tarih yalnız \"kaç gün\" sorusunun yanıtını değiştirir. Form satırlarının okunması (boş satırlar, satır numaralı hata mesajları, tarih geçerliliği) aracın kodundadır; kod geçerli satırları 'senetler' listesi olarak verir (sayı olmayan tutar −1).",
+  "girdiler": [
+    {"ad": "baz", "tur": "tarih", "etiket": "Baz tarih"},
+    {"ad": "senetler", "tur": "liste", "etiket": "Çek / senet listesi", "kaynak": "kod", "aciklama": "Aracın kodu verir: formdaki dolu satırlar (en çok 200), sırayla tutar ve vade tarihi (YYYY-AA-GG).",
+     "sutunlar": [{"ad": "tutar", "tur": "sayi"}, {"ad": "vade", "tur": "tarih"}]}
+  ],
+  "dogrulamalar": [
+    {"kosul": "satır_sayısı(senetler) > 0", "mesaj": "En az bir satıra tutar ve vade tarihi girin.", "alan": "tutar"},
+    {"kosul": "ilk_satır(senet_plani; \"gecersiz\") = 0", "mesaj": "Tutarlar 0'dan büyük olmalıdır.", "alan": "tutar", "sonra": "senet_plani"}
+  ],
+  "adimlar": [
+    {"ad": "senet_plani", "aciklama": "Her evrakın baz tarihe göre günü ve tutar × gün ağırlığı",
+     "plan": {"satir": "satır_sayısı(senetler)", "adimlar": [
+       {"ad": "tutar", "formul": "hücre(senetler; satır(); \"tutar\")"},
+       {"ad": "vade", "formul": "hücre(senetler; satır(); \"vade\")"},
+       {"ad": "gun", "formul": "gün_farkı(baz; vade)", "aciklama": "Vade − baz tarih (takvim günü)"},
+       {"ad": "agirlik", "formul": "tutar * gun", "aciklama": "Tutar × gün"},
+       {"ad": "gecersiz", "formul": "değil (tutar > 0)", "aciklama": "Tutar 0 ya da eksi mi"}
+     ]}},
+    {"ad": "toplam_tutar", "formul": "topla(senet_plani; \"tutar\")"},
+    {"ad": "toplam_agirlik", "formul": "topla(senet_plani; \"agirlik\")", "aciklama": "Σ tutar × gün"},
+    {"ad": "ortalama_gun", "formul": "toplam_agirlik / toplam_tutar", "aciklama": "Ağırlıklı ortalama gün (yuvarlanmamış)"},
+    {"ad": "yuvarlanmis_gun", "formul": "eğer(ortalama_gun < 0; -1; 1) * aşağı(mutlak(ortalama_gun) + 0,5)", "aciklama": "Yarım gün mutlak değerce yukarı yuvarlanır"},
+    {"ad": "paylar", "aciklama": "Her evrakın toplam içindeki payı (%)",
+     "plan": {"satir": "satır_sayısı(senet_plani)", "adimlar": [
+       {"ad": "pay", "formul": "hücre(senet_plani; satır(); \"tutar\") / toplam_tutar * 100"}
+     ]}}
+  ],
+  "ciktilar": [
+    {"ad": "gunler", "formul": "senet_plani", "etiket": "Evrak günleri"},
+    {"ad": "paylar", "formul": "paylar", "etiket": "Paylar (%)"},
+    {"ad": "toplam", "formul": "toplam_tutar", "etiket": "Toplam tutar"},
+    {"ad": "ortGun", "formul": "ortalama_gun", "etiket": "Ortalama gün"},
+    {"ad": "gun", "formul": "yuvarlanmis_gun", "etiket": "Ortalama vade (gün, yuvarlanmış)"},
+    {"ad": "tarih", "formul": "gün_ekle(baz; yuvarlanmis_gun)", "etiket": "Ortalama vade tarihi"},
+    {"ad": "ilk", "formul": "hücre(senet_plani; en_küçük_satır(senet_plani; \"gun\"); \"vade\")", "etiket": "En erken vade"},
+    {"ad": "son", "formul": "hücre(senet_plani; en_büyük_satır(senet_plani; \"gun\"); \"vade\")", "etiket": "En geç vade"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği: baz 01.12.2026, üç senet", "girdi": {"baz": "2026-12-01", "senetler": [{"tutar": 10000, "vade": "2026-12-31"}, {"tutar": 25000, "vade": "2027-02-15"}, {"tutar": 15000, "vade": "2027-03-31"}]},
+     "beklenen": {"toplam": 50000, "ortGun": 80, "gun": 80, "tarih": "2027-02-19", "ilk": "2026-12-31", "son": "2027-03-31"}},
+    {"ad": "Baz tarih değişse de ortalama tarih aynı", "girdi": {"baz": "2026-11-15", "senetler": [{"tutar": 10000, "vade": "2026-12-31"}, {"tutar": 25000, "vade": "2027-02-15"}, {"tutar": 15000, "vade": "2027-03-31"}]},
+     "beklenen": {"gun": 96, "tarih": "2027-02-19"}},
+    {"ad": "Yarım gün yukarı (1,5 → 2)", "girdi": {"baz": "2026-01-01", "senetler": [{"tutar": 100, "vade": "2026-01-02"}, {"tutar": 100, "vade": "2026-01-03"}]},
+     "beklenen": {"ortGun": 1.5, "gun": 2, "tarih": "2026-01-03"}},
+    {"ad": "Vadesi geçmiş evrak: −1,5 → −2", "girdi": {"baz": "2026-01-10", "senetler": [{"tutar": 100, "vade": "2026-01-09"}, {"tutar": 100, "vade": "2026-01-08"}]},
+     "beklenen": {"gun": -2, "tarih": "2026-01-08"}},
+    {"ad": "Artık yıl, tek satır", "girdi": {"baz": "2028-02-28", "senetler": [{"tutar": 5, "vade": "2028-03-01"}]}, "beklenen": {"gun": 2}},
+    {"ad": "Pay (%)", "girdi": {"baz": "2026-12-01", "senetler": [{"tutar": 10000, "vade": "2026-12-31"}, {"tutar": 30000, "vade": "2027-02-15"}]},
+     "beklenen": {"paylar": [{"pay": 25}, {"pay": 75}]}},
+    {"ad": "Aynı gün vadeler", "girdi": {"baz": "2026-06-01", "senetler": [{"tutar": 1, "vade": "2026-06-30"}, {"tutar": 999, "vade": "2026-06-30"}]}, "beklenen": {"gun": 29, "ilk": "2026-06-30", "son": "2026-06-30"}},
+    {"ad": "Hata: liste boş", "girdi": {"baz": "2026-01-01", "senetler": []}, "hata": "En az bir satıra tutar ve vade tarihi girin."},
+    {"ad": "Hata: tutar 0", "girdi": {"baz": "2026-01-01", "senetler": [{"tutar": 100, "vade": "2026-02-01"}, {"tutar": 0, "vade": "2026-03-01"}]}, "hata": "Tutarlar 0'dan büyük olmalıdır."}
+  ]
+}

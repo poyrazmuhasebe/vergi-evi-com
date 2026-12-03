@@ -1,0 +1,730 @@
+{
+ "bicim": 1,
+ "aciklama": "Ulusal bayram ve genel tatilde çalışma ücreti (4857 md. 47; App\\Tools\\Tatilmesai\\TatilMesai::hesapla ile aynı). Günlük ücret = aylık brüt / 30; tatil günü ek ücreti = günlük ücret × gün (tam gün 1, arife ve 28 Ekim yarım gün 0,5); kısmi çalışma = günlük ücret / günlük saat × saat. Kesintiler marjinaldir: ödeme ayının bordrosu ek ücretli ve ek ücretsiz iki kez hesaplanır (bordro işlevi = Bordro::ay), farkı ek ücretin kesintisidir. Bordro ayından önceki kümülatif GV matrahı girilmezse önceki aylarda aynı brüt ücretin alındığı varsayılır. Seçilen tatil günlerinin tam/yarım sayısı resmî tatil listesinden (App\\Core\\Takvim) kodda sayılır.",
+ "girdiler": [
+  {
+   "ad": "aylik",
+   "tur": "sayi",
+   "etiket": "Aylık brüt ücret (TL)"
+  },
+  {
+   "ad": "tam",
+   "tur": "sayi",
+   "etiket": "Seçilen tam gün tatil sayısı",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu verir: seçilen günler resmî tatil listesinde (App\\Core\\Takvim) aranır, tekrarlar bir kez sayılır."
+  },
+  {
+   "ad": "yarim",
+   "tur": "sayi",
+   "etiket": "Seçilen yarım gün tatil sayısı",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu verir: arife günleri ve 28 Ekim yarım gündür."
+  },
+  {
+   "ad": "saat",
+   "tur": "sayi",
+   "etiket": "Kısmi çalışma saati"
+  },
+  {
+   "ad": "ay",
+   "tur": "sayi",
+   "etiket": "Ek ücretin ödendiği bordro ayı (1–12)"
+  },
+  {
+   "ad": "kum",
+   "tur": "sayi",
+   "etiket": "Bordro ayından önceki kümülatif GV matrahı (TL)"
+  },
+  {
+   "ad": "kum_bos",
+   "tur": "sayi",
+   "etiket": "Kümülatif boş mu (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu verir: kümülatif alanı boşsa 1 (önceki aylar aynı brüt varsayılır)."
+  },
+  {
+   "ad": "gunluk_saat",
+   "tur": "sayi",
+   "etiket": "Günlük çalışma saati",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "asgari",
+   "tur": "sayi",
+   "etiket": "Brüt asgari ücret (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isci_orani",
+   "tur": "sayi",
+   "etiket": "SGK işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isci_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isveren_orani",
+   "tur": "sayi",
+   "etiket": "SGK işveren oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isveren_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işveren oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_tavani",
+   "tur": "sayi",
+   "etiket": "SGK prime esas kazanç üst sınırı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "damga_binde",
+   "tur": "sayi",
+   "etiket": "Ücret damga vergisi (binde)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  }
+ ],
+ "islevler": [
+  {
+   "ad": "bordro",
+   "parametreler": [
+    "brut",
+    "ay",
+    "kum",
+    "puan"
+   ],
+   "aciklama": "Tek ayın bordrosu (App\\Tools\\Maas\\Bordro::ay ile aynı adımlar): brut = brüt ücret, ay = takvim ayı (1–12), kum = bu aydan önceki kümülatif GV matrahı, puan = işveren SGK teşvik puanı. Sonuç kayıttır: b.net, b.gv …",
+   "adimlar": [
+    {
+     "ad": "sgkMatrah",
+     "formul": "min(brut; sgk_tavani)",
+     "aciklama": "SGK matrahı: brüt, SGK tavanıyla sınırlı (taban uygulanmaz; kısmi ay)"
+    },
+    {
+     "ad": "sgk",
+     "formul": "kuruş(sgkMatrah * sgk_isci_orani / 100)",
+     "aciklama": "SGK işçi payı"
+    },
+    {
+     "ad": "issizlik",
+     "formul": "kuruş(sgkMatrah * issizlik_isci_orani / 100)",
+     "aciklama": "İşsizlik sigortası işçi payı"
+    },
+    {
+     "ad": "gvMatrah",
+     "formul": "kuruş(brut - sgk - issizlik)",
+     "aciklama": "Gelir vergisi matrahı"
+    },
+    {
+     "ad": "hesGv",
+     "formul": "kuruş(dilim(kum + gvMatrah; param.gv_tarife_ucret) - dilim(kum; param.gv_tarife_ucret))",
+     "aciklama": "Hesaplanan gelir vergisi: kümülatif matraha ücret tarifesi (GVK 103)"
+    },
+    {
+     "ad": "asgariMatrah",
+     "formul": "asgari - kuruş(asgari * sgk_isci_orani / 100) - kuruş(asgari * issizlik_isci_orani / 100)",
+     "aciklama": "Asgari ücretin aylık GV matrahı"
+    },
+    {
+     "ad": "istisnaGv",
+     "formul": "kuruş(dilim(asgariMatrah * (ay - 1) + asgariMatrah; param.gv_tarife_ucret) - dilim(asgariMatrah * (ay - 1); param.gv_tarife_ucret))",
+     "aciklama": "Asgari ücret GV istisnası (GVK 23/18): asgari ücretin bu takvim ayındaki vergisi"
+    },
+    {
+     "ad": "istisnaDv",
+     "formul": "kuruş(asgari * damga_binde / 1000)",
+     "aciklama": "Asgari ücret damga vergisi istisnası"
+    },
+    {
+     "ad": "gvIstisna",
+     "formul": "min(hesGv; istisnaGv)",
+     "aciklama": "Uygulanan GV istisnası (hesaplanan vergiyi aşamaz)"
+    },
+    {
+     "ad": "gv",
+     "formul": "kuruş(hesGv - gvIstisna)",
+     "aciklama": "Ödenecek gelir vergisi"
+    },
+    {
+     "ad": "hesDv",
+     "formul": "kuruş(brut * damga_binde / 1000)",
+     "aciklama": "Hesaplanan damga vergisi (DVK (1) sayılı tablo IV-1)"
+    },
+    {
+     "ad": "dvIstisna",
+     "formul": "min(hesDv; istisnaDv)",
+     "aciklama": "Uygulanan damga istisnası (damga tutarını aşamaz)"
+    },
+    {
+     "ad": "damga",
+     "formul": "kuruş(hesDv - dvIstisna)",
+     "aciklama": "Ödenecek damga vergisi"
+    },
+    {
+     "ad": "net",
+     "formul": "kuruş(brut - sgk - issizlik - gv - damga)",
+     "aciklama": "Net ücret"
+    },
+    {
+     "ad": "sgkIsveren",
+     "formul": "kuruş(sgkMatrah * max(0; sgk_isveren_orani - puan) / 100)",
+     "aciklama": "İşveren SGK payı (teşvik puanı düşülmüş; 5510 md. 81/ı)"
+    },
+    {
+     "ad": "issizlikIsveren",
+     "formul": "kuruş(sgkMatrah * issizlik_isveren_orani / 100)",
+     "aciklama": "İşveren işsizlik payı"
+    },
+    {
+     "ad": "kumulatif",
+     "formul": "kuruş(kum + gvMatrah)",
+     "aciklama": "Bu ay sonundaki kümülatif GV matrahı"
+    },
+    {
+     "ad": "maliyet",
+     "formul": "kuruş(brut + sgkIsveren + issizlikIsveren)",
+     "aciklama": "Toplam işveren maliyeti"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "aylik > 0",
+   "mesaj": "Aylık brüt ücreti girin (0'dan büyük olmalı).",
+   "alan": "brut"
+  },
+  {
+   "kosul": "aylik <= 100000000",
+   "mesaj": "Aylık brüt ücret en fazla 100.000.000 TL olabilir.",
+   "alan": "brut"
+  },
+  {
+   "kosul": "saat >= 0 ve saat <= 500",
+   "mesaj": "Kısmi çalışma saati 0 ile 500 arasında olmalıdır.",
+   "alan": "saat"
+  },
+  {
+   "kosul": "ay >= 1 ve ay <= 12",
+   "mesaj": "Ek ücretin ödendiği bordro ayını seçin.",
+   "alan": "ay"
+  },
+  {
+   "kosul": "kum_bos = 1 veya (kum >= 0 ve kum <= 10000000000)",
+   "mesaj": "Kümülatif matrah 0 ya da pozitif bir tutar olmalıdır.",
+   "alan": "kum"
+  },
+  {
+   "kosul": "gunluk_saat > 0",
+   "mesaj": "Günlük çalışma saati 0'dan büyük olmalıdır."
+  },
+  {
+   "kosul": "tam + yarim > 0 veya saat > 0",
+   "mesaj": "Çalıştığınız tatil gününü seçin ya da kısmi çalışma saatini girin.",
+   "alan": "saat"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "ay_gun_sayisi",
+   "formul": "30",
+   "aciklama": "Günlük ücret için ay 30 gün sayılır"
+  },
+  {
+   "ad": "yarim_gun_degeri",
+   "formul": "0,5",
+   "aciklama": "Arife ve 28 Ekim yarım gün tatildir"
+  },
+  {
+   "ad": "gunluk_ucret",
+   "formul": "aylik / ay_gun_sayisi",
+   "aciklama": "Günlük brüt ücret"
+  },
+  {
+   "ad": "gun_sayisi",
+   "formul": "tam + yarim_gun_degeri * yarim",
+   "aciklama": "Çalışılan tatil günü (yarım günler 0,5)"
+  },
+  {
+   "ad": "gun_ek",
+   "formul": "kuruş(gunluk_ucret * (tam + yarim_gun_degeri * yarim))",
+   "aciklama": "Tatil günü ek ücreti (4857 md. 47)"
+  },
+  {
+   "ad": "saat_ek",
+   "formul": "kuruş(gunluk_ucret / gunluk_saat * saat)",
+   "aciklama": "Kısmi çalışma ek ücreti"
+  },
+  {
+   "ad": "brut_ek",
+   "formul": "kuruş(gun_ek + saat_ek)",
+   "aciklama": "Brüt ek ücret"
+  },
+  {
+   "ad": "ocak",
+   "formul": "bordro(aylik; 1; 0; 0)",
+   "aciklama": "Önceki ayların varsayımı için bir ayın bordrosu (aynı brüt)"
+  },
+  {
+   "ad": "kumulatif",
+   "formul": "eğer(kum_bos = 1; kuruş((ay - 1) * ocak.gvMatrah); kum)",
+   "aciklama": "Bordro ayından önceki kümülatif GV matrahı"
+  },
+  {
+   "ad": "once",
+   "formul": "bordro(aylik; ay; kumulatif; 0)",
+   "aciklama": "Ek ücretsiz bordro"
+  },
+  {
+   "ad": "sonra",
+   "formul": "bordro(aylik + brut_ek; ay; kumulatif; 0)",
+   "aciklama": "Ek ücretli bordro"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "gunluk",
+   "formul": "kuruş(gunluk_ucret)",
+   "etiket": "Günlük ücret"
+  },
+  {
+   "ad": "saatlik",
+   "formul": "kuruş(gunluk_ucret / gunluk_saat)",
+   "etiket": "Saatlik ücret"
+  },
+  {
+   "ad": "tam",
+   "formul": "tam"
+  },
+  {
+   "ad": "yarim",
+   "formul": "yarim"
+  },
+  {
+   "ad": "gunSayisi",
+   "formul": "gun_sayisi",
+   "etiket": "Gün sayısı"
+  },
+  {
+   "ad": "saat",
+   "formul": "saat"
+  },
+  {
+   "ad": "gunEk",
+   "formul": "gun_ek",
+   "etiket": "Tatil günü ek ücreti"
+  },
+  {
+   "ad": "saatEk",
+   "formul": "saat_ek",
+   "etiket": "Kısmi çalışma ek ücreti"
+  },
+  {
+   "ad": "brut",
+   "formul": "brut_ek",
+   "etiket": "Brüt ek ücret"
+  },
+  {
+   "ad": "kumulatif",
+   "formul": "kumulatif",
+   "etiket": "Önceki kümülatif matrah"
+  },
+  {
+   "ad": "sgk",
+   "formul": "kuruş(sonra.sgk - once.sgk)",
+   "etiket": "Ek ücretin sgk farkı"
+  },
+  {
+   "ad": "issizlik",
+   "formul": "kuruş(sonra.issizlik - once.issizlik)",
+   "etiket": "Ek ücretin issizlik farkı"
+  },
+  {
+   "ad": "gv",
+   "formul": "kuruş(sonra.gv - once.gv)",
+   "etiket": "Ek ücretin gv farkı"
+  },
+  {
+   "ad": "damga",
+   "formul": "kuruş(sonra.damga - once.damga)",
+   "etiket": "Ek ücretin damga farkı"
+  },
+  {
+   "ad": "net",
+   "formul": "kuruş(sonra.net - once.net)",
+   "etiket": "Ek ücretin net farkı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği: 45.000 brüt, Mayıs bordrosu, 4 tam gün + 1 arife",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 4,
+    "yarim": 1,
+    "saat": 0,
+    "ay": 5,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "gunluk": 1500,
+    "gunSayisi": 4.5,
+    "brut": 6750,
+    "kumulatif": 153000,
+    "sgk": 945,
+    "issizlik": 67.5,
+    "gv": 1147.5,
+    "damga": 51.23,
+    "net": 4538.77
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Kısmi çalışma: 4 saat, Ekim",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 0,
+    "yarim": 0,
+    "saat": 4,
+    "ay": 10,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "saatlik": 200,
+    "brut": 800
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Tek tam gün, kümülatif 0",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 5,
+    "kum": 0,
+    "kum_bos": 0,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "tam": 1,
+    "yarim": 0,
+    "brut": 1500,
+    "kumulatif": 0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "SGK tavanı üstü maaş: prim kesilmez",
+   "girdi": {
+    "aylik": 300000,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 10,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "brut": 10000,
+    "sgk": 0,
+    "issizlik": 0,
+    "damga": 75.9
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Hata: gün ve saat yok",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 0,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 5,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Çalıştığınız tatil gününü seçin ya da kısmi çalışma saatini girin."
+  },
+  {
+   "ad": "Hata: brüt yok",
+   "girdi": {
+    "aylik": 0,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 1,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Aylık brüt ücreti girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: brüt üst sınırı",
+   "girdi": {
+    "aylik": 100000001.0,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 5,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Aylık brüt ücret en fazla 100.000.000 TL olabilir."
+  },
+  {
+   "ad": "Hata: saat",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 0,
+    "yarim": 0,
+    "saat": 501,
+    "ay": 5,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Kısmi çalışma saati 0 ile 500 arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: ay",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 13,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Ek ücretin ödendiği bordro ayını seçin."
+  },
+  {
+   "ad": "Hata: kümülatif",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 5,
+    "kum": -1,
+    "kum_bos": 0,
+    "gunluk_saat": 7.5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Kümülatif matrah 0 ya da pozitif bir tutar olmalıdır."
+  },
+  {
+   "ad": "Hata: günlük saat",
+   "girdi": {
+    "aylik": 45000,
+    "tam": 1,
+    "yarim": 0,
+    "saat": 0,
+    "ay": 5,
+    "kum": 0,
+    "kum_bos": 1,
+    "gunluk_saat": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59
+   },
+   "hata": "Günlük çalışma saati 0'dan büyük olmalıdır."
+  }
+ ]
+}

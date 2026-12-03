@@ -1,0 +1,37 @@
+# Gerçek yapılandırma (config.sample.php izlenir) — veritabanı parolası ve anahtarlar içerir, ASLA commit etmeyin
+/app/config/config.php
+/app/config/config.php.*
+/app/config/*.bak.php
+/app/config/install.lock.php
+/app/config/*.tmp
+.env
+
+# Çalışma zamanı dosyaları (.gitkeep hariç)
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/backups/
+/storage/mail-out/
+/storage/ziyaretci/
+/storage/geoip/
+/storage/*.sqlite
+/storage/*.sqlite-*
+
+# Yönetici yüklemeleri (.gitkeep ve .htaccess hariç)
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/.htaccess
+
+# cPanel paketleri ve kurulum anahtarı (dev/paket.php)
+/dist/
+
+# Diğer
+*.log
+.DS_Store
+Thumbs.db
+/vendor-local
+.idea/
+.vscode/

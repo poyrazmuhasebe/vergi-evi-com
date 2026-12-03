@@ -1,0 +1,5 @@
+# Tüm değişiklikler bir kod sahibinin onayını gerektirir (dal koruması: "Require review from Code Owners").
+*                       @poyrazmuhasebe
+/.github/               @poyrazmuhasebe
+/app/core/              @poyrazmuhasebe
+/database/              @poyrazmuhasebe

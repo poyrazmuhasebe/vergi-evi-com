@@ -1,0 +1,66 @@
+{
+  "bicim": 1,
+  "aciklama": "Vadeli mevduat faizi ve stopajı (GVK geçici 67; 2006/10731 sayılı BKK, 10041 sayılı CK ile değişik oranlar). Brüt faiz = tutar × yıllık brüt oran × gün / 36.500 (365 gün esası, basit faiz), stopaj = brüt faiz × stopaj oranı / 100; ikisi de kuruşa yuvarlanır. Stopaj oranı elle girilmezse: döviz hesabında döviz oranı, TL hesapta vade dilimine göre (dilim otomatikse ≤ 182 gün 6 aya kadar, ≤ 365 gün 1 yıla kadar, üstü 1 yıldan uzun). Yıllık bileşik eşdeğer = (1 + net / tutar)^(365 / gün) − 1 (gerçel üs). Boş ya da sayı olmayan tutar, oran ve gün −1 olarak verilir; stopaj alanı boşsa 'stopaj_bos' = 1.",
+  "girdiler": [
+    {"ad": "tutar", "tur": "sayi", "etiket": "Mevduat tutarı"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Yıllık brüt faiz oranı (%)"},
+    {"ad": "gun", "tur": "sayi", "etiket": "Vade (gün)"},
+    {"ad": "tur", "tur": "metin", "etiket": "Hesap türü (tl / doviz / diger)"},
+    {"ad": "dilim", "tur": "metin", "etiket": "Vade dilimi (oto / 6ay / 1yil / uzun)"},
+    {"ad": "stopaj", "tur": "sayi", "etiket": "Stopaj oranı (elle, %)"},
+    {"ad": "stopaj_bos", "tur": "sayi", "etiket": "Stopaj alanı boş (1/0)", "kaynak": "kod", "aciklama": "Aracın kodu verir: stopaj oranı alanı boş bırakıldıysa 1 (oran otomatik belirlenir), girildiyse 0."},
+    {"ad": "oran_6ay", "tur": "sayi", "etiket": "TL stopajı: vadesiz ve 6 aya kadar (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler → mevduat_stopaj_tl_6ay; aracın kodu okuyup verir (geçersizse 17,5)."},
+    {"ad": "oran_1yil", "tur": "sayi", "etiket": "TL stopajı: 1 yıla kadar (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler → mevduat_stopaj_tl_1yil; aracın kodu okuyup verir (geçersizse 15)."},
+    {"ad": "oran_uzun", "tur": "sayi", "etiket": "TL stopajı: 1 yıldan uzun (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler → mevduat_stopaj_tl_uzun; aracın kodu okuyup verir (geçersizse 10)."},
+    {"ad": "oran_doviz", "tur": "sayi", "etiket": "Döviz mevduatı stopajı (%)", "kaynak": "parametre", "aciklama": "Yıllık Parametreler → mevduat_stopaj_doviz; aracın kodu okuyup verir (geçersizse 25)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "tutar > 0 ve tutar <= 10000000000000", "mesaj": "Mevduat tutarını girin (0'dan büyük, ondalık için virgül: 250.000,00).", "alan": "tutar"},
+    {"kosul": "oran >= 0 ve oran <= 1000", "mesaj": "Yıllık brüt faiz oranını girin (0 ile 1.000 arasında).", "alan": "oran"},
+    {"kosul": "gun >= 1 ve gun <= 3650 ve gun = aşağı(gun)", "mesaj": "Vadeyi 1 ile 3.650 gün arasında tam sayı olarak girin.", "alan": "gun"},
+    {"kosul": "stopaj_bos = 1 veya (stopaj >= 0 ve stopaj <= 100)", "mesaj": "Stopaj oranı 0 ile 100 arasında olmalıdır (boş bırakılırsa otomatik belirlenir).", "alan": "stopaj"},
+    {"kosul": "değil (tur = \"diger\" ve stopaj_bos = 1)", "mesaj": "\"Diğer\" hesap türünde stopaj oranını girin.", "alan": "stopaj"}
+  ],
+  "adimlar": [
+    {"ad": "hesap_turu", "formul": "eğer(tur = \"doviz\" veya tur = \"diger\"; tur; \"tl\")", "aciklama": "Hesap türü; tanınmayan değer TL sayılır"},
+    {"ad": "alti_ay_sinir", "formul": "182", "aciklama": "Otomatik dilimde 'vadesiz ve 6 aya kadar' son günü"},
+    {"ad": "bir_yil_sinir", "formul": "365", "aciklama": "Otomatik dilimde '1 yıla kadar' son günü"},
+    {"ad": "vade_dilimi", "formul": "eğer(dilim = \"6ay\" veya dilim = \"1yil\" veya dilim = \"uzun\"; dilim; eğer(gun <= alti_ay_sinir; \"6ay\"; eğer(gun <= bir_yil_sinir; \"1yil\"; \"uzun\")))", "aciklama": "Elle seçilen dilim; 'oto' ise gün sayısına göre"},
+    {"ad": "stopaj_kaynagi", "formul": "eğer(stopaj_bos = 0; \"elle\"; eğer(hesap_turu = \"doviz\"; \"doviz\"; \"tl\"))", "aciklama": "Oranın nereden geldiği: elle girilen, döviz mevduatı ya da TL dilim oranı"},
+    {"ad": "stopaj_orani", "formul": "eğer(stopaj_kaynagi = \"elle\"; stopaj; eğer(stopaj_kaynagi = \"doviz\"; oran_doviz; eğer(vade_dilimi = \"6ay\"; oran_6ay; eğer(vade_dilimi = \"1yil\"; oran_1yil; oran_uzun))))", "aciklama": "Uygulanan stopaj oranı (%)"},
+    {"ad": "yil_gun", "formul": "365", "aciklama": "Faiz gün esası (365 gün)"},
+    {"ad": "brut_faiz", "formul": "kuruş(tutar * oran * gun / (yil_gun * 100))", "aciklama": "Brüt faiz = tutar × oran × gün / 36.500 (kuruşa)"},
+    {"ad": "stopaj_tutari", "formul": "kuruş(brut_faiz * stopaj_orani / 100)", "aciklama": "Stopaj kesintisi (kuruşa)"},
+    {"ad": "net_faiz", "formul": "brut_faiz - stopaj_tutari", "aciklama": "Net faiz"},
+    {"ad": "sinirda", "formul": "dilim = \"oto\" ve hesap_turu = \"tl\" ve stopaj_bos = 1 ve ((gun >= alti_ay_sinir - 2 ve gun <= alti_ay_sinir + 3) veya (gun >= bir_yil_sinir - 1 ve gun <= bir_yil_sinir + 2))", "aciklama": "Otomatik dilimde vade dilim sınırına yakın mı (180–185 ve 364–367 gün; banka dilimi aya göre belirleyebilir — uyarı)"}
+  ],
+  "ciktilar": [
+    {"ad": "tur", "formul": "hesap_turu", "etiket": "Hesap türü"},
+    {"ad": "dilim", "formul": "vade_dilimi", "etiket": "Vade dilimi"},
+    {"ad": "stopajOran", "formul": "stopaj_orani", "etiket": "Stopaj oranı (%)"},
+    {"ad": "kaynak", "formul": "stopaj_kaynagi", "etiket": "Oran kaynağı"},
+    {"ad": "sinirda", "formul": "sinirda", "etiket": "Dilim sınırında uyarısı"},
+    {"ad": "brut", "formul": "brut_faiz", "etiket": "Brüt faiz"},
+    {"ad": "stopaj", "formul": "stopaj_tutari", "etiket": "Stopaj"},
+    {"ad": "net", "formul": "net_faiz", "etiket": "Net faiz"},
+    {"ad": "vadeSonu", "formul": "tutar + net_faiz", "etiket": "Vade sonu tutarı"},
+    {"ad": "netYillik", "formul": "net_faiz / tutar * (yil_gun * 100) / gun", "etiket": "Yıllık net getiri, basit (%)"},
+    {"ad": "netBilesik", "formul": "(üs(1 + net_faiz / tutar; yil_gun / gun) - 1) * 100", "etiket": "Yıllık net getiri, vade yenilenirse (%)"},
+    {"ad": "gunluk", "formul": "net_faiz / gun", "etiket": "Günlük net faiz"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği: 500.000, %40, 32 gün", "girdi": {"tutar": 500000, "oran": 40, "gun": 32, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"brut": 17534.25, "stopajOran": 17.5, "stopaj": 3068.49, "net": 14465.76, "vadeSonu": 514465.76, "netYillik": 33, "netBilesik": 38.4469}, "tolerans": 0.0001},
+    {"ad": "365 gün → 1 yıla kadar %15", "girdi": {"tutar": 500000, "oran": 36, "gun": 365, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"brut": 180000, "stopajOran": 15, "stopaj": 27000, "net": 153000, "vadeSonu": 653000}, "tolerans": 0.005},
+    {"ad": "400 gün → 1 yıldan uzun %10", "girdi": {"tutar": 500000, "oran": 30, "gun": 400, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"brut": 164383.56, "stopajOran": 10, "stopaj": 16438.36, "net": 147945.20, "vadeSonu": 647945.20}, "tolerans": 0.005},
+    {"ad": "Sınırda uyarısı (181 gün)", "girdi": {"tutar": 500000, "oran": 38, "gun": 181, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"sinirda": true, "stopajOran": 17.5}},
+    {"ad": "Elle dilim (184 gün, 6 aya kadar)", "girdi": {"tutar": 500000, "oran": 38, "gun": 184, "tur": "tl", "dilim": "6ay", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"stopajOran": 17.5, "dilim": "6ay", "sinirda": false}},
+    {"ad": "Döviz tek oran", "girdi": {"tutar": 10000, "oran": 2, "gun": 32, "tur": "doviz", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"brut": 17.53, "stopajOran": 25, "stopaj": 4.38, "net": 13.15, "vadeSonu": 10013.15, "kaynak": "doviz"}, "tolerans": 0.005},
+    {"ad": "Elle stopaj 0", "girdi": {"tutar": 100000, "oran": 40, "gun": 30, "tur": "doviz", "dilim": "oto", "stopaj": 0, "stopaj_bos": 0, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"stopaj": 0, "kaynak": "elle"}},
+    {"ad": "Oran sıfır", "girdi": {"tutar": 100000, "oran": 0, "gun": 30, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "beklenen": {"vadeSonu": 100000}},
+    {"ad": "Hata: gün 0", "girdi": {"tutar": 1000, "oran": 40, "gun": 0, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "hata": "Vadeyi 1 ile 3.650 gün arasında tam sayı olarak girin."},
+    {"ad": "Hata: kesirli gün", "girdi": {"tutar": 1000, "oran": 40, "gun": 32.5, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "hata": "Vadeyi 1 ile 3.650 gün arasında tam sayı olarak girin."},
+    {"ad": "Hata: diğer türde oran yok", "girdi": {"tutar": 1000, "oran": 40, "gun": 30, "tur": "diger", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "hata": "\"Diğer\" hesap türünde stopaj oranını girin."},
+    {"ad": "Hata: tutar eksi", "girdi": {"tutar": -5, "oran": 40, "gun": 30, "tur": "tl", "dilim": "oto", "stopaj": 0, "stopaj_bos": 1, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "hata": "Mevduat tutarını girin (0'dan büyük, ondalık için virgül: 250.000,00)."},
+    {"ad": "Hata: stopaj 120", "girdi": {"tutar": 1000, "oran": 40, "gun": 30, "tur": "tl", "dilim": "oto", "stopaj": 120, "stopaj_bos": 0, "oran_6ay": 17.5, "oran_1yil": 15, "oran_uzun": 10, "oran_doviz": 25}, "hata": "Stopaj oranı 0 ile 100 arasında olmalıdır (boş bırakılırsa otomatik belirlenir)."}
+  ]
+}

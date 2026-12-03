@@ -1,0 +1,387 @@
+{
+  "bicim": 1,
+  "aciklama": "İşveren SGK teşviki (aylık, kişi başı): PEK = brüt ücretin gün orantılı taban (asgari ücret / 30 × gün) ile tavan (taban × tavan katsayısı) arasına çekilmiş hâli; işveren SGK, işsizlik, hazine indirimi (5510 md. 81/1-ı: PEK × puan / 100) ve asgari ücret desteği (destek × gün / 30) kuruşa yuvarlanır; teşvik sonrası maliyet en az 0. Toplamlar = kişi başı tutar × çalışan sayısı. Asgari ücret, tavan katsayısı ve oranlar seçili dönemin parametrelerinden Calculator'a gelir (girdi); destek süresi dolduysa destek tutarı 0 gelir.",
+  "girdiler": [
+    {
+      "ad": "kisi",
+      "tur": "sayi",
+      "etiket": "Çalışan sayısı"
+    },
+    {
+      "ad": "brut",
+      "tur": "sayi",
+      "etiket": "Kişi başı aylık brüt ücret (TL)"
+    },
+    {
+      "ad": "gun",
+      "tur": "sayi",
+      "etiket": "Prim gün sayısı"
+    },
+    {
+      "ad": "puan",
+      "tur": "sayi",
+      "etiket": "Hazine indirimi puanı"
+    },
+    {
+      "ad": "destek_tutari",
+      "tur": "sayi",
+      "etiket": "Asgari ücret desteği (TL/kişi, 30 gün)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "asgari_ucret",
+      "tur": "sayi",
+      "etiket": "Brüt asgari ücret (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "tavan_katsayisi",
+      "tur": "sayi",
+      "etiket": "PEK tavan katsayısı",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "isveren_orani",
+      "tur": "sayi",
+      "etiket": "İşveren SGK oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "issizlik_orani",
+      "tur": "sayi",
+      "etiket": "İşveren işsizlik oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "kisi >= 1 ve kisi <= 100000",
+      "mesaj": "Çalışan sayısı 1 ile 100.000 arasında olmalıdır."
+    },
+    {
+      "kosul": "brut > 0 ve brut <= 1000000000",
+      "mesaj": "Kişi başı aylık brüt ücreti girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "gun >= 1 ve gun <= 30",
+      "mesaj": "Prim gün sayısı 1 ile 30 arasında olmalıdır."
+    },
+    {
+      "kosul": "puan >= 0 ve puan <= isveren_orani",
+      "mesaj": "Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır."
+    },
+    {
+      "kosul": "destek_tutari >= 0 ve destek_tutari <= 1000000",
+      "mesaj": "Asgari ücret desteği tutarı 0 veya daha büyük olmalıdır."
+    },
+    {
+      "kosul": "asgari_ucret > 0 ve tavan_katsayisi >= 1",
+      "mesaj": "Asgari ücret ve tavan katsayısı parametreleri geçersiz."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "pek_taban",
+      "formul": "asgari_ucret / 30 * gun",
+      "aciklama": "Gün orantılı PEK tabanı"
+    },
+    {
+      "ad": "pek_tutari",
+      "formul": "kuruş(min(max(brut; pek_taban); pek_taban * tavan_katsayisi))",
+      "aciklama": "Prime esas kazanç (tabanla tavan arasına çekilir)"
+    },
+    {
+      "ad": "isveren_sgk",
+      "formul": "kuruş(pek_tutari * isveren_orani / 100)",
+      "aciklama": "İşveren SGK primi"
+    },
+    {
+      "ad": "isveren_issizlik",
+      "formul": "kuruş(pek_tutari * issizlik_orani / 100)",
+      "aciklama": "İşveren işsizlik sigortası primi"
+    },
+    {
+      "ad": "isveren_maliyeti",
+      "formul": "kuruş(isveren_sgk + isveren_issizlik)",
+      "aciklama": "Teşvik öncesi işveren prim maliyeti"
+    },
+    {
+      "ad": "hazine_indirimi",
+      "formul": "kuruş(pek_tutari * puan / 100)",
+      "aciklama": "Hazine prim indirimi (5510 md. 81/1-ı)"
+    },
+    {
+      "ad": "asgari_destek",
+      "formul": "kuruş(destek_tutari * gun / 30)",
+      "aciklama": "Asgari ücret desteği (gün orantılı)"
+    },
+    {
+      "ad": "tesvik_sonrasi",
+      "formul": "kuruş(max(0; isveren_maliyeti - hazine_indirimi - asgari_destek))",
+      "aciklama": "Teşvik sonrası işveren maliyeti (en az 0)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "pek",
+      "formul": "pek_tutari",
+      "etiket": "Prime esas kazanç (kişi başı)"
+    },
+    {
+      "ad": "isverenSgk",
+      "formul": "isveren_sgk",
+      "etiket": "İşveren SGK primi (kişi başı)"
+    },
+    {
+      "ad": "issizlik",
+      "formul": "isveren_issizlik",
+      "etiket": "İşveren işsizlik primi (kişi başı)"
+    },
+    {
+      "ad": "maliyet",
+      "formul": "isveren_maliyeti",
+      "etiket": "Teşvik öncesi maliyet (kişi başı)"
+    },
+    {
+      "ad": "hazine",
+      "formul": "hazine_indirimi",
+      "etiket": "Hazine indirimi (kişi başı)"
+    },
+    {
+      "ad": "destek",
+      "formul": "asgari_destek",
+      "etiket": "Asgari ücret desteği (kişi başı)"
+    },
+    {
+      "ad": "sonra",
+      "formul": "tesvik_sonrasi",
+      "etiket": "Teşvik sonrası maliyet (kişi başı)"
+    },
+    {
+      "ad": "toplamMaliyet",
+      "formul": "kuruş(isveren_maliyeti * kisi)",
+      "etiket": "Toplam teşvik öncesi maliyet"
+    },
+    {
+      "ad": "toplamHazine",
+      "formul": "kuruş(hazine_indirimi * kisi)",
+      "etiket": "Toplam hazine indirimi"
+    },
+    {
+      "ad": "toplamDestek",
+      "formul": "kuruş(asgari_destek * kisi)",
+      "etiket": "Toplam asgari ücret desteği"
+    },
+    {
+      "ad": "toplamTesvik",
+      "formul": "kuruş((isveren_maliyeti - tesvik_sonrasi) * kisi)",
+      "etiket": "Toplam teşvik tutarı"
+    },
+    {
+      "ad": "toplamSonra",
+      "formul": "kuruş(tesvik_sonrasi * kisi)",
+      "etiket": "Toplam teşvik sonrası maliyet"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 10 kişi, asgari ücret, 5 puan, destek",
+      "girdi": {
+        "kisi": 10,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 5,
+        "destek_tutari": 1269.9,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "pek": 33030,
+        "isverenSgk": 6853.73,
+        "issizlik": 660.6,
+        "maliyet": 7514.33,
+        "hazine": 1651.5,
+        "destek": 1269.9,
+        "sonra": 4592.93,
+        "toplamMaliyet": 75143.3,
+        "toplamHazine": 16515,
+        "toplamDestek": 12699,
+        "toplamTesvik": 29214,
+        "toplamSonra": 45929.3
+      }
+    },
+    {
+      "ad": "2 puan, destek yok",
+      "girdi": {
+        "kisi": 1,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 2,
+        "destek_tutari": 0,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "hazine": 660.6
+      }
+    },
+    {
+      "ad": "2 puan örnek toplam",
+      "girdi": {
+        "kisi": 10,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 2,
+        "destek_tutari": 1269.9,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "toplamTesvik": 19305
+      }
+    },
+    {
+      "ad": "Tavan üstü ücret tavana çekilir",
+      "girdi": {
+        "kisi": 1,
+        "brut": 500000,
+        "gun": 30,
+        "puan": 5,
+        "destek_tutari": 0,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "pek": 297270
+      }
+    },
+    {
+      "ad": "15 gün, taban altı ücret tabana çekilir",
+      "girdi": {
+        "kisi": 1,
+        "brut": 10000,
+        "gun": 15,
+        "puan": 5,
+        "destek_tutari": 1000,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "pek": 16515,
+        "hazine": 825.75,
+        "destek": 500
+      }
+    },
+    {
+      "ad": "İçerik 2026 imalat dışı (2 puan)",
+      "girdi": {
+        "kisi": 10,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 2,
+        "destek_tutari": 1269.9,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 21.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "toplamTesvik": 19305
+      }
+    },
+    {
+      "ad": "İçerik 2026 imalat (5 puan)",
+      "girdi": {
+        "kisi": 10,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 5,
+        "destek_tutari": 1269.9,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 21.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "toplamTesvik": 29214
+      }
+    },
+    {
+      "ad": "Destek süresi doldu: yalnız hazine indirimi",
+      "girdi": {
+        "kisi": 10,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 2,
+        "destek_tutari": 0,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 21.75,
+        "issizlik_orani": 2
+      },
+      "beklenen": {
+        "toplamTesvik": 6606
+      }
+    },
+    {
+      "ad": "Hata: 31 gün",
+      "girdi": {
+        "kisi": 1,
+        "brut": 33030,
+        "gun": 31,
+        "puan": 5,
+        "destek_tutari": 0,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "hata": "Prim gün sayısı 1 ile 30 arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: puan işveren oranından büyük",
+      "girdi": {
+        "kisi": 1,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 25,
+        "destek_tutari": 0,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "hata": "Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır."
+    },
+    {
+      "ad": "Hata: çalışan sayısı 0",
+      "girdi": {
+        "kisi": 0,
+        "brut": 33030,
+        "gun": 30,
+        "puan": 5,
+        "destek_tutari": 0,
+        "asgari_ucret": 33030,
+        "tavan_katsayisi": 9,
+        "isveren_orani": 20.75,
+        "issizlik_orani": 2
+      },
+      "hata": "Çalışan sayısı 1 ile 100.000 arasında olmalıdır."
+    }
+  ]
+}

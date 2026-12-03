@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# GITHUB_TOKEN yalnız okuma; çatallardan gelen PR'lar gizli değişkenlere erişemez (pull_request_target KULLANILMAZ).
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: PHP 8.3 + MariaDB — sözdizimi ve tam test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-kok-parola
+          MARIADB_DATABASE: site
+          MARIADB_USER: site
+          MARIADB_PASSWORD: ci-parola
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, openssl, curl, fileinfo, intl, sodium, gd, zip
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sözdizimi denetimi
+        run: |
+          find . -path ./.git -prune -o -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+      - name: Test veritabanı yetkisi
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-kok-parola -e "CREATE DATABASE site_test CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci; GRANT ALL PRIVILEGES ON \`site_test%\`.* TO 'site'@'%'; FLUSH PRIVILEGES;"
+
+      - name: Yapılandırma (config.php)
+        run: |
+          php -r '
+            $c = require "app/config/config.sample.php";
+            $c["env"] = "development";
+            $c["app_key"] = bin2hex(random_bytes(32));
+            $c["install_key"] = bin2hex(random_bytes(16));
+            $c["mail"]["transport"] = "file";   // e-posta testleri (_hesap.php) dosyaya yazar, gönderim yok
+            $c["db"] = array_merge($c["db"], ["host" => "127.0.0.1", "port" => 3306, "name" => "site", "test_name" => "site_test", "user" => "site", "pass" => "ci-parola"]);
+            file_put_contents("app/config/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+
+      - name: Kurulum (şema + başlangıç verisi + yönetici)
+        run: php dev/setup.php --admin ciyonetici 'Ci-Yonetici-Parola-2026'
+
+      - name: Başlangıç verisi güncel mi? (setup.php seed.sql/database.sql'i yeniden üretir; fark olmamalı)
+        run: git diff --exit-code --stat -- database/seed.sql database/database.sql
+
+      - name: Geliştirme sunucusu (gömme, arama ve WhatsApp HTTP testleri localhost:8020'yi kullanır)
+        run: |
+          php -S localhost:8020 router.php > /tmp/sunucu.log 2>&1 &
+          for i in $(seq 1 20); do curl -fs -o /dev/null http://localhost:8020/ && break; sleep 0.5; done
+
+      - name: Araç testleri
+        run: php dev/test-araclar.php
+
+      - name: e-Arşiv testleri
+        run: php dev/test-earsiv.php
+
+  dco:
+    name: DCO imzası
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Her commit'te Signed-off-by
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          eksik=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git show -s --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+@.+>$'; then
+              echo "::error::$(git show -s --format='%h %s' "$c") — Signed-off-by satırı yok (git commit -s)"
+              eksik=1
+            fi
+          done
+          exit $eksik

@@ -1,0 +1,1131 @@
+{
+    "bicim": 1,
+    "aciklama": "Kurumlar vergisi (5520 s. KVK) = App\\Tools\\Kurumlarvergisi\\Calculator::hesapla. Matrah akışı (beyanname sırası), genel/%30 oran, indirimli oranlar (ihracat md. 32/7, üretim md. 32/8, halka arz md. 32/6; en fazla matrah kadar), yurt içi asgari kurumlar vergisi (md. 32/C), geçici vergi ve stopaj mahsubu. Oranlar hesap döneminin 31 Aralık tarihindeki parametrelerinden kodda okunur ve girdi olarak gelir. Tutarların biçim/negatif/üst sınır denetimi ve ticari kârın girilmesi formda (kodda) yapılır; açıklama notları kodda üretilir.",
+    "girdiler": [
+        {
+            "ad": "ticari",
+            "tur": "sayi",
+            "etiket": "Ticari bilanço kârı (zarar negatif, TL)"
+        },
+        {
+            "ad": "kkeg",
+            "tur": "sayi",
+            "etiket": "Kanunen kabul edilmeyen giderler (TL)"
+        },
+        {
+            "ad": "zarar_istisna",
+            "tur": "sayi",
+            "etiket": "Zarar olsa dahi indirilecek istisna ve indirimler (TL)"
+        },
+        {
+            "ad": "gecmis_zarar",
+            "tur": "sayi",
+            "etiket": "Geçmiş yıl zararları (TL)"
+        },
+        {
+            "ad": "diger_indirim",
+            "tur": "sayi",
+            "etiket": "Kazancın bulunması hâlinde indirilecek istisna ve indirimler (TL)"
+        },
+        {
+            "ad": "kurum",
+            "tur": "secim",
+            "etiket": "Kurum türü",
+            "secenekler": [
+                "genel",
+                "finans",
+                "yid"
+            ]
+        },
+        {
+            "ad": "ihracat",
+            "tur": "sayi",
+            "etiket": "İhracat kazancı (TL)"
+        },
+        {
+            "ad": "uretim",
+            "tur": "sayi",
+            "etiket": "Üretim faaliyeti kazancı (TL)"
+        },
+        {
+            "ad": "halka_arz",
+            "tur": "sayi",
+            "etiket": "Halka arz indirimi (1/0)"
+        },
+        {
+            "ad": "muaf",
+            "tur": "sayi",
+            "etiket": "Asgari kurumlar vergisinden muaf (1/0)"
+        },
+        {
+            "ad": "asgari_dus",
+            "tur": "sayi",
+            "etiket": "Asgari matrahtan düşülebilen istisnalar (TL)"
+        },
+        {
+            "ad": "zarar_asgari",
+            "tur": "sayi",
+            "etiket": "Geçmiş yıl zararı asgari matrahtan da düşülür (1/0)"
+        },
+        {
+            "ad": "gecici",
+            "tur": "sayi",
+            "etiket": "Mahsup edilecek geçici vergi (TL)"
+        },
+        {
+            "ad": "stopaj",
+            "tur": "sayi",
+            "etiket": "Mahsup edilecek stopajlar (TL)"
+        },
+        {
+            "ad": "genel_oran",
+            "tur": "sayi",
+            "etiket": "Genel kurumlar vergisi oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_genel_oran (hesap döneminin 31 Aralık tarihindeki değeri)"
+        },
+        {
+            "ad": "finans_oran",
+            "tur": "sayi",
+            "etiket": "Finansal kurumlar ve YİD/KÖİ oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_finans_oran"
+        },
+        {
+            "ad": "asgari_oran",
+            "tur": "sayi",
+            "etiket": "Asgari kurumlar vergisi oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_asgari_oran"
+        },
+        {
+            "ad": "ihracat_puan",
+            "tur": "sayi",
+            "etiket": "İhracat indirimi (puan)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_ihracat_puan"
+        },
+        {
+            "ad": "uretim_puan",
+            "tur": "sayi",
+            "etiket": "Üretim indirimi (puan)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_uretim_puan"
+        },
+        {
+            "ad": "halka_arz_puan",
+            "tur": "sayi",
+            "etiket": "Halka arz indirimi (puan)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_halka_arz_puan"
+        }
+    ],
+    "dogrulamalar": [],
+    "adimlar": [
+        {
+            "ad": "kurum_kazanci",
+            "formul": "ticari + kkeg",
+            "aciklama": "İndirim ve istisnalar düşülmeden önceki kurum kazancı"
+        },
+        {
+            "ad": "zarar_oncesi_kazanc",
+            "formul": "kurum_kazanci - zarar_istisna",
+            "aciklama": "Zarar olsa dahi indirilecek istisna ve indirimler düşülmüş kazanç"
+        },
+        {
+            "ad": "kazanc_var",
+            "formul": "zarar_oncesi_kazanc > 0",
+            "aciklama": "Kazanç yoksa geçmiş yıl zararı ve kazanç şartlı indirimler kullanılamaz"
+        },
+        {
+            "ad": "gecmis_zarar_kul",
+            "formul": "eğer(kazanc_var; min(zarar_oncesi_kazanc; gecmis_zarar); 0)",
+            "aciklama": "Mahsup edilen geçmiş yıl zararı (kazançla sınırlı)"
+        },
+        {
+            "ad": "zarar_sonrasi_kazanc",
+            "formul": "eğer(kazanc_var; zarar_oncesi_kazanc - gecmis_zarar_kul; 0)",
+            "aciklama": "Geçmiş yıl zararı düşülmüş kazanç"
+        },
+        {
+            "ad": "diger_indirim_kul",
+            "formul": "eğer(kazanc_var; min(zarar_sonrasi_kazanc; diger_indirim); 0)",
+            "aciklama": "Kullanılan diğer istisna ve indirimler (kazançla sınırlı)"
+        },
+        {
+            "ad": "matrah",
+            "formul": "eğer(kazanc_var; zarar_sonrasi_kazanc - diger_indirim_kul; 0)",
+            "aciklama": "Kurumlar vergisi matrahı"
+        },
+        {
+            "ad": "donem_zarari",
+            "formul": "eğer(kazanc_var; 0; -zarar_oncesi_kazanc)",
+            "aciklama": "Dönem zararı (izleyen 5 yıla devreder)"
+        },
+        {
+            "ad": "oran",
+            "formul": "eğer(kurum = \"genel\"; genel_oran; finans_oran)",
+            "aciklama": "Genel oran ya da finansal kurum / YİD-KÖİ oranı (md. 32/1)"
+        },
+        {
+            "ad": "ihracat_kul",
+            "formul": "min(ihracat; matrah)",
+            "aciklama": "İndirimli orana tabi ihracat kazancı (en fazla matrah kadar)"
+        },
+        {
+            "ad": "uretim_kul",
+            "formul": "min(uretim; matrah - ihracat_kul)",
+            "aciklama": "İndirimli orana tabi üretim kazancı (matrahın kalanı kadar)"
+        },
+        {
+            "ad": "halka_arz_uygulanir",
+            "formul": "halka_arz = 1 ve kurum <> \"finans\"",
+            "aciklama": "Finansal kurumlar halka arz indiriminden yararlanamaz (md. 32/6 parantez içi)"
+        },
+        {
+            "ad": "vazgecilen",
+            "formul": "ihracat_kul * ihracat_puan / 100 + uretim_kul * uretim_puan / 100 + eğer(halka_arz_uygulanir; matrah * halka_arz_puan / 100; 0)",
+            "aciklama": "İndirimli oranlar nedeniyle alınmayan vergi"
+        },
+        {
+            "ad": "genel_vergi",
+            "formul": "matrah * oran / 100",
+            "aciklama": "Genel orana göre vergi"
+        },
+        {
+            "ad": "hesaplanan",
+            "formul": "genel_vergi - vazgecilen",
+            "aciklama": "Hesaplanan kurumlar vergisi"
+        },
+        {
+            "ad": "asgari_zarar",
+            "formul": "eğer(zarar_asgari = 1; gecmis_zarar_kul; 0)",
+            "aciklama": "Asgari matrahtan düşülen geçmiş yıl zararı (normal hesapta mahsup edilenle sınırlı; Danıştay iptal kararı)"
+        },
+        {
+            "ad": "asgari_matrah",
+            "formul": "max(0; kurum_kazanci - asgari_dus - asgari_zarar)",
+            "aciklama": "Asgari kurumlar vergisi matrahı (md. 32/C-2)"
+        },
+        {
+            "ad": "asgari_brut",
+            "formul": "asgari_matrah * asgari_oran / 100",
+            "aciklama": "Asgari vergi (indirim öncesi)"
+        },
+        {
+            "ad": "asgari_net",
+            "formul": "max(0; asgari_brut - vazgecilen)",
+            "aciklama": "Asgari vergi − indirimli oran nedeniyle alınmayan vergi (md. 32/C-3)"
+        },
+        {
+            "ad": "tahakkuk",
+            "formul": "eğer(muaf = 1; hesaplanan; max(hesaplanan; asgari_net))",
+            "aciklama": "Tahakkuk eden vergi = en büyüğü (muafiyette hesaplanan)"
+        },
+        {
+            "ad": "asgari_fark",
+            "formul": "tahakkuk - hesaplanan",
+            "aciklama": "Asgari vergi nedeniyle eklenen fark"
+        },
+        {
+            "ad": "mahsup",
+            "formul": "gecici + stopaj",
+            "aciklama": "Mahsup edilecek geçici vergi ve stopajlar"
+        },
+        {
+            "ad": "mahsup_sonrasi",
+            "formul": "tahakkuk - mahsup",
+            "aciklama": "Pozitifse ödenecek, negatifse iade"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "kurumKazanci",
+            "formul": "kurum_kazanci",
+            "etiket": "Kurum kazancı"
+        },
+        {
+            "ad": "zararIstisna",
+            "formul": "zarar_istisna",
+            "etiket": "Zarar olsa dahi indirilecekler"
+        },
+        {
+            "ad": "gecmisZarar",
+            "formul": "gecmis_zarar_kul",
+            "etiket": "Mahsup edilen geçmiş yıl zararı"
+        },
+        {
+            "ad": "digerIndirim",
+            "formul": "diger_indirim_kul",
+            "etiket": "Kullanılan diğer istisna ve indirimler"
+        },
+        {
+            "ad": "donemZarari",
+            "formul": "donem_zarari",
+            "etiket": "Dönem zararı"
+        },
+        {
+            "ad": "matrah",
+            "formul": "matrah",
+            "etiket": "Matrah"
+        },
+        {
+            "ad": "oran",
+            "formul": "oran",
+            "etiket": "Oran (%)"
+        },
+        {
+            "ad": "genelVergi",
+            "formul": "genel_vergi",
+            "etiket": "Genel orana göre vergi"
+        },
+        {
+            "ad": "vazgecilen",
+            "formul": "vazgecilen",
+            "etiket": "İndirimli oran nedeniyle alınmayan vergi"
+        },
+        {
+            "ad": "hesaplanan",
+            "formul": "hesaplanan",
+            "etiket": "Hesaplanan kurumlar vergisi"
+        },
+        {
+            "ad": "asgariZarar",
+            "formul": "asgari_zarar",
+            "etiket": "Asgari matrahtan düşülen geçmiş yıl zararı"
+        },
+        {
+            "ad": "asgariMatrah",
+            "formul": "asgari_matrah",
+            "etiket": "Asgari matrah"
+        },
+        {
+            "ad": "asgariBrut",
+            "formul": "asgari_brut",
+            "etiket": "Asgari vergi (indirim öncesi)"
+        },
+        {
+            "ad": "asgariNet",
+            "formul": "eğer(muaf = 1; 0; asgari_net)",
+            "etiket": "Asgari kurumlar vergisi"
+        },
+        {
+            "ad": "asgariFark",
+            "formul": "asgari_fark",
+            "etiket": "Asgari vergi farkı"
+        },
+        {
+            "ad": "tahakkuk",
+            "formul": "tahakkuk",
+            "etiket": "Tahakkuk eden vergi"
+        },
+        {
+            "ad": "mahsup",
+            "formul": "mahsup",
+            "etiket": "Mahsuplar"
+        },
+        {
+            "ad": "odenecek",
+            "formul": "max(0; mahsup_sonrasi)",
+            "etiket": "Ödenecek"
+        },
+        {
+            "ad": "iade",
+            "formul": "max(0; -mahsup_sonrasi)",
+            "etiket": "İade"
+        },
+        {
+            "ad": "efektif",
+            "formul": "eğer(matrah > 0; tahakkuk / matrah * 100; 0)",
+            "etiket": "Efektif oran (%)"
+        },
+        {
+            "ad": "ihracatKul",
+            "formul": "ihracat_kul",
+            "etiket": "İndirimli orana tabi ihracat kazancı (not için)"
+        },
+        {
+            "ad": "uretimKul",
+            "formul": "uretim_kul",
+            "etiket": "İndirimli orana tabi üretim kazancı (not için)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "Basit kâr (4.000.000 + 100.000 KKEG)",
+            "girdi": {
+                "ticari": 4000000.0,
+                "kkeg": 100000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 4100000.0,
+                "hesaplanan": 1025000.0,
+                "asgariNet": 410000.0,
+                "tahakkuk": 1025000.0,
+                "odenecek": 1025000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İçerik örneği — zarar asgari matrahtan düşülür",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 6000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 600000.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "kurumKazanci": 10500000.0,
+                "matrah": 2500000.0,
+                "hesaplanan": 625000.0,
+                "asgariZarar": 2000000.0,
+                "asgariMatrah": 8500000.0,
+                "asgariNet": 850000.0,
+                "asgariFark": 225000.0,
+                "tahakkuk": 850000.0,
+                "odenecek": 250000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İçerik örneği — zarar düşülmez (tebliğ görüşü)",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 6000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 0.0,
+                "gecici": 600000.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "kurumKazanci": 10500000.0,
+                "matrah": 2500000.0,
+                "hesaplanan": 625000.0,
+                "asgariZarar": 0.0,
+                "asgariMatrah": 10500000.0,
+                "asgariNet": 1050000.0,
+                "asgariFark": 425000.0,
+                "tahakkuk": 1050000.0,
+                "odenecek": 450000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "8M zarar düşülür",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 8000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 600000.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 2500000.0,
+                "hesaplanan": 625000.0,
+                "asgariMatrah": 2500000.0,
+                "asgariNet": 250000.0,
+                "asgariFark": 0.0,
+                "tahakkuk": 625000.0,
+                "odenecek": 25000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "8M zarar düşülmez",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 8000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 0.0,
+                "gecici": 600000.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "asgariMatrah": 10500000.0,
+                "asgariNet": 1050000.0,
+                "asgariFark": 425000.0,
+                "tahakkuk": 1050000.0,
+                "odenecek": 450000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Asgari muaf",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 8000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 1.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 0.0,
+                "gecici": 600000.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "tahakkuk": 625000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Asgariden düşülebilen (zarar düşülür)",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 3000000.0,
+                "gecmis_zarar": 6000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 3000000.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1000000.0,
+                "hesaplanan": 250000.0,
+                "asgariMatrah": 1000000.0,
+                "tahakkuk": 250000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Asgariden düşülebilen (zarar düşülmez)",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 3000000.0,
+                "gecmis_zarar": 6000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 3000000.0,
+                "zarar_asgari": 0.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1000000.0,
+                "hesaplanan": 250000.0,
+                "asgariMatrah": 7000000.0,
+                "tahakkuk": 700000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Zarar mahsupla sınırlı",
+            "girdi": {
+                "ticari": 1500000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "gecmisZarar": 1500000.0,
+                "asgariZarar": 1500000.0,
+                "asgariMatrah": 0.0,
+                "tahakkuk": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İhracat indirimi",
+            "girdi": {
+                "ticari": 8000000.0,
+                "kkeg": 200000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 5000000.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 8200000.0,
+                "genelVergi": 2050000.0,
+                "vazgecilen": 250000.0,
+                "hesaplanan": 1800000.0,
+                "asgariNet": 570000.0,
+                "tahakkuk": 1800000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İndirim matrahla sınırlı (zarar düşülür)",
+            "girdi": {
+                "ticari": 6000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 5000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 3000000.0,
+                "uretim": 500000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1000000.0,
+                "vazgecilen": 50000.0,
+                "hesaplanan": 200000.0,
+                "asgariBrut": 100000.0,
+                "asgariNet": 50000.0,
+                "tahakkuk": 200000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İndirim matrahla sınırlı (zarar düşülmez)",
+            "girdi": {
+                "ticari": 6000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 5000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 3000000.0,
+                "uretim": 500000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 0.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1000000.0,
+                "vazgecilen": 50000.0,
+                "hesaplanan": 200000.0,
+                "asgariBrut": 600000.0,
+                "asgariNet": 550000.0,
+                "tahakkuk": 550000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İhracat + üretim",
+            "girdi": {
+                "ticari": 2000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 500000.0,
+                "uretim": 1000000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "vazgecilen": 35000.0,
+                "hesaplanan": 465000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Zararlı dönem ve stopaj iadesi",
+            "girdi": {
+                "ticari": -1000000.0,
+                "kkeg": 300000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 400000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 50000.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 0.0,
+                "donemZarari": 700000.0,
+                "gecmisZarar": 0.0,
+                "asgariMatrah": 0.0,
+                "tahakkuk": 0.0,
+                "odenecek": 0.0,
+                "iade": 50000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Zarar + KKEG (zarar düşülür)",
+            "girdi": {
+                "ticari": -200000.0,
+                "kkeg": 1200000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "kurumKazanci": 1000000.0,
+                "matrah": 0.0,
+                "asgariMatrah": 0.0,
+                "asgariNet": 0.0,
+                "tahakkuk": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Zarar + KKEG (zarar düşülmez)",
+            "girdi": {
+                "ticari": -200000.0,
+                "kkeg": 1200000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 0.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "kurumKazanci": 1000000.0,
+                "matrah": 0.0,
+                "asgariNet": 100000.0,
+                "tahakkuk": 100000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Mahsupla iade",
+            "girdi": {
+                "ticari": 4000000.0,
+                "kkeg": 100000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 1000000.0,
+                "stopaj": 200000.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "mahsup": 1200000.0,
+                "odenecek": 0.0,
+                "iade": 175000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Finansal kurum (%30, halka arz yok)",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "finans",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 1.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "oran": 30.0,
+                "hesaplanan": 300000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "YİD/KÖİ + halka arz",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "yid",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 1.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "oran": 30.0,
+                "vazgecilen": 20000.0,
+                "hesaplanan": 280000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "YİD/KÖİ",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "yid",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "hesaplanan": 300000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Halka arz",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 1.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "hesaplanan": 230000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Diğer indirim kazançla sınırlı",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 600000.0,
+                "diger_indirim": 700000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "gecmisZarar": 600000.0,
+                "digerIndirim": 400000.0,
+                "matrah": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Denetim karma",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 1000000.0,
+                "zarar_istisna": 500000.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 3000000.0,
+                "uretim": 2000000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 8500000.0,
+                "vazgecilen": 170000.0,
+                "hesaplanan": 1955000.0,
+                "asgariNet": 730000.0,
+                "tahakkuk": 1955000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Denetim ihracat + halka arz",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 1000000.0,
+                "uretim": 0.0,
+                "halka_arz": 1.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "hesaplanan": 180000.0,
+                "asgariNet": 30000.0
+            },
+            "tolerans": 0.005
+        }
+    ]
+}

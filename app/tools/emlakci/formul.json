@@ -1,0 +1,67 @@
+{
+  "bicim": 1,
+  "aciklama": "Emlakçı (taşınmaz ticareti) hizmet bedeli. Taşınmaz Ticareti Hakkında Yönetmelik md. 20: alım satımda hizmet bedeli KDV hariç satış bedelinin param.emlak_komisyon_satis_azami yüzdesini, kiralamada KDV hariç param.emlak_komisyon_kira_azami_ay aylık kirayı aşamaz. Uygulanan bedel = min(istenen; azami); KDV = kuruş(bedel × KDV oranı); aksi kararlaştırılmadıkça taraflar eşit öder (alıcı payı girdisi), kuruş farkı satıcı/kiraya veren payında. KDV oranı listede değilse −1 (kod); boş ya da sayı olmayan tutar −1.",
+  "girdiler": [
+    {"ad": "islem", "tur": "secim", "etiket": "İşlem", "secenekler": ["satis", "kira"]},
+    {"ad": "bedel", "tur": "sayi", "etiket": "Satış bedeli ya da aylık kira (KDV hariç)"},
+    {"ad": "yontem", "tur": "secim", "etiket": "Hizmet bedeli", "secenekler": ["azami", "oran", "tutar"]},
+    {"ad": "oran", "tur": "sayi", "etiket": "Anlaşılan oran (%)"},
+    {"ad": "tutar", "tur": "sayi", "etiket": "Anlaşılan tutar (KDV hariç)"},
+    {"ad": "kdv", "tur": "sayi", "etiket": "KDV oranı (%)", "kaynak": "kod", "aciklama": "%0 ya da kdv_oranlari listesinde değilse −1"},
+    {"ad": "alici_pay", "tur": "sayi", "etiket": "Alıcının / kiracının payı (%)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "bedel > 0 ve bedel <= 10000000000000", "mesaj": "Satış bedelini ya da aylık kirayı girin (KDV hariç, 0'dan büyük).", "alan": "bedel"},
+    {"kosul": "yontem <> \"oran\" veya (oran > 0 ve oran <= 100)", "mesaj": "Anlaşılan oranı girin (%0'dan büyük, en çok %100).", "alan": "oran"},
+    {"kosul": "yontem <> \"tutar\" veya (tutar > 0 ve tutar <= 10000000000000)", "mesaj": "Anlaşılan hizmet bedelini girin (KDV hariç, 0'dan büyük).", "alan": "tutar"},
+    {"kosul": "kdv >= 0", "mesaj": "KDV oranını listeden seçin.", "alan": "kdv"},
+    {"kosul": "alici_pay >= 0 ve alici_pay <= 100", "mesaj": "Alıcının (kiracının) payı %0 ile %100 arasında olmalı.", "alan": "alici_pay"}
+  ],
+  "adimlar": [
+    {"ad": "azami_oran", "formul": "eğer(islem = \"satis\"; param.emlak_komisyon_satis_azami; param.emlak_komisyon_kira_azami_ay * 100)", "aciklama": "Yasal üst sınır, bedelin yüzdesi (Yön. md. 20; kirada aylık kira sayısı × 100)"},
+    {"ad": "azami_bedel", "formul": "kuruş(bedel * azami_oran / 100)", "aciklama": "Alınabilecek en yüksek hizmet bedeli (KDV hariç)"},
+    {"ad": "istenen_bedel", "formul": "eğer(yontem = \"azami\"; azami_bedel; eğer(yontem = \"oran\"; kuruş(bedel * oran / 100); tutar))", "aciklama": "Anlaşılan hizmet bedeli (KDV hariç)"},
+    {"ad": "hizmet_bedeli", "formul": "min(istenen_bedel; azami_bedel)", "aciklama": "Uygulanan bedel: yasal sınırı aşamaz"},
+    {"ad": "sinir_asildi", "formul": "eğer(istenen_bedel > azami_bedel; 1; 0)", "aciklama": "Anlaşılan bedel yasal sınırı aşıyor mu (1/0)"},
+    {"ad": "kdv_tutari", "formul": "kuruş(hizmet_bedeli * kdv / 100)", "aciklama": "Hizmet bedelinin KDV'si"},
+    {"ad": "toplam", "formul": "kuruş(hizmet_bedeli + kdv_tutari)", "aciklama": "KDV dahil hizmet bedeli"},
+    {"ad": "alici_bedel", "formul": "kuruş(hizmet_bedeli * alici_pay / 100)", "aciklama": "Alıcının (kiracının) payı, KDV hariç"},
+    {"ad": "alici_kdv", "formul": "kuruş(alici_bedel * kdv / 100)", "aciklama": "Alıcı payının KDV'si"},
+    {"ad": "alici_toplam", "formul": "kuruş(alici_bedel + alici_kdv)", "aciklama": "Alıcının ödeyeceği (KDV dahil)"},
+    {"ad": "satici_bedel", "formul": "kuruş(hizmet_bedeli - alici_bedel)", "aciklama": "Satıcının (kiraya verenin) payı; kuruş farkı burada"},
+    {"ad": "satici_kdv", "formul": "kuruş(kdv_tutari - alici_kdv)", "aciklama": "Satıcı payının KDV'si"},
+    {"ad": "satici_toplam", "formul": "kuruş(satici_bedel + satici_kdv)", "aciklama": "Satıcının ödeyeceği (KDV dahil)"},
+    {"ad": "uygulanan_oran", "formul": "hizmet_bedeli / bedel * 100", "aciklama": "Uygulanan bedelin işlem bedeline oranı (%)"}
+  ],
+  "ciktilar": [
+    {"ad": "azami_oran"}, {"ad": "azami_bedel"}, {"ad": "istenen_bedel"}, {"ad": "hizmet_bedeli"}, {"ad": "sinir_asildi"}, {"ad": "kdv_tutari"},
+    {"ad": "toplam"}, {"ad": "alici_bedel"}, {"ad": "alici_kdv"}, {"ad": "alici_toplam"}, {"ad": "satici_bedel"}, {"ad": "satici_kdv"},
+    {"ad": "satici_toplam"}, {"ad": "uygulanan_oran"}
+  ],
+  "testler": [
+    {"ad": "Örnek 1: satış 5.000.000, azami, eşit", "girdi": {"islem": "satis", "bedel": 5000000, "yontem": "azami", "oran": -1, "tutar": -1, "kdv": 20, "alici_pay": 50},
+     "param": {"emlak_komisyon_satis_azami": 4, "emlak_komisyon_kira_azami_ay": 1},
+     "beklenen": {"hizmet_bedeli": 200000, "kdv_tutari": 40000, "toplam": 240000, "alici_bedel": 100000, "alici_kdv": 20000, "alici_toplam": 120000, "satici_toplam": 120000, "sinir_asildi": 0}},
+    {"ad": "Örnek 2: kira 25.000, azami, eşit", "girdi": {"islem": "kira", "bedel": 25000, "yontem": "azami", "oran": -1, "tutar": -1, "kdv": 20, "alici_pay": 50},
+     "param": {"emlak_komisyon_satis_azami": 4, "emlak_komisyon_kira_azami_ay": 1},
+     "beklenen": {"hizmet_bedeli": 25000, "kdv_tutari": 5000, "toplam": 30000, "alici_bedel": 12500, "alici_kdv": 2500, "satici_bedel": 12500, "satici_kdv": 2500}},
+    {"ad": "Örnek 3: satış 3.250.000, %2, yalnız alıcı", "girdi": {"islem": "satis", "bedel": 3250000, "yontem": "oran", "oran": 2, "tutar": -1, "kdv": 20, "alici_pay": 100},
+     "param": {"emlak_komisyon_satis_azami": 4, "emlak_komisyon_kira_azami_ay": 1},
+     "beklenen": {"hizmet_bedeli": 65000, "kdv_tutari": 13000, "alici_toplam": 78000, "satici_toplam": 0}},
+    {"ad": "Örnek 4: %5 girildi, %4 sınırına çekilir", "girdi": {"islem": "satis", "bedel": 2000000, "yontem": "oran", "oran": 5, "tutar": -1, "kdv": 20, "alici_pay": 50},
+     "param": {"emlak_komisyon_satis_azami": 4, "emlak_komisyon_kira_azami_ay": 1},
+     "beklenen": {"istenen_bedel": 100000, "hizmet_bedeli": 80000, "sinir_asildi": 1, "uygulanan_oran": 4}},
+    {"ad": "Tutar girişi: kirada 30.000 > 1 kira", "girdi": {"islem": "kira", "bedel": 25000, "yontem": "tutar", "oran": -1, "tutar": 30000, "kdv": 20, "alici_pay": 50},
+     "param": {"emlak_komisyon_satis_azami": 4, "emlak_komisyon_kira_azami_ay": 1},
+     "beklenen": {"hizmet_bedeli": 25000, "sinir_asildi": 1}},
+    {"ad": "Kuruş farkı satıcıda", "girdi": {"islem": "satis", "bedel": 1000.25, "yontem": "azami", "oran": -1, "tutar": -1, "kdv": 20, "alici_pay": 50},
+     "param": {"emlak_komisyon_satis_azami": 4, "emlak_komisyon_kira_azami_ay": 1},
+     "beklenen": {"hizmet_bedeli": 40.01, "alici_bedel": 20.01, "satici_bedel": 20, "kdv_tutari": 8, "alici_kdv": 4, "satici_kdv": 4}},
+    {"ad": "Hata: bedel yok", "girdi": {"islem": "satis", "bedel": -1, "yontem": "azami", "oran": -1, "tutar": -1, "kdv": 20, "alici_pay": 50},
+     "hata": "Satış bedelini ya da aylık kirayı girin (KDV hariç, 0'dan büyük)."},
+    {"ad": "Hata: oran 0", "girdi": {"islem": "satis", "bedel": 100000, "yontem": "oran", "oran": 0, "tutar": -1, "kdv": 20, "alici_pay": 50},
+     "hata": "Anlaşılan oranı girin (%0'dan büyük, en çok %100)."},
+    {"ad": "Hata: pay 120", "girdi": {"islem": "satis", "bedel": 100000, "yontem": "azami", "oran": -1, "tutar": -1, "kdv": 20, "alici_pay": 120},
+     "hata": "Alıcının (kiracının) payı %0 ile %100 arasında olmalı."}
+  ]
+}

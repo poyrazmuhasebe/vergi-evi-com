@@ -1,0 +1,1049 @@
+{
+ "bicim": 1,
+ "aciklama": "İşten çıkışta ödenecekler (kıdem + ihbar + kullanılmamış izin ücreti + çıkış ayının kıst ücreti). Kıdem (1475 md. 14): min(giydirilmiş ücret, çıkış tarihindeki tavan) × (yıl + ay/12 + gün/365), yalnız damga vergisi. İhbar (4857 md. 17): giydirilmiş ücret / 30 × hafta × 7. İzin ücreti (md. 59): çıplak ücret / 30 × gün. Ücret niteliğindeki kalemler (kıst ücret + izin + ihbar) tek çıkış ayı bordrosunda: SGK matrahı (yalnız kıst ücret + izin) günlük PEK üst sınırı × çalışılan gün ile sınırlı (5510 md. 82); GV kümülatif ücret tarifesinden, asgari ücret GV ve DV istisnası çıkış ayı için bir kez (GVK 23/18, 319 GT md. 4/5 ve 6/2). Hizmet süresi giriş ve çıkış günü dahil takvim ayıyla (ihbar/kıdem araçlarıyla aynı).",
+ "girdiler": [
+  {
+   "ad": "giris",
+   "tur": "tarih",
+   "etiket": "İşe giriş tarihi"
+  },
+  {
+   "ad": "cikis",
+   "tur": "tarih",
+   "etiket": "İşten çıkış tarihi"
+  },
+  {
+   "ad": "neden_kidem_hakki",
+   "tur": "sayi",
+   "etiket": "Çıkış nedeni kıdem hakkı doğurur (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda kıdem aracının çıkış nedeni listesinden (Kidem\\Calculator::NEDENLER) bulunur."
+  },
+  {
+   "ad": "neden_ihbar_hakki",
+   "tur": "sayi",
+   "etiket": "Çıkış nedeni ihbar hakkı doğurur (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda kıdem aracının çıkış nedeni listesinden bulunur (yalnız işverenin bildirimsiz feshi)."
+  },
+  {
+   "ad": "brut_ucret",
+   "tur": "sayi",
+   "etiket": "Aylık çıplak brüt ücret (TL)"
+  },
+  {
+   "ad": "ekler",
+   "tur": "sayi",
+   "etiket": "Düzenli ek ödemeler (TL)"
+  },
+  {
+   "ad": "izin_gun",
+   "tur": "sayi",
+   "etiket": "Kullanılmamış yıllık izin (gün)"
+  },
+  {
+   "ad": "calisilan_var",
+   "tur": "sayi",
+   "etiket": "Çalışılan gün girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: alan boşsa 0 (çıkış tarihinden bulunur)."
+  },
+  {
+   "ad": "calisilan_gun",
+   "tur": "sayi",
+   "etiket": "Çıkış ayında çalışılan gün"
+  },
+  {
+   "ad": "son_ek",
+   "tur": "sayi",
+   "etiket": "Çıkış ayındaki diğer ücret ödemeleri (TL)"
+  },
+  {
+   "ad": "kum_var",
+   "tur": "sayi",
+   "etiket": "Kümülatif matrah girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir: alan boşsa 0 (önceki aylar aynı ücretle varsayılır)."
+  },
+  {
+   "ad": "kumulatif_matrah",
+   "tur": "sayi",
+   "etiket": "Çıkış ayından önceki yıl içi kümülatif GV matrahı (TL)"
+  },
+  {
+   "ad": "tavan_elle_var",
+   "tur": "sayi",
+   "etiket": "Kıdem tavanı elle girildi mi (1 = evet)",
+   "kaynak": "kod",
+   "aciklama": "Kodda formdan türetilir."
+  },
+  {
+   "ad": "tavan_elle",
+   "tur": "sayi",
+   "etiket": "Elle girilen kıdem tavanı (TL)"
+  },
+  {
+   "ad": "cikis_tavani",
+   "tur": "sayi",
+   "etiket": "Çıkış tarihindeki kıdem tavanı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Parametre dönemleri → kidem_tavani_1 / kidem_tavani_2 (çıkış tarihinde yürürlükteki tavan; kod Tax::severanceCeiling ile seçip verir)."
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "brut_ucret > 0 ve brut_ucret <= 1000000000",
+   "mesaj": "Aylık brüt ücreti girin (0'dan büyük olmalı).",
+   "alan": "brut"
+  },
+  {
+   "kosul": "ekler >= 0 ve ekler <= 1000000000",
+   "mesaj": "Düzenli ek ödemeler 0 veya pozitif olmalıdır.",
+   "alan": "ekler"
+  },
+  {
+   "kosul": "izin_gun >= 0 ve izin_gun <= 365",
+   "mesaj": "Kullanılmamış izin günü 0 ile 365 arasında olmalıdır.",
+   "alan": "izin"
+  },
+  {
+   "kosul": "calisilan_var = 0 veya (calisilan_gun >= 0 ve calisilan_gun <= 30 ve aşağı(calisilan_gun) = calisilan_gun)",
+   "mesaj": "Çıkış ayında çalışılan gün 0 ile 30 arasında tam sayı olmalıdır.",
+   "alan": "gun"
+  },
+  {
+   "kosul": "son_ek >= 0 ve son_ek <= 1000000000",
+   "mesaj": "Çıkış ayındaki diğer ücret ödemeleri 0 veya pozitif olmalıdır.",
+   "alan": "sonek"
+  },
+  {
+   "kosul": "kum_var = 0 veya (kumulatif_matrah >= 0 ve kumulatif_matrah <= 100000000000)",
+   "mesaj": "Kümülatif gelir vergisi matrahı 0 veya pozitif olmalıdır.",
+   "alan": "kum"
+  },
+  {
+   "kosul": "tavan_elle_var = 0 veya (tavan_elle > 0 ve tavan_elle <= 1000000000)",
+   "mesaj": "Kıdem tavanı 0'dan büyük olmalıdır.",
+   "alan": "tavan"
+  },
+  {
+   "kosul": "gün_farkı(giris; cikis) >= 0",
+   "mesaj": "Çıkış tarihi giriş tarihinden önce olamaz.",
+   "alan": "giris,cikis"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "son_gun_sonrasi",
+   "formul": "gün_ekle(cikis; 1)",
+   "aciklama": "Çıkış gününün ertesi (giriş ve çıkış günü dahil sayım)"
+  },
+  {
+   "ad": "hizmet_ay",
+   "formul": "ay_farkı(giris; son_gun_sonrasi)",
+   "aciklama": "Hizmet süresi: tam takvim ayı"
+  },
+  {
+   "ad": "kalan_gun",
+   "formul": "gün_farkı(ay_ekle(giris; hizmet_ay); son_gun_sonrasi)",
+   "aciklama": "Hizmet süresi: tam aylardan artan gün"
+  },
+  {
+   "ad": "hizmet_yil",
+   "formul": "aşağı(hizmet_ay / 12)",
+   "aciklama": "Hizmet süresi: tam yıl"
+  },
+  {
+   "ad": "hizmet_yil_ay",
+   "formul": "hizmet_ay - hizmet_yil * 12",
+   "aciklama": "Hizmet süresi: tam yıldan artan ay"
+  },
+  {
+   "ad": "kidem_hakki",
+   "formul": "neden_kidem_hakki = 1 ve hizmet_ay >= 12",
+   "aciklama": "Kıdem hakkı: hak doğuran neden ve en az 1 yıl hizmet"
+  },
+  {
+   "ad": "giydirilmis_ucret",
+   "formul": "brut_ucret + ekler",
+   "aciklama": "Giydirilmiş aylık brüt ücret"
+  },
+  {
+   "ad": "kidem_tavani",
+   "formul": "eğer(tavan_elle_var = 1; tavan_elle; cikis_tavani)",
+   "aciklama": "Uygulanan kıdem tavanı"
+  },
+  {
+   "ad": "kidem_esas",
+   "formul": "min(giydirilmis_ucret; kidem_tavani)",
+   "aciklama": "Kıdeme esas ücret"
+  },
+  {
+   "ad": "kidem_carpani",
+   "formul": "hizmet_yil + hizmet_yil_ay / 12 + kalan_gun / 365",
+   "aciklama": "Yıl + ay / 12 + gün / 365"
+  },
+  {
+   "ad": "kidem_brut",
+   "formul": "eğer(kidem_hakki; kuruş(kidem_esas * kidem_carpani); 0)",
+   "aciklama": "Brüt kıdem tazminatı (GV istisna, GVK 25/7; SGK'ya tabi değil)"
+  },
+  {
+   "ad": "kidem_damga",
+   "formul": "kuruş(kidem_brut * param.damga_ucret_binde / 1000)",
+   "aciklama": "Kıdem: damga vergisi"
+  },
+  {
+   "ad": "kidem_net",
+   "formul": "kuruş(kidem_brut - kidem_damga)",
+   "aciklama": "Net kıdem tazminatı"
+  },
+  {
+   "ad": "ihbar_hafta",
+   "formul": "eğer(hizmet_ay < 6; 2; eğer(hizmet_ay < 18; 4; eğer(hizmet_ay < 36 veya (hizmet_ay = 36 ve kalan_gun = 0); 6; 8)))",
+   "aciklama": "4857/17 bildirim süresi (hafta)"
+  },
+  {
+   "ad": "ihbar_brut",
+   "formul": "eğer(neden_ihbar_hakki = 1; kuruş(giydirilmis_ucret / 30 * ihbar_hafta * 7); 0)",
+   "aciklama": "Brüt ihbar tazminatı (ücret: GV + damga; SGK yok)"
+  },
+  {
+   "ad": "izin_brut",
+   "formul": "kuruş(brut_ucret / 30 * izin_gun)",
+   "aciklama": "Kullanılmamış izin ücreti (çıplak ücret / 30 × gün)"
+  },
+  {
+   "ad": "cikis_ayi",
+   "formul": "ayı(cikis)",
+   "aciklama": "Çıkış takvim ayı (asgari ücret istisnası)"
+  },
+  {
+   "ad": "ayni_ay",
+   "formul": "yılı(giris) = yılı(cikis) ve ayı(giris) = ayı(cikis)",
+   "aciklama": "Giriş ve çıkış aynı ayda mı"
+  },
+  {
+   "ad": "varsayilan_gun",
+   "formul": "eğer(cikis = ay_sonu(cikis) ve (değil ayni_ay veya günü(giris) = 1); 30; min(30; günü(cikis) - eğer(ayni_ay; günü(giris) - 1; 0)))",
+   "aciklama": "Çıkış ayında çalışılan gün (girilmediyse; ay 30 gün kabul)"
+  },
+  {
+   "ad": "ay_gun",
+   "formul": "eğer(calisilan_var = 1; calisilan_gun; varsayilan_gun)",
+   "aciklama": "Çıkış ayında çalışılan (prim) gün"
+  },
+  {
+   "ad": "son_ucret",
+   "formul": "kuruş(brut_ucret / 30 * ay_gun)",
+   "aciklama": "Çıkış ayının kıst ücreti"
+  },
+  {
+   "ad": "son_maas",
+   "formul": "kuruş(son_ucret + son_ek)",
+   "aciklama": "Çıkış ayı ücreti (kıst ücret + diğer ödemeler)"
+  },
+  {
+   "ad": "sgk_gunluk_tavan",
+   "formul": "param.asgari_ucret_brut * param.sgk_tavan_katsayi / 30",
+   "aciklama": "Günlük PEK üst sınırı (5510 md. 82)"
+  },
+  {
+   "ad": "sgk_ust_sinir",
+   "formul": "kuruş(sgk_gunluk_tavan * ay_gun)",
+   "aciklama": "Çıkış ayı PEK üst sınırı = günlük üst sınır × çalışılan gün"
+  },
+  {
+   "ad": "sgk_matrahi",
+   "formul": "min(son_maas + izin_brut; sgk_ust_sinir)",
+   "aciklama": "SGK matrahı: kıst ücret + izin ücreti (ihbar hariç), üst sınırla"
+  },
+  {
+   "ad": "sgk_isci",
+   "formul": "kuruş(sgk_matrahi * param.sgk_isci_orani / 100)",
+   "aciklama": "SGK işçi payı"
+  },
+  {
+   "ad": "issizlik_isci",
+   "formul": "kuruş(sgk_matrahi * param.issizlik_isci_orani / 100)",
+   "aciklama": "İşsizlik sigortası işçi payı"
+  },
+  {
+   "ad": "ucret_brut",
+   "formul": "kuruş(son_maas + izin_brut + ihbar_brut)",
+   "aciklama": "Çıkış ayı ücret niteliğindeki ödemeler"
+  },
+  {
+   "ad": "gv_matrahi",
+   "formul": "kuruş(ucret_brut - sgk_isci - issizlik_isci)",
+   "aciklama": "Gelir vergisi matrahı"
+  },
+  {
+   "ad": "aylik_sgk_tavani",
+   "formul": "param.asgari_ucret_brut * param.sgk_tavan_katsayi",
+   "aciklama": "Aylık SGK tavanı (tahmini kümülatif için)"
+  },
+  {
+   "ad": "aylik_gv_matrahi",
+   "formul": "brut_ucret - kuruş(min(brut_ucret; aylik_sgk_tavani) * param.sgk_isci_orani / 100) - kuruş(min(brut_ucret; aylik_sgk_tavani) * param.issizlik_isci_orani / 100)",
+   "aciklama": "Tam ayın GV matrahı (tahmini kümülatif için)"
+  },
+  {
+   "ad": "kumulatif",
+   "formul": "eğer(kum_var = 1; kumulatif_matrah; aylik_gv_matrahi * (cikis_ayi - 1))",
+   "aciklama": "Çıkış ayından önceki kümülatif matrah (girilmediyse önceki aylar aynı ücretle)"
+  },
+  {
+   "ad": "hesaplanan_gv",
+   "formul": "kuruş(dilim(kumulatif + max(0; gv_matrahi); param.gv_tarife_ucret) - dilim(kumulatif; param.gv_tarife_ucret))",
+   "aciklama": "Hesaplanan gelir vergisi (kümülatif ücret tarifesi)"
+  },
+  {
+   "ad": "asgari_gv_matrahi",
+   "formul": "param.asgari_ucret_brut - kuruş(param.asgari_ucret_brut * param.sgk_isci_orani / 100) - kuruş(param.asgari_ucret_brut * param.issizlik_isci_orani / 100)",
+   "aciklama": "Asgari ücretin aylık GV matrahı"
+  },
+  {
+   "ad": "asgari_gv_istisnasi",
+   "formul": "kuruş(dilim(asgari_gv_matrahi * (cikis_ayi - 1) + asgari_gv_matrahi; param.gv_tarife_ucret) - dilim(asgari_gv_matrahi * (cikis_ayi - 1); param.gv_tarife_ucret))",
+   "aciklama": "Çıkış ayının asgari ücret GV istisnası (Bordro::asgariIstisna)"
+  },
+  {
+   "ad": "gv_istisna",
+   "formul": "min(hesaplanan_gv; asgari_gv_istisnasi)",
+   "aciklama": "Uygulanan GV istisnası (vergiyi aşamaz)"
+  },
+  {
+   "ad": "gelir_vergisi",
+   "formul": "kuruş(hesaplanan_gv - gv_istisna)",
+   "aciklama": "Ödenecek gelir vergisi"
+  },
+  {
+   "ad": "hesaplanan_dv",
+   "formul": "kuruş(ucret_brut * param.damga_ucret_binde / 1000)",
+   "aciklama": "Hesaplanan damga vergisi"
+  },
+  {
+   "ad": "asgari_dv_istisnasi",
+   "formul": "kuruş(param.asgari_ucret_brut * param.damga_ucret_binde / 1000)",
+   "aciklama": "Asgari ücret DV istisnası"
+  },
+  {
+   "ad": "dv_istisna",
+   "formul": "min(hesaplanan_dv; asgari_dv_istisnasi)",
+   "aciklama": "Uygulanan DV istisnası"
+  },
+  {
+   "ad": "damga_vergisi",
+   "formul": "kuruş(hesaplanan_dv - dv_istisna)",
+   "aciklama": "Ödenecek damga vergisi"
+  },
+  {
+   "ad": "ucret_net",
+   "formul": "kuruş(ucret_brut - sgk_isci - issizlik_isci - gelir_vergisi - damga_vergisi)",
+   "aciklama": "Ücret kalemlerinin neti"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "hizmetYil",
+   "formul": "hizmet_yil",
+   "etiket": "Hizmet: yıl"
+  },
+  {
+   "ad": "hizmetAy",
+   "formul": "hizmet_yil_ay",
+   "etiket": "Hizmet: ay"
+  },
+  {
+   "ad": "hizmetGun",
+   "formul": "kalan_gun",
+   "etiket": "Hizmet: gün"
+  },
+  {
+   "ad": "kidemHak",
+   "formul": "eğer(kidem_hakki; 1; 0)",
+   "etiket": "Kıdem hakkı (1 = var)"
+  },
+  {
+   "ad": "kidemTavan",
+   "formul": "kidem_tavani",
+   "etiket": "Kıdem tavanı"
+  },
+  {
+   "ad": "kidemEsas",
+   "formul": "kuruş(kidem_esas)",
+   "etiket": "Kıdeme esas ücret"
+  },
+  {
+   "ad": "kidemBrut",
+   "formul": "kidem_brut",
+   "etiket": "Brüt kıdem"
+  },
+  {
+   "ad": "kidemDamga",
+   "formul": "kidem_damga",
+   "etiket": "Kıdem damga vergisi"
+  },
+  {
+   "ad": "kidemNet",
+   "formul": "kidem_net",
+   "etiket": "Net kıdem"
+  },
+  {
+   "ad": "ihbarHafta",
+   "formul": "ihbar_hafta",
+   "etiket": "İhbar süresi (hafta)"
+  },
+  {
+   "ad": "ihbarBrut",
+   "formul": "ihbar_brut",
+   "etiket": "Brüt ihbar"
+  },
+  {
+   "ad": "izinBrut",
+   "formul": "izin_brut",
+   "etiket": "Brüt izin ücreti"
+  },
+  {
+   "ad": "ayGun",
+   "formul": "ay_gun",
+   "etiket": "Çıkış ayında çalışılan gün"
+  },
+  {
+   "ad": "sonMaas",
+   "formul": "son_maas",
+   "etiket": "Çıkış ayı ücreti"
+  },
+  {
+   "ad": "sgkUstSinir",
+   "formul": "sgk_ust_sinir",
+   "etiket": "PEK üst sınırı (gün × günlük)"
+  },
+  {
+   "ad": "sgkMatrah",
+   "formul": "sgk_matrahi",
+   "etiket": "SGK matrahı"
+  },
+  {
+   "ad": "sgkIsci",
+   "formul": "sgk_isci",
+   "etiket": "SGK işçi payı"
+  },
+  {
+   "ad": "issizlikIsci",
+   "formul": "issizlik_isci",
+   "etiket": "İşsizlik işçi payı"
+  },
+  {
+   "ad": "ucretBrut",
+   "formul": "ucret_brut",
+   "etiket": "Ücret kalemleri brüt"
+  },
+  {
+   "ad": "gvMatrah",
+   "formul": "gv_matrahi",
+   "etiket": "GV matrahı"
+  },
+  {
+   "ad": "kumulatif",
+   "formul": "kumulatif",
+   "etiket": "Önceki kümülatif matrah"
+  },
+  {
+   "ad": "hesaplananGv",
+   "formul": "hesaplanan_gv",
+   "etiket": "Hesaplanan GV"
+  },
+  {
+   "ad": "gvIstisna",
+   "formul": "gv_istisna",
+   "etiket": "Asgari ücret GV istisnası"
+  },
+  {
+   "ad": "gv",
+   "formul": "gelir_vergisi",
+   "etiket": "Gelir vergisi"
+  },
+  {
+   "ad": "hesaplananDv",
+   "formul": "hesaplanan_dv",
+   "etiket": "Hesaplanan damga vergisi"
+  },
+  {
+   "ad": "dvIstisna",
+   "formul": "dv_istisna",
+   "etiket": "Asgari ücret DV istisnası"
+  },
+  {
+   "ad": "dv",
+   "formul": "damga_vergisi",
+   "etiket": "Damga vergisi"
+  },
+  {
+   "ad": "ucretNet",
+   "formul": "ucret_net",
+   "etiket": "Ücret kalemleri net"
+  },
+  {
+   "ad": "toplamBrut",
+   "formul": "kuruş(ucret_brut + kidem_brut)",
+   "etiket": "Toplam brüt"
+  },
+  {
+   "ad": "toplamNet",
+   "formul": "kuruş(ucret_net + kidem_net)",
+   "etiket": "Toplam net"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: işveren bildirimsiz fesih (kidem içerik örneğiyle aynı kıdem)",
+   "girdi": {
+    "giris": "2018-03-15",
+    "cikis": "2026-09-20",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 1,
+    "brut_ucret": 45000,
+    "ekler": 3000,
+    "izin_gun": 12,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 1,
+    "kumulatif_matrah": 306000,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "kidemBrut": 408789.04,
+    "kidemNet": 405686.33,
+    "ihbarBrut": 89600,
+    "izinBrut": 18000,
+    "sonMaas": 30000,
+    "sgkMatrah": 48000,
+    "gv": 23012.9,
+    "dv": 793.68,
+    "ucretNet": 106593.42,
+    "toplamNet": 512279.75
+   }
+  },
+  {
+   "ad": "Örnek 1: kümülatif boş (önceki 8 ay aynı ücret = 306.000)",
+   "girdi": {
+    "giris": "2018-03-15",
+    "cikis": "2026-09-20",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 1,
+    "brut_ucret": 45000,
+    "ekler": 3000,
+    "izin_gun": 12,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "kumulatif": 306000,
+    "toplamNet": 512279.75
+   }
+  },
+  {
+   "ad": "Örnek 2: istifa, asgari ücret",
+   "girdi": {
+    "giris": "2020-01-01",
+    "cikis": "2026-04-15",
+    "neden_kidem_hakki": 0,
+    "neden_ihbar_hakki": 0,
+    "brut_ucret": 33030,
+    "ekler": 0,
+    "izin_gun": 10,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 64948.77
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "kidemBrut": 0,
+    "ihbarBrut": 0,
+    "sonMaas": 16515,
+    "izinBrut": 11010,
+    "sgkIsci": 3853.5,
+    "issizlikIsci": 275.25,
+    "gv": 0,
+    "dv": 0,
+    "toplamNet": 23396.25
+   }
+  },
+  {
+   "ad": "Örnek 3: yüksek ücret, kısmi ay, günlük SGK tavanı",
+   "girdi": {
+    "giris": "2023-07-01",
+    "cikis": "2026-07-10",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 1,
+    "brut_ucret": 250000,
+    "ekler": 0,
+    "izin_gun": 20,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 1,
+    "kumulatif_matrah": 1275000,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "ihbarHafta": 8,
+    "kidemBrut": 223209.61,
+    "sgkUstSinir": 99090,
+    "sgkMatrah": 99090,
+    "sgkIsci": 13872.6,
+    "issizlikIsci": 990.9,
+    "gvMatrah": 701803.17,
+    "gv": 223093.36,
+    "dv": 5188.8,
+    "ucretNet": 473521.01,
+    "toplamNet": 695036.46
+   }
+  },
+  {
+   "ad": "1 yıldan az hizmet: kıdem yok, ihbar 4 hafta",
+   "girdi": {
+    "giris": "2025-12-01",
+    "cikis": "2026-10-31",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 1,
+    "brut_ucret": 40000,
+    "ekler": 0,
+    "izin_gun": 0,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "kidemHak": 0,
+    "kidemBrut": 0,
+    "ihbarHafta": 4,
+    "ayGun": 30
+   }
+  },
+  {
+   "ad": "Tam 1,5 yıl: 6 hafta",
+   "girdi": {
+    "giris": "2025-01-01",
+    "cikis": "2026-06-30",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 1,
+    "brut_ucret": 40000,
+    "ekler": 0,
+    "izin_gun": 0,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "ihbarHafta": 6
+   }
+  },
+  {
+   "ad": "Elle tavan",
+   "girdi": {
+    "giris": "2020-01-01",
+    "cikis": "2024-12-31",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 0,
+    "brut_ucret": 100000,
+    "ekler": 0,
+    "izin_gun": 0,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 1,
+    "tavan_elle": 41828.42,
+    "cikis_tavani": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "kidemBrut": 209142.1
+   }
+  },
+  {
+   "ad": "Çalışılan gün elle",
+   "girdi": {
+    "giris": "2020-01-01",
+    "cikis": "2026-03-31",
+    "neden_kidem_hakki": 0,
+    "neden_ihbar_hakki": 0,
+    "brut_ucret": 30000,
+    "ekler": 0,
+    "izin_gun": 0,
+    "calisilan_var": 1,
+    "calisilan_gun": 15,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "beklenen": {
+    "ayGun": 15,
+    "sonMaas": 15000
+   }
+  },
+  {
+   "ad": "Tarih sırası",
+   "girdi": {
+    "giris": "2026-05-01",
+    "cikis": "2026-04-01",
+    "neden_kidem_hakki": 1,
+    "neden_ihbar_hakki": 1,
+    "brut_ucret": 30000,
+    "ekler": 0,
+    "izin_gun": 0,
+    "calisilan_var": 0,
+    "calisilan_gun": 0,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "hata": "Çıkış tarihi giriş tarihinden önce olamaz."
+  },
+  {
+   "ad": "Gün sınırı",
+   "girdi": {
+    "giris": "2020-01-01",
+    "cikis": "2026-03-31",
+    "neden_kidem_hakki": 0,
+    "neden_ihbar_hakki": 0,
+    "brut_ucret": 30000,
+    "ekler": 0,
+    "izin_gun": 0,
+    "calisilan_var": 1,
+    "calisilan_gun": 31,
+    "son_ek": 0,
+    "kum_var": 0,
+    "kumulatif_matrah": 0,
+    "tavan_elle_var": 0,
+    "tavan_elle": 0,
+    "cikis_tavani": 73729.87
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ],
+    "damga_ucret_binde": 7.59,
+    "asgari_ucret_brut": 33030,
+    "sgk_tavan_katsayi": 9,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1
+   },
+   "hata": "Çıkış ayında çalışılan gün 0 ile 30 arasında tam sayı olmalıdır."
+  }
+ ]
+}

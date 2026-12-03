@@ -1,0 +1,422 @@
+{
+ "bicim": 1,
+ "aciklama": "Yurt dışından alınan ve Türkiye'de yararlanılan hizmette sorumlu sıfatıyla KDV (KDV-2; KDVK md. 9/1, tam tevkifat) ve dar mükellefe ödemede vergi kesintisi (KVK md. 30 / 2009/14593 s. BKK; gerçek kişide GVK md. 94 / 2009/14592 s. BKK). Tutar TL'ye çevrilir (kuruş(tutar × kur)); net ödemede (stopajı Türk taraf üstlenir) brüt = kuruş(net / (1 − stopaj oranı)), stopaj = brüt − net; brüt ödemede stopaj = kuruş(brüt × oran). KDV-2 matrahı stopaj dahil brüt bedeldir (KDVK md. 24/b): KDV-2 = kuruş(brüt × KDV oranı); hizmetten Türkiye'de yararlanılmıyorsa 0. Stopaj oranı boş bırakılırsa ödeme türünün Yıllık Parametreler'deki oranı (kdv2_stopaj_*); çifte vergilendirmeyi önleme anlaşması (ÇVÖA) oranı kullanıcı girer.",
+ "girdiler": [
+  {
+   "ad": "tur",
+   "tur": "secim",
+   "secenekler": [
+    "sm_kurum",
+    "gh_kurum",
+    "reklam_kurum",
+    "kira_kurum",
+    "sm_gercek",
+    "diger",
+    "ozel"
+   ],
+   "etiket": "Ödeme türü ve karşı taraf"
+  },
+  {
+   "ad": "tutar_turu",
+   "tur": "secim",
+   "secenekler": [
+    "brut",
+    "net"
+   ],
+   "etiket": "Tutar (brüt fatura bedeli / karşı tarafın eline geçecek net)"
+  },
+  {
+   "ad": "tutar",
+   "tur": "sayi",
+   "etiket": "Tutar (döviz ya da TL)"
+  },
+  {
+   "ad": "stopaj_girilen",
+   "tur": "sayi",
+   "etiket": "Girilen stopaj oranı (%)",
+   "aciklama": "Boş bırakıldıysa −1 (ödeme türünün parametredeki oranı uygulanır)"
+  },
+  {
+   "ad": "kur",
+   "tur": "sayi",
+   "etiket": "Döviz kuru (TL ödemede 1)"
+  },
+  {
+   "ad": "kdv_orani",
+   "tur": "sayi",
+   "etiket": "KDV oranı (%)"
+  },
+  {
+   "ad": "faydalanma",
+   "tur": "secim",
+   "secenekler": [
+    "evet",
+    "hayir"
+   ],
+   "etiket": "Hizmetten Türkiye'de yararlanılıyor"
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "tutar > 0 ve tutar <= 1000000000000",
+   "mesaj": "Tutarı girin; 0'dan büyük olmalı.",
+   "alan": "tutar"
+  },
+  {
+   "kosul": "kur > 0 ve kur <= 1000000",
+   "mesaj": "Kuru girin; 0'dan büyük olmalı (TL ödemede boş bırakın).",
+   "alan": "kur"
+  },
+  {
+   "kosul": "değil (tur = \"ozel\" ve stopaj_girilen = -1)",
+   "mesaj": "Stopaj oranını girin (anlaşma veya özel oran).",
+   "alan": "stopaj"
+  },
+  {
+   "kosul": "stopaj_girilen = -1 veya (stopaj_girilen >= 0 ve stopaj_girilen < 100)",
+   "mesaj": "Stopaj oranı %0 ile %99,99 arasında olmalı.",
+   "alan": "stopaj"
+  },
+  {
+   "kosul": "kdv_orani >= 0 ve kdv_orani <= 100",
+   "mesaj": "KDV oranını listeden seçin.",
+   "alan": "kdv"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "tablo_orani",
+   "formul": "eğer(tur = \"sm_kurum\"; param.kdv2_stopaj_serbest_meslek_kurum; eğer(tur = \"gh_kurum\"; param.kdv2_stopaj_gayrimaddi_kurum; eğer(tur = \"reklam_kurum\"; param.kdv2_stopaj_reklam_kurum; eğer(tur = \"kira_kurum\"; param.kdv2_stopaj_kira_kurum; eğer(tur = \"sm_gercek\"; param.kdv2_stopaj_serbest_meslek_gercek; 0)))))",
+   "aciklama": "Ödeme türünün iç mevzuat stopaj oranı (diğer hizmet ve özel oranda 0)"
+  },
+  {
+   "ad": "stopaj_orani",
+   "formul": "eğer(stopaj_girilen >= 0; stopaj_girilen; tablo_orani)",
+   "aciklama": "Uygulanan oran: girildiyse o (ÇVÖA), yoksa iç mevzuat oranı"
+  },
+  {
+   "ad": "tutar_tl",
+   "formul": "kuruş(tutar * kur)",
+   "aciklama": "Girilen tutarın TL karşılığı"
+  },
+  {
+   "ad": "brut",
+   "formul": "eğer(tutar_turu = \"net\"; kuruş(tutar_tl / (1 - stopaj_orani / 100)); tutar_tl)",
+   "aciklama": "Stopaj dahil brüt bedel (net ödemede brüte çevrilir)"
+  },
+  {
+   "ad": "stopaj",
+   "formul": "eğer(tutar_turu = \"net\"; kuruş(brut - tutar_tl); kuruş(brut * stopaj_orani / 100))",
+   "aciklama": "Kesilip beyan edilecek vergi (net ödemede brüt − net)"
+  },
+  {
+   "ad": "karsi_tarafa",
+   "formul": "kuruş(brut - stopaj)",
+   "aciklama": "Yabancı tarafa ödenen"
+  },
+  {
+   "ad": "kdv2",
+   "formul": "eğer(faydalanma = \"evet\"; kuruş(brut * kdv_orani / 100); 0)",
+   "aciklama": "Sorumlu sıfatıyla KDV (matrah stopaj dahil brüt)"
+  },
+  {
+   "ad": "toplam_odeme",
+   "formul": "kuruş(karsi_tarafa + stopaj + kdv2)",
+   "aciklama": "Toplam nakit çıkışı"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "tablo_orani",
+   "etiket": "İç mevzuat stopaj oranı (%)"
+  },
+  {
+   "ad": "stopaj_orani",
+   "etiket": "Uygulanan stopaj oranı (%)"
+  },
+  {
+   "ad": "tutar_tl",
+   "etiket": "Tutar (TL)"
+  },
+  {
+   "ad": "brut",
+   "etiket": "Brüt bedel (KDV-2 matrahı)"
+  },
+  {
+   "ad": "stopaj",
+   "etiket": "Stopaj (vergi kesintisi)"
+  },
+  {
+   "ad": "karsi_tarafa",
+   "etiket": "Karşı tarafa ödenen"
+  },
+  {
+   "ad": "kdv2",
+   "etiket": "KDV-2 (indirilecek KDV)"
+  },
+  {
+   "ad": "toplam_odeme",
+   "etiket": "Toplam nakit çıkışı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Örnek 1: lisans, brüt 10.000 USD, kur 42,50",
+   "girdi": {
+    "tur": "gh_kurum",
+    "tutar_turu": "brut",
+    "tutar": 10000,
+    "stopaj_girilen": -1,
+    "kur": 42.5,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "stopaj_orani": 20,
+    "brut": 425000,
+    "stopaj": 85000,
+    "karsi_tarafa": 340000,
+    "kdv2": 85000,
+    "toplam_odeme": 510000
+   }
+  },
+  {
+   "ad": "Örnek 2: lisans, net 340.000 TL",
+   "girdi": {
+    "tur": "gh_kurum",
+    "tutar_turu": "net",
+    "tutar": 340000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "brut": 425000,
+    "stopaj": 85000,
+    "kdv2": 85000
+   }
+  },
+  {
+   "ad": "Örnek 3: internet reklam, net 50.000 TL",
+   "girdi": {
+    "tur": "reklam_kurum",
+    "tutar_turu": "net",
+    "tutar": 50000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "stopaj_orani": 15,
+    "brut": 58823.53,
+    "stopaj": 8823.53,
+    "karsi_tarafa": 50000,
+    "kdv2": 11764.71
+   }
+  },
+  {
+   "ad": "Örnek 4: internet reklam, brüt 50.000 TL",
+   "girdi": {
+    "tur": "reklam_kurum",
+    "tutar_turu": "brut",
+    "tutar": 50000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "stopaj": 7500,
+    "karsi_tarafa": 42500,
+    "kdv2": 10000
+   }
+  },
+  {
+   "ad": "Örnek 5: danışmanlık, gerçek kişi, brüt 100.000",
+   "girdi": {
+    "tur": "sm_gercek",
+    "tutar_turu": "brut",
+    "tutar": 100000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "stopaj": 20000,
+    "kdv2": 20000
+   }
+  },
+  {
+   "ad": "Örnek 6: ÇVÖA %10, brüt 425.000",
+   "girdi": {
+    "tur": "gh_kurum",
+    "tutar_turu": "brut",
+    "tutar": 425000,
+    "stopaj_girilen": 10,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "tablo_orani": 20,
+    "stopaj_orani": 10,
+    "stopaj": 42500,
+    "kdv2": 85000
+   }
+  },
+  {
+   "ad": "Örnek 7: Türkiye'de yararlanılmıyor",
+   "girdi": {
+    "tur": "gh_kurum",
+    "tutar_turu": "brut",
+    "tutar": 1000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "hayir"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "kdv2": 0,
+    "stopaj": 200,
+    "toplam_odeme": 1000
+   }
+  },
+  {
+   "ad": "Diğer hizmet: stopaj yok",
+   "girdi": {
+    "tur": "diger",
+    "tutar_turu": "brut",
+    "tutar": 1000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "beklenen": {
+    "stopaj_orani": 0,
+    "stopaj": 0,
+    "kdv2": 200,
+    "toplam_odeme": 1200
+   }
+  },
+  {
+   "ad": "Hata: özel oran boş",
+   "girdi": {
+    "tur": "ozel",
+    "tutar_turu": "brut",
+    "tutar": 1000,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "hata": "Stopaj oranını girin (anlaşma veya özel oran)."
+  },
+  {
+   "ad": "Hata: oran 100",
+   "girdi": {
+    "tur": "gh_kurum",
+    "tutar_turu": "brut",
+    "tutar": 1000,
+    "stopaj_girilen": 100,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "hata": "Stopaj oranı %0 ile %99,99 arasında olmalı."
+  },
+  {
+   "ad": "Hata: tutar yok",
+   "girdi": {
+    "tur": "gh_kurum",
+    "tutar_turu": "brut",
+    "tutar": -1,
+    "stopaj_girilen": -1,
+    "kur": 1,
+    "kdv_orani": 20,
+    "faydalanma": "evet"
+   },
+   "param": {
+    "kdv2_stopaj_serbest_meslek_kurum": 20,
+    "kdv2_stopaj_gayrimaddi_kurum": 20,
+    "kdv2_stopaj_reklam_kurum": 15,
+    "kdv2_stopaj_kira_kurum": 20,
+    "kdv2_stopaj_serbest_meslek_gercek": 20
+   },
+   "hata": "Tutarı girin; 0'dan büyük olmalı."
+  }
+ ]
+}

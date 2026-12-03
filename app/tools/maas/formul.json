@@ -1,0 +1,2089 @@
+{
+ "bicim": 1,
+ "aciklama": "Brütten nete maaş: Ocak–Aralık 12 aylık kümülatif bordro (Bordro::yil ile aynı adımlar); her ay bordro işleviyle, GV yıl başından biriken matraha ücret tarifesiyle (param.gv_tarife_ucret), asgari ücret GV/DV istisnası takvim ayına göre. Yıl içi zam: zam ayından (Şubat–Aralık) itibaren zamlı brüt. Oranlar ve tavan koddan girdi; teşviksizde puan 0. Tutar biçimi ve teşvik puanı denetimi kodda. Kuruş yuvarlaması kuruş(x). Maaş zammı karşılaştırması (karsilastir = 1): yeni brüt oran, tutar ya da zamlı brütle (kuruşa, bir kez); zam ayından (Ocak dahil) itibaren zamlı bordro (aylar) ve zamsız bordro (zamsiz_aylar); zam ayındaki net fark, net zam oranı, maliyet farkı ve yıllık farklar çıktıdır.",
+ "girdiler": [
+  {
+   "ad": "aylik_brut",
+   "tur": "sayi",
+   "etiket": "Aylık brüt ücret (TL)"
+  },
+  {
+   "ad": "zam_ay",
+   "tur": "sayi",
+   "etiket": "Zam ayı (0 = zam yok, 2–12)"
+  },
+  {
+   "ad": "zamli_brut",
+   "tur": "sayi",
+   "etiket": "Zamlı brüt ücret (TL)"
+  },
+  {
+   "ad": "zam_girildi",
+   "tur": "sayi",
+   "etiket": "Zamlı brüt girildi mi (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu verir: zamlı brüt alanı doluysa 1."
+  },
+  {
+   "ad": "puan",
+   "tur": "sayi",
+   "etiket": "İşveren SGK teşvik puanı"
+  },
+  {
+   "ad": "asgari",
+   "tur": "sayi",
+   "etiket": "Brüt asgari ücret (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isci_orani",
+   "tur": "sayi",
+   "etiket": "SGK işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isci_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isveren_orani",
+   "tur": "sayi",
+   "etiket": "SGK işveren oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isveren_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işveren oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_tavani",
+   "tur": "sayi",
+   "etiket": "SGK prime esas kazanç üst sınırı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "damga_binde",
+   "tur": "sayi",
+   "etiket": "Ücret damga vergisi (binde)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "karsilastir",
+   "tur": "sayi",
+   "etiket": "Maaş zammı karşılaştırması (1/0)",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu verir: 'Zamsız ve zamlı maaşı karşılaştır' seçiliyse 1. Bu durumda zam_ay 1–12 (Ocak dahil) ve zamlı brüt zam_tipi'ne göre bulunur; zam_girildi 0 verilir."
+  },
+  {
+   "ad": "zam_tipi",
+   "tur": "secim",
+   "etiket": "Zam türü",
+   "secenekler": [
+    "oran",
+    "tutar",
+    "brut"
+   ]
+  },
+  {
+   "ad": "zam_orani",
+   "tur": "sayi",
+   "etiket": "Zam oranı (%)"
+  },
+  {
+   "ad": "zam_tutari",
+   "tur": "sayi",
+   "etiket": "Zam tutarı (TL, brüte eklenir)"
+  }
+ ],
+ "islevler": [
+  {
+   "ad": "bordro",
+   "parametreler": [
+    "brut",
+    "ay",
+    "kum",
+    "puan"
+   ],
+   "aciklama": "Tek ayın bordrosu (App\\Tools\\Maas\\Bordro::ay ile aynı adımlar): brut = brüt ücret, ay = takvim ayı (1–12), kum = bu aydan önceki kümülatif GV matrahı, puan = işveren SGK teşvik puanı. Sonuç kayıttır: b.net, b.gv …",
+   "adimlar": [
+    {
+     "ad": "sgkMatrah",
+     "formul": "min(brut; sgk_tavani)",
+     "aciklama": "SGK matrahı: brüt, SGK tavanıyla sınırlı (taban uygulanmaz; kısmi ay)"
+    },
+    {
+     "ad": "sgk",
+     "formul": "kuruş(sgkMatrah * sgk_isci_orani / 100)",
+     "aciklama": "SGK işçi payı"
+    },
+    {
+     "ad": "issizlik",
+     "formul": "kuruş(sgkMatrah * issizlik_isci_orani / 100)",
+     "aciklama": "İşsizlik sigortası işçi payı"
+    },
+    {
+     "ad": "gvMatrah",
+     "formul": "kuruş(brut - sgk - issizlik)",
+     "aciklama": "Gelir vergisi matrahı"
+    },
+    {
+     "ad": "hesGv",
+     "formul": "kuruş(dilim(kum + gvMatrah; param.gv_tarife_ucret) - dilim(kum; param.gv_tarife_ucret))",
+     "aciklama": "Hesaplanan gelir vergisi: kümülatif matraha ücret tarifesi (GVK 103)"
+    },
+    {
+     "ad": "asgariMatrah",
+     "formul": "asgari - kuruş(asgari * sgk_isci_orani / 100) - kuruş(asgari * issizlik_isci_orani / 100)",
+     "aciklama": "Asgari ücretin aylık GV matrahı"
+    },
+    {
+     "ad": "istisnaGv",
+     "formul": "kuruş(dilim(asgariMatrah * (ay - 1) + asgariMatrah; param.gv_tarife_ucret) - dilim(asgariMatrah * (ay - 1); param.gv_tarife_ucret))",
+     "aciklama": "Asgari ücret GV istisnası (GVK 23/18): asgari ücretin bu takvim ayındaki vergisi"
+    },
+    {
+     "ad": "istisnaDv",
+     "formul": "kuruş(asgari * damga_binde / 1000)",
+     "aciklama": "Asgari ücret damga vergisi istisnası"
+    },
+    {
+     "ad": "gvIstisna",
+     "formul": "min(hesGv; istisnaGv)",
+     "aciklama": "Uygulanan GV istisnası (hesaplanan vergiyi aşamaz)"
+    },
+    {
+     "ad": "gv",
+     "formul": "kuruş(hesGv - gvIstisna)",
+     "aciklama": "Ödenecek gelir vergisi"
+    },
+    {
+     "ad": "hesDv",
+     "formul": "kuruş(brut * damga_binde / 1000)",
+     "aciklama": "Hesaplanan damga vergisi (DVK (1) sayılı tablo IV-1)"
+    },
+    {
+     "ad": "dvIstisna",
+     "formul": "min(hesDv; istisnaDv)",
+     "aciklama": "Uygulanan damga istisnası (damga tutarını aşamaz)"
+    },
+    {
+     "ad": "damga",
+     "formul": "kuruş(hesDv - dvIstisna)",
+     "aciklama": "Ödenecek damga vergisi"
+    },
+    {
+     "ad": "net",
+     "formul": "kuruş(brut - sgk - issizlik - gv - damga)",
+     "aciklama": "Net ücret"
+    },
+    {
+     "ad": "sgkIsveren",
+     "formul": "kuruş(sgkMatrah * max(0; sgk_isveren_orani - puan) / 100)",
+     "aciklama": "İşveren SGK payı (teşvik puanı düşülmüş; 5510 md. 81/ı)"
+    },
+    {
+     "ad": "issizlikIsveren",
+     "formul": "kuruş(sgkMatrah * issizlik_isveren_orani / 100)",
+     "aciklama": "İşveren işsizlik payı"
+    },
+    {
+     "ad": "kumulatif",
+     "formul": "kuruş(kum + gvMatrah)",
+     "aciklama": "Bu ay sonundaki kümülatif GV matrahı"
+    },
+    {
+     "ad": "maliyet",
+     "formul": "kuruş(brut + sgkIsveren + issizlikIsveren)",
+     "aciklama": "Toplam işveren maliyeti"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "aylik_brut > 0",
+   "mesaj": "Brüt ücreti girin (0'dan büyük olmalı).",
+   "alan": "brut"
+  },
+  {
+   "kosul": "aylik_brut <= 100000000",
+   "mesaj": "Brüt ücret en fazla 100.000.000 TL olabilir.",
+   "alan": "brut"
+  },
+  {
+   "kosul": "zam_girildi <> 1 veya zam_ay < 2 veya zamli_brut > 0",
+   "mesaj": "Brüt ücreti girin (0'dan büyük olmalı).",
+   "alan": "zam_brut"
+  },
+  {
+   "kosul": "zam_girildi <> 1 veya zam_ay < 2 veya zamli_brut <= 100000000",
+   "mesaj": "Brüt ücret en fazla 100.000.000 TL olabilir.",
+   "alan": "zam_brut"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya (zam_ay >= 1 ve zam_ay <= 12)",
+   "mesaj": "Zam ayını seçin (Ocak–Aralık).",
+   "alan": "zk_ay"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya zam_tipi = \"oran\" veya zam_tipi = \"tutar\" veya zam_tipi = \"brut\"",
+   "mesaj": "Zam türünü seçin (oran, tutar ya da zamlı brüt).",
+   "alan": "zk_tip"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya zam_tipi <> \"oran\" veya zam_orani > 0",
+   "mesaj": "Zam oranını 0'dan büyük girin.",
+   "alan": "zk_deger"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya zam_tipi <> \"oran\" veya zam_orani <= 1000",
+   "mesaj": "Zam oranı en fazla %1.000 olabilir.",
+   "alan": "zk_deger"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya zam_tipi <> \"tutar\" veya zam_tutari > 0",
+   "mesaj": "Zam tutarını 0'dan büyük girin.",
+   "alan": "zk_deger"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya zam_tipi <> \"brut\" veya zamli_brut > aylik_brut",
+   "mesaj": "Zamlı brüt mevcut brütten büyük olmalıdır.",
+   "alan": "zk_deger"
+  },
+  {
+   "kosul": "karsilastir <> 1 veya yeni_brut <= 100000000",
+   "mesaj": "Zamlı brüt ücret en fazla 100.000.000 TL olabilir.",
+   "alan": "zk_deger",
+   "sonra": "yeni_brut"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "zam_var",
+   "formul": "(zam_girildi = 1 ve zam_ay >= 2) veya karsilastir = 1",
+   "aciklama": "Yıl içi zam uygulanır mı (Şubat ya da sonrası; karşılaştırmada Ocak dahil her ay)"
+  },
+  {
+   "ad": "yeni_brut",
+   "formul": "eğer(karsilastir = 1; eğer(zam_tipi = \"oran\"; kuruş(aylik_brut * (1 + zam_orani / 100)); eğer(zam_tipi = \"tutar\"; kuruş(aylik_brut + zam_tutari); zamli_brut)); zamli_brut)",
+   "aciklama": "Zamlı brüt: karşılaştırmada brüt × (1 + oran / 100) ya da brüt + tutar (kuruşa) ya da girilen zamlı brüt; yıl içi zamda girilen zamlı brüt"
+  },
+  {
+   "ad": "ay_sayisi",
+   "formul": "12",
+   "aciklama": "Bordro dönemi: Ocak–Aralık"
+  },
+  {
+   "ad": "aylar",
+   "aciklama": "12 aylık kümülatif bordro (her satır bir ay)",
+   "plan": {
+    "satir": "ay_sayisi",
+    "adimlar": [
+     {
+      "ad": "ay",
+      "formul": "satır()",
+      "aciklama": "Takvim ayı (Ocak = 1)"
+     },
+     {
+      "ad": "brut",
+      "formul": "eğer(zam_var ve ay >= zam_ay; yeni_brut; aylik_brut)",
+      "aciklama": "Bu ayın brüt ücreti (zam ayından itibaren zamlı brüt)"
+     },
+     {
+      "ad": "b",
+      "formul": "bordro(brut; ay; önceki(kumulatif; 0); puan)",
+      "aciklama": "Ayın bordrosu; önceki ayın kümülatif matrahıyla (Ocak: 0)"
+     },
+     {
+      "ad": "sgkMatrah",
+      "formul": "b.sgkMatrah"
+     },
+     {
+      "ad": "sgk",
+      "formul": "b.sgk"
+     },
+     {
+      "ad": "issizlik",
+      "formul": "b.issizlik"
+     },
+     {
+      "ad": "gvMatrah",
+      "formul": "b.gvMatrah"
+     },
+     {
+      "ad": "kumulatif",
+      "formul": "b.kumulatif"
+     },
+     {
+      "ad": "hesGv",
+      "formul": "b.hesGv"
+     },
+     {
+      "ad": "gvIstisna",
+      "formul": "b.gvIstisna"
+     },
+     {
+      "ad": "gv",
+      "formul": "b.gv"
+     },
+     {
+      "ad": "hesDv",
+      "formul": "b.hesDv"
+     },
+     {
+      "ad": "dvIstisna",
+      "formul": "b.dvIstisna"
+     },
+     {
+      "ad": "damga",
+      "formul": "b.damga"
+     },
+     {
+      "ad": "net",
+      "formul": "b.net"
+     },
+     {
+      "ad": "sgkIsveren",
+      "formul": "b.sgkIsveren"
+     },
+     {
+      "ad": "issizlikIsveren",
+      "formul": "b.issizlikIsveren"
+     },
+     {
+      "ad": "maliyet",
+      "formul": "b.maliyet"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "zamsiz_aylar",
+   "aciklama": "Karşılaştırma: aynı yılın zamsız bordrosu ve her ayın net farkı (karşılaştırma yoksa satır yok)",
+   "plan": {
+    "satir": "eğer(karsilastir = 1; ay_sayisi; 0)",
+    "adimlar": [
+     {
+      "ad": "ay",
+      "formul": "satır()",
+      "aciklama": "Takvim ayı (Ocak = 1)"
+     },
+     {
+      "ad": "b",
+      "formul": "bordro(aylik_brut; ay; önceki(kumulatif; 0); puan)",
+      "aciklama": "Zamsız ayın bordrosu"
+     },
+     {
+      "ad": "kumulatif",
+      "formul": "b.kumulatif"
+     },
+     {
+      "ad": "net",
+      "formul": "b.net",
+      "aciklama": "Zamsız net"
+     },
+     {
+      "ad": "maliyet",
+      "formul": "b.maliyet",
+      "aciklama": "Zamsız işveren maliyeti"
+     },
+     {
+      "ad": "yeni_net",
+      "formul": "hücre(aylar; ay; \"net\")",
+      "aciklama": "Zamlı net (aylar planından)"
+     },
+     {
+      "ad": "net_fark",
+      "formul": "kuruş(yeni_net - net)",
+      "aciklama": "Ayın net farkı (zamlı − zamsız)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "eski_net_zam_ayi",
+   "formul": "eğer(karsilastir = 1; hücre(zamsiz_aylar; zam_ay; \"net\"); 0)",
+   "aciklama": "Zam ayında zamsız net"
+  },
+  {
+   "ad": "yeni_net_zam_ayi",
+   "formul": "eğer(karsilastir = 1; hücre(aylar; zam_ay; \"net\"); 0)",
+   "aciklama": "Zam ayında zamlı net"
+  },
+  {
+   "ad": "net_fark_zam_ayi",
+   "formul": "kuruş(yeni_net_zam_ayi - eski_net_zam_ayi)",
+   "aciklama": "Zam ayındaki net fark"
+  },
+  {
+   "ad": "net_zam_orani",
+   "formul": "eğer(karsilastir = 1 ve eski_net_zam_ayi > 0; kuruş((yeni_net_zam_ayi / eski_net_zam_ayi - 1) * 100); 0)",
+   "aciklama": "Net zam oranı (%, zam ayında; gösterim için kuruşa)"
+  },
+  {
+   "ad": "brut_zam_orani",
+   "formul": "eğer(karsilastir = 1; kuruş((yeni_brut / aylik_brut - 1) * 100); 0)",
+   "aciklama": "Brüt zam oranı (%)"
+  },
+  {
+   "ad": "kesinti_farki_zam_ayi",
+   "formul": "eğer(karsilastir = 1; kuruş((yeni_brut - aylik_brut) - net_fark_zam_ayi); 0)",
+   "aciklama": "Zam ayında brüt artışın SGK, işsizlik, gelir ve damga vergisine giden kısmı"
+  },
+  {
+   "ad": "maliyet_fark_zam_ayi",
+   "formul": "eğer(karsilastir = 1; kuruş(hücre(aylar; zam_ay; \"maliyet\") - hücre(zamsiz_aylar; zam_ay; \"maliyet\")); 0)",
+   "aciklama": "Zam ayında işveren maliyeti farkı"
+  },
+  {
+   "ad": "yillik_net_fark",
+   "formul": "eğer(karsilastir = 1; kuruş(kuruş(topla(aylar; \"net\")) - kuruş(topla(zamsiz_aylar; \"net\"))); 0)",
+   "aciklama": "Yıllık toplam net farkı"
+  },
+  {
+   "ad": "yillik_maliyet_fark",
+   "formul": "eğer(karsilastir = 1; kuruş(kuruş(topla(aylar; \"maliyet\")) - kuruş(topla(zamsiz_aylar; \"maliyet\"))); 0)",
+   "aciklama": "Yıllık işveren maliyeti farkı"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "aylar",
+   "etiket": "12 aylık bordro"
+  },
+  {
+   "ad": "toplam_brut",
+   "formul": "kuruş(topla(aylar; \"brut\"))",
+   "etiket": "Yıllık toplam brut"
+  },
+  {
+   "ad": "toplam_sgk",
+   "formul": "kuruş(topla(aylar; \"sgk\"))",
+   "etiket": "Yıllık toplam sgk"
+  },
+  {
+   "ad": "toplam_issizlik",
+   "formul": "kuruş(topla(aylar; \"issizlik\"))",
+   "etiket": "Yıllık toplam issizlik"
+  },
+  {
+   "ad": "toplam_gvMatrah",
+   "formul": "kuruş(topla(aylar; \"gvMatrah\"))",
+   "etiket": "Yıllık toplam gvMatrah"
+  },
+  {
+   "ad": "toplam_hesGv",
+   "formul": "kuruş(topla(aylar; \"hesGv\"))",
+   "etiket": "Yıllık toplam hesGv"
+  },
+  {
+   "ad": "toplam_gvIstisna",
+   "formul": "kuruş(topla(aylar; \"gvIstisna\"))",
+   "etiket": "Yıllık toplam gvIstisna"
+  },
+  {
+   "ad": "toplam_gv",
+   "formul": "kuruş(topla(aylar; \"gv\"))",
+   "etiket": "Yıllık toplam gv"
+  },
+  {
+   "ad": "toplam_hesDv",
+   "formul": "kuruş(topla(aylar; \"hesDv\"))",
+   "etiket": "Yıllık toplam hesDv"
+  },
+  {
+   "ad": "toplam_dvIstisna",
+   "formul": "kuruş(topla(aylar; \"dvIstisna\"))",
+   "etiket": "Yıllık toplam dvIstisna"
+  },
+  {
+   "ad": "toplam_damga",
+   "formul": "kuruş(topla(aylar; \"damga\"))",
+   "etiket": "Yıllık toplam damga"
+  },
+  {
+   "ad": "toplam_net",
+   "formul": "kuruş(topla(aylar; \"net\"))",
+   "etiket": "Yıllık toplam net"
+  },
+  {
+   "ad": "toplam_sgkIsveren",
+   "formul": "kuruş(topla(aylar; \"sgkIsveren\"))",
+   "etiket": "Yıllık toplam sgkIsveren"
+  },
+  {
+   "ad": "toplam_issizlikIsveren",
+   "formul": "kuruş(topla(aylar; \"issizlikIsveren\"))",
+   "etiket": "Yıllık toplam issizlikIsveren"
+  },
+  {
+   "ad": "toplam_maliyet",
+   "formul": "kuruş(topla(aylar; \"maliyet\"))",
+   "etiket": "Yıllık toplam maliyet"
+  },
+  {
+   "ad": "zamsiz_aylar",
+   "etiket": "Zamsız bordro ve aylık net fark (karşılaştırma)"
+  },
+  {
+   "ad": "yeni_brut",
+   "etiket": "Zamlı brüt ücret"
+  },
+  {
+   "ad": "eski_net_zam_ayi",
+   "etiket": "Zam ayında zamsız net"
+  },
+  {
+   "ad": "yeni_net_zam_ayi",
+   "etiket": "Zam ayında zamlı net"
+  },
+  {
+   "ad": "net_fark_zam_ayi",
+   "etiket": "Zam ayındaki net fark"
+  },
+  {
+   "ad": "net_zam_orani",
+   "etiket": "Net zam oranı (%)"
+  },
+  {
+   "ad": "brut_zam_orani",
+   "etiket": "Brüt zam oranı (%)"
+  },
+  {
+   "ad": "kesinti_farki_zam_ayi",
+   "etiket": "Zam ayında kesinti farkı"
+  },
+  {
+   "ad": "maliyet_fark_zam_ayi",
+   "etiket": "Zam ayında işveren maliyeti farkı"
+  },
+  {
+   "ad": "yillik_net_fark",
+   "etiket": "Yıllık net fark"
+  },
+  {
+   "ad": "yillik_maliyet_fark",
+   "etiket": "Yıllık işveren maliyeti farkı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Asgari ücret 33.030: her ay net 28.075,50; Ocak kesintileri; istisna Haziran/Temmuz/Ağustos; yıllık",
+   "girdi": {
+    "aylik_brut": 33030,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "net": 28075.5,
+      "sgk": 4624.2,
+      "issizlik": 330.3,
+      "gvMatrah": 28075.5,
+      "hesGv": 4211.33,
+      "gvIstisna": 4211.33,
+      "gv": 0,
+      "hesDv": 250.7,
+      "damga": 0,
+      "sgkIsveren": 5532.53,
+      "issizlikIsveren": 660.6,
+      "maliyet": 39223.13
+     },
+     {
+      "ay": 2,
+      "net": 28075.5
+     },
+     {
+      "ay": 3,
+      "net": 28075.5
+     },
+     {
+      "ay": 4,
+      "net": 28075.5
+     },
+     {
+      "ay": 5,
+      "net": 28075.5
+     },
+     {
+      "ay": 6,
+      "net": 28075.5,
+      "gvIstisna": 4211.33
+     },
+     {
+      "ay": 7,
+      "net": 28075.5,
+      "gvIstisna": 4537.75
+     },
+     {
+      "ay": 8,
+      "net": 28075.5,
+      "gvIstisna": 5615.1
+     },
+     {
+      "ay": 9,
+      "net": 28075.5
+     },
+     {
+      "ay": 10,
+      "net": 28075.5
+     },
+     {
+      "ay": 11,
+      "net": 28075.5
+     },
+     {
+      "ay": 12,
+      "net": 28075.5
+     }
+    ],
+    "toplam_net": 336906,
+    "toplam_gvIstisna": 57881.23
+   }
+  },
+  {
+   "ad": "İçerik örneği 60.000 brüt (5 puan): Ocak, Nisan, Ağustos, Eylül",
+   "girdi": {
+    "aylik_brut": 60000,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "sgk": 8400,
+      "issizlik": 600,
+      "gvMatrah": 51000,
+      "hesGv": 7650,
+      "gv": 3438.67,
+      "damga": 204.7,
+      "net": 47356.63,
+      "maliyet": 71250
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4,
+      "net": 46656.63
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8,
+      "hesGv": 10760
+     },
+     {
+      "ay": 9,
+      "net": 42640.4
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "60.000 brüt, 2 puan: Ocak maliyeti",
+   "girdi": {
+    "aylik_brut": 60000,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 2,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "maliyet": 73050
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "60.000 brüt, teşviksiz: Ocak maliyeti",
+   "girdi": {
+    "aylik_brut": 60000,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "maliyet": 74250
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "SGK tavanı üstü 400.000 brüt: prim tavandan",
+   "girdi": {
+    "aylik_brut": 400000,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "sgkMatrah": 297270,
+      "sgk": 41617.8,
+      "issizlik": 2972.7,
+      "gvMatrah": 355409.5
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Asgari ücret altı 10.000 (kısmi ay): istisna vergiyi aşmaz",
+   "girdi": {
+    "aylik_brut": 10000,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "sgkMatrah": 10000,
+      "gvIstisna": 1275,
+      "gv": 0,
+      "dvIstisna": 75.9,
+      "damga": 0,
+      "net": 8500
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Temmuz zammı 50.000: kümülatif sürer",
+   "girdi": {
+    "aylik_brut": 33030,
+    "zam_ay": 7,
+    "zamli_brut": 50000,
+    "zam_girildi": 1,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6,
+      "brut": 33030
+     },
+     {
+      "ay": 7,
+      "brut": 50000,
+      "kumulatif": 210953.0
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Zam ayı 1 yok sayılır",
+   "girdi": {
+    "aylik_brut": 33030,
+    "zam_ay": 1,
+    "zamli_brut": 50000,
+    "zam_girildi": 1,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "toplam_brut": 396360
+   }
+  },
+  {
+   "ad": "Hata: sıfır brüt",
+   "girdi": {
+    "aylik_brut": 0,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "hata": "Brüt ücreti girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: brüt üst sınırı",
+   "girdi": {
+    "aylik_brut": 100000000.01,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "hata": "Brüt ücret en fazla 100.000.000 TL olabilir."
+  },
+  {
+   "ad": "Hata: zamlı brüt sıfır",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 3,
+    "zamli_brut": 0,
+    "zam_girildi": 1,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "hata": "Brüt ücreti girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: zamlı brüt üst sınırı",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 12,
+    "zamli_brut": 200000000,
+    "zam_girildi": 1,
+    "puan": 5,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "hata": "Brüt ücret en fazla 100.000.000 TL olabilir."
+  },
+  {
+   "ad": "Zam kipi: 50.000 brüt, %10, Ocak",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 10,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "yeni_brut": 55000,
+    "eski_net_zam_ayi": 40207.53,
+    "yeni_net_zam_ayi": 43782.08,
+    "net_fark_zam_ayi": 3574.55,
+    "net_zam_orani": 8.89,
+    "brut_zam_orani": 10,
+    "maliyet_fark_zam_ayi": 6187.5,
+    "yillik_net_fark": 36774.6,
+    "toplam_net": 502910.23
+   }
+  },
+  {
+   "ad": "Zam kipi: 50.000 brüt, %10, Temmuz",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 7,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 10,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "eski_net_zam_ayi": 38408.95,
+    "yeni_net_zam_ayi": 41771,
+    "net_fark_zam_ayi": 3362.05,
+    "net_zam_orani": 8.75
+   }
+  },
+  {
+   "ad": "Zam kipi: asgari ücret 33.030, %20, Ocak",
+   "girdi": {
+    "aylik_brut": 33030,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 20,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "yeni_brut": 39636,
+    "eski_net_zam_ayi": 28075.5,
+    "yeni_net_zam_ayi": 32798.2,
+    "net_fark_zam_ayi": 4722.7,
+    "net_zam_orani": 16.82
+   }
+  },
+  {
+   "ad": "Zam kipi: 100.000 brüt, %25, Ocak",
+   "girdi": {
+    "aylik_brut": 100000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 25,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "yeni_brut": 125000,
+    "net_fark_zam_ayi": 17872.75,
+    "net_zam_orani": 23.53,
+    "yillik_net_fark": 183873,
+    "maliyet_fark_zam_ayi": 30937.5,
+    "zamsiz_aylar": [
+     {
+      "ay": 1,
+      "net_fark": 17872.75
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12,
+      "net_fark": 15322.75
+     }
+    ]
+   }
+  },
+  {
+   "ad": "Zam kipi: tutar 5.000 TL = %10",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "tutar",
+    "zam_orani": 0,
+    "zam_tutari": 5000
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "yeni_brut": 55000,
+    "net_fark_zam_ayi": 3574.55
+   }
+  },
+  {
+   "ad": "Zam kipi: zamlı brüt 55.000",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 55000,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "yeni_brut": 55000,
+    "net_fark_zam_ayi": 3574.55
+   }
+  },
+  {
+   "ad": "Zam kipi hata: zamlı brüt mevcuttan küçük",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 45000,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "brut",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zamlı brüt mevcut brütten büyük olmalıdır."
+  },
+  {
+   "ad": "Zam kipi hata: oran 0",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zam oranını 0'dan büyük girin."
+  },
+  {
+   "ad": "Zam kipi hata: oran 1000,01",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 1000.01,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zam oranı en fazla %1.000 olabilir."
+  },
+  {
+   "ad": "Zam kipi hata: tutar 0",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "tutar",
+    "zam_orani": 0,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zam tutarını 0'dan büyük girin."
+  },
+  {
+   "ad": "Zam kipi hata: zam ayı 0",
+   "girdi": {
+    "aylik_brut": 50000,
+    "zam_ay": 0,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 10,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zam ayını seçin (Ocak–Aralık)."
+  },
+  {
+   "ad": "Zam kipi hata: yeni brüt üst sınırı",
+   "girdi": {
+    "aylik_brut": 99000000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "oran",
+    "zam_orani": 10,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zamlı brüt ücret en fazla 100.000.000 TL olabilir."
+  },
+  {
+   "ad": "Zam kipi hata: geçersiz zam türü",
+   "girdi": {
+    "aylik_brut": 99000000,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 1,
+    "zam_tipi": "yuzde",
+    "zam_orani": 10,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "hata": "Zam türünü seçin (oran, tutar ya da zamlı brüt)."
+  },
+  {
+   "ad": "Karşılaştırma kapalı: zam alanları yok sayılır",
+   "girdi": {
+    "aylik_brut": 33030,
+    "zam_ay": 1,
+    "zamli_brut": 0,
+    "zam_girildi": 0,
+    "puan": 0,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_isveren_orani": 21.75,
+    "issizlik_isveren_orani": 2,
+    "sgk_tavani": 297270,
+    "damga_binde": 7.59,
+    "karsilastir": 0,
+    "zam_tipi": "oran",
+    "zam_orani": 10,
+    "zam_tutari": 0
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "toplam_brut": 396360,
+    "yeni_brut": 0,
+    "net_fark_zam_ayi": 0,
+    "zamsiz_aylar": []
+   }
+  }
+ ]
+}

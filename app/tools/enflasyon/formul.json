@@ -1,0 +1,439 @@
+{
+  "bicim": 1,
+  "aciklama": "Enflasyon hesabı (TCMB Enflasyon Hesaplayıcı yöntemi): aynı serinin iki aylık endeks düzeyi oranlanır, katsayı k = E(bitiş) / E(başlangıç); aylık yüzde değişimler zincirlenmez. Güncel tutar = tutar × k (kuruşa), dönem enflasyonu = (k − 1) × 100, alım gücü kaybı = (1 − 1/k) × 100, yıllık ortalama = (k^(12/ay) − 1) × 100 (ay ≥ 12), reel değişim (Fisher) = ((1 + oran/100) / k − 1) × 100. Endeks değerlerini aracın kodu seçilen tablodan (TÜFE 2025=100: enflasyon_tufe_tablosu; Yİ-ÜFE 2003=100: yiufe_tablosu) okuyup verir; ay tabloda yoksa 0. Boş ya da sayı olmayan tutar −1 olarak verilir.",
+  "girdiler": [
+    {
+      "ad": "tutar",
+      "tur": "sayi",
+      "etiket": "Tutar (TL)"
+    },
+    {
+      "ad": "bas_yil",
+      "tur": "sayi",
+      "etiket": "Başlangıç yılı"
+    },
+    {
+      "ad": "bas_ay",
+      "tur": "sayi",
+      "etiket": "Başlangıç ayı (1–12)"
+    },
+    {
+      "ad": "bit_yil",
+      "tur": "sayi",
+      "etiket": "Bitiş yılı"
+    },
+    {
+      "ad": "bit_ay",
+      "tur": "sayi",
+      "etiket": "Bitiş ayı (1–12)"
+    },
+    {
+      "ad": "endeks_bas",
+      "tur": "sayi",
+      "etiket": "Başlangıç ayı endeksi",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → enflasyon_tufe_tablosu (TÜFE) ya da yiufe_tablosu (Yİ-ÜFE); aracın kodu seçilen ayın değerini verir, ay tabloda yoksa 0."
+    },
+    {
+      "ad": "endeks_bit",
+      "tur": "sayi",
+      "etiket": "Bitiş ayı endeksi",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler → enflasyon_tufe_tablosu (TÜFE) ya da yiufe_tablosu (Yİ-ÜFE); aracın kodu seçilen ayın değerini verir, ay tabloda yoksa 0."
+    },
+    {
+      "ad": "getiri_var",
+      "tur": "sayi",
+      "etiket": "Zam / getiri oranı girildi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Aracın kodu verir: isteğe bağlı oran alanı doluysa 1."
+    },
+    {
+      "ad": "getiri",
+      "tur": "sayi",
+      "etiket": "Zam ya da nominal getiri oranı (%)"
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "tutar > 0 ve tutar <= 10000000000000",
+      "mesaj": "Tutarı girin (0'dan büyük, ondalık için virgül: 10.000,00).",
+      "alan": "tutar"
+    },
+    {
+      "kosul": "endeks_bas > 0",
+      "mesaj": "Başlangıç ayının endeksi tabloda yok; yayımlanmış bir ay seçin.",
+      "alan": "bas_ay"
+    },
+    {
+      "kosul": "endeks_bit > 0",
+      "mesaj": "Bitiş ayının endeksi tabloda yok (henüz yayımlanmamış olabilir); yayımlanmış bir ay seçin.",
+      "alan": "bit_ay"
+    },
+    {
+      "kosul": "getiri_var = 0 veya (getiri > -100 ve getiri <= 10000)",
+      "mesaj": "Zam ya da getiri oranı -100 ile 10.000 arasında olmalıdır (%-100 hariç).",
+      "alan": "getiri"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "katsayi",
+      "formul": "endeks_bit / endeks_bas",
+      "aciklama": "Enflasyon katsayısı k = bitiş endeksi / başlangıç endeksi (yuvarlanmaz)"
+    },
+    {
+      "ad": "guncel_tutar",
+      "formul": "kuruş(tutar * katsayi)",
+      "aciklama": "Güncel tutar (kuruşa)"
+    },
+    {
+      "ad": "donem_enflasyonu",
+      "formul": "(katsayi - 1) * 100",
+      "aciklama": "İki ay arasındaki birikimli değişim (%)"
+    },
+    {
+      "ad": "alim_gucu_kaybi",
+      "formul": "(1 - 1 / katsayi) * 100",
+      "aciklama": "Paranın satın alma gücündeki kayıp (%)"
+    },
+    {
+      "ad": "ay_sayisi",
+      "formul": "(bit_yil - bas_yil) * 12 + bit_ay - bas_ay",
+      "aciklama": "Başlangıçtan bitişe ay sayısı (ters yönde negatif)"
+    },
+    {
+      "ad": "yildaki_ay",
+      "formul": "12",
+      "aciklama": "Yıllıklandırma için bir yıldaki ay sayısı"
+    },
+    {
+      "ad": "yillik_ortalama",
+      "formul": "eğer(ay_sayisi >= yildaki_ay; (üs(katsayi; yildaki_ay / ay_sayisi) - 1) * 100; 0)",
+      "aciklama": "Yıllıklandırılmış ortalama enflasyon (%); 12 aydan kısa dönemde 0 (gösterilmez)"
+    },
+    {
+      "ad": "reel_degisim",
+      "formul": "eğer(getiri_var = 1; ((1 + getiri / 100) / katsayi - 1) * 100; 0)",
+      "aciklama": "Reel değişim (Fisher): zam ya da getiri oranının enflasyondan arındırılmış karşılığı (%)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "katsayi",
+      "etiket": "Enflasyon katsayısı"
+    },
+    {
+      "ad": "guncel",
+      "formul": "guncel_tutar",
+      "etiket": "Güncel tutar"
+    },
+    {
+      "ad": "fark",
+      "formul": "guncel_tutar - tutar",
+      "etiket": "Fark"
+    },
+    {
+      "ad": "enflasyon",
+      "formul": "donem_enflasyonu",
+      "etiket": "Dönem enflasyonu (%)"
+    },
+    {
+      "ad": "alimGucuKaybi",
+      "formul": "alim_gucu_kaybi",
+      "etiket": "Alım gücü kaybı (%)"
+    },
+    {
+      "ad": "aySayisi",
+      "formul": "ay_sayisi",
+      "etiket": "Ay sayısı"
+    },
+    {
+      "ad": "yillik",
+      "formul": "yillik_ortalama",
+      "etiket": "Yıllık ortalama (%)"
+    },
+    {
+      "ad": "reel",
+      "formul": "reel_degisim",
+      "etiket": "Reel değişim (%)"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Aralık 2025 → Ekim 2026, 100.000 TL (TÜFE %27,52)",
+      "girdi": {
+        "tutar": 100000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 12.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 110.386963,
+        "endeks_bit": 140.77,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "beklenen": {
+        "katsayi": 1.2752411713691227,
+        "guncel": 127524.12,
+        "fark": 27524.119999999995,
+        "enflasyon": 27.524117136912274,
+        "alimGucuKaybi": 21.583460254315558,
+        "aySayisi": 10.0,
+        "yillik": 0.0,
+        "reel": 0.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Ekim 2025 → Ekim 2026, 10.000 TL (TÜFE yıllık %29,77)",
+      "girdi": {
+        "tutar": 10000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 108.477581,
+        "endeks_bit": 140.77,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "beklenen": {
+        "katsayi": 1.297687491759242,
+        "guncel": 12976.87,
+        "fark": 2976.870000000001,
+        "enflasyon": 29.768749175924203,
+        "alimGucuKaybi": 22.939844427079635,
+        "aySayisi": 12.0,
+        "yillik": 29.768749175924203,
+        "reel": 0.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Reel getiri %40, Ekim 2025 → Ekim 2026",
+      "girdi": {
+        "tutar": 10000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 108.477581,
+        "endeks_bit": 140.77,
+        "getiri_var": 1.0,
+        "getiri": 40.0
+      },
+      "beklenen": {
+        "katsayi": 1.297687491759242,
+        "guncel": 12976.87,
+        "fark": 2976.870000000001,
+        "enflasyon": 29.768749175924203,
+        "alimGucuKaybi": 22.939844427079635,
+        "aySayisi": 12.0,
+        "yillik": 29.768749175924203,
+        "reel": 7.8842178020885
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Yİ-ÜFE Ekim 2025 → Ekim 2026, 1.000 TL",
+      "girdi": {
+        "tutar": 1000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 4708.2,
+        "endeks_bit": 5998.51,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "beklenen": {
+        "katsayi": 1.2740559024680347,
+        "guncel": 1274.06,
+        "fark": 274.05999999999995,
+        "enflasyon": 27.40559024680347,
+        "alimGucuKaybi": 21.51050844293001,
+        "aySayisi": 12.0,
+        "yillik": 27.40559024680347,
+        "reel": 0.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Ocak 2020 → Ekim 2026, 10.000 TL, yıllık ortalama",
+      "girdi": {
+        "tutar": 10000.0,
+        "bas_yil": 2020.0,
+        "bas_ay": 1.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 14.025066,
+        "endeks_bit": 140.77,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "beklenen": {
+        "katsayi": 10.03702941576175,
+        "guncel": 100370.29,
+        "fark": 90370.29,
+        "enflasyon": 903.7029415761751,
+        "alimGucuKaybi": 90.03689280386446,
+        "aySayisi": 81.0,
+        "yillik": 40.72976261834222,
+        "reel": 0.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Ters yön: Ekim 2026 → Ocak 2020",
+      "girdi": {
+        "tutar": 10000.0,
+        "bas_yil": 2026.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2020.0,
+        "bit_ay": 1.0,
+        "endeks_bas": 140.77,
+        "endeks_bit": 14.025066,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "beklenen": {
+        "katsayi": 0.0996310719613554,
+        "guncel": 996.31,
+        "fark": -9003.69,
+        "enflasyon": -90.03689280386446,
+        "alimGucuKaybi": -903.7029415761751,
+        "aySayisi": -81.0,
+        "yillik": 0.0,
+        "reel": 0.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Aynı ay: k = 1",
+      "girdi": {
+        "tutar": 5000.0,
+        "bas_yil": 2026.0,
+        "bas_ay": 5.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 5.0,
+        "endeks_bas": 128.72,
+        "endeks_bit": 128.72,
+        "getiri_var": 1.0,
+        "getiri": 25.0
+      },
+      "beklenen": {
+        "katsayi": 1.0,
+        "guncel": 5000.0,
+        "fark": 0.0,
+        "enflasyon": 0.0,
+        "alimGucuKaybi": 0.0,
+        "aySayisi": 0.0,
+        "yillik": 0.0,
+        "reel": 25.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Zincirlenmiş 2003 ayı: Ocak 2003 → Aralık 2025",
+      "girdi": {
+        "tutar": 1000.0,
+        "bas_yil": 2003.0,
+        "bas_ay": 1.0,
+        "bit_yil": 2025.0,
+        "bit_ay": 12.0,
+        "endeks_bas": 2.97705,
+        "endeks_bit": 110.386963,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "beklenen": {
+        "katsayi": 37.07931106296501,
+        "guncel": 37079.31,
+        "fark": 36079.31,
+        "enflasyon": 3607.931106296501,
+        "alimGucuKaybi": 97.3030782629648,
+        "aySayisi": 275.0,
+        "yillik": 17.076895962775286,
+        "reel": 0.0
+      },
+      "tolerans": 1e-06
+    },
+    {
+      "ad": "Hata: tutar 0",
+      "girdi": {
+        "tutar": 0.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 108.477581,
+        "endeks_bit": 140.77,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "hata": "Tutarı girin (0'dan büyük, ondalık için virgül: 10.000,00)."
+    },
+    {
+      "ad": "Hata: boş tutar (−1)",
+      "girdi": {
+        "tutar": -1.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 108.477581,
+        "endeks_bit": 140.77,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "hata": "Tutarı girin (0'dan büyük, ondalık için virgül: 10.000,00)."
+    },
+    {
+      "ad": "Hata: başlangıç ayı tabloda yok",
+      "girdi": {
+        "tutar": 1000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 0.0,
+        "endeks_bit": 140.77,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "hata": "Başlangıç ayının endeksi tabloda yok; yayımlanmış bir ay seçin."
+    },
+    {
+      "ad": "Hata: Kasım 2026 henüz yayımlanmadı",
+      "girdi": {
+        "tutar": 1000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 11.0,
+        "endeks_bas": 108.477581,
+        "endeks_bit": 0.0,
+        "getiri_var": 0.0,
+        "getiri": 0.0
+      },
+      "hata": "Bitiş ayının endeksi tabloda yok (henüz yayımlanmamış olabilir); yayımlanmış bir ay seçin."
+    },
+    {
+      "ad": "Hata: getiri −100",
+      "girdi": {
+        "tutar": 1000.0,
+        "bas_yil": 2025.0,
+        "bas_ay": 10.0,
+        "bit_yil": 2026.0,
+        "bit_ay": 10.0,
+        "endeks_bas": 108.477581,
+        "endeks_bit": 140.77,
+        "getiri_var": 1.0,
+        "getiri": -100.0
+      },
+      "hata": "Zam ya da getiri oranı -100 ile 10.000 arasında olmalıdır (%-100 hariç)."
+    }
+  ]
+}

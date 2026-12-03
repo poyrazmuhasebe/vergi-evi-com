@@ -1,0 +1,255 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Core;
+
+/**
+ * Beyanname takvimi üreticisi: kanuni sürelerden (App\Core\Takvim ile VUK md. 18 kaydırması) son günü verilen tarih aralığına düşen
+ * yükümlülükleri üretir. Kapsam ve metinler database/content/beyanname-takvimi-2027.php ile birebir aynıdır (dev/tests/_takvim_2026.php
+ * 2027 yılı için iki çıktının eşitliğini denetler). Kullanım: içerik dosyaları (beyanname-takvimi-YYYY*.php) ve app/cli/takvim-uret.php.
+ *
+ * Kurallar (dayanaklar 2027 dosyasının başlığında):
+ *  - 1 No.lu KDV izleyen ayın 28'i; 2 No.lu KDV 25'i; muhtasar ve prim hizmet + damga 26'sı; SGK 4/a primi izleyen ayın sonu
+ *  - Geçici vergi dönemi izleyen ikinci ayın 17'si (Şubat: önceki yılın 4. dönemi, 7566 s.K.)
+ *  - Yıllık gelir vergisi Mart sonu (1. taksit) ve Temmuz sonu (2. taksit); kurumlar vergisi Nisan sonu
+ *  - MTV Ocak ve Temmuz sonu; emlak vergisi Mayıs ve Kasım sonu
+ *  - e-Defter berat: gelir vergisi mükellefleri ayın 10'u, diğerleri 14'ü; aylık yüklemede dönemi izleyen 4. ay, Aralık dönemi yıllık
+ *    beyanname ayını izleyen ay (gelir: Nisan, diğer: Mayıs); geçici vergi dönemi bazında beyan ayını izleyen ay
+ *
+ * Ek türler (ÖTV, BSMV, KKDF, ÖİV, ŞOV, konaklama, turizm payı, DHV, GKKP, DKV, VİV, defter tasdiki): ekTurler(); dayanaklar 2027 dosyasında.
+ * Dinî bayram tarihi Takvim::BAYRAMLAR'da tanımlı olmayan bir yıl aralığa girerse üretim reddedilir (kaydırma eksik kalır).
+ */
+final class TakvimUretici
+{
+    public const TEYIT = 'GİB takvimi yayımlanınca teyit edilmelidir.';
+    public const MALI_TATIL = 'Ödeme süresi mali tatil nedeniyle GİB duyurusuyla teyit edilmelidir.'; // migration 0017 ile aynı metin
+    public const EDEFTER_DAYANAK = '1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024';
+
+    /** Aralıktaki yıllar için bayram tarihleri tanımlı mı; eksik yılların listesi. @return int[] */
+    public static function eksikBayramYillari(string $bas, string $bit): array
+    {
+        $eksik = [];
+        for ($y = (int) substr($bas, 0, 4); $y <= (int) substr($bit, 0, 4); $y++) {
+            if (!Takvim::bayramTanimli($y)) {
+                $eksik[] = $y;
+            }
+        }
+        return $eksik;
+    }
+
+    /**
+     * Son günü [$bas, $bit] (Y-m-d, iki uç dahil) aralığına düşen kayıtlar, Takvim::sirala sırasıyla.
+     * @return array<int, array{tarih:string, baslik:string, aciklama:string, tur:string, arac_slug:string, kaynak:string, sort_order:int}>
+     */
+    public static function uret(string $bas, string $bit): array
+    {
+        if (!Takvim::gecerliTarih($bas) || !Takvim::gecerliTarih($bit) || $bas > $bit) {
+            throw new \InvalidArgumentException('Geçersiz tarih aralığı: ' . $bas . ' – ' . $bit);
+        }
+        if ($eksik = self::eksikBayramYillari($bas, $bit)) {
+            throw new \RuntimeException('Dinî bayram tarihleri tanımlı değil: ' . implode(', ', $eksik)
+                . ' (App\Core\Takvim::BAYRAMLAR — Diyanet Dinî Günler takviminden ekleyin).');
+        }
+        $rows = [];
+        $add = static function (\DateTimeImmutable $asil, \DateTimeImmutable $son, string $baslik, string $aciklama, string $tur, string $arac,
+            string $kaynak, int $sira, array $notlar = []) use (&$rows, $bas, $bit): void {
+            $t = $son->format('Y-m-d');
+            if ($t < $bas || $t > $bit) {
+                return;
+            }
+            $not = Takvim::kaymaNotu($asil, $son);
+            $metin = trim($aciklama . ($not !== '' ? ' ' . $not : '') . ($notlar ? ' ' . implode(' ', $notlar) : ''));
+            $rows[] = ['tarih' => $t, 'baslik' => $baslik, 'aciklama' => $metin, 'tur' => $tur, 'arac_slug' => $arac, 'kaynak' => $kaynak, 'sort_order' => $sira];
+        };
+        $ayEkle = static fn (int $y, int $m, int $n): array => [intdiv($y * 12 + $m - 1 + $n, 12), ($y * 12 + $m - 1 + $n) % 12 + 1];
+        [$by, $bm] = [(int) substr($bas, 0, 4), (int) substr($bas, 5, 2)];
+        [$ey, $em] = [(int) substr($bit, 0, 4), (int) substr($bit, 5, 2)];
+
+        // Aylık yükümlülükler: son günü izleyen ayda olan dönemler (bir önceki ayın dönemi, kaydırma payıyla iki önceki)
+        for ([$y, $m] = $ayEkle($by, $bm, -2); $y * 12 + $m <= $ey * 12 + $em; [$y, $m] = $ayEkle($y, $m, 1)) {
+            [$sy, $sm] = $ayEkle($y, $m, 1);
+            $don = Takvim::donem($y, $m);
+            $ucAy = in_array($m, [3, 6, 9, 12], true);
+
+            $g = Takvim::sonGun($sy, $sm, 25);
+            $add($g['asil'], $g['son'], "2 No.lu KDV beyannamesi ({$don})", "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+                'kdv', 'kdv-tevkifat-hesaplama', 'KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25\'i); VUK md. 18', 20,
+                $m === 6 ? [self::MALI_TATIL] : []);
+
+            $g = Takvim::sonGun($sy, $sm, 26);
+            $ek = $ucAy ? ' Üç aylık muhtasar verenler (GVK md. 98/3) ' . Takvim::donem($y, $m - 2) . '–' . $don . ' kesintilerini de bu tarihte beyan eder.' : '';
+            $add($g['asil'], $g['son'], "Muhtasar ve prim hizmet beyannamesi ({$don})", 'Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi.' . $ek,
+                'muhtasar', 'maas-hesaplama', 'GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26\'sı); VUK md. 18', 30);
+            $add($g['asil'], $g['son'], "Damga vergisi beyanı ve ödemesi ({$don})", 'Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.',
+                'damga', 'damga-vergisi-hesaplama', 'Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26\'sı); VUK md. 18', 40);
+
+            $g = Takvim::sonGun($sy, $sm, 28);
+            $add($g['asil'], $g['son'], "KDV beyannamesi ve ödemesi ({$don})", '1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.',
+                'kdv', 'kdv-hesaplama', 'KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28\'i); VUK md. 18', 10);
+
+            $g = Takvim::sonGun($sy, $sm, 0);
+            $add($g['asil'], $g['son'], "SGK prim ödemesi ({$don} primleri)", "4/a (SSK) kapsamındaki sigortalıların {$don} ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. "
+                . '4/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).',
+                'sgk', 'sgk-primi-hesaplama', '5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü', 50);
+        }
+
+        // Yıllık yükümlülükler (son günü $Y yılında olanlar)
+        for ($Y = $by; $Y <= $ey; $Y++) {
+            $o = $Y - 1;
+            foreach ([[2, "{$o} yılı 4. dönem (Ekim–Aralık)"], [5, "{$Y} yılı 1. dönem (Ocak–Mart)"], [8, "{$Y} yılı 2. dönem (Nisan–Haziran)"], [11, "{$Y} yılı 3. dönem (Temmuz–Eylül)"]] as [$ay, $ad]) {
+                $g = Takvim::sonGun($Y, $ay, 17);
+                $add($g['asil'], $g['son'], "Geçici vergi beyannamesi ve ödemesi — {$ad}", 'Gelir ve kurumlar vergisi mükelleflerinin üç aylık kazançları üzerinden geçici vergi beyanı ve ödemesi.',
+                    'gecici', '', 'GVK mük. md. 120, KVK md. 32 (dönemi izleyen ikinci ayın 17\'si); 4. dönem 7566 sayılı Kanun (RG 19.12.2025); VUK md. 18', 15,
+                    $ay === 2 ? ['4. dönem beyannamesi 7566 sayılı Kanunla 2025 kazançlarından itibaren yeniden verilmektedir.'] : []);
+            }
+            $g = Takvim::sonGun($Y, 3, 31);
+            $add($g['asil'], $g['son'], "{$o} yılı gelir vergisi beyannamesi ve 1. taksit", 'Yıllık gelir vergisi beyannamesinin (ticari, mesleki, kira, menkul sermaye geliri vb.) verilmesi ve tahakkuk eden verginin ilk taksitinin ödenmesi için son gün. Beyan süresi 1 Mart\'ta başlar.',
+                'gelir', 'gelir-vergisi-hesaplama', 'GVK md. 92 (Mart ayının 1–31\'i) ve md. 117 (1. taksit Mart); VUK md. 18', 20);
+            $g = Takvim::sonGun($Y, 7, 0);
+            $add($g['asil'], $g['son'], "{$o} yılı gelir vergisi 2. taksit", 'Mart ayında beyan edilen yıllık gelir vergisinin ikinci taksitinin ödenmesi için son gün.',
+                'gelir', 'gelir-vergisi-hesaplama', 'GVK md. 117 (2. taksit Temmuz ayı); VUK md. 18', 20);
+            $g = Takvim::sonGun($Y, 4, 30);
+            $add($g['asil'], $g['son'], "{$o} hesap dönemi kurumlar vergisi beyannamesi ve ödemesi", 'Takvim yılı hesap dönemi olan kurumların yıllık kurumlar vergisi beyannamesinin verilmesi ve verginin ödenmesi için son gün (özel hesap dönemi olanlarda süre farklıdır).',
+                'kurumlar', '', 'KVK md. 14 (hesap döneminin kapandığı ayı izleyen dördüncü ay) ve md. 21; VUK md. 18', 20);
+            foreach ([[1, '1. taksit'], [7, '2. taksit']] as [$ay, $tk]) {
+                $g = Takvim::sonGun($Y, $ay, 0);
+                $add($g['asil'], $g['son'], "Motorlu taşıtlar vergisi (MTV) {$tk}", "{$Y} yılı motorlu taşıtlar vergisinin " . ($ay === 1 ? 'ilk' : 'ikinci') . ' yarısının ödenmesi için son gün.',
+                    'diger', 'mtv-hesaplama', '197 sayılı Motorlu Taşıtlar Vergisi Kanunu md. 10 (Ocak ve Temmuz ayları); VUK md. 18', 60);
+            }
+            foreach ([[5, '1. taksit'], [11, '2. taksit']] as [$ay, $tk]) {
+                $g = Takvim::sonGun($Y, $ay, 0);
+                $add($g['asil'], $g['son'], "Emlak vergisi {$tk}", "{$Y} yılı bina ve arazi vergisinin " . ($ay === 5 ? 'birinci' : 'ikinci') . ' taksitinin ilgili belediyeye ödenmesi için son gün.',
+                    'diger', '', '1319 sayılı Emlak Vergisi Kanunu md. 30 (Mart–Mayıs ve Kasım ayları); VUK md. 18', 60);
+            }
+        }
+
+        // e-Defter berat yükleme: her ay için o ayın 10'unda/14'ünde sona eren dönemler
+        $ceyrek = [1 => 'Ocak–Mart', 'Nisan–Haziran', 'Temmuz–Eylül', 'Ekim–Aralık'];
+        for ([$y, $m] = $ayEkle($by, $bm, -1); $y * 12 + $m <= $ey * 12 + $em; [$y, $m] = $ayEkle($y, $m, 1)) {
+            foreach (['gelir' => [10, 4], 'diger' => [14, 5]] as $grup => [$gun, $yillikAy]) {
+                $aylik = [];
+                if ($m === $yillikAy) {
+                    $aylik[] = Takvim::donem($y - 1, 12); // hesap döneminin son ayı: yıllık beyanname ayını izleyen ay
+                }
+                [$py, $pm] = $ayEkle($y, $m, -4);
+                if ($pm !== 12) {
+                    $aylik[] = Takvim::donem($py, $pm);
+                }
+                $ucAylik = [];
+                if ($m === $yillikAy) {
+                    $ucAylik[] = $ceyrek[4] . ' ' . ($y - 1);
+                }
+                if (in_array($m, [6, 9, 12], true)) {
+                    $ucAylik[] = $ceyrek[intdiv($m, 3) - 1] . ' ' . $y; // geçici vergi beyan ayını (Mayıs/Ağustos/Kasım) izleyen ay
+                }
+                if (!$aylik && !$ucAylik) {
+                    continue; // ör. Nisan'da diğer mükelleflerin yüklemesi yok (Aralık dönemi Mayıs'ta)
+                }
+                $parca = [];
+                if ($aylik) {
+                    $parca[] = 'aylık yükleme tercih edenlerde ' . implode(' ve ', $aylik) . ' dönemi';
+                }
+                if ($ucAylik) {
+                    $parca[] = 'geçici vergi dönemi bazında yükleme tercih edenlerde ' . implode(' ve ', $ucAylik) . ' dönemi';
+                }
+                $g = Takvim::sonGun($y, $m, $gun);
+                $kim = $grup === 'gelir' ? 'gelir vergisi mükellefleri' : 'kurumlar vergisi ve diğer mükellefler';
+                $add($g['asil'], $g['son'], 'e-Defter berat yükleme (' . $kim . ')', 'Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: ' . implode('; ', $parca) . '.',
+                    'edefter', '', self::EDEFTER_DAYANAK . '; ' . ($grup === 'gelir' ? 'gelir vergisi mükelleflerinde ayın 10\'u' : 'diğer mükelleflerde ayın 14\'ü') . '); VUK md. 18',
+                    $grup === 'gelir' ? 70 : 71, [self::TEYIT]);
+            }
+        }
+
+        self::ekTurler($add, $ayEkle, $by, $bm, $ey, $em);
+
+        return Takvim::sirala($rows);
+    }
+
+    /**
+     * Sektörel ve özel yükümlülükler (2026-12-02 kullanıcı kararı; kitle süzgeci Takvim::KITLELER). Süreler GİB "Beyanname Verme ve
+     * Ödeme Süreleri" tablosu (15.01.2026) ile aynı (adres: 2027 içerik dosyasının başlığı); mali tatil ÖTV, BSMV, ÖİV, ŞOV ve KKDF'ye uygulanmaz (Maliye sirküleri), diğerlerinin
+     * son günü 1–20 Temmuz'a düşmez.
+     */
+    private static function ekTurler(callable $add, callable $ayEkle, int $by, int $bm, int $ey, int $em): void
+    {
+        $V18 = '; VUK md. 18';
+        $ceyrek = [1 => 'Ocak–Mart', 'Nisan–Haziran', 'Temmuz–Eylül', 'Ekim–Aralık'];
+        for ([$y, $m] = $ayEkle($by, $bm, -2); $y * 12 + $m <= $ey * 12 + $em; [$y, $m] = $ayEkle($y, $m, 1)) {
+            [$sy, $sm] = $ayEkle($y, $m, 1);
+            $don = Takvim::donem($y, $m);
+            $ayAd = Takvim::AYLAR[$m];
+            $sonGunNo = (int) (new \DateTimeImmutable(sprintf('%04d-%02d-01', $y, $m)))->format('t');
+
+            // ÖTV (I) sayılı liste: 1–15 dönemi aynı ayın 25'i, 16–ay sonu dönemi izleyen ayın 10'u (4760 s.K. md. 14 ve 15)
+            $otvKaynak = '4760 sayılı ÖTV Kanunu md. 14 (vergilendirme dönemi ve beyan) ve md. 15 (ödeme)' . $V18;
+            $g = Takvim::sonGun($y, $m, 25);
+            $add($g['asil'], $g['son'], "ÖTV (I) sayılı liste beyannamesi (1–15 {$ayAd} {$y})", 'Akaryakıt, LPG ve doğal gaz gibi (I) sayılı listedeki malların ayın ilk 15 günlük dönemine ait özel tüketim vergisinin beyanı ve ödemesi için son gün.',
+                'otv', 'otv-hesaplama', $otvKaynak, 80);
+            $g = Takvim::sonGun($sy, $sm, 10);
+            $add($g['asil'], $g['son'], "ÖTV (I) sayılı liste beyannamesi (16–{$sonGunNo} {$ayAd} {$y})", 'Akaryakıt, LPG ve doğal gaz gibi (I) sayılı listedeki malların ayın 16\'sından son gününe kadarki dönemine ait özel tüketim vergisinin beyanı ve ödemesi için son gün.',
+                'otv', 'otv-hesaplama', $otvKaynak, 80);
+
+            // İzleyen ayın 15'i: ÖTV (II) tescile tabi olmayan, (III), (IV); BSMV; ÖİV; KKDF
+            $g = Takvim::sonGun($sy, $sm, 15);
+            $add($g['asil'], $g['son'], "ÖTV (II) sayılı liste beyannamesi — kayıt ve tescile tabi olmayan araçlar ({$don})", 'Kayıt ve tescile tabi olmayan (II) sayılı listedeki taşıtların (ör. iş makineleri) özel tüketim vergisinin beyanı ve ödemesi. Tescile tabi araçlarda vergi tescilden önce ödenir; takvimde yer almaz.',
+                'otv', 'otv-hesaplama', $otvKaynak, 81);
+            $add($g['asil'], $g['son'], "ÖTV (III) sayılı liste beyannamesi ({$don})", 'Alkollü ve alkolsüz içecekler ile tütün mamullerinin özel tüketim vergisinin beyanı ve ödemesi için son gün.',
+                'otv', 'otv-hesaplama', $otvKaynak, 82);
+            $add($g['asil'], $g['son'], "ÖTV (IV) sayılı liste beyannamesi ({$don})", 'Dayanıklı tüketim malları ve diğer (IV) sayılı listedeki malların özel tüketim vergisinin beyanı ve ödemesi için son gün.',
+                'otv', 'otv-hesaplama', $otvKaynak, 83);
+            $add($g['asil'], $g['son'], "Banka ve sigorta muameleleri vergisi (BSMV) ({$don})", 'Bankalar, sigorta şirketleri ve sarraflar gibi BSMV mükelleflerinin beyanı ve ödemesi için son gün.',
+                'bsmv', '', '6802 sayılı Gider Vergileri Kanunu md. 28–33 (BSMV; izleyen ayın 15\'i)' . $V18, 84);
+            $add($g['asil'], $g['son'], "KKDF kesinti bildirimi ve ödemesi ({$don})", 'Kredi kullandıran bankalar ve finansman şirketlerinin kesinti yaptıkları Kaynak Kullanımını Destekleme Fonu tutarlarının bildirimi ve ödemesi için son gün.',
+                'kkdf', '', '88/12944 sayılı Bakanlar Kurulu Kararı (KKDF; bildirim izleyen ayın 15\'i)' . $V18, 85);
+            $add($g['asil'], $g['son'], "Özel iletişim vergisi (ÖİV) ({$don})", 'Elektronik haberleşme hizmeti verenlerin özel iletişim vergisinin beyanı ve ödemesi için son gün.',
+                'oiv', '', '6802 sayılı Gider Vergileri Kanunu md. 39 (ÖİV; izleyen ayın 15\'i)' . $V18, 86);
+
+            // Şans oyunları vergisi: izleyen ayın 20'si
+            $g = Takvim::sonGun($sy, $sm, 20);
+            $add($g['asil'], $g['son'], "Şans oyunları vergisi beyannamesi ({$don})", 'Şans oyunu düzenleyenlerin (5602 sayılı Kanun kapsamı) şans oyunları vergisinin beyanı ve ödemesi için son gün.',
+                'sov', '', '5602 sayılı Kanun (şans oyunları vergisi; izleyen ayın 20\'si)' . $V18, 87);
+
+            // Konaklama vergisi: izleyen ayın 26'sı
+            $g = Takvim::sonGun($sy, $sm, 26);
+            $add($g['asil'], $g['son'], "Konaklama vergisi beyannamesi ({$don})", 'Otel, pansiyon ve benzeri konaklama tesislerinin konaklama vergisinin beyanı ve ödemesi için son gün.',
+                'konaklama', 'konaklama-vergisi-hesaplama', '6802 sayılı Gider Vergileri Kanunu md. 34 (7194 s.K. ile eklenen konaklama vergisi; izleyen ayın 26\'sı)' . $V18, 88);
+
+            // İzleyen ayın son günü: dijital hizmet vergisi, turizm payı (aylık; üç aylık dönem verenler çeyrek sonrası ay)
+            $g = Takvim::sonGun($sy, $sm, 0);
+            $add($g['asil'], $g['son'], "Dijital hizmet vergisi beyannamesi ({$don})", 'Dijital hizmet sağlayıcılarının (reklam, içerik, aracılık platformları) dijital hizmet vergisinin beyanı ve ödemesi için son gün.',
+                'dhv', '', '7194 sayılı Kanun md. 6 (dijital hizmet vergisi; izleyen ayın son günü)' . $V18, 89);
+            $ucAy = in_array($m, [3, 6, 9, 12], true);
+            $add($g['asil'], $g['son'], "Turizm payı beyannamesi ({$don})", 'Kurumlar vergisi mükelleflerinin aylık turizm payı beyanı ve ödemesi için son gün.'
+                . ($ucAy ? ' Üç aylık beyan eden diğer mükellefler ' . $ceyrek[intdiv($m, 3)] . ' ' . $y . ' dönemini de bu tarihte beyan eder.' : ''),
+                'turizm', '', '7183 sayılı Kanun md. 6 (turizm payı; aylık ya da üç aylık dönemi izleyen ayın son günü)' . $V18, 90);
+            if ($ucAy) {
+                $add($g['asil'], $g['son'], 'Geri kazanım katılım payı beyannamesi (' . $ceyrek[intdiv($m, 3)] . ' ' . $y . ')', 'Plastik poşet, ambalaj, lastik, pil, elektrikli eşya ve benzeri ürünleri piyasaya sürenlerin üç aylık geri kazanım katılım payı beyanı ve ödemesi için son gün.',
+                    'gkkp', '', '2872 sayılı Çevre Kanunu ek md. 11 (üç aylık dönemi izleyen ayın son günü)' . $V18, 91);
+            }
+        }
+
+        for ($Y = $by; $Y <= $ey; $Y++) {
+            // Değerli konut vergisi: beyan Şubat 20, taksitler Şubat ve Ağustos sonu
+            $dkKaynak = '1319 sayılı Emlak Vergisi Kanunu mükerrer md. 42–49 (7194 s.K. ile eklenen değerli konut vergisi)' . $V18;
+            $g = Takvim::sonGun($Y, 2, 20);
+            $add($g['asil'], $g['son'], "{$Y} yılı değerli konut vergisi beyannamesi", 'Bina vergi değeri yılı eşiğini aşan konutların (tek konut muafiyeti dışındakiler) değerli konut vergisi beyannamesinin verilmesi için son gün.',
+                'diger', 'degerli-konut-vergisi-hesaplama', $dkKaynak, 61);
+            foreach ([[2, '1. taksit'], [8, '2. taksit']] as [$ay, $tk]) {
+                $g = Takvim::sonGun($Y, $ay, 0);
+                $add($g['asil'], $g['son'], "{$Y} yılı değerli konut vergisi {$tk}", 'Beyan edilen değerli konut vergisinin ' . ($ay === 2 ? 'birinci' : 'ikinci') . ' taksitinin ödenmesi için son gün.',
+                    'diger', 'degerli-konut-vergisi-hesaplama', $dkKaynak, 61);
+            }
+            // Veraset ve intikal vergisi taksitleri: Mayıs ve Kasım
+            foreach ([[5, 'Mayıs'], [11, 'Kasım']] as [$ay, $ad]) {
+                $g = Takvim::sonGun($Y, $ay, 0);
+                $add($g['asil'], $g['son'], "Veraset ve intikal vergisi taksiti ({$ad} {$Y})", 'Tahakkuk eden veraset ve intikal vergisinin üç yılda altı taksitle ödenen taksitlerinden ' . $ad . ' dönemine ait olanın ödenmesi için son gün.',
+                    'diger', 'veraset-ve-intikal-vergisi-hesaplama', '7338 sayılı Veraset ve İntikal Vergisi Kanunu md. 18 (her yıl Mayıs ve Kasım)' . $V18, 62);
+            }
+            // Defter tasdiki: kullanılacağı yıldan önceki son ay (Aralık)
+            $g = Takvim::sonGun($Y, 12, 31);
+            $sonraki = $Y + 1;
+            $add($g['asil'], $g['son'], "{$sonraki} yılında kullanılacak defterlerin açılış tasdiki", 'Kâğıt ortamda tutulan yevmiye, envanter, işletme ve serbest meslek kazanç defterleri gibi tasdike tabi defterlerin notere (ya da ilgili kuruma) açılış onayı için son gün. e-Defter kullananlar bu yükümlülük dışındadır.',
+                'defter', '', 'VUK md. 220–221 (kullanılacağı yıldan önce gelen son ay); 6102 sayılı TTK md. 64/3' . $V18, 63);
+        }
+    }
+}

@@ -1,0 +1,95 @@
+{
+  "bicim": 1,
+  "aciklama": "Dönem sonu döviz değerlemesi (VUK md. 280). Satır başına: yeni TL değeri = döviz tutarı × değerleme kuru; kayıtlı TL değer doğrudan girilir ya da döviz tutarı × kayıt kuru bulunur (ikisi de kuruşa yuvarlanır); kur farkı = yeni − kayıtlı. Varlıklarda (kasa, banka, alacak) artış 646 Kambiyo Kârları, azalış 656 Kambiyo Zararları; kaynaklarda (borç, banka kredisi) TL borç artışı 656, azalışı 646. Kayıtlar aynı hesap çifti (hesap türü + yön) için ilk görüldüğü sırayla toplanır. Satır denetimleri (satır numaralı mesajlar) ve hesap adları aracın kodundadır; satırlar kodda ayrıştırılıp liste olarak verilir.",
+  "girdiler": [
+    {"ad": "satirlar", "tur": "liste", "kaynak": "kod", "etiket": "Dövizli hesaplar",
+     "aciklama": "Formdaki dolu satırlar (kodda ayrıştırılıp denetlenir): hesap türü, kaynak mı (1 = borç/kredi, kodun hesap türü tablosundan), döviz tutarı, kayıt kuru ya da kayıtlı TL değer, değerleme kuru.",
+     "sutunlar": [{"ad": "tur", "tur": "metin"}, {"ad": "kaynak", "tur": "sayi"}, {"ad": "tutar", "tur": "sayi"}, {"ad": "kayit", "tur": "sayi"}, {"ad": "kur", "tur": "sayi"}]},
+    {"ad": "kayit_kur", "tur": "sayi", "etiket": "Kayıt alanı kayıt kuru mu (1 = kur, 0 = kayıtlı TL değer)"}
+  ],
+  "islevler": [
+    {"ad": "ilk_kayit_satiri", "parametreler": ["degerleme_plani", "hesap_turu", "yon"], "aciklama": "Aynı hesap türü ve yöndeki (gelir/gider) ilk kayıtlı satırın numarası: kayıtlar bu sırayla listelenir",
+     "adimlar": [
+       {"ad": "arama", "plan": {"satir": "satır_sayısı(degerleme_plani)", "dur": "eslesti", "adimlar": [
+         {"ad": "eslesti", "formul": "hücre(degerleme_plani; satır(); \"tur\") = hesap_turu ve hücre(degerleme_plani; satır(); \"sonuc\") = yon"}]}}],
+     "sonuc": "satır_sayısı(arama)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "satır_sayısı(satirlar) > 0", "mesaj": "En az bir dövizli hesabın tutarını, kayıtlı değerini ve değerleme kurunu girin."},
+    {"kosul": "satır_sayısı(satirlar) <= 30", "mesaj": "En fazla 30 satır girilebilir."}
+  ],
+  "adimlar": [
+    {"ad": "degerleme", "aciklama": "Satır başına kayıtlı değer, yeni değer ve kur farkı",
+     "plan": {"satir": "satır_sayısı(satirlar)", "adimlar": [
+       {"ad": "tur", "formul": "hücre(satirlar; satır(); \"tur\")"},
+       {"ad": "kaynak_mi", "formul": "hücre(satirlar; satır(); \"kaynak\") = 1", "aciklama": "Borç / banka kredisi"},
+       {"ad": "doviz_tutari", "formul": "hücre(satirlar; satır(); \"tutar\")"},
+       {"ad": "eski", "formul": "eğer(kayit_kur = 1; kuruş(doviz_tutari * hücre(satirlar; satır(); \"kayit\")); kuruş(hücre(satirlar; satır(); \"kayit\")))", "aciklama": "Kayıtlı TL değer"},
+       {"ad": "yeni", "formul": "kuruş(doviz_tutari * hücre(satirlar; satır(); \"kur\"))", "aciklama": "Değerleme kuruyla TL değer"},
+       {"ad": "fark", "formul": "kuruş(yeni - eski)", "aciklama": "Kur farkı"},
+       {"ad": "gelir_mi", "formul": "eğer(kaynak_mi; fark < 0; fark > 0)", "aciklama": "Varlıkta artış, kaynakta azalış kambiyo kârıdır"},
+       {"ad": "kayit_tutari", "formul": "mutlak(fark)"},
+       {"ad": "sonuc", "formul": "eğer(kayit_tutari > 0; eğer(gelir_mi; \"gelir\"; \"gider\"); \"yok\")"},
+       {"ad": "gelir_tutari", "formul": "eğer(sonuc = \"gelir\"; kayit_tutari; 0)"},
+       {"ad": "gider_tutari", "formul": "eğer(sonuc = \"gider\"; kayit_tutari; 0)"},
+       {"ad": "varlik_eski", "formul": "eğer(kaynak_mi; 0; eski)"},
+       {"ad": "varlik_yeni", "formul": "eğer(kaynak_mi; 0; yeni)"},
+       {"ad": "kaynak_eski", "formul": "eğer(kaynak_mi; eski; 0)"},
+       {"ad": "kaynak_yeni", "formul": "eğer(kaynak_mi; yeni; 0)"}
+     ]}},
+    {"ad": "kayit_sirasi", "aciklama": "Her kayıtlı satırın hesap çifti için ilk görüldüğü satır (0 = kayıt yok)",
+     "plan": {"satir": "satır_sayısı(degerleme)", "adimlar": [
+       {"ad": "sira", "formul": "eğer(hücre(degerleme; satır(); \"sonuc\") = \"yok\"; 0; ilk_kayit_satiri(degerleme; hücre(degerleme; satır(); \"tur\"); hücre(degerleme; satır(); \"sonuc\")))"},
+       {"ad": "tur", "formul": "hücre(degerleme; satır(); \"tur\")"},
+       {"ad": "sonuc", "formul": "hücre(degerleme; satır(); \"sonuc\")"},
+       {"ad": "kayit_tutari", "formul": "hücre(degerleme; satır(); \"kayit_tutari\")"}
+     ]}},
+    {"ad": "kayit_gruplari", "formul": "grupla(kayit_sirasi; \"sira\"; \"kayit_tutari\")", "aciklama": "Aynı hesap çiftinin tutarları toplanır (sıra 0 = kayıt yok)"},
+    {"ad": "kayitlar", "aciklama": "Yevmiye kayıtları (sıra 0 satırı aracın kodunda atlanır; hesap adları koddan)",
+     "plan": {"satir": "satır_sayısı(kayit_gruplari)", "adimlar": [
+       {"ad": "sira", "formul": "hücre(kayit_gruplari; satır(); \"sira\")"},
+       {"ad": "tur", "formul": "hücre(kayit_gruplari; satır(); \"tur\")"},
+       {"ad": "sonuc", "formul": "hücre(kayit_gruplari; satır(); \"sonuc\")"},
+       {"ad": "tutar", "formul": "kuruş(hücre(kayit_gruplari; satır(); \"kayit_tutari\"))"}
+     ]}},
+    {"ad": "gelir_toplami", "formul": "topla(degerleme; \"gelir_tutari\")"},
+    {"ad": "gider_toplami", "formul": "topla(degerleme; \"gider_tutari\")"}
+  ],
+  "ciktilar": [
+    {"ad": "gelir", "formul": "kuruş(gelir_toplami)", "etiket": "646 Kambiyo Kârları"},
+    {"ad": "gider", "formul": "kuruş(gider_toplami)", "etiket": "656 Kambiyo Zararları"},
+    {"ad": "net", "formul": "kuruş(gelir_toplami - gider_toplami)", "etiket": "Net kur farkı"},
+    {"ad": "varlikEski", "formul": "kuruş(topla(degerleme; \"varlik_eski\"))", "etiket": "Varlıklar kayıtlı değer"},
+    {"ad": "varlikYeni", "formul": "kuruş(topla(degerleme; \"varlik_yeni\"))", "etiket": "Varlıklar yeni değer"},
+    {"ad": "kaynakEski", "formul": "kuruş(topla(degerleme; \"kaynak_eski\"))", "etiket": "Kaynaklar kayıtlı değer"},
+    {"ad": "kaynakYeni", "formul": "kuruş(topla(degerleme; \"kaynak_yeni\"))", "etiket": "Kaynaklar yeni değer"},
+    {"ad": "rows", "formul": "degerleme", "etiket": "Satır dökümü (görünüm)"},
+    {"ad": "kayitlar", "etiket": "Yevmiye kayıtları (görünüm)"}
+  ],
+  "testler": [
+    {"ad": "İçerik örneği (31.12.2025 kurları), kayıtlı TL değerle", "girdi": {"kayit_kur": 0, "satirlar": [
+        {"tur": "banka", "kaynak": 0, "tutar": 20000, "kayit": 830000, "kur": 42.8623},
+        {"tur": "alacak", "kaynak": 0, "tutar": 15000, "kayit": 735000, "kur": 50.4532},
+        {"tur": "borc", "kaynak": 1, "tutar": 30000, "kayit": 1290000, "kur": 42.8623},
+        {"tur": "kredi", "kaynak": 1, "tutar": 40000, "kayit": 1880000, "kur": 50.4532}]},
+     "beklenen": {"gelir": 53175, "gider": 138128, "net": -84953, "varlikEski": 1565000, "varlikYeni": 1614044, "kaynakEski": 3170000, "kaynakYeni": 3303997}},
+    {"ad": "Kayıt kuru, aynı hesap çifti toplanır; kasada kur düşüşü", "girdi": {"kayit_kur": 1, "satirlar": [
+        {"tur": "banka", "kaynak": 0, "tutar": 20000, "kayit": 41.5, "kur": 42.8623},
+        {"tur": "banka", "kaynak": 0, "tutar": 1000, "kayit": 49, "kur": 50.4532},
+        {"tur": "kasa", "kaynak": 0, "tutar": 500, "kayit": 43.1, "kur": 42.8323}]},
+     "beklenen": {"gelir": 28699.2, "gider": 133.85, "net": 28565.35, "varlikEski": 900550}},
+    {"ad": "Fark sıfır: kayıt yok", "girdi": {"kayit_kur": 0, "satirlar": [{"tur": "alacak", "kaynak": 0, "tutar": 100, "kayit": 5781.59, "kur": 57.8159}]},
+     "beklenen": {"gelir": 0, "gider": 0, "net": 0}},
+    {"ad": "Borçta kur artışı zarardır", "girdi": {"kayit_kur": 1, "satirlar": [{"tur": "borc", "kaynak": 1, "tutar": 1000, "kayit": 40, "kur": 42}]},
+     "beklenen": {"gelir": 0, "gider": 2000, "net": -2000, "kaynakEski": 40000, "kaynakYeni": 42000}},
+    {"ad": "Kredide kur düşüşü kârdır", "girdi": {"kayit_kur": 0, "satirlar": [{"tur": "kredi", "kaynak": 1, "tutar": 1000, "kayit": 45000, "kur": 42.5}]},
+     "beklenen": {"gelir": 2500, "gider": 0, "net": 2500}},
+    {"ad": "Kuruş yuvarlaması (satır bazında)", "girdi": {"kayit_kur": 1, "satirlar": [{"tur": "banka", "kaynak": 0, "tutar": 333.33, "kayit": 41.123456, "kur": 42.654321},
+        {"tur": "alacak", "kaynak": 0, "tutar": 0.01, "kayit": 1, "kur": 1.5}]},
+     "beklenen": {"varlikEski": 13707.69, "varlikYeni": 14217.98, "gelir": 510.29}},
+    {"ad": "Karışık: varlık ve kaynak birlikte", "girdi": {"kayit_kur": 0, "satirlar": [{"tur": "kasa", "kaynak": 0, "tutar": 100, "kayit": 5000, "kur": 49},
+        {"tur": "borc", "kaynak": 1, "tutar": 100, "kayit": 5000, "kur": 49}]},
+     "beklenen": {"gelir": 100, "gider": 100, "net": 0}},
+    {"ad": "Hata: boş liste", "girdi": {"kayit_kur": 0, "satirlar": []}, "hata": "En az bir dövizli hesabın tutarını, kayıtlı değerini ve değerleme kurunu girin."}
+  ]
+}

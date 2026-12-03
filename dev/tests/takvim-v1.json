@@ -1,0 +1,911 @@
+[
+    {
+        "tarih": "2026-12-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ağustos 2026 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Temmuz–Eylül 2026 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2026-12-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ağustos 2026 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Temmuz–Eylül 2026 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2026-12-25",
+        "baslik": "2 No.lu KDV beyannamesi (Kasım 2026)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2026-12-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Kasım 2026)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2026-12-28",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Kasım 2026)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Kanuni son gün 26 Aralık 2026 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2026-12-28",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Kasım 2026)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi. Kanuni son gün 26 Aralık 2026 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2026-12-31",
+        "baslik": "SGK prim ödemesi (Kasım 2026 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Kasım 2026 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-01-11",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Eylül 2026 dönemi. Kanuni son gün 10 Ocak 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-01-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Eylül 2026 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-01-25",
+        "baslik": "2 No.lu KDV beyannamesi (Aralık 2026)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-01-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Aralık 2026)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Üç aylık muhtasar verenler (GVK md. 98\/3) Ekim 2026–Aralık 2026 kesintilerini de bu tarihte beyan eder.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-01-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Aralık 2026)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-01-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Aralık 2026)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-02-01",
+        "baslik": "SGK prim ödemesi (Aralık 2026 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Aralık 2026 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir). Kanuni son gün 31 Ocak 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-02-01",
+        "baslik": "Motorlu taşıtlar vergisi (MTV) 1. taksit",
+        "aciklama": "2027 yılı motorlu taşıtlar vergisinin ilk yarısının ödenmesi için son gün. Kanuni son gün 31 Ocak 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "diger",
+        "arac_slug": "mtv-hesaplama",
+        "kaynak": "197 sayılı Motorlu Taşıtlar Vergisi Kanunu md. 10 (Ocak ve Temmuz ayları); VUK md. 18",
+        "sort_order": 60
+    },
+    {
+        "tarih": "2027-02-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ekim 2026 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-02-15",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ekim 2026 dönemi. Kanuni son gün 14 Şubat 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-02-17",
+        "baslik": "Geçici vergi beyannamesi ve ödemesi — 2026 yılı 4. dönem (Ekim–Aralık)",
+        "aciklama": "Gelir ve kurumlar vergisi mükelleflerinin üç aylık kazançları üzerinden geçici vergi beyanı ve ödemesi. 4. dönem beyannamesi 7566 sayılı Kanunla 2025 kazançlarından itibaren yeniden verilmektedir.",
+        "tur": "gecici",
+        "arac_slug": "",
+        "kaynak": "GVK mük. md. 120, KVK md. 32 (dönemi izleyen ikinci ayın 17'si); 4. dönem 7566 sayılı Kanun (RG 19.12.2025); VUK md. 18",
+        "sort_order": 15
+    },
+    {
+        "tarih": "2027-02-25",
+        "baslik": "2 No.lu KDV beyannamesi (Ocak 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-02-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Ocak 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-02-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Ocak 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-03-01",
+        "baslik": "KDV beyannamesi ve ödemesi (Ocak 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün. Kanuni son gün 28 Şubat 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-03-01",
+        "baslik": "SGK prim ödemesi (Ocak 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Ocak 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir). Kanuni son gün 28 Şubat 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-03-12",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Kasım 2026 dönemi. Kanuni son gün 10 Mart 2027 (Ramazan Bayramı 2. gün) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-03-15",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Kasım 2026 dönemi. Kanuni son gün 14 Mart 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-03-25",
+        "baslik": "2 No.lu KDV beyannamesi (Şubat 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-03-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Şubat 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-03-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Şubat 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-03-29",
+        "baslik": "KDV beyannamesi ve ödemesi (Şubat 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün. Kanuni son gün 28 Mart 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-03-31",
+        "baslik": "2026 yılı gelir vergisi beyannamesi ve 1. taksit",
+        "aciklama": "Yıllık gelir vergisi beyannamesinin (ticari, mesleki, kira, menkul sermaye geliri vb.) verilmesi ve tahakkuk eden verginin ilk taksitinin ödenmesi için son gün. Beyan süresi 1 Mart'ta başlar.",
+        "tur": "gelir",
+        "arac_slug": "gelir-vergisi-hesaplama",
+        "kaynak": "GVK md. 92 (Mart ayının 1–31'i) ve md. 117 (1. taksit Mart); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-03-31",
+        "baslik": "SGK prim ödemesi (Şubat 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Şubat 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-04-12",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Aralık 2026 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Ekim–Aralık 2026 dönemi. Kanuni son gün 10 Nisan 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-04-26",
+        "baslik": "2 No.lu KDV beyannamesi (Mart 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün. Kanuni son gün 25 Nisan 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-04-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Mart 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Üç aylık muhtasar verenler (GVK md. 98\/3) Ocak 2027–Mart 2027 kesintilerini de bu tarihte beyan eder.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-04-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Mart 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-04-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Mart 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-04-30",
+        "baslik": "2026 hesap dönemi kurumlar vergisi beyannamesi ve ödemesi",
+        "aciklama": "Takvim yılı hesap dönemi olan kurumların yıllık kurumlar vergisi beyannamesinin verilmesi ve verginin ödenmesi için son gün (özel hesap dönemi olanlarda süre farklıdır).",
+        "tur": "kurumlar",
+        "arac_slug": "",
+        "kaynak": "KVK md. 14 (hesap döneminin kapandığı ayı izleyen dördüncü ay) ve md. 21; VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-04-30",
+        "baslik": "SGK prim ödemesi (Mart 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Mart 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-05-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ocak 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-05-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Aralık 2026 ve Ocak 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Ekim–Aralık 2026 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-05-20",
+        "baslik": "Geçici vergi beyannamesi ve ödemesi — 2027 yılı 1. dönem (Ocak–Mart)",
+        "aciklama": "Gelir ve kurumlar vergisi mükelleflerinin üç aylık kazançları üzerinden geçici vergi beyanı ve ödemesi. Kanuni son gün 17 Mayıs 2027 (Kurban Bayramı 2. gün) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "gecici",
+        "arac_slug": "",
+        "kaynak": "GVK mük. md. 120, KVK md. 32 (dönemi izleyen ikinci ayın 17'si); 4. dönem 7566 sayılı Kanun (RG 19.12.2025); VUK md. 18",
+        "sort_order": 15
+    },
+    {
+        "tarih": "2027-05-25",
+        "baslik": "2 No.lu KDV beyannamesi (Nisan 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-05-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Nisan 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-05-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Nisan 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-05-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Nisan 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-05-31",
+        "baslik": "SGK prim ödemesi (Nisan 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Nisan 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-05-31",
+        "baslik": "Emlak vergisi 1. taksit",
+        "aciklama": "2027 yılı bina ve arazi vergisinin birinci taksitinin ilgili belediyeye ödenmesi için son gün.",
+        "tur": "diger",
+        "arac_slug": "",
+        "kaynak": "1319 sayılı Emlak Vergisi Kanunu md. 30 (Mart–Mayıs ve Kasım ayları); VUK md. 18",
+        "sort_order": 60
+    },
+    {
+        "tarih": "2027-06-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Şubat 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Ocak–Mart 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-06-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Şubat 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Ocak–Mart 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-06-25",
+        "baslik": "2 No.lu KDV beyannamesi (Mayıs 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-06-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Mayıs 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-06-28",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Mayıs 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Kanuni son gün 26 Haziran 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-06-28",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Mayıs 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi. Kanuni son gün 26 Haziran 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-06-30",
+        "baslik": "SGK prim ödemesi (Mayıs 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Mayıs 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-07-12",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Mart 2027 dönemi. Kanuni son gün 10 Temmuz 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-07-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Mart 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-07-26",
+        "baslik": "2 No.lu KDV beyannamesi (Haziran 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün. Kanuni son gün 25 Temmuz 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). Ödeme süresi mali tatil nedeniyle GİB duyurusuyla teyit edilmelidir.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-07-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Haziran 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Üç aylık muhtasar verenler (GVK md. 98\/3) Nisan 2027–Haziran 2027 kesintilerini de bu tarihte beyan eder.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-07-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Haziran 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-07-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Haziran 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-08-02",
+        "baslik": "2026 yılı gelir vergisi 2. taksit",
+        "aciklama": "Mart ayında beyan edilen yıllık gelir vergisinin ikinci taksitinin ödenmesi için son gün. Kanuni son gün 31 Temmuz 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "gelir",
+        "arac_slug": "gelir-vergisi-hesaplama",
+        "kaynak": "GVK md. 117 (2. taksit Temmuz ayı); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-08-02",
+        "baslik": "SGK prim ödemesi (Haziran 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Haziran 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir). Kanuni son gün 31 Temmuz 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-08-02",
+        "baslik": "Motorlu taşıtlar vergisi (MTV) 2. taksit",
+        "aciklama": "2027 yılı motorlu taşıtlar vergisinin ikinci yarısının ödenmesi için son gün. Kanuni son gün 31 Temmuz 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "diger",
+        "arac_slug": "mtv-hesaplama",
+        "kaynak": "197 sayılı Motorlu Taşıtlar Vergisi Kanunu md. 10 (Ocak ve Temmuz ayları); VUK md. 18",
+        "sort_order": 60
+    },
+    {
+        "tarih": "2027-08-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Nisan 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-08-16",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Nisan 2027 dönemi. Kanuni son gün 14 Ağustos 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-08-17",
+        "baslik": "Geçici vergi beyannamesi ve ödemesi — 2027 yılı 2. dönem (Nisan–Haziran)",
+        "aciklama": "Gelir ve kurumlar vergisi mükelleflerinin üç aylık kazançları üzerinden geçici vergi beyanı ve ödemesi.",
+        "tur": "gecici",
+        "arac_slug": "",
+        "kaynak": "GVK mük. md. 120, KVK md. 32 (dönemi izleyen ikinci ayın 17'si); 4. dönem 7566 sayılı Kanun (RG 19.12.2025); VUK md. 18",
+        "sort_order": 15
+    },
+    {
+        "tarih": "2027-08-25",
+        "baslik": "2 No.lu KDV beyannamesi (Temmuz 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-08-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Temmuz 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-08-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Temmuz 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-08-31",
+        "baslik": "KDV beyannamesi ve ödemesi (Temmuz 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün. Kanuni son gün 28 Ağustos 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-08-31",
+        "baslik": "SGK prim ödemesi (Temmuz 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Temmuz 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-09-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Mayıs 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Nisan–Haziran 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-09-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Mayıs 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Nisan–Haziran 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-09-27",
+        "baslik": "2 No.lu KDV beyannamesi (Ağustos 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün. Kanuni son gün 25 Eylül 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-09-27",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Ağustos 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Kanuni son gün 26 Eylül 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-09-27",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Ağustos 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi. Kanuni son gün 26 Eylül 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-09-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Ağustos 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-09-30",
+        "baslik": "SGK prim ödemesi (Ağustos 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Ağustos 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-10-11",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Haziran 2027 dönemi. Kanuni son gün 10 Ekim 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-10-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Haziran 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-10-25",
+        "baslik": "2 No.lu KDV beyannamesi (Eylül 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-10-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Eylül 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Üç aylık muhtasar verenler (GVK md. 98\/3) Temmuz 2027–Eylül 2027 kesintilerini de bu tarihte beyan eder.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-10-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Eylül 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-10-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Eylül 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün. Son gün Cumhuriyet Bayramı arifesi (yarım gün); yarım gün tatil süreyi uzatmaz, işlemleri öğleden önce tamamlayın.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-11-01",
+        "baslik": "SGK prim ödemesi (Eylül 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Eylül 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir). Kanuni son gün 31 Ekim 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-11-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Temmuz 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-11-15",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Temmuz 2027 dönemi. Kanuni son gün 14 Kasım 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18). GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-11-17",
+        "baslik": "Geçici vergi beyannamesi ve ödemesi — 2027 yılı 3. dönem (Temmuz–Eylül)",
+        "aciklama": "Gelir ve kurumlar vergisi mükelleflerinin üç aylık kazançları üzerinden geçici vergi beyanı ve ödemesi.",
+        "tur": "gecici",
+        "arac_slug": "",
+        "kaynak": "GVK mük. md. 120, KVK md. 32 (dönemi izleyen ikinci ayın 17'si); 4. dönem 7566 sayılı Kanun (RG 19.12.2025); VUK md. 18",
+        "sort_order": 15
+    },
+    {
+        "tarih": "2027-11-25",
+        "baslik": "2 No.lu KDV beyannamesi (Ekim 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-11-26",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Ekim 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi.",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-11-26",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Ekim 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi.",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-11-29",
+        "baslik": "KDV beyannamesi ve ödemesi (Ekim 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün. Kanuni son gün 28 Kasım 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-11-30",
+        "baslik": "SGK prim ödemesi (Ekim 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Ekim 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    },
+    {
+        "tarih": "2027-11-30",
+        "baslik": "Emlak vergisi 2. taksit",
+        "aciklama": "2027 yılı bina ve arazi vergisinin ikinci taksitinin ilgili belediyeye ödenmesi için son gün.",
+        "tur": "diger",
+        "arac_slug": "",
+        "kaynak": "1319 sayılı Emlak Vergisi Kanunu md. 30 (Mart–Mayıs ve Kasım ayları); VUK md. 18",
+        "sort_order": 60
+    },
+    {
+        "tarih": "2027-12-10",
+        "baslik": "e-Defter berat yükleme (gelir vergisi mükellefleri)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ağustos 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Temmuz–Eylül 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; gelir vergisi mükelleflerinde ayın 10'u); VUK md. 18",
+        "sort_order": 70
+    },
+    {
+        "tarih": "2027-12-14",
+        "baslik": "e-Defter berat yükleme (kurumlar vergisi ve diğer mükellefler)",
+        "aciklama": "Elektronik defter ve beratların oluşturulup GİB sistemine yüklenmesi için son gün: aylık yükleme tercih edenlerde Ağustos 2027 dönemi; geçici vergi dönemi bazında yükleme tercih edenlerde Temmuz–Eylül 2027 dönemi. GİB takvimi yayımlanınca teyit edilmelidir.",
+        "tur": "edefter",
+        "arac_slug": "",
+        "kaynak": "1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4 (5 Sıra No.lu Tebliğle değişik, RG 8.11.2024; diğer mükelleflerde ayın 14'ü); VUK md. 18",
+        "sort_order": 71
+    },
+    {
+        "tarih": "2027-12-27",
+        "baslik": "2 No.lu KDV beyannamesi (Kasım 2027)",
+        "aciklama": "Sorumlu sıfatıyla (tevkifat, yurt dışından hizmet vb.) beyan edilen KDV'nin beyanı ve ödemesi için son gün. Kanuni son gün 25 Aralık 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "kdv",
+        "arac_slug": "kdv-tevkifat-hesaplama",
+        "kaynak": "KDV Genel Uygulama Tebliği (sorumlu sıfatıyla beyan: izleyen ayın 25'i); VUK md. 18",
+        "sort_order": 20
+    },
+    {
+        "tarih": "2027-12-27",
+        "baslik": "Muhtasar ve prim hizmet beyannamesi (Kasım 2027)",
+        "aciklama": "Gelir vergisi kesintilerinin (ücret, serbest meslek, kira stopajı vb.) ve SGK prim hizmet bilgilerinin beyanı; kesilen vergilerin ödemesi. Kanuni son gün 26 Aralık 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "muhtasar",
+        "arac_slug": "maas-hesaplama",
+        "kaynak": "GVK md. 98 ve 119; 5510 sayılı Kanun md. 86 (izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 30
+    },
+    {
+        "tarih": "2027-12-27",
+        "baslik": "Damga vergisi beyanı ve ödemesi (Kasım 2027)",
+        "aciklama": "Sürekli damga vergisi mükelleflerinin muhtasar ve prim hizmet beyannamesiyle birlikte beyan ettiği damga vergisinin ödemesi. Kanuni son gün 26 Aralık 2027 (hafta sonu) olduğundan süre izleyen ilk iş gününe uzar (VUK md. 18).",
+        "tur": "damga",
+        "arac_slug": "damga-vergisi-hesaplama",
+        "kaynak": "Damga Vergisi Kanunu md. 22 (muhtasar beyannameyle, izleyen ayın 26'sı); VUK md. 18",
+        "sort_order": 40
+    },
+    {
+        "tarih": "2027-12-28",
+        "baslik": "KDV beyannamesi ve ödemesi (Kasım 2027)",
+        "aciklama": "1 No.lu KDV beyannamesinin verilmesi ve beyan edilen katma değer vergisinin ödenmesi için son gün.",
+        "tur": "kdv",
+        "arac_slug": "kdv-hesaplama",
+        "kaynak": "KDVK md. 41 ve 46 (vergilendirme dönemini izleyen ayın 28'i); VUK md. 18",
+        "sort_order": 10
+    },
+    {
+        "tarih": "2027-12-31",
+        "baslik": "SGK prim ödemesi (Kasım 2027 primleri)",
+        "aciklama": "4\/a (SSK) kapsamındaki sigortalıların Kasım 2027 ayına ait prim ve işsizlik sigortası primlerinin ödenmesi için son gün. 4\/b (Bağ-Kur) sigortalılarının içinde bulunulan aya ait primi de bu ayın sonunda ödenir (SGK duyurusuyla teyit edilmelidir).",
+        "tur": "sgk",
+        "arac_slug": "sgk-primi-hesaplama",
+        "kaynak": "5510 sayılı Kanun md. 88 (ait olduğu ayı izleyen ayın sonu); son gün tatile rastlarsa izleyen ilk iş günü",
+        "sort_order": 50
+    }
+]

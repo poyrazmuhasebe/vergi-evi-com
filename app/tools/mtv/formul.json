@@ -1,0 +1,378 @@
+{
+ "bicim": 1,
+ "aciklama": "Motorlu taşıtlar vergisi (197 s.K.) = App\\Tools\\Mtv\\Calculator::hesapla — tarife tutarından sonraki kurallar: kasko değeri kuralı (I/A tarifesi, geçici md. 8), elektrikli taşıt oranı, Ocak/Temmuz taksitleri ve yıl içinde ilk tescil. Tarife satırının seçimi (taşıt türü, yaş sütunu, cm³/kW/kişi/kg grubu, 2018 sonrası tescilde taşıt değeri dilimi) iç içe tarife parametrelerinden (mtv_tarife_*, mtv_deger_sinirlari) kodda yapılır ve tutar girdi olarak gelir; tür, model yılı, tescil tarihi ve ölçü denetimleri (mesajları vergi yılını içerir) kodda.",
+ "girdiler": [
+  {
+   "ad": "tarife_tutari",
+   "tur": "sayi",
+   "etiket": "Tarife tutarı (seçilen satır ve yaş sütunu, TL)",
+   "kaynak": "parametre",
+   "aciklama": "Kodda iç içe tarife parametresinden seçilir (mtv_tarife_1_2018_sonrasi / _oncesi / motosiklet / 2). Kapsam dışı motosiklette 0."
+  },
+  {
+   "ad": "kasko_var",
+   "tur": "sayi",
+   "etiket": "Kasko kuralı adayı (1/0)",
+   "kaynak": "kod",
+   "aciklama": "I/A tarifesi, içten yanmalı motor, kasko değeri girildi ve seçilen satır ilk satır değil"
+  },
+  {
+   "ad": "kasko",
+   "tur": "sayi",
+   "etiket": "Kasko değeri (TL)"
+  },
+  {
+   "ad": "onceki_satir_tutari",
+   "tur": "sayi",
+   "etiket": "Bir önceki tarife satırının tutarı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Kasko kuralında uygulanacak tutar (aynı yaş sütunu)"
+  },
+  {
+   "ad": "elektrik",
+   "tur": "sayi",
+   "etiket": "Sadece elektrik motorlu (1/0)"
+  },
+  {
+   "ad": "elektrik_orani",
+   "tur": "sayi",
+   "etiket": "Elektrikli taşıt oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "mtv_elektrikli_orani (seçili dönem)"
+  },
+  {
+   "ad": "tescil",
+   "tur": "tarih",
+   "etiket": "İlk tescil tarihi"
+  },
+  {
+   "ad": "vergi_yili",
+   "tur": "sayi",
+   "etiket": "Vergi yılı",
+   "kaynak": "kod",
+   "aciklama": "Seçili parametre dönemi"
+  },
+  {
+   "ad": "kapsam_disi",
+   "tur": "sayi",
+   "etiket": "Tarife kapsamı dışında (1/0)",
+   "kaynak": "kod",
+   "aciklama": "100 cm³ altı / 11 kW'a kadar elektrikli motosiklet"
+  }
+ ],
+ "dogrulamalar": [],
+ "adimlar": [
+  {
+   "ad": "kasko_payi",
+   "formul": "param.mtv_kasko_payi_orani / 100",
+   "aciklama": "Kasko değerinin %'si (197 s.K. geçici md. 8; Yıllık Parametreler → mtv_kasko_payi_orani, varsayılan 5)"
+  },
+  {
+   "ad": "kasko_kurali",
+   "formul": "kasko_var = 1 ve tarife_tutari > kasko * kasko_payi",
+   "aciklama": "Tarife tutarı kasko değerinin %5'ini aşarsa bir önceki satırın tutarı uygulanır"
+  },
+  {
+   "ad": "tutar",
+   "formul": "eğer(kasko_kurali; onceki_satir_tutari; tarife_tutari)",
+   "aciklama": "Uygulanan tarife tutarı"
+  },
+  {
+   "ad": "oran",
+   "formul": "eğer(elektrik = 1; elektrik_orani; 100)",
+   "aciklama": "Sadece elektrik motorlu taşıtta tarifenin %'si"
+  },
+  {
+   "ad": "yillik",
+   "formul": "kuruş(tutar * oran / 100)",
+   "aciklama": "Yıllık vergi"
+  },
+  {
+   "ad": "ocak_hesap",
+   "formul": "kuruş(yillik / 2)",
+   "aciklama": "Ocak taksiti (yarısı)"
+  },
+  {
+   "ad": "temmuz",
+   "formul": "kuruş(yillik - ocak_hesap)",
+   "aciklama": "Temmuz taksiti"
+  },
+  {
+   "ad": "ikinci_yari_tescil",
+   "formul": "kapsam_disi = 0 ve yılı(tescil) = vergi_yili ve ayı(tescil) >= 7",
+   "aciklama": "Yılın ikinci yarısında ilk tescil: bu yıl yalnız Temmuz taksiti"
+  },
+  {
+   "ad": "ocak",
+   "formul": "eğer(ikinci_yari_tescil; 0; ocak_hesap)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "tarifeTutari",
+   "formul": "tutar",
+   "etiket": "Uygulanan tarife tutarı"
+  },
+  {
+   "ad": "kaskoUygulandi",
+   "formul": "eğer(kasko_kurali; 1; 0)",
+   "etiket": "Kasko kuralı uygulandı (1/0)"
+  },
+  {
+   "ad": "oran",
+   "formul": "oran",
+   "etiket": "Oran (%)"
+  },
+  {
+   "ad": "yillik",
+   "formul": "yillik",
+   "etiket": "Yıllık vergi"
+  },
+  {
+   "ad": "ocak",
+   "formul": "ocak",
+   "etiket": "Ocak taksiti"
+  },
+  {
+   "ad": "temmuz",
+   "formul": "temmuz",
+   "etiket": "Temmuz taksiti"
+  },
+  {
+   "ad": "buYil",
+   "formul": "kuruş(ocak + temmuz)",
+   "etiket": "Bu yıl ödenecek"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "İçerik örneği 1: 1.598 cm³, 2024 tescil, 6. satır",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 12028.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2024-05-10",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "yillik": 12028.0,
+    "ocak": 6014.0,
+    "temmuz": 6014.0,
+    "buYil": 12028.0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "İçerik örneği 2: I/A tarifesi, 12 yaş",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 3077.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2015-04-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "yillik": 3077.0,
+    "ocak": 1538.5,
+    "temmuz": 1538.5
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "İçerik örneği 3: elektrikli 160 kW (%25)",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 64175.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 1.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2025-02-20",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "tarifeTutari": 64175.0,
+    "oran": 25.0,
+    "yillik": 16043.75,
+    "ocak": 8021.88,
+    "temmuz": 8021.87
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Kasko %5 kuralı: önceki satır uygulanır",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 4354.0,
+    "kasko_var": 1.0,
+    "kasko": 80000.0,
+    "onceki_satir_tutari": 2238.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2016-06-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "kaskoUygulandi": 1.0,
+    "tarifeTutari": 2238.0,
+    "yillik": 2238.0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Kasko eşik altı",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 4354.0,
+    "kasko_var": 1.0,
+    "kasko": 100000.0,
+    "onceki_satir_tutari": 2238.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2016-06-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "kaskoUygulandi": 0.0,
+    "yillik": 4354.0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Yılın ikinci yarısında tescil: yalnız Temmuz",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 11023.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2026-08-15",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "yillik": 11023.0,
+    "ocak": 0.0,
+    "temmuz": 5511.5,
+    "buYil": 5511.5
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Temmuz ayında tescil: yalnız Temmuz",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 11023.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2026-07-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "ocak": 0.0,
+    "buYil": 5511.5
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Haziranda tescil: tamamı",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 11023.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2026-06-30",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "ocak": 5511.5,
+    "buYil": 11023.0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Motosiklet kapsam dışı",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 0.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 0.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2026-08-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 1.0
+   },
+   "beklenen": {
+    "yillik": 0.0,
+    "ocak": 0.0,
+    "temmuz": 0.0,
+    "buYil": 0.0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Elektrikli motosiklet 15 kW",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 1069.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 1.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2025-03-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "yillik": 267.25
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Elektrikli panelvan 116 kW",
+   "param": {"mtv_kasko_payi_orani": 5},
+   "girdi": {
+    "tarife_tutari": 13876.0,
+    "kasko_var": 0.0,
+    "kasko": 0.0,
+    "onceki_satir_tutari": 0.0,
+    "elektrik": 1.0,
+    "elektrik_orani": 25.0,
+    "tescil": "2024-02-01",
+    "vergi_yili": 2026.0,
+    "kapsam_disi": 0.0
+   },
+   "beklenen": {
+    "yillik": 3469.0
+   },
+   "tolerans": 0.005
+  }
+ ]
+}

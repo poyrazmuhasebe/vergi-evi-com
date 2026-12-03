@@ -1,0 +1,49 @@
+{
+    "bicim": 1,
+    "aciklama": "Kambiyo muamelelerinde BSMV (6802 s. Gider Vergileri K. md. 33; 98/11591 s. BKK eki md. 1/1-e, 3031 s. CK ile binde 2). Vergi bankanın döviz SATIŞ tutarı üzerinden alınır; müşterinin döviz bozdurması ve sıfır oranlı alıcılar (sanayi sicil belgeli işletme, ihracatçı birliğine üye ihracatçı vb.) vergisizdir. İleri hesap: satış tutarı = kuruş(miktar × kur), BSMV = kuruş(satış × oran). Ters hesap (TL bütçe): satış = kuruş(bütçe / (1 + oran)); toplam bütçeyi aşarsa kuruş farkı satış tutarından düşülür; alınabilecek döviz = aşağı(satış / kur; 2). Oran Yıllık Parametreler → kambiyo_bsmv_binde.",
+    "girdiler": [
+        {"ad": "kip", "tur": "secim", "secenekler": ["miktar", "butce"], "etiket": "Hesap türü (döviz miktarından / TL bütçeden)"},
+        {"ad": "yon", "tur": "secim", "secenekler": ["alis", "bozdurma"], "etiket": "İşlem (döviz alımı / döviz bozdurma)"},
+        {"ad": "sifir_oran", "tur": "secim", "secenekler": ["evet", "hayir"], "etiket": "Sıfır oranlı alıcı (sanayi sicil belgeli işletme, ihracatçı vb.)"},
+        {"ad": "miktar", "tur": "sayi", "etiket": "Döviz miktarı"},
+        {"ad": "butce", "tur": "sayi", "etiket": "TL bütçe (ters hesap)"},
+        {"ad": "kur", "tur": "sayi", "etiket": "Bankanın döviz satış kuru (TL)"}
+    ],
+    "dogrulamalar": [
+        {"kosul": "kip = \"butce\" veya (miktar > 0 ve miktar <= 1000000000000)", "mesaj": "Döviz miktarını girin; 0'dan büyük olmalı.", "alan": "miktar"},
+        {"kosul": "kip = \"miktar\" veya (butce > 0 ve butce <= 1000000000000)", "mesaj": "TL bütçeyi girin; 0'dan büyük olmalı.", "alan": "butce"},
+        {"kosul": "kur > 0 ve kur <= 1000000", "mesaj": "Bankanın döviz satış kurunu girin (ör. 42,5000); 0'dan büyük olmalı.", "alan": "kur"}
+    ],
+    "adimlar": [
+        {"ad": "vergi_binde", "formul": "eğer(yon = \"bozdurma\" veya sifir_oran = \"evet\"; 0; param.kambiyo_bsmv_binde)", "aciklama": "Uygulanan oran (binde): döviz bozdurmada ve sıfır oranlı alıcıda 0"},
+        {"ad": "vergi_orani", "formul": "vergi_binde / 1000", "aciklama": "Binde oranın ondalık karşılığı"},
+        {"ad": "ters_hesap", "formul": "kip = \"butce\"", "aciklama": "TL bütçeden alınabilecek dövizi bulma"},
+        {"ad": "satis_ilk", "formul": "eğer(ters_hesap; kuruş(butce / (1 + vergi_orani)); kuruş(miktar * kur))", "aciklama": "Döviz satış tutarı (TL), ters hesapta bütçenin vergisiz karşılığı"},
+        {"ad": "bsmv_ilk", "formul": "kuruş(satis_ilk * vergi_orani)"},
+        {"ad": "kurus_farki", "formul": "eğer(ters_hesap; max(0; kuruş(satis_ilk + bsmv_ilk - butce)); 0)", "aciklama": "Ters hesapta toplam bütçeyi aşarsa satış tutarından düşülen kuruş"},
+        {"ad": "satis_tutari", "formul": "kuruş(satis_ilk - kurus_farki)"},
+        {"ad": "bsmv", "formul": "kuruş(satis_tutari * vergi_orani)", "aciklama": "Kambiyo BSMV'si"},
+        {"ad": "toplam", "formul": "kuruş(satis_tutari + bsmv)", "aciklama": "Bankaya ödenecek toplam (bozdurmada hesaba geçecek tutar)"},
+        {"ad": "doviz", "formul": "eğer(ters_hesap; aşağı(satis_tutari / kur; 2); miktar)", "aciklama": "Döviz miktarı; ters hesapta aşağı yuvarlanır"}
+    ],
+    "ciktilar": [
+        {"ad": "vergi_binde", "etiket": "Uygulanan oran (binde)"},
+        {"ad": "satis_tutari", "etiket": "Döviz satış tutarı (TL)"},
+        {"ad": "bsmv", "etiket": "Kambiyo BSMV'si"},
+        {"ad": "toplam", "etiket": "Ödenecek toplam"},
+        {"ad": "doviz", "etiket": "Döviz miktarı"},
+        {"ad": "kurus_farki", "etiket": "Kuruş düzeltmesi"}
+    ],
+    "testler": [
+        {"ad": "Örnek 1: 1.000 USD, kur 42,50", "girdi": {"kip": "miktar", "yon": "alis", "sifir_oran": "hayir", "miktar": 1000, "butce": 0, "kur": 42.5}, "param": {"kambiyo_bsmv_binde": 2}, "beklenen": {"vergi_binde": 2, "satis_tutari": 42500, "bsmv": 85, "toplam": 42585, "doviz": 1000, "kurus_farki": 0}},
+        {"ad": "Örnek 2: 5.000 EUR, kur 49,80", "girdi": {"kip": "miktar", "yon": "alis", "sifir_oran": "hayir", "miktar": 5000, "butce": 0, "kur": 49.8}, "param": {"kambiyo_bsmv_binde": 2}, "beklenen": {"satis_tutari": 249000, "bsmv": 498, "toplam": 249498}},
+        {"ad": "Örnek 3: sanayi sicil belgeli işletme", "girdi": {"kip": "miktar", "yon": "alis", "sifir_oran": "evet", "miktar": 5000, "butce": 0, "kur": 49.8}, "param": {"kambiyo_bsmv_binde": 2}, "beklenen": {"vergi_binde": 0, "bsmv": 0, "toplam": 249000}},
+        {"ad": "Örnek 4: bütçe 100.000 TL, kur 42,50", "girdi": {"kip": "butce", "yon": "alis", "sifir_oran": "hayir", "miktar": 0, "butce": 100000, "kur": 42.5}, "param": {"kambiyo_bsmv_binde": 2}, "beklenen": {"satis_tutari": 99800.4, "bsmv": 199.6, "toplam": 100000, "doviz": 2348.24, "kurus_farki": 0}},
+        {"ad": "Örnek 5: döviz bozdurma", "girdi": {"kip": "miktar", "yon": "bozdurma", "sifir_oran": "hayir", "miktar": 1000, "butce": 0, "kur": 42.5}, "param": {"kambiyo_bsmv_binde": 2}, "beklenen": {"vergi_binde": 0, "bsmv": 0, "toplam": 42500}},
+        {"ad": "Ters hesap kuruş farkı (bütçe 1.004,50)", "girdi": {"kip": "butce", "yon": "alis", "sifir_oran": "hayir", "miktar": 0, "butce": 1004.5, "kur": 40}, "param": {"kambiyo_bsmv_binde": 2}, "beklenen": {"satis_tutari": 1002.49, "bsmv": 2, "toplam": 1004.49, "doviz": 25.06, "kurus_farki": 0.01}},
+        {"ad": "Oran parametreden (binde 10)", "girdi": {"kip": "miktar", "yon": "alis", "sifir_oran": "hayir", "miktar": 100, "butce": 0, "kur": 40}, "param": {"kambiyo_bsmv_binde": 10}, "beklenen": {"bsmv": 40, "toplam": 4040}},
+        {"ad": "Hata: miktar yok", "girdi": {"kip": "miktar", "yon": "alis", "sifir_oran": "hayir", "miktar": -1, "butce": 0, "kur": 42.5}, "hata": "Döviz miktarını girin; 0'dan büyük olmalı."},
+        {"ad": "Hata: bütçe yok", "girdi": {"kip": "butce", "yon": "alis", "sifir_oran": "hayir", "miktar": 0, "butce": 0, "kur": 42.5}, "hata": "TL bütçeyi girin; 0'dan büyük olmalı."},
+        {"ad": "Hata: kur yok", "girdi": {"kip": "miktar", "yon": "alis", "sifir_oran": "hayir", "miktar": 10, "butce": 0, "kur": -1}, "hata": "Bankanın döviz satış kurunu girin (ör. 42,5000); 0'dan büyük olmalı."}
+    ]
+}

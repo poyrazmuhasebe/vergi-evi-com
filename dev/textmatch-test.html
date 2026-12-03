@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; connect-src 'self' file:; style-src 'unsafe-inline'">
+<title>TextMatch JS testi</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; color: #1d2328; background: #fff; }
+  pre { white-space: pre-wrap; background: #f4f5f6; padding: 12px; border-left: 4px solid #8a9299; }
+  pre[data-durum="tamam"] { border-left-color: #1d7a46; }
+  pre[data-durum="hata"] { border-left-color: #b3261e; }
+</style>
+</head>
+<body>
+<h1>TextMatch JS eşdeğerlik testi</h1>
+<p>Yerel geliştirme sayfası: <code>assets/js/textmatch.js</code> ile <code>dev/tests/textmatch-vectors.json</code> vektörlerini koşar
+(PHP karşılığı <code>dev/tests/textmatch.php</code>). Dosya olarak açın; vektörler otomatik yüklenemezse aşağıdan seçin.</p>
+<p><label>Vektör dosyası: <input type="file" id="vektor" accept=".json,application/json"></label></p>
+<pre id="sonuc" aria-live="polite">Bekleniyor…</pre>
+<script src="../assets/js/textmatch.js"></script>
+<script src="textmatch-test.js"></script>
+</body>
+</html>

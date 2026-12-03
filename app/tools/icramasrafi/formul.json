@@ -1,0 +1,835 @@
+{
+    "bicim": 1,
+    "aciklama": "İcra takibi masrafı (492 s. HK (1) s. tarife B; tutarlar HK Genel Tebliği Seri 98). Açılış: başvurma harcı + peşin harç (yalnız ilamsız takipte binde 5, HK md. 29) + vekâletname suret harcı + baro vekâlet pulu + tebligat (borçlu × ücret) + gider avansı (kullanıcı girdisi). MTS (7155): alacağın yüzdesi, başvurma harcından az olamaz; başvurma ve peşin harç alınmaz. Tahsil harcı aşamaya göre oran (B-I-3); peşin harç (MTS'de MTS harcının başvurma harcını aşan kısmı) mahsup edilir; MTS'de haciz öncesi sonuçlanan takipte tahsil harcı yok. Cezaevi harcı tahsil edilen paranın yüzdesi (2548 s.K. md. 1), alacaklıdan. Vekâlet ücreti vekalet aracının motorundan girdi (kaynak: kod). Boş sayı −1, geçersiz −2.",
+    "girdiler": [
+        {
+            "ad": "takip_turu",
+            "tur": "metin",
+            "etiket": "Takip türü (ilamsiz, ilamli, mts)"
+        },
+        {
+            "ad": "asama",
+            "tur": "metin",
+            "etiket": "Tahsil aşaması (haciz_oncesi, haciz_sonrasi, satis, maas)"
+        },
+        {
+            "ad": "tutar",
+            "tur": "sayi",
+            "etiket": "Takip tutarı (TL)"
+        },
+        {
+            "ad": "borclu",
+            "tur": "sayi",
+            "etiket": "Borçlu sayısı"
+        },
+        {
+            "ad": "vekaletname",
+            "tur": "sayi",
+            "etiket": "Vekâletname sayısı (avukatsız 0)"
+        },
+        {
+            "ad": "tebligat",
+            "tur": "sayi",
+            "etiket": "Ödeme emri tebligat ücreti (TL / borçlu)"
+        },
+        {
+            "ad": "avans",
+            "tur": "sayi",
+            "etiket": "Gider avansı (TL)"
+        },
+        {
+            "ad": "tahsil",
+            "tur": "sayi",
+            "etiket": "Tahsil edilen tutar (TL)"
+        },
+        {
+            "ad": "vekalet_ucreti",
+            "tur": "sayi",
+            "etiket": "İcra vekâlet ücreti (TL)",
+            "kaynak": "kod",
+            "aciklama": "Vekalet ücreti aracının ortak motoru (AAÜT md. 11, bugünkü tarife) hesaplayıp verir; avukatsız takipte 0."
+        },
+        {
+            "ad": "basvurma_harci",
+            "tur": "sayi",
+            "etiket": "İcraya başvurma harcı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.basvurma (tarife B-I-1)."
+        },
+        {
+            "ad": "pesin_binde",
+            "tur": "sayi",
+            "etiket": "Peşin harç (binde)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.pesin_binde (HK md. 29)."
+        },
+        {
+            "ad": "oran_haciz_oncesi",
+            "tur": "sayi",
+            "etiket": "Tahsil harcı: hacizden önce (%)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.tahsil_haciz_oncesi (B-I-3/a)."
+        },
+        {
+            "ad": "oran_haciz_sonrasi",
+            "tur": "sayi",
+            "etiket": "Tahsil harcı: haciz sonrası, satıştan önce (%)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.tahsil_haciz_sonrasi (B-I-3/b)."
+        },
+        {
+            "ad": "oran_satis",
+            "tur": "sayi",
+            "etiket": "Tahsil harcı: satışla (%)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.tahsil_satis (B-I-3/c)."
+        },
+        {
+            "ad": "oran_maas",
+            "tur": "sayi",
+            "etiket": "Tahsil harcı: maaş / ücret haczi (%)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.tahsil_maas (B-I-3/d)."
+        },
+        {
+            "ad": "mts_yuzde",
+            "tur": "sayi",
+            "etiket": "MTS harcı (%)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.mts_yuzde (B-I-5; HK md. 29/A)."
+        },
+        {
+            "ad": "cezaevi_yuzde",
+            "tur": "sayi",
+            "etiket": "Cezaevi harcı (%)",
+            "kaynak": "parametre",
+            "aciklama": "icramasrafi_tarife.cezaevi_yuzde (2548 s.K. md. 1)."
+        },
+        {
+            "ad": "vekalet_suret_harci",
+            "tur": "sayi",
+            "etiket": "Vekâletname suret harcı (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.vekalet_suret ((1) s. tarife D; dava harcı aracıyla ortak)."
+        },
+        {
+            "ad": "vekalet_pulu",
+            "tur": "sayi",
+            "etiket": "Baro vekâlet pulu (TL)",
+            "kaynak": "parametre",
+            "aciklama": "davaharci_tarife.vekalet_pulu (Avukatlık K. md. 27; dava harcı aracıyla ortak)."
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "takip_turu = \"ilamsiz\" veya takip_turu = \"ilamli\" veya takip_turu = \"mts\"",
+            "mesaj": "Takip türünü seçin.",
+            "alan": "takip_turu"
+        },
+        {
+            "kosul": "tutar > 0 ve tutar <= 1000000000000",
+            "mesaj": "Takip tutarını girin (0'dan büyük, ör. 100.000,00).",
+            "alan": "tutar"
+        },
+        {
+            "kosul": "aşağı(borclu) = borclu ve borclu >= 1 ve borclu <= 100",
+            "mesaj": "Borçlu sayısı 1 ile 100 arasında tam sayı olmalı.",
+            "alan": "borclu"
+        },
+        {
+            "kosul": "aşağı(vekaletname) = vekaletname ve vekaletname >= 0 ve vekaletname <= 50",
+            "mesaj": "Vekâletname sayısı 0 ile 50 arasında tam sayı olmalı.",
+            "alan": "vekaletname"
+        },
+        {
+            "kosul": "tebligat >= 0 ve tebligat <= 100000",
+            "mesaj": "Tebligat ücreti 0 ile 100.000 TL arasında olmalı.",
+            "alan": "tebligat"
+        },
+        {
+            "kosul": "avans >= 0 ve avans <= 1000000000",
+            "mesaj": "Gider avansı 0 ile 1 milyar TL arasında olmalı.",
+            "alan": "avans"
+        },
+        {
+            "kosul": "asama = \"haciz_oncesi\" veya asama = \"haciz_sonrasi\" veya asama = \"satis\" veya asama = \"maas\"",
+            "mesaj": "Tahsil aşamasını seçin.",
+            "alan": "asama"
+        },
+        {
+            "kosul": "tahsil > 0 ve tahsil <= 1000000000000",
+            "mesaj": "Tahsil edilen tutarı girin (0'dan büyük).",
+            "alan": "tahsil"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "mts",
+            "formul": "takip_turu = \"mts\"",
+            "aciklama": "Merkezî Takip Sistemi takibi mi"
+        },
+        {
+            "ad": "mts_harci",
+            "formul": "eğer(mts; max(kuruş(tutar * mts_yuzde / 100); basvurma_harci); 0)",
+            "aciklama": "MTS harcı: alacağın yüzdesi, icraya başvurma harcından az olamaz"
+        },
+        {
+            "ad": "basvurma",
+            "formul": "eğer(mts; 0; basvurma_harci)",
+            "aciklama": "İcraya başvurma harcı (MTS'de ayrıca alınmaz)"
+        },
+        {
+            "ad": "pesin",
+            "formul": "eğer(takip_turu = \"ilamsiz\"; kuruş(tutar * pesin_binde / 1000); 0)",
+            "aciklama": "Peşin harç: yalnız ilamsız takipte"
+        },
+        {
+            "ad": "vekalet_suret",
+            "formul": "kuruş(vekaletname * vekalet_suret_harci)",
+            "aciklama": "Vekâletname suret harcı"
+        },
+        {
+            "ad": "vekalet_pulu_toplam",
+            "formul": "kuruş(vekaletname * vekalet_pulu)",
+            "aciklama": "Baro vekâlet pulu"
+        },
+        {
+            "ad": "tebligat_toplam",
+            "formul": "kuruş(borclu * tebligat)",
+            "aciklama": "Ödeme emri tebligatı (borçlu başına)"
+        },
+        {
+            "ad": "avans_tutari",
+            "formul": "avans",
+            "aciklama": "Gider avansı (icra dairesine göre; kullanıcı girdisi)"
+        },
+        {
+            "ad": "acilis_toplam",
+            "formul": "kuruş(basvurma + mts_harci + pesin + vekalet_suret + vekalet_pulu_toplam + tebligat_toplam + avans_tutari)",
+            "aciklama": "Takip açılışında yatırılan toplam"
+        },
+        {
+            "ad": "tahsil_orani",
+            "formul": "eğer(asama = \"haciz_oncesi\"; oran_haciz_oncesi; eğer(asama = \"haciz_sonrasi\"; oran_haciz_sonrasi; eğer(asama = \"satis\"; oran_satis; oran_maas)))",
+            "aciklama": "Tahsil aşamasına göre oran"
+        },
+        {
+            "ad": "tahsil_harci",
+            "formul": "eğer(mts ve asama = \"haciz_oncesi\"; 0; kuruş(tahsil * tahsil_orani / 100))",
+            "aciklama": "Tahsil harcı (MTS'de haciz öncesi sonuçlanan takipte alınmaz)"
+        },
+        {
+            "ad": "mahsup",
+            "formul": "eğer(mts; max(0; mts_harci - basvurma_harci); pesin)",
+            "aciklama": "Tahsil harcına mahsup edilen peşin harç (MTS'de MTS harcının başvurma harcını aşan kısmı)"
+        },
+        {
+            "ad": "odenecek_tahsil",
+            "formul": "max(0; kuruş(tahsil_harci - mahsup))",
+            "aciklama": "Mahsuptan sonra ödenecek tahsil harcı (borçluya yükletilir)"
+        },
+        {
+            "ad": "cezaevi",
+            "formul": "kuruş(tahsil * cezaevi_yuzde / 100)",
+            "aciklama": "Cezaevi harcı (alacaklının tahsilatından kesilir)"
+        },
+        {
+            "ad": "vekalet",
+            "formul": "vekalet_ucreti",
+            "aciklama": "İcra vekâlet ücreti (AAÜT md. 11)"
+        },
+        {
+            "ad": "borcluya_yuklenen",
+            "formul": "kuruş(acilis_toplam + odenecek_tahsil + vekalet)",
+            "aciklama": "Takip giderleri, tahsil harcı ve vekâlet ücreti (borçludan istenir)"
+        },
+        {
+            "ad": "alacakliya_kalan",
+            "formul": "kuruş(tahsil - cezaevi)",
+            "aciklama": "Tahsil edilen paradan cezaevi harcı düşüldükten sonra kalan"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "basvurma",
+            "etiket": "Başvurma harcı"
+        },
+        {
+            "ad": "mts_harci",
+            "etiket": "MTS harcı"
+        },
+        {
+            "ad": "pesin",
+            "etiket": "Peşin harç"
+        },
+        {
+            "ad": "vekalet_suret",
+            "etiket": "Vekâletname suret harcı"
+        },
+        {
+            "ad": "vekalet_pulu_toplam",
+            "etiket": "Baro vekâlet pulu"
+        },
+        {
+            "ad": "tebligat_toplam",
+            "etiket": "Tebligat"
+        },
+        {
+            "ad": "avans_tutari",
+            "etiket": "Gider avansı"
+        },
+        {
+            "ad": "acilis_toplam",
+            "etiket": "Açılış toplamı"
+        },
+        {
+            "ad": "tahsil_harci",
+            "etiket": "Tahsil harcı"
+        },
+        {
+            "ad": "mahsup",
+            "etiket": "Mahsup edilen peşin harç"
+        },
+        {
+            "ad": "odenecek_tahsil",
+            "etiket": "Ödenecek tahsil harcı"
+        },
+        {
+            "ad": "cezaevi",
+            "etiket": "Cezaevi harcı"
+        },
+        {
+            "ad": "vekalet",
+            "etiket": "Vekâlet ücreti"
+        },
+        {
+            "ad": "borcluya_yuklenen",
+            "etiket": "Borçluya yüklenen toplam"
+        },
+        {
+            "ad": "alacakliya_kalan",
+            "etiket": "Alacaklıya kalan (cezaevi harcı sonrası)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "Ö1 ilamsız açılış 100.000",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 16000.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "mts_harci": 0.0,
+                "pesin": 500.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1765.0,
+                "tahsil_harci": 4550.0,
+                "mahsup": 500.0,
+                "odenecek_tahsil": 4050.0,
+                "cezaevi": 2000.0,
+                "vekalet": 16000.0,
+                "borcluya_yuklenen": 21815.0,
+                "alacakliya_kalan": 98000.0
+            }
+        },
+        {
+            "ad": "Ö2 3 borçlu e-tebligat",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 3.0,
+                "vekaletname": 1.0,
+                "tebligat": 20.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 16000.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "mts_harci": 0.0,
+                "pesin": 500.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 60.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1560.0,
+                "tahsil_harci": 4550.0,
+                "mahsup": 500.0,
+                "odenecek_tahsil": 4050.0,
+                "cezaevi": 2000.0,
+                "vekalet": 16000.0,
+                "borcluya_yuklenen": 21610.0,
+                "alacakliya_kalan": 98000.0
+            }
+        },
+        {
+            "ad": "Ö3 ilamlı",
+            "girdi": {
+                "takip_turu": "ilamli",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 16000.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "mts_harci": 0.0,
+                "pesin": 0.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1265.0,
+                "tahsil_harci": 4550.0,
+                "mahsup": 0.0,
+                "odenecek_tahsil": 4550.0,
+                "cezaevi": 2000.0,
+                "vekalet": 16000.0,
+                "borcluya_yuklenen": 21815.0,
+                "alacakliya_kalan": 98000.0
+            }
+        },
+        {
+            "ad": "Ö5 haciz sonrası",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_sonrasi",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 16000.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "mts_harci": 0.0,
+                "pesin": 500.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1765.0,
+                "tahsil_harci": 9100.0,
+                "mahsup": 500.0,
+                "odenecek_tahsil": 8600.0,
+                "cezaevi": 2000.0,
+                "vekalet": 16000.0,
+                "borcluya_yuklenen": 26365.0,
+                "alacakliya_kalan": 98000.0
+            }
+        },
+        {
+            "ad": "Ö6 satış",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "satis",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 16000.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "mts_harci": 0.0,
+                "pesin": 500.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1765.0,
+                "tahsil_harci": 11380.0,
+                "mahsup": 500.0,
+                "odenecek_tahsil": 10880.0,
+                "cezaevi": 2000.0,
+                "vekalet": 16000.0,
+                "borcluya_yuklenen": 28645.0,
+                "alacakliya_kalan": 98000.0
+            }
+        },
+        {
+            "ad": "Ö9 MTS 5.000",
+            "girdi": {
+                "takip_turu": "mts",
+                "asama": "haciz_oncesi",
+                "tutar": 5000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 5000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "mts_harci": 732.0,
+                "pesin": 0.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1265.0,
+                "tahsil_harci": 0.0,
+                "mahsup": 0.0,
+                "odenecek_tahsil": 0.0,
+                "cezaevi": 100.0,
+                "vekalet": 0.0,
+                "borcluya_yuklenen": 1265.0,
+                "alacakliya_kalan": 4900.0
+            }
+        },
+        {
+            "ad": "Ö9 MTS 60.000",
+            "girdi": {
+                "takip_turu": "mts",
+                "asama": "haciz_oncesi",
+                "tutar": 60000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 60000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "mts_harci": 1200.0,
+                "pesin": 0.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1733.0,
+                "tahsil_harci": 0.0,
+                "mahsup": 468.0,
+                "odenecek_tahsil": 0.0,
+                "cezaevi": 1200.0,
+                "vekalet": 0.0,
+                "borcluya_yuklenen": 1733.0,
+                "alacakliya_kalan": 58800.0
+            }
+        },
+        {
+            "ad": "MTS 60.000 haciz sonrası",
+            "girdi": {
+                "takip_turu": "mts",
+                "asama": "haciz_sonrasi",
+                "tutar": 60000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 60000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 0.0,
+                "mts_harci": 1200.0,
+                "pesin": 0.0,
+                "vekalet_suret": 104.0,
+                "vekalet_pulu_toplam": 164.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 0.0,
+                "acilis_toplam": 1733.0,
+                "tahsil_harci": 5460.0,
+                "mahsup": 468.0,
+                "odenecek_tahsil": 4992.0,
+                "cezaevi": 1200.0,
+                "vekalet": 0.0,
+                "borcluya_yuklenen": 6725.0,
+                "alacakliya_kalan": 58800.0
+            }
+        },
+        {
+            "ad": "Maaş haczi kısmi tahsil, avanslı",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "maas",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 0.0,
+                "tebligat": 265.0,
+                "avans": 1500.0,
+                "tahsil": 40000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "beklenen": {
+                "basvurma": 732.0,
+                "mts_harci": 0.0,
+                "pesin": 500.0,
+                "vekalet_suret": 0.0,
+                "vekalet_pulu_toplam": 0.0,
+                "tebligat_toplam": 265.0,
+                "avans_tutari": 1500.0,
+                "acilis_toplam": 2997.0,
+                "tahsil_harci": 1820.0,
+                "mahsup": 500.0,
+                "odenecek_tahsil": 1320.0,
+                "cezaevi": 800.0,
+                "vekalet": 0.0,
+                "borcluya_yuklenen": 4317.0,
+                "alacakliya_kalan": 39200.0
+            }
+        },
+        {
+            "ad": "Hata: tür",
+            "girdi": {
+                "takip_turu": "x",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "hata": "Takip türünü seçin."
+        },
+        {
+            "ad": "Hata: tutar",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_oncesi",
+                "tutar": -1.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "hata": "Takip tutarını girin (0'dan büyük, ör. 100.000,00)."
+        },
+        {
+            "ad": "Hata: borçlu 0",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 0.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "hata": "Borçlu sayısı 1 ile 100 arasında tam sayı olmalı."
+        },
+        {
+            "ad": "Hata: avans negatif",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": -5.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "hata": "Gider avansı 0 ile 1 milyar TL arasında olmalı."
+        },
+        {
+            "ad": "Hata: aşama",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "x",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 100000.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "hata": "Tahsil aşamasını seçin."
+        },
+        {
+            "ad": "Hata: tahsil",
+            "girdi": {
+                "takip_turu": "ilamsiz",
+                "asama": "haciz_oncesi",
+                "tutar": 100000.0,
+                "borclu": 1.0,
+                "vekaletname": 1.0,
+                "tebligat": 265.0,
+                "avans": 0.0,
+                "tahsil": 0.0,
+                "vekalet_ucreti": 0.0,
+                "basvurma_harci": 732.0,
+                "pesin_binde": 5.0,
+                "oran_haciz_oncesi": 4.55,
+                "oran_haciz_sonrasi": 9.1,
+                "oran_satis": 11.38,
+                "oran_maas": 4.55,
+                "mts_yuzde": 2.0,
+                "cezaevi_yuzde": 2.0,
+                "vekalet_suret_harci": 104.0,
+                "vekalet_pulu": 164.0
+            },
+            "hata": "Tahsil edilen tutarı girin (0'dan büyük)."
+        }
+    ]
+}

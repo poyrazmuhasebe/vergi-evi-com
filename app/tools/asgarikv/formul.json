@@ -1,0 +1,497 @@
+{
+    "bicim": 1,
+    "aciklama": "Yurt içi asgari kurumlar vergisi kontrolü (KVK md. 32/C; geçici vergide 32/C-4) = App\\Tools\\Asgarikv\\Calculator::hesapla. Matrah akışı kurumlar vergisi aracının hesabıyla aynıdır (Kurumlarvergisi\\Calculator::hesapla adımları buraya kopyalandı; halka arz ve muafiyet yok, mahsup yok); ek olarak eşik matrah ve tampon. Oranlar kurumlar vergisi aracının parametrelerinden (hesap döneminin 31 Aralık tarihindeki değerleri) kodda okunur ve girdi olarak gelir. Tutarların biçim/negatif/üst sınır denetimi ve ticari kârın girilmesi formda (kodda) yapılır.",
+    "girdiler": [
+        {
+            "ad": "ticari",
+            "tur": "sayi",
+            "etiket": "Ticari bilanço kârı (zarar negatif, TL)"
+        },
+        {
+            "ad": "kkeg",
+            "tur": "sayi",
+            "etiket": "Kanunen kabul edilmeyen giderler (TL)"
+        },
+        {
+            "ad": "istisna_asgari",
+            "tur": "sayi",
+            "etiket": "Asgari matrahtan da düşülen istisnalar (zarar olsa dahi indirilecekler, TL)"
+        },
+        {
+            "ad": "gecmis_zarar",
+            "tur": "sayi",
+            "etiket": "Geçmiş yıl zararları (TL)"
+        },
+        {
+            "ad": "istisna_diger",
+            "tur": "sayi",
+            "etiket": "Asgari matrahtan düşülemeyen diğer istisna ve indirimler (TL)"
+        },
+        {
+            "ad": "kurum",
+            "tur": "secim",
+            "etiket": "Kurum türü",
+            "secenekler": [
+                "genel",
+                "finans",
+                "yid"
+            ]
+        },
+        {
+            "ad": "ihracat",
+            "tur": "sayi",
+            "etiket": "İhracat kazancı (TL)"
+        },
+        {
+            "ad": "uretim",
+            "tur": "sayi",
+            "etiket": "Üretim faaliyeti kazancı (TL)"
+        },
+        {
+            "ad": "zarar_asgari",
+            "tur": "sayi",
+            "etiket": "Geçmiş yıl zararı asgari matrahtan da düşülür (1/0)"
+        },
+        {
+            "ad": "genel_oran",
+            "tur": "sayi",
+            "etiket": "Genel kurumlar vergisi oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_genel_oran (hesap döneminin 31 Aralık tarihindeki değeri)"
+        },
+        {
+            "ad": "finans_oran",
+            "tur": "sayi",
+            "etiket": "Finansal kurumlar ve YİD/KÖİ oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_finans_oran"
+        },
+        {
+            "ad": "asgari_oran",
+            "tur": "sayi",
+            "etiket": "Asgari kurumlar vergisi oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_asgari_oran"
+        },
+        {
+            "ad": "ihracat_puan",
+            "tur": "sayi",
+            "etiket": "İhracat indirimi (puan)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_ihracat_puan"
+        },
+        {
+            "ad": "uretim_puan",
+            "tur": "sayi",
+            "etiket": "Üretim indirimi (puan)",
+            "kaynak": "parametre",
+            "aciklama": "kurumlarvergisi_uretim_puan"
+        }
+    ],
+    "dogrulamalar": [],
+    "adimlar": [
+        {
+            "ad": "kurum_kazanci",
+            "formul": "ticari + kkeg",
+            "aciklama": "Kurum kazancı = ticari bilanço kârı + KKEG (md. 32/C-6)"
+        },
+        {
+            "ad": "zarar_oncesi_kazanc",
+            "formul": "kurum_kazanci - istisna_asgari",
+            "aciklama": "Asgari matrahtan da düşülen istisnalar düşülmüş kazanç"
+        },
+        {
+            "ad": "kazanc_var",
+            "formul": "zarar_oncesi_kazanc > 0",
+            "aciklama": "Kazanç yoksa geçmiş yıl zararı ve diğer indirimler kullanılamaz"
+        },
+        {
+            "ad": "gecmis_zarar_kul",
+            "formul": "eğer(kazanc_var; min(zarar_oncesi_kazanc; gecmis_zarar); 0)",
+            "aciklama": "Mahsup edilen geçmiş yıl zararı (kazançla sınırlı)"
+        },
+        {
+            "ad": "zarar_sonrasi_kazanc",
+            "formul": "eğer(kazanc_var; zarar_oncesi_kazanc - gecmis_zarar_kul; 0)",
+            "aciklama": "Geçmiş yıl zararı düşülmüş kazanç"
+        },
+        {
+            "ad": "istisna_diger_kul",
+            "formul": "eğer(kazanc_var; min(zarar_sonrasi_kazanc; istisna_diger); 0)",
+            "aciklama": "Kullanılan diğer istisna ve indirimler"
+        },
+        {
+            "ad": "matrah",
+            "formul": "eğer(kazanc_var; zarar_sonrasi_kazanc - istisna_diger_kul; 0)",
+            "aciklama": "Normal kurumlar vergisi matrahı"
+        },
+        {
+            "ad": "donem_zarari",
+            "formul": "eğer(kazanc_var; 0; -zarar_oncesi_kazanc)",
+            "aciklama": "Dönem zararı"
+        },
+        {
+            "ad": "oran",
+            "formul": "eğer(kurum = \"genel\"; genel_oran; finans_oran)",
+            "aciklama": "Genel oran ya da finansal kurum / YİD-KÖİ oranı"
+        },
+        {
+            "ad": "ihracat_kul",
+            "formul": "min(ihracat; matrah)",
+            "aciklama": "İndirimli orana tabi ihracat kazancı (en fazla matrah kadar)"
+        },
+        {
+            "ad": "uretim_kul",
+            "formul": "min(uretim; matrah - ihracat_kul)",
+            "aciklama": "İndirimli orana tabi üretim kazancı"
+        },
+        {
+            "ad": "vazgecilen",
+            "formul": "ihracat_kul * ihracat_puan / 100 + uretim_kul * uretim_puan / 100",
+            "aciklama": "İndirimli oranlar nedeniyle alınmayan vergi"
+        },
+        {
+            "ad": "hesaplanan",
+            "formul": "matrah * oran / 100 - vazgecilen",
+            "aciklama": "Hesaplanan kurumlar (geçici) vergisi"
+        },
+        {
+            "ad": "asgari_zarar",
+            "formul": "eğer(zarar_asgari = 1; gecmis_zarar_kul; 0)",
+            "aciklama": "Asgari matrahtan düşülen geçmiş yıl zararı (normal hesapta mahsup edilenle sınırlı)"
+        },
+        {
+            "ad": "asgari_matrah",
+            "formul": "max(0; kurum_kazanci - istisna_asgari - asgari_zarar)",
+            "aciklama": "Asgari matrah (md. 32/C-2)"
+        },
+        {
+            "ad": "asgari_brut",
+            "formul": "asgari_matrah * asgari_oran / 100",
+            "aciklama": "Asgari vergi (indirim öncesi)"
+        },
+        {
+            "ad": "asgari_net",
+            "formul": "max(0; asgari_brut - vazgecilen)",
+            "aciklama": "Asgari KV − indirimli oran nedeniyle alınmayan vergi (md. 32/C-3)"
+        },
+        {
+            "ad": "tahakkuk",
+            "formul": "max(hesaplanan; asgari_net)",
+            "aciklama": "Tahakkuk = en büyüğü"
+        },
+        {
+            "ad": "asgari_fark",
+            "formul": "tahakkuk - hesaplanan",
+            "aciklama": "Asgari vergi nedeniyle eklenen fark (> 0 ise asgari vergi devrede)"
+        },
+        {
+            "ad": "esik",
+            "formul": "eğer(oran > 0; asgari_brut * 100 / oran; 0)",
+            "aciklama": "Eşik matrah: normal matrah bunun altına inerse asgari vergi devreye girer (indirimli oran payı sabit)"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "kurumKazanci",
+            "formul": "kurum_kazanci",
+            "etiket": "Kurum kazancı"
+        },
+        {
+            "ad": "istisnaAsgari",
+            "formul": "istisna_asgari",
+            "etiket": "Asgari matrahtan da düşülen istisnalar"
+        },
+        {
+            "ad": "gecmisZarar",
+            "formul": "gecmis_zarar_kul",
+            "etiket": "Mahsup edilen geçmiş yıl zararı"
+        },
+        {
+            "ad": "istisnaDiger",
+            "formul": "istisna_diger_kul",
+            "etiket": "Kullanılan diğer istisna ve indirimler"
+        },
+        {
+            "ad": "donemZarari",
+            "formul": "donem_zarari",
+            "etiket": "Dönem zararı"
+        },
+        {
+            "ad": "matrah",
+            "formul": "matrah",
+            "etiket": "Matrah"
+        },
+        {
+            "ad": "oran",
+            "formul": "oran",
+            "etiket": "Oran (%)"
+        },
+        {
+            "ad": "vazgecilen",
+            "formul": "vazgecilen",
+            "etiket": "Alınmayan vergi"
+        },
+        {
+            "ad": "hesaplanan",
+            "formul": "hesaplanan",
+            "etiket": "Hesaplanan vergi"
+        },
+        {
+            "ad": "asgariZarar",
+            "formul": "asgari_zarar",
+            "etiket": "Asgari matrahtan düşülen zarar"
+        },
+        {
+            "ad": "asgariMatrah",
+            "formul": "asgari_matrah",
+            "etiket": "Asgari matrah"
+        },
+        {
+            "ad": "asgariBrut",
+            "formul": "asgari_brut",
+            "etiket": "Asgari vergi (indirim öncesi)"
+        },
+        {
+            "ad": "asgariNet",
+            "formul": "asgari_net",
+            "etiket": "Asgari kurumlar vergisi"
+        },
+        {
+            "ad": "fark",
+            "formul": "asgari_fark",
+            "etiket": "Asgari vergi farkı"
+        },
+        {
+            "ad": "tahakkuk",
+            "formul": "tahakkuk",
+            "etiket": "Tahakkuk eden vergi"
+        },
+        {
+            "ad": "esik",
+            "formul": "esik",
+            "etiket": "Eşik matrah"
+        },
+        {
+            "ad": "tampon",
+            "formul": "matrah - esik",
+            "etiket": "Tampon (matrah − eşik)"
+        },
+        {
+            "ad": "efektif",
+            "formul": "eğer(kurum_kazanci > 0; tahakkuk / kurum_kazanci * 100; 0)",
+            "etiket": "Efektif oran (kurum kazancına göre, %)"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "İçerik örneği (zarar asgari matrahtan düşülür)",
+            "girdi": {
+                "ticari": 20000000.0,
+                "kkeg": 1000000.0,
+                "istisna_asgari": 3000000.0,
+                "gecmis_zarar": 4000000.0,
+                "istisna_diger": 9000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "kurumKazanci": 21000000.0,
+                "matrah": 5000000.0,
+                "hesaplanan": 1250000.0,
+                "asgariMatrah": 14000000.0,
+                "asgariNet": 1400000.0,
+                "fark": 150000.0,
+                "tahakkuk": 1400000.0,
+                "esik": 5600000.0,
+                "tampon": -600000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İçerik örneği efektif oran",
+            "girdi": {
+                "ticari": 20000000.0,
+                "kkeg": 1000000.0,
+                "istisna_asgari": 3000000.0,
+                "gecmis_zarar": 4000000.0,
+                "istisna_diger": 9000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "efektif": 6.6667
+            },
+            "tolerans": 0.0001
+        },
+        {
+            "ad": "İçerik örneği (tebliğ görüşü: zarar düşülmez)",
+            "girdi": {
+                "ticari": 20000000.0,
+                "kkeg": 1000000.0,
+                "istisna_asgari": 3000000.0,
+                "gecmis_zarar": 4000000.0,
+                "istisna_diger": 9000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "asgariMatrah": 18000000.0,
+                "asgariNet": 1800000.0,
+                "fark": 550000.0,
+                "esik": 7200000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Asgari vergi devrede değil",
+            "girdi": {
+                "ticari": 20000000.0,
+                "kkeg": 1000000.0,
+                "istisna_asgari": 3000000.0,
+                "gecmis_zarar": 4000000.0,
+                "istisna_diger": 5000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "matrah": 9000000.0,
+                "hesaplanan": 2250000.0,
+                "fark": 0.0,
+                "tampon": 3400000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Geçici vergi örneği (1. dönem)",
+            "girdi": {
+                "ticari": 3000000.0,
+                "kkeg": 0.0,
+                "istisna_asgari": 0.0,
+                "gecmis_zarar": 0.0,
+                "istisna_diger": 2000000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "hesaplanan": 250000.0,
+                "asgariNet": 300000.0,
+                "fark": 50000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Dönem zararı",
+            "girdi": {
+                "ticari": -1000000.0,
+                "kkeg": 200000.0,
+                "istisna_asgari": 0.0,
+                "gecmis_zarar": 0.0,
+                "istisna_diger": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "matrah": 0.0,
+                "asgariNet": 0.0,
+                "fark": 0.0,
+                "donemZarari": 800000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "İhracat indirimi asgari vergiden düşülür",
+            "girdi": {
+                "ticari": 8000000.0,
+                "kkeg": 200000.0,
+                "istisna_asgari": 0.0,
+                "gecmis_zarar": 0.0,
+                "istisna_diger": 0.0,
+                "kurum": "genel",
+                "ihracat": 5000000.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "vazgecilen": 250000.0,
+                "hesaplanan": 1800000.0,
+                "asgariNet": 570000.0,
+                "fark": 0.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "Finansal kurum %30",
+            "girdi": {
+                "ticari": 10000000.0,
+                "kkeg": 0.0,
+                "istisna_asgari": 0.0,
+                "gecmis_zarar": 0.0,
+                "istisna_diger": 8000000.0,
+                "kurum": "finans",
+                "ihracat": 0.0,
+                "uretim": 0.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 1.0
+            },
+            "beklenen": {
+                "hesaplanan": 600000.0,
+                "asgariNet": 1000000.0,
+                "fark": 400000.0,
+                "esik": 3333333.33
+            },
+            "tolerans": 0.005
+        }
+    ]
+}

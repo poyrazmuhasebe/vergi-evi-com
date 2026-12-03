@@ -1,0 +1,610 @@
+{
+  "bicim": 1,
+  "aciklama": "Fazla çalışma (4857 md. 41): saatlik = aylık brüt / aylık saat; %50 fazla çalışma ve %25 fazla sürelerle çalışma; SGK/işsizlik yalnız tavan altında kalan kısımdan; gelir vergisi = tarife(K + FM matrahı) − tarife(K) (K boşsa Ocak maaşının GV matrahı; ücret tarifesi param.gv_tarife_ucret); damga = brüt × binde. Oranlar, tavan ve aylık saat Bordro::params() / Yıllık Parametreler'den girdi olarak gelir. Kuruş yuvarlaması kuruş(x) işleviyle (koddaki Num::round2 ile birebir).",
+  "girdiler": [
+    {
+      "ad": "aylik",
+      "tur": "sayi",
+      "etiket": "Aylık brüt ücret (TL)"
+    },
+    {
+      "ad": "saat50",
+      "tur": "sayi",
+      "etiket": "Fazla çalışma saati (%50)"
+    },
+    {
+      "ad": "saat25",
+      "tur": "sayi",
+      "etiket": "Fazla sürelerle çalışma saati (%25)"
+    },
+    {
+      "ad": "kum_var",
+      "tur": "sayi",
+      "etiket": "Kümülatif matrah girildi mi (1/0)",
+      "kaynak": "kod",
+      "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."
+    },
+    {
+      "ad": "kumulatif",
+      "tur": "sayi",
+      "etiket": "Önceki kümülatif GV matrahı (TL)"
+    },
+    {
+      "ad": "aylik_saat",
+      "tur": "sayi",
+      "etiket": "Aylık çalışma saati"
+    },
+    {
+      "ad": "tavan",
+      "tur": "sayi",
+      "etiket": "SGK tavanı",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "sgk_isci",
+      "tur": "sayi",
+      "etiket": "SGK işçi payı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "issizlik_isci",
+      "tur": "sayi",
+      "etiket": "İşsizlik işçi payı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "damga_binde",
+      "tur": "sayi",
+      "etiket": "Ücret damga vergisi (binde)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "aylik > 0",
+      "mesaj": "Aylık brüt ücreti girin (0'dan büyük olmalı)."
+    },
+    {
+      "kosul": "aylik <= 100000000",
+      "mesaj": "Aylık brüt ücret en fazla 100.000.000 TL olabilir."
+    },
+    {
+      "kosul": "saat50 >= 0 ve saat25 >= 0 ve saat50 <= 1000 ve saat25 <= 1000",
+      "mesaj": "Saat sayıları 0 ile 1.000 arasında olmalıdır."
+    },
+    {
+      "kosul": "saat50 + saat25 > 0",
+      "mesaj": "Fazla çalışma ya da fazla sürelerle çalışma saatini girin."
+    },
+    {
+      "kosul": "kum_var = 0 veya (kumulatif >= 0 ve kumulatif <= 10000000000)",
+      "mesaj": "Kümülatif matrah 0 ya da pozitif bir tutar olmalıdır."
+    },
+    {
+      "kosul": "aylik_saat > 0",
+      "mesaj": "Aylık çalışma saati 0'dan büyük olmalıdır."
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "saatlik",
+      "formul": "aylik / aylik_saat",
+      "aciklama": "Saatlik ücret"
+    },
+    {
+      "ad": "fazla_calisma_ucreti",
+      "formul": "kuruş(saatlik * 1,5 * saat50)",
+      "aciklama": "Fazla çalışma ücreti (%50) (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "fazla_sure_ucreti",
+      "formul": "kuruş(saatlik * 1,25 * saat25)",
+      "aciklama": "Fazla sürelerle çalışma ücreti (%25) (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "brut",
+      "formul": "kuruş(fazla_calisma_ucreti + fazla_sure_ucreti)",
+      "aciklama": "Fazla mesai brüt (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "ocak_sgk_matrahi",
+      "formul": "min(aylik; tavan)",
+      "aciklama": "Ocak maaşı: SGK matrahı"
+    },
+    {
+      "ad": "ocak_sgk_payi",
+      "formul": "kuruş(ocak_sgk_matrahi * sgk_isci / 100)",
+      "aciklama": "Ocak maaşı: SGK işçi payı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "ocak_issizlik_payi",
+      "formul": "kuruş(ocak_sgk_matrahi * issizlik_isci / 100)",
+      "aciklama": "Ocak maaşı: işsizlik işçi payı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "ocak_gv_matrahi",
+      "formul": "kuruş(aylik - ocak_sgk_payi - ocak_issizlik_payi)",
+      "aciklama": "Ocak maaşı: GV matrahı (kümülatif boşsa kullanılır) (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "onceki_kumulatif",
+      "formul": "eğer(kum_var = 1; kumulatif; ocak_gv_matrahi)",
+      "aciklama": "Fazla mesai öncesi kümülatif GV matrahı"
+    },
+    {
+      "ad": "sgk_matrahi",
+      "formul": "max(0; min(aylik + brut; tavan) - min(aylik; tavan))",
+      "aciklama": "Fazla mesainin SGK tavanı altında kalan kısmı"
+    },
+    {
+      "ad": "sgk",
+      "formul": "kuruş(sgk_matrahi * sgk_isci / 100)",
+      "aciklama": "SGK işçi payı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "issizlik_payi",
+      "formul": "kuruş(sgk_matrahi * issizlik_isci / 100)",
+      "aciklama": "İşsizlik işçi payı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "gv_matrahi",
+      "formul": "kuruş(brut - sgk - issizlik_payi)",
+      "aciklama": "GV matrahı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "gv",
+      "formul": "kuruş(dilim(onceki_kumulatif + gv_matrahi; param.gv_tarife_ucret) - dilim(onceki_kumulatif; param.gv_tarife_ucret))",
+      "aciklama": "Gelir vergisi (kümülatif tarife farkı) (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "damga",
+      "formul": "kuruş(brut * damga_binde / 1000)",
+      "aciklama": "Damga vergisi (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "net",
+      "formul": "kuruş(brut - sgk - issizlik_payi - gv - damga)",
+      "aciklama": "Net fazla mesai (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "saatlik_kurus",
+      "formul": "kuruş(saatlik)",
+      "aciklama": "Saatlik ücret (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "saatlik50",
+      "formul": "kuruş(saatlik * 1,5)",
+      "aciklama": "Saatlik %50 zamlı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "saatlik25",
+      "formul": "kuruş(saatlik * 1,25)",
+      "aciklama": "Saatlik %25 zamlı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "kumulatif_kurus",
+      "formul": "kuruş(onceki_kumulatif)",
+      "aciklama": "Kümülatif matrah (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    },
+    {
+      "ad": "sgk_matrahi_kurus",
+      "formul": "kuruş(sgk_matrahi)",
+      "aciklama": "SGK matrahı (kuruşa yuvarlanır; yarım kuruş sıfırdan uzağa)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "saatlik",
+      "formul": "saatlik_kurus",
+      "etiket": "Saatlik ücret"
+    },
+    {
+      "ad": "saatlik50",
+      "etiket": "Saatlik ücret (%50 zamlı)"
+    },
+    {
+      "ad": "saatlik25",
+      "etiket": "Saatlik ücret (%25 zamlı)"
+    },
+    {
+      "ad": "fazlaCalisma",
+      "formul": "fazla_calisma_ucreti",
+      "etiket": "Fazla çalışma ücreti"
+    },
+    {
+      "ad": "fazlaSure",
+      "formul": "fazla_sure_ucreti",
+      "etiket": "Fazla sürelerle çalışma ücreti"
+    },
+    {
+      "ad": "brut",
+      "etiket": "Fazla mesai brüt"
+    },
+    {
+      "ad": "kumulatif",
+      "formul": "kumulatif_kurus",
+      "etiket": "Kümülatif matrah"
+    },
+    {
+      "ad": "sgkMatrah",
+      "formul": "sgk_matrahi_kurus",
+      "etiket": "SGK matrahı"
+    },
+    {
+      "ad": "sgk",
+      "etiket": "SGK işçi payı"
+    },
+    {
+      "ad": "issizlik",
+      "formul": "issizlik_payi",
+      "etiket": "İşsizlik işçi payı"
+    },
+    {
+      "ad": "gvMatrah",
+      "formul": "gv_matrahi",
+      "etiket": "GV matrahı"
+    },
+    {
+      "ad": "gv",
+      "etiket": "Gelir vergisi"
+    },
+    {
+      "ad": "damga",
+      "etiket": "Damga vergisi"
+    },
+    {
+      "ad": "net",
+      "etiket": "Net fazla mesai"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "İçerik örneği: 45.000, 10 saat %50 + 4 saat %25, Ocak",
+      "girdi": {
+        "aylik": 45000,
+        "saat50": 10,
+        "saat25": 4,
+        "kum_var": 0,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "beklenen": {
+        "saatlik": 200,
+        "fazlaCalisma": 3000,
+        "fazlaSure": 1000,
+        "brut": 4000,
+        "kumulatif": 38250,
+        "sgk": 560,
+        "issizlik": 40,
+        "gv": 510,
+        "damga": 30.36,
+        "net": 2859.64
+      }
+    },
+    {
+      "ad": "Dilim geçişi: kümülatif 398.000",
+      "girdi": {
+        "aylik": 45000,
+        "saat50": 10,
+        "saat25": 4,
+        "kum_var": 1,
+        "kumulatif": 398000,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "beklenen": {
+        "gv": 778,
+        "net": 2591.64
+      }
+    },
+    {
+      "ad": "Maaş SGK tavanı üstünde",
+      "girdi": {
+        "aylik": 300000,
+        "saat50": 10,
+        "saat25": 0,
+        "kum_var": 0,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "beklenen": {
+        "brut": 20000,
+        "sgk": 0,
+        "issizlik": 0,
+        "gvMatrah": 20000
+      }
+    },
+    {
+      "ad": "Tavanı kısmen aşan",
+      "girdi": {
+        "aylik": 290000,
+        "saat50": 10,
+        "saat25": 0,
+        "kum_var": 0,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "beklenen": {
+        "sgkMatrah": 7270,
+        "sgk": 1017.8
+      }
+    },
+    {
+      "ad": "Kesirli saat",
+      "girdi": {
+        "aylik": 33030,
+        "saat50": 7.5,
+        "saat25": 0,
+        "kum_var": 1,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "beklenen": {
+        "fazlaCalisma": 1651.5
+      }
+    },
+    {
+      "ad": "Saat yok",
+      "girdi": {
+        "aylik": 45000,
+        "saat50": 0,
+        "saat25": 0,
+        "kum_var": 0,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "hata": "Fazla çalışma ya da fazla sürelerle çalışma saatini girin."
+    },
+    {
+      "ad": "Brüt yok",
+      "girdi": {
+        "aylik": 0,
+        "saat50": 5,
+        "saat25": 0,
+        "kum_var": 0,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "hata": "Aylık brüt ücreti girin (0'dan büyük olmalı)."
+    },
+    {
+      "ad": "Negatif saat",
+      "girdi": {
+        "aylik": 45000,
+        "saat50": -1,
+        "saat25": 0,
+        "kum_var": 0,
+        "kumulatif": 0,
+        "aylik_saat": 225,
+        "tavan": 297270,
+        "sgk_isci": 14,
+        "issizlik_isci": 1,
+        "damga_binde": 7.59
+      },
+      "param": {
+        "gv_tarife_ucret": [
+          [
+            190000,
+            15
+          ],
+          [
+            400000,
+            20
+          ],
+          [
+            1500000,
+            27
+          ],
+          [
+            5300000,
+            35
+          ],
+          [
+            null,
+            40
+          ]
+        ]
+      },
+      "hata": "Saat sayıları 0 ile 1.000 arasında olmalıdır."
+    }
+  ]
+}

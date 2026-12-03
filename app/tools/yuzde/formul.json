@@ -1,0 +1,51 @@
+{
+  "bicim": 1,
+  "aciklama": "Yüzde hesapları: oran a × b / 100; kaç a / b × 100; değişim (b − a) / |a| × 100; ekle a × (1 ± b / 100); asıl a / (1 ± b / 100). Yuvarlama yalnız gösterimde. Açıklama metni koddadır.",
+  "girdiler": [
+    {"ad": "mod", "tur": "secim", "etiket": "Hesaplama türü", "secenekler": ["oran", "kac", "degisim", "ekle", "asil"]},
+    {"ad": "yon", "tur": "secim", "etiket": "Yön", "secenekler": ["artis", "azalis"]},
+    {"ad": "a", "tur": "sayi", "etiket": "Birinci sayı"},
+    {"ad": "aVar", "tur": "sayi", "etiket": "Birinci sayı girildi (1/0)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."},
+    {"ad": "b", "tur": "sayi", "etiket": "İkinci sayı"},
+    {"ad": "bVar", "tur": "sayi", "etiket": "İkinci sayı girildi (1/0)", "kaynak": "kod", "aciklama": "Kodda formdan türetilir (alanın dolu/geçerli olup olmadığı vb.)."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "mod = \"oran\" veya mod = \"kac\" veya mod = \"degisim\" veya mod = \"ekle\" veya mod = \"asil\"", "mesaj": "Hesaplama türünü seçin."},
+    {"kosul": "yon = \"artis\" veya yon = \"azalis\"", "mesaj": "Artış veya azalış seçin."},
+    {"kosul": "aVar = 1 ve mutlak(a) <= 1000000000000000", "mesaj": "Birinci sayıyı girin."},
+    {"kosul": "bVar = 1 ve mutlak(b) <= 1000000000000000", "mesaj": "İkinci sayıyı girin."},
+    {"kosul": "mod <> \"kac\" veya b <> 0", "mesaj": "İkinci sayı 0 olamaz; bir sayının 0'a oranı hesaplanamaz."},
+    {"kosul": "mod <> \"degisim\" veya a <> 0", "mesaj": "Başlangıç değeri 0 olamaz; 0'dan değişim yüzde olarak ifade edilemez."},
+    {"kosul": "mod <> \"asil\" veya eğer(yon = \"artis\"; 1 + b / 100; 1 - b / 100) <> 0", "mesaj": "%100 azalmış bir değerin aslı bulunamaz (sonuç 0 olur)."}
+  ],
+  "adimlar": [
+    {"ad": "k", "formul": "eğer(yon = \"artis\"; 1 + b / 100; 1 - b / 100)", "aciklama": "Artış/azalış çarpanı"},
+    {"ad": "sonuc", "formul": "eğer(mod = \"oran\"; a * b / 100; eğer(mod = \"kac\"; a / b * 100; eğer(mod = \"degisim\"; (b - a) / mutlak(a) * 100; eğer(mod = \"ekle\"; a * k; a / k))))", "aciklama": "Sonuç"},
+    {"ad": "fark", "formul": "eğer(mod = \"degisim\"; b - a; eğer(mod = \"ekle\"; sonuc - a; eğer(mod = \"asil\"; a - sonuc; 0)))", "aciklama": "Fark (değişim, ekle, asıl)"}
+  ],
+  "ciktilar": [
+    {"ad": "sonuc", "etiket": "Sonuç"},
+    {"ad": "fark", "etiket": "Fark"},
+    {"ad": "farkVar", "formul": "eğer(mod = \"degisim\" veya mod = \"ekle\" veya mod = \"asil\"; 1; 0)", "etiket": "Fark gösterilir (1/0)"}
+  ],
+  "testler": [
+    {"ad": "Oran: 2.500 × %18", "girdi": {"mod": "oran", "yon": "artis", "a": 2500.0, "aVar": 1, "b": 18.0, "bVar": 1}, "beklenen": {"sonuc": 450, "farkVar": 0}, "tolerans": 0.005},
+    {"ad": "Kaç: 450 / 2.500", "girdi": {"mod": "kac", "yon": "artis", "a": 450.0, "aVar": 1, "b": 2500.0, "bVar": 1}, "beklenen": {"sonuc": 18}, "tolerans": 0.005},
+    {"ad": "Artış 40.000 → 46.000", "girdi": {"mod": "degisim", "yon": "artis", "a": 40000.0, "aVar": 1, "b": 46000.0, "bVar": 1}, "beklenen": {"sonuc": 15, "fark": 6000}, "tolerans": 0.005},
+    {"ad": "Azalış 46.000 → 40.000", "girdi": {"mod": "degisim", "yon": "artis", "a": 46000.0, "aVar": 1, "b": 40000.0, "bVar": 1}, "beklenen": {"sonuc": -13.04}, "tolerans": 0.005},
+    {"ad": "Ekle %20", "girdi": {"mod": "ekle", "yon": "artis", "a": 1000.0, "aVar": 1, "b": 20.0, "bVar": 1}, "beklenen": {"sonuc": 1200}, "tolerans": 0.005},
+    {"ad": "Çıkar %20", "girdi": {"mod": "ekle", "yon": "azalis", "a": 1000.0, "aVar": 1, "b": 20.0, "bVar": 1}, "beklenen": {"sonuc": 800}, "tolerans": 0.005},
+    {"ad": "Asıl: %20 artışla 1.200", "girdi": {"mod": "asil", "yon": "artis", "a": 1200.0, "aVar": 1, "b": 20.0, "bVar": 1}, "beklenen": {"sonuc": 1000}, "tolerans": 0.005},
+    {"ad": "Asıl: %25 indirimle 750", "girdi": {"mod": "asil", "yon": "azalis", "a": 750.0, "aVar": 1, "b": 25.0, "bVar": 1}, "beklenen": {"sonuc": 1000}, "tolerans": 0.005},
+    {"ad": "Puan: 40 → 45", "girdi": {"mod": "degisim", "yon": "artis", "a": 40.0, "aVar": 1, "b": 45.0, "bVar": 1}, "beklenen": {"sonuc": 12.5}, "tolerans": 0.005},
+    {"ad": "Eksi taban -200 → -100", "girdi": {"mod": "degisim", "yon": "artis", "a": -200.0, "aVar": 1, "b": -100.0, "bVar": 1}, "beklenen": {"sonuc": 50}, "tolerans": 0.005},
+    {"ad": "Değişim yok", "girdi": {"mod": "degisim", "yon": "artis", "a": 10.0, "aVar": 1, "b": 10.0, "bVar": 1}, "beklenen": {"sonuc": 0, "fark": 0}},
+    {"ad": "Ondalık ve eksi girdi", "girdi": {"mod": "oran", "yon": "artis", "a": -1250.5, "aVar": 1, "b": 2.5, "bVar": 1}, "beklenen": {"sonuc": -31.2625}, "tolerans": 0.005},
+    {"ad": "Hata: bölen 0", "girdi": {"mod": "kac", "yon": "artis", "a": 5.0, "aVar": 1, "b": 0.0, "bVar": 1}, "hata": "İkinci sayı 0 olamaz; bir sayının 0'a oranı hesaplanamaz."},
+    {"ad": "Hata: başlangıç 0", "girdi": {"mod": "degisim", "yon": "artis", "a": 0.0, "aVar": 1, "b": 5.0, "bVar": 1}, "hata": "Başlangıç değeri 0 olamaz; 0'dan değişim yüzde olarak ifade edilemez."},
+    {"ad": "Hata: %100 azalış aslı", "girdi": {"mod": "asil", "yon": "azalis", "a": 50.0, "aVar": 1, "b": 100.0, "bVar": 1}, "hata": "%100 azalmış bir değerin aslı bulunamaz (sonuç 0 olur)."},
+    {"ad": "Hata: ikinci sayı boş", "girdi": {"mod": "oran", "yon": "artis", "a": 5.0, "aVar": 1, "b": 0.0, "bVar": 0}, "hata": "İkinci sayıyı girin."},
+    {"ad": "Hata: geçersiz tür", "girdi": {"mod": "zz", "yon": "artis", "a": 1.0, "aVar": 1, "b": 5.0, "bVar": 1}, "hata": "Hesaplama türünü seçin."},
+    {"ad": "Hata: geçersiz yön", "girdi": {"mod": "ekle", "yon": "x", "a": 100.0, "aVar": 1, "b": 5.0, "bVar": 1}, "hata": "Artış veya azalış seçin."}
+  ]
+}

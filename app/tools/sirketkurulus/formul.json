@@ -1,0 +1,1480 @@
+{
+  "bicim": 1,
+  "aciklama": "Şirket kuruluşu ve ticaret sicili işlemlerinin masrafı. Ticaret sicili harçları 492 s. HK (1) sayılı tarife C-I (2026 tutarları HKGT Seri No 98) ve belge harcı C-II-2 Türkiye genelinde aynıdır; limited, anonim ve kooperatif kuruluşu, sermaye artırımı ve pay devri HK md. 123/2 ile harçtan müstesnadır. TTSG ilan ücreti = kelime × birim (İTO 2026 tablosu; gerçek kişi ticarete başlama maktu, terk ilanı ücretsiz). Rekabet Kurumu payı limited/anonim kuruluşta sermayenin, artırımda artan kısmın on binde dördü (4054 md. 39/1-c). Oda hizmet ücretleri İTO 2026 tarifesinden (5174 md. 26) ya da 'Diğer oda' seçilince kullanıcı girdisi. Oda kayıt ücreti kullanıcı girdisi; kanuni aralığı brüt asgari ücretin %10–%50'si (5174 md. 24/2). Boş isteğe bağlı sayı 0, sayı olmayan girdi −1 (kod).",
+  "girdiler": [
+    {
+      "ad": "tur",
+      "tur": "secim",
+      "etiket": "İşletme / şirket türü",
+      "secenekler": [
+        "gercek",
+        "limited",
+        "anonim",
+        "kollektif",
+        "komandit",
+        "kooperatif"
+      ]
+    },
+    {
+      "ad": "islem",
+      "tur": "secim",
+      "etiket": "İşlem",
+      "secenekler": [
+        "kurulus",
+        "degisiklik",
+        "sermaye_artirimi",
+        "temsilci",
+        "pay_devri",
+        "sube",
+        "merkez_nakli",
+        "tasfiye",
+        "terkin"
+      ]
+    },
+    {
+      "ad": "sermaye",
+      "tur": "sayi",
+      "etiket": "Sermaye (kuruluşta esas sermaye, artırımda artırılan tutar)"
+    },
+    {
+      "ad": "kelime",
+      "tur": "sayi",
+      "etiket": "TTSG ilan kelime sayısı"
+    },
+    {
+      "ad": "temsilci",
+      "tur": "sayi",
+      "etiket": "Tescil edilecek temsilci (müdür, yetkili, tasfiye memuru) sayısı"
+    },
+    {
+      "ad": "imza",
+      "tur": "sayi",
+      "etiket": "Sicil müdürlüğünde imza beyanı verecek kişi sayısı"
+    },
+    {
+      "ad": "oda",
+      "tur": "secim",
+      "etiket": "Oda",
+      "secenekler": [
+        "ito",
+        "diger"
+      ]
+    },
+    {
+      "ad": "oda_ucret",
+      "tur": "sayi",
+      "etiket": "Oda hizmet ücretleri toplamı (diğer oda)"
+    },
+    {
+      "ad": "oda_kayit",
+      "tur": "sayi",
+      "etiket": "Oda kayıt ücreti"
+    },
+    {
+      "ad": "kadin_koop",
+      "tur": "sayi",
+      "kaynak": "kod",
+      "aciklama": "Kadın ya da engelli girişimi kooperatifi kutusu işaretliyse 1, değilse 0 (kod girdiden çevirir). Bu kooperatiflerin TTSG ilanları ücretsizdir (İTO 2026 tablosu)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "islem <> \"sermaye_artirimi\" veya tur = \"limited\" veya tur = \"anonim\" veya tur = \"kooperatif\"",
+      "mesaj": "Sermaye artırımı hesabı limited, anonim şirket ve kooperatif içindir; kollektif, komandit şirket ve şahıs işletmesinde \"Değişiklik\" işlemini seçin.",
+      "alan": "islem"
+    },
+    {
+      "kosul": "islem <> \"pay_devri\" veya tur = \"limited\"",
+      "mesaj": "Pay devri tescili limited şirket içindir; anonim şirkette pay devri ticaret siciline tescil edilmez.",
+      "alan": "islem"
+    },
+    {
+      "kosul": "islem <> \"tasfiye\" veya tur <> \"gercek\"",
+      "mesaj": "Tasfiye şirket ve kooperatifler içindir; şahıs işletmesinin kapanışı için \"Kayıt silme (terkin)\" işlemini seçin.",
+      "alan": "islem"
+    },
+    {
+      "kosul": "(islem <> \"kurulus\" ve islem <> \"sermaye_artirimi\") veya (tur <> \"limited\" ve tur <> \"anonim\") veya (sermaye > 0 ve sermaye <= 10000000000000)",
+      "mesaj": "Sermaye tutarını girin (kuruluşta esas sermaye, artırımda artırılan tutar).",
+      "alan": "sermaye"
+    },
+    {
+      "kosul": "kelime >= 0 ve kelime <= 1000000 ve aşağı(kelime) = kelime",
+      "mesaj": "İlan kelime sayısı 0 veya daha büyük bir tam sayı olmalı (en çok 1.000.000).",
+      "alan": "kelime"
+    },
+    {
+      "kosul": "temsilci >= 0 ve temsilci <= 1000 ve aşağı(temsilci) = temsilci",
+      "mesaj": "Temsilci sayısı 0 ile 1.000 arasında bir tam sayı olmalı.",
+      "alan": "temsilci"
+    },
+    {
+      "kosul": "imza >= 0 ve imza <= 1000 ve aşağı(imza) = imza",
+      "mesaj": "İmza beyanı verecek kişi sayısı 0 ile 1.000 arasında bir tam sayı olmalı.",
+      "alan": "imza"
+    },
+    {
+      "kosul": "oda_ucret >= 0 ve oda_ucret <= 10000000000000 ve oda_kayit >= 0 ve oda_kayit <= 10000000000000",
+      "mesaj": "Oda ücretleri 0 veya daha büyük olmalı.",
+      "alan": "oda_ucret,oda_kayit"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "harc_grubu",
+      "formul": "eğer(tur = \"gercek\" veya tur = \"kooperatif\"; \"gercek\"; eğer(tur = \"kollektif\" veya tur = \"komandit\"; \"sahis\"; \"sermaye\"))",
+      "aciklama": "Harç tarifesindeki grup: gerçek kişi ve kooperatif (a), şahıs şirketleri — kollektif, adi komandit (b), sermaye şirketleri (c)"
+    },
+    {
+      "ad": "sermaye_sirketi",
+      "formul": "eğer(tur = \"limited\" veya tur = \"anonim\"; 1; 0)",
+      "aciklama": "Limited ya da anonim şirket mi (1/0)"
+    },
+    {
+      "ad": "istisna_123",
+      "formul": "eğer((islem = \"kurulus\" ve (sermaye_sirketi = 1 veya tur = \"kooperatif\")) veya islem = \"sermaye_artirimi\" veya islem = \"pay_devri\"; 1; 0)",
+      "aciklama": "HK md. 123/2 harç istisnası (limited, anonim, kooperatif kuruluşu; sermaye artırımı; pay devri) uygulanıyor mu (1/0)"
+    },
+    {
+      "ad": "tescil_tutari",
+      "formul": "eğer(harc_grubu = \"gercek\"; param.ts_harc_tescil_gercek; eğer(harc_grubu = \"sahis\"; param.ts_harc_tescil_sahis; param.ts_harc_tescil_sermaye))",
+      "aciklama": "Tarife C-I-1: kuruluş, şube ve merkez nakli tescil harcı"
+    },
+    {
+      "ad": "temsilci_tutari",
+      "formul": "eğer(harc_grubu = \"gercek\"; param.ts_harc_temsilci_gercek; eğer(harc_grubu = \"sahis\"; param.ts_harc_temsilci_sahis; param.ts_harc_temsilci_sermaye))",
+      "aciklama": "Tarife C-I-2: temsilci tescil harcı (her kişi için)"
+    },
+    {
+      "ad": "degisiklik_tutari",
+      "formul": "eğer(harc_grubu = \"gercek\"; param.ts_harc_degisiklik_gercek; eğer(harc_grubu = \"sahis\"; param.ts_harc_degisiklik_sahis; param.ts_harc_degisiklik_sermaye))",
+      "aciklama": "Tarife C-I-3: değişiklik tescil harcı"
+    },
+    {
+      "ad": "terkin_tutari",
+      "formul": "eğer(harc_grubu = \"gercek\"; param.ts_harc_terkin_gercek; eğer(harc_grubu = \"sahis\"; param.ts_harc_terkin_sahis; param.ts_harc_terkin_sermaye))",
+      "aciklama": "Tarife C-I-4: kayıt silme (terkin) harcı"
+    },
+    {
+      "ad": "tescil_var",
+      "formul": "eğer((islem = \"kurulus\" ve istisna_123 = 0) veya islem = \"sube\" veya islem = \"merkez_nakli\"; 1; 0)",
+      "aciklama": "Tescil harcı ve sicil tasdiknamesi alınan işlem mi (İTO formülü)"
+    },
+    {
+      "ad": "harc_tescil",
+      "formul": "eğer(tescil_var = 1; tescil_tutari; 0)",
+      "aciklama": "Kuruluş, şube açılışı ya da merkez nakli tescil harcı"
+    },
+    {
+      "ad": "temsilci_uygulanan",
+      "formul": "eğer(islem = \"temsilci\" veya islem = \"tasfiye\" veya (islem = \"sube\" ve tur <> \"gercek\") veya (islem = \"kurulus\" ve harc_grubu = \"sahis\"); temsilci; 0)",
+      "aciklama": "Temsilci harcı alınan kişi sayısı (şube, kollektif/komandit kuruluşu, temsilci tescili, tasfiye memuru)"
+    },
+    {
+      "ad": "harc_temsilci",
+      "formul": "kuruş(temsilci_tutari * temsilci_uygulanan)",
+      "aciklama": "Temsilci tescil harcı toplamı"
+    },
+    {
+      "ad": "harc_degisiklik",
+      "formul": "eğer(islem = \"degisiklik\" veya islem = \"tasfiye\"; degisiklik_tutari; 0)",
+      "aciklama": "Değişiklik (adres, unvan, sözleşme; tasfiyeye giriş) tescil harcı"
+    },
+    {
+      "ad": "harc_terkin",
+      "formul": "eğer(islem = \"terkin\"; terkin_tutari; 0)",
+      "aciklama": "Kayıt silme (terkin) harcı"
+    },
+    {
+      "ad": "harc_toplam",
+      "formul": "kuruş(harc_tescil + harc_temsilci + harc_degisiklik + harc_terkin)",
+      "aciklama": "Ticaret sicili tescil harçları toplamı"
+    },
+    {
+      "ad": "tasdikname",
+      "formul": "eğer(tescil_var = 1; param.ts_harc_tasdikname; 0)",
+      "aciklama": "Ticaret sicili tasdiknamesi harcı (tarife C-II-2)"
+    },
+    {
+      "ad": "ttsg_birim",
+      "formul": "eğer(tur = \"kooperatif\" ve kadin_koop = 1; 0; eğer(tur = \"gercek\" ve (islem = \"kurulus\" veya islem = \"terkin\"); 0; eğer(tur = \"kooperatif\"; eğer(islem = \"kurulus\"; param.ttsg_kelime_koop_kurulus; param.ttsg_kelime_koop); eğer(islem = \"kurulus\"; param.ttsg_kelime_sirket_kurulus; param.ttsg_kelime_sirket))))",
+      "aciklama": "TTSG kelime ücreti (İTO 2026 tablosu); gerçek kişi kuruluşu maktu, terk ilanı ve kadın/engelli girişimi kooperatifi ücretsiz"
+    },
+    {
+      "ad": "ttsg_ilan",
+      "formul": "eğer(tur = \"gercek\" ve islem = \"kurulus\"; param.ttsg_gercek_baslama; kuruş(kelime * ttsg_birim))",
+      "aciklama": "TTSG ilan ücreti"
+    },
+    {
+      "ad": "rekabet_matrah",
+      "formul": "eğer(sermaye_sirketi = 1 ve (islem = \"kurulus\" veya islem = \"sermaye_artirimi\"); sermaye; 0)",
+      "aciklama": "Rekabet Kurumu payının matrahı: kuruluşta esas sermaye, artırımda artan kısım"
+    },
+    {
+      "ad": "rekabet_payi",
+      "formul": "kuruş(rekabet_matrah * param.rekabet_payi_onbinde / 10000)",
+      "aciklama": "Rekabet Kurumu payı (4054 md. 39/1-c, on binde)"
+    },
+    {
+      "ad": "resmi_toplam",
+      "formul": "kuruş(harc_toplam + tasdikname + ttsg_ilan + rekabet_payi)",
+      "aciklama": "Türkiye genelinde aynı kalemler (harç, belge harcı, TTSG, Rekabet payı)"
+    },
+    {
+      "ad": "ito_secili",
+      "formul": "eğer(oda = \"ito\"; 1; 0)",
+      "aciklama": "İstanbul Ticaret Odası tarifesi kullanılıyor mu (1/0)"
+    },
+    {
+      "ad": "kurulus_tasdikli",
+      "formul": "eğer(islem = \"kurulus\" ve istisna_123 = 1; 1; 0)",
+      "aciklama": "Kuruluş tasdik ve defter tasdik ücreti alınan kuruluş mu (limited, anonim, kooperatif)"
+    },
+    {
+      "ad": "oda_kurulus_tasdik",
+      "formul": "eğer(ito_secili = 1 ve kurulus_tasdikli = 1; param.ito_kurulus_tasdik; 0)",
+      "aciklama": "Oda kuruluş tasdik ücreti (İTO)"
+    },
+    {
+      "ad": "oda_defter_tasdik",
+      "formul": "eğer(ito_secili = 1 ve kurulus_tasdikli = 1; param.ito_defter_tasdik; 0)",
+      "aciklama": "Oda kuruluş defter tasdik ücreti (İTO)"
+    },
+    {
+      "ad": "oda_islem_ucreti",
+      "formul": "eğer(ito_secili = 1 ve (islem = \"sermaye_artirimi\" veya islem = \"pay_devri\"); param.ito_islem_ucreti; 0)",
+      "aciklama": "Sermaye artırımı / pay devri hizmet ücreti (İTO)"
+    },
+    {
+      "ad": "oda_ilan_gideri",
+      "formul": "eğer(ito_secili = 1; param.ito_ilan_gideri; 0)",
+      "aciklama": "İlan giderleri (İTO)"
+    },
+    {
+      "ad": "oda_imza",
+      "formul": "eğer(ito_secili = 1; kuruş(imza * param.ito_imza_beyani); 0)",
+      "aciklama": "Huzurda imza beyannamesi ücreti (İTO, kişi başına)"
+    },
+    {
+      "ad": "oda_hizmet",
+      "formul": "eğer(ito_secili = 1; kuruş(oda_kurulus_tasdik + oda_defter_tasdik + oda_islem_ucreti + oda_ilan_gideri + oda_imza); oda_ucret)",
+      "aciklama": "Oda hizmet ücretleri (İTO tarifesi ya da girilen tutar)"
+    },
+    {
+      "ad": "oda_kayit_ucreti",
+      "formul": "oda_kayit",
+      "aciklama": "Girilen oda kayıt ücreti"
+    },
+    {
+      "ad": "genel_toplam",
+      "formul": "kuruş(resmi_toplam + oda_hizmet + oda_kayit_ucreti)",
+      "aciklama": "Tahmini toplam masraf"
+    },
+    {
+      "ad": "oda_kayit_alt",
+      "formul": "kuruş(param.asgari_ucret_brut * param.oda_kayit_alt_orani / 100)",
+      "aciklama": "Oda kayıt ücretinin kanuni alt sınırı (5174 md. 24/2)"
+    },
+    {
+      "ad": "oda_kayit_ust",
+      "formul": "kuruş(param.asgari_ucret_brut * param.oda_kayit_ust_orani / 100)",
+      "aciklama": "Oda kayıt ücretinin kanuni üst sınırı (5174 md. 24/2)"
+    },
+    {
+      "ad": "asgari_sermaye",
+      "formul": "eğer(tur = \"anonim\"; param.asgari_sermaye_anonim; eğer(tur = \"limited\"; param.asgari_sermaye_limited; 0))",
+      "aciklama": "Asgari sermaye (7887 s. CK)"
+    },
+    {
+      "ad": "asgari_alti",
+      "formul": "eğer(islem = \"kurulus\" ve sermaye_sirketi = 1 ve sermaye < asgari_sermaye; 1; 0)",
+      "aciklama": "Kuruluş sermayesi asgari tutarın altında mı (1/0)"
+    },
+    {
+      "ad": "damga_istisna",
+      "formul": "eğer(sermaye_sirketi = 1 ve (islem = \"kurulus\" veya islem = \"sermaye_artirimi\" veya islem = \"pay_devri\"); 1; 0)",
+      "aciklama": "DVK (2) sayılı tablo IV-16 damga istisnası (anonim, limited şirketin kuruluş, pay devri, sermaye artırımı kâğıtları) uygulanıyor mu (1/0); diğer durumlarda damga vergisi hesaba dahil değil"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "istisna_123"
+    },
+    {
+      "ad": "harc_tescil"
+    },
+    {
+      "ad": "temsilci_uygulanan"
+    },
+    {
+      "ad": "harc_temsilci"
+    },
+    {
+      "ad": "harc_degisiklik"
+    },
+    {
+      "ad": "harc_terkin"
+    },
+    {
+      "ad": "harc_toplam"
+    },
+    {
+      "ad": "tasdikname"
+    },
+    {
+      "ad": "ttsg_birim"
+    },
+    {
+      "ad": "ttsg_ilan"
+    },
+    {
+      "ad": "rekabet_matrah"
+    },
+    {
+      "ad": "rekabet_payi"
+    },
+    {
+      "ad": "resmi_toplam"
+    },
+    {
+      "ad": "oda_kurulus_tasdik"
+    },
+    {
+      "ad": "oda_defter_tasdik"
+    },
+    {
+      "ad": "oda_islem_ucreti"
+    },
+    {
+      "ad": "oda_ilan_gideri"
+    },
+    {
+      "ad": "oda_imza"
+    },
+    {
+      "ad": "oda_hizmet"
+    },
+    {
+      "ad": "oda_kayit_ucreti"
+    },
+    {
+      "ad": "genel_toplam"
+    },
+    {
+      "ad": "oda_kayit_alt"
+    },
+    {
+      "ad": "oda_kayit_ust"
+    },
+    {
+      "ad": "asgari_sermaye"
+    },
+    {
+      "ad": "asgari_alti"
+    },
+    {
+      "ad": "damga_istisna"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "T1 İstanbul limited kuruluş 50.000 TL, 1.500 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "kurulus",
+        "sermaye": 50000,
+        "kelime": 1500,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_toplam": 0,
+        "ttsg_ilan": 3720,
+        "rekabet_payi": 20,
+        "oda_hizmet": 5170,
+        "genel_toplam": 8910,
+        "damga_istisna": 1
+      }
+    },
+    {
+      "ad": "T2 anonim kuruluş 250.000 TL, 2.500 kelime",
+      "girdi": {
+        "tur": "anonim",
+        "islem": "kurulus",
+        "sermaye": 250000,
+        "kelime": 2500,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "ttsg_ilan": 6200,
+        "rekabet_payi": 100,
+        "genel_toplam": 11470
+      }
+    },
+    {
+      "ad": "T3 gerçek kişi kuruluş",
+      "girdi": {
+        "tur": "gercek",
+        "islem": "kurulus",
+        "sermaye": -1,
+        "kelime": 0,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_tescil": 5466.1,
+        "tasdikname": 895.8,
+        "ttsg_ilan": 708,
+        "genel_toplam": 7319.9
+      }
+    },
+    {
+      "ad": "T4 kollektif kuruluş, 1 temsilci, 800 kelime",
+      "girdi": {
+        "tur": "kollektif",
+        "islem": "kurulus",
+        "sermaye": -1,
+        "kelime": 800,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_tescil": 15688.4,
+        "harc_temsilci": 3881.6,
+        "ttsg_ilan": 1984,
+        "genel_toplam": 22699.8,
+        "damga_istisna": 0
+      }
+    },
+    {
+      "ad": "T5 limited şube açılışı, 1 temsilci, 300 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "sube",
+        "sermaye": -1,
+        "kelime": 300,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_toplam": 43953.3,
+        "tasdikname": 895.8,
+        "genel_toplam": 46758.1
+      }
+    },
+    {
+      "ad": "T6 limited değişiklik, 200 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "degisiklik",
+        "sermaye": -1,
+        "kelime": 200,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_degisiklik": 8598.8,
+        "genel_toplam": 9954.8
+      }
+    },
+    {
+      "ad": "T7 limited terkin, 150 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "terkin",
+        "sermaye": -1,
+        "kelime": 150,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_terkin": 2707.5,
+        "ttsg_ilan": 829.5,
+        "genel_toplam": 3787
+      }
+    },
+    {
+      "ad": "T8 gerçek kişi kayıt silme (terk ilanı ücretsiz)",
+      "girdi": {
+        "tur": "gercek",
+        "islem": "terkin",
+        "sermaye": -1,
+        "kelime": 100,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_terkin": 1053,
+        "ttsg_ilan": 0,
+        "genel_toplam": 1303
+      }
+    },
+    {
+      "ad": "T9 kooperatif kuruluş, 2.000 kelime",
+      "girdi": {
+        "tur": "kooperatif",
+        "islem": "kurulus",
+        "sermaye": -1,
+        "kelime": 2000,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "ttsg_ilan": 3560,
+        "genel_toplam": 8730
+      }
+    },
+    {
+      "ad": "T9b kadın/engelli girişimi kooperatifi",
+      "girdi": {
+        "tur": "kooperatif",
+        "islem": "kurulus",
+        "sermaye": -1,
+        "kelime": 2000,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 1
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "ttsg_ilan": 0,
+        "genel_toplam": 5170
+      }
+    },
+    {
+      "ad": "T10 limited merkez nakli, 250 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "merkez_nakli",
+        "sermaye": -1,
+        "kelime": 250,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_temsilci": 0,
+        "genel_toplam": 37882.8
+      }
+    },
+    {
+      "ad": "T11 gerçek kişi değişiklik, 100 kelime",
+      "girdi": {
+        "tur": "gercek",
+        "islem": "degisiklik",
+        "sermaye": -1,
+        "kelime": 100,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "ttsg_ilan": 553,
+        "genel_toplam": 3510.5
+      }
+    },
+    {
+      "ad": "T12 limited pay devri, 200 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "pay_devri",
+        "sermaye": -1,
+        "kelime": 200,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "istisna_123": 1,
+        "oda_islem_ucreti": 3440,
+        "genel_toplam": 4796
+      }
+    },
+    {
+      "ad": "T13 limited sermaye artırımı 50.000, 300 kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "sermaye_artirimi",
+        "sermaye": 50000,
+        "kelime": 300,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "rekabet_payi": 20,
+        "genel_toplam": 5369
+      }
+    },
+    {
+      "ad": "Anonim tasfiye, 2 tasfiye memuru, 400 kelime",
+      "girdi": {
+        "tur": "anonim",
+        "islem": "tasfiye",
+        "sermaye": -1,
+        "kelime": 400,
+        "temsilci": 2,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "harc_temsilci": 17197.6,
+        "genel_toplam": 28258.4
+      }
+    },
+    {
+      "ad": "Diğer oda: oda ücreti girdi",
+      "girdi": {
+        "tur": "limited",
+        "islem": "kurulus",
+        "sermaye": 50000,
+        "kelime": 1500,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "diger",
+        "oda_ucret": 7550,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "oda_hizmet": 7550,
+        "genel_toplam": 11290
+      }
+    },
+    {
+      "ad": "İmza beyanı 2 kişi + kayıt ücreti",
+      "girdi": {
+        "tur": "limited",
+        "islem": "kurulus",
+        "sermaye": 50000,
+        "kelime": 1500,
+        "temsilci": 1,
+        "imza": 2,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 5000,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "oda_imza": 3440,
+        "genel_toplam": 17350
+      }
+    },
+    {
+      "ad": "Asgari sermaye altı ve kayıt ücreti aralığı",
+      "girdi": {
+        "tur": "limited",
+        "islem": "kurulus",
+        "sermaye": 30000,
+        "kelime": 1000,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "asgari_alti": 1,
+        "oda_kayit_alt": 3303,
+        "oda_kayit_ust": 16515
+      }
+    },
+    {
+      "ad": "Kooperatif sermaye artırımı (harç istisnası, Rekabet payı yok), 300 kelime",
+      "girdi": {
+        "tur": "kooperatif",
+        "islem": "sermaye_artirimi",
+        "sermaye": -1,
+        "kelime": 300,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "istisna_123": 1,
+        "harc_toplam": 0,
+        "rekabet_payi": 0,
+        "ttsg_ilan": 855,
+        "oda_islem_ucreti": 3440,
+        "damga_istisna": 0,
+        "genel_toplam": 4545
+      }
+    },
+    {
+      "ad": "Limited değişiklik: damga istisnası yok",
+      "girdi": {
+        "tur": "limited",
+        "islem": "degisiklik",
+        "sermaye": -1,
+        "kelime": 200,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "param": {
+        "ts_harc_tescil_gercek": 5466.1,
+        "ts_harc_tescil_sahis": 15688.4,
+        "ts_harc_tescil_sermaye": 35354.5,
+        "ts_harc_temsilci_gercek": 2707.5,
+        "ts_harc_temsilci_sahis": 3881.6,
+        "ts_harc_temsilci_sermaye": 8598.8,
+        "ts_harc_degisiklik_gercek": 2707.5,
+        "ts_harc_degisiklik_sahis": 3881.6,
+        "ts_harc_degisiklik_sermaye": 8598.8,
+        "ts_harc_terkin_gercek": 1053,
+        "ts_harc_terkin_sahis": 1526.2,
+        "ts_harc_terkin_sermaye": 2707.5,
+        "ts_harc_tasdikname": 895.8,
+        "ttsg_kelime_sirket": 5.53,
+        "ttsg_kelime_sirket_kurulus": 2.48,
+        "ttsg_kelime_koop": 2.85,
+        "ttsg_kelime_koop_kurulus": 1.78,
+        "ttsg_gercek_baslama": 708,
+        "ito_kurulus_tasdik": 2160,
+        "ito_defter_tasdik": 2760,
+        "ito_islem_ucreti": 3440,
+        "ito_ilan_gideri": 250,
+        "ito_imza_beyani": 1720,
+        "oda_kayit_alt_orani": 10,
+        "oda_kayit_ust_orani": 50,
+        "rekabet_payi_onbinde": 4,
+        "asgari_sermaye_limited": 50000,
+        "asgari_sermaye_anonim": 250000,
+        "asgari_ucret_brut": 33030
+      },
+      "beklenen": {
+        "damga_istisna": 0
+      }
+    },
+    {
+      "ad": "Hata: sermaye boş",
+      "girdi": {
+        "tur": "limited",
+        "islem": "kurulus",
+        "sermaye": -1,
+        "kelime": 0,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "hata": "Sermaye tutarını girin (kuruluşta esas sermaye, artırımda artırılan tutar)."
+    },
+    {
+      "ad": "Hata: anonim pay devri",
+      "girdi": {
+        "tur": "anonim",
+        "islem": "pay_devri",
+        "sermaye": -1,
+        "kelime": 0,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "hata": "Pay devri tescili limited şirket içindir; anonim şirkette pay devri ticaret siciline tescil edilmez."
+    },
+    {
+      "ad": "Hata: kesirli kelime",
+      "girdi": {
+        "tur": "limited",
+        "islem": "degisiklik",
+        "sermaye": -1,
+        "kelime": 10.5,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "hata": "İlan kelime sayısı 0 veya daha büyük bir tam sayı olmalı (en çok 1.000.000)."
+    },
+    {
+      "ad": "Hata: gerçek kişi tasfiye",
+      "girdi": {
+        "tur": "gercek",
+        "islem": "tasfiye",
+        "sermaye": -1,
+        "kelime": 0,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "hata": "Tasfiye şirket ve kooperatifler içindir; şahıs işletmesinin kapanışı için \"Kayıt silme (terkin)\" işlemini seçin."
+    },
+    {
+      "ad": "Hata: kollektif sermaye artırımı",
+      "girdi": {
+        "tur": "kollektif",
+        "islem": "sermaye_artirimi",
+        "sermaye": 10,
+        "kelime": 0,
+        "temsilci": 1,
+        "imza": 0,
+        "oda": "ito",
+        "oda_ucret": 0,
+        "oda_kayit": 0,
+        "kadin_koop": 0
+      },
+      "hata": "Sermaye artırımı hesabı limited, anonim şirket ve kooperatif içindir; kollektif, komandit şirket ve şahıs işletmesinde \"Değişiklik\" işlemini seçin."
+    }
+  ]
+}

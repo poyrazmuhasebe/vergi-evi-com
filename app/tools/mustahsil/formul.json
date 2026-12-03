@@ -1,0 +1,593 @@
+{
+    "bicim": 1,
+    "aciklama": "Müstahsil makbuzu (VUK 235) kesintileri, kuruş düzeyinde. Stopaj (GVK 94/11, oran gider pusulası aracının giderpusulasi_oranlar parametresinden) gider pusulası hesabıyla aynı yuvarlamayla; SGK kesintisi (5510 md. 88/12) = min(brüt × k, prim borcu); borsa tescil ücreti = brüt × binde b (satıcıdan kesilebilir ya da alıcı öder). Yuvarlama: kuruşa yarım kuruş yukarı (aşağı(x + 0,5 + 0,000001)). Netten brüte: kapalı formül, SGK borçla sınırlıysa yeniden; sonra brüt−3 … brüt+3 kuruş içinde neti tam tutturan en küçük brüt (arama planı). Gider pusulası hesabının tutar/oran denetimleri (her deneme brütü için) \"sonra\" doğrulamalarıyla aynı sırada. Evet/hayır girdi ve çıktıları 1/0.",
+    "girdiler": [
+        {
+            "ad": "tur",
+            "tur": "secim",
+            "etiket": "Ürün veya hizmet türü",
+            "secenekler": [
+                "zirai_hayvan_borsa",
+                "zirai_hayvan",
+                "zirai_urun_borsa",
+                "zirai_urun",
+                "zirai_orman",
+                "zirai_hizmet"
+            ]
+        },
+        {
+            "ad": "oran",
+            "tur": "sayi",
+            "etiket": "Stopaj oranı (%)",
+            "kaynak": "parametre",
+            "aciklama": "Türe göre giderpusulasi_oranlar (gider pusulası aracı); türün oranı yoksa oran_var = 0."
+        },
+        {
+            "ad": "oran_var",
+            "tur": "sayi",
+            "etiket": "Türün stopaj oranı tanımlı (1/0)",
+            "kaynak": "kod"
+        },
+        {
+            "ad": "yon",
+            "tur": "secim",
+            "etiket": "Bilinen tutar",
+            "secenekler": [
+                "brut",
+                "net"
+            ]
+        },
+        {
+            "ad": "tutar",
+            "tur": "sayi",
+            "etiket": "Tutar (TL)"
+        },
+        {
+            "ad": "sgk_orani",
+            "tur": "sayi",
+            "etiket": "SGK kesinti oranı (%; kesinti yoksa 0)",
+            "kaynak": "parametre",
+            "aciklama": "mustahsil_sgk_kesinti_orani; kutu işaretli değilse 0."
+        },
+        {
+            "ad": "borc_var",
+            "tur": "sayi",
+            "etiket": "SGK prim borcu girildi (1/0)"
+        },
+        {
+            "ad": "borc",
+            "tur": "sayi",
+            "etiket": "SGK prim borcu (TL)"
+        },
+        {
+            "ad": "borsa_binde",
+            "tur": "sayi",
+            "etiket": "Borsa tescil ücreti (binde)"
+        },
+        {
+            "ad": "odeyen",
+            "tur": "secim",
+            "etiket": "Borsa tescil ücretini ödeyen",
+            "secenekler": [
+                "satici",
+                "alici"
+            ]
+        }
+    ],
+    "islevler": [
+        {
+            "ad": "kesintiler",
+            "parametreler": [
+                "brut",
+                "s",
+                "k",
+                "b",
+                "borc_k"
+            ],
+            "aciklama": "Verilen brüt (kuruş) için kesintiler ve net (kuruş)",
+            "adimlar": [
+                {
+                    "ad": "gp_brut",
+                    "formul": "aşağı(brut / 100 * 100 + 0,5 + 0,000001)",
+                    "aciklama": "Gider pusulası hesabı: brüt (kuruş)"
+                },
+                {
+                    "ad": "gp_stopaj",
+                    "formul": "aşağı(gp_brut * s + 0,5 + 0,000001)",
+                    "aciklama": "Gider pusulası hesabı: stopaj (kuruş)"
+                },
+                {
+                    "ad": "stopaj",
+                    "formul": "aşağı(gp_stopaj / 100 * 100 + 0,5 + 0,000001)",
+                    "aciklama": "Stopaj (kuruş)"
+                },
+                {
+                    "ad": "sgk_ham",
+                    "formul": "aşağı(brut * k + 0,5 + 0,000001)",
+                    "aciklama": "SGK kesintisi, borç sınırı öncesi"
+                },
+                {
+                    "ad": "sgk",
+                    "formul": "eğer(borc_var = 1; min(sgk_ham; borc_k); sgk_ham)",
+                    "aciklama": "Prim borcunu geçmez"
+                },
+                {
+                    "ad": "borsa",
+                    "formul": "aşağı(brut * b + 0,5 + 0,000001)",
+                    "aciklama": "Borsa tescil ücreti (kuruş)"
+                },
+                {
+                    "ad": "net",
+                    "formul": "brut - stopaj - sgk - eğer(odeyen = \"satici\"; borsa; 0)",
+                    "aciklama": "Satıcıya ödenecek (kuruş)"
+                },
+                {
+                    "ad": "sinirli",
+                    "formul": "eğer(sgk < sgk_ham; 1; 0)"
+                }
+            ]
+        },
+        {
+            "ad": "net_tutar",
+            "parametreler": [
+                "brut",
+                "s",
+                "k",
+                "b",
+                "borc_k"
+            ],
+            "aciklama": "Verilen brüt (kuruş) için net (kuruş)",
+            "adimlar": [
+                {
+                    "ad": "kalem",
+                    "formul": "kesintiler(brut; s; k; b; borc_k)"
+                }
+            ],
+            "sonuc": "kalem.net"
+        }
+    ],
+    "dogrulamalar": [
+        {
+            "kosul": "(tur = \"zirai_hayvan_borsa\" veya tur = \"zirai_hayvan\" veya tur = \"zirai_urun_borsa\" veya tur = \"zirai_urun\" veya tur = \"zirai_orman\" veya tur = \"zirai_hizmet\") ve oran_var = 1",
+            "mesaj": "Ürün veya hizmet türünü seçin.",
+            "alan": "tur"
+        },
+        {
+            "kosul": "yon = \"brut\" veya yon = \"net\"",
+            "mesaj": "Hesap yönü brüt veya net tutar olmalıdır.",
+            "alan": "yon"
+        },
+        {
+            "kosul": "tutar > 0 ve tutar <= 100000000000",
+            "mesaj": "Tutarı girin (0'dan büyük olmalı).",
+            "alan": "tutar"
+        },
+        {
+            "kosul": "borc_var = 0 veya (borc > 0 ve borc <= 100000000000)",
+            "mesaj": "SGK prim borcu 0'dan büyük olmalıdır; borç tutarını bilmiyorsanız alanı boş bırakın.",
+            "alan": "borc"
+        },
+        {
+            "kosul": "borsa_binde >= 0 ve borsa_binde <= 50",
+            "mesaj": "Borsa tescil ücreti binde 0 ile binde 50 arasında olmalıdır.",
+            "alan": "borsa"
+        },
+        {
+            "kosul": "odeyen = \"satici\" veya odeyen = \"alici\"",
+            "mesaj": "Borsa tescil ücretini kimin ödeyeceğini seçin.",
+            "alan": "odeyen"
+        },
+        {
+            "kosul": "değil (s + k + bs >= 1)",
+            "mesaj": "Kesinti oranlarının toplamı %100'ün altında olmalıdır.",
+            "alan": "borsa",
+            "sonra": "bs"
+        },
+        {
+            "kosul": "ilk_deneme > 0 ve ilk_deneme / 100 <= 100000000000",
+            "mesaj": "Tutarı girin (0'dan büyük olmalı).",
+            "alan": "tutar",
+            "sonra": "son_deneme"
+        },
+        {
+            "kosul": "oran >= 0 ve oran < 100",
+            "mesaj": "Stopaj oranı 0 veya daha büyük, 100'den küçük olmalıdır.",
+            "sonra": "son_deneme"
+        },
+        {
+            "kosul": "son_deneme / 100 <= 100000000000 ve brut > 0",
+            "mesaj": "Tutarı girin (0'dan büyük olmalı).",
+            "alan": "tutar",
+            "sonra": "brut"
+        }
+    ],
+    "adimlar": [
+        {
+            "ad": "s",
+            "formul": "oran / 100",
+            "aciklama": "Stopaj oranı (kesir)"
+        },
+        {
+            "ad": "k",
+            "formul": "sgk_orani / 100",
+            "aciklama": "SGK kesinti oranı (kesir)"
+        },
+        {
+            "ad": "b",
+            "formul": "borsa_binde / 1000",
+            "aciklama": "Borsa tescil ücreti (kesir)"
+        },
+        {
+            "ad": "bs",
+            "formul": "eğer(odeyen = \"satici\"; b; 0)",
+            "aciklama": "Satıcıdan kesilen borsa oranı"
+        },
+        {
+            "ad": "borc_k",
+            "formul": "eğer(borc_var = 1; aşağı(borc * 100 + 0,5 + 0,000001); 0)",
+            "aciklama": "SGK prim borcu (kuruş)"
+        },
+        {
+            "ad": "x",
+            "formul": "aşağı(tutar * 100 + 0,5 + 0,000001)",
+            "aciklama": "Girilen tutar (kuruş)"
+        },
+        {
+            "ad": "brut_kapali",
+            "formul": "eğer(yon = \"brut\"; x; aşağı(x / (1 - s - k - bs) + 0,5 + 0,000001))",
+            "aciklama": "Netten brüte kapalı formül"
+        },
+        {
+            "ad": "brut_tahmin",
+            "formul": "eğer(yon = \"net\" ve borc_var = 1 ve brut_kapali * k > borc_k; aşağı((x + borc_k) / (1 - s - bs) + 0,5 + 0,000001); brut_kapali)",
+            "aciklama": "SGK borçla sınırlıysa brüt yeniden"
+        },
+        {
+            "ad": "arama",
+            "aciklama": "Netten brüte: brüt−3 … brüt+3 kuruşta neti tutturan ilk (en küçük) brüt",
+            "plan": {
+                "satir": "eğer(yon = \"net\"; 7; 0)",
+                "dur": "uygun",
+                "adimlar": [
+                    {
+                        "ad": "aday",
+                        "formul": "brut_tahmin + satır() - 4",
+                        "aciklama": "Denenen brüt (kuruş)"
+                    },
+                    {
+                        "ad": "uygun",
+                        "formul": "aday > 0 ve net_tutar(aday; s; k; b; borc_k) = x",
+                        "aciklama": "Net hedefe eşit mi"
+                    }
+                ]
+            }
+        },
+        {
+            "ad": "ilk_deneme",
+            "formul": "eğer(yon = \"net\"; max(brut_tahmin - 3; 1); x)",
+            "aciklama": "Kesintilerin hesaplandığı ilk brüt"
+        },
+        {
+            "ad": "son_deneme",
+            "formul": "eğer(yon = \"net\"; son(arama; \"aday\"; x); x)",
+            "aciklama": "Kesintilerin hesaplandığı en büyük deneme brütü"
+        },
+        {
+            "ad": "brut",
+            "formul": "eğer(yon = \"net\" ve son(arama; \"uygun\"; yanlış); son(arama; \"aday\"; 0); brut_tahmin)",
+            "aciklama": "Brüt (kuruş)"
+        },
+        {
+            "ad": "sonuc",
+            "formul": "kesintiler(brut; s; k; b; borc_k)"
+        }
+    ],
+    "ciktilar": [
+        {
+            "ad": "brut",
+            "formul": "brut / 100",
+            "etiket": "Makbuz toplamı (brüt)"
+        },
+        {
+            "ad": "stopaj",
+            "formul": "sonuc.stopaj / 100",
+            "etiket": "Gelir vergisi stopajı"
+        },
+        {
+            "ad": "sgk",
+            "formul": "sonuc.sgk / 100",
+            "etiket": "SGK prim kesintisi"
+        },
+        {
+            "ad": "sgk_sinirli",
+            "formul": "sonuc.sinirli",
+            "etiket": "SGK kesintisi borçla sınırlandı (1/0)"
+        },
+        {
+            "ad": "borsa",
+            "formul": "sonuc.borsa / 100",
+            "etiket": "Borsa tescil ücreti"
+        },
+        {
+            "ad": "net",
+            "formul": "sonuc.net / 100",
+            "etiket": "Satıcıya ödenecek net"
+        },
+        {
+            "ad": "alici_maliyet",
+            "formul": "(brut + eğer(odeyen = \"alici\"; sonuc.borsa; 0)) / 100",
+            "etiket": "Alıcının toplam maliyeti"
+        },
+        {
+            "ad": "odenecek_sgk",
+            "formul": "sonuc.sgk / 100",
+            "etiket": "SGK'ya ödenecek"
+        }
+    ],
+    "testler": [
+        {
+            "ad": "Borsada buğday (içerik örneği)",
+            "girdi": {
+                "tur": "zirai_urun_borsa",
+                "tutar": 250000,
+                "sgk_orani": 2,
+                "borsa_binde": 2,
+                "oran": 2,
+                "yon": "brut",
+                "borc_var": 0,
+                "borc": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "beklenen": {
+                "brut": 250000,
+                "stopaj": 5000,
+                "sgk": 5000,
+                "borsa": 500,
+                "net": 239500
+            }
+        },
+        {
+            "ad": "Borsa dışı buğday",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 250000,
+                "sgk_orani": 2,
+                "oran": 4,
+                "yon": "brut",
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "beklenen": {
+                "brut": 250000,
+                "stopaj": 10000,
+                "sgk": 5000,
+                "borsa": 0,
+                "net": 235000
+            }
+        },
+        {
+            "ad": "SGK borçla sınırlı",
+            "girdi": {
+                "tur": "zirai_hayvan",
+                "tutar": 80000,
+                "sgk_orani": 2,
+                "borc_var": 1,
+                "borc": 1000,
+                "oran": 2,
+                "yon": "brut",
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "beklenen": {
+                "brut": 80000,
+                "stopaj": 1600,
+                "sgk": 1000,
+                "borsa": 0,
+                "net": 77400,
+                "sgk_sinirli": 1
+            }
+        },
+        {
+            "ad": "Netten brüte, SGK yok",
+            "girdi": {
+                "tur": "zirai_urun",
+                "yon": "net",
+                "tutar": 96000,
+                "oran": 4,
+                "sgk_orani": 0,
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "beklenen": {
+                "brut": 100000,
+                "stopaj": 4000,
+                "sgk": 0,
+                "borsa": 0,
+                "net": 96000
+            }
+        },
+        {
+            "ad": "Netten brüte, SGK var",
+            "girdi": {
+                "tur": "zirai_urun",
+                "yon": "net",
+                "tutar": 96000,
+                "sgk_orani": 2,
+                "oran": 4,
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "beklenen": {
+                "brut": 102127.66,
+                "stopaj": 4085.11,
+                "sgk": 2042.55,
+                "borsa": 0,
+                "net": 96000
+            }
+        },
+        {
+            "ad": "Netten brüte, borç sınırı + alıcı öder",
+            "girdi": {
+                "tur": "zirai_urun_borsa",
+                "yon": "net",
+                "tutar": 100000,
+                "sgk_orani": 2,
+                "borc_var": 1,
+                "borc": 500,
+                "borsa_binde": 1.5,
+                "odeyen": "alici",
+                "oran": 2,
+                "oran_var": 1
+            },
+            "beklenen": {
+                "brut": 102551.02,
+                "stopaj": 2051.02,
+                "sgk": 500,
+                "borsa": 153.83,
+                "net": 100000,
+                "alici_maliyet": 102704.85
+            }
+        },
+        {
+            "ad": "Kuruşlu net hedef",
+            "girdi": {
+                "tur": "zirai_hayvan_borsa",
+                "yon": "net",
+                "tutar": 1234.57,
+                "sgk_orani": 2,
+                "borsa_binde": 3,
+                "oran": 1,
+                "borc_var": 0,
+                "borc": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "beklenen": {
+                "net": 1234.57
+            }
+        },
+        {
+            "ad": "Esnaf türü yok",
+            "girdi": {
+                "tur": "esnaf_mal",
+                "tutar": 100,
+                "oran_var": 0,
+                "oran": -1,
+                "yon": "brut",
+                "sgk_orani": 0,
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "odeyen": "satici"
+            },
+            "hata": "Ürün veya hizmet türünü seçin."
+        },
+        {
+            "ad": "Tutar 0",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 0,
+                "oran": 4,
+                "yon": "brut",
+                "sgk_orani": 0,
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "hata": "Tutarı girin (0'dan büyük olmalı)."
+        },
+        {
+            "ad": "Borsa üst sınır",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 100,
+                "borsa_binde": 60,
+                "oran": 4,
+                "yon": "brut",
+                "sgk_orani": 0,
+                "borc_var": 0,
+                "borc": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "hata": "Borsa tescil ücreti binde 0 ile binde 50 arasında olmalıdır."
+        },
+        {
+            "ad": "Borç 0",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 100,
+                "sgk_orani": 2,
+                "borc_var": 1,
+                "borc": 0,
+                "oran": 4,
+                "yon": "brut",
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "hata": "SGK prim borcu 0'dan büyük olmalıdır; borç tutarını bilmiyorsanız alanı boş bırakın."
+        },
+        {
+            "ad": "Ödeyen",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 100,
+                "odeyen": "x",
+                "oran": 4,
+                "yon": "brut",
+                "sgk_orani": 0,
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "oran_var": 1
+            },
+            "hata": "Borsa tescil ücretini kimin ödeyeceğini seçin."
+        },
+        {
+            "ad": "Kesintiler %100",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 100,
+                "sgk_orani": 50,
+                "borsa_binde": 50,
+                "oran": 50,
+                "yon": "brut",
+                "borc_var": 0,
+                "borc": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "hata": "Kesinti oranlarının toplamı %100'ün altında olmalıdır."
+        },
+        {
+            "ad": "Tutar yarım kuruştan küçük",
+            "girdi": {
+                "tur": "zirai_urun",
+                "tutar": 0.001,
+                "oran": 4,
+                "yon": "brut",
+                "sgk_orani": 0,
+                "borc_var": 0,
+                "borc": 0,
+                "borsa_binde": 0,
+                "odeyen": "satici",
+                "oran_var": 1
+            },
+            "hata": "Tutarı girin (0'dan büyük olmalı)."
+        }
+    ]
+}

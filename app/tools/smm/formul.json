@@ -1,0 +1,48 @@
+{
+  "bicim": 1,
+  "aciklama": "Serbest meslek makbuzu (GVK 94/2-b stopajı ve KDV). Hesap kuruş düzeyinde: brüt (girilen brüt | net / (1 − s) | tahsil / (1 − s + k)), stopaj = brüt × s ve KDV = brüt × k kuruşa yuvarlanır (yarım kuruş yukarı); net = brüt − stopaj; tahsil = net + KDV.",
+  "girdiler": [
+    {"ad": "yon", "tur": "secim", "etiket": "Bildiğiniz tutar", "secenekler": ["brut", "net", "tahsil"]},
+    {"ad": "tutar", "tur": "sayi", "etiket": "Tutar (TL)"},
+    {"ad": "stopaj_orani", "tur": "sayi", "etiket": "Stopaj oranı (%)"},
+    {"ad": "kdv_orani", "tur": "sayi", "etiket": "KDV oranı (%)"}
+  ],
+  "dogrulamalar": [
+    {"kosul": "yon = \"brut\" veya yon = \"net\" veya yon = \"tahsil\"", "mesaj": "Hesap yönü brüt, net veya tahsil edilecek tutar olmalıdır."},
+    {"kosul": "tutar > 0 ve tutar <= 1000000000000", "mesaj": "Tutarı girin (0'dan büyük, en fazla 1 trilyon TL)."},
+    {"kosul": "stopaj_orani >= 0 ve stopaj_orani < 100", "mesaj": "Stopaj oranı 0 ile 99 arasında olmalıdır."},
+    {"kosul": "kdv_orani >= 0 ve kdv_orani <= 100", "mesaj": "KDV oranı 0 ile 100 arasında olmalıdır."}
+  ],
+  "adimlar": [
+    {"ad": "stopaj_kesri", "formul": "stopaj_orani / 100", "aciklama": "Stopaj oranı (kesir)"},
+    {"ad": "kdv_kesri", "formul": "kdv_orani / 100", "aciklama": "KDV oranı (kesir)"},
+    {"ad": "tutar_kurus", "formul": "tutar * 100", "aciklama": "Girilen tutar (kuruş)"},
+    {"ad": "brut_k", "formul": "aşağı(eğer(yon = \"brut\"; tutar_kurus; eğer(yon = \"net\"; tutar_kurus / (1 - stopaj_kesri); tutar_kurus / (1 - stopaj_kesri + kdv_kesri))) + 0,5 + 0,000001)", "aciklama": "Brüt ücret (kuruş, yarım kuruş yukarı yuvarlanır)"},
+    {"ad": "stopaj_k", "formul": "aşağı(brut_k * stopaj_kesri + 0,5 + 0,000001)", "aciklama": "Gelir vergisi stopajı (kuruş)"},
+    {"ad": "kdv_k", "formul": "aşağı(brut_k * kdv_kesri + 0,5 + 0,000001)", "aciklama": "KDV (kuruş)"},
+    {"ad": "net_k", "formul": "brut_k - stopaj_k", "aciklama": "Net ücret (kuruş)"}
+  ],
+  "ciktilar": [
+    {"ad": "brut", "formul": "brut_k / 100", "etiket": "Brüt ücret"},
+    {"ad": "stopaj", "formul": "stopaj_k / 100", "etiket": "Gelir vergisi stopajı"},
+    {"ad": "net", "formul": "net_k / 100", "etiket": "Net ücret"},
+    {"ad": "kdv", "formul": "kdv_k / 100", "etiket": "KDV"},
+    {"ad": "tahsil", "formul": "(net_k + kdv_k) / 100", "etiket": "Tahsil edilecek tutar"}
+  ],
+  "testler": [
+    {"ad": "Brütten (içerik örneği)", "girdi": {"yon": "brut", "tutar": 10000, "stopaj_orani": 20, "kdv_orani": 20}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 2000, "tahsil": 10000}},
+    {"ad": "Netten", "girdi": {"yon": "net", "tutar": 15000, "stopaj_orani": 20, "kdv_orani": 20}, "beklenen": {"brut": 18750, "stopaj": 3750, "net": 15000, "kdv": 3750, "tahsil": 18750}},
+    {"ad": "Stopajsız", "girdi": {"yon": "brut", "tutar": 10000, "stopaj_orani": 0, "kdv_orani": 20}, "beklenen": {"brut": 10000, "stopaj": 0, "net": 10000, "kdv": 2000, "tahsil": 12000}},
+    {"ad": "Tahsilden", "girdi": {"yon": "tahsil", "tutar": 10000, "stopaj_orani": 20, "kdv_orani": 20}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 2000, "tahsil": 10000}},
+    {"ad": "Tahsilden, KDV %10", "girdi": {"yon": "tahsil", "tutar": 9000, "stopaj_orani": 20, "kdv_orani": 10}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 1000, "tahsil": 9000}},
+    {"ad": "Kuruş: net 1.000,01", "girdi": {"yon": "net", "tutar": 1000.01, "stopaj_orani": 20, "kdv_orani": 20}, "beklenen": {"brut": 1250.01, "stopaj": 250, "net": 1000.01, "kdv": 250, "tahsil": 1250.01}},
+    {"ad": "Yarım kuruş", "girdi": {"yon": "brut", "tutar": 0.03, "stopaj_orani": 20, "kdv_orani": 20}, "beklenen": {"brut": 0.03, "stopaj": 0.01, "net": 0.02, "kdv": 0.01, "tahsil": 0.03}},
+    {"ad": "KDV %0", "girdi": {"yon": "net", "tutar": 8000, "stopaj_orani": 20, "kdv_orani": 0}, "beklenen": {"brut": 10000, "stopaj": 2000, "net": 8000, "kdv": 0, "tahsil": 8000}},
+    {"ad": "Sıfır tutar", "girdi": {"yon": "brut", "tutar": 0, "stopaj_orani": 20, "kdv_orani": 20}, "hata": "Tutarı girin (0'dan büyük, en fazla 1 trilyon TL)."},
+    {"ad": "Negatif tutar", "girdi": {"yon": "brut", "tutar": -5, "stopaj_orani": 20, "kdv_orani": 20}, "hata": "Tutarı girin (0'dan büyük, en fazla 1 trilyon TL)."},
+    {"ad": "1 trilyon üstü", "girdi": {"yon": "brut", "tutar": 2000000000000, "stopaj_orani": 20, "kdv_orani": 20}, "hata": "Tutarı girin (0'dan büyük, en fazla 1 trilyon TL)."},
+    {"ad": "Stopaj oranı 100", "girdi": {"yon": "net", "tutar": 100, "stopaj_orani": 100, "kdv_orani": 20}, "hata": "Stopaj oranı 0 ile 99 arasında olmalıdır."},
+    {"ad": "Geçersiz yön", "girdi": {"yon": "x", "tutar": 100, "stopaj_orani": 20, "kdv_orani": 20}, "hata": "Hesap yönü brüt, net veya tahsil edilecek tutar olmalıdır."},
+    {"ad": "KDV oranı 101", "girdi": {"yon": "brut", "tutar": 100, "stopaj_orani": 20, "kdv_orani": 101}, "hata": "KDV oranı 0 ile 100 arasında olmalıdır."}
+  ]
+}

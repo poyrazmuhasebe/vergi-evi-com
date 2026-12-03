@@ -1,0 +1,1259 @@
+{
+ "bicim": 1,
+ "aciklama": "BES devlet katkısı (4632 s.K. ek md. 1; Devlet Katkısı Yönetmeliği md. 7–8) = App\\Tools\\Besdevlet\\Calculator::hesapla. Her ay devlet katkısı = katkı payı × o ayın oranı (kuruşa yuvarlanır); yıllık üst sınır = Σ (aylık brüt asgari ücret × oran) (12 ay). Önceki yıldan devreden katkı payı 1 Ocak'ta ödenmiş sayılır ve sınırı önce o kullanır. Sınıra ulaşıldıktan sonra kalan sınır kadar yatar. Ay ay oran ve asgari ücret kodda Parametre dönemlerinden (ayın 1'inde yürürlükteki değer) okunup liste olarak verilir.",
+ "girdiler": [
+  {
+   "ad": "katki",
+   "tur": "sayi",
+   "etiket": "Aylık katkı payı (TL)"
+  },
+  {
+   "ad": "ilk_ay",
+   "tur": "sayi",
+   "etiket": "İlk ödeme ayı (1–12)"
+  },
+  {
+   "ad": "sure",
+   "tur": "sayi",
+   "etiket": "Ödeme yapılan ay sayısı"
+  },
+  {
+   "ad": "devir",
+   "tur": "sayi",
+   "etiket": "Önceki yıldan devreden katkı payı (TL; yoksa 0)"
+  },
+  {
+   "ad": "aylar",
+   "tur": "liste",
+   "etiket": "Yılın ay ay parametreleri (12 satır: Ocak…Aralık)",
+   "kaynak": "parametre",
+   "aciklama": "Seçilen yılın her ayı için ayın 1'inde yürürlükteki brüt asgari ücret (asgari_ucret_brut) ve devlet katkısı oranı (bes_devlet_katki_orani, %; 0–100 dışı değer %20 sayılır). Site Ayarları → Parametre dönemleri.",
+   "sutunlar": [
+    {
+     "ad": "asgari",
+     "tur": "sayi"
+    },
+    {
+     "ad": "oran",
+     "tur": "sayi"
+    }
+   ]
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "katki > 0",
+   "mesaj": "Aylık katkı payını girin (0'dan büyük olmalı).",
+   "alan": "katki"
+  },
+  {
+   "kosul": "katki <= 1000000000",
+   "mesaj": "Aylık katkı payı en fazla 1.000.000.000 TL olabilir.",
+   "alan": "katki"
+  },
+  {
+   "kosul": "ilk_ay >= 1 ve ilk_ay <= 12",
+   "mesaj": "Başlangıç ayını Ocak ile Aralık arasında seçin.",
+   "alan": "ay"
+  },
+  {
+   "kosul": "sure >= 1 ve ilk_ay + sure - 1 <= 12",
+   "mesaj": "Ödeme yapılan ay sayısı en az 1 olmalı ve seçilen yılın sonunu aşmamalıdır.",
+   "alan": "ay,sure"
+  },
+  {
+   "kosul": "devir >= 0 ve devir <= 1000000000",
+   "mesaj": "Önceki yıldan devreden katkı payını yalnızca rakam ve ondalık için virgülle girin (boş bırakılabilir; en fazla 1.000.000.000 TL).",
+   "alan": "devir"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "ocak_orani",
+   "formul": "hücre(aylar; 1; \"oran\")",
+   "aciklama": "Ocak ayının devlet katkısı oranı (%); devreden katkı payına uygulanır"
+  },
+  {
+   "ad": "sinir_aylari",
+   "aciklama": "Yıllık sınırın ay ay payı: brüt asgari ücret × oran; oran yıl içinde değişiyor mu",
+   "plan": {
+    "satir": "satır_sayısı(aylar)",
+    "adimlar": [
+     {
+      "ad": "pay",
+      "formul": "hücre(aylar; satır(); \"asgari\") * hücre(aylar; satır(); \"oran\") / 100"
+     },
+     {
+      "ad": "oran_farkli",
+      "formul": "eğer(hücre(aylar; satır(); \"oran\") = ocak_orani; 0; 1)",
+      "aciklama": "1: bu ayın oranı Ocak'tan farklı"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "sinir_toplami",
+   "formul": "topla(sinir_aylari; \"pay\")",
+   "aciklama": "Ay ay payların toplamı (yuvarlanmamış)"
+  },
+  {
+   "ad": "yillik_sinir",
+   "formul": "kuruş(sinir_toplami)",
+   "aciklama": "Yıllık devlet katkısı üst sınırı"
+  },
+  {
+   "ad": "oran_sabit",
+   "formul": "topla(sinir_aylari; \"oran_farkli\") = 0",
+   "aciklama": "Oran yıl boyunca aynı mı"
+  },
+  {
+   "ad": "sinir_katki",
+   "formul": "eğer(oran_sabit ve ocak_orani > 0; kuruş(sinir_toplami / (ocak_orani / 100)); boş())",
+   "aciklama": "Sınıra ulaşan yıllık katkı payı (yalnız oran sabitse; değilse boş)"
+  },
+  {
+   "ad": "devir_tutari",
+   "formul": "kuruş(devir)",
+   "aciklama": "Devreden katkı payı (kuruş)"
+  },
+  {
+   "ad": "devir_hesaplanan",
+   "formul": "kuruş(devir_tutari * ocak_orani / 100)",
+   "aciklama": "Devreden katkı payına hesaplanan devlet katkısı (1 Ocak)"
+  },
+  {
+   "ad": "devir_yatan",
+   "formul": "min(devir_hesaplanan; yillik_sinir)",
+   "aciklama": "Devreden için yatan (sınırı önce o kullanır)"
+  },
+  {
+   "ad": "odeme_plani",
+   "aciklama": "Ay ay döküm: sınıra kadar hesaplanan katkı yatar, sonrası kesilir",
+   "plan": {
+    "satir": "sure",
+    "adimlar": [
+     {
+      "ad": "ay",
+      "formul": "ilk_ay + satır() - 1",
+      "aciklama": "Ay numarası (1 = Ocak)"
+     },
+     {
+      "ad": "katki_payi",
+      "formul": "kuruş(katki)"
+     },
+     {
+      "ad": "oran",
+      "formul": "hücre(aylar; ay; \"oran\")"
+     },
+     {
+      "ad": "hesaplanan",
+      "formul": "kuruş(katki * oran / 100)",
+      "aciklama": "Sınır uygulanmadan devlet katkısı"
+     },
+     {
+      "ad": "kalan_sinir",
+      "formul": "kuruş(yillik_sinir - önceki(kumulatif; devir_yatan))",
+      "aciklama": "Bu aydan önce kalan sınır"
+     },
+     {
+      "ad": "yatan",
+      "formul": "min(hesaplanan; max(0; kalan_sinir))"
+     },
+     {
+      "ad": "kumulatif",
+      "formul": "kuruş(önceki(kumulatif; devir_yatan) + yatan)",
+      "aciklama": "Yatan devlet katkısı toplamı (devreden dahil)"
+     },
+     {
+      "ad": "hesaplanan_toplam",
+      "formul": "kuruş(önceki(hesaplanan_toplam; devir_hesaplanan) + hesaplanan)"
+     },
+     {
+      "ad": "sinirda",
+      "formul": "yatan < hesaplanan",
+      "aciklama": "Sınır nedeniyle eksik yattı mı"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "toplam_hesaplanan",
+   "formul": "son(odeme_plani; \"hesaplanan_toplam\"; devir_hesaplanan)"
+  },
+  {
+   "ad": "toplam_yatan",
+   "formul": "son(odeme_plani; \"kumulatif\"; devir_yatan)",
+   "aciklama": "Yatırılacak devlet katkısı"
+  },
+  {
+   "ad": "sinir_satiri",
+   "formul": "ilk_satır(odeme_plani; \"sinirda\")",
+   "aciklama": "Sınıra ulaşılan ilk satır (0: ulaşılmadı)"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "rows",
+   "formul": "odeme_plani",
+   "etiket": "Ay ay döküm (görünüm satırları)"
+  },
+  {
+   "ad": "toplamKatki",
+   "formul": "kuruş(katki * sure)",
+   "etiket": "Ödenen toplam katkı payı"
+  },
+  {
+   "ad": "hesaplanan",
+   "formul": "toplam_hesaplanan",
+   "etiket": "Sınır uygulanmadan hesaplanan devlet katkısı"
+  },
+  {
+   "ad": "devlet",
+   "formul": "toplam_yatan",
+   "etiket": "Yatırılacak devlet katkısı"
+  },
+  {
+   "ad": "kesilen",
+   "formul": "kuruş(toplam_hesaplanan - toplam_yatan)",
+   "etiket": "Sınır nedeniyle bu yıl yatmayan"
+  },
+  {
+   "ad": "sinir",
+   "formul": "yillik_sinir",
+   "etiket": "Yıllık üst sınır"
+  },
+  {
+   "ad": "kalanSinir",
+   "formul": "kuruş(yillik_sinir - toplam_yatan)",
+   "etiket": "Kalan devlet katkısı hakkı"
+  },
+  {
+   "ad": "sinirAyi",
+   "formul": "eğer(devir_yatan < devir_hesaplanan; 1; eğer(sinir_satiri = 0; boş(); ilk_ay + sinir_satiri - 1))",
+   "etiket": "Sınıra ulaşılan ay (boş: ulaşılmadı)"
+  },
+  {
+   "ad": "sinirAylik",
+   "formul": "eğer(boş_mu(sinir_katki); boş(); kuruş(max(0; sinir_katki - devir_tutari) / sure))",
+   "etiket": "Bu süreyle sınıra ulaşan aylık katkı payı (oran sabitse)"
+  },
+  {
+   "ad": "devir",
+   "formul": "devir_tutari",
+   "etiket": "Devreden katkı payı"
+  },
+  {
+   "ad": "devirHesaplanan",
+   "formul": "devir_hesaplanan"
+  },
+  {
+   "ad": "devirYatan",
+   "formul": "devir_yatan"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "Sınır altı: 5.000 × 12 (2026)",
+   "girdi": {
+    "katki": 5000,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "toplamKatki": 60000,
+    "devlet": 12000,
+    "kesilen": 0,
+    "kalanSinir": 67272,
+    "sinir": 79272
+   }
+  },
+  {
+   "ad": "Sınır üstü: 40.000/ay → Ekim'de sınır",
+   "girdi": {
+    "katki": 40000,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "hesaplanan": 96000,
+    "devlet": 79272,
+    "kesilen": 16728,
+    "sinirAyi": 10
+   }
+  },
+  {
+   "ad": "Yıl ortası sınır altı: Temmuz'dan 6 ay 50.000",
+   "girdi": {
+    "katki": 50000,
+    "ilk_ay": 7,
+    "sure": 6,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devlet": 60000,
+    "sinirAylik": 66060
+   }
+  },
+  {
+   "ad": "Yıl ortası sınır üstü: Temmuz'dan 6 ay 70.000",
+   "girdi": {
+    "katki": 70000,
+    "ilk_ay": 7,
+    "sure": 6,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devlet": 79272,
+    "sinirAyi": 12,
+    "kesilen": 4728
+   }
+  },
+  {
+   "ad": "Tam sınır: 33.030 × 12",
+   "girdi": {
+    "katki": 33030,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devlet": 79272,
+    "kesilen": 0
+   }
+  },
+  {
+   "ad": "Karma oran (Ocak–Haziran %30, sonrası %20): Haziran–Temmuz 1.000",
+   "girdi": {
+    "katki": 1000,
+    "ilk_ay": 6,
+    "sure": 2,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 26005.5,
+      "oran": 30
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 30
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 30
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 30
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 30
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 30
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 20
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 20
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 20
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 20
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 20
+     },
+     {
+      "asgari": 26005.5,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "sinir": 78016.5,
+    "devlet": 500
+   }
+  },
+  {
+   "ad": "Kuruş yuvarlama: 1.234,56 × %20",
+   "girdi": {
+    "katki": 1234.56,
+    "ilk_ay": 12,
+    "sure": 1,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devlet": 246.91
+   }
+  },
+  {
+   "ad": "Devreden 100.000: sınır Ağustos'ta",
+   "girdi": {
+    "katki": 40000,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 100000,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devirYatan": 20000,
+    "devlet": 79272,
+    "sinirAyi": 8,
+    "hesaplanan": 116000,
+    "kesilen": 36728,
+    "kalanSinir": 0
+   }
+  },
+  {
+   "ad": "Devreden sınırı tek başına aşıyor",
+   "girdi": {
+    "katki": 1000,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 500000,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devirYatan": 79272,
+    "sinirAyi": 1,
+    "devlet": 79272,
+    "kesilen": 23128,
+    "sinirAylik": 0
+   }
+  },
+  {
+   "ad": "Devreden 10.000, sınır altı",
+   "girdi": {
+    "katki": 5000,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 10000,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "beklenen": {
+    "devlet": 14000,
+    "kalanSinir": 65272,
+    "sinirAylik": 32196.67
+   }
+  },
+  {
+   "ad": "Hata: azami katkı",
+   "girdi": {
+    "katki": 2000000000.0,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "hata": "Aylık katkı payı en fazla 1.000.000.000 TL olabilir."
+  },
+  {
+   "ad": "Hata: süre 0",
+   "girdi": {
+    "katki": 1000,
+    "ilk_ay": 1,
+    "sure": 0,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "hata": "Ödeme yapılan ay sayısı en az 1 olmalı ve seçilen yılın sonunu aşmamalıdır."
+  },
+  {
+   "ad": "Hata: süre yıl sonunu aşıyor",
+   "girdi": {
+    "katki": 5000,
+    "ilk_ay": 10,
+    "sure": 4,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "hata": "Ödeme yapılan ay sayısı en az 1 olmalı ve seçilen yılın sonunu aşmamalıdır."
+  },
+  {
+   "ad": "Hata: ay 13",
+   "girdi": {
+    "katki": 5000,
+    "ilk_ay": 13,
+    "sure": 1,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "hata": "Başlangıç ayını Ocak ile Aralık arasında seçin."
+  },
+  {
+   "ad": "Hata: katkı 0",
+   "girdi": {
+    "katki": 0,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": 0,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "hata": "Aylık katkı payını girin (0'dan büyük olmalı)."
+  },
+  {
+   "ad": "Hata: devreden eksi",
+   "girdi": {
+    "katki": 5000,
+    "ilk_ay": 1,
+    "sure": 12,
+    "devir": -1,
+    "aylar": [
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     },
+     {
+      "asgari": 33030,
+      "oran": 20
+     }
+    ]
+   },
+   "hata": "Önceki yıldan devreden katkı payını yalnızca rakam ve ondalık için virgülle girin (boş bırakılabilir; en fazla 1.000.000.000 TL)."
+  }
+ ]
+}

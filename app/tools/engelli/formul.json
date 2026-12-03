@@ -1,0 +1,1769 @@
+{
+ "bicim": 1,
+ "aciklama": "Engellilik indirimi (GVK md. 31) ile ücretin gelir vergisi avantajı (App\\Tools\\Engelli\\Calculator::hesapla ile aynı). Her takvim ayı için SGK ve işsizlik işçi payları düşülerek GV matrahı; başlangıç ayından itibaren indirim = min(derece tutarı; matrah). İndirimsiz ve indirimli iki senaryo ayrı kümülatifle ücret tarifesine (param.gv_tarife_ucret) göre vergilendirilir; asgari ücret GV istisnası ikisinden de düşülür. Avantaj = indirimsiz GV − indirimli GV. Toplamlar her ay kuruşa yuvarlanarak birikir; ortalama yalnız indirimin uygulandığı aylara bölünür. Aylık brütler kodda ayrıştırılıp 12 satırlık liste olarak verilir; derece tutarları Yıllık Parametreler'deki engelli_indirim_tutarlari'ndan.",
+ "girdiler": [
+  {
+   "ad": "aylik_brutler",
+   "tur": "liste",
+   "etiket": "Ocak–Aralık brüt ücretler",
+   "kaynak": "kod",
+   "aciklama": "Aracın kodu formdan (tek tutar ya da 12 ay) ayrıştırıp 12 satır olarak verir; çalışılmayan ay 0.",
+   "sutunlar": [
+    {
+     "ad": "brut",
+     "tur": "sayi"
+    }
+   ]
+  },
+  {
+   "ad": "derece",
+   "tur": "sayi",
+   "etiket": "Engellilik derecesi (1–3)"
+  },
+  {
+   "ad": "baslangic",
+   "tur": "sayi",
+   "etiket": "İndirimin başladığı ay (1–12)"
+  },
+  {
+   "ad": "tutar_1",
+   "tur": "sayi",
+   "etiket": "1. derece aylık indirim tutarı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "tutar_2",
+   "tur": "sayi",
+   "etiket": "2. derece aylık indirim tutarı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "tutar_3",
+   "tur": "sayi",
+   "etiket": "3. derece aylık indirim tutarı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "asgari",
+   "tur": "sayi",
+   "etiket": "Brüt asgari ücret (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_isci_orani",
+   "tur": "sayi",
+   "etiket": "SGK işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "issizlik_isci_orani",
+   "tur": "sayi",
+   "etiket": "İşsizlik işçi oranı (%)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  },
+  {
+   "ad": "sgk_tavani",
+   "tur": "sayi",
+   "etiket": "SGK prime esas kazanç üst sınırı (TL)",
+   "kaynak": "parametre",
+   "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+  }
+ ],
+ "dogrulamalar": [
+  {
+   "kosul": "satır_sayısı(aylik_brutler) = 12 ve gecersiz_ay = 0 ve ucretli_ay > 0",
+   "mesaj": "En az bir ay için brüt ücret girin; her ay 0 ile 1 milyar TL arasında olmalı.",
+   "sonra": "ucretli_ay"
+  },
+  {
+   "kosul": "derece = 1 veya derece = 2 veya derece = 3",
+   "mesaj": "Engellilik derecesini seçin (1, 2 veya 3).",
+   "sonra": "ucretli_ay",
+   "alan": "derece"
+  },
+  {
+   "kosul": "baslangic >= 1 ve baslangic <= 12",
+   "mesaj": "İndirimin başladığı ay Ocak ile Aralık arasında olmalıdır.",
+   "sonra": "ucretli_ay",
+   "alan": "baslangic"
+  }
+ ],
+ "adimlar": [
+  {
+   "ad": "azami_brut",
+   "formul": "1000000000",
+   "aciklama": "Aylık brüt üst sınırı (1 milyar TL, hariç)"
+  },
+  {
+   "ad": "kontrol",
+   "aciklama": "Ay ay girdi denetimi",
+   "plan": {
+    "satir": "satır_sayısı(aylik_brutler)",
+    "adimlar": [
+     {
+      "ad": "brut",
+      "formul": "hücre(aylik_brutler; satır(); \"brut\")",
+      "aciklama": "Ayın brüt ücreti"
+     },
+     {
+      "ad": "gecersiz",
+      "formul": "brut < 0 veya brut >= azami_brut",
+      "aciklama": "0 ile 1 milyar TL arasında değil"
+     },
+     {
+      "ad": "pozitif",
+      "formul": "brut > 0",
+      "aciklama": "Ücret girilmiş ay"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "gecersiz_ay",
+   "formul": "ilk_satır(kontrol; \"gecersiz\")",
+   "aciklama": "Sınır dışı ilk ay (yoksa 0)"
+  },
+  {
+   "ad": "ucretli_ay",
+   "formul": "ilk_satır(kontrol; \"pozitif\")",
+   "aciklama": "Ücret girilmiş ilk ay (yoksa 0)"
+  },
+  {
+   "ad": "indirim_tutari",
+   "formul": "eğer(derece = 1; tutar_1; eğer(derece = 2; tutar_2; tutar_3))",
+   "aciklama": "Dereceye göre aylık indirim tutarı"
+  },
+  {
+   "ad": "asgari_matrahi",
+   "formul": "asgari - kuruş(asgari * sgk_isci_orani / 100) - kuruş(asgari * issizlik_isci_orani / 100)",
+   "aciklama": "Asgari ücretin aylık GV matrahı"
+  },
+  {
+   "ad": "aylar",
+   "aciklama": "12 aylık döküm",
+   "plan": {
+    "satir": "satır_sayısı(aylik_brutler)",
+    "adimlar": [
+     {
+      "ad": "ay",
+      "formul": "satır()",
+      "aciklama": "Takvim ayı (Ocak = 1)"
+     },
+     {
+      "ad": "brut",
+      "formul": "hücre(aylik_brutler; ay; \"brut\")",
+      "aciklama": "Ayın brüt ücreti"
+     },
+     {
+      "ad": "sgk_matrahi",
+      "formul": "min(brut; sgk_tavani)",
+      "aciklama": "SGK matrahı (tavanla sınırlı)"
+     },
+     {
+      "ad": "sgk_isci",
+      "formul": "kuruş(sgk_matrahi * sgk_isci_orani / 100)",
+      "aciklama": "SGK işçi payı"
+     },
+     {
+      "ad": "issizlik_isci",
+      "formul": "kuruş(sgk_matrahi * issizlik_isci_orani / 100)",
+      "aciklama": "İşsizlik işçi payı"
+     },
+     {
+      "ad": "gvMatrah",
+      "formul": "kuruş(brut - sgk_isci - issizlik_isci)",
+      "aciklama": "GV matrahı (indirimsiz)"
+     },
+     {
+      "ad": "indirim",
+      "formul": "eğer(ay >= baslangic; kuruş(min(indirim_tutari; max(0; gvMatrah))); 0)",
+      "aciklama": "Engellilik indirimi (matrah negatife düşmez; başlangıç ayından itibaren)"
+     },
+     {
+      "ad": "indirimliMatrah",
+      "formul": "kuruş(gvMatrah - indirim)",
+      "aciklama": "İndirimli GV matrahı"
+     },
+     {
+      "ad": "onceki_kumA",
+      "formul": "önceki(kumA; 0)",
+      "aciklama": "İndirimsiz senaryo: önceki kümülatif matrah"
+     },
+     {
+      "ad": "onceki_kumB",
+      "formul": "önceki(kumB; 0)",
+      "aciklama": "İndirimli senaryo: önceki kümülatif matrah"
+     },
+     {
+      "ad": "kumA",
+      "formul": "kuruş(onceki_kumA + gvMatrah)",
+      "aciklama": "İndirimsiz kümülatif matrah"
+     },
+     {
+      "ad": "kumB",
+      "formul": "kuruş(onceki_kumB + indirimliMatrah)",
+      "aciklama": "İndirimli kümülatif matrah"
+     },
+     {
+      "ad": "istisna",
+      "formul": "kuruş(dilim(asgari_matrahi * (ay - 1) + asgari_matrahi; param.gv_tarife_ucret) - dilim(asgari_matrahi * (ay - 1); param.gv_tarife_ucret))",
+      "aciklama": "Asgari ücret GV istisnası (GVK 23/18): asgari ücretin bu takvim ayındaki vergisi"
+     },
+     {
+      "ad": "hesA",
+      "formul": "kuruş(dilim(onceki_kumA + gvMatrah; param.gv_tarife_ucret) - dilim(onceki_kumA; param.gv_tarife_ucret))",
+      "aciklama": "Hesaplanan GV (indirimsiz)"
+     },
+     {
+      "ad": "hesB",
+      "formul": "kuruş(dilim(onceki_kumB + indirimliMatrah; param.gv_tarife_ucret) - dilim(onceki_kumB; param.gv_tarife_ucret))",
+      "aciklama": "Hesaplanan GV (indirimli)"
+     },
+     {
+      "ad": "gvA",
+      "formul": "kuruş(hesA - min(hesA; istisna))",
+      "aciklama": "Ödenecek GV (indirimsiz; istisna vergiyi aşamaz)"
+     },
+     {
+      "ad": "gvB",
+      "formul": "kuruş(hesB - min(hesB; istisna))",
+      "aciklama": "Ödenecek GV (indirimli)"
+     },
+     {
+      "ad": "avantaj",
+      "formul": "kuruş(gvA - gvB)",
+      "aciklama": "Engellilik indiriminin vergi avantajı"
+     },
+     {
+      "ad": "indirimli_ay",
+      "formul": "eğer(indirim > 0; 1; 0)",
+      "aciklama": "İndirimin fiilen uygulandığı ay (ortalama için)"
+     },
+     {
+      "ad": "toplam_brut",
+      "formul": "kuruş(önceki(toplam_brut; 0) + brut)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     },
+     {
+      "ad": "toplam_gvMatrah",
+      "formul": "kuruş(önceki(toplam_gvMatrah; 0) + gvMatrah)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     },
+     {
+      "ad": "toplam_indirim",
+      "formul": "kuruş(önceki(toplam_indirim; 0) + indirim)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     },
+     {
+      "ad": "toplam_indirimliMatrah",
+      "formul": "kuruş(önceki(toplam_indirimliMatrah; 0) + indirimliMatrah)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     },
+     {
+      "ad": "toplam_gvA",
+      "formul": "kuruş(önceki(toplam_gvA; 0) + gvA)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     },
+     {
+      "ad": "toplam_gvB",
+      "formul": "kuruş(önceki(toplam_gvB; 0) + gvB)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     },
+     {
+      "ad": "toplam_avantaj",
+      "formul": "kuruş(önceki(toplam_avantaj; 0) + avantaj)",
+      "aciklama": "Birikimli toplam (her ay kuruşa yuvarlanır)"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "indirimli_ay_sayisi",
+   "formul": "topla(aylar; \"indirimli_ay\")",
+   "aciklama": "İndirimin uygulandığı ay sayısı"
+  }
+ ],
+ "ciktilar": [
+  {
+   "ad": "aylar",
+   "etiket": "12 aylık döküm"
+  },
+  {
+   "ad": "tutar",
+   "formul": "indirim_tutari",
+   "etiket": "Aylık indirim tutarı"
+  },
+  {
+   "ad": "toplam_brut",
+   "formul": "son(aylar; \"toplam_brut\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "toplam_gvMatrah",
+   "formul": "son(aylar; \"toplam_gvMatrah\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "toplam_indirim",
+   "formul": "son(aylar; \"toplam_indirim\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "toplam_indirimliMatrah",
+   "formul": "son(aylar; \"toplam_indirimliMatrah\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "toplam_gvA",
+   "formul": "son(aylar; \"toplam_gvA\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "toplam_gvB",
+   "formul": "son(aylar; \"toplam_gvB\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "toplam_avantaj",
+   "formul": "son(aylar; \"toplam_avantaj\"; 0)",
+   "etiket": "Yıllık toplam"
+  },
+  {
+   "ad": "ortalama",
+   "formul": "eğer(indirimli_ay_sayisi > 0; kuruş(son(aylar; \"toplam_avantaj\"; 0) / indirimli_ay_sayisi); 0)",
+   "etiket": "Aylık ortalama avantaj"
+  },
+  {
+   "ad": "indirimliAy",
+   "formul": "indirimli_ay_sayisi",
+   "etiket": "İndirimli ay sayısı"
+  }
+ ],
+ "testler": [
+  {
+   "ad": "1. derece, 50.000 brüt: %15 dilimde aylık 1.800; Ocak satırı; Mayıs/Haziran/Aralık; yıllık",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "avantaj": 1800,
+      "gvMatrah": 42500,
+      "indirim": 12000,
+      "indirimliMatrah": 30500,
+      "hesA": 6375,
+      "hesB": 4575,
+      "istisna": 4211.33,
+      "gvA": 2163.67,
+      "gvB": 363.67
+     },
+     {
+      "ay": 2,
+      "avantaj": 1800
+     },
+     {
+      "ay": 3,
+      "avantaj": 1800
+     },
+     {
+      "ay": 4,
+      "avantaj": 1800
+     },
+     {
+      "ay": 5,
+      "avantaj": 2925
+     },
+     {
+      "ay": 6,
+      "avantaj": 3925
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12,
+      "avantaj": 5375
+     }
+    ],
+    "toplam_gvMatrah": 510000,
+    "toplam_indirimliMatrah": 366000,
+    "toplam_gvA": 42318.77,
+    "toplam_gvB": 5818.77,
+    "toplam_avantaj": 36500,
+    "ortalama": 3041.67
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "3. derece, 40.000 brüt: 450",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     },
+     {
+      "brut": 40000
+     }
+    ],
+    "derece": 3,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "gvA": 888.67,
+      "gvB": 438.67,
+      "avantaj": 450
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "2. derece, 200.000 brüt: Ocak 1.050, Şubat dilim geçişi 1.750",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     },
+     {
+      "brut": 200000
+     }
+    ],
+    "derece": 2,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "avantaj": 1050
+     },
+     {
+      "ay": 2,
+      "hesA": 33000,
+      "hesB": 31250,
+      "avantaj": 1750
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "SGK tavanı: 400.000 brüt",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     },
+     {
+      "brut": 400000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "gvMatrah": 355409.5
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ]
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Asgari ücret: avantaj yok",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     },
+     {
+      "brut": 33030
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "toplam_gvA": 0,
+    "toplam_gvB": 0,
+    "toplam_avantaj": 0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Matrah indirimden küçük: indirim matrah kadar",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     },
+     {
+      "brut": 10000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "gvMatrah": 8500,
+      "indirim": 8500,
+      "indirimliMatrah": 0
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ],
+    "toplam_avantaj": 0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Başlangıç Mart: Ocak/Şubat 0, ortalama 10 aya",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 3,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "avantaj": 0
+     },
+     {
+      "ay": 2,
+      "avantaj": 0,
+      "indirim": 0
+     },
+     {
+      "ay": 3,
+      "avantaj": 1800
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ],
+    "indirimliAy": 10
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Yarım yıl: çalışılmayan aylar 0, ortalama 6 aya",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "aylar": [
+     {
+      "ay": 1,
+      "avantaj": 0
+     },
+     {
+      "ay": 2
+     },
+     {
+      "ay": 3
+     },
+     {
+      "ay": 4
+     },
+     {
+      "ay": 5
+     },
+     {
+      "ay": 6
+     },
+     {
+      "ay": 7,
+      "indirim": 12000,
+      "avantaj": 1800
+     },
+     {
+      "ay": 8
+     },
+     {
+      "ay": 9
+     },
+     {
+      "ay": 10
+     },
+     {
+      "ay": 11
+     },
+     {
+      "ay": 12
+     }
+    ],
+    "indirimliAy": 6
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Tek indirimli ay",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     }
+    ],
+    "derece": 1,
+    "baslangic": 8,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "indirimliAy": 1
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "İndirimli ay yok: ortalama 0",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     }
+    ],
+    "derece": 1,
+    "baslangic": 6,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "param": {
+    "gv_tarife_ucret": [
+     [
+      190000,
+      15
+     ],
+     [
+      400000,
+      20
+     ],
+     [
+      1500000,
+      27
+     ],
+     [
+      5300000,
+      35
+     ],
+     [
+      null,
+      40
+     ]
+    ]
+   },
+   "beklenen": {
+    "indirimliAy": 0,
+    "ortalama": 0
+   },
+   "tolerans": 0.005
+  },
+  {
+   "ad": "Hata: derece 4",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     }
+    ],
+    "derece": 4,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "hata": "Engellilik derecesini seçin (1, 2 veya 3)."
+  },
+  {
+   "ad": "Hata: başlangıç 13",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     },
+     {
+      "brut": 50000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 13,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "hata": "İndirimin başladığı ay Ocak ile Aralık arasında olmalıdır."
+  },
+  {
+   "ad": "Hata: tüm aylar 0",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     },
+     {
+      "brut": 0
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "hata": "En az bir ay için brüt ücret girin; her ay 0 ile 1 milyar TL arasında olmalı."
+  },
+  {
+   "ad": "Hata: negatif ay",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": -1
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "hata": "En az bir ay için brüt ücret girin; her ay 0 ile 1 milyar TL arasında olmalı."
+  },
+  {
+   "ad": "Hata: 11 ay",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "hata": "En az bir ay için brüt ücret girin; her ay 0 ile 1 milyar TL arasında olmalı."
+  },
+  {
+   "ad": "Hata: 1 milyar",
+   "girdi": {
+    "aylik_brutler": [
+     {
+      "brut": 1000000000.0
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     },
+     {
+      "brut": 1000
+     }
+    ],
+    "derece": 1,
+    "baslangic": 1,
+    "tutar_1": 12000,
+    "tutar_2": 7000,
+    "tutar_3": 3000,
+    "asgari": 33030,
+    "sgk_isci_orani": 14,
+    "issizlik_isci_orani": 1,
+    "sgk_tavani": 297270
+   },
+   "hata": "En az bir ay için brüt ücret girin; her ay 0 ile 1 milyar TL arasında olmalı."
+  }
+ ]
+}

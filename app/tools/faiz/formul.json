@@ -1,0 +1,81 @@
+{
+  "bicim": 1,
+  "aciklama": "Basit ve bileşik faiz (yasal parametre yok; stopaj oranını kullanıcı girer). Basit: faiz = anapara × yıllık oran / 100 × süre (yıl cinsinden: gün / gün esası, ay / 12, yıl). Bileşik: dönem faizi i = yıllık oran / (100 × m), m = 12 (aylık), 4 (üç aylık), 1 (yıllık); dönem sayısı = süre × m (yıl), süre × m / 12 (ay), gün × m / gün esası. Tam dönemler bileşik işler, kalan kesirli (kıst) dönem son bakiyeye basit faizle eklenir. Her tahakkukta brüt faiz ve stopaj kuruşa yuvarlanır; bileşikte bir sonraki döneme yalnız net faiz eklenir. Efektif yıllık oran = (1 + i)^m − 1. Boş ya da sayı olmayan anapara, oran ve stopaj −1; boş/sayı olmayan süre −1, çok büyük süre 10¹⁸ olarak verilir; stopaj alanı boşsa 'stopaj_bos' = 1.",
+  "girdiler": [
+    {"ad": "anapara", "tur": "sayi", "etiket": "Anapara"},
+    {"ad": "oran", "tur": "sayi", "etiket": "Yıllık faiz oranı (%)"},
+    {"ad": "sure", "tur": "sayi", "etiket": "Süre"},
+    {"ad": "birim", "tur": "metin", "etiket": "Süre birimi (gun / ay / yil)"},
+    {"ad": "yontem", "tur": "metin", "etiket": "Yöntem (basit / bilesik)"},
+    {"ad": "esas", "tur": "sayi", "etiket": "Gün esası (365 / 360)"},
+    {"ad": "kap", "tur": "metin", "etiket": "Kapitalizasyon (aylik / ucaylik / yillik)"},
+    {"ad": "stopaj", "tur": "sayi", "etiket": "Stopaj oranı (%)"},
+    {"ad": "stopaj_bos", "tur": "sayi", "etiket": "Stopaj alanı boş (1/0)", "kaynak": "kod", "aciklama": "Aracın kodu verir: stopaj alanı boş bırakıldıysa 1 (stopaj 0 kabul edilir), girildiyse 0."}
+  ],
+  "dogrulamalar": [
+    {"kosul": "anapara > 0 ve anapara <= 10000000000000", "mesaj": "Anaparayı girin (0'dan büyük, rakam ve ondalık için virgül: 100.000,00).", "alan": "anapara"},
+    {"kosul": "oran >= 0 ve oran <= 1000", "mesaj": "Yıllık faiz oranı 0 ile 1.000 arasında olmalıdır.", "alan": "oran"},
+    {"kosul": "sure > 0", "mesaj": "Süreyi girin (0'dan büyük olmalı).", "alan": "sure"},
+    {"kosul": "sure <= azami_sure", "mesaj": "Süre en fazla 100 yıl (36.500 gün, 1.200 ay) olabilir.", "alan": "sure", "sonra": "azami_sure"},
+    {"kosul": "stopaj_bos = 1 veya (stopaj >= 0 ve stopaj <= 100)", "mesaj": "Stopaj oranı 0 ile 100 arasında olmalıdır (boş bırakılabilir).", "alan": "stopaj", "sonra": "azami_sure"}
+  ],
+  "adimlar": [
+    {"ad": "sure_birimi", "formul": "eğer(birim = \"ay\" veya birim = \"yil\"; birim; \"gun\")", "aciklama": "Süre birimi; tanınmayan değer gün sayılır"},
+    {"ad": "azami_sure", "formul": "eğer(sure_birimi = \"gun\"; 36500; eğer(sure_birimi = \"ay\"; 1200; 100))", "aciklama": "Süre üst sınırı: 100 yıl (36.500 gün, 1.200 ay)"},
+    {"ad": "gun_esasi", "formul": "eğer(esas = 360; 360; 365)", "aciklama": "Gün esası (365 ya da 360)"},
+    {"ad": "kapitalizasyon", "formul": "eğer(kap = \"ucaylik\" veya kap = \"yillik\"; kap; \"aylik\")", "aciklama": "Kapitalizasyon sıklığı; tanınmayan değer aylık sayılır"},
+    {"ad": "bilesik", "formul": "yontem = \"bilesik\"", "aciklama": "Bileşik faiz mi (değilse basit)"},
+    {"ad": "stopaj_orani", "formul": "eğer(stopaj_bos = 1; 0; stopaj)", "aciklama": "Uygulanan stopaj oranı (boşsa 0)"},
+    {"ad": "yil", "formul": "eğer(sure_birimi = \"gun\"; sure / gun_esasi; eğer(sure_birimi = \"ay\"; sure / 12; sure))", "aciklama": "Süre yıl cinsinden (basit faiz katsayısı)"},
+    {"ad": "donem_yilda", "formul": "eğer(kapitalizasyon = \"aylik\"; 12; eğer(kapitalizasyon = \"ucaylik\"; 4; 1))", "aciklama": "Yıldaki kapitalizasyon dönemi sayısı (m)"},
+    {"ad": "donem_sayisi", "formul": "eğer(sure_birimi = \"gun\"; sure * donem_yilda / gun_esasi; eğer(sure_birimi = \"ay\"; sure * donem_yilda / 12; sure * donem_yilda))", "aciklama": "Bileşik faizde dönem sayısı (kesirli olabilir)"},
+    {"ad": "tam_donem", "formul": "aşağı(donem_sayisi + 0,000000001)", "aciklama": "Tam dönem sayısı (10⁻⁹ kayan nokta payıyla)"},
+    {"ad": "kist_katsayi", "formul": "eğer(donem_sayisi - tam_donem < 0,000000001; 0; donem_sayisi - tam_donem)", "aciklama": "Kalan kesirli (kıst) dönem; 10⁻⁹'dan küçükse yok"},
+    {"ad": "donem_faizi", "formul": "oran / 100 / donem_yilda", "aciklama": "Dönem faiz oranı i (ondalık)"},
+    {"ad": "donemler", "aciklama": "Dönem dönem faiz tablosu (basit faizde tek satır)", "plan": {
+      "satir": "eğer(bilesik; tam_donem + eğer(kist_katsayi > 0; 1; 0); 1)",
+      "adimlar": [
+        {"ad": "no", "formul": "satır()"},
+        {"ad": "kist", "formul": "bilesik ve satır() > tam_donem", "aciklama": "Kıst (kesirli) dönem mi"},
+        {"ad": "kat", "formul": "eğer(bilesik; eğer(satır() > tam_donem; kist_katsayi; 1); yil)", "aciklama": "Dönem katsayısı"},
+        {"ad": "bas", "formul": "önceki(bakiye; anapara)", "aciklama": "Dönem başı bakiye"},
+        {"ad": "brut", "formul": "eğer(bilesik; kuruş(bas * donem_faizi * kat); kuruş(anapara * oran / 100 * yil))", "aciklama": "Brüt faiz (kuruşa)"},
+        {"ad": "kesinti", "formul": "kuruş(brut * stopaj_orani / 100)", "aciklama": "Stopaj kesintisi (kuruşa)"},
+        {"ad": "net", "formul": "brut - kesinti", "aciklama": "Net faiz"},
+        {"ad": "son", "formul": "bas + brut - kesinti", "aciklama": "Dönem sonu bakiye (gösterim)"},
+        {"ad": "bakiye", "formul": "bas + net", "aciklama": "Sonraki döneme devreden bakiye (yalnız net faiz eklenir)"}
+      ]}},
+    {"ad": "brut_toplam", "formul": "topla(donemler; \"brut\")", "aciklama": "Yuvarlanmış brüt faizlerin toplamı"},
+    {"ad": "stopaj_toplam", "formul": "topla(donemler; \"kesinti\")", "aciklama": "Yuvarlanmış stopajların toplamı"}
+  ],
+  "ciktilar": [
+    {"ad": "yontem", "formul": "eğer(bilesik; \"bilesik\"; \"basit\")", "etiket": "Yöntem"},
+    {"ad": "birim", "formul": "sure_birimi", "etiket": "Süre birimi"},
+    {"ad": "esas", "formul": "gun_esasi", "etiket": "Gün esası"},
+    {"ad": "kap", "formul": "kapitalizasyon", "etiket": "Kapitalizasyon"},
+    {"ad": "stopajOran", "formul": "stopaj_orani", "etiket": "Stopaj oranı (%)"},
+    {"ad": "donem", "formul": "eğer(bilesik; donem_sayisi; yil)", "etiket": "Dönem sayısı (bileşik) / yıl (basit)"},
+    {"ad": "brutFaiz", "formul": "brut_toplam", "etiket": "Brüt faiz"},
+    {"ad": "stopaj", "formul": "stopaj_toplam", "etiket": "Stopaj"},
+    {"ad": "netFaiz", "formul": "brut_toplam - stopaj_toplam", "etiket": "Net faiz"},
+    {"ad": "vadeSonu", "formul": "anapara + brut_toplam - stopaj_toplam", "etiket": "Vade sonu tutarı"},
+    {"ad": "efektif", "formul": "eğer(bilesik; (üs(1 + donem_faizi; donem_yilda) - 1) * 100; oran)", "etiket": "Efektif yıllık oran (%)"},
+    {"ad": "rows", "formul": "donemler", "etiket": "Dönem tablosu"}
+  ],
+  "testler": [
+    {"ad": "Basit, 92 gün, 365 esası (içerik örneği)", "girdi": {"anapara": 100000, "oran": 45, "sure": 92, "birim": "gun", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 11342.47, "stopaj": 0, "vadeSonu": 111342.47}, "tolerans": 0.005},
+    {"ad": "Basit, 360 esası", "girdi": {"anapara": 100000, "oran": 45, "sure": 92, "birim": "gun", "yontem": "basit", "esas": 360, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 11500}, "tolerans": 0.005},
+    {"ad": "Basit, %17,5 stopaj", "girdi": {"anapara": 100000, "oran": 45, "sure": 92, "birim": "gun", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 17.5, "stopaj_bos": 0}, "beklenen": {"stopaj": 1984.93, "netFaiz": 9357.54, "vadeSonu": 109357.54}, "tolerans": 0.005},
+    {"ad": "Bileşik yıllık, 1 yıl", "girdi": {"anapara": 100000, "oran": 45, "sure": 1, "birim": "yil", "yontem": "bilesik", "esas": 365, "kap": "yillik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 45000}, "tolerans": 0.005},
+    {"ad": "Bileşik üç aylık, 1 yıl", "girdi": {"anapara": 100000, "oran": 45, "sure": 1, "birim": "yil", "yontem": "bilesik", "esas": 365, "kap": "ucaylik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 53179.30}, "tolerans": 0.005},
+    {"ad": "Bileşik aylık, 12 ay, efektif oran", "girdi": {"anapara": 100000, "oran": 45, "sure": 12, "birim": "ay", "yontem": "bilesik", "esas": 365, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 55545.42, "efektif": 55.5454}, "tolerans": 0.005},
+    {"ad": "Bileşik aylık, %17,5 stopajlı net", "girdi": {"anapara": 100000, "oran": 45, "sure": 1, "birim": "yil", "yontem": "bilesik", "esas": 365, "kap": "aylik", "stopaj": 17.5, "stopaj_bos": 0}, "beklenen": {"netFaiz": 44141.20}, "tolerans": 0.005},
+    {"ad": "Kıst dönem: 100 gün, 360 esası (3 tam + 1/3)", "girdi": {"anapara": 100000, "oran": 36, "sure": 100, "birim": "gun", "yontem": "bilesik", "esas": 360, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 10365.43, "donem": 3.3333333}, "tolerans": 0.01},
+    {"ad": "Oran sıfır", "girdi": {"anapara": 5000, "oran": 0, "sure": 3, "birim": "yil", "yontem": "bilesik", "esas": 365, "kap": "yillik", "stopaj": 10, "stopaj_bos": 0}, "beklenen": {"vadeSonu": 5000}},
+    {"ad": "Basit, ay birimi", "girdi": {"anapara": 120000, "oran": 30, "sure": 6, "birim": "ay", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "beklenen": {"brutFaiz": 18000}, "tolerans": 0.005},
+    {"ad": "Hata: anapara 0", "girdi": {"anapara": 0, "oran": 45, "sure": 10, "birim": "gun", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "hata": "Anaparayı girin (0'dan büyük, rakam ve ondalık için virgül: 100.000,00)."},
+    {"ad": "Hata: süre 101 yıl", "girdi": {"anapara": 1000, "oran": 45, "sure": 101, "birim": "yil", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "hata": "Süre en fazla 100 yıl (36.500 gün, 1.200 ay) olabilir."},
+    {"ad": "Hata: stopaj 120", "girdi": {"anapara": 1000, "oran": 45, "sure": 10, "birim": "gun", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 120, "stopaj_bos": 0}, "hata": "Stopaj oranı 0 ile 100 arasında olmalıdır (boş bırakılabilir)."},
+    {"ad": "Hata: oran geçersiz", "girdi": {"anapara": 1000, "oran": -1, "sure": 5, "birim": "gun", "yontem": "basit", "esas": 365, "kap": "aylik", "stopaj": 0, "stopaj_bos": 1}, "hata": "Yıllık faiz oranı 0 ile 1.000 arasında olmalıdır."}
+  ]
+}
