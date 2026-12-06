@@ -165,9 +165,9 @@ $yon = static fn (Istemci $h) => (new Yonetici($h, [new GibVergiTakvimi($BUGUN),
 $gib = GibVergiTakvimi::cek($sahte($takvimJson), $BUGUN, '2027-01-19');
 $site = GibVergiTakvimi::siteKayitlari($BUGUN, '2027-01-19');
 $k = GibVergiTakvimi::karsilastir(is_array($gib) ? $gib : [], $site, $BUGUN);
-$eq('fark yok: 43 pencere içi GİB kaydı (8 pencere dışı e-Defter atılır), 23 site kaydı (haberleşme + YAKV dahil) eşleşir ve hepsi uyumlu, uzatma yok', [
+$eq('fark yok: 43 pencere içi GİB kaydı (8 pencere dışı e-Defter atılır), 24 site kaydı (haberleşme + YAKV + 7440 dahil) eşleşir ve hepsi uyumlu, uzatma yok', [
     is_array($gib) ? count($gib) : $gib->mesaj, $k['eslesen'], $k['uyumlu'], $k['uzatma'],
-], [43, 23, 23, 0]);
+], [43, 24, 24, 0]);
 $eq('fark yok: öneri yok; teyit ibaresi değişiklikleri AYRI listede (4, e-Defter, tarih aynı); tek not = kapsam dışı türler', [
     $k['degisiklikler'], $k['teyit'], count($k['teyit_degisiklikler']),
     count(array_filter($k['teyit_degisiklikler'], static fn ($d) => str_contains($d['deger']['aciklama'], GibVergiTakvimi::TEYIT_IBARESI))),
@@ -175,8 +175,9 @@ $eq('fark yok: öneri yok; teyit ibaresi değişiklikleri AYRI listede (4, e-Def
     count($k['bildirimler']), str_starts_with($k['bildirimler'][0]['baslik'] ?? '', 'Sitenin takviminde bulunmayan GİB türleri'),
     in_array('Haberleşme Vergisi Beyan ve Ödemesi', $k['kapsam_disi'], true),
     in_array('Yerel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi', $k['kapsam_disi'], true), count($k['kapsam_disi']),
-    str_contains($k['bildirimler'][0]['baslik'] ?? '', 'Haberleşme') || str_contains($k['bildirimler'][0]['baslik'] ?? '', 'Yerel Asgari'),
-], [[], 4, 4, 0, 4, 1, true, false, false, 14, false]);
+    str_contains($k['bildirimler'][0]['baslik'] ?? '', 'Haberleşme') || str_contains($k['bildirimler'][0]['baslik'] ?? '', 'Yerel Asgari')
+        || str_contains($k['bildirimler'][0]['baslik'] ?? '', '7440'),
+], [[], 4, 4, 0, 4, 1, true, false, false, 13, false]);
 // Kapsam ekleme (06.12.2026): haberleşme (Kasım 2026) ve 2025 YAKV GİB kayıtlarıyla birebir (31.12.2026), sınıf eşlemesi iki yönlü
 $kBul = static function (string $tur) use ($site): array {
     foreach ($site as $s) {
@@ -204,8 +205,21 @@ $eq('kapsam ekleme: GİB ↔ site sınıfı haberlesme/yakv, aynı son gün (31.
 // Site kaydı tarihi kaydırılırsa (ör. panelden yanlış girildi) GİB farkı not olarak düşer — eşleme gerçekten bu kayıtları karşılaştırıyor
 $kHab = $kBul('haberlesme');
 $kFark = GibVergiTakvimi::karsilastir(is_array($gib) ? $gib : [], array_map(static fn ($s) => $s['id'] === ($kHab['id'] ?? 0) ? ['tarih' => '2027-01-04'] + $s : $s, $site), $BUGUN);
-$eq('kapsam ekleme: haberleşme site tarihi 04.01.2027 → "GİB son günü sitedekinden ERKEN" notu, uyumlu 22', [
-    $kFark['uyumlu'], (bool) array_filter($kFark['bildirimler'], static fn ($b) => str_contains($b['baslik'], 'ERKEN') && str_contains($b['baslik'], 'Haberleşme vergisi'))], [22, true]);
+$eq('kapsam ekleme: haberleşme site tarihi 04.01.2027 → "GİB son günü sitedekinden ERKEN" notu, uyumlu 23 (7440 dahil)', [
+    $kFark['uyumlu'], (bool) array_filter($kFark['bildirimler'], static fn ($b) => str_contains($b['baslik'], 'ERKEN') && str_contains($b['baslik'], 'Haberleşme vergisi'))], [23, true]);
+// 7440 taksitleri (06.12.2026): GİB "7440 Sayılı Kanunun Taksit Ödemesi" (dönem "43. Taksit", okunmaz → ±15 gün) ↔ site 43. taksit, aynı son gün
+$g7440 = $gBul('7440 Sayılı Kanunun Taksit Ödemesi');
+$k7440 = $kBul('yapilandirma');
+$eq('7440: GİB ↔ site sınıfı y7440, 43. taksit, aynı son gün 31.12.2026, dönem okunmaz (±15 gün), kapsam dışı listesinde değil', [
+    GibVergiTakvimi::gibSinifi($g7440), GibVergiTakvimi::siteSinifi($k7440), $g7440['period'] ?? null, $k7440['baslik'] ?? null,
+    $g7440['stop'] ?? null, $k7440['tarih'] ?? null, GibVergiTakvimi::gibDonemi($g7440['period'] ?? ''), GibVergiTakvimi::siteDonemi($k7440['baslik'] ?? ''),
+    in_array('7440 Sayılı Kanunun Taksit Ödemesi', $k['kapsam_disi'], true)],
+    ['y7440', 'y7440', '43. Taksit', '7440 sayılı Kanun yapılandırması 43. taksit ödemesi', '2026-12-31', '2026-12-31', null, null, false]);
+// GİB bir sonraki taksiti (44., 01.02.2027) yayımladığında ±15 gün içinde yalnız 44. taksit kaydı aday: 43. taksite yanlış eşleşmez
+$k7440b = GibVergiTakvimi::karsilastir([['id' => 1, 'title' => '7440 Sayılı Kanunun Taksit Ödemesi', 'description' => '7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 44. Taksit Ödemesi',
+    'period' => '44. Taksit', 'stop' => '2027-02-01', 'priority' => 1]], GibVergiTakvimi::siteKayitlari('2026-12-20', '2027-02-10'), '2026-12-20');
+$eq('7440: 44. taksit (01.02.2027) site kaydıyla uyumlu; 43. taksit (31.12.2026, ufuk içinde) GİB listesinde yoksa ters denetim notu düşer', [
+    $k7440b['uyumlu'], (bool) array_filter($k7440b['bildirimler'], static fn ($b) => str_contains($b['baslik'], 'Sitede var') && str_contains($b['baslik'], '43. taksit'))], [1, true]);
 // Küresel ATV (06.12.2026): GİB fikstüründe bu tür yok → eşleme satırı eklenmedi. GİB'in 2024 dönemi için kullandığı başlıklar
 // (canlı API, 06.12.2026) sınıfsız kalır ve "kapsam dışı" notuna düşer; site kaydı da sınıfsız (ters denetime girmez).
 $kKakv = ['id' => 0, 'title' => 'Küresel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi', 'description' => '2025 Yılına İlişkin Küresel Asgari Tamamlayıcı Kurumlar Vergisinin Beyanı ve Ödemesi',
@@ -223,7 +237,7 @@ $yh = $yon($h);
 $r = $yh->sorgula($K, true, 'cron', 0);
 $tarihlerAyni = static fn (): bool => $db->fetchAll('SELECT id, tarih FROM takvim ORDER BY id') === array_map(static fn ($x) => ['id' => $x['id'], 'tarih' => $x['tarih']], $tumTakvim);
 $eq('yonetici fark yok (gib_takvim): 2 POST (takvim + duyuru), "GİB\'le uyumlu", öneri yok, hiçbir tarih değişmez, 1 not', [
-    count($h->cagrilar), $r['durum'], $r['uygulandi'], $r['onay_bekliyor'], str_contains($r['mesaj'], "23'i GİB'le uyumlu"), $tarihlerAyni(), $r['bildirim'] ?? null,
+    count($h->cagrilar), $r['durum'], $r['uygulandi'], $r['onay_bekliyor'], str_contains($r['mesaj'], "24'i GİB'le uyumlu"), $tarihlerAyni(), $r['bildirim'] ?? null,
 ], [2, 'guncel', false, false, true, true, 1]);
 $govde = json_decode($h->cagrilar[0][1], true);
 $eq('yonetici: GİB isteği pencere [bugün, bugün+45] ve sayfa 0', [$govde['searchRequestListDTOS'][0]['value'] ?? null, str_contains($h->cagrilar[0][0], 'page=0&size=100')],

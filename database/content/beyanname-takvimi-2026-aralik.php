@@ -17,6 +17,8 @@ declare(strict_types=1);
  *
  * 06.12.2026: haberleşme vergisi (Kasım 2026, 31.12) ve 2025 hesap dönemi yerel asgari tamamlayıcı kurumlar vergisi (31.12) eklendi;
  * ikisi de GİB 2026 takvimiyle aynı (dayanaklar 2027 dosyasında; mevcut kurulumlara migration 0088).
+ * 06.12.2026: 7440 sayılı Kanun yapılandırması 43. taksit (31.12) eklendi; GİB 2026 takvimiyle aynı (dayanak 2027 dosyasında; mevcut
+ * kurulumlara migration 0090).
  *
  * Elde düzenlemeyin: yeni dönem dosyası app/cli/takvim-uret.php ile üretilir (insan kontrolünden sonra yayımlanır).
  */

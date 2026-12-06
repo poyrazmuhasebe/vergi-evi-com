@@ -60,6 +60,16 @@ declare(strict_types=1);
  *    Beyannamesi" satırı yayımladı ama tarihi beyannameyle aynıydı (31.07.2026, 203 Sayılı VUK Sirküleri). 2025 hesap dönemi →
  *    31.03.2027 (genel süre) ve 30.06.2027 (ilk kez beyanname verenler); 2026 dönemi 2028'e düşer. 2024 dönemi (30.06.2026, sirkülerle
  *    31.07.2026) geçmişte kaldığı için eklenmedi.
+ *
+ * Kapsam ekleme (06.12.2026; mevcut kurulumlara migration 0090 — yalnız bu türün eksik kayıtlarını ekler):
+ *  - 7440 sayılı Kanun yapılandırma taksitleri (tür "yapilandirma", kitle "genel"): md. 9/1-b
+ *    (https://www.mevzuat.gov.tr/mevzuatmetin/1.5.7440.pdf) — ilk taksit 30.6.2023, diğerleri bu tarihi izleyen aylık dönemlerde, en
+ *    çok 48 eşit taksit; Cumhurbaşkanı Kararı 7300 (RG 26.5.2023, https://www.resmigazete.gov.tr/eskiler/2023/05/20230526-1.pdf)
+ *    yalnız ilk taksiti 31.7.2023'e uzattı. n. taksit = Haziran 2023 + (n − 1). ayın son günü → 43. taksit 31.12.2026, 44. 01.02.2027
+ *    (31 Ocak Pazar), 45. 01.03.2027 (28 Şubat Pazar), 46. 31.03.2027, 47. 30.04.2027, 48. (son) 31.05.2027. Kaydırma md. 9/2 (son gün
+ *    resmî tatile rastlarsa izleyen ilk iş günü). GİB vergi takvimi 20.–43. taksitleri (Ocak 2025 – Aralık 2026) aynı numara ve
+ *    tarihlerle yayımlıyor (sorgu 06.12.2026). İhlal kuralı md. 9/6. Deprem bölgesi (md. 9/19; 7440 Genel Tebliğleri Seri No. 7–9) ve
+ *    120 taksitli planlar (md. 9/3-ç, d) ayrı takvimdedir; takvimde yer almaz.
  */
 
 use App\Core\TakvimUretici;

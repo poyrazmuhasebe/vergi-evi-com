@@ -16,8 +16,8 @@ namespace App\Core;
  *  - e-Defter berat: gelir vergisi mükellefleri ayın 10'u, diğerleri 14'ü; aylık yüklemede dönemi izleyen 4. ay, Aralık dönemi yıllık
  *    beyanname ayını izleyen ay (gelir: Nisan, diğer: Mayıs); geçici vergi dönemi bazında beyan ayını izleyen ay
  *
- * Ek türler (ÖTV, BSMV, KKDF, ÖİV, ŞOV, konaklama, turizm payı, DHV, GKKP, DKV, VİV, defter tasdiki, haberleşme vergisi, yerel asgari
- * tamamlayıcı KV): ekTurler(); dayanaklar 2027 dosyasında.
+ * Ek türler (ÖTV, BSMV, KKDF, ÖİV, ŞOV, konaklama, turizm payı, DHV, GKKP, DKV, VİV, defter tasdiki, haberleşme vergisi, yerel ve
+ * küresel asgari tamamlayıcı KV, 7440 sayılı Kanun taksitleri): ekTurler(); dayanaklar 2027 dosyasında.
  * Dinî bayram tarihi Takvim::bayramlar()'da tanımlı olmayan bir yıl aralığa girerse üretim reddedilir (kaydırma eksik kalır).
  */
 final class TakvimUretici
@@ -271,6 +271,30 @@ final class TakvimUretici
                 $kakvKim . 'Bu vergi için ilk kez beyanname verecek mükellefler: hesap dönemini izleyen 18. ayın son günü (KVK geçici md. 17/1-b). Daha önce beyanname vermiş olanlar için son gün '
                 . Takvim::tarihKisa($gen['son']) . '. ' . $kakvEk,
                 'kakv', '', $kakvKaynak, 65, $kakvTatil($ilk));
+        }
+
+        // 7440 sayılı Kanun yapılandırma taksitleri (md. 9/1-b): ilk taksit 30.6.2023, diğerleri bu tarihi izleyen aylık dönemlerde, en çok
+        // 48 eşit taksit → n. taksit Haziran 2023 + (n − 1). ayın son günü; 48. (son) taksit Mayıs 2027. Cumhurbaşkanı Kararı 7300 (RG
+        // 26.5.2023) YALNIZ ilk taksiti 31.7.2023'e uzattı (diğer taksitler değişmedi). Son gün resmî tatile rastlarsa izleyen ilk iş günü
+        // (md. 9/2; GİB hafta sonunu da kaydırıyor: 31.05.2025 Cumartesi → 24. taksit 02.06.2025). GİB vergi takvimi numaralandırması aynı
+        // (20. taksit Ocak 2025, 43. taksit Aralık 2026). Deprem bölgesi (md. 9/19, mücbir sebep) ve 120 taksitli planlar ayrı takvimdedir.
+        $y7440Kaynak = '7440 sayılı Kanun md. 9/1-b (ilk taksit 30.6.2023, aylık dönemlerde en çok 48 taksit), 9/2 ve 9/6; Cumhurbaşkanı Kararı 7300 (RG 26.5.2023)';
+        $y7440Ek = Takvim::tarihKisa(Takvim::sonGun(2027, 6, 0)['son']);
+        for ($n = 1; $n <= 48; $n++) {
+            [$ty, $tm] = $n === 1 ? [2023, 7] : $ayEkle(2023, 6, $n - 1);
+            if ($ty * 12 + $tm < $by * 12 + $bm - 1 || $ty * 12 + $tm > $ey * 12 + $em) {
+                continue; // aralık dışı ay (kaydırma payıyla bir önceki ay dahil); bayramı tanımsız yıllara dokunulmaz
+            }
+            $g = Takvim::sonGun($ty, $tm, 0);
+            // Kaydırma notu kanunun kendi hükmüyle (md. 9/2); asil = son verilerek genel VUK md. 18 notu bastırılır (yarım gün notu kalır)
+            $kay = $g['asil'] != $g['son'] ? [str_replace('(VUK md. 18)', '(7440 s.K. md. 9/2)', Takvim::kaymaNotu($g['asil'], $g['son']))] : [];
+            $add($g['son'], $g['son'], '7440 sayılı Kanun yapılandırması ' . $n . '. ' . ($n === 48 ? '(son) ' : '') . 'taksit ödemesi',
+                '7440 sayılı Kanunla yapılandırılan borçlarını (vergi, SGK primi, idari para cezası vb.) 48 taksitle ödeyenlerin ' . $n . '. taksiti için son gün'
+                . ($n === 1 ? ' (Cumhurbaşkanı Kararıyla 31 Temmuz 2023\'e uzatıldı)' : '') . ($n > 36 ? '; daha az taksit seçenlerin ödemeleri bitmiştir' : '') . '. '
+                . 'Bir takvim yılında üçten fazla taksit süresinde ödenmezse ya da süresinde ödenmeyen taksitler son taksiti izleyen ayın sonuna ('
+                . $y7440Ek . ') kadar geç ödeme zammıyla ödenmezse yapılandırmadan yararlanma hakkı kaybedilir. '
+                . 'Deprem nedeniyle mücbir sebep kapsamındaki mükelleflerin ve 120 taksit seçebilen belediye ve spor kulüplerinin ödeme tarihleri farklıdır; ödeme planına bakın.',
+                'yapilandirma', '', $y7440Kaynak, 55, $kay);
         }
 
         for ($Y = $by; $Y <= $ey; $Y++) {

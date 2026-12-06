@@ -36,6 +36,7 @@ $eq('Aralık 2026: tarih + başlık', array_map(static fn ($r) => $r['tarih'] . 
     '2026-12-28 Muhtasar ve prim hizmet beyannamesi (Kasım 2026)',
     '2026-12-28 Damga vergisi beyanı ve ödemesi (Kasım 2026)',
     '2026-12-31 SGK prim ödemesi (Kasım 2026 primleri)',
+    '2026-12-31 7440 sayılı Kanun yapılandırması 43. taksit ödemesi',
 ]);
 $t6Bul = static function (string $bas) use ($t6): array {
     foreach ($t6 as $r) {

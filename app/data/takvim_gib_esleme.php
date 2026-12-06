@@ -44,6 +44,9 @@ return [
     // (dönem "Kasım 2026 Dönemi"), "Yerel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi" (dönem "2025 Yılı" → ±15 gün eşleme)
     ['haberlesme', '^Haberleşme Vergisi', null, 'haberlesme', '^Haberleşme vergisi', true],
     ['yakv', '^Yerel Asgari Tamamlayıcı Kurumlar Vergisi', null, 'yakv', 'yerel asgari tamamlayıcı kurumlar vergisi', true],
+    // 2026-12-06 (takvim-analizi.md "Kapsam ekleme: 7440 taksitleri"): GİB title "7440 Sayılı Kanunun Taksit Ödemesi", dönem "43. Taksit"
+    // (dönem okunmaz → ±15 gün içindeki en yakın site kaydı; taksitler bir ay arayla olduğundan tek aday kalır)
+    ['y7440', '^7440 Sayılı Kanun', null, 'yapilandirma', '^7440 sayılı Kanun yapılandırması', true],
     ['edefter_gelir', '^Elektronik Defter', 'Gelir Vergisi Mükelleflerinin', 'edefter', '^e-Defter berat yükleme \(gelir', false],
     ['edefter_diger', '^Elektronik Defter', 'Diğer Mükelleflerin', 'edefter', '^e-Defter berat yükleme \(kurumlar', false],
 ];

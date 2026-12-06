@@ -1,0 +1,175 @@
+{
+ "kaynak": "https://gib.gov.tr/api/gibportal/vergiTakvimi/specification/list (stopdate 2023-05-01..2027-12-31, taxType \"7440 Sayılı Kanun\")",
+ "sorgu": "2026-12-06",
+ "not": "API 2025 öncesini döndürmüyor",
+ "kayitlar": [
+  {
+   "id": 7223,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 20. Taksit Ödemesi",
+   "period": "20. Taksit",
+   "stop": "2025-01-31"
+  },
+  {
+   "id": 7265,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 21. Taksit Ödemesi",
+   "period": "21. Taksit",
+   "stop": "2025-02-28"
+  },
+  {
+   "id": 7298,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 22. Taksit Ödemesi",
+   "period": "22. Taksit",
+   "stop": "2025-04-02"
+  },
+  {
+   "id": 7348,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 23. Taksit Ödemesi",
+   "period": "23. Taksit",
+   "stop": "2025-04-30"
+  },
+  {
+   "id": 7386,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 24. Taksit Ödemesi",
+   "period": "24. Taksit",
+   "stop": "2025-06-02"
+  },
+  {
+   "id": 7428,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 25. Taksit Ödemesi",
+   "period": "25. Taksit",
+   "stop": "2025-06-30"
+  },
+  {
+   "id": 7468,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 26. Taksit Ödemesi",
+   "period": "26. Taksit",
+   "stop": "2025-07-31"
+  },
+  {
+   "id": 7508,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 27. Taksit Ödemesi",
+   "period": "27. Taksit",
+   "stop": "2025-09-01"
+  },
+  {
+   "id": 7541,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 28. Taksit Ödemesi",
+   "period": "28. Taksit",
+   "stop": "2025-09-30"
+  },
+  {
+   "id": 7579,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 29. Taksit Ödemesi",
+   "period": "29. Taksit",
+   "stop": "2025-10-31"
+  },
+  {
+   "id": 7610,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 30. Taksit Ödemesi",
+   "period": "30. Taksit",
+   "stop": "2025-12-01"
+  },
+  {
+   "id": 7651,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 31. Taksit Ödemesi",
+   "period": "31. Taksit",
+   "stop": "2025-12-31"
+  },
+  {
+   "id": 7697,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 32. Taksit Ödemesi",
+   "period": "32. Taksit",
+   "stop": "2026-02-02"
+  },
+  {
+   "id": 7740,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 33. Taksit Ödemesi",
+   "period": "33. Taksit",
+   "stop": "2026-03-02"
+  },
+  {
+   "id": 7771,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 34. Taksit Ödemesi",
+   "period": "34. Taksit",
+   "stop": "2026-03-31"
+  },
+  {
+   "id": 7819,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 35. Taksit Ödemesi",
+   "period": "35. Taksit",
+   "stop": "2026-04-30"
+  },
+  {
+   "id": 7847,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 36. Taksit Ödemesi",
+   "period": "36. Taksit",
+   "stop": "2026-06-01"
+  },
+  {
+   "id": 7896,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 37. Taksit Ödemesi",
+   "period": "37. Taksit",
+   "stop": "2026-06-30"
+  },
+  {
+   "id": 7938,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 38. Taksit Ödemesi",
+   "period": "38. Taksit",
+   "stop": "2026-07-31"
+  },
+  {
+   "id": 7979,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 39. Taksit Ödemesi",
+   "period": "39. Taksit",
+   "stop": "2026-08-31"
+  },
+  {
+   "id": 8012,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 40. Taksit Ödemesi",
+   "period": "40. Taksit",
+   "stop": "2026-09-30"
+  },
+  {
+   "id": 8050,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 41. Taksit Ödemesi",
+   "period": "41. Taksit",
+   "stop": "2026-11-02"
+  },
+  {
+   "id": 8081,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 42. Taksit Ödemesi",
+   "period": "42. Taksit",
+   "stop": "2026-11-30"
+  },
+  {
+   "id": 8117,
+   "title": "7440 Sayılı Kanunun Taksit Ödemesi ",
+   "description": "7440 Sayılı Kanun Uyarınca Ödenmesi Gereken 43. Taksit Ödemesi",
+   "period": "43. Taksit",
+   "stop": "2026-12-31"
+  }
+ ]
+}

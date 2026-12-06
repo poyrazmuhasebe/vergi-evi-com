@@ -137,6 +137,37 @@ $eq('küresel ATV üretici: 2024 dönemi tek kayıt 30.06.2026 (herkese 18 ay), 
     $teKakvU('2024-01-01', '2026-12-31'), $teKakvU('2028-01-01', '2028-12-31'), $teKakvU('2029-01-01', '2029-12-31')],
     [['2026-06-30 2024'], ['2028-03-31 2026 G', '2028-06-30 2026 I'], ['2029-04-02 2027 G', '2029-07-02 2027 I MT']]);
 
+// 7440 sayılı Kanun taksitleri — md. 9/1-b (ilk taksit Haziran 2023, aylık en çok 48), 9/2 (tatil kaydırması), CK 7300 (yalnız 1. taksit 31.07.2023)
+$te7440 = array_values(array_filter($teSeed, static fn ($r) => $r['tur'] === 'yapilandirma'));
+$eq('7440: seed\'de 43.–48. taksit (Aralık 2026 – Mayıs 2027), kaydırmalar, kitle genel, tür adı, teyit rozeti yok', [
+    array_map(static fn ($r) => $r['tarih'] . ' ' . $r['baslik'], $te7440), TK::kitle('yapilandirma'), TK::TURLER['yapilandirma'] ?? null,
+    count(array_filter($te7440, static fn ($r) => TK::teyitGerekli($r)))], [[
+    '2026-12-31 7440 sayılı Kanun yapılandırması 43. taksit ödemesi',
+    '2027-02-01 7440 sayılı Kanun yapılandırması 44. taksit ödemesi',
+    '2027-03-01 7440 sayılı Kanun yapılandırması 45. taksit ödemesi',
+    '2027-03-31 7440 sayılı Kanun yapılandırması 46. taksit ödemesi',
+    '2027-04-30 7440 sayılı Kanun yapılandırması 47. taksit ödemesi',
+    '2027-05-31 7440 sayılı Kanun yapılandırması 48. (son) taksit ödemesi',
+], 'genel', 'Yapılandırma Taksiti (7440)', 0]);
+$eq('7440: metin — 48 taksit, ihlal kuralı (üçten fazla, son taksiti izleyen ay 30 Haziran 2027), deprem ve 120 taksit uyarısı, dayanak; kaydırma notu md. 9/2 (VUK md. 18 değil)', [
+    count(array_filter($te7440, static fn ($r) => str_contains($r['aciklama'], '48 taksitle ödeyenlerin') && str_contains($r['aciklama'], 'üçten fazla taksit süresinde ödenmezse')
+        && str_contains($r['aciklama'], 'son taksiti izleyen ayın sonuna (30 Haziran 2027)') && str_contains($r['aciklama'], 'Deprem nedeniyle mücbir sebep')
+        && str_contains($r['aciklama'], 'daha az taksit seçenlerin ödemeleri bitmiştir') && !str_contains($r['aciklama'], 'VUK md. 18')
+        && str_contains($r['kaynak'], '7440 sayılı Kanun md. 9/1-b') && str_contains($r['kaynak'], 'Cumhurbaşkanı Kararı 7300') && mb_strlen($r['aciklama']) <= 1000)),
+    array_values(array_map(static fn ($r) => substr($r['tarih'], 0, 7), array_filter($te7440, static fn ($r) => str_contains($r['aciklama'], 'olduğundan süre izleyen ilk iş gününe uzar (7440 s.K. md. 9/2)')))),
+    str_contains($te7440[1]['aciklama'] ?? '', 'Kanuni son gün 31 Ocak 2027 (hafta sonu)')], [6, ['2027-02', '2027-03'], true]);
+// GİB vergi takvimi (canlı API, sorgu 06.12.2026; 2025 öncesini döndürmüyor): 20.–43. taksitler — numara ve son gün üreticiyle birebir
+$te7440Gib = json_decode((string) file_get_contents(__DIR__ . '/gib-takvim-fikstur/takvim-7440-2025-2026.json'), true)['kayitlar'] ?? [];
+$te7440U = static fn (string $b, string $s): array => array_map(static fn ($r) => $r['tarih'] . ' ' . (preg_match('/ (\d+)\. /', $r['baslik'], $m) ? $m[1] : '?'),
+    array_values(array_filter(App\Core\TakvimUretici::uret($b, $s), static fn ($r) => $r['tur'] === 'yapilandirma')));
+$eq('7440 üretici = GİB 2025–2026 (24 taksit, 6 kaydırma dahil: 02.04.2025 bayram, 02.06.2025 Cumartesi …)', [count($te7440Gib),
+    $te7440U('2025-01-01', '2026-12-31') === array_map(static fn ($g) => $g['stop'] . ' ' . (int) $g['period'], $te7440Gib)], [24, true]);
+$eq('7440 üretici: 48. (son) taksit 31.05.2027; sonrasında kayıt yok (Haziran 2027–2028 boş), Aralık 2026–2027 aralığında 6 kayıt', [
+    (static function (): array {
+        $r = array_values(array_filter(App\Core\TakvimUretici::uret('2027-06-01', '2028-12-31'), static fn ($r) => $r['tur'] === 'yapilandirma'));
+        return $r;
+    })(), $te7440U('2026-12-01', '2027-12-31')[5] ?? null, count($te7440U('2026-12-01', '2027-12-31'))], [[], '2027-05-31 48', 6]);
+
 // Kitle süzgeci: filtre, sorgu dizgesi, .ics
 $teAktif = TK::active();
 $teOtv = TC::filter($teAktif, ['ay' => 0, 'tur' => '', 'kitle' => 'otv', 'aktif' => true]);
@@ -189,6 +220,9 @@ $teAra = static function (string $q) use ($teAktif): string {
 $eq('arama: ötv / bsmv / konaklama vergisi / dijital hizmet vergisi son gün → takvim olayı', [
     $teAra('ötv beyannamesi son gün'), $teAra('bsmv son gün'), $teAra('konaklama vergisi beyannamesi ne zaman'), $teAra('dijital hizmet vergisi son gün')],
     ['otv', 'bsmv', 'konaklama', 'dhv']);
+$eq('7440: genel süzgeçte görünür, arama "7440 taksit" takvim kaydını bulur', [
+    count(array_filter($teGenel, static fn ($r) => $r['tur'] === 'yapilandirma')) === count(array_filter($teAktif, static fn ($r) => $r['tur'] === 'yapilandirma')),
+    count(array_filter($teAktif, static fn ($r) => $r['tur'] === 'yapilandirma')) > 0, $teAra('7440 taksit son gün')], [true, true, 'yapilandirma']);
 
 // Migration 0076: veritabanında tüm ek kayıtlar; ikinci çalıştırma eklemez
 $teDb = Database::instance();
@@ -243,4 +277,27 @@ if ($teYakvRow) {
     $teDb->insert('takvim', $teYakvRow);
 }
 $eq('0089 testi sonrası takvim eski sayıda', $teSay(), $teOnce);
+// Migration 0090 (7440 taksitleri): yalnız yapilandirma ekler, panelden düzenlenmiş kayda dokunmaz, başka türü (KAKV) geri getirmez, idempotent
+$teY = static fn (): array => $teDb->fetchAll("SELECT id, tarih, baslik, aciklama FROM takvim WHERE tur = 'yapilandirma' ORDER BY tarih, id");
+$eq('0090: seed\'deki 6 taksit kaydı veritabanında', array_column($teY(), 'tarih'), array_column($te7440, 'tarih'));
+$teM90 = require ROOT_PATH . '/database/migrations/0090_takvim_7440.php';
+$teYKayit = $teY();
+[$teYIlk, $teYSil] = [$teYKayit[0], $teYKayit[5]];
+$teDb->update('takvim', ['tarih' => '2027-01-04', 'aciklama' => 'Panelden düzenlendi'], 'id = :id', ['id' => $teYIlk['id']]); // ±15 gün içinde
+$teDb->delete('takvim', 'id = :id', ['id' => $teYSil['id']]);
+$teKakvSil = $teDb->fetchAll("SELECT id FROM takvim WHERE tur = 'kakv' ORDER BY id")[0]['id'] ?? 0;
+$teKakvRow = $teDb->fetchAll('SELECT tarih, baslik, aciklama, tur, arac_slug, kaynak, sort_order, is_active, created_at, updated_at FROM takvim WHERE id = ?', [$teKakvSil])[0] ?? [];
+$teDb->delete('takvim', 'id = :id', ['id' => $teKakvSil]);
+$teM90['up']($teDb);
+$teYSonra = $teY();
+$eq('0090: silinen 48. taksit geri gelir, düzenlenen 43. taksite dokunulmaz, silinen KAKV geri gelmez; ikinci çalıştırma eklemez', [
+    count($teYSonra), (bool) array_filter($teYSonra, static fn ($r) => $r['baslik'] === $teYSil['baslik'] && $r['tarih'] === '2027-05-31'),
+    $teDb->value('SELECT aciklama FROM takvim WHERE id = ?', [$teYIlk['id']]), (int) $teDb->value("SELECT COUNT(*) FROM takvim WHERE tur = 'kakv'"),
+    (static function () use ($teM90, $teDb, $teY): int { $teM90['up']($teDb); return count($teY()); })()],
+    [6, true, 'Panelden düzenlendi', count($teKakv) - 1, 6]);
+$teDb->update('takvim', ['tarih' => $teYIlk['tarih'], 'aciklama' => $teYIlk['aciklama']], 'id = :id', ['id' => $teYIlk['id']]);
+if ($teKakvRow) {
+    $teDb->insert('takvim', $teKakvRow);
+}
+$eq('0090 testi sonrası takvim eski sayıda', $teSay(), $teOnce);
 TK::flush();

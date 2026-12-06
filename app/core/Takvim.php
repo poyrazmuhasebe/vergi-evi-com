@@ -36,12 +36,14 @@ final class Takvim
         'haberlesme' => 'Haberleşme Vergisi',
         'yakv' => 'Yerel Asgari Tamamlayıcı KV',
         'kakv' => 'Küresel Asgari Tamamlayıcı KV',
+        'yapilandirma' => 'Yapılandırma Taksiti (7440)',
         'diger' => 'Diğer',
     ];
 
     /** Kitle süzgeci (/beyanname-takvimi?kitle=): genel kullanıcı sektörel yükümlülüklerde boğulmasın. Kod => [ad, türler]. */
     public const KITLELER = [
-        'genel' => ['Genel (tüm mükellefler)', ['kdv', 'muhtasar', 'damga', 'gecici', 'gelir', 'kurumlar', 'sgk', 'babs', 'edefter', 'defter', 'diger']],
+        // 7440 yapılandırma taksitleri genel kitlede: sektöre bağlı değil; vergi ve SGK borcunu yapılandıran her tür mükellefi (gerçek kişi dahil) ilgilendirir
+        'genel' => ['Genel (tüm mükellefler)', ['kdv', 'muhtasar', 'damga', 'gecici', 'gelir', 'kurumlar', 'sgk', 'babs', 'edefter', 'defter', 'diger', 'yapilandirma']],
         'otv' => ['ÖTV mükellefleri', ['otv']],
         'finans' => ['Banka, sigorta ve finans', ['bsmv', 'kkdf']],
         'turizm' => ['Turizm ve konaklama', ['konaklama', 'turizm']],
