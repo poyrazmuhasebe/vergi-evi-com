@@ -15,8 +15,14 @@ return [
     // base_url'u ya da bu listeyi MUTLAKA doldurun. Örn: ['www.ornek.com', 'ornek.com']
     'allowed_hosts' => [],
 
-    // Site Cloudflare gibi bir vekil sunucu arkasındaysa true yapın (X-Forwarded-Proto dikkate alınır).
+    // Site Cloudflare gibi bir vekil sunucu arkasındaysa true yapın: istemci IP'si CF-Connecting-IP / X-Forwarded-For'dan,
+    // HTTPS X-Forwarded-Proto'dan okunur — ama YALNIZ bağlantı (REMOTE_ADDR) aşağıdaki güvenilir vekil listesinden geliyorsa.
     'trust_proxy' => false,
+
+    // Güvenilir vekil adresleri (CIDR ya da tek adres; IPv4/IPv6). Yalnız trust_proxy true iken kullanılır.
+    // Boş bırakılırsa Cloudflare'in resmî IP aralıkları (App\Core\Request::CLOUDFLARE_PROXIES) kullanılır.
+    // Aynı sunucudaki ters vekil (nginx → PHP) için örn: ['127.0.0.1', '::1']
+    'trusted_proxies' => [],
 
     // Uygulama gizli anahtarı: en az 32 karakter rastgele değer.
     // Üretmek için: php -r "echo bin2hex(random_bytes(32));"
@@ -74,4 +80,10 @@ return [
 
     // Yönetim paneli adresi (tahmin edilmesi zor bir yol seçebilirsiniz).
     'admin_path' => 'yonetim',
+
+    // Otomatik güncelleme ön denemesi (OG v2 İP-4; yalnız geliştirme kopyası olan VPS kurulumu, cPanel'de GEREKMEZ — orada ayar
+    // og_on_deneme varsayılanı 'kapali' ve yalnız gölge denetimi çalışır). Karar dosyası: geliştirme yazar, canlı okur.
+    // 'og_on_deneme_dosyasi' => '/var/lib/vergievi-og/on-deneme.json',
+    // Geliştirme sitesinin yerel adresi (yalnız döngü adresi kabul edilir; HTTP duman denetimi):
+    // 'og_on_deneme_http' => 'http://127.0.0.1:8020',
 ];

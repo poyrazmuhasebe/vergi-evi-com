@@ -30,7 +30,7 @@ final class AuthController extends AdminController
     {
         $username = mb_substr($req->str('username'), 0, 60);
         $password = is_string($p = $req->input('password', '')) ? $p : '';
-        $ip = $req->ip(); // trust_proxy açıkken CF-Connecting-IP / X-Forwarded-For (Request::clientIp)
+        $ip = $req->ip(); // trust_proxy açık ve istek güvenilir vekilden geliyorsa CF-Connecting-IP / X-Forwarded-For (Request::clientIp); kilit anahtarı IPv6 /64
 
         if (Auth::isLocked($username, $ip)) {
             Session::flash('login_error', 'Çok fazla hatalı deneme yapıldı. 15 dakika sonra tekrar deneyin.');

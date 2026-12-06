@@ -1,11 +1,14 @@
 <?php
 /**
- * Ziyaretçi paneli ortak başlığı: sekmeler, kayıt durumu ve aç/kapa (POST + CSRF). Değişkenler: $sekme, $acik, $baslik.
+ * Ziyaretçi paneli ortak başlığı: sekmeler, kayıt durumu ve aç/kapa (POST + CSRF). Değişkenler: $sekme, $acik, $baslik; isteğe bağlı $suzgec
+ * (ZiyaretcilerController::suzgec): verilirse seçili süzgeç başlıkta görünür ve özet/canlı/dönem sekmeleri süzgeci taşır.
  * @var App\Core\View $this
  */
-$sekmeler = ['ziyaretciler' => 'Şu an sitede', 'ziyaretciler/gecmis' => 'Geçmiş ve grafikler', 'ziyaretciler/guvenlik' => 'Bot ve güvenlik'];
+$sekmeler = ['ziyaretciler' => 'Bugünün özeti', 'ziyaretciler/canli' => 'Şu an sitede', 'ziyaretciler/gecmis' => 'Dönem raporu', 'ziyaretciler/guvenlik' => 'Bot ve güvenlik'];
+$suzgec ??= null;
+$qs = $suzgec['qs'] ?? '';
 ?>
-<div class="page-head"><h1><?= e($baslik) ?></h1>
+<div class="page-head"><h1><?= e($baslik) ?><?php if ($suzgec): ?> <span class="zy-suzgec-etiket">Süzgeç: <?= e($suzgec['etiket']) ?></span><?php endif; ?></h1>
   <form method="post" action="<?= e(admin_path('ziyaretciler/ayar')) ?>" class="zy-ayar">
     <?= csrf_field() ?>
     <input type="hidden" name="geri" value="<?= e($sekme) ?>">
@@ -16,7 +19,8 @@ $sekmeler = ['ziyaretciler' => 'Şu an sitede', 'ziyaretciler/gecmis' => 'Geçmi
 </div>
 <nav class="zy-sekmeler" aria-label="Ziyaretçi paneli görünümleri">
   <?php foreach ($sekmeler as $yol => $ad): ?>
-    <a href="<?= e(admin_path($yol)) ?>" class="btn btn-sm <?= $sekme === $yol ? 'btn-primary' : 'btn-ghost' ?>"<?= $sekme === $yol ? ' aria-current="page"' : '' ?>><?= e($ad) ?></a>
+    <a href="<?= e(admin_path($yol) . ($yol !== 'ziyaretciler/guvenlik' ? $qs : '')) ?>" class="btn btn-sm <?= $sekme === $yol ? 'btn-primary' : 'btn-ghost' ?>"<?= $sekme === $yol ? ' aria-current="page"' : '' ?>><?= e($ad) ?></a>
   <?php endforeach; ?>
 </nav>
+<?php if (($zyUyari = App\Core\Ziyaretci\Depo::uyari()) !== null): ?><div class="alert alert-error" role="alert"><?= e($zyUyari) ?></div><?php endif; ?>
 <?php if (!$acik): ?><div class="alert alert-warning" role="status">Ziyaretçi kaydı kapalı: yeni istek kaydedilmiyor. Aşağıdaki veriler kapatılmadan önceki kayıtlardır.</div><?php endif; ?>

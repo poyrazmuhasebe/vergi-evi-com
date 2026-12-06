@@ -31,10 +31,12 @@ CREATE TABLE login_attempts (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   username VARCHAR(100) NOT NULL DEFAULT '',
   ip VARCHAR(45) NOT NULL,
+  ip_anahtar VARCHAR(45) NOT NULL DEFAULT '',
   success TINYINT NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL,
   PRIMARY KEY (id),
-  KEY idx_login_attempts_ip (ip, created_at)
+  KEY idx_login_attempts_ip (ip, created_at),
+  KEY idx_login_attempts_ip_anahtar (ip_anahtar, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
 CREATE TABLE audit_log (
@@ -429,7 +431,32 @@ CREATE TABLE guncelleme_kaynak (
   son_durum VARCHAR(20) NOT NULL DEFAULT '',
   son_mesaj VARCHAR(500) NOT NULL DEFAULT '',
   updated_at DATETIME NULL,
+  ardisik_hata SMALLINT NOT NULL DEFAULT 0,
+  son_basari DATETIME NULL,
   PRIMARY KEY (kod)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- OG notları (migration 0081; App\Core\Guncelleme\NotDeposu): onem bilgi|uyari|alarm, durum acik|okundu|kapatildi; ozet yineleme önleme.
+-- Kişisel veri yok (yalnız okuyan_id). guncelleme_kaynak.ardisik_hata/son_basari da 0081'den.
+CREATE TABLE guncelleme_not (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  zaman DATETIME NOT NULL,
+  onem VARCHAR(10) NOT NULL DEFAULT 'bilgi',
+  tur VARCHAR(30) NOT NULL DEFAULT '',
+  kod VARCHAR(60) NULL,
+  gecmis_id INT UNSIGNED NULL,
+  kosu CHAR(10) NULL,
+  baslik VARCHAR(200) NOT NULL DEFAULT '',
+  ayrinti MEDIUMTEXT NULL,
+  ozet CHAR(64) NOT NULL,
+  durum VARCHAR(12) NOT NULL DEFAULT 'acik',
+  okuyan_id INT UNSIGNED NULL,
+  okunma DATETIME NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_gn_ozet (ozet),
+  KEY idx_gn_durum (durum, onem, id),
+  KEY idx_gn_kod (kod, tur, id),
+  KEY idx_gn_gecmis (gecmis_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
 -- Sorgu/uygulama geçmişi: durum guncel|guncelleme_var|hata|izleme (izleme = Resmî Gazete düzenleme bildirimi, parametre değiştirmez);
@@ -468,6 +495,7 @@ CREATE TABLE arama_kayitlari (
 
 -- Çerezsiz ziyaretçi kaydı (App\Core\Ziyaretci; migration 0074). Ayrıntı (tam IP, UA, yol, durum, cihaz, konum, kaynak alan adı,
 -- günlük HMAC özeti) 30 gün sonra app/cli/bakim.php siler; saatlik/günlük toplamlar anonim ve kalıcı.
+-- Ziyaretçi v2 sütunları (ziyaret_id … maskeli) migration 0082'den: ziyaret modeli, kanal, bot puanı/sınıfı, iç trafik, 7 gün IP maskeleme.
 CREATE TABLE ziyaretci_kayitlari (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
   zaman DATETIME NOT NULL,
@@ -486,11 +514,24 @@ CREATE TABLE ziyaretci_kayitlari (
   kaynak VARCHAR(100) NOT NULL DEFAULT '',
   motor VARCHAR(20) NOT NULL DEFAULT '',
   ua VARCHAR(400) NOT NULL DEFAULT '',
+  ziyaret_id INT NOT NULL DEFAULT 0,
+  giris SMALLINT NOT NULL DEFAULT 0,
+  kanal VARCHAR(12) NOT NULL DEFAULT '',
+  ic_onceki VARCHAR(255) NOT NULL DEFAULT '',
+  dil VARCHAR(8) NOT NULL DEFAULT '',
+  aile VARCHAR(60) NOT NULL DEFAULT '',
+  baslik SMALLINT NULL DEFAULT NULL,
+  ic SMALLINT NOT NULL DEFAULT 0,
+  sinif CHAR(1) NOT NULL DEFAULT 'i',
+  bot_puan SMALLINT NOT NULL DEFAULT 0,
+  maskeli SMALLINT NOT NULL DEFAULT 0,
   PRIMARY KEY (id),
   KEY idx_ziyaretci_kayitlari_zaman (zaman),
   KEY idx_ziyaretci_kayitlari_ziyaretci (ziyaretci, zaman),
   KEY idx_ziyaretci_kayitlari_ip (ip, zaman),
-  KEY idx_ziyaretci_kayitlari_durum (durum, zaman)
+  KEY idx_ziyaretci_kayitlari_durum (durum, zaman),
+  KEY idx_ziyaretci_kayitlari_ziyaret (ziyaret_id),
+  KEY idx_ziyaretci_kayitlari_maskeli (maskeli, zaman)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
 CREATE TABLE ziyaretci_saatlik (
@@ -519,6 +560,41 @@ CREATE TABLE ziyaretci_asim (
   adet INT NOT NULL DEFAULT 0,
   tepe INT NOT NULL DEFAULT 0,
   son DATETIME NOT NULL,
+  maskeli SMALLINT NOT NULL DEFAULT 0,
   PRIMARY KEY (gun, ip),
   KEY idx_ziyaretci_asim_son (son)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Ziyaret özeti (migration 0082; App\Core\Ziyaretci\Depo): IP ve UA İÇERMEZ; 400 gün.
+CREATE TABLE ziyaretler (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  gun DATE NOT NULL,
+  kimlik CHAR(16) NOT NULL DEFAULT '',
+  bas DATETIME NOT NULL,
+  son DATETIME NOT NULL,
+  goruntuleme INT NOT NULL DEFAULT 0,
+  istek INT NOT NULL DEFAULT 0,
+  giris_yol VARCHAR(255) NOT NULL DEFAULT '',
+  cikis_yol VARCHAR(255) NOT NULL DEFAULT '',
+  kanal VARCHAR(12) NOT NULL DEFAULT '',
+  motor VARCHAR(20) NOT NULL DEFAULT '',
+  kaynak_alan VARCHAR(100) NOT NULL DEFAULT '',
+  cihaz VARCHAR(10) NOT NULL DEFAULT '',
+  ulke CHAR(2) NOT NULL DEFAULT '',
+  sinif CHAR(1) NOT NULL DEFAULT 'i',
+  bot_puan SMALLINT NOT NULL DEFAULT 0,
+  ic SMALLINT NOT NULL DEFAULT 0,
+  sure INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_ziyaretler_gun (gun, sinif),
+  KEY idx_ziyaretler_kimlik (kimlik, gun)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Aktarılan ziyaretçi kuyruk dosyaları (migration 0087; Depo::dosyaAktar): sha1(ad + içerik), idempotent aktarım; IP/UA yok, 8 gün.
+-- (ziyaretler.sure da 0087: süre sn; 30 günden eski ziyaretlerin bas/son'u saate yuvarlanır.)
+CREATE TABLE ziyaretci_aktarilan (
+  anahtar CHAR(40) NOT NULL,
+  zaman DATETIME NOT NULL,
+  PRIMARY KEY (anahtar),
+  KEY idx_ziyaretci_aktarilan_zaman (zaman)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;

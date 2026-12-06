@@ -84,6 +84,10 @@ final class Dizin
         if (self::$parcalar !== null) {
             return self::$parcalar;
         }
+        if (Cache::golgede()) {
+            // Gölge denetimi: kaydedilmemiş değerlerle üretilen parça diske yazılmaz, manifest/klasöre dokunulmaz
+            return self::$parcalar = self::bellektenUret();
+        }
         if (self::calismaKlasoru() === false) {
             return self::$parcalar = self::bellektenUret();
         }
@@ -118,6 +122,9 @@ final class Dizin
         self::$parcalar = null;
         self::$kaynaklar = null;
         self::$bellek = [];
+        if (Cache::golgede()) {
+            return; // gölgede dosyaya dokunulmaz (yalnız istek içi bellek sıfırlanır)
+        }
         @unlink(Cache::klasor() . '/' . self::MANIFEST . '.cache.php');
         @unlink(self::yedekKlasor() . '/' . self::MANIFEST . '.cache.php');
     }
@@ -126,6 +133,9 @@ final class Dizin
     public static function sil(): void
     {
         self::gecersiz();
+        if (Cache::golgede()) {
+            return;
+        }
         foreach ([self::klasor(), self::yedekKlasor()] as $k) {
             foreach (glob($k . '/*') ?: [] as $f) {
                 @unlink($f);

@@ -18,7 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let gzKul = 0, diKul = 0, matrah = 0;
     if (b > 0) { gzKul = Math.min(b, g.gecmisZarar); const c = b - gzKul; diKul = Math.min(c, g.digerIndirim); matrah = c - diKul; }
     const finans = g.kurum === 'finans', oran = g.kurum === 'genel' ? p.genel : p.finans;
-    const ihr = Math.min(g.ihracat, matrah), ur = Math.min(g.uretim, matrah - ihr), halka = g.halkaArz && !finans;
+    // Matrahı aşarsa önce puanı yüksek olan (Kurumlarvergisi\Calculator::sayisal): 2026'ya kadar ihracat, 2027+ üretim
+    const uOnce = p.uretim > p.ihracat, ur = uOnce ? Math.min(g.uretim, matrah) : Math.min(g.uretim, matrah - Math.min(g.ihracat, matrah));
+    const ihr = Math.min(g.ihracat, matrah - (uOnce ? ur : 0)), halka = g.halkaArz && !finans;
     const vazgecilen = ihr * p.ihracat / 100 + ur * p.uretim / 100 + (halka ? matrah * p.halkaArz / 100 : 0);
     const hesaplanan = matrah * oran / 100 - vazgecilen;
     const asgariZarar = g.zararAsgari ? gzKul : 0, asgariMatrah = Math.max(0, kurumKazanci - g.asgariDus - asgariZarar);
@@ -82,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (asgariDonemler.length) notlar.push(asgariDonemler.map((c) => c + '.').join(', ') + ' dönemde hesaplanan geçici vergi asgari kurumlar vergisinin altında kaldığı için asgari vergi uygulandı (KVK md. 32/C-4).');
     if (kurum && !g.muaf && g.zararAsgari && son.zararKul > 0) notlar.push('Mahsup edilen geçmiş yıl zararı asgari vergi matrahından da düşüldü (Danıştay 3. Daire 25.11.2025, E.2024/5700 K.2025/4831 iptal kararı). GİB 2025 kurumlar vergisi beyanname programı da geçmiş yıl zararını asgari matrahtan düşmektedir (01.04.2026 ek duyurusu); geçici vergi beyannamesindeki uygulamayı da kontrol edin.');
     else if (kurum && !g.muaf && son.zararKul > 0) notlar.push('Geçmiş yıl zararı asgari vergi matrahından düşülmedi (23 Seri No. KVGT görüşü; Danıştay bu kısmı 25.11.2025 tarihli kararla iptal etti).');
+    if (kurum && p.kv.uretim7582 && (g.donemler[g.ceyrek].uretim || 0) > 0) notlar.push('Üretim kazancı payına kurumlar vergisi oranı ' + fmt(p.kv.uretim) + ' puan indirimli uygulandı (KVK md. 32/8, 7582 sayılı Kanun; 26 Seri No.lu tebliğ; 2027 ve sonrası dönemler, geçici vergi dahil). Pay her dönemin kümülatif tutarlarıyla matrah × (üretim kazancı ÷ ticari bilanço kârı) olarak bulunur; ihraç edilen ürünlerin kazancına ayrıca ihracat indirimi uygulanmaz.');
     if (kurum && g.halkaArz && kurumTuru === 'finans') notlar.push('Finansal kurumlar halka arz indiriminden yararlanamadığı için 2 puan indirim uygulanmadı.');
     if (son.fazla > 0) notlar.push('Önceki dönemlerde ödenen geçici vergi ve kümülatif stopaj bu dönemin hesaplanan vergisini ' + T(son.fazla) + ' aşıyor; geçici vergi beyannamesinde fark iade edilmez, yıllık beyannamede mahsup edilir.');
     if (stopajAzaldi) notlar.push('Stopaj tutarı bir dönemde öncekinden küçük girildi; stopaj satırına dönem başından itibaren kesilen toplam (kümülatif) tutarı yazın.');
@@ -96,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const paramNot = (p) => { const k = p.kv; return p.yil + ' parametreleri: gerçek kişi %' + fmt(p.gercek) + ' (gelir vergisi tarifesinin ilk dilim oranı); kurum genel %' + fmt(k.genel)
     + ', finansal kurum, YİD/KÖİ ve tasarruf finansman şirketleri %' + fmt(k.finans) + ', asgari kurumlar vergisi %' + fmt(k.asgari)
     + ', indirim ihracat ' + fmt(k.ihracat) + ', üretim ' + fmt(k.uretim) + ', halka arz ' + fmt(k.halkaArz)
-    + ' puan. Ödeme son günleri: ' + Object.keys(p.sonGunler).map((c) => c + '. dönem ' + p.sonGunler[c]).join(', ') + '.'; };
+    + ' puan. Ödeme son günleri: ' + Object.keys(p.sonGunler).map((c) => c + '. dönem ' + p.sonGunler[c]).join(', ') + '.' + (k.uretimNot || ''); };
   // Sunucunun yıl/dönem seçim hatası (tabloda olmayan değer) ilk yüklemede korunur; kullanıcı formla etkileşince kalkar.
   let secimHata = !!f.querySelector('[data-secim-hata]');
   const calc = (ev) => {
@@ -130,6 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (big.length) return fail('Tutar en fazla 10.000.000.000.000\u00a0TL olabilir.', big);
     const eksik = []; for (let c = 1; c <= ceyrek; c++) if (n['ticari_' + c] === null) eksik.push('ticari_' + c);
     if (eksik.length) return fail('Seçilen döneme kadar her dönem için kümülatif ticari kârı ya da zararı girin (zarar için eksi işaretiyle, ör. -250.000).', eksik);
+    const uretim = []; if (kurum && p.kv.uretimHata && kurumTuru !== 'genel') for (let c = 1; c <= ceyrek; c++) if ((n['uretim_' + c] ?? 0) > 0) uretim.push('uretim_' + c);
+    if (uretim.length) return fail(p.kv.uretimHata, uretim); // Kv::uretimHatasi (2027+ %30 oranlı kurumda üretim kazancı)
     const donemler = {};
     for (let c = 1; c <= ceyrek; c++) { donemler[c] = {}; Object.keys(AL).forEach((a) => { donemler[c][AL[a]] = n[a + '_' + c] ?? 0; }); }
     let r;

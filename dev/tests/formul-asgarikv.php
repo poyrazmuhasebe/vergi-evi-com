@@ -140,6 +140,7 @@ try {
     };
     $p26 = Akv::params(2026);
     $p25 = Akv::params(2025);
+    $p27 = Akv::params(2027);
     $fxGirdiler = [];
     $fxForm = [];
     for ($i = 0; $i < 650; $i++) {
@@ -148,7 +149,7 @@ try {
         if ($R(0, 39) === 0) {
             $g[$sec(['ticari', 'kkeg', 'gecmisZarar'])] = $sec([NAN, INF, -INF]);
         }
-        $fxGirdiler[] = [$g, $R(0, 1) ? $p26 : $p25];
+        $fxGirdiler[] = [$g, $sec([$p25, $p26, $p27])];
     }
     $metin = static fn (): string => match ($R(0, 9)) {
         0 => '',
@@ -177,7 +178,8 @@ try {
         $fxKar += $fxKarsilar($fg) ? 1 : 0;
     }
     foreach ($fxForm as $in) {
-        [$a, $b] = $fxIkiYol(static fn () => Akv::form($in, $p26));
+        $pf = $R(0, 1) ? $p26 : $p27;
+        [$a, $b] = $fxIkiYol(static fn () => Akv::form($in, $pf));
         if ($fxAnahtar($a) !== $fxAnahtar($b)) {
             $fxFark[] = [$in, $a, $b];
         }

@@ -117,7 +117,8 @@ final class KurumTalep
     /** Açık IP yerine saklanan geri döndürülemez özet (uygulama gizli anahtarıyla HMAC-SHA256). */
     public static function ipHash(string $ip): string
     {
-        return hash_hmac('sha256', 'kurum-talep|' . $ip, (string) Config::get('app_key', 'x'));
+        // IPv6'da /64 önek (RateLimit::istemci): adres döndürerek saatlik/günlük sınır atlatılamasın. IPv4'te değer eskisiyle aynı.
+        return hash_hmac('sha256', 'kurum-talep|' . RateLimit::istemci($ip), (string) Config::get('app_key', 'x'));
     }
 
     /** Formun gösterildiği anın imzalı zaman damgası ("zaman.imza"). */

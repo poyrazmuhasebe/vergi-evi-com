@@ -33,7 +33,7 @@ final class ProfileController extends AdminController
             'izinler' => array_map(static fn (string $i): string => Yetki::IZINLER[$i] ?? $i, Yetki::izinler($u['role'])),
             'totpOn' => (int) $u['totp_enabled'] === 1,
             'kalanKod' => (int) $u['totp_enabled'] === 1 ? Totp::recoveryLeft($db, (int) $u['id']) : 0,
-            'oturumlar' => $db->fetchAll('SELECT id, ip, user_agent, created_at, last_seen_at FROM admin_sessions WHERE admin_id = ? AND revoked_at IS NULL AND last_seen_at >= ? ORDER BY last_seen_at DESC LIMIT 50', [(int) $u['id'], Auth::sessionCutoff()]),
+            'oturumlar' => $db->fetchAll('SELECT id, ip, user_agent, created_at, last_seen_at FROM admin_sessions WHERE admin_id = ? AND revoked_at IS NULL AND last_seen_at >= ? AND created_at >= ? ORDER BY last_seen_at DESC LIMIT 50', [(int) $u['id'], Auth::sessionCutoff(), Auth::absoluteCutoff()]),
             'buOturum' => Auth::currentSessionId(),
             'epostaBekleyen' => HesapKurtarma::pendingEmailChange((int) $u['id']),
         ]);
@@ -290,7 +290,7 @@ final class ProfileController extends AdminController
     /** Hatalı parola/kod: giriş kilidiyle aynı sayaca yazılır (parola/kod kendisi yazılmaz). */
     private function recordFailure(string $username, string $ip): void
     {
-        Database::instance()->insert('login_attempts', ['username' => mb_substr($username, 0, 100), 'ip' => $ip, 'success' => 0, 'created_at' => Database::now()]);
+        Auth::recordAttempt($username, $ip, false);
         Audit::log('2fa_dogrulama_hatali', 'Profil işleminde hatalı parola ya da kod');
     }
 }

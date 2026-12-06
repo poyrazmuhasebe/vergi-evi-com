@@ -1,0 +1,83 @@
+{
+    "data": {
+        "id": 58299,
+        "date": "2026-12-03T10:00:00",
+        "title": "Tüketici Fiyat Endeksi",
+        "period": "Kasım 2026",
+        "content": "<span style=\"font-size:14pt\"><strong>Tüketici Fiyat Endeksi, Kasım 2026</strong></span>\r\n<br>\r\n<br> \r\n<span style=\"font-size:12pt\"><strong>Tüketici fiyat endeksi (TÜFE) yıllık %30,08 arttı, aylık %1,11 arttı</strong></span>\r\n<br>\r\n<br> \r\nTÜFE'deki (2025=100) değişim 2026 yılı Kasım ayında \r\nbir önceki aya göre %1,11 artış, \r\nbir önceki yılın Aralık ayına göre %28,94 artış, \r\nbir önceki yılın aynı ayına göre %30,08 artış ve \r\non iki aylık ortalamalara göre %31,13 artış olarak gerçekleşti.\r\n<br>\r\n<br>\r\n<strong>TÜFE değişim oranları (%), Kasım 2026</strong>\r\n<br>\r\n<table class=\"bulten-table\">\r\n    <thead>\r\n        <tr>\r\n            <th></th>\r\n            <th class=\"text-right\">Kasım 2026</th>\r\n            <th class=\"text-right\">Kasım 2025</th>\r\n            <th class=\"text-right\">Kasım 2024</th>\r\n        </tr>\r\n    </thead>\r\n    <tbody>\r\n        <tr>\r\n            <td class=\"text-left\">Bir önceki aya göre değişim oranı</td>\r\n            <td class=\"text-right\">1,11</td>\r\n            <td class=\"text-right\">0,87</td>\r\n            <td class=\"text-right\">2,24</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-left\">Bir önceki yılın Aralık ayına göre değişim oranı</td>\r\n            <td class=\"text-right\">28,94</td>\r\n            <td class=\"text-right\">29,74</td>\r\n            <td class=\"text-right\">42,91</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-left\">Bir önceki yılın aynı ayına göre değişim oranı</td>\r\n            <td class=\"text-right\">30,08</td>\r\n            <td class=\"text-right\">31,07</td>\r\n            <td class=\"text-right\">47,09</td>\r\n        </tr>\r\n        <tr>\r\n            <td class=\"text-left\">On iki aylık ortalamalara göre değişim oranı</td>\r\n            <td class=\"text-right\">31,13</td>\r\n            <td class=\"text-right\">35,91</td>\r\n            <td class=\"text-right\">60,45</td>\r\n        </tr>\r\n    </tbody>\r\n</table>",
+        "tables": [
+            {
+                "type": "xls",
+                "title": "Ana harcama gruplarına göre ağırlıklar, tüketici fiyat endeksi (TÜFE) ve değişim oranları",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=GtNDnbEBjyklrOdzKJDbLtrL%2ByzbjzatV%2FP1WglEuRIlPIJTu7P0gD1gQJnTIr2i7cCbPgznUCgtKicLx6oA9MDEq8DeVyma8%2BJJkcPFeLP8h4UDhVOQZ7v8XpGq%2BayWP%2B3FDBZ4iEubtPa2ZRtzGHpXgVe6JscwEyOrbqbXHlpCYEoUyERx8P3Puze9de67khp0NEQF1c8sWIFbEirMKQ%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "COICOP 2018 alt sınıflarına göre TÜFE aylık ve yıllık değişim oranları",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=YQktFWWwDSGqmvTINsj%2FWVJ%2BcvgK6vJJEz4SR6v6HCdOYVY%2BbH62zBFqR9J0XTEcWzhixcpzmEyHIdM27YDpl%2B%2FFn%2BFC1%2FM1stOIlMRMTLiXu8kW49sHIVLesBAwLT6pzqCUhUGvlVVxCn5rXnbvCW9lvEsyiD%2BLGb%2BfekKdDh0mb7gpGn5CLqv8ZshwEJz1"
+            },
+            {
+                "type": "xls",
+                "title": "TÜFE ana harcama gruplarının yıllık ve aylık değişim oranları ve genel endeks değişimine katkıları",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=FziWl2wK1juHajQO0kxwU5TexUHqqU1l8cl20jKd1XAxsx2nsf1kPjtRZAozx993m7uIsmCagPg%2B5BB6pdIPsca74uCez8DkLv30APxRYJa2o23W%2F0Jmwny3S9XSPWr9GE6te9G1WtGSLLBCaJuR3miH3YVYYF57xxqc4zIKc%2F9YSb1HnBMLQ22StjpfmITQe26G7lDEchOHHBtK%2FFZo9VooMMXlfdG%2BuXzYE6cqAMQ%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Tüketici fiyat endeksi (TÜFE) mal ve hizmet sepeti ve ağırlıklar",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=dOEU9gIT%2FKpoGjAxy96%2BHk%2FauTOFh38KUZGvoyR%2FU5se4FtnP9nRHzvrMiZ6RIi%2BwaVia4J64tO4REiH7Z%2FK9PQqEYy3Rocqo%2Fs6dBSymbJOJIDnV45iCMsZ%2BBGGgY0BhHzzR%2FNYeI6mYruNKjqCzQkfl24LfAYpPJG52Zcs89M%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Tüketici fiyat endeksi ve değişim oranları",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=lvC4Os4jLpF881bCkJDiVlh2QFmRqL1zLKMJxJ8Ng3B2qw5pVpkjW8LDIodaxRYMW5Ldy4dHu4voAsE8WYwHFoqfQX0GIGM3RhoDqHfMffyrqLAA4sc23QEd1AFUzOzNd7rpb5sZZ73x8q%2Fz5PHIMQ%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Mevsim etkisinden arındırılmış TÜFE göstergeleri",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=wXRsQgOGth0TUGJVvoZAkdRohI4YOXsiVwmSZal3G%2B7gYyqrln%2B%2B92Igtz7tGHIfouYxbvmFw9Dli7xO83rfLCyq38LE0XbMzGc7G%2BeWGyKvJ5e69a13BnXO7YeUQXValFQgcnUl2gphhctFLAco9g%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Özel Kapsamlı TÜFE Göstergeleri",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=uIte9KtBK%2FVq7deeUAPE9aPrMaMMn350oLdeHa8PFDxdIP0vzV1bQtI4sM%2BH0suhMBdP%2F9uKyN72OWIWQAXEQtJHJxFvTAwjTTZyDXl4nPS4d7o%2Bow%2B5A%2BrotOLYO%2BS%2F"
+            },
+            {
+                "type": "xls",
+                "title": "Tüketici fiyat endeksi seçilmiş maddelere ait ortalama fiyatlar",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=Mce8Vd1hGY3u5CUACHtwgLtVrEGos%2FMW282hxrA3ZbtRHZUl4a9k2zllRrjm3rUquLZYnYNV4ez%2FDymHjWzQ7CjQcF3zq1xt5ghPXRYmcolVlb3KPzoc3i7%2F4S7A6kLXFUqAfTMKCd%2B8TFAKhFSK%2BwbYsN64tLMSXSF18dy2JR8%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Ana grup ağırlıkları ve ilgili sayısal bilgiler",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=WZqRTUJ52IXII5xW4kBndyiftZeKT17WwxIsQnUAGSvxRIQCeLMmj0tTym0%2BQbaDyNdt%2BzLIJA3UD%2FGXTL9P7L9ct6YPcCkohwZnzXRVd1r4%2Fvn6AI2vRhWeLz4lTZmkUqlirEm%2BaC1mkeuTkp8JNw%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Harcama gruplarına göre endeks sonuçları",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=sFJ6RZfpFvgWJp5h0B1KuBXn48vFyKzRcWyaxqVSnLYqZPYGeUaKgBT8mGKZCxky6763gNaGkaA48gOgAhDr871OYZjOHcaFBKnc5NzLqReYFcIcurM0nfq7%2BN7Fb2RetOPxhGhUinyM2hsHUKduMA%3D%3D"
+            },
+            {
+                "type": "pdf",
+                "title": "TÜFE metodoloji dokümanı",
+                "url": "/api/tr/data/downloads?t=t&pid=58299&p=RNlFNOiX6ezZwHcssj4IZnNpsqX25AlUU9Y3ZhhBjR9ELgascil3pMJS4xuCDjgV7G74VOUoQSRHRUGOQ%2FzBfKU8MXsZhFBfc90ln4Aq4V5Mt83W328j5SkgSuAGWZwe"
+            }
+        ],
+        "previousPresses": [
+            {
+                "title": "Tüketici Fiyat Endeksi",
+                "period": "Ekim 2026",
+                "url": "/tr/press/58291"
+            },
+            {
+                "title": "Tüketici Fiyat Endeksi",
+                "period": "Eylül 2026",
+                "url": "/tr/press/58298"
+            },
+            {
+                "title": "Tüketici Fiyat Endeksi",
+                "period": "Ağustos 2026",
+                "url": "/tr/press/58290"
+            }
+        ]
+    }
+}

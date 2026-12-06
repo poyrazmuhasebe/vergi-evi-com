@@ -80,8 +80,15 @@ $runTestFile = static function (string $__testFile) use ($eq, $near, $err, $d, $
 };
 $bellekRapor = getenv('TEST_BELLEK') ? fopen('php://stderr', 'w') : null;
 // İsteğe bağlı daraltma (geliştirme): TEST_DOSYA='formul-panel*' yalnız eşleşen dosyaları koşar; tam kabul koşusunda verilmez.
-$testDeseni = getenv('TEST_DOSYA') ?: '*';
-foreach (glob(__DIR__ . '/tests/' . $testDeseni . '.php') ?: [] as $tf) {
+// Virgülle birden çok desen (ör. ön deneme alt kümesi, OnDeneme::TEST_ALT_KUMESI): '_guncelleme,_takvim*'.
+$testDosyalari = [];
+foreach (explode(',', getenv('TEST_DOSYA') ?: '*') as $testDeseni) {
+    foreach (glob(__DIR__ . '/tests/' . trim($testDeseni) . '.php') ?: [] as $tf) {
+        $testDosyalari[$tf] = true;
+    }
+}
+ksort($testDosyalari);
+foreach (array_keys($testDosyalari) as $tf) {
     $t0 = hrtime(true);
     memory_reset_peak_usage();
     $runTestFile($tf);

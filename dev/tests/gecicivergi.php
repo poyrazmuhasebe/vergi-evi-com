@@ -26,7 +26,10 @@ $gvCol = static fn (array $r, string $k): array => array_values(array_map(static
 $eq('gv gerçek kişi oranı = tarife 1. dilim', $gvP['gercek'], (float) Tax::tariff('diger')[0][1]);
 $near('gv 2026 oranlar', [$gvP['gercek'], $gvP['kv']['genel'], $gvP['kv']['finans'], $gvP['kv']['asgari']], [15, 25, 30, 10]);
 $near('gv 2025 gerçek kişi oranı', Gvc::params(2025)['gercek'], 15);
-$eq('gv yıllar', Gvc::yillar(), [2025, 2026]);
+$eq('gv yıllar', Gvc::yillar(), [2025, 2026, 2027]);
+// 2027: 1. dönem 17.05.2027 Kurban Bayramı 2. günü → 4. gün (19 Mayıs) sonrası 20.05.2027; 4. dönem 17.02.2028 Perşembe
+$eq('gv 2027 son günler', Gvc::params(2027)['sonGunler'], [1 => '20.05.2027', 2 => '17.08.2027', 3 => '17.11.2027', 4 => '17.02.2028']);
+$near('gv 2027 oranlar', [Gvc::params(2027)['gercek'], Gvc::params(2027)['kv']['genel'], Gvc::params(2027)['kv']['finans'], Gvc::params(2027)['kv']['asgari']], [15, 25, 30, 10]);
 
 // Son ödeme günleri (izleyen 2. ayın 17'si, VUK md. 18 kaydırması)
 $eq('gv 2026 son günler', Gvc::params(2026)['sonGunler'], [1 => '18.05.2026', 2 => '17.08.2026', 3 => '17.11.2026', 4 => '17.02.2027']);
@@ -38,7 +41,8 @@ $eq('gv 2026 2. dönem kayma yok', Gvc::params(2026)['kaymaNotlari'][2], '');
 $eq('gv varsayılan 23.11.2026', Gvc::varsayilan(new DateTimeImmutable('2026-11-23')), [2026, 3]);
 $eq('gv varsayılan 10.02.2027', Gvc::varsayilan(new DateTimeImmutable('2027-02-10')), [2026, 4]);
 $eq('gv varsayılan 2024 → uç', Gvc::varsayilan(new DateTimeImmutable('2024-06-01')), [2025, 1]);
-$eq('gv varsayılan 2028 → uç', Gvc::varsayilan(new DateTimeImmutable('2028-08-01')), [2026, 4]);
+$eq('gv varsayılan 2028 → uç', Gvc::varsayilan(new DateTimeImmutable('2028-08-01')), [2027, 4]);
+$eq('gv varsayılan 01.06.2027', Gvc::varsayilan(new DateTimeImmutable('2027-06-01')), [2027, 1]);
 
 // Araştırma / içerik örneği: kurum %25, kümülatif matrah 1,0M / 2,5M / 2,0M / 4,0M
 $r = Gvc::hesapla($gvG([1000000, 2500000, 2000000, 4000000]), $gvP);
@@ -121,13 +125,26 @@ $f = Gvc::form(['ceyrek' => '1', 'ticari_1' => '10.000.000', 'zarar_1' => '8.000
 $near('gv form zarar asgari varsayılan (alan yok)', $f['sonuc']['son']['asgariMatrah'] ?? null, 2000000);
 $f = Gvc::form(['ceyrek' => '1', 'ticari_1' => '10.000.000', 'zarar_1' => '8.000.000', 'zarar_asgari' => '0'], $gvP);
 $near('gv form zarar asgari kapalı', $f['sonuc']['son']['asgariMatrah'] ?? null, 10000000);
+// 2027: kurum üretim kazancı 12,5 puan (KVK md. 32/8, 7582 s.K.; 26 Seri No. KVGT), geçici vergi dönemlerinde de (md. 32/2 cari dönem oranı)
+$gvP27 = Gvc::params(2027);
+// S6 elle: 1. dönem kâr 1.000.000, üretim payı 600.000 → 250.000 − 75.000 = 175.000 (asgari 100.000 − 75.000 = 25.000);
+// 2. dönem kâr 2.000.000 + KKEG 100.000, üretim payı 1.500.000 → 525.000 − 187.500 = 337.500; ödenecek 337.500 − 175.000 = 162.500
+$r = Gvc::form(['ceyrek' => '2', 'ticari_1' => '1.000.000', 'uretim_1' => '600.000', 'ticari_2' => '2.000.000', 'kkeg_2' => '100.000', 'uretim_2' => '1.500.000'], $gvP27);
+$near('gv27 S6 üretim 2 dönem', [$r['hata'], ...$gvCol($r['sonuc'], 'hesaplanan'), ...$gvCol($r['sonuc'], 'odenecek'), ...$gvCol($r['sonuc'], 'asgari')],
+    [null, 175000, 337500, 175000, 162500, 25000, 22500]);
+$eq('gv27 S6 üretim notu', str_contains(implode(' ', $r['sonuc']['notlar']), 'Üretim kazancı payına kurumlar vergisi oranı 12,5 puan indirimli uygulandı'), true);
+$eq('gv 2027 YİD kurum üretim → hata', Gvc::form(['ceyrek' => '2', 'kurum' => 'yid', 'ticari_1' => '1.000.000', 'ticari_2' => '2.000.000', 'uretim_2' => '300.000'], $gvP27),
+    ['sonuc' => null, 'hata' => App\Tools\Kurumlarvergisi\Calculator::HATA_URETIM, 'hataAlan' => ['uretim_2']]);
+$near('gv 2027 kurum üretimsiz', Gvc::form(['ceyrek' => '1', 'ticari_1' => '1.000.000'], $gvP27)['sonuc']['son']['hesaplanan'] ?? null, 250000);
+$near('gv 2027 gerçek kişi (üretim alanı yok sayılır)', Gvc::form(['mukellef' => 'gercek', 'kurum' => 'finans', 'ceyrek' => '1', 'ticari_1' => '1.000.000', 'uretim_1' => '5'], $gvP27)['sonuc']['son']['hesaplanan'] ?? null, 150000);
+$eq('gv 2026 kurum üretim hesaplanır', Gvc::form(['ceyrek' => '1', 'ticari_1' => '1.000.000', 'uretim_1' => '300.000'], $gvP)['hata'], null);
 
 // Yıl/dönem seçimi: tabloda olmayan değer sessizce varsayılana dönmez (Türkçe hata + işaretlenecek alan)
 $gvB = new DateTimeImmutable('2026-11-23');
 $eq('gv seçim boş → varsayılan', Gvc::secim('', '', $gvB), ['yil' => 2026, 'ceyrek' => 3, 'hata' => null, 'hataAlan' => []]);
 $eq('gv seçim yıl verilmiş, dönem boş → 4', Gvc::secim('2025', '', $gvB), ['yil' => 2025, 'ceyrek' => 4, 'hata' => null, 'hataAlan' => []]);
 $eq('gv seçim geçerli', Gvc::secim('2026', '2', $gvB), ['yil' => 2026, 'ceyrek' => 2, 'hata' => null, 'hataAlan' => []]);
-$eq('gv seçim yil=2030', Gvc::secim('2030', '2', $gvB), ['yil' => 2026, 'ceyrek' => 2, 'hata' => 'Seçilen yıl (2030) için geçici vergi hesaplanamıyor; 2025 veya 2026 yılını seçin.', 'hataAlan' => ['yil']]);
+$eq('gv seçim yil=2030', Gvc::secim('2030', '2', $gvB), ['yil' => 2026, 'ceyrek' => 2, 'hata' => 'Seçilen yıl (2030) için geçici vergi hesaplanamıyor; 2025–2027 arasında bir yıl seçin.', 'hataAlan' => ['yil']]);
 $eq('gv seçim yil=2024', Gvc::secim('2024', '', $gvB)['hataAlan'], ['yil']);
 $eq('gv seçim ceyrek=9', Gvc::secim('2026', '9', $gvB), ['yil' => 2026, 'ceyrek' => 4, 'hata' => 'Geçici vergi dönemi 1 ile 4 arasında olmalıdır (seçilen: 9).', 'hataAlan' => ['ceyrek']]);
 $eq('gv seçim ikisi de geçersiz', Gvc::secim('abc', '0', $gvB)['hataAlan'], ['yil', 'ceyrek']);

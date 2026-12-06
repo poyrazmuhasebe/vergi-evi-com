@@ -27,7 +27,8 @@ use App\Tools\Kurumlarvergisi\Calculator as Kv;
 final class Calculator
 {
     public const ILK_YIL = 2025;
-    public const SON_YIL = 2026;
+    /** Kurumlar vergisi aracıyla aynı (mevzuatı kontrol edilmiş son yıl; 2027+ üretim kazancı 12,5 puan, %30 oranlı kurumda Kv::HATA_URETIM). */
+    public const SON_YIL = Kv::SON_YIL;
     /** Dönem sonu ayı ve ödeme ayı (izleyen 2. ay; 4. dönem izleyen yılın Şubat'ı). */
     public const DONEMLER = [1 => 'Ocak–Mart', 2 => 'Ocak–Haziran', 3 => 'Ocak–Eylül', 4 => 'Ocak–Aralık'];
     /**
@@ -84,7 +85,7 @@ final class Calculator
             if (preg_match('/^\d{4}$/', $yil) && in_array((int) $yil, $yillar, true)) {
                 $y = (int) $yil;
             } else {
-                $hata[] = 'Seçilen yıl (' . mb_substr($yil, 0, 12) . ') için geçici vergi hesaplanamıyor; ' . implode(' veya ', $yillar) . ' yılını seçin.';
+                $hata[] = 'Seçilen yıl (' . mb_substr($yil, 0, 12) . ') için geçici vergi hesaplanamıyor; ' . min($yillar) . '–' . max($yillar) . ' arasında bir yıl seçin.';
                 $alan[] = 'yil';
             }
         }
@@ -276,6 +277,9 @@ final class Calculator
         } elseif ($kurum && !$g['muaf'] && $son['zararKul'] > 0) {
             $notlar[] = 'Geçmiş yıl zararı asgari vergi matrahından düşülmedi (23 Seri No. KVGT görüşü; Danıştay bu kısmı 25.11.2025 tarihli kararla iptal etti).';
         }
+        if ($kurum && !empty($p['kv']['uretim7582']) && ($g['donemler'][$g['ceyrek']]['uretim'] ?? 0.0) > 0) {
+            $notlar[] = 'Üretim kazancı payına kurumlar vergisi oranı ' . Num::format($p['kv']['uretim']) . ' puan indirimli uygulandı (KVK md. 32/8, 7582 sayılı Kanun; 26 Seri No.lu tebliğ; 2027 ve sonrası dönemler, geçici vergi dahil). Pay her dönemin kümülatif tutarlarıyla matrah × (üretim kazancı ÷ ticari bilanço kârı) olarak bulunur; ihraç edilen ürünlerin kazancına ayrıca ihracat indirimi uygulanmaz.';
+        }
         if ($kurum && $g['halkaArz'] && $kurumTuru === 'finans') {
             $notlar[] = 'Finansal kurumlar halka arz indiriminden yararlanamadığı için 2 puan indirim uygulanmadı.';
         }
@@ -379,6 +383,14 @@ final class Calculator
         if ($eksik) {
             return $hata('Seçilen döneme kadar her dönem için kümülatif ticari kârı ya da zararı girin (zarar için eksi işaretiyle, ör. -250.000).', $eksik);
         }
+        $kurumTuru = in_array($in['kurum'] ?? '', ['finans', 'yid'], true) ? $in['kurum'] : 'genel';
+        $uretim = $kurum
+            ? array_values(array_filter(array_map(static fn (int $c): string => 'uretim_' . $c, range(1, $ceyrek)),
+                static fn (string $k): bool => Kv::uretimHatasi($p['kv'], $kurumTuru, $n[$k] ?? null) !== null))
+            : [];
+        if ($uretim) {
+            return $hata($p['kv']['uretimHata'], $uretim);   // Kv::HATA_URETIM (2027+ %30 oranlı kurumda üretim kazancı)
+        }
         $donemler = [];
         for ($c = 1; $c <= $ceyrek; $c++) {
             foreach (self::ALANLAR as $a => $k) {
@@ -388,7 +400,7 @@ final class Calculator
         try {
             $sonuc = self::hesapla([
                 'mukellef' => $kurum ? 'kurum' : 'gercek',
-                'kurum' => in_array($in['kurum'] ?? '', ['finans', 'yid'], true) ? $in['kurum'] : 'genel',
+                'kurum' => $kurumTuru,
                 'ceyrek' => $ceyrek,
                 'halkaArz' => ($in['halka_arz'] ?? '') === '1',
                 'muaf' => ($in['asgari_muaf'] ?? '') === '1',

@@ -22,17 +22,51 @@ use App\Core\Tax;
  * parantez içi hariç listesinde yoktur (kurum=yid: %30 oranlı, halka arz indirimi uygulanabilen kurumlar).
  * Eski teşvik belgelerinde yatırıma katkı tutarından kaynaklanan ve asgari vergiden düşülen vergi (md. 32/C-3) hesaplanmaz.
  * Tahakkuk eden vergi = max(hesaplanan, asgari).
- * 2027 ve sonrası üretim kazancı %12,5 (7582 s.K.) hesaplanmaz; yalnız 2025 ve 2026 hesap dönemleri seçilebilir.
+ * Hesap dönemleri 2025–2027. 2027 için oranlar mevzuatla doğrulandı (mevzuat.gov.tr 5520 güncel metin, 05.12.2026): md. 32/1
+ * genel %25 / %30 (7394 s.K.), 32/6 halka arz 2 puan, 32/7 ihracat 5 puan ve 32/C asgari %10 değişmedi (7582 s.K. 32/C-2'ye yalnız
+ * (d) indirimini ekledi: asgariDus alanı).
+ *
+ * Üretim kazancı (md. 32/8): 2026'ya kadar 1 puan indirim (7351 s.K.). 2027 ve izleyen dönem kazançlarına (7582 s.K. md. 8, RG 04.06.2026)
+ * sanayi sicil belgeli ve fiilen üretim yapan kurumların münhasıran üretimden, zirai üretim yapan kurumların münhasıran zirai üretimden
+ * elde ettikleri kazanca oran "%12,5 olarak" uygulanır ve bu kazanca ihracat indirimi (32/7) ayrıca uygulanmaz. 26 Seri No. KVK Genel
+ * Tebliği (RG 04.07.2026, sayı 33300; Seri 1'in 32.1.2.6–32.1.2.10 bölümleri) bunu "12,5 puan indirimli (%25 − 12,5 = %12,5)" olarak
+ * uygular: indirimli matrah = matrah × (üretim kazancı ÷ ticari bilanço kârı) (üretim kazancını ve safi kurum kazancını aşamaz); halka
+ * arz indirimi önce uygulanır, üretim indirimi kalan oran üzerine (32/9: %25 − 2 − 12,5 = %10,5); asgari KV'den alınmayan vergi düşülür
+ * (32/C-3 sekizinci fıkrayı sayar). Bu model puan modeliyle birebir aynıdır: 2027+ dönemlerde üretim puanı
+ * kurumlarvergisi_uretim_puan_7582 (12,5) parametresinden okunur.
+ * DOĞRULANAMAYAN (hesaba sokulmaz): %30 oranlı kurumların (finans, YİD/KÖİ) 2027+ üretim kazancı — kanun "%12,5 olarak", tebliğ
+ * "12,5 puan indirimli" diyor ve yalnız %25 örneği veriyor (%12,5 mi %17,5 mi belirsiz) → form HATA_URETIM döner.
+ * Matrahı aşan indirimli kazançta sıra (mevzuatta açık değil): önce puanı yüksek olan (2026'ya kadar ihracat, 2027+ üretim); notla bildirilir.
  */
 final class Calculator
 {
     public const ILK_YIL = 2025;
-    public const SON_YIL = 2026;
+    /**
+     * Mevzuatı kontrol edilmiş son hesap dönemi. Yıldan otomatik türetilmez: yeni yıl ancak oranları ve kuralları
+     * (md. 32, 32/C) doğrulandıktan sonra açılır (geçici vergi ve asgari KV araçları da bu listeyi kullanır).
+     */
+    public const SON_YIL = 2027;
+    /**
+     * 7582 s.K. md. 8 ile değişen md. 32/8'in ilk uygulandığı hesap dönemi (yürürlük maddesi: "2027 yılı ve izleyen vergilendirme
+     * dönemlerinde elde edilen kazançlara"; kanunla belirlendiği için parametre değil). Öncesi 1 puan (kurumlarvergisi_uretim_puan).
+     */
+    public const URETIM_7582_ILK_YIL = 2027;
+    /** 2027+ dönemde %30 oranlı kurumun üretim kazancı: oran mevzuatta doğrulanamadığı için hesap yapılmaz (form hatası). */
+    public const HATA_URETIM = '2027 ve sonraki dönemlerde %30 oranlı kurumların (finansal kurum, YİD/KÖİ, tasarruf finansmanı) üretim kazancına uygulanacak oran netleşmedi: kanun (KVK md. 32/8) oranı %12,5 olarak belirliyor, 26 Seri No.lu tebliğ ise 12,5 puan indirim diyor ve yalnız %25 oranlı örnek veriyor. Araç bu durumda hesap yapmaz; üretim kazancı alanını boş bırakın ve oranı ayrıca teyit edin.';
 
     /** @return int[] seçilebilir hesap dönemleri */
     public static function yillar(): array
     {
         return range(self::ILK_YIL, self::SON_YIL);
+    }
+
+    /**
+     * Üretim kazancı bu dönem ve kurum türünde hesaplanamıyorsa hata metni, değilse null (3 araç; betiklerde aynı kural):
+     * 2027+ (uretimHata dolu) ve %30 oranlı kurum (finans | yid) ve üretim kazancı > 0.
+     */
+    public static function uretimHatasi(array $p, string $kurum, ?float $uretim): ?string
+    {
+        return ($p['uretimHata'] ?? '') !== '' && $kurum !== 'genel' && ($uretim ?? 0.0) > 0 ? (string) $p['uretimHata'] : null;
     }
 
     /** Varsayılan dönem: Ocak–Nisan (beyan dönemi) bir önceki yıl, diğer aylarda içinde bulunulan yıl; aralık dışındaysa en yakın uç. */
@@ -45,26 +79,30 @@ final class Calculator
 
     /**
      * Hesap döneminin oranları (31 Aralık itibarıyla yürürlükteki parametreler) ve beyan/ödeme son günü.
-     * @return array{yil:int, genel:float, finans:float, asgari:float, ihracat:float, uretim:float, halkaArz:float, sonGun:string}
+     * uretim7582: md. 32/8'in 7582 s.K. hâli uygulanıyor (2027+; uretim = 12,5 puan, ihracat indirimi bu kazanca uygulanmaz).
+     * uretimHata: bu yıl %30 oranlı kurumda üretim kazancı hesaplanamıyorsa hata metni (Calculator::uretimHatasi; görünüm betiği de kullanır), değilse ''.
+     * @return array{yil:int, genel:float, finans:float, asgari:float, ihracat:float, uretim:float, halkaArz:float, sonGun:string, uretim7582:bool, uretimHata:string, uretimNot:string}
      */
     public static function params(int $yil): array
     {
         $at = new \DateTimeImmutable($yil . '-12-31');
         $num = static fn (string $k, string $def): float => (float) str_replace(',', '.', Tax::getAt($k, $at, $def));
-        $d = new \DateTimeImmutable(($yil + 1) . '-04-30');
-        $w = (int) $d->format('N');
-        if ($w >= 6) {
-            $d = $d->modify('+' . (8 - $w) . ' days');
-        }
+        // VUK md. 18: hafta sonu ve tam gün resmî tatil (ör. 30.04.2028 Pazar → 1 Mayıs tatil → 02.05.2028) kaydırılır.
+        $d = \App\Core\Takvim::kaydir(new \DateTimeImmutable(($yil + 1) . '-04-30'));
+        $yeni = $yil >= self::URETIM_7582_ILK_YIL;
         return [
             'yil' => $yil,
             'genel' => $num('kurumlarvergisi_genel_oran', '25'),
             'finans' => $num('kurumlarvergisi_finans_oran', '30'),
             'asgari' => $num('kurumlarvergisi_asgari_oran', '10'),
             'ihracat' => $num('kurumlarvergisi_ihracat_puan', '5'),
-            'uretim' => $num('kurumlarvergisi_uretim_puan', '1'),
+            'uretim' => $yeni ? $num('kurumlarvergisi_uretim_puan_7582', '12.5') : $num('kurumlarvergisi_uretim_puan', '1'),
             'halkaArz' => $num('kurumlarvergisi_halka_arz_puan', '2'),
             'sonGun' => $d->format('d.m.Y'),
+            'uretim7582' => $yeni,
+            'uretimHata' => $yeni ? self::HATA_URETIM : '',
+            // Parametre notuna eklenen cümle (görünüm ve betik)
+            'uretimNot' => $yeni ? ' Bu dönemde üretim kazancı indirimi 7582 sayılı Kanunla değişen KVK md. 32/8 ve 26 Seri No.lu tebliğe göredir (genel oranda %12,5; halka arz indirimiyle %10,5); üretim kazancına ayrıca ihracat indirimi uygulanmaz.' : '',
         ];
     }
 
@@ -98,6 +136,13 @@ final class Calculator
         }
         if ($g['ihracat'] > $ihr || $g['uretim'] > $ur) {
             $notlar[] = 'İndirimli orana tabi kazançlar matrahı aştığı için indirimli oran en fazla matrah kadar uygulandı.';
+            if ($g['ihracat'] > 0 && $g['uretim'] > 0) {
+                // Sıra, uygulanan hesaptan okunur (denetim m1): yayındaki formül eski sürümdeyse not sayıyla çelişmesin
+                $notlar[] = self::siraNotu($p, abs($ur - min($g['uretim'], (float) $s['matrah'])) < 0.005);
+            }
+        }
+        if (!empty($p['uretim7582']) && $ur > 0) {
+            $notlar[] = 'Matrahın ' . $tl($ur) . ' tutarındaki üretim payına kurumlar vergisi oranı ' . Num::format($p['uretim']) . ' puan indirimli uygulandı (KVK md. 32/8, 7582 sayılı Kanun; 26 Seri No.lu tebliğ). Bu pay, matrah × (üretim kazancı ÷ ticari bilanço kârı) ile bulunur ve üretim kazancını aşamaz; ihraç edilen ürünlerin kazancı bu paya dahildir, ayrıca ihracat indirimi almaz.';
         }
         if ($g['halkaArz'] && $finans) {
             $notlar[] = 'Finansal kurumlar halka arz indiriminden yararlanamadığı için 2 puan indirim uygulanmadı.';
@@ -119,6 +164,18 @@ final class Calculator
         }
 
         return $s + ['notlar' => $notlar];
+    }
+
+    /**
+     * Matrahı aşan ihracat + üretim payında uygulanan sıranın notu (betikte aynı metin). $uretimOnce: hesapta fiilen önce üretim payı mı
+     * kullanıldı (null → puanı yüksek olan önce). Sıra puanı yüksek olana uymuyorsa (eski formül sürümü yayında) "yüksek olan" denmez.
+     */
+    public static function siraNotu(array $p, ?bool $uretimOnce = null): string
+    {
+        $yuksekUretim = $p['uretim'] > $p['ihracat'];
+        $uOnce = $uretimOnce ?? $yuksekUretim;
+        return 'Önce ' . ($uOnce === $yuksekUretim ? 'indirimi yüksek olan ' : '') . ($uOnce ? 'üretim' : 'ihracat') . ' payına, kalan matraha '
+            . ($uOnce ? 'ihracat' : 'üretim') . ' payına indirim uygulandı; bu sıra mevzuatta açıkça düzenlenmemiştir, payların toplamı normalde matrahı aşmaz.';
     }
 
     /** Hesap çıktılarının adları (formül çıktıları; sırası hesapla() dönüşüyle aynı). */
@@ -168,8 +225,10 @@ final class Calculator
         // 2) Oran ve indirimli oranlar: yalnız ilgili kazanç payına ve en fazla matrah kadar ("uygulanabildiği kadar")
         $finans = $g['kurum'] === 'finans';
         $oran = $g['kurum'] === 'genel' ? $p['genel'] : $p['finans'];   // finansal kurum; YİD/KÖİ ve tasarruf finansmanı: %30
-        $ihr = min($g['ihracat'], $matrah);
-        $ur = min($g['uretim'], $matrah - $ihr);
+        // Matrahı aşarsa önce puanı yüksek olan (formul.json: uretim_once); 2026'ya kadar ihracat (5 > 1), 2027+ üretim (12,5 > 5)
+        $uOnce = $p['uretim'] > $p['ihracat'];
+        $ur = $uOnce ? min($g['uretim'], $matrah) : min($g['uretim'], $matrah - min($g['ihracat'], $matrah));
+        $ihr = min($g['ihracat'], $matrah - ($uOnce ? $ur : 0.0));
         $halka = $g['halkaArz'] && !$finans;                      // 32/6 parantez içi hariç listesi: yalnız finansal kurumlar
         $vazgecilen = $ihr * $p['ihracat'] / 100 + $ur * $p['uretim'] / 100 + ($halka ? $matrah * $p['halkaArz'] / 100 : 0.0);
         $hesaplanan = $matrah * $oran / 100 - $vazgecilen;
@@ -242,6 +301,11 @@ final class Calculator
         if ($n['ticari'] === null) {
             return $hata('Ticari bilanço kârını ya da zararını girin.', ['ticari']);
         }
+        $kurum = in_array($in['kurum'] ?? '', ['finans', 'yid'], true) ? $in['kurum'] : 'genel';
+        $uh = self::uretimHatasi($p, $kurum, $n['uretim']);
+        if ($uh !== null) {
+            return $hata($uh, ['uretim']);   // 2027+ %30 oranlı kurumda üretim kazancı (HATA_URETIM)
+        }
         $v = static fn (string $k): float => $n[$k] ?? 0.0;
         try {
             $sonuc = self::hesapla([
@@ -250,7 +314,7 @@ final class Calculator
                 'zararIstisna' => $v('zarar_istisna'),
                 'gecmisZarar' => $v('gecmis_zarar'),
                 'digerIndirim' => $v('diger_indirim'),
-                'kurum' => in_array($in['kurum'] ?? '', ['finans', 'yid'], true) ? $in['kurum'] : 'genel',
+                'kurum' => $kurum,
                 'ihracat' => $v('ihracat'),
                 'uretim' => $v('uretim'),
                 'halkaArz' => ($in['halka_arz'] ?? '') === '1',

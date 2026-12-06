@@ -32,7 +32,7 @@ return [
         if (!isset(Calculator::TURLER[$in['tur']])) {
             $in['tur'] = 'earsiv';
         }
-        $bayramlar = Takvim::BAYRAMLAR;
+        $bayramlar = Takvim::bayramlar();
         View::display('tool:faturaiptal/index', $data + compact('in', 'sonuc', 'hata', 'alan', 'bugun', 'bayramlar'));
     },
 ];

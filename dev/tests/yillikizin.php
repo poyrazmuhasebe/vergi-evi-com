@@ -80,10 +80,10 @@ $p = Yi::plan($yiD('2026-05-25'), 1, 5, false, $yiB);
 $eq('yi plan arife dönüş', [$p['donus'], $p['liste'][count($p['liste']) - 1]['etki']], ['26.05.2026', 'İşe dönüş günü (yarım gün tatil)']);
 $p = Yi::plan($yiD('2026-05-25'), 2, 5, false, $yiB);
 $eq('yi plan bayram sonrası dönüş', [$p['bitis'], $p['donus'], count($p['liste'])], ['26.05.2026', '01.06.2026', 5]);
-// Yıl geçişi: 2026 sonu → 2027 (1 Ocak tatil), 2028 bayramları tanımsız uyarısı
+// Yıl geçişi: 2026 sonu → 2027 (1 Ocak tatil); 2031 bayramları tanımsız uyarısı (tanımlı yıllar 2024–2030)
 $p = Yi::plan($yiD('2026-12-28'), 5, 5, false, $yiB);
 $eq('yi plan yılbaşı', [$p['bitis'], $p['donus'], $p['tatil'], $p['eksikYillar']], ['04.01.2027', '05.01.2027', 1, []]);
-$eq('yi plan eksik yıl', Yi::plan($yiD('2027-12-27'), 5, 6, false, $yiB)['eksikYillar'], [2028]);
+$eq('yi plan eksik yıl', Yi::plan($yiD('2030-12-27'), 5, 6, false, $yiB)['eksikYillar'], [2031]);
 
 // Kullanılmayan izin ücreti — içerikteki örnek ve kıdem aracıyla aynı sonuç
 $u = Yi::ucret(45000, 12, 344250, 0, $yiD('2026-11-23'));

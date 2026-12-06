@@ -18,8 +18,28 @@ use App\Core\View;
  */
 final class Controller
 {
+    /** IP (IPv6'da /64 önek) başına 15 dk'da başarısız GİB girişi. */
+    public const LIMIT_IP = 10;
+    /** Kullanıcı kodu başına 15 dk'da başarısız GİB girişi. */
+    public const LIMIT_CODE = 5;
+    /** Kullanıcı kodu başına günde (24 saat) başarısız GİB girişi (güvenlik denetimi D4). */
+    public const LIMIT_CODE_DAY = 10;
+    /** Site geneli dakikada GİB giriş isteği (denetim O1: 120 → 30; çok IP'li parola püskürtmeye karşı). */
+    public const LIMIT_ALL = 30;
+
     public function __construct(private readonly array $tool)
     {
+    }
+
+    /**
+     * GİB giriş sınırı anahtarları: [IP (RateLimit::istemci → IPv6 /64), kod 15 dk, kod günlük]. Kullanıcı kodu anahtara açık yazılmaz:
+     * app_key ile HMAC'lenir (RateLimit dosya adını ayrıca HMAC'ler; kod hiçbir dosyaya, log'a düz girmez — CLAUDE.md güvenlik kuralları).
+     * @return array{0: string, 1: string, 2: string}
+     */
+    public static function limitKeys(string $ip, string $code): array
+    {
+        $codeHash = hash_hmac('sha256', 'gib-kod|' . $code, (string) \App\Core\Config::get('app_key', 'x'));
+        return ['gib-ip:' . RateLimit::istemci($ip), 'gib-kod:' . $codeHash, 'gib-kod-gun:' . $codeHash];
     }
 
     private function base(string $sub = ''): string
@@ -123,16 +143,20 @@ final class Controller
             Logger::error('e-Arşiv: config.php app_key geçersiz; GİB girişi yapılamaz.');
             $fail('Oturum başlatılamadı: site yapılandırmasında (app_key) sorun var. Lütfen site yöneticisine bildirin.', 'OTURUM-ANAHTARI');
         }
-        // Oturumdan bağımsız sınırlar: sunucumuzun GİB'e karşı kaba kuvvet aracı olarak kullanılmasını engeller.
-        $ipKey = 'gib-ip:' . $req->ip();
-        $codeKey = 'gib-kod:' . $code;
-        if (!RateLimit::allowed($ipKey, 10, 900)) {
+        // Oturumdan bağımsız sınırlar: sunucumuzun GİB'e karşı kaba kuvvet / parola püskürtme aracı olarak kullanılmasını engeller.
+        [$ipKey, $codeKey, $codeDayKey] = self::limitKeys($req->ip(), $code);
+        if (!RateLimit::allowed($ipKey, self::LIMIT_IP, 900)) {
             $fail('Çok fazla başarısız giriş denemesi yapıldı. 15 dakika sonra tekrar deneyin.', 'LIMIT-IP');
         }
-        if (!$mock && !RateLimit::allowed($codeKey, 5, 900)) {
+        if (!$mock && !RateLimit::allowed($codeKey, self::LIMIT_CODE, 900)) {
             $fail('Bu kullanıcı kodu için çok fazla başarısız giriş denemesi yapıldı. 15 dakika sonra tekrar deneyin.', 'LIMIT-KULLANICI');
         }
-        if (!$mock && !RateLimit::hit('gib-genel', 120, 60)) {
+        if (!$mock && !RateLimit::allowed($codeDayKey, self::LIMIT_CODE_DAY, 86400)) {
+            // D4: kod başına günlük üst sınır — 15 dk'lık pencere yenilenerek mükellefin GİB hesabı bizim üzerimizden kilitletilemesin.
+            $fail('Bu kullanıcı kodu için bugün çok fazla başarısız giriş denemesi yapıldı. Güvenliğiniz için 24 saat sonra tekrar deneyin '
+                . 'ya da GİB e-Arşiv Portalı\'nı doğrudan kullanın.', 'LIMIT-KULLANICI-GUN');
+        }
+        if (!$mock && !RateLimit::hit('gib-genel', self::LIMIT_ALL, 60)) {
             $fail('Şu an çok sayıda giriş isteği var. Lütfen bir dakika sonra tekrar deneyin.', 'LIMIT-GENEL');
         }
         if (!State::throttle()) {
@@ -149,9 +173,10 @@ final class Controller
             // Yalnızca GİB'in kimlik bilgisini reddettiği denemeler sayılır; sertifika/ağ/GİB kesintisi gibi
             // kullanıcıdan bağımsız hatalar kullanıcıyı 15 dakika kilitlememeli.
             if (!$e->isInfrastructure()) {
-                RateLimit::hit($ipKey, 10, 900);
+                RateLimit::hit($ipKey, self::LIMIT_IP, 900);
                 if (!$mock) {
-                    RateLimit::hit($codeKey, 5, 900);
+                    RateLimit::hit($codeKey, self::LIMIT_CODE, 900);
+                    RateLimit::hit($codeDayKey, self::LIMIT_CODE_DAY, 86400);
                 }
             }
             $info = $client->lastInfo();

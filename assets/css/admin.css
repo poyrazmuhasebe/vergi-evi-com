@@ -321,6 +321,9 @@ tr.is-drag{opacity:.5}
 .og-oneri-islem{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-2)}
 .og-oneri-islem form{margin:0}
 .og-fark td{vertical-align:top;overflow-wrap:anywhere}
+.og-takvim-metin{margin:var(--space-2) 0 0;font-size:var(--fs-sm)}
+.og-takvim-metin dt{font-weight:600;margin-top:var(--space-1)}
+.og-takvim-metin dd{margin:0}
 .og-eski code{text-decoration:line-through;text-decoration-color:var(--color-danger);color:var(--color-text-muted)}
 .og-yeni code{background:var(--color-success-soft);color:var(--color-success);font-weight:600}
 .og-degisim{list-style:none;padding:0;margin:4px 0 0}
@@ -378,6 +381,26 @@ tr.is-drag{opacity:.5}
   .og-arac-cubugu .og-dugme-cift,.og-arac-cubugu .og-dugme-cift .btn{width:100%}
   .og-ilerleme-metin{min-width:3.5em}
 }
+.og-golge{margin:var(--space-2) 0}
+.og-golge summary{cursor:pointer}
+.og-golge-dl{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin:var(--space-2) 0}
+.og-golge-dl div{display:flex;gap:6px}
+.og-golge-dl dt{color:var(--color-text-muted)}
+.og-golge-dl dd{margin:0;font-weight:600}
+.og-golge-liste{margin:var(--space-1) 0 var(--space-2);padding-left:1.2em}
+.og-oneri-not{margin-top:var(--space-1)}
+.og-kuyruk{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.og-kuyruk-oge{border-left:3px solid var(--color-danger);padding:var(--space-2) var(--space-3);background:var(--color-danger-soft)}
+.og-kuyruk-bas{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:0 0 var(--space-1)}
+.og-kuyruk-islem{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.og-kuyruk-islem form{margin:0}
+.og-not-acik td{font-weight:600}
+.og-not-acik .og-not-ayrinti,.og-not-acik small{font-weight:400}
+.og-not-alarm.og-not-acik{background:var(--color-danger-soft)}
+.og-not-durum .btn{margin-top:4px}
+.og-not-toplu{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin-top:var(--space-3)}
+.og-gece-ozet{margin:var(--space-2) 0 var(--space-4)}
+.og-okunmamis{align-self:end;min-height:40px}
 /* === SON: Otomatik güncelleme (OG, panel) === */
 /* Arama kayıtları (Yönetim → Arama kayıtları) */
 .ak-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start}
@@ -420,3 +443,16 @@ tr.is-drag{opacity:.5}
 @media (max-width:640px){.zy-dl{grid-template-columns:1fr}.zy-dl dt{margin-top:6px}}
 .zy-genis{grid-column:1/-1}
 .zy-dagilim td:first-child{min-width:12ch;word-break:break-word}
+/* Ziyaretçi Z3: bugünün özeti, süzgeç etiketi, karşılaştırma satırları, öngörüler, 3. ve 4. grafik serisi; dar ekranda grafik yatay kayar (etiket okunur kalsın) */
+.zy-suzgec-etiket{display:inline-block;vertical-align:middle;margin-left:var(--space-2);padding:2px 8px;border:1px solid var(--color-border-strong);border-radius:4px;font-size:var(--fs-sm);font-weight:600;color:var(--color-text-muted)}
+.zy-kpi .ak-kart .zy-kars{font-size:var(--fs-xs);color:var(--color-text);font-variant-numeric:tabular-nums}
+.zy-ongoru ul{margin:0;padding-left:1.2em}
+.zy-ongoru li{margin:4px 0}
+.zy-kucuk{font-size:var(--fs-xs);margin:var(--space-2) 0 0}
+.zy-l.zg-v{background:var(--color-secondary)}
+.zy-l.zg-d{background:var(--color-border-strong)}
+.zg .zg-v{fill:var(--color-secondary)}
+.zg .zg-d{fill:var(--color-border-strong)}
+.zy-lejant{flex-wrap:wrap}
+.zg-kap{overflow-x:auto}
+@media (max-width:640px){.zg-kap .zg{min-width:600px}}

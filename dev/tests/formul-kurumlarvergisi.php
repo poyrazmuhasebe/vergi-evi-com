@@ -140,6 +140,7 @@ try {
     };
     $p26 = Kv::params(2026);
     $p25 = Kv::params(2025);
+    $p27 = Kv::params(2027); // üretim 12,5 puan: matrahı aşan payda önce üretim (uretim_once)
     $fxGirdiler = [];
     $fxForm = [];
     for ($i = 0; $i < 650; $i++) {
@@ -150,7 +151,7 @@ try {
         if ($R(0, 39) === 0) {
             $g[$sec(['ticari', 'kkeg', 'gecmisZarar', 'stopaj'])] = $sec([NAN, INF, -INF]); // sınır dışı: formül sessizce yedeğe düşer
         }
-        $fxGirdiler[] = [$g, $R(0, 1) ? $p26 : $p25];
+        $fxGirdiler[] = [$g, $sec([$p25, $p26, $p27])];
     }
     // Form (metin) girdileri: biçim/negatif/üst sınır hataları, boş ana alan, zarar seçeneği
     $metin = static fn (): string => match ($R(0, 9)) {
@@ -181,7 +182,8 @@ try {
         $fxKar += $fxKarsilar($fg) ? 1 : 0;
     }
     foreach ($fxForm as $in) {
-        [$a, $b] = $fxIkiYol(static fn () => Kv::form($in, $p26));
+        $pf = $R(0, 1) ? $p26 : $p27;
+        [$a, $b] = $fxIkiYol(static fn () => Kv::form($in, $pf));
         if ($fxAnahtar($a) !== $fxAnahtar($b)) {
             $fxFark[] = [$in, $a, $b];
         }

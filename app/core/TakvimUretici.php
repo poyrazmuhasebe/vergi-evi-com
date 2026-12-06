@@ -17,7 +17,7 @@ namespace App\Core;
  *    beyanname ayını izleyen ay (gelir: Nisan, diğer: Mayıs); geçici vergi dönemi bazında beyan ayını izleyen ay
  *
  * Ek türler (ÖTV, BSMV, KKDF, ÖİV, ŞOV, konaklama, turizm payı, DHV, GKKP, DKV, VİV, defter tasdiki): ekTurler(); dayanaklar 2027 dosyasında.
- * Dinî bayram tarihi Takvim::BAYRAMLAR'da tanımlı olmayan bir yıl aralığa girerse üretim reddedilir (kaydırma eksik kalır).
+ * Dinî bayram tarihi Takvim::bayramlar()'da tanımlı olmayan bir yıl aralığa girerse üretim reddedilir (kaydırma eksik kalır).
  */
 final class TakvimUretici
 {
@@ -48,7 +48,7 @@ final class TakvimUretici
         }
         if ($eksik = self::eksikBayramYillari($bas, $bit)) {
             throw new \RuntimeException('Dinî bayram tarihleri tanımlı değil: ' . implode(', ', $eksik)
-                . ' (App\Core\Takvim::BAYRAMLAR — Diyanet Dinî Günler takviminden ekleyin).');
+                . ' (isgunu_dini_bayramlar ayarı / App\Core\Takvim::BAYRAMLAR yedeği — Diyanet Dinî Günler takviminden ekleyin).');
         }
         $rows = [];
         $add = static function (\DateTimeImmutable $asil, \DateTimeImmutable $son, string $baslik, string $aciklama, string $tur, string $arac,

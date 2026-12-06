@@ -27,8 +27,8 @@ $eq('ig kurban 2027', [$t['2027-05-15'][1], isset($t['2027-05-19']), isset($t['2
 $eq('ig çakışma', $t['2027-05-19'][0], 'Atatürk\'ü Anma, Gençlik ve Spor Bayramı / Kurban Bayramı 4. gün');
 // Kenar: tek gün (hafta sonu) ve parametresi olmayan yıl
 $eq('ig tek gün pazar', Ig::hesap($d('2026-11-22'), $d('2026-11-22'), true, true, true, $b)['isGunu'], 0.0);
-$r = Ig::hesap($d('2029-01-01'), $d('2029-01-31'), false, true, true, $b);
-$eq('ig eksik yıl', [$r['eksikYillar'], $r['isGunu']], [[2029], 22.0]);
+$r = Ig::hesap($d('2031-01-01'), $d('2031-01-31'), false, true, true, $b); // 2031 henüz tanımlı değil (Takvim::BAYRAMLAR 2024–2030)
+$eq('ig eksik yıl', [$r['eksikYillar'], $r['isGunu']], [[2031], 22.0]);
 $eq('ig 15 temmuz 2016 yok', isset(Ig::tatiller(2016, [])['2016-07-15']), false);
 // Geçersiz parametre metni boş dizi döner
 $eq('ig bozuk json', Ig::bayramlar('{bozuk'), []);
@@ -55,3 +55,14 @@ $eq('ig sorgu kutular kapalı', Ig::sorgu(['bas' => '2026-05-01', 'bit' => '2026
 // Sorgu yoksa içinde bulunulan ay, tatil ve arife açık
 $r = Ig::sorgu([], $bugun, $b);
 $eq('ig sorgu varsayılan', [$r['in']['bas'], $r['in']['bit'], $r['in']['tatil'], $r['girdi'], $r['hata']], ['2026-11-01', '2026-11-30', true, false, null]);
+
+// H1 (takvim analizi, 2026-12-05): iş günü araçları (isgunu, yillikizin, etebligat, mazeretizni) bayramları
+// isgunu_dini_bayramlar ayarından okuyordu ve bu ayar yalnız 2026–2027'yi içeriyordu; 2024–2025 bayramları düşülmüyordu.
+// Araçların gerçek okuma yolu (ayar + yedek) 2024–2030'u görmeli. Ramazan 2025: 30 Mart Pazar, 31 Mart–1 Nisan hafta içi.
+$igArac = App\Tools\Etebligat\Calculator::bayramlar();
+$eq('ig h1 araç yolu 2024–2030 yılları', array_values(array_intersect(range(2024, 2030), array_keys($igArac))), range(2024, 2030));
+$eq('ig h1 mazeretizni = etebligat', App\Tools\Mazeretizni\Calculator::bayramlar(), $igArac);
+$r = Ig::hesap($d('2025-03-31'), $d('2025-04-01'), false, true, true, $igArac);
+$eq('ig h1 ramazan 2025 düşülür', [$r['isGunu'], $r['eksikYillar']], [0.0, []]);
+$r = Ig::hesap($d('2024-06-17'), $d('2024-06-19'), false, true, true, $igArac); // Kurban 2024: 16–19 Haziran
+$eq('ig h1 kurban 2024 düşülür', [$r['isGunu'], $r['eksikYillar']], [0.0, []]);

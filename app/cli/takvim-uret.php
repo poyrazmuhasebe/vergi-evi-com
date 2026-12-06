@@ -11,7 +11,7 @@ declare(strict_types=1);
  *
  * YAYIMLAMADAN ÖNCE İNSAN KONTROLÜ ŞARTTIR: önizlemeyi GİB vergi takvimiyle (https://gib.gov.tr/vergi-takvimi) karşılaştırın; yeni
  * kanun/tebliğle değişen süreleri (ör. KDV, muhtasar günleri, geçici vergi) önce TakvimUretici'de düzeltin. Dinî bayram tarihleri
- * App\Core\Takvim::BAYRAMLAR'da yoksa üretim reddedilir (Diyanet Dinî Günler takviminden ekleyin). Sonra mevcut kurulumlar için
+ * Takvim::bayramlar()'da (isgunu_dini_bayramlar ayarı + Takvim::BAYRAMLAR yedeği; bu betik DB'siz çalıştığı için yedek) yoksa üretim reddedilir (Diyanet Dinî Günler takviminden ekleyin). Sonra mevcut kurulumlar için
  * migration yazın (örnek: database/migrations/0072_takvim_2026_aralik.php — Takvim::importMissing) ve testleri çalıştırın.
  * Yalnız komut satırından çalışır; veritabanına dokunmaz.
  */
@@ -71,7 +71,7 @@ foreach ($rows as $r) {
     printf("%s %-9s %s%s\n", $r['tarih'], Takvim::gunAdi($d), $r['baslik'], $kay);
 }
 printf("\n%d kayıt (%s – %s). Bayram tarihleri: %s\n", count($rows), $o['bas'], $o['bit'],
-    implode(', ', array_map(static fn ($y) => $y . ' ' . json_encode(Takvim::BAYRAMLAR[$y] ?? null, JSON_UNESCAPED_UNICODE),
+    implode(', ', array_map(static fn ($y) => $y . ' ' . json_encode(Takvim::bayramlar()[$y] ?? null, JSON_UNESCAPED_UNICODE),
         range((int) substr($o['bas'], 0, 4), (int) substr($o['bit'], 0, 4)))));
 
 if (!$o['yaz']) {

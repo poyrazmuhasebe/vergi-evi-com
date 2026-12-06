@@ -10,6 +10,8 @@ namespace App\Core\Guncelleme;
  * Geri alma yalnız hedefteki değer hâlâ yazdığımız değerse yapılır (arada elle değiştirildiyse 409, hiçbir şey değişmez).
  * Tablo satırları bugün yürürlükteki kopyaya yazılır; aynı tablonun İLERİ TARİHLİ dönem kopyalarına da (taslak/yayında) yalnız orada
  * bulunmayan satırlar eklenir — yoksa o dönem başlayınca eklenen aylar kaybolurdu. Her kopya ayrı yazımdır (geri al hepsini döndürür).
+ * Takvim değişikliği (tur takvim, OG v2 T3): takvim kaydının tarih/açıklama/kaynak alanları yazılır (Depo takvim hedefi); geri alma
+ * aynı kuralla (kayıt arada panelden değiştiyse 409). Önbellek temizliği takvim önbelleğini de siler (Cache::clear).
  */
 final class Uygulayici
 {
@@ -28,7 +30,10 @@ final class Uygulayici
         }
         $plan = []; // hedef anahtarı => [hedef, yeni ham değer üretici girdileri]
         foreach ($degisiklikler as $d) {
-            if ($d['tur'] === 'deger') {
+            if ($d['tur'] === 'takvim') {
+                $h = Depo::takvimHedefi((int) $d['anahtar']);
+                $plan[self::hk($h)] = ['hedef' => $h, 'takvim' => (array) $d['deger']];
+            } elseif ($d['tur'] === 'deger') {
                 $h = Depo::degerHedefi($d['param'], (string) $d['valid_from']);
                 $plan[self::hk($h)] = ['hedef' => $h, 'deger' => $this->depo->normallestir($d['param'], (string) $d['yeni'])];
             } else {
@@ -46,6 +51,22 @@ final class Uygulayici
             $out = [];
             foreach ($plan as $p) {
                 $onceki = $this->depo->oku($p['hedef']);
+                if (isset($p['takvim'])) {
+                    if ($onceki === null) {
+                        throw new GuncellemeHatasi('Takvim kaydı bulunamadı: #' . (int) $p['hedef']['id'], 422);
+                    }
+                    $o = (array) json_decode($onceki, true);
+                    $yeni = Depo::takvimMetni((string) ($p['takvim']['tarih'] ?? ''), (string) ($p['takvim']['aciklama'] ?? $o['aciklama'] ?? ''),
+                        (string) ($p['takvim']['kaynak'] ?? $o['kaynak'] ?? ''));
+                    if (($h = Depo::takvimBicimHatasi($yeni)) !== null) {
+                        throw new GuncellemeHatasi('Takvim kaydı #' . (int) $p['hedef']['id'] . ': ' . $h, 422);
+                    }
+                    if ($onceki !== $yeni) {
+                        $this->depo->yaz($p['hedef'], $yeni);
+                        $out[] = ['hedef' => $p['hedef'], 'onceki' => $onceki, 'sonraki' => $yeni];
+                    }
+                    continue;
+                }
                 if (isset($p['satirlar'])) {
                     if ($onceki === null) {
                         throw new GuncellemeHatasi($p['hedef']['skey'] . ': mevcut tablo bulunamadı.', 422);
@@ -92,6 +113,9 @@ final class Uygulayici
             foreach (array_reverse($yazimlar) as $y) {
                 $simdi = $this->depo->oku($y['hedef']);
                 if ($simdi !== $y['sonraki']) {
+                    if ($y['hedef']['tablo'] === 'takvim') {
+                        throw new GuncellemeHatasi('Takvim kaydı #' . (int) $y['hedef']['id'] . ' bu güncellemeden sonra değiştirilmiş; geri alma yapılmadı. Kaydı Beyanname takvimi ekranından düzeltin.', 409);
+                    }
                     throw new GuncellemeHatasi($this->depo->etiket($y['hedef']['skey']) . ' bu güncellemeden sonra değiştirilmiş; geri alma yapılmadı. Değeri Parametre dönemleri ekranından düzeltin.', 409);
                 }
                 $this->depo->yaz($y['hedef'], $y['onceki']);

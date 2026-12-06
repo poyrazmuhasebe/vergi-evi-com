@@ -22,8 +22,10 @@ use App\Core\Settings;
  * (çok satırlı INSERT) veritabanına taşır. Aktarımı tetikleyenler: (1) fastcgi_finish_request/litespeed_finish_request varsa
  * dakikada en çok bir kez, YANIT GÖNDERİLDİKTEN SONRA bir ziyaretçi isteği; (2) panelin canlı görünümü; (3) saatlik bakım cron'u.
  *
- * Kuyruk satırında tam referrer YOKTUR: istek anında yalnız alan adı ve arama motoru adı çıkarılır. Sorgu dizesi de yazılmaz
- * (yol yalnız ? öncesi). Tekil ziyaretçi çerezsizdir: HMAC-SHA256(IP | UA, günlük tuz) ilk 16 onaltılık hane. Tuz
+ * Kuyruk satırında tam referrer YOKTUR: istek anında dış kaynaktan yalnız alan adı ve arama motoru adı, site içi Referer'dan yalnız
+ * YOL (sorgu dizesi olmadan) çıkarılır. Sorgu dizesi hiçbir yerde yazılmaz (yol yalnız ? öncesi). POST (JS kapalıyken hesap, form)
+ * ve 4xx/5xx yanıtlar da satır olarak yazılır ama "sayfa görüntüleme" SAYILMAZ (Depo::GORUNTULEME: yalnız GET ve durum < 400).
+ * Tekil ziyaretçi çerezsizdir: Kimlik::ozet (IP-anahtarı | UA-ailesi | birincil dil, günlük tuz) ilk 16 onaltılık hane. Tuz
  * storage/ziyaretci/tuz-YYYY-mm-dd dosyasında rastgele üretilir, gün bitince silinir (Depo::tuzTemizle: yeni günün ilk isteği
  * yeni tuzu üretirken öncekileri siler; aktarım ve bakım cron'u da siler); gün değişince aynı kişi yeni özet alır ve özet tuz
  * olmadan IP'ye geri çevrilemez.
@@ -55,7 +57,7 @@ final class Kayit
     /** View::display bir HTML yanıtı ürettiğinde çağrılır: uygunsa kapanışta kaydı planlar (yanıt durum kodu kapanışta okunur). */
     public static function htmlYanit(): void
     {
-        if (self::$kayitli || PHP_SAPI === 'cli' && !Config::isTest()) {
+        if (self::$kayitli || PHP_SAPI === 'cli' && !Config::isTest() || self::icCizim()) {
             return;
         }
         $yontem = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -68,6 +70,15 @@ final class Kayit
         }
         self::$kayitli = true;
         register_shutdown_function([self::class, 'kapanis'], $yol, $yontem);
+    }
+
+    /**
+     * Süreç içi sayfa çizimi mi? Otomatik güncellemenin gölge denetimi (Guncelleme\Golge / Duman) araç sayfalarını panel isteğinin
+     * içinde, sahte REQUEST_URI ile çizer; bu çizimler ziyaret değildir ve yöneticinin IP'siyle kuyruğa yazılmamalıdır.
+     */
+    public static function icCizim(): bool
+    {
+        return \App\Core\Guncelleme\Duman::calisiyor() || \App\Core\Guncelleme\Golge::aktif();
     }
 
     /** Kayıt kapsamındaki yol mu? Yönetim paneli ve JSON uçları hariç. */
@@ -105,25 +116,45 @@ final class Kayit
         }
     }
 
-    /** Kuyruk satırını yazar (istek bağlamındaki $_SERVER'dan). */
+    /**
+     * Kuyruk satırını yazar (istek bağlamındaki $_SERVER'dan). Alanlar: t zaman, ip, z günlük özet, m yöntem (G/P), y yol, d durum,
+     * ua, k dış kaynak alan adı, s motor, l Accept-Language var mı, dl birincil dil, r site içi Referer YOLU (sorgusuz; dış Referer'da
+     * boş), ic yönetici (VE_IC imzası geçerli) + ia yönetici izi (IcTrafik::istektekiIz), sf Sec-Fetch başlığı (1 var / 0 yok; HTTP'de tarayıcı göndermediği için yazılmaz).
+     */
     public static function yaz(string $yol, string $yontem, int $durum): bool
     {
+        if (self::icCizim()) {
+            return false;
+        }
         $ip = Request::clientIp();
         $ua = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 400);
-        [$kaynak, $motor] = Cozumleyici::kaynak((string) ($_SERVER['HTTP_REFERER'] ?? ''), (string) ($_SERVER['HTTP_HOST'] ?? ''));
+        $ref = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+        $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+        [$kaynak, $motor] = Cozumleyici::kaynak($ref, $host);
+        $al = trim((string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''));
+        $dil = Kimlik::dil($al);
         $an = microtime(true);
         $satir = [
             't' => round($an, 3),
             'ip' => $ip,
-            'z' => self::ozet($ip, $ua, date('Y-m-d', (int) $an)),
+            'z' => self::ozet($ip, $ua, date('Y-m-d', (int) $an), $dil),
             'm' => $yontem === 'POST' ? 'P' : 'G',
             'y' => $yol,
             'd' => $durum,
             'ua' => $ua,
             'k' => $kaynak,
             's' => $motor,
-            'l' => trim((string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '')) !== '' ? 1 : 0,
+            'l' => $al !== '' ? 1 : 0,
+            'dl' => $dil,
+            'r' => $kaynak === '' ? Cozumleyici::icYol($ref, $host, Request::basePath()) : '',
         ];
+        if (($ia = IcTrafik::istektekiIz()) !== null) {
+            $satir['ic'] = 1;
+            $satir['ia'] = $ia; // "<yönetici id>.<parola izi>"; aktarımda yönetici kaydıyla denetlenir (imza yazılmaz)
+        }
+        if (Request::isHttps()) {
+            $satir['sf'] = isset($_SERVER['HTTP_SEC_FETCH_MODE']) || isset($_SERVER['HTTP_SEC_FETCH_DEST']) ? 1 : 0;
+        }
         $dizin = self::dizin();
         if (!is_dir($dizin)) {
             @mkdir($dizin, 0770, true);
@@ -140,10 +171,10 @@ final class Kayit
         return true;
     }
 
-    /** Çerezsiz tekil ziyaretçi özeti: HMAC-SHA256(IP | UA, o günün tuzu), 16 onaltılık hane. */
-    public static function ozet(string $ip, string $ua, string $gun): string
+    /** Çerezsiz günlük ziyaretçi özeti (Kimlik::ozet): HMAC-SHA256(IP-anahtarı | UA-ailesi | birincil dil, o günün tuzu), 16 hane. */
+    public static function ozet(string $ip, string $ua, string $gun, string $dil = ''): string
     {
-        return substr(hash_hmac('sha256', $ip . '|' . $ua, self::tuz($gun)), 0, 16);
+        return Kimlik::ozet($ip, $ua, $dil, self::tuz($gun));
     }
 
     /** Günün tuzu (yoksa rastgele üretilir; yarışta ilk yazan kazanır). */

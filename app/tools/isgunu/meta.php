@@ -63,7 +63,7 @@ HTML,
         ['q' => 'Bayramlara eklenen idari izin günleri düşülüyor mu?', 'a' => 'Hayır. İdari izin resmî tatil değildir ve yalnızca kamu kurumları için ilan edilir. Bu günleri iş günü sayısından elle düşmeniz gerekir.'],
     ],
     'settings' => [
-        ['isgunu_dini_bayramlar', '{"2026":{"ramazan":"2026-03-20","kurban":"2026-05-27"},"2027":{"ramazan":"2027-03-09","kurban":"2027-05-16"}}',
+        ['isgunu_dini_bayramlar', '{"2024":{"ramazan":"2024-04-10","kurban":"2024-06-16"},"2025":{"ramazan":"2025-03-30","kurban":"2025-06-06"},"2026":{"ramazan":"2026-03-20","kurban":"2026-05-27"},"2027":{"ramazan":"2027-03-09","kurban":"2027-05-16"},"2028":{"ramazan":"2028-02-26","kurban":"2028-05-05"},"2029":{"ramazan":"2029-02-14","kurban":"2029-04-24"},"2030":{"ramazan":"2030-02-04","kurban":"2030-04-13"}}',
             'İş günü: dinî bayramların 1. günleri (JSON, yıl → ramazan/kurban; arife önceki gün, Ramazan 3, Kurban 4 gün)', 60],
     ],
 ];

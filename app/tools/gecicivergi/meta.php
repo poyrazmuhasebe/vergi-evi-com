@@ -32,7 +32,8 @@ return [
 <tr><td>Gerçek kişi (ticari kazanç, serbest meslek kazancı)</td><td>%15 (tarifenin ilk dilim oranı)</td><td>GVK mük. md. 120, md. 103</td></tr>
 <tr><td>Kurum (genel oran)</td><td>%25</td><td>KVK md. 32/1-2</td></tr>
 <tr><td>Finansal kurumlar, tasarruf finansman şirketleri, YİD/KÖİ sözleşme tarafı şirketler</td><td>%30</td><td>KVK md. 32/1-2</td></tr>
-<tr><td>İhracat kazancı / sanayi sicil belgeli üretim kazancı / ilk kez halka arz</td><td>5 / 1 / 2 puan indirimli</td><td>KVK md. 32/6, 32/7, 32/8</td></tr>
+<tr><td>İhracat kazancı / sanayi sicil belgeli üretim kazancı / ilk kez halka arz</td><td>5 / 1 / 2 puan indirimli (2025–2026)</td><td>KVK md. 32/6, 32/7, 32/8</td></tr>
+<tr><td>Sanayi sicil belgeli ve zirai üretim kazancı (2027 ve sonrası; ihraç edilen ürünlerin kazancı dahil, ayrıca ihracat indirimi yok)</td><td>12,5 puan indirimli: %12,5 (halka arz indirimiyle %10,5)</td><td>KVK md. 32/8 (7582 sayılı Kanun); 26 Seri No.lu KVK Genel Tebliği</td></tr>
 <tr><td>Yurt içi asgari kurumlar vergisi</td><td>%10</td><td>KVK md. 32/C</td></tr>
 </tbody>
 </table>

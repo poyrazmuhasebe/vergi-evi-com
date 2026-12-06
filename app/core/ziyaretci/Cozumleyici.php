@@ -181,6 +181,59 @@ final class Cozumleyici
         return [$host, ''];
     }
 
+    /** Sosyal ağlar ve mesajlaşma (kaynak alan adı deseni). Eşleşen yönlendiren "sosyal" kanalına girer. */
+    private const SOSYAL = '(^|\\.)(facebook\\.com|fb\\.me|instagram\\.com|t\\.co|x\\.com|twitter\\.com|linkedin\\.com|lnkd\\.in|youtube\\.com|youtu\\.be'
+        . '|reddit\\.com|pinterest\\.[a-z.]+|tiktok\\.com|t\\.me|telegram\\.org|whatsapp\\.com|wa\\.me|threads\\.net|bsky\\.app|eksisozluk\\.com|vk\\.com)$'
+        . '|^com\\.(facebook|instagram|whatsapp|linkedin|twitter)\\.';
+
+    /** Yapay zekâ asistanları (MOTORLAR'daki görünen adlar): "asistan" kanalı. */
+    public const ASISTANLAR = ['ChatGPT', 'Perplexity', 'Gemini', 'Copilot', 'Claude'];
+
+    /** Kanal kodları → panel etiketi. */
+    public const KANALLAR = ['organik' => 'Arama motoru', 'asistan' => 'Yapay zekâ asistanı', 'sosyal' => 'Sosyal medya', 'yonlendiren' => 'Yönlendiren site',
+        'gomme' => 'Gömülü araç', 'dogrudan' => 'Doğrudan', 'ic' => 'İç (oturum aşımından sonra)'];
+
+    /**
+     * Ziyaretin kanalı (ilk isteğinden): gömme (/gom/…) > arama motoru > asistan > sosyal > yönlendiren site > iç (site içi Referer ile
+     * başlayan ziyaret: 30 dk aradan sonra açık sekmeden devam) > doğrudan (Referer yok).
+     */
+    public static function kanal(string $kaynak, string $motor, string $icOnceki, string $yol): string
+    {
+        if ($yol === '/gom' || str_starts_with($yol, '/gom/')) {
+            return 'gomme';
+        }
+        if ($motor !== '') {
+            return in_array($motor, self::ASISTANLAR, true) ? 'asistan' : 'organik';
+        }
+        if ($kaynak !== '') {
+            return preg_match('#' . self::SOSYAL . '#', $kaynak) ? 'sosyal' : 'yonlendiren';
+        }
+        return $icOnceki !== '' ? 'ic' : 'dogrudan';
+    }
+
+    /**
+     * Site içi Referer → yalnız yol (sorgu dizesi ve parça atılır; alt klasör kurulumunda taban yol çıkarılır; Request::path ile aynı
+     * biçim). Dış ya da geçersiz Referer → "". Arama sayfasının ?q= değeri gibi kişisel olabilecek parametreler asla saklanmaz.
+     */
+    public static function icYol(string $referer, string $kendiHost, string $tabanYol = ''): string
+    {
+        $referer = trim($referer);
+        if ($referer === '' || !preg_match('#^https?://#i', $referer)) {
+            return '';
+        }
+        $host = (string) preg_replace('/^www\d?\./', '', strtolower(rtrim((string) parse_url($referer, PHP_URL_HOST), '.')));
+        $kendi = (string) preg_replace('/^www\d?\./', '', strtolower((string) preg_replace('/:\d+$/', '', $kendiHost)));
+        if ($host === '' || $kendi === '' || $host !== $kendi) {
+            return '';
+        }
+        $yol = rawurldecode((string) parse_url($referer, PHP_URL_PATH));
+        if ($tabanYol !== '' && str_starts_with($yol, $tabanYol)) {
+            $yol = substr($yol, strlen($tabanYol));
+        }
+        $yol = '/' . trim($yol, '/');
+        return mb_substr(mb_scrub($yol === '/index.php' ? '/' : $yol, 'UTF-8'), 0, 255);
+    }
+
     /** Panel etiketleri */
     public const CIHAZLAR = ['masaustu' => 'Masaüstü', 'mobil' => 'Mobil', 'tablet' => 'Tablet', 'bot' => 'Bot', 'diger' => 'Diğer'];
 }

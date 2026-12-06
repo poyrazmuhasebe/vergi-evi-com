@@ -185,6 +185,12 @@ foreach (glob($root . '/app/tools/*/formul.json') ?: [] as $ff) {
 }
 $sql .= $ins('formuller', ['id', 'arac_slug', 'ad', 'yayindaki_surum', 'olusturma', 'guncelleme'], $formulRows);
 $sql .= $ins('formul_surumleri', ['id', 'formul_id', 'surum_no', 'tanim', 'degistiren', 'admin_id', 'notu', 'testler_gecti', 'test_ozeti', 'test_sonucu', 'yayinda', 'olusturma'], $formulSurumRows);
+// Otomatik güncelleme kaynak ayarları (migration 0080 ve 0085 ile aynı; satırı olmayan kaynak varsayılan aktif=1, otomatik_uygula=0):
+// tuik_endeks otomatik, tcmb_evds_endeks pasif, gib_takvim öneri (otomatik kapalı), gib_takvim_teyit otomatik.
+$sql .= $ins('guncelleme_kaynak', ['kod', 'aktif', 'otomatik_uygula', 'son_durum', 'son_mesaj', 'updated_at'], [
+    ['tuik_endeks', 1, 1, '', '', $now], ['tcmb_evds_endeks', 0, 0, '', '', $now],
+    ['gib_takvim', 1, 0, '', '', $now], ['gib_takvim_teyit', 1, 1, '', '', $now],
+]);
 // Şema zaten en güncel hâliyle oluşturulduğu için mevcut tüm migration'lar "uygulandı" sayılır.
 $migs = [];
 foreach (glob($root . '/database/migrations/*.php') ?: [] as $mf) {

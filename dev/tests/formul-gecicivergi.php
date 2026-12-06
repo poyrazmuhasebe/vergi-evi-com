@@ -137,7 +137,7 @@ try {
         4, 5 => $R(1, 99999999) / 100,
         default => (float) ($R(1, 2000) * 10000),
     };
-    $gp = [2026 => Gvc::params(2026), 2025 => Gvc::params(2025)];
+    $gp = [2026 => Gvc::params(2026), 2025 => Gvc::params(2025), 2027 => Gvc::params(2027)];
     $fxGirdiler = [];
     $fxForm = [];
     for ($i = 0; $i < 650; $i++) {
@@ -152,7 +152,7 @@ try {
         }
         $g = ['mukellef' => $sec(['kurum', 'kurum', 'gercek']), 'kurum' => $sec(['genel', 'genel', 'finans', 'yid', 'x']), 'ceyrek' => $ceyrek,
             'halkaArz' => (bool) $R(0, 1), 'muaf' => $R(0, 4) === 0, 'zararAsgari' => (bool) $R(0, 2), 'donemler' => $dn];
-        $fxGirdiler[] = [$g, $gp[$sec([2025, 2026])]];
+        $fxGirdiler[] = [$g, $gp[$sec([2025, 2026, 2027])]];
     }
     $metin = static fn (): string => match ($R(0, 9)) {
         0 => '',
@@ -183,7 +183,8 @@ try {
         $fxKar += $fxKarsilar($fg) ? 1 : 0;
     }
     foreach ($fxForm as $in) {
-        [$a, $b] = $fxIkiYol(static fn () => Gvc::form($in, $gp[2026]));
+        $pf = $gp[$R(0, 1) ? 2026 : 2027];
+        [$a, $b] = $fxIkiYol(static fn () => Gvc::form($in, $pf));
         if ($fxAnahtar($a) !== $fxAnahtar($b)) {
             $fxFark[] = [$in, $a, $b];
         }

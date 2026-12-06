@@ -57,8 +57,7 @@ final class Calculator
     /** @return array<int, array{ramazan?: string, kurban?: string}> */
     public static function bayramlar(): array
     {
-        $b = Isgunu::bayramlar(Tax::get('isgunu_dini_bayramlar', Isgunu::VARSAYILAN_BAYRAMLAR));
-        return $b !== [] ? $b : Isgunu::bayramlar(Isgunu::VARSAYILAN_BAYRAMLAR);
+        return \App\Core\Takvim::bayramlar();
     }
 
     public static function tarihGecerli(string $s): bool

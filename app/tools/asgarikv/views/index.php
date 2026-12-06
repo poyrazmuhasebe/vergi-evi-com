@@ -15,7 +15,7 @@ $out = static fn (string $k, bool $ded = false): string => $v ? $sgn((float) $v[
 $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? ' aria-invalid="true" aria-describedby="asgarikv-hata"' : '';
 $fmt = static fn (float $n): string => Num::format($n);
 $paramNot = static fn (array $p): string => $p['yil'] . ' hesap dönemi: asgari kurumlar vergisi %' . $fmt($p['asgari']) . ', genel oran %' . $fmt($p['genel'])
-    . ', %' . $fmt($p['finans']) . ' oranlı kurumlar, ihracat ' . $fmt($p['ihracat']) . ' puan ve üretim ' . $fmt($p['uretim']) . ' puan indirim (kurumlar vergisi aracının parametreleri).';
+    . ', %' . $fmt($p['finans']) . ' oranlı kurumlar, ihracat ' . $fmt($p['ihracat']) . ' puan ve üretim ' . $fmt($p['uretim']) . ' puan indirim (kurumlar vergisi aracının parametreleri).' . ($p['uretimNot'] ?? '');
 $kapsam = $in['kapsam'];
 $vergiAd = $kapsam === 'gecici' ? 'geçici vergi' : 'kurumlar vergisi';
 $acik = static fn (array $names): bool => (bool) array_filter($names, static fn (string $k): bool => ($in[$k] ?? '') !== '' || in_array($k, (array) $hataAlan, true));
@@ -79,12 +79,12 @@ $acik = static fn (array $names): bool => (bool) array_filter($names, static fn 
     <details class="adv"<?= $acik(['ihracat', 'uretim']) ? ' open' : '' ?>>
       <summary>İndirimli oranlar (alınmayan vergi)</summary>
       <div class="fld-row mt-3">
-        <label class="fld"><span>Matrahtaki ihracat kazancı (5 puan)</span>
+        <label class="fld"><span>Matrahtaki ihracat kazancı (<span data-o-ip><?= e($fmt($p['ihracat'])) ?></span> puan)</span>
           <span class="input-suffix"><input type="text" name="ihracat" inputmode="decimal" autocomplete="off" value="<?= e($in['ihracat']) ?>" placeholder="0,00"<?= $inv('ihracat') ?>><b>TL</b></span></label>
-        <label class="fld"><span>Matrahtaki üretim kazancı (1 puan)</span>
+        <label class="fld"><span>Matrahtaki üretim kazancı (<span data-o-up><?= e($fmt($p['uretim'])) ?></span> puan)</span>
           <span class="input-suffix"><input type="text" name="uretim" inputmode="decimal" autocomplete="off" value="<?= e($in['uretim']) ?>" placeholder="0,00"<?= $inv('uretim') ?>><b>TL</b></span></label>
       </div>
-      <small class="muted">İndirimli oran nedeniyle alınmayan vergi asgari kurumlar vergisinden de düşülür (KVK 32/C-3). Halka arz indirimi (2 puan, md. 32/6) için <a href="<?= e(path('/araclar/kurumlar-vergisi-hesaplama')) ?>">kurumlar vergisi aracını</a> kullanın.</small>
+      <small class="muted">Pay = matrah × (kazanç ÷ ticari bilanço kârı). 2027'den itibaren üretim kazancına 12,5 puan indirim uygulanır, ihraç edilen ürünlerin kazancı üretim alanına yazılır; %30 oranlı kurumlarda üretim kazancı hesaplanmaz. İndirimli oran nedeniyle alınmayan vergi asgari kurumlar vergisinden de düşülür (KVK 32/C-3). Halka arz indirimi (2 puan, md. 32/6) için <a href="<?= e(path('/araclar/kurumlar-vergisi-hesaplama')) ?>">kurumlar vergisi aracını</a> kullanın.</small>
     </details>
     <input type="hidden" name="zarar_asgari" value="0">
     <label class="check mt-3"><input type="checkbox" name="zarar_asgari" value="1"<?= $in['zarar_asgari'] !== '0' ? ' checked' : '' ?>> Mahsup edilen geçmiş yıl zararını asgari matrahtan düş</label>

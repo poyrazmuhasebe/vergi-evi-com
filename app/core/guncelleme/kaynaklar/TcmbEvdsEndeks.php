@@ -19,7 +19,8 @@ use App\Core\Tax;
  * &endDate=GG-AA-YYYY&type=json, API anahtarı İSTEK BAŞLIĞINDA "key". Seriler: TP.TUKFIY2025.GENEL, TP.TUFE1YI.T1.
  * Belgesiz iç uçlar (ör. /igmevdsms-dis/fe) KULLANILMAZ.
  * Anahtar: Site Ayarları `evds_api_anahtari` (yoksa config `evds_api_anahtari`). Anahtar ASLA mesaja/günlüğe/geçmişe yazılmaz.
- * Anahtar boşsa durum hata DEĞİL: TÜİK bülten listesinden yeni ay yayımlandıysa "elle girin" bilgisi döner.
+ * Anahtar boşsa: TÜİK bülten listesine bakar; tablolar güncelse "güncel", yeni ay yayımlanıp tabloda yoksa ya da liste okunamazsa
+ * eksik/hata (Y1: asla yanıltıcı "güncel" değil). PASİF (0080): anahtarsız asıl yol TuikEndeks.
  *
  * Doğrulama: tablonun son 12 ayı EVDS ile (2 ondalık) aynı olmalı (aksi halde farklı satırlar + yeni satırlar ÖNERİ); yeni ay =
  * son ay + 1 (Dogrulayici), aylık değişim −%5…+%15 (aralık). Otomatik uygulama için ÇAPRAZ DENETİM şart: TÜİK bültenindeki
@@ -56,7 +57,7 @@ final class TcmbEvdsEndeks implements Kaynak
 
     public function aciklama(): string
     {
-        return 'TCMB EVDS servisinden TÜFE ve Yİ-ÜFE aylık endekslerini okur ve endeks tablolarına yeni ayı ekler; TÜİK bülteniyle çapraz denetler. EVDS API anahtarı gerekir (ücretsiz).';
+        return 'TCMB EVDS servisinden TÜFE ve Yİ-ÜFE aylık endekslerini okur ve endeks tablolarına yeni ayı ekler; TÜİK bülteniyle çapraz denetler. EVDS API anahtarı gerekir (ücretsiz). Kullanılmıyor (pasif, kullanıcı kararı 05.12.2026): endeksleri anahtarsız "TÜFE ve Yİ-ÜFE endeksleri (TÜİK)" kaynağı alır; bu kaynak geri dönüş seçeneği olarak duruyor.';
     }
 
     public function kategori(): string
@@ -151,29 +152,40 @@ final class TcmbEvdsEndeks implements Kaynak
     }
 
     /**
-     * Anahtar yokken: TÜİK bültenlerinden yayımlanmış son ayı bulup tabloyla karşılaştırır (bilgi; değişiklik yok).
+     * Anahtar yokken: TÜİK bültenlerinden yayımlanmış son ayı bulup tabloyla karşılaştırır (değişiklik üretmez).
+     * Y1 (og-v2-mimari): yeni ay yayımlanmış ama tabloda yoksa ya da TÜİK listesi okunamadıysa sonuç ASLA "güncel" değildir —
+     * 'eksik' (Sonuc destekliyorsa) ya da hata döner; yalnız tablolar bültenlerle aynı aydaysa "güncel". Anahtarsız asıl yol
+     * tuik_endeks kaynağıdır (bu kaynak 0080 ile pasif).
      * @param array<string, array> $tablolar
      */
     public static function anahtarsiz(Istemci $http, array $tablolar): Sonuc
     {
-        $mesaj = 'EVDS API anahtarı girilmemiş; endeksler otomatik alınamıyor.';
+        $mesaj = 'EVDS API anahtarı girilmemiş; endeksler bu kaynakla alınamıyor (anahtarsız yol: "TÜFE ve Yİ-ÜFE endeksleri (TÜİK)" kaynağı).';
         $yeni = [];
+        $bilinmeyen = [];
         try {
             $liste = TuikBulten::liste($http);
             foreach (self::SERILER as $p => [, , $baslik]) {
+                $ad = $p === 'yiufe_tablosu' ? 'Yİ-ÜFE' : 'TÜFE';
                 $b = TuikBulten::sonBulten($http, $baslik, $liste);
                 $ay = $b === null ? null : TuikBulten::ay($b, $baslik);
                 $son = $tablolar[$p] === [] ? '' : (string) max(array_map('strval', array_keys($tablolar[$p])));
-                if ($ay !== null && strcmp($ay, $son) > 0) {
-                    $yeni[] = ($p === 'yiufe_tablosu' ? 'Yİ-ÜFE' : 'TÜFE') . ' ' . TuikBulten::ayAdi($ay) . ' (tabloda son: ' . ($son === '' ? '—' : $son) . ')';
+                if ($ay === null) {
+                    $bilinmeyen[] = $ad;
+                } elseif (strcmp($ay, $son) > 0) {
+                    $yeni[] = $ad . ' ' . TuikBulten::ayAdi($ay) . ' (tabloda son: ' . ($son === '' ? '—' : $son) . ')';
                 }
             }
         } catch (IstemciHatasi) {
-            return Sonuc::guncel($mesaj . ' TÜİK bülten listesi de okunamadı; yeni ay yayımlandıysa tabloya elle girin.');
+            return TuikEndeks::eksik($mesaj . ' TÜİK bülten listesi de okunamadı; yeni ayın yayımlanıp yayımlanmadığı bilinmiyor.');
         }
-        return Sonuc::guncel($yeni === []
-            ? $mesaj . ' TÜİK bültenlerine göre tablolar güncel.'
-            : $mesaj . ' Yeni ay yayımlandı: ' . implode('; ', $yeni) . ' — endeksi elle girin ya da panelden EVDS anahtarını ekleyin.');
+        if ($yeni !== []) {
+            return TuikEndeks::eksik($mesaj . ' Yeni ay yayımlandı ama tabloda yok: ' . implode('; ', $yeni) . ' — endeksi elle girin ya da TÜİK kaynağını çalıştırın.');
+        }
+        if ($bilinmeyen !== []) {
+            return TuikEndeks::eksik($mesaj . ' TÜİK bülteni okunamadı: ' . implode(', ', $bilinmeyen) . '.');
+        }
+        return Sonuc::guncel($mesaj . ' TÜİK bültenlerine göre tablolar güncel.');
     }
 
     /**

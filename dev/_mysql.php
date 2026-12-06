@@ -76,3 +76,68 @@ function dev_mysql_install(PDO $pdo, string $root): array
     $sql = (string) file_get_contents($root . '/database/database.sql');
     return Installer::import($pdo, Installer::splitSql($sql));
 }
+
+/**
+ * Şema anlık görüntüsü (information_schema): tablo → sütun tanımları ve indeksler. dev_mysql_schema_guard karşılaştırır.
+ * @return array<string, string> "tablo" | "tablo.sütun" | "tablo#indeks" => tanım
+ */
+function dev_mysql_schema_snapshot(PDO $pdo): array
+{
+    $out = [];
+    foreach ($pdo->query('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()')->fetchAll(PDO::FETCH_COLUMN) as $t) {
+        $out[(string) $t] = 'tablo';
+    }
+    $q = $pdo->query('SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()');
+    foreach ($q->fetchAll(PDO::FETCH_NUM) as [$t, $c, $type, $null, $def]) {
+        $out[$t . '.' . $c] = $type . ($null === 'YES' ? ' NULL' : ' NOT NULL') . ' DEFAULT ' . var_export($def, true);
+    }
+    $q = $pdo->query('SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE, GROUP_CONCAT(COLUMN_NAME ORDER BY SEQ_IN_INDEX) FROM information_schema.STATISTICS
+        WHERE TABLE_SCHEMA = DATABASE() GROUP BY TABLE_NAME, INDEX_NAME, NON_UNIQUE');
+    foreach ($q->fetchAll(PDO::FETCH_NUM) as [$t, $i, $nu, $cols]) {
+        $out[$t . '#' . $i] = ((int) $nu === 0 ? 'UNIQUE ' : '') . '(' . $cols . ')';
+    }
+    ksort($out);
+    return $out;
+}
+
+/**
+ * Şema koruması (denetim K1, 2026-12-05): database.sql'den YENİ kurulmuş veritabanında, seed'in "uygulandı" saydığı (schema_migrations'ta
+ * kayıtlı) migration'ları sırayla yeniden koşar. Kayıtlı olmayanlar (yeni eklenmiş, database.sql henüz yeniden üretilmemiş) zaten bekleyen
+ * migration olarak koşacağı için denetlenmez.
+ * Migration'lar idempotenttir; schema.sql en güncel şemayı içeriyorsa hiçbiri tablo/sütun/indeks eklemez ya da değiştirmez.
+ * Bir migration şemayı değiştirirse o migration'ın DDL'i schema.sql'e işlenmemiş demektir (seed onu "uygulandı" işaretlediği için
+ * yeni kurulumda hiç koşmaz). Veriyi değiştirir: çağıran ardından veritabanını yeniden kurmalıdır (dev/test-db.php öyle yapar).
+ * @return list<string> boşsa tutarlı; değilse "0081: + guncelleme_not (tablo)" biçiminde farklar
+ */
+function dev_mysql_schema_guard(PDO $pdo): array
+{
+    $db = App\Core\Database::instance();
+    $farklar = [];
+    $kayitli = array_flip(array_map('strval', $pdo->query('SELECT version FROM schema_migrations')->fetchAll(PDO::FETCH_COLUMN)));
+    $once = dev_mysql_schema_snapshot($pdo);
+    foreach (App\Core\Migrator::files() as $v => $f) {
+        if (!isset($kayitli[(string) $v])) {
+            continue;
+        }
+        $m = require $f;
+        try {
+            ($m['up'])($db);
+        } catch (Throwable $e) {
+            $farklar[] = $v . ': yeni kurulumda yeniden koşarken hata (idempotent değil?): ' . mb_substr($e->getMessage(), 0, 200);
+            continue;
+        }
+        $sonra = dev_mysql_schema_snapshot($pdo);
+        foreach ($sonra as $k => $tanim) {
+            if (!array_key_exists($k, $once)) {
+                $farklar[] = $v . ': + ' . $k . ' (' . $tanim . ') schema.sql\'de yok';
+            } elseif ($once[$k] !== $tanim) {
+                $farklar[] = $v . ': ~ ' . $k . ' schema.sql\'de ' . $once[$k] . ', migration sonrası ' . $tanim;
+            }
+        }
+        foreach (array_diff_key($once, $sonra) as $k => $tanim) {
+            $farklar[] = $v . ': - ' . $k . ' migration siliyor, schema.sql\'de hâlâ var';
+        }
+        $once = $sonra;
+    }
+    return $farklar;
+}

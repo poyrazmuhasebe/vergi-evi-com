@@ -17,7 +17,7 @@ final class AdminsController extends AdminController
         $db = Database::instance();
         $this->view('admin/admins/index', [
             'admins' => $db->fetchAll('SELECT id, username, name, email, role, is_active, last_login_at, last_login_ip, totp_enabled FROM admins ORDER BY id'),
-            'oturumSayisi' => array_column($db->fetchAll('SELECT admin_id, COUNT(*) AS n FROM admin_sessions WHERE revoked_at IS NULL AND last_seen_at >= ? GROUP BY admin_id', [Auth::sessionCutoff()]), 'n', 'admin_id'),
+            'oturumSayisi' => array_column($db->fetchAll('SELECT admin_id, COUNT(*) AS n FROM admin_sessions WHERE revoked_at IS NULL AND last_seen_at >= ? AND created_at >= ? GROUP BY admin_id', [Auth::sessionCutoff(), Auth::absoluteCutoff()]), 'n', 'admin_id'),
         ]);
     }
 

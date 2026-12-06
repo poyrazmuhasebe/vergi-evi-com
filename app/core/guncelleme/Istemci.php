@@ -10,6 +10,8 @@ namespace App\Core\Guncelleme;
  *  - DNS çözümü özel/ayrılmış ağa (127/8, 10/8, 172.16/12, 192.168/16, 169.254/16, 100.64/10, ::1 …) çıkıyorsa ret; bağlantı
  *    çözülen adrese sabitlenir (CURLOPT_RESOLVE; DNS yeniden bağlama saldırısına karşı);
  *  - gövde ≤ 5 MB, toplam süre ≤ 8 sn; kullanıcı-ajanı genel (kişisel bilgi yok);
+ *  - POST (post(): yalnız JSON gövde, ≤ 64 KB) aynı adres/SSRF/boyut/süre denetimlerinden geçer; POST'ta yönlendirme HİÇ izlenmez
+ *    (3xx → ret: gövdenin başka adrese yeniden gönderilmesi ya da sessizce GET'e dönüşmesi önlenir);
  *  - XML yalnız xml() ile ve DOCTYPE/ENTITY reddedilerek, ağ erişimi kapalı (LIBXML_NONET) ayrıştırılır (XXE kapalı).
  * Testler gonder()'i ezen sahte alt sınıf kullanır: adres/yönlendirme denetimi yine bu sınıfta çalışır.
  */
@@ -34,6 +36,8 @@ class Istemci
     public const BAGLANTI_ZAMAN_ASIMI = 5;
     public const AZAMI_YONLENDIRME = 3;
     public const KULLANICI_AJANI = 'Mozilla/5.0 (compatible; OranGuncelleme/1.0)';
+    /** POST isteğinin JSON gövdesi için üst sınır (bayt). */
+    public const AZAMI_ISTEK_GOVDESI = 64 * 1024;
 
     /**
      * GET isteği. 2xx dışı yanıt, izinsiz adres ya da yönlendirme IstemciHatasi fırlatır.
@@ -68,6 +72,46 @@ class Istemci
             }
             return $y;
         }
+    }
+
+    /**
+     * JSON gövdeli POST isteği (ör. GİB portal API'si). get() ile aynı adres denetimi (https, 443, izin listesi, IP yok), aynı
+     * yanıt boyutu ve süre sınırı; gövde ≤ AZAMI_ISTEK_GOVDESI; yönlendirme izlenmez (3xx → IstemciHatasi). Content-Type her zaman
+     * application/json (çağıranın verdiği Content-Type yok sayılır).
+     * @param array<mixed>|string $govde dizi → JSON'a çevrilir; metin → geçerli JSON olmalı
+     * @param array<string, string> $basliklar ek istek başlıkları (hata mesajlarına YAZILMAZ)
+     */
+    public function post(string $url, array|string $govde, array $basliklar = []): Yanit
+    {
+        $this->dogrula($url);
+        if (is_array($govde)) {
+            $json = json_encode($govde, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            if ($json === false) {
+                throw new IstemciHatasi('İstek gövdesi JSON\'a çevrilemedi.');
+            }
+        } else {
+            $json = $govde;
+            json_decode($json, true, 64);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                throw new IstemciHatasi('İstek gövdesi geçerli JSON değil.');
+            }
+        }
+        if (strlen($json) > self::AZAMI_ISTEK_GOVDESI) {
+            throw new IstemciHatasi('İstek gövdesi çok büyük (en çok 64 KB).');
+        }
+        $basliklar = array_filter($basliklar, static fn ($k): bool => strtolower((string) $k) !== 'content-type', ARRAY_FILTER_USE_KEY);
+        $basliklar['Content-Type'] = 'application/json';
+        $y = $this->gonderPost($url, $json, $basliklar, self::ZAMAN_ASIMI);
+        if (strlen($y->govde) > self::AZAMI_BAYT) {
+            throw new IstemciHatasi('Yanıt çok büyük (en çok 5 MB).');
+        }
+        if ($y->durum >= 300 && $y->durum < 400) {
+            throw new IstemciHatasi('POST isteğinde yönlendirme izlenmez (HTTP ' . $y->durum . ', ' . self::hostOf($url) . ').');
+        }
+        if ($y->durum < 200 || $y->durum >= 300) {
+            throw new IstemciHatasi('Kaynak HTTP ' . $y->durum . ' döndü (' . self::hostOf($url) . ').');
+        }
+        return $y;
     }
 
     /**
@@ -144,6 +188,24 @@ class Istemci
      */
     protected function gonder(string $url, array $basliklar, int $zamanAsimi): Yanit
     {
+        return $this->aktar($url, $basliklar, $zamanAsimi, null);
+    }
+
+    /**
+     * POST ağ aktarımı (tek istek, yönlendirme izlenmez). Testlerde ezilir (gonder()'den ayrı: eski sahte istemciler bozulmasın).
+     * @param array<string, string> $basliklar
+     */
+    protected function gonderPost(string $url, string $govde, array $basliklar, int $zamanAsimi): Yanit
+    {
+        return $this->aktar($url, $basliklar, $zamanAsimi, $govde);
+    }
+
+    /**
+     * Ortak curl aktarımı: DNS çözümü ve özel ağ reddi, adrese sabitleme, boyut/süre sınırı. $govde null → GET, değilse POST.
+     * @param array<string, string> $basliklar
+     */
+    private function aktar(string $url, array $basliklar, int $zamanAsimi, ?string $govde): Yanit
+    {
         if (!function_exists('curl_init')) {
             throw new IstemciHatasi('Sunucuda PHP curl eklentisi yok.');
         }
@@ -157,7 +219,7 @@ class Istemci
                 throw new IstemciHatasi('Alan adı özel/ayrılmış bir ağ adresine çözülüyor; istek yapılmadı.');
             }
         }
-        $govde = '';
+        $yanit = '';
         $asti = false;
         $hdr = [];
         $ch = curl_init($url);
@@ -184,15 +246,21 @@ class Istemci
                 }
                 return strlen($line);
             },
-            CURLOPT_WRITEFUNCTION => static function ($c, string $parca) use (&$govde, &$asti): int {
-                if (strlen($govde) + strlen($parca) > self::AZAMI_BAYT) {
+            CURLOPT_WRITEFUNCTION => static function ($c, string $parca) use (&$yanit, &$asti): int {
+                if (strlen($yanit) + strlen($parca) > self::AZAMI_BAYT) {
                     $asti = true;
                     return 0; // aktarımı keser
                 }
-                $govde .= $parca;
+                $yanit .= $parca;
                 return strlen($parca);
             },
         ]);
+        if ($govde !== null) {
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $govde);
+            $h[] = 'Expect:'; // 100-continue beklemesi yok
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $h);
+        }
         if (defined('CURLOPT_PROTOCOLS_STR')) {
             curl_setopt($ch, CURLOPT_PROTOCOLS_STR, 'https');
         } else {
@@ -210,7 +278,7 @@ class Istemci
         if ($ok === false || $hataNo !== 0) {
             throw new IstemciHatasi($hataNo === CURLE_OPERATION_TIMEDOUT ? self::zamanAsimiMesaji($baglandi, $sure, $host) : 'Bağlantı hatası (curl ' . $hataNo . ', ' . $host . ').');
         }
-        return new Yanit($kod, $govde, $hdr, $url);
+        return new Yanit($kod, $yanit, $hdr, $url);
     }
 
     /** Zaman aşımı mesajı: bağlantı hiç kurulamadıysa bağlanma süresi, kurulduysa yanıt süresi aşılmıştır. */

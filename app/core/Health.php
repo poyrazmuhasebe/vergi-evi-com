@@ -39,6 +39,12 @@ final class Health
         if (!$local && !Request::isHttps()) {
             $add('error', 'Site HTTPS üzerinden açılmıyor. Oturum çerezleri ve GİB girişleri için SSL sertifikası zorunludur.');
         }
+        if (Config::get('trust_proxy', false) === true && !Request::fromTrustedProxy()) {
+            // Güvenlik denetimi O2: başlıklar bu istekte yok sayıldı (IP = REMOTE_ADDR). Ya site artık vekil arkasında değil ya da liste eksik.
+            $add('warning', 'trust_proxy açık ama bu isteğin geldiği adres (REMOTE_ADDR) güvenilir vekil listesinde değil: ziyaretçi IP başlıkları '
+                . 'yok sayılıyor ve tüm ziyaretçiler vekilin adresiyle görünebilir. Site Cloudflare arkasında değilse config.php içinde trust_proxy = false '
+                . 'yapın; başka bir vekil kullanıyorsanız adresini trusted_proxies listesine ekleyin.');
+        }
         if (Settings::get('site_indexing', '1') !== '1') {
             $add('warning', 'Arama motoru dizinleme kapalı (robots.txt tüm siteyi engelliyor). Site Ayarları → Genel bölümünden açabilirsiniz.');
         }
@@ -120,6 +126,9 @@ final class Health
         } catch (\Throwable $e) {
             Logger::error('Kurulum kontrolü: veritabanı sürümü okunamadı', ['hata' => $e->getMessage()]);
             $add('error', 'Veritabanı sürümü okunamadı (ayrıntı Hata günlüğünde).');
+        }
+        if (($z = \App\Core\Ziyaretci\Depo::uyari()) !== null) {
+            $add('error', $z);
         }
 
         return $out;

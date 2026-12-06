@@ -111,15 +111,30 @@ $waDb->query("DELETE FROM settings WHERE skey IN ('whatsapp_numara', 'whatsapp_m
 $waDb->query('UPDATE settings SET svalue = ? WHERE skey = ?', ['0', 'whatsapp_aktif']);
 $waGiz = (string) $waDb->value('SELECT content FROM pages WHERE slug = ?', ['gizlilik-politikasi']);
 $waYeni = (require ROOT_PATH . '/database/content/yasal-metinler.php')['gizlilik-politikasi'][1];
+// 0083 (ziyaretçi v2 düzeltmesi) "Sunucu kayıtları" bölümünü ve KVKK "Siteyi ziyaret" satırını da değiştirdi: önceki metin kurulurken
+// bu parçalar 0083'ün bildiği eski hâline geri çevrilir (parçalar migration dosyasındaki sabit diziden okunur)
+$wa83 = preg_match('/\$metinler = (\[.*?\n        \]);/s', (string) file_get_contents(ROOT_PATH . '/database/migrations/0083_ziyaretci_kvkk_metinleri.php'), $waM83)
+    ? (array) eval('return ' . $waM83[1] . ';') : [];
+$waGeri83 = static function (string $slug, string $ad, string $c) use ($wa83): string {
+    foreach ($wa83[$slug]['parcalar'] ?? [] as [$pAd, $eskiP, $yeniP]) {
+        if ($pAd === $ad) {
+            return str_replace($yeniP, $eskiP, $c);
+        }
+    }
+    return $c;
+};
 // Sonraki eklemeler (0074 "Ziyaret istatistiği" bölümü) 0032'nin bildiği önceki metinde yoktu: önceki varsayılandan çıkarılır
-$waOnceki = preg_replace(['#<h2>WhatsApp ile iletişim</h2>\n<p>.*?</p>\n#s', '#<h2>Ziyaret istatistiği \(çerezsiz\)</h2>\n<p>.*?</p>\n#s'], '', $waYeni, 1);
+$waOnceki = preg_replace(['#<h2>WhatsApp ile iletişim</h2>\n<p>.*?</p>\n#s', '#<h2>Ziyaret istatistiği \(çerezsiz\)</h2>\n(?:<p>.*?</p>\n)+(?=<h2>)#s'], '',
+    $waGeri83('gizlilik-politikasi', '"Sunucu kayıtları" bölümü', $waYeni), 1); // 0083: bölüm iki paragraf
+$waOncekiSunucu = $waGeri83('gizlilik-politikasi', '"Sunucu kayıtları" bölümü', $waYeni) !== $waYeni;
 $waDb->query('UPDATE pages SET content = ? WHERE slug = ?', [$waOnceki, 'gizlilik-politikasi']);
 $waMig['up']($waDb);
 $waVal = static fn (string $k) => $waDb->value('SELECT svalue FROM settings WHERE skey = ?', [$k]);
 $eq('migration 0032: ayarlar ve gizlilik metni', [
     $waVal('whatsapp_numara'), $waVal('whatsapp_mesaj'), $waVal('whatsapp_aktif'),
     $waDb->value('SELECT sgroup FROM settings WHERE skey = ?', ['whatsapp_numara']),
-    $waDb->value('SELECT content FROM pages WHERE slug = ?', ['gizlilik-politikasi']) === $waYeni,
+    // 0032 güncel varsayılanı yazar ($waYeni); önceki metindeki "Sunucu kayıtları" farkı (0083) bu karşılaştırmayı etkilemez
+    $waDb->value('SELECT content FROM pages WHERE slug = ?', ['gizlilik-politikasi']) === $waYeni && $waOncekiSunucu,
 ], ['', '', '0', 'iletisim', true]);
 $waDb->query('UPDATE pages SET content = ? WHERE slug = ?', ['<p>Panelden düzenlendi.</p>', 'gizlilik-politikasi']);
 $waMig['up']($waDb);
@@ -198,7 +213,7 @@ $waEski = [
 // Sonraki KVKK eklemeleri (0068 "Site araması" satırı) 0033'ün bildiği metinde yoktu: iki yönden de çıkarılır
 $waSonraki = static fn (string $c): string => str_replace('sitenin kendi çerezsiz ziyaret kayıtları, ', '', (string) preg_replace(
     ['#<tr><td>Site araması</td>.*?</tr>\n#s', '#<tr><td>Ziyaret istatistiği ve site güvenliği \(çerezsiz\)</td>.*?</tr>\n#s'], '', $c, 1)); // + 0074 satırları
-$waEski['kvkk-aydinlatma-metni'] = $waSonraki($waEski['kvkk-aydinlatma-metni']);
+$waEski['kvkk-aydinlatma-metni'] = $waSonraki($waGeri83('kvkk-aydinlatma-metni', '"Siteyi ziyaret" satırı', $waEski['kvkk-aydinlatma-metni']));
 $waSakla = [];
 foreach ($waEski as $waSlug => $waC) {
     $waSakla[$waSlug] = (string) $waDb->value('SELECT content FROM pages WHERE slug = ?', [$waSlug]);

@@ -96,7 +96,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
   </div>
 </section>
 <script type="application/json" id="gz-oranlar"><?= json_encode($rates, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
-<script type="application/json" id="gz-takvim"><?= json_encode(['bayramlar' => App\Core\Takvim::BAYRAMLAR, 'yil' => [App\Tools\Gecikmezammi\Calculator::KAYDIRMA_YIL_ALT, App\Tools\Gecikmezammi\Calculator::KAYDIRMA_YIL_UST]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/json" id="gz-takvim"><?= json_encode(['bayramlar' => App\Core\Takvim::bayramlar(), 'yil' => [App\Tools\Gecikmezammi\Calculator::KAYDIRMA_YIL_ALT, App\Tools\Gecikmezammi\Calculator::KAYDIRMA_YIL_UST]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script type="application/json" id="gz-turler"><?= json_encode($ayarlar ?? App\Tools\Gecikmezammi\Calculator::turAyarlari(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION) ?></script>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>

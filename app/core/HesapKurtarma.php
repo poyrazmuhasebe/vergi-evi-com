@@ -10,13 +10,12 @@ namespace App\Core;
  *  - İstek kullanıcı adı YA DA e-posta ile yapılır; bağlantı hesabın KAYITLI adresine gider (formda yazılan adrese değil).
  *  - Belirteç 32 bayt rastgele (64 onaltılık karakter); veritabanında yalnız SHA-256 özeti; 30 dk geçerli; tek kullanımlık;
  *    yeni istek aynı hesabın kullanılmamış eski belirteçlerini geçersiz kılar.
- *  - Hız sınırı (dosya tabanlı RateLimit, oturumdan bağımsız): IP başına 15 dk'da 5, yazılan kimlik başına 15 dk'da 3 istek
- *    (aşılınca "çok fazla istek" — hesabın varlığından bağımsız); hesap başına 15 dk'da 3 e-posta (aşılınca SESSİZCE
- *    gönderilmez, yanıt aynı kalır).
+ *  - Hız sınırı (dosya tabanlı RateLimit, oturumdan bağımsız): IP başına (IPv6'da /64 önek) 15 dk'da 5 istek (aşılınca "çok fazla
+ *    istek"); yazılan kimlik başına 15 dk'da 3 istek ve hesap başına 15 dk'da 3 e-posta — bu ikisi aşılınca e-posta SESSİZCE
+ *    gönderilmez, yanıt normal "gönderildi" yanıtıyla aynı kalır (güvenlik denetimi D2: kimlik sınırı yanıttan okunamasın).
  *  - Numaralandırma: e-postayla yapılan istekte ekranda her durumda YAZILAN adresin maskeli hali gösterilir (hesap olsun
- *    olmasın aynı yanıt). Kullanıcı adıyla yapılan istekte kayıtlı adresin maskeli hali yalnız hesap bulunduğunda
- *    gösterilebilir (kullanıcı isteği); bu, kullanıcı adının var olup olmadığını belli eder — kalan risk hız sınırı,
- *    sabit uzunluklu maske ve işlem kaydıyla azaltılır (docs/panel/kilavuz-2fa-roller.md).
+ *    olmasın aynı yanıt). Kullanıcı adıyla yapılan istekte maske gösterilmez, genel mesaj verilir (denetim D2: kayıtlı adresin
+ *    maskesi kullanıcı adının var olup olmadığını belli ediyordu).
  *  - Yenileme sonrası: o yöneticinin tüm oturumları kapatılır, 2FA DEĞİŞMEZ (girişte yine kod istenir), "parolanız
  *    değiştirildi" bildirimi gönderilir, işlem kaydına yazılır.
  *
@@ -96,9 +95,10 @@ final class HesapKurtarma
 
     /**
      * Parola yenileme isteği. Dönüş:
-     *  - durum 'limit': IP ya da yazılan kimlik için hız sınırı aşıldı (hesabın varlığından bağımsız).
-     *  - durum 'ok': yanıt her durumda aynı; 'maske' gösterilecek maskeli adres (e-postayla istekte yazılan adres; kullanıcı
-     *    adıyla istekte hesap bulunduysa kayıtlı adres; aksi halde null), 'yol' 'eposta' | 'kullanici'.
+     *  - durum 'limit': IP (IPv6 /64) için hız sınırı aşıldı (hesabın varlığından bağımsız).
+     *  - durum 'ok': yanıt her durumda aynı (yazılan kimlik ya da hesap sınırı aşıldıysa da; e-posta sessizce gönderilmez); 'maske'
+     *    gösterilecek maskeli adres (yalnız e-postayla istekte, yazılan adres; kullanıcı adıyla istekte her zaman null),
+     *    'yol' 'eposta' | 'kullanici'.
      *  'gonderilen' yalnız testler/işlem kaydı içindir; ekrana basılmaz.
      * @return array{durum: string, maske: ?string, yol: string, gonderilen: int}
      */
@@ -108,11 +108,20 @@ final class HesapKurtarma
         $epostaMi = str_contains($kimlik, '@') && Mailer::isValidAddress($kimlik);
         $yol = $epostaMi ? 'eposta' : 'kullanici';
         $norm = mb_strtolower($kimlik);
-        if (!RateLimit::hit('pwreset_ip|' . $ip, self::RL_IP, self::RL_WINDOW) || !RateLimit::hit('pwreset_id|' . $norm, self::RL_KIMLIK, self::RL_WINDOW)) {
-            Audit::log('parola_yenileme_sinir', 'Parola yenileme isteği hız sınırına takıldı', 0);
+        $maske = $epostaMi ? self::maskEmail($kimlik) : null;
+        if (!RateLimit::hit('pwreset_ip|' . RateLimit::istemci($ip), self::RL_IP, self::RL_WINDOW)) {
+            Audit::log('parola_yenileme_sinir', 'Parola yenileme isteği hız sınırına takıldı (IP)', 0);
             return ['durum' => 'limit', 'maske' => null, 'yol' => $yol, 'gonderilen' => 0];
         }
         $db = Database::instance();
+        if (!RateLimit::hit('pwreset_id|' . $norm, self::RL_KIMLIK, self::RL_WINDOW)) {
+            // Kimlik sınırı: yanıt normal yanıtla aynı (sınır, hesabın varlığı ve gerçek yöneticinin engellendiği okunamasın);
+            // e-posta gönderilmez. Benzer iş yükü: yanıt süresi farkı küçük kalsın.
+            [$t] = self::newToken();
+            Mailer::template('Parola yenileme', str_repeat('x', 400), ['link' => self::adminUrl('parola-yenile?t=' . $t)]);
+            Audit::log('parola_yenileme_sinir', 'Parola yenileme isteği kimlik başına sınıra takıldı; e-posta gönderilmedi (' . ($epostaMi ? 'e-postayla' : 'kullanıcı adıyla') . ' istendi)', 0);
+            return ['durum' => 'ok', 'maske' => $maske, 'yol' => $yol, 'gonderilen' => 0];
+        }
         if ($kimlik === '') {
             $rows = [];
         } elseif ($epostaMi) {
@@ -145,7 +154,6 @@ final class HesapKurtarma
             Mailer::template('Parola yenileme', str_repeat('x', 400), ['link' => self::adminUrl('parola-yenile?t=' . $t)]);
             Audit::log('parola_yenileme_istek', 'Eşleşen hesap yok (' . ($epostaMi ? 'e-postayla' : 'kullanıcı adıyla') . ' istendi); e-posta gönderilmedi', 0);
         }
-        $maske = $epostaMi ? self::maskEmail($kimlik) : (isset($rows[0]) ? self::maskEmail((string) $rows[0]['email']) : null);
         return ['durum' => 'ok', 'maske' => $maske, 'yol' => $yol, 'gonderilen' => $sent];
     }
 

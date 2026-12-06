@@ -27,6 +27,14 @@ $gv = Akv::form(['ticari' => '3.000.000', 'istisna_diger' => '2.000.000', 'kapsa
 $near('asgarikv geçici örnek', [$gv['hesaplanan'], $gv['asgariNet'], $gv['fark']], [250000, 300000, 50000]);
 $eq('asgarikv geçici özet', Akv::ozet($gv, 'gecici'), 'Asgari vergi devrede: hesaplanan geçici vergi asgari vergiden 50.000,00 TL düşük; tahakkuk 300.000,00 TL olur.');
 
+// 2027 (KVK md. 32/8, 7582 s.K.: üretim 12,5 puan). S5b elle: kâr 1.000.000, taşınmaz satış istisnası 800.000 (asgari matrahtan düşülmez),
+// üretim payı 40.000 → hesaplanan 200.000 × %25 − 5.000 = 45.000; asgari 100.000 − 5.000 = 95.000 → fark 50.000
+$p27 = Akv::params(2027);
+$a = Akv::form(['ticari' => '1.000.000', 'istisna_diger' => '800.000', 'uretim' => '40.000'], $p27);
+$near('asgarikv 2027 üretim, asgari devrede', [$a['sonuc']['vazgecilen'] ?? null, $a['sonuc']['hesaplanan'] ?? null, $a['sonuc']['asgariNet'] ?? null, $a['sonuc']['fark'] ?? null], [5000, 45000, 95000, 50000]);
+$eq('asgarikv 2027 finans + üretim → hata', Akv::form(['ticari' => '1.000.000', 'uretim' => '40.000', 'kurum' => 'finans'], $p27)['hata'], App\Tools\Kurumlarvergisi\Calculator::HATA_URETIM);
+$eq('asgarikv 2026 finans + üretim hesaplanır', Akv::form(['ticari' => '1.000.000', 'uretim' => '40.000', 'kurum' => 'finans'], $p26)['hata'], null);
+
 // Kenar: dönem zararı → vergi yok, asgari yok
 $z = Akv::form(['ticari' => '1.000.000', 'sonuc_turu' => 'zarar', 'kkeg' => '200.000'], $p26)['sonuc'];
 $near('asgarikv zarar', [$z['matrah'], $z['asgariNet'], $z['fark'], $z['donemZarari']], [0, 0, 0, 800000]);

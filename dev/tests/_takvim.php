@@ -80,3 +80,50 @@ $eq('takvim verisi: KDV Ocak 2027 (28 Şubat Pazar) ve Temmuz 2027', [$tkFind('k
 $eq('takvim verisi: yıllık beyanlar', [$tkFind('gelir', 'beyannamesi'), $tkFind('kurumlar', 'kurumlar'), $tkFind('gelir', '2. taksit')], [['2027-03-31'], ['2027-04-30'], ['2027-08-02']]);
 $eq('takvim verisi: Ba-Bs kaydı yok (565 Sıra No.lu VUK GT ile kaldırıldı)', $tkFind('babs', ''), []);
 $eq('takvim: sıradaki kayıt', TK::siradaki([['tarih' => '2027-01-01', 'baslik' => 'a'], ['tarih' => '2026-12-01', 'baslik' => 'b'], ['tarih' => '2027-02-01', 'baslik' => 'c']], '2026-12-02')['baslik'] ?? null, 'a');
+
+// --- Dinî bayramlar: tek kaynak (isgunu_dini_bayramlar ayarı + Takvim::BAYRAMLAR yedeği), 2024–2030 (OG v2 T0, migration 0079)
+// Diyanet Dinî Günler (vakithesaplama.diyanet.gov.tr icerik=185/186/187, kontrol 05.12.2026): arifeler 25.02/04.05.2028,
+// 13.02/23.04.2029, 03.02/12.04.2030.
+$tkJson = static fn (string $j): array => json_decode($j, true);
+$eq('bayram: Isgunu varsayılanı = Takvim::BAYRAMLAR', App\Tools\Isgunu\Calculator::bayramlar(App\Tools\Isgunu\Calculator::VARSAYILAN_BAYRAMLAR), TK::BAYRAMLAR);
+$tkMeta = require ROOT_PATH . '/app/tools/isgunu/meta.php';
+$eq('bayram: isgunu meta varsayılanı = Takvim::BAYRAMLAR', TK::bayramCoz($tkMeta['settings'][0][1]), TK::BAYRAMLAR);
+$eq('bayram: tanımlı yıllar 2024–2030', array_keys(TK::BAYRAMLAR), range(2024, 2030));
+$eq('bayram: ayar (migration 0079 sonrası) = Takvim::BAYRAMLAR', TK::bayramCoz(App\Core\Settings::get(TK::BAYRAM_AYARI)), TK::BAYRAMLAR);
+$eq('bayram: Takvim::bayramlar() = yedek (ayar aynı)', TK::bayramlar(), TK::BAYRAMLAR);
+$eq('bayram: her yıl ramazan < kurban ve aynı yıl', array_filter(TK::BAYRAMLAR, static fn (array $b, int $y): bool
+    => !($b['ramazan'] < $b['kurban'] && str_starts_with($b['ramazan'], "{$y}-") && str_starts_with($b['kurban'], "{$y}-")), ARRAY_FILTER_USE_BOTH), []);
+$tkT = static fn (int $y): array => TK::tatiller($y);
+$eq('bayram 2028 arifeler ve günler', [$tkT(2028)['2028-02-25'][1], isset($tkT(2028)['2028-02-28']), isset($tkT(2028)['2028-02-29']),
+    $tkT(2028)['2028-05-04'][1], isset($tkT(2028)['2028-05-08']), isset($tkT(2028)['2028-05-09'])], [true, true, false, true, true, false]);
+$eq('bayram 2029: Kurban arifesi 23 Nisan ile çakışır, tam gün', [$tkT(2029)['2029-04-23'][1], isset($tkT(2029)['2029-02-16']), isset($tkT(2029)['2029-04-27'])], [false, true, true]);
+$eq('bayram 2030 arifeler', [$tkT(2030)['2030-02-03'][1], $tkT(2030)['2030-04-12'][1], isset($tkT(2030)['2030-04-16'])], [true, true, true]);
+$eq('bayram: 2028 kaydırma (28 Şubat Pzt bayram 3. gün → 29 Şubat)', $tkD('2028-02-28'), '2028-02-29');
+$eq('bayram: 2024–2025 kaydırma (1 Nisan 2025 Ramazan 3. gün → 2 Nisan)', [$tkD('2025-04-01'), $tkD('2024-06-18')], ['2025-04-02', '2024-06-20']);
+$eq('bayram: bayramTanimli 2024/2030/2031', [TK::bayramTanimli(2024), TK::bayramTanimli(2030), TK::bayramTanimli(2031), TK::bayramTanimli(2023)], [true, true, false, false]);
+$eq('bayram: çözücü yanlış yıla yazılmış tarihi atlar', TK::bayramCoz('{"2031":{"ramazan":"2030-02-04","kurban":"2031-04-02"},"x":{"ramazan":"2031-01-01"}}'), [2031 => ['kurban' => '2031-04-02']]);
+
+// Ayar önceliği ve yedekle tamamlama: panelde düzeltilen değer kazanır, ayarda olmayan yıl yedekten gelir.
+$tkEski = App\Core\Settings::get(TK::BAYRAM_AYARI);
+App\Core\Settings::set(TK::BAYRAM_AYARI, '{"2026":{"ramazan":"2026-03-21"},"2031":{"ramazan":"2031-01-24","kurban":"2031-04-02"}}');
+$tkB = TK::bayramlar();
+$eq('bayram: ayar yedeğin önüne geçer, eksik anahtar yedekten', [$tkB[2026], $tkB[2031]['kurban'], array_keys($tkB)],
+    [['ramazan' => '2026-03-21', 'kurban' => '2026-05-27'], '2031-04-02', range(2024, 2031)]);
+$eq('bayram: iş günü araçları aynı tabloyu görür', [App\Tools\Etebligat\Calculator::bayramlar() === $tkB, App\Tools\Mazeretizni\Calculator::bayramlar() === $tkB], [true, true]);
+App\Core\Settings::set(TK::BAYRAM_AYARI, '{bozuk');
+$eq('bayram: bozuk ayar → yalnız yedek', TK::bayramlar(), TK::BAYRAMLAR);
+
+// Migration 0079: eksik yılları ekler, mevcut (panelde düzeltilmiş) değeri korur, idempotent, bozuk JSON'a dokunmaz.
+$tkMig = require ROOT_PATH . '/database/migrations/0079_dini_bayramlar_2024_2030.php';
+App\Core\Settings::set(TK::BAYRAM_AYARI, '{"2026":{"ramazan":"2026-03-21","kurban":"2026-05-27"},"2027":{"ramazan":"2027-03-09","kurban":"2027-05-16"}}');
+($tkMig['up'])(App\Core\Database::instance());
+$tkSonra = App\Core\Settings::get(TK::BAYRAM_AYARI);
+$eq('mig 0079: 2024–2030 tamam, düzeltilmiş 2026 korunur', [array_keys($tkJson($tkSonra)), $tkJson($tkSonra)['2026']['ramazan'], $tkJson($tkSonra)['2028']],
+    [range(2024, 2030), '2026-03-21', ['ramazan' => '2028-02-26', 'kurban' => '2028-05-05']]);
+($tkMig['up'])(App\Core\Database::instance());
+$eq('mig 0079: idempotent', App\Core\Settings::get(TK::BAYRAM_AYARI), $tkSonra);
+App\Core\Settings::set(TK::BAYRAM_AYARI, '{bozuk');
+($tkMig['up'])(App\Core\Database::instance());
+$eq('mig 0079: bozuk JSON\'a dokunmaz', App\Core\Settings::get(TK::BAYRAM_AYARI), '{bozuk');
+App\Core\Settings::set(TK::BAYRAM_AYARI, $tkEski);
+$eq('bayram: ayar geri yüklendi', TK::bayramlar(), TK::BAYRAMLAR);

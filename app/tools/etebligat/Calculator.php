@@ -56,7 +56,7 @@ final class Calculator
     /** @return array<int, array{ramazan?: string, kurban?: string}> */
     public static function bayramlar(): array
     {
-        return Isgunu::bayramlar(Tax::get('isgunu_dini_bayramlar', Isgunu::VARSAYILAN_BAYRAMLAR));
+        return \App\Core\Takvim::bayramlar();
     }
 
     /**

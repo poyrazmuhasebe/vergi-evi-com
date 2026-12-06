@@ -499,7 +499,7 @@ final class Installer
      * config.sample.php metnindeki değerleri değiştirerek config.php üretir (açıklama satırları korunur).
      * Sonuç eval ile geri okunup beklenen değerlerle karşılaştırılır; tutmazsa açıklamasız var_export biçimine düşülür.
      *
-     * @param array{env: string, base_url: string, allowed_hosts: list<string>, trust_proxy: bool, app_key: string,
+     * @param array{env: string, base_url: string, allowed_hosts: list<string>, trust_proxy: bool, trusted_proxies?: list<string>, app_key: string,
      *              install_key: string, admin_path: string, db: array{host: string, port: int, name: string, user: string, pass: string}} $v
      */
     public static function renderConfig(array $v): string
@@ -509,6 +509,8 @@ final class Installer
         $base = (array) (include $sampleFile);
         $expected = array_replace_recursive($base, $v);
         $expected['allowed_hosts'] = $v['allowed_hosts'];
+        $v['trusted_proxies'] = array_values(array_map('strval', (array) ($v['trusted_proxies'] ?? [])));
+        $expected['trusted_proxies'] = $v['trusted_proxies'];
 
         $lit = static fn (mixed $x): string => is_array($x)
             ? '[' . implode(', ', array_map(static fn ($s) => var_export((string) $s, true), $x)) . ']'
@@ -526,7 +528,7 @@ final class Installer
             $head = substr($text, 0, $dbPos);
             $dbPart = substr($text, $dbPos, $sessPos - $dbPos);
             $tail = substr($text, $sessPos);
-            foreach (['env', 'base_url', 'allowed_hosts', 'trust_proxy', 'app_key', 'install_key'] as $k) {
+            foreach (['env', 'base_url', 'allowed_hosts', 'trust_proxy', 'trusted_proxies', 'app_key', 'install_key'] as $k) {
                 $head = $set($head, $k, $v[$k]);
             }
             $dbPart = $set($dbPart, 'driver', 'mysql');

@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Geçici Vergi Hesaplama. JS kapalıyken form POST ile gönderilir (çekirdek gövdeyi sorguya aktarır) ve sonuç sunucuda
  * hesaplanır; JS açıkken aynı formül ve aynı hata metinleri (views/index.php) anında çalışır.
- * Alanlar: yil (2025–2026), ceyrek (1–4; `donem` adı çekirdeğe ayrılmıştır; tabloda olmayan değer hata verir, Calculator::secim), mukellef (gercek | kurum), kurum (genel | finans | yid),
+ * Alanlar: yil (2025–2027, Kurumlarvergisi\Calculator::SON_YIL ile aynı), ceyrek (1–4; `donem` adı çekirdeğe ayrılmıştır; tabloda olmayan değer hata verir, Calculator::secim), mukellef (gercek | kurum), kurum (genel | finans | yid),
  * her dönem için `<alan>_<dönem>` kümülatif tutarlar (Calculator::ALANLAR), halka_arz, asgari_muaf, zarar_asgari (varsayılan 1).
  */
 

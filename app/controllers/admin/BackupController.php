@@ -155,7 +155,7 @@ final class BackupController extends AdminController
         $raw = $req->input('parola', '');
         $password = is_string($raw) ? $raw : ''; // parola[] gibi dizi gönderimi: uyarısız red
         if ($password === '' || $hash === '' || !password_verify($password, $hash)) {
-            $db->insert('login_attempts', ['username' => mb_substr($username, 0, 100), 'ip' => $ip, 'success' => 0, 'created_at' => Database::now()]);
+            Auth::recordAttempt($username, $ip, false);
             Audit::log('yedek_parola_hatali', $action . ': ' . $name);
             $this->flash('error', 'Parola hatalı. Yedeği ' . ($action === 'sil' ? 'silmek' : 'indirmek') . ' için parolanızı yeniden girin.');
             $this->redirect($back);

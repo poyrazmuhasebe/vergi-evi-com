@@ -13,7 +13,7 @@ $pct = static fn (float $n): string => '%' . App\Core\Num::format($n);
 $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? ' aria-invalid="true" aria-describedby="kurumlarvergisi-hata"' : '';
 $paramNot = static fn (array $p): string => $p['yil'] . ' hesap dönemi: genel oran %' . App\Core\Num::format($p['genel']) . ', finansal kurumlar, tasarruf finansman ve YİD/KÖİ şirketleri %' . App\Core\Num::format($p['finans'])
     . ', asgari kurumlar vergisi %' . App\Core\Num::format($p['asgari']) . ', ihracat ' . App\Core\Num::format($p['ihracat']) . ' puan, üretim '
-    . App\Core\Num::format($p['uretim']) . ' puan, halka arz ' . App\Core\Num::format($p['halkaArz']) . ' puan indirim. Takvim yılı için beyan ve ödeme son günü: ' . $p['sonGun'] . '.';
+    . App\Core\Num::format($p['uretim']) . ' puan, halka arz ' . App\Core\Num::format($p['halkaArz']) . ' puan indirim. Takvim yılı için beyan ve ödeme son günü: ' . $p['sonGun'] . '.' . ($p['uretimNot'] ?? '');
 $acik = static fn (array $names): bool => (bool) array_filter($names, static fn (string $k): bool => ($in[$k] ?? '') !== '' || in_array($k, (array) $hataAlan, true));
 $kurum = $in['kurum'];
 ?>
@@ -63,13 +63,14 @@ $kurum = $in['kurum'];
     <details class="adv"<?= $acik(['ihracat', 'uretim']) || $in['halka_arz'] === '1' ? ' open' : '' ?>>
       <summary>İndirimli oranlar</summary>
       <div class="fld-row mt-3">
-        <label class="fld"><span>İhracat kazancı (5 puan)</span>
+        <label class="fld"><span>İhracat kazancı (<span data-o-ip><?= e(App\Core\Num::format($p['ihracat'])) ?></span> puan)</span>
           <span class="input-suffix"><input type="text" name="ihracat" inputmode="decimal" autocomplete="off" value="<?= e($in['ihracat']) ?>" placeholder="0,00"<?= $inv('ihracat') ?>><b>TL</b></span>
-          <small>Matrah içindeki münhasıran ihracat kazancı: matrah × (ihracat kazancı ÷ ticari bilanço kârı).</small></label>
-        <label class="fld"><span>Üretim kazancı (1 puan)</span>
+          <small>Matrah içindeki münhasıran ihracat kazancı: matrah × (ihracat kazancı ÷ ticari bilanço kârı). 2027'den itibaren kendi ürettiğiniz malların ihracat kazancı bu alana değil, üretim alanına yazılır.</small></label>
+        <label class="fld"><span>Üretim kazancı (<span data-o-up><?= e(App\Core\Num::format($p['uretim'])) ?></span> puan)</span>
           <span class="input-suffix"><input type="text" name="uretim" inputmode="decimal" autocomplete="off" value="<?= e($in['uretim']) ?>" placeholder="0,00"<?= $inv('uretim') ?>><b>TL</b></span>
-          <small>Sanayi sicil belgeli üretimden; ihracata isabet eden kısım hariç.</small></label>
+          <small>Matrah içindeki üretim payı: matrah × (üretim kazancı ÷ ticari bilanço kârı), en fazla üretim kazancı kadar. Sanayi sicil belgeli fiilî üretimden (2027'den itibaren zirai üretim de); 2026'ya kadar ihracata isabet eden kısım hariç, 2027'den itibaren dahil.</small></label>
       </div>
+      <p class="muted mt-3">2027 ve sonrası: üretim kazancına 12,5 puan indirim uygulanır (genel oranda %12,5; halka arz indirimiyle %10,5). %30 oranlı kurumlarda oran netleşmediği için üretim kazancı hesaplanmaz.</p>
       <label class="check"><input type="checkbox" name="halka_arz" value="1" <?= $in['halka_arz'] === '1' ? 'checked' : '' ?>> Payları ilk kez halka arz edildi (5 dönem, 2 puan indirim)</label>
     </details>
     <details class="adv"<?= $acik(['asgari_dus']) || $in['asgari_muaf'] === '1' || $in['zarar_asgari'] === '0' ? ' open' : '' ?>>

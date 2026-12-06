@@ -29,7 +29,7 @@ final class InstallController extends Controller
             $key = (string) Config::get('install_key', '');
             $username = $req->str('username');
             $password = (string) $req->input('password', '');
-            $rlKey = 'install:' . $req->ip();
+            $rlKey = 'install:' . RateLimit::istemci($req->ip());
             if (!RateLimit::allowed($rlKey, 5, 3600)) {
                 $error = 'Çok fazla hatalı deneme. Bir saat sonra tekrar deneyin.';
             } elseif ($key === '' || strlen($key) < 12 || str_contains($key, 'DEGISTIRIN') || !hash_equals($key, $req->str('install_key'))) {

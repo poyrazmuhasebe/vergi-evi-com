@@ -21,10 +21,15 @@ final class Auth
     private const PENDING_TRIES = 5;
     /** admin_sessions.last_seen_at en sık bu aralıkla güncellenir (sn). */
     private const TOUCH_EVERY = 60;
+    /** Yönetim oturumunun mutlak üst süresi (sn; admin_sessions.created_at'e göre, etkinlikten bağımsız; ASVS 3.3.2). */
+    public const ABSOLUTE_TTL = 43200;
+    public const ABSOLUTE_EXPIRED_MESSAGE = 'Oturum süresi doldu (en çok 12 saat). Güvenliğiniz için lütfen yeniden giriş yapın.';
 
     /** @var array<string, mixed>|null|false false = bu istekte henüz okunmadı */
     private static array|null|false $cache = false;
     private static bool $sessionChecked = false;
+    /** Bu istekte oturum, mutlak üst süre aşıldığı için mi düşürüldü? */
+    private static bool $absoluteExpired = false;
 
     public static function user(): ?array
     {
@@ -52,7 +57,12 @@ final class Auth
         if ($user && !self::$sessionChecked) {
             self::$sessionChecked = true;
             if (!self::sessionValid((int) $user['id'])) {
+                $expired = self::$absoluteExpired;
                 self::logout();
+                if ($expired) {
+                    // Giriş sayfasında "oturum süresi doldu" bildirimi (AuthController::loginForm login_error'u gösterir).
+                    Session::flash('login_error', self::ABSOLUTE_EXPIRED_MESSAGE);
+                }
                 return null;
             }
         }
@@ -79,13 +89,27 @@ final class Auth
         self::$cache = false;
     }
 
+    /**
+     * IP kilidinin anahtarı: IPv4 adresin kendisi, IPv6 /64 önek (RateLimit::istemci) — adres döndürerek kilit atlatılamasın.
+     * login_attempts.ip ham IP'yi (kayıt amaçlı) tutmaya devam eder; kilit sorgusu ip_anahtar sütununa bakar (migration 0078).
+     */
+    public static function ipKey(string $ip): string
+    {
+        return mb_substr(RateLimit::istemci($ip), 0, 45);
+    }
+
     public static function isLocked(string $username, string $ip): bool
     {
         // IP ve kullanıcı adı ayrı sayılır; başkası bilinen kullanıcı adını kolayca kilitleyemesin diye
         // kullanıcı adı eşiği daha yüksektir.
         $since = date('Y-m-d H:i:s', time() - self::WINDOW);
         $db = Database::instance();
-        $byIp = (int) $db->value('SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND success = 0 AND created_at > ?', [$ip, $since]);
+        try {
+            $byIp = (int) $db->value('SELECT COUNT(*) FROM login_attempts WHERE ip_anahtar = ? AND success = 0 AND created_at > ?', [self::ipKey($ip), $since]);
+        } catch (\PDOException) {
+            // Migration 0078 henüz uygulanmamış (kod önce yüklendi): ham IP ile eski davranış.
+            $byIp = (int) $db->value('SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND success = 0 AND created_at > ?', [$ip, $since]);
+        }
         $byUser = (int) $db->value('SELECT COUNT(*) FROM login_attempts WHERE username = ? AND success = 0 AND created_at > ?', [$username, $since]);
         return $byIp >= self::MAX_ATTEMPTS || $byUser >= self::MAX_ATTEMPTS * 4;
     }
@@ -104,12 +128,7 @@ final class Auth
         $hash = $row['password_hash'] ?? $dummy;
         $ok = password_verify($password, $hash) && $row !== null;
 
-        $db->insert('login_attempts', [
-            'username'   => mb_substr($username, 0, 100),
-            'ip'         => $ip,
-            'success'    => $ok ? 1 : 0,
-            'created_at' => Database::now(),
-        ]);
+        self::recordAttempt($username, $ip, $ok);
 
         if (!$ok) {
             return false;
@@ -128,6 +147,21 @@ final class Auth
         }
         self::completeLogin($row, $ip);
         return true;
+    }
+
+    /**
+     * login_attempts kaydı: ip ham adres (kayıt), ip_anahtar kilit anahtarı (IPv6 /64). Sütun yoksa (migration 0078 öncesi) yalnız ip.
+     * Giriş, 2FA, profil ve yedek indirme parola tekrarı hataları bu yoldan yazılır (IP kilidi ortak).
+     */
+    public static function recordAttempt(string $username, string $ip, bool $success): void
+    {
+        $db = Database::instance();
+        $row = ['username' => mb_substr($username, 0, 100), 'ip' => mb_substr($ip, 0, 45), 'success' => $success ? 1 : 0, 'created_at' => Database::now()];
+        try {
+            $db->insert('login_attempts', $row + ['ip_anahtar' => self::ipKey($ip)]);
+        } catch (\PDOException) {
+            $db->insert('login_attempts', $row);
+        }
     }
 
     /** Parola doğrulandı, ikinci adım bekleniyor mu? Süresi dolmuş bekleyen kayıt silinir. */
@@ -209,7 +243,7 @@ final class Auth
             $how = 'kurtarma kodu';
         }
         if (!$ok) {
-            $db->insert('login_attempts', ['username' => mb_substr((string) $row['username'], 0, 100), 'ip' => $ip, 'success' => 0, 'created_at' => Database::now()]);
+            self::recordAttempt((string) $row['username'], $ip, false);
             Audit::log('giris_2fa_hatali', 'Hatalı iki adımlı doğrulama kodu', (int) $row['id']);
             $p['tries'] = (int) $p['tries'] + 1;
             if ($p['tries'] >= self::PENDING_TRIES) {
@@ -244,6 +278,8 @@ final class Auth
             $db->update('admins', $son, 'id = :id', ['id' => $row['id']]); // migration 0039 öncesi
         }
         self::refresh();
+        // İç trafik işareti (ön yüz ziyaretleri raporlarda varsayılan hariç; App\Core\Ziyaretci\IcTrafik)
+        \App\Core\Ziyaretci\IcTrafik::koy((int) $row['id']);
         Audit::log('giris', 'Yönetici girişi' . ($how !== '' ? ' (' . $how . ')' : ''), (int) $row['id']);
     }
 
@@ -282,8 +318,14 @@ final class Auth
                 self::registerSession($adminId, Request::clientIp());
                 return true;
             }
-            $row = $db->fetch('SELECT id, admin_id, revoked_at, last_seen_at FROM admin_sessions WHERE token_hash = ?', [hash('sha256', $token)]);
+            $row = $db->fetch('SELECT id, admin_id, revoked_at, created_at, last_seen_at FROM admin_sessions WHERE token_hash = ?', [hash('sha256', $token)]);
             if (!$row || (int) $row['admin_id'] !== $adminId || $row['revoked_at'] !== null) {
+                return false;
+            }
+            if ((string) $row['created_at'] < self::absoluteCutoff()) {
+                // Mutlak üst süre (12 saat) doldu: sürekli kullanılan ya da çalınıp canlı tutulan oturum da kapanır.
+                $db->update('admin_sessions', ['revoked_at' => Database::now()], 'id = :id', ['id' => $row['id']]);
+                self::$absoluteExpired = true;
                 return false;
             }
             if ((string) $row['last_seen_at'] < self::sessionCutoff()) {
@@ -306,6 +348,12 @@ final class Auth
     public static function sessionCutoff(): string
     {
         return date('Y-m-d H:i:s', time() - (int) Config::get('session.idle_timeout', 1800) - self::TOUCH_EVERY);
+    }
+
+    /** Bu tarihten önce açılmış oturum kaydı mutlak üst süreyi (ABSOLUTE_TTL) aşmıştır. */
+    public static function absoluteCutoff(): string
+    {
+        return date('Y-m-d H:i:s', time() - self::ABSOLUTE_TTL);
     }
 
     /** Geçerli oturumun admin_sessions kimliği (yoksa 0). */
@@ -340,8 +388,10 @@ final class Auth
         Session::forget('admin_stoken');
         Session::forget('2fa_bekleyen');
         Session::forget('_csrf');
+        \App\Core\Ziyaretci\IcTrafik::sil();
         Session::regenerate();
         self::$cache = false;
+        self::$absoluteExpired = false;
     }
 
     public static function validatePassword(string $password): ?string
@@ -399,6 +449,9 @@ final class Auth
                 http_response_code(403);
                 Session::flash('msg', ['type' => 'error', 'text' => 'Bu sayfa için yetkiniz yok.']);
                 Response::redirect(admin_path());
+            }
+            if ($u) {
+                \App\Core\Ziyaretci\IcTrafik::yenile((int) $u['id']);
             }
         };
     }

@@ -36,8 +36,9 @@ $eq('gz kayma resmî tatil', [$gkK('2026-10-29')[0]->format('Y-m-d'), str_contai
 // Arife (yarım gün) süreyi uzatmaz; not uyarır
 $eq('gz kayma arife', [$gkK('2026-10-28')[0]->format('Y-m-d'), $gkK('2026-10-28')[1]], ['2026-10-28', 'Son gün Cumhuriyet Bayramı arifesi (yarım gün); yarım gün tatil süreyi uzatmaz, işlemleri öğleden önce tamamlayın.']);
 // Bayram tarihi tanımsız yıl: yalnız hafta sonu / sabit tatiller, notta belirtilir
-$eq('gz kayma bayramsız yıl', [$gkK('2029-06-02')[0]->format('Y-m-d'), str_ends_with((string) $gkK('2029-06-02')[1], '2029 yılı dinî bayram tarihleri sitede tanımlı olmadığından yalnız hafta sonu ve sabit tatiller dikkate alındı.'),
-    $gkK('2029-06-05')[1] !== null], ['2029-06-04', true, true]);
+// (2031: Takvim::BAYRAMLAR 2024–2030 tanımlı; 31.05.2031 Cumartesi)
+$eq('gz kayma bayramsız yıl', [$gkK('2031-05-31')[0]->format('Y-m-d'), str_ends_with((string) $gkK('2031-05-31')[1], '2031 yılı dinî bayram tarihleri sitede tanımlı olmadığından yalnız hafta sonu ve sabit tatiller dikkate alındı.'),
+    $gkK('2031-06-03')[1] !== null], ['2031-06-02', true, true]);
 // Kapsam dışı yıl (2000 öncesi / 2100 sonrası): tarih olduğu gibi
 $eq('gz kayma yıl sınırı', [$gkK('1999-01-02')[0]->format('Y-m-d'), $gkK('1999-01-02')[1]], ['1999-01-02', null]);
 // Tüm türlerde aynı kural (6183 md. 8); köy alacağında (tek sefer) tutar değişmez; mahkeme cezası yarım oranla kaydırılmış vadeden

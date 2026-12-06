@@ -22,7 +22,8 @@ foreach ((array) ($kaynaklar ?? []) as $k) {
     }
 }
 asort($kaynakAdi);
-$durumlar = ['guncel' => 'Güncel', 'guncelleme_var' => 'Güncelleme var', 'hata' => 'Hata', 'izleme' => 'Düzenleme bildirimi'];
+$durumlar = ['guncel' => 'Güncel', 'guncelleme_var' => 'Güncelleme var', 'hata' => 'Hata', 'karantina' => 'Karantina', 'eksik' => 'Eksik',
+    'okunamadi' => 'Okunamadı', 'izleme' => 'Düzenleme bildirimi'];
 $onaylar = ['yok' => 'Onay gerekmedi', 'bekliyor' => 'Onay bekliyor', 'onaylandi' => 'Onaylandı', 'reddedildi' => 'Reddedildi', 'geri_alindi' => 'Geri alındı',
     'incelenecek' => 'İncelenecek', 'incelendi' => 'İncelendi'];
 $altYol = 'otomatik-guncelleme/gecmis';

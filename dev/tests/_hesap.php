@@ -129,8 +129,8 @@ try {
     $r1 = HesapKurtarma::requestReset($ad('a'), '198.51.100.1');
     $m1 = $yeniPostalar();
     $t1 = $linkT($m1[0][2] ?? '', 'parola-yenile');
-    $eq('yenileme isteği (kullanıcı adı): kayıtlı adrese tek e-posta, maskeli adres', [$r1['durum'], $r1['yol'], $r1['maske'], $r1['gonderilen'], count($m1), $m1[0][0] ?? ''],
-        ['ok', 'kullanici', HesapKurtarma::maskEmail('hka' . $pid . '@example.com'), 1, 1, 'hka' . $pid . '@example.com']);
+    $eq('yenileme isteği (kullanıcı adı): kayıtlı adrese tek e-posta, maske yok (denetim D2: kullanıcı adı varlığı sızmasın)', [$r1['durum'], $r1['yol'], $r1['maske'], $r1['gonderilen'], count($m1), $m1[0][0] ?? ''],
+        ['ok', 'kullanici', null, 1, 1, 'hka' . $pid . '@example.com']);
     $satir = $db->fetch('SELECT * FROM admin_password_resets WHERE admin_id = ? ORDER BY id DESC LIMIT 1', [$ids['a']]);
     $eq('belirteç: 64 onaltılık (32 bayt), veritabanında yalnız SHA-256 özeti, 30 dk', [
         strlen($t1), $satir['token_hash'] === hash('sha256', $t1), $satir['token_hash'] !== $t1,
@@ -209,8 +209,11 @@ try {
     $eq('HTTP aynı yanıt (e-posta var/yok): metin aynı, ikisi de ≥ 0,7 sn', [$kV, $kY, $yV !== '' && $yV === $yY, str_contains($yV, 'MASKE'), $dV['sure'] >= 0.7, $dY['sure'] >= 0.7, count($yeniPostalar())],
         [200, 200, true, true, true, true, 1]);
     [, $oK] = $istek('POST', $admin . '/parola-unuttum', ['kimlik' => $ad('d')], 0, '', ['REMOTE_ADDR' => '198.51.100.62']);
+    [, $oKy] = $istek('POST', $admin . '/parola-unuttum', ['kimlik' => 'hk_yokhttp' . $pid], 0, '', ['REMOTE_ADDR' => '198.51.100.63']);
     $yeniPostalar();
-    $eq('HTTP kullanıcı adıyla: kayıtlı adresin maskesi gösterilir', str_contains($alert($oK), HesapKurtarma::maskEmail('hkd' . $pid . '@example.org')), true);
+    $eq('HTTP kullanıcı adıyla (D2): maske gösterilmez, genel mesaj; var olan ve olmayan kullanıcı adında metin aynı', [
+        str_contains($alert($oK), HesapKurtarma::maskEmail('hkd' . $pid . '@example.org')), str_contains($alert($oK), 'Bu kullanıcı adıyla kayıtlı'),
+        $alert($oK) !== '' && $alert($oK) === $alert($oKy)], [false, true, true]);
 
     // ---------- Hız sınırı ----------
     // Hesap başına (c): 3 e-posta, 4. istek sessizce gönderilmez (yanıt aynı); aynı kimlikle 4. istek "limit".
@@ -221,10 +224,26 @@ try {
     $r = HesapKurtarma::requestReset('hkc' . $pid . '@example.com', '198.51.100.73');
     $eq('hız sınırı: hesap başına 15 dk\'da 3 e-posta; aşınca yanıt aynı, gönderim yok', [$sonuclar, $r['durum'], $r['gonderilen'], $r['maske'], count($yeniPostalar())],
         [[1, 1, 1], 'ok', 0, HesapKurtarma::maskEmail('hkc' . $pid . '@example.com'), 3]);
-    $eq('hız sınırı: aynı kimlikle 4. istek reddedilir (hesap varlığından bağımsız)', [HesapKurtarma::requestReset($ad('c'), '198.51.100.74')['durum'],
-        HesapKurtarma::requestReset('hk_hic' . $pid, '198.51.100.75')['durum'], HesapKurtarma::requestReset('hk_hic' . $pid, '198.51.100.76')['durum'],
-        HesapKurtarma::requestReset('hk_hic' . $pid, '198.51.100.77')['durum'], HesapKurtarma::requestReset('hk_hic' . $pid, '198.51.100.78')['durum']],
-        ['limit', 'ok', 'ok', 'ok', 'limit']);
+    // D2: kimlik başına sınır aşılınca da yanıt normal yanıtla aynı ("ok", aynı anahtarlar, aynı maske kuralı); e-posta sessizce gönderilmez.
+    $rC4 = HesapKurtarma::requestReset($ad('c'), '198.51.100.74');
+    $rHic = [];
+    foreach (['198.51.100.75', '198.51.100.76', '198.51.100.77', '198.51.100.78'] as $ipx) {
+        $rHic[] = HesapKurtarma::requestReset('hk_hic' . $pid, $ipx);
+    }
+    $rE = [];
+    foreach (['198.51.100.79', '198.51.100.80', '198.51.100.81', '198.51.100.82'] as $ipx) {
+        $rE[] = HesapKurtarma::requestReset('hkc' . $pid . '@example.com', $ipx); // c: 1 (yukarıda) + 4 → 3. istekten sonrası kimlik sınırı
+    }
+    $eq('hız sınırı (D2): aynı kimlikle 4. istek de "ok" yanıtı (gönderim yok); var olan/olmayan kimlikte aynı', [
+        [$rC4['durum'], $rC4['maske'], $rC4['gonderilen'], array_keys($rC4) === array_keys($r1)],
+        array_map(static fn ($x) => [$x['durum'], $x['maske'], $x['gonderilen']], $rHic),
+        array_map(static fn ($x) => [$x['durum'], $x['maske']], $rE), count($yeniPostalar()),
+        (int) $db->value("SELECT COUNT(*) FROM audit_log WHERE action = 'parola_yenileme_sinir' AND detail LIKE ?", ['%kimlik başına%']) >= 4,
+    ], [
+        ['ok', null, 0, true],
+        array_fill(0, 4, ['ok', null, 0]),
+        array_fill(0, 4, ['ok', HesapKurtarma::maskEmail('hkc' . $pid . '@example.com')]), 0, true,
+    ]);
     $ipSonuc = [];
     for ($i = 0; $i < 6; $i++) {
         $ipSonuc[] = HesapKurtarma::requestReset('hk_ipdeneme' . $i . '_' . $pid, '198.51.100.90')['durum'];

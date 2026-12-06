@@ -11,7 +11,7 @@ use App\Core\Formul\Plan;
  *
  * - Pazar her zaman tatil; Cumartesi seçeneğe göre iş günü veya tatil.
  * - Sabit tarihli resmî tatiller (2429 sayılı Kanun) her yıl için kodda üretilir; 28 Ekim yarım gündür.
- * - Dinî bayramlar parametre listesinden gelir (yıl → Ramazan ve Kurban Bayramı 1. günü). Arife yarım gün,
+ * - Dinî bayramlar App\Core\Takvim::bayramlar()'dan gelir (isgunu_dini_bayramlar ayarı + kod yedeği; yıl → Ramazan ve Kurban 1. günü). Arife yarım gün,
  *   Ramazan Bayramı 3 gün, Kurban Bayramı 4 gün tatildir.
  * - Arife ve 28 Ekim seçeneğe göre 0,5 iş günü (yarım) ya da tam iş günü sayılır.
  * - Tatil hafta sonuna denk gelirse ayrıca düşülmez.
@@ -20,7 +20,8 @@ use App\Core\Formul\Plan;
 final class Calculator
 {
     public const AZAMI_GUN = 7400; // ~20 yıl
-    public const VARSAYILAN_BAYRAMLAR = '{"2026":{"ramazan":"2026-03-20","kurban":"2026-05-27"},"2027":{"ramazan":"2027-03-09","kurban":"2027-05-16"}}';
+    /** Yedek/varsayılan: App\Core\Takvim::BAYRAMLAR ile aynı veri (JSON). Araçlar bayramları Takvim::bayramlar()'dan okur. */
+    public const VARSAYILAN_BAYRAMLAR = '{"2024":{"ramazan":"2024-04-10","kurban":"2024-06-16"},"2025":{"ramazan":"2025-03-30","kurban":"2025-06-06"},"2026":{"ramazan":"2026-03-20","kurban":"2026-05-27"},"2027":{"ramazan":"2027-03-09","kurban":"2027-05-16"},"2028":{"ramazan":"2028-02-26","kurban":"2028-05-05"},"2029":{"ramazan":"2029-02-14","kurban":"2029-04-24"},"2030":{"ramazan":"2030-02-04","kurban":"2030-04-13"}}';
     public const HATA_TARIH = 'Başlangıç ve bitiş tarihlerini geçerli biçimde seçin.';
     private const GUNLER = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 
@@ -30,23 +31,7 @@ final class Calculator
      */
     public static function bayramlar(string $json): array
     {
-        $raw = json_decode($json, true);
-        if (!is_array($raw)) {
-            return [];
-        }
-        $out = [];
-        foreach ($raw as $yil => $v) {
-            if (!is_array($v) || !preg_match('/^\d{4}$/', (string) $yil)) {
-                continue;
-            }
-            foreach (['ramazan', 'kurban'] as $k) {
-                $s = $v[$k] ?? null;
-                if (is_string($s) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $s, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
-                    $out[(int) $yil][$k] = $s;
-                }
-            }
-        }
-        return $out;
+        return \App\Core\Takvim::bayramCoz($json);
     }
 
     /**

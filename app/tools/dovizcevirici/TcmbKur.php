@@ -88,6 +88,16 @@ final class TcmbKur
     public const ILAN_ARALIGI_TTL = 300;
     public const YOK_TTL = 2592000;
     public const DIS_SINIR = 120;
+    /**
+     * Site geneli dış istek kotasından yalnız güncel kur (istenen tarih bugün/dün) için ayrılan pay (dakikada; DIS_SINIR'ın %25'i).
+     * Geçmiş günler aynı sayaçta en çok DIS_SINIR − BUGUN_PAYI'na kadar ilerler; kalan pay geçmiş tarih yağmurunda da bugünün kuruna kalır.
+     */
+    public const BUGUN_PAYI = 30;
+    /**
+     * Aynı anda TCMB'ye çıkan işçi (php-fpm) sayısı üst sınırı (flock yuvaları storage/cache/tcmbkur_yuva_N.lock). Yuvalar doluysa
+     * beklenmez, "yoğun" yanıtı döner: her dış istek bir işçiyi en çok TOPLAM_SURE tutar, havuz (pm.max_children) tükenmesin.
+     */
+    public const ESZAMANLI_DIS = 2;
     /** Önbellekte olmayan geçmiş günler için IP başına dakikada ağa çıkan sorgu (gun() çağrısı). */
     public const IP_DIS_SINIR = 10;
     /** Kur türü → [XML alanı, etiket]. */
@@ -162,7 +172,8 @@ final class TcmbKur
      * İstenen tarihin kurları.
      * @param 'ilan'|'gecerli' $esas
      * durum: ok | eski (TCMB'ye ulaşılamadı, güncel tarihte önbellekteki son kur) | yok | hata (ağ/süre) | sinir (IP başına geçmiş gün
-     * sınırı; JSON 429) | yogun (site geneli dış istek sınırı ya da aynı tarihin kilidi süre içinde açılmadı; JSON 503 + Retry-After).
+     * sınırı; JSON 429) | yogun (site geneli dış istek sınırı — geçmiş günde BUGUN_PAYI ayrılmış —, eşzamanlı dış istek yuvaları dolu ya da aynı tarihin
+     * kilidi süre içinde açılmadı; JSON 503 + Retry-After).
      * @return array{durum: 'ok'|'eski'|'yok'|'hata'|'sinir'|'yogun', istenen: string, esas: string, tarih: ?string, bulten: string, trl: bool,
      *   kurlar: array<string, array{birim:int, isim:string, doviz_alis:?float, doviz_satis:?float, efektif_alis:?float, efektif_satis:?float}>,
      *   notlar: string[], mesaj: ?string}
@@ -211,6 +222,7 @@ final class TcmbKur
             return is_int($hata) && $hata > self::simdi() ? 'hata' : null;
         };
         $kilit = null;
+        $yuva = null;
         $ipBakildi = false;
         $enUzunTur = 0.0;
         try {
@@ -272,8 +284,17 @@ final class TcmbKur
                     $sorun = 'zaman'; // TCMB'de bir tur ~3,1 sn: başlasa da tamamlanamaz
                     break;
                 }
+                if ($yuva === null) {
+                    $yuva = self::yuvaAl();
+                    if ($yuva === null) {
+                        $sorun = 'yogun'; // ESZAMANLI_DIS işçi zaten TCMB'yi bekliyor
+                        break;
+                    }
+                }
+                // Geçmiş günler kotanın yalnız DIS_SINIR − BUGUN_PAYI kadarını kullanabilir (aynı sayaç); güncel kur tamamını.
+                $disSinir = $iso < $dun ? self::DIS_SINIR - self::BUGUN_PAYI : self::DIS_SINIR;
                 foreach ($istenecek as $d) {
-                    if (!RateLimit::hit('tcmb-kur-dis-istek', self::DIS_SINIR, 60)) {
+                    if (!RateLimit::hit('tcmb-kur-dis-istek', $disSinir, 60)) {
                         $sorun = 'yogun';
                         break 2;
                     }
@@ -316,9 +337,11 @@ final class TcmbKur
                 }
             }
         } finally {
-            if (is_resource($kilit)) {
-                flock($kilit, LOCK_UN);
-                fclose($kilit);
+            foreach ([$kilit, $yuva] as $fh) {
+                if (is_resource($fh)) {
+                    flock($fh, LOCK_UN);
+                    fclose($fh);
+                }
             }
         }
         if ($sorun === 'sinir') {
@@ -404,6 +427,38 @@ final class TcmbKur
             usleep(self::$saat !== null ? 1000 : 100000);
         }
         return $fh;
+    }
+
+    /** Eşzamanlı dış istek yuvasının kilit dosyası (0 … ESZAMANLI_DIS − 1). */
+    public static function yuvaDosyasi(int $n): string
+    {
+        $dir = STORAGE_PATH . (Config::isTest() ? Config::testCacheDir() : '/cache');
+        return $dir . '/tcmbkur_yuva_' . $n . '.lock';
+    }
+
+    /**
+     * Boş bir eşzamanlı dış istek yuvası alır (beklemeden, LOCK_NB). Hepsi doluysa null ("yoğun"). Kilit dosyası açılamazsa
+     * hizmet kesilmez (true: yuvasız devam; kilitAl ile aynı kural). Yuva işlem bitince (finally) bırakılır.
+     */
+    private static function yuvaAl(): mixed
+    {
+        $dir = dirname(self::yuvaDosyasi(0));
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        $acilan = false;
+        for ($n = 0; $n < self::ESZAMANLI_DIS; $n++) {
+            $fh = @fopen(self::yuvaDosyasi($n), 'c');
+            if ($fh === false) {
+                continue;
+            }
+            $acilan = true;
+            if (flock($fh, LOCK_EX | LOCK_NB)) {
+                return $fh;
+            }
+            fclose($fh);
+        }
+        return $acilan ? null : true;
     }
 
     /**

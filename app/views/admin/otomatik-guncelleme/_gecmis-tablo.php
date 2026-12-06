@@ -42,6 +42,9 @@ $deger = static function ($v): string {
         <?php elseif ($onay === 'reddedildi'): ?><span class="badge">Reddedildi</span>
         <?php elseif ($uyg): ?><span class="badge badge-ok">Güncellendi<?= $onay === 'onaylandi' ? ' (onaylı)' : '' ?></span>
         <?php elseif ($dur === 'hata'): ?><span class="badge badge-err">Hata</span>
+        <?php elseif ($dur === 'karantina'): ?><span class="badge badge-err">Karantina (uygulanmadı)</span><?php if (!empty($g['karantina']['alarm'])): ?> <span class="badge badge-err og-alarm">ALARM: elle denetleyin</span><?php endif; ?>
+        <?php elseif ($dur === 'okunamadi'): ?><span class="badge badge-err">Okunamadı</span>
+        <?php elseif ($dur === 'eksik'): ?><span class="badge badge-warn">Eksik</span>
         <?php elseif ($dur === 'guncelleme_var'): ?><span class="badge badge-info">Güncelleme var</span>
         <?php else: ?><span class="badge badge-ok">Güncel</span><?php endif; ?>
         <?php if (!empty($g['mesaj'])): ?><br><small class="muted og-mesaj"><?= e(mb_strimwidth((string) $g['mesaj'], 0, 160, '…')) ?></small><?php endif; ?></td>

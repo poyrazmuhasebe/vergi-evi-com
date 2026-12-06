@@ -34,7 +34,7 @@ final class HataBildirController extends Controller
             $hata = 'Lütfen hatayı en az birkaç sözcükle açıklayın (en az 10 karakter).';
         } elseif ($old['eposta'] !== '' && !filter_var($old['eposta'], FILTER_VALIDATE_EMAIL)) {
             $hata = 'E-posta adresi geçerli değil. İsterseniz boş bırakabilirsiniz.';
-        } elseif (!RateLimit::hit('hata-bildir:' . $req->ip(), 5, 3600)) {
+        } elseif (!RateLimit::hit('hata-bildir:' . RateLimit::istemci($req->ip()), 5, 3600)) {
             $hata = 'Kısa sürede çok fazla bildirim gönderildi. Lütfen bir süre sonra tekrar deneyin.';
         }
         if ($hata !== null) {

@@ -14,6 +14,9 @@ final class RateLimit
      */
     public static function hit(string $key, int $max, int $window, bool $record = true): bool
     {
+        if (Cache::golgede()) {
+            return true; // otomatik güncelleme gölge denetimi: sayaç dosyası yazılmaz (yan etki yok)
+        }
         $file = self::file($key);
         $fh = @fopen($file, 'c+');
         if ($fh === false) {
@@ -72,7 +75,7 @@ final class RateLimit
     /** Eski sayaç dosyalarını temizler (ara sıra çağrılır). */
     public static function gc(int $olderThan = 86400): void
     {
-        if (random_int(1, 50) !== 1) {
+        if (Cache::golgede() || random_int(1, 50) !== 1) {
             return;
         }
         foreach (glob(STORAGE_PATH . '/cache/rl_*.json') ?: [] as $f) {

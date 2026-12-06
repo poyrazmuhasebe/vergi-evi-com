@@ -5,8 +5,6 @@
     <div class="alert alert-success" role="status">
       <?php if ($sonuc['yol'] === 'eposta'): ?>
         Bu adres kayıtlı bir yönetici hesabına aitse, parola yenileme bağlantısı <strong class="hesap-maske"><?= e($sonuc['maske']) ?></strong> adresine gönderildi.
-      <?php elseif ($sonuc['maske'] !== null): ?>
-        Parola yenileme bağlantısı hesabınızın kayıtlı e-posta adresine gönderildi: <strong class="hesap-maske"><?= e($sonuc['maske']) ?></strong>
       <?php else: ?>
         Bu kullanıcı adıyla kayıtlı ve e-posta adresi tanımlı bir hesap varsa, parola yenileme bağlantısı kayıtlı adrese gönderildi.
       <?php endif; ?>

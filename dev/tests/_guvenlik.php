@@ -373,6 +373,25 @@ require ' . var_export($root . '/app/bootstrap.php', true) . '; App\Core\Session
     $eq('normal yol: büyük harfle yönetici eklenemez', [$k, (int) $db->value('SELECT COUNT(*) FROM admins WHERE username = ?', ['tg_buyuk' . $pid])], [302, 0]);
     $eq('Yetki::altYol normalleştirme', [Yetki::altYol('/YONETIM/Seo/'), Yetki::altYol($admin . '//a//b/'), Yetki::altYol($admin . '/./seo'), Yetki::altYol($admin . '/seo/../ayarlar'), Yetki::altYol($admin . 'x/seo'), Yetki::altYol('/')],
         ['seo', 'a/b', 'seo', null, null, null]);
+    // --- Denetim D3: yönetim oturumunun mutlak üst süresi (12 saat, admin_sessions.created_at; etkinlikten bağımsız) ---
+    [, , , $sidM] = $istek('GET', $admin . '/giris');
+    [$k, , $du, $sidM] = $istek('POST', $admin . '/giris', ['username' => 'tg_seo' . $pid, 'password' => $parola], 0, $sidM);
+    $mId = (int) $db->value('SELECT id FROM admin_sessions WHERE admin_id = ? AND revoked_at IS NULL ORDER BY id DESC LIMIT 1', [$ids['seo']]);
+    $db->query('UPDATE admin_sessions SET created_at = ?, last_seen_at = ? WHERE id = ?', [date('Y-m-d H:i:s', time() - 11 * 3600), Database::now(), $mId]);
+    [$k11, , , $sidM] = $istek('GET', $admin . '/seo', [], 0, $sidM);
+    $db->query('UPDATE admin_sessions SET created_at = ?, last_seen_at = ? WHERE id = ?', [date('Y-m-d H:i:s', time() - 12 * 3600 - 5), Database::now(), $mId]);
+    [$k13, , $du13, $sidM] = $istek('GET', $admin . '/seo', [], 0, $sidM);
+    [$kG, $oG] = $istek('GET', $admin . '/giris', [], 0, $sidM);
+    [$kS] = $istek('GET', $admin . '/seo', [], 0, $sidM);
+    $eq('D3: 11 saatlik etkin oturum açık; 12 saati aşınca kapanır (kayıt kapatılır), girişte "oturum süresi doldu", yeniden açılmaz', [
+        $du['giris'], $mId > 0, $k11, $k13, $du13['giris'], $db->value('SELECT revoked_at FROM admin_sessions WHERE id = ?', [$mId]) !== null,
+        $kG, str_contains($oG, 'Oturum süresi doldu'), $kS, Auth::ABSOLUTE_TTL,
+    ], [true, true, 200, 302, false, true, 200, true, 302, 43200]);
+    $eq('D3: profil/yönetici listelerinde süresi dolmuş oturum sayılmaz', [
+        str_contains((string) file_get_contents($root . '/app/controllers/admin/ProfileController.php'), 'Auth::absoluteCutoff()'),
+        str_contains((string) file_get_contents($root . '/app/controllers/admin/AdminsController.php'), 'Auth::absoluteCutoff()'),
+    ], [true, true]);
+
     // Savunma derinliği: ara katman atlansa bile controller izin denetler (doğrudan çağrı, seo rolü)
     $kontrol = [];
     foreach (['Categories' => 'icerik', 'Pages' => 'icerik', 'PageCategories' => 'icerik', 'Tools' => 'icerik', 'Menu' => 'icerik', 'Media' => 'gorsel', 'Takvim' => 'icerik', 'Kurumlar' => 'icerik',

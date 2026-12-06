@@ -29,7 +29,16 @@ final class Backup
     public const NAME_RE = '/^yedek-(sql|dosya|tam)-(\d{4}-\d{2}-\d{2}-\d{4})-([a-f0-9]{12})\.(zip|sql\.gz|sql)\z/';
 
     /** Dosya yedeğinde hiçbir zaman alınmayan yollar (proje köküne göre, / ayraçlı). */
-    private const EXCLUDE_DIRS = ['storage/backups', 'storage/cache', 'storage/sessions', '.git', 'node_modules', 'dist'];
+    private const EXCLUDE_DIRS = ['storage/backups', 'storage/cache', 'storage/sessions', 'storage/ziyaretci', '.git', 'node_modules', 'dist'];
+
+    /**
+     * Verisi yedeğe GİRMEYEN tablolar (yalnız şeması alınır): ziyaretçi ayrıntısı ve sınır aşımı sayacı tam IP/UA içerir; KVKK metnindeki
+     * saklama süresi (tam IP 7 gün, ayrıntı 30 gün) yedekler yüzünden aşılmasın (ziyaretçi v2, kullanıcı kararı 3). Ziyaret özetleri
+     * (ziyaretler: 30 gün günlük kimlik özeti, saniyelik zaman; 400 gün) da girmez (denetim M3.3; sunucu yedeği yedek-al.sh de
+     * --ignore-table-data ile aynı üç tabloyu dışarıda bırakır). Kimliği doğrudan belirlemeyen toplamlar (ziyaretci_gunluk/saatlik) yedeğe
+     * girer. Kuyruk ve günlük tuz dosyaları (storage/ziyaretci) dosya yedeğine girmez (tuz "gün bitince imha" edilir).
+     */
+    public const DATA_EXCLUDED_TABLES = ['ziyaretci_kayitlari', 'ziyaretci_asim', 'ziyaretler', 'ziyaretci_aktarilan'];
 
     /** Yapılandırma (veritabanı parolası, app_key): yalnız "yapılandırmayı dahil et" seçilirse alınır. */
     private const CONFIG_RE = '#^app/config/(config\.php|config\.php\..*|.*\.bak\.php|.*\.tmp)$#';
@@ -635,6 +644,11 @@ final class Backup
             $q = self::ident($t);
             $create = $pdo->query('SHOW CREATE TABLE ' . $q)->fetch(\PDO::FETCH_NUM);
             $write("--\n-- Tablo: {$t}\n--\nDROP TABLE IF EXISTS {$q};\n" . $create[1] . ";\n\n");
+            if (in_array($t, self::DATA_EXCLUDED_TABLES, true)) {
+                $write("-- Veri yedeğe alınmadı (kişisel veri; KVKK saklama süresi): {$t}\n\n");
+                $tableRows[$t] = 0;
+                continue;
+            }
 
             $cols = $pdo->query('SHOW COLUMNS FROM ' . $q)->fetchAll();
             $names = [];
@@ -750,10 +764,15 @@ final class Backup
             . "\nhost=" . $esc((string) ($cfg['host'] ?? 'localhost')) . "\nport=" . (int) ($cfg['port'] ?? 3306) . "\n");
         umask($old);
         @chmod($cnf, 0600);
+        $dbAdi = (string) ($cfg['name'] ?? '');
+        $haric = array_values(array_filter(self::DATA_EXCLUDED_TABLES, static fn (string $t): bool => (bool) Database::instance()->value(
+            "SELECT 1 FROM information_schema.TABLES WHERE table_schema = DATABASE() AND table_name = ? AND table_type = 'BASE TABLE'", [$t])));
+        $sema = $target . '.sema';
         try {
-            $cmd = escapeshellarg($bin) . ' --defaults-extra-file=' . escapeshellarg($cnf)
-                . ' --single-transaction --quick --hex-blob --no-tablespaces --skip-lock-tables --default-character-set=utf8mb4 --add-drop-table'
-                . ' --result-file=' . escapeshellarg($target) . ' ' . escapeshellarg((string) ($cfg['name'] ?? '')) . ' 2>&1';
+            $ortak = escapeshellarg($bin) . ' --defaults-extra-file=' . escapeshellarg($cnf)
+                . ' --single-transaction --quick --hex-blob --no-tablespaces --skip-lock-tables --default-character-set=utf8mb4 --add-drop-table';
+            $cmd = $ortak . implode('', array_map(static fn (string $t): string => ' --ignore-table=' . escapeshellarg($dbAdi . '.' . $t), $haric))
+                . ' --result-file=' . escapeshellarg($target) . ' ' . escapeshellarg($dbAdi) . ' 2>&1';
             $out = [];
             $code = 1;
             exec($cmd, $out, $code);
@@ -761,12 +780,26 @@ final class Backup
                 // Çıktıda parola olmaz (dosyadan okunur); yine de ilk satırı kısaltarak kaydet.
                 throw new \RuntimeException('mysqldump çıkış kodu ' . $code . ': ' . mb_substr((string) ($out[0] ?? ''), 0, 200));
             }
+            if ($haric) {
+                // Kişisel veri tabloları: yalnız şema (veri KVKK saklama süresi gereği yedeğe girmez)
+                $cmd = $ortak . ' --no-data --result-file=' . escapeshellarg($sema) . ' ' . escapeshellarg($dbAdi)
+                    . implode('', array_map(static fn (string $t): string => ' ' . escapeshellarg($t), $haric)) . ' 2>&1';
+                $out = [];
+                exec($cmd, $out, $code);
+                if ($code !== 0 || !is_file($sema)) {
+                    throw new \RuntimeException('mysqldump (şema) çıkış kodu ' . $code . ': ' . mb_substr((string) ($out[0] ?? ''), 0, 200));
+                }
+                file_put_contents($target, "\n-- Veri yedeğe alınmadı (kişisel veri; KVKK saklama süresi): " . implode(', ', $haric) . "\n"
+                    . (string) file_get_contents($sema), FILE_APPEND);
+            }
         } finally {
             @unlink($cnf);
+            @unlink($sema);
         }
         $tableRows = [];
         foreach (Database::instance()->fetchAll("SELECT table_name AS t FROM information_schema.TABLES WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE' ORDER BY table_name") as $r) {
-            $tableRows[(string) $r['t']] = (int) Database::instance()->value('SELECT COUNT(*) FROM ' . self::ident((string) $r['t']));
+            $tableRows[(string) $r['t']] = in_array((string) $r['t'], self::DATA_EXCLUDED_TABLES, true) ? 0
+                : (int) Database::instance()->value('SELECT COUNT(*) FROM ' . self::ident((string) $r['t']));
         }
         return ['tables' => count($tableRows), 'rows' => array_sum($tableRows), 'method' => 'mysqldump', 'table_rows' => $tableRows];
     }
@@ -788,13 +821,14 @@ final class Backup
             $t .= '- veritabani.sql : ' . $db['tables'] . ' tablo, ' . $db['rows'] . ' satır'
                 . (isset($db['views']) ? ', ' . $db['views'] . ' görünüm, ' . $db['triggers'] . ' tetikleyici' : '')
                 . ' (yöntem: ' . $db['method'] . "; saklı yordam/olay alınmaz)\n";
+            $t .= '  Yalnız şema    : ' . implode(', ', self::DATA_EXCLUDED_TABLES) . " (ziyaretçi ayrıntısı, ziyaret özetleri; KVKK saklama süresi)\n";
             foreach ($db['table_rows'] as $name => $n) {
                 $t .= sprintf("    %-32s %d satır\n", $name, $n);
             }
         }
         if (isset($meta['files'])) {
             $t .= '- dosyalar/      : ' . $meta['files'] . ' dosya, ' . self::human((int) $meta['files_bytes']) . " (proje kökü)\n";
-            $t .= '  Hariç          : storage/backups, storage/cache, storage/sessions, .git, node_modules, dist'
+            $t .= '  Hariç          : storage/backups, storage/cache, storage/sessions, storage/ziyaretci, .git, node_modules, dist'
                 . (empty($meta['logs_included']) ? ', storage/logs' : '') . "\n";
             $t .= '  Yapılandırma   : ' . (!empty($meta['config_included'])
                 ? "app/config/config.php DAHİL — veritabanı parolası ve app_key içerir; bu dosyayı güvenli saklayın!\n"

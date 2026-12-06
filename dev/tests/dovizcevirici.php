@@ -276,6 +276,48 @@ try {
     $eq('tcmb r4: kilit açılınca bekleyen işçi önbellekten okur (tek dış istek)', [$r['durum'], $r['tarih'], $dcIstekler], ['ok', '2026-11-17', []]);
     fclose($dcKilit);
     Tk::saatAyarla(null);
+
+    // Denetim D5: aynı anda en çok ESZAMANLI_DIS (2) işçi TCMB'ye çıkar (flock yuvaları); doluysa beklemeden "yogun"
+    $dcTemizle();
+    $dcIstekler = [];
+    Tk::istemciAyarla(static function (string $url) use ($dcFx, &$dcIstekler): array {
+        $dcIstekler[] = substr($url, -12);
+        $f = $dcFx . basename($url);
+        return is_file($f) ? [200, (string) file_get_contents($f)] : [404, ''];
+    });
+    $dcYuvalar = [];
+    for ($i = 0; $i < Tk::ESZAMANLI_DIS; $i++) {
+        $dcYuvalar[$i] = fopen(Tk::yuvaDosyasi($i), 'c');
+        flock($dcYuvalar[$i], LOCK_EX);
+    }
+    $dcT0 = microtime(true);
+    $r = Tk::gun('2026-11-16');
+    $rB = Tk::gun('2026-12-02');
+    $eq('D5: iki yuva doluyken (geçmiş ve bugün) beklemeden "yogun", dış istek yok', [$r['durum'], $r['mesaj'], $rB['durum'], $dcIstekler, microtime(true) - $dcT0 < 1, Tk::ESZAMANLI_DIS],
+        ['yogun', Tk::MESAJ_YOGUN, 'yogun', [], true, 2]);
+    flock($dcYuvalar[1], LOCK_UN);
+    $r = Tk::gun('2026-12-02');
+    $eq('D5: bir yuva boşalınca istek yapılır; yuva işlem sonunda bırakılır', [$r['durum'], $dcIstekler, flock($dcYuvalar[1], LOCK_EX | LOCK_NB)], ['ok', ['02122026.xml'], true]);
+    foreach ($dcYuvalar as $dcY) {
+        flock($dcY, LOCK_UN);
+        fclose($dcY);
+    }
+    // D5: geçmiş günler site geneli kotanın yalnız DIS_SINIR − BUGUN_PAYI kadarını kullanır; kalan pay bugünün kuruna
+    $dcTemizle();
+    foreach (glob(STORAGE_PATH . Config::testCacheDir() . '/rl_*.json') ?: [] as $dcRl) {
+        @unlink($dcRl);
+    }
+    $dcIstekler = [];
+    for ($i = 0; $i < Tk::DIS_SINIR - Tk::BUGUN_PAYI; $i++) {
+        App\Core\RateLimit::hit('tcmb-kur-dis-istek', Tk::DIS_SINIR, 60);
+    }
+    $r = Tk::gun('2026-11-27');
+    $rB = Tk::gun('2026-12-02');
+    $eq('D5: geçmiş gün kotası (90/dk) dolunca geçmiş tarih "yogun", bugünün kuru ayrılmış paydan alınır', [$r['durum'], $rB['durum'], $rB['tarih'], $dcIstekler,
+        Tk::BUGUN_PAYI * 4 === Tk::DIS_SINIR], ['yogun', 'ok', '2026-12-02', ['02122026.xml'], true]);
+    foreach (glob(STORAGE_PATH . Config::testCacheDir() . '/rl_*.json') ?: [] as $dcRl) {
+        @unlink($dcRl);
+    }
     Tk::istemciAyarla(null);
     $dcTemizle();
 

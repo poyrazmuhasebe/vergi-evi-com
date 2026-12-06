@@ -1,0 +1,83 @@
+{
+    "data": {
+        "id": 58036,
+        "date": "2026-12-03T10:00:00",
+        "title": "Yurt İçi Üretici Fiyat Endeksi",
+        "period": "Kasım 2026",
+        "content": "<span style=\"font-size:14pt\"><strong>Yurt İçi Üretici Fiyat Endeksi, Kasım 2026</strong></span>\r\n<br>\r\n<br>\r\n<strong>Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE) yıllık %28,00 arttı, aylık %1,31 arttı</strong>\r\n<br><br>\r\nYİ-ÜFE (2003=100) 2026 yılı Kasım ayında\r\nbir önceki aya göre %1,31 artış, \r\nbir önceki yılın Aralık ayına göre %27,05 artış, \r\nbir önceki yılın aynı ayına göre %28,00 artış \r\nve on iki aylık ortalamalara göre %27,89 artış gösterdi.\r\n<br><br>\r\n<strong style=\"font-size:10pt\">Yİ-ÜFE değişim oranları(%), Kasım 2026</strong>\r\n<table class=\"bulten-table\" style=\"font-size:10pt\">\r\n    <thead style=\"font-size:10pt\">\r\n        <tr>\r\n            <th></th>\r\n            <th class=\"text-right\">Kasım 2026</th>\r\n            <th class=\"text-right\">Kasım 2025</th>\r\n            <th class=\"text-right\">Kasım 2024</th>\r\n        </tr>\r\n    </thead>\r\n    <tbody style=\"font-size:10pt\">\r\n    <tr>\r\n    <td>Bir önceki aya göre değişim oranı</td>\r\n    <td class=\"text-right\">1,31</td>\r\n    <td class=\"text-right\">0,84</td>\r\n    <td class=\"text-right\">0,66</td>\r\n    </tr>\r\n    <tr>\r\n    <td>Bir önceki yılın Aralık ayına göre değişim oranı</td>\r\n    <td class=\"text-right\">27,05</td>\r\n    <td class=\"text-right\">26,72</td>\r\n    <td class=\"text-right\">28,01</td>\r\n    </tr>\r\n    <tr>\r\n    <td>Bir önceki yılın aynı ayına göre değişim oranı</td>\r\n    <td class=\"text-right\">28,00</td>\r\n    <td class=\"text-right\">27,23</td>\r\n    <td class=\"text-right\">29,47</td>\r\n    </tr>\r\n    <tr>\r\n    <td>On iki aylık ortalamalara göre değişim oranı</td>\r\n    <td class=\"text-right\">27,89</td>\r\n    <td class=\"text-right\">25,37</td>\r\n    <td class=\"text-right\">42,60</td>\r\n    </tr>\r\n    </tbody>\r\n    </table>",
+        "tables": [
+            {
+                "type": "xls",
+                "title": "Sektörlere göre yurt içi üretici fiyat endeksi ve değişim oranı",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=KGukNwI83fNcmebhOkEIeGKZi8yF%2FMAPC4Nq56eCWkcYvEHRu6of7u71d%2FPqQaNNeVZpgWrZr45ZUrVgVSzwjuyRWHYFl3r%2Fu32GvUB1ZW9E18Qtx%2FuHS%2FOcExPVmPIw848726kwp60ljll%2BvHZqAwr%2Fb8SsyAt8DefW4Zcv%2FMo%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Ana sanayi gruplarına göre yurt içi üretici fiyat endeksi ve değişim oranı",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=FAiDKl1A665j7KG%2Bd%2FGnxNFFAQr0dCtWr9QwtT4vzdaFxDXa4kECdXl4z4qUCUYa5Sqjo5aXtUpSxxZfblfYaTbfC2zrsjofuyrVmvg6Tt7gGHeCYMwi5hqiBOQeM9bh7%2FiJsmcq6A%2FcSlBbII8%2FxNrcGCGUap2zZF5r%2B%2B8YeVJBdFV%2B6zUq2m3%2B%2F7f%2BkFtP"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt içi üretici fiyat endeksi ve değişim oranı",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=BAaeYVil%2FNCagTf0tHGUuTSd2EoiWzw76rR8MuBJWLtLGMop%2FGVatJ%2FNEK%2B7qsf2FU901RBm150RmSxGwlQTOOQxqtBNup2ugkxb1tLJQgMujk8tLSq8LPW02TT%2FWv3PRQB%2BsR76wB5%2B%2BHBsy7RbzQ%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi (2003=100)",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=YSDeOW39gDxYlRYpYultYKEEVkkh8VHUd9Z5BcCs8doncopb91x3YMN%2BbT90U8u%2FL9iniIFRxrqweMPFixhWcIqHw4P4nSSXLXLAmElGqPf9BjhLd0rmVeuEt9KFfnq6vy36NM13B3QlWsJRik%2BhSA%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi ve Değişim Oranları (Tarihsel Seri)",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=P2b8PjzG%2B9tj8gVZJT1xhYumKbpKQyoZtsXs0NfK8SB0HDXyY0aVvEOYBxqM%2BkDjeSIQxn75Aa6YN3uKxZMEYEYdCeQb0byLZ5QbROaMK%2FD6iA3QflxUYVObueAgz%2B%2FyVHb30G7WCZVf1bUvwSkofuBBcT9KmRmpvKwPQoB1UYY%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi- Bölümlerin Toplam Endeks Değişimine Etkisi (2003=100)",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=tRAHQvPMFliJatPnyGfenNu0%2FQwz6TS2L%2B3GLBhgB4bz5LH1wFrgna017ANqLlCHG53rLgtzyBhZFHaQ5DmGzvJb5AYeXCRc2nepwtOaCtBQQCLRA%2BVm5O7JPn3rjTLELkH%2FU11cuEP6PCzkU6eQhbJGR9%2BkWSsieCX2eFrYUvT5gBNlsMO7ix0iijYajXtSf9qSeeUAirx3Cv4uqeGc8w%3D%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi- Ana Sanayi Grupları (2003=100)",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=3dX%2Fe2t4%2FMAT70gCAOnTt%2B5zh6cz6i2TRj51XAUhbpJ0DO4nVV5ehG6H92prA7hxBbhimyMCJDsM5yMR3m6du4rHVerKkh6F9Whs%2BzVCnhXKZLbMia2Kq0%2BV8bRd54zch1M83ygr6bkjptUDIqIXliQ8RkIzg7vP1KI3BkNXYbA%3D"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi- Kısım, Bölüm ve Gruplar (2003=100) CPA 2008",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=L%2F%2BVZIusity9%2BKrTc%2FLYK%2FSoqgWgs07%2FRgwTT7L%2Bgwh%2FAE1E2Y4McsSYquRu4ZFAnLYrxuXCHB6BXBN0jG6ZFH5DQnwNFHnwgua55vmFjVbcdMHj0u4%2Fo79SpHj2qovXDC0pyj6IqTJS2r8ZxXxlNnedeRenFja%2FRufjxHqOd%2B8JyyVv5f0XJOTcnQN5R0sO"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi, 2003=100, CPA 2008 seçilmiş sınıflar",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=Ig8L36h6V9iN2NOc2mD4AiBvqD%2F5aTJsSa4ByTT7IBanGgMtDwWqAig0Sf%2Fw8t2TcsT4x0NzWLhCnLSO5fSvBd%2FYAGVcXsXzVOSqca%2B5jQ%2Fazk3JZGz5MYZ%2BNf3T%2BDFyEFVgrKiMs1czxQntn44s3%2BD%2FJF7Eh1A17aj1T92MXoq9pJEogItRoOAxh6TTPVyT"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi- Kısım Ağırlıkları ve Kapsamla İlgili Bilgiler",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=l6Tx0CD6wL8OVG6TEKhgfKtxyV5wxt8w9Ff5njCL2LU1WT7hHV504HArc%2FjAkFXhUMlFvX2iOh%2Fkbh5C4NlKDEQm0SjJJxWzyY2w4EcudAeFIErhhHMf5cO4wYOCjXiXM4MzDxGqwL1sy6X0L1xJC5Znakv0%2BrJwqMidem2alk5bCG%2FBxfgiicVcI3Op5FRt"
+            },
+            {
+                "type": "xls",
+                "title": "Yurt İçi Üretici Fiyat Endeksi- Madde Sepeti, CPA 2008",
+                "url": "/api/tr/data/downloads?t=t&pid=58036&p=NFnXdEEcvoX%2FQOTUhUyQqZzY5ShieahJy6Q8GUa7Xy2Bmu4Jd25sXIPTAEiRo3C1m5UbM7b1wzfn9UmpZpN9rrO2mmt39iBuOQROhpvv%2Fp%2BF3g5aIL64kF88xiUnwdOLkQ%2B9o1MwITRvlQ%2F6CDS15ifSWduFcJpCITs8ryAjFf8%3D"
+            }
+        ],
+        "previousPresses": [
+            {
+                "title": "Yurt İçi Üretici Fiyat Endeksi",
+                "period": "Ekim 2026",
+                "url": "/tr/press/58035"
+            },
+            {
+                "title": "Yurt İçi Üretici Fiyat Endeksi",
+                "period": "Eylül 2026",
+                "url": "/tr/press/58034"
+            },
+            {
+                "title": "Yurt İçi Üretici Fiyat Endeksi",
+                "period": "Ağustos 2026",
+                "url": "/tr/press/58040"
+            }
+        ]
+    }
+}

@@ -117,7 +117,7 @@
             "tur": "sayi",
             "etiket": "Üretim indirimi (puan)",
             "kaynak": "parametre",
-            "aciklama": "kurumlarvergisi_uretim_puan"
+            "aciklama": "kurumlarvergisi_uretim_puan (2026'ya kadar) / kurumlarvergisi_uretim_puan_7582 (2027+, 12,5; KVK 32/8, 7582 s.K.) — Kurumlarvergisi\\Calculator::params seçer"
         },
         {
             "ad": "halka_arz_puan",
@@ -170,12 +170,19 @@
                     "formul": "eğer(kurum_turu = \"genel\"; genel_oran; finans_oran)"
                 },
                 {
-                    "ad": "ihracat_kul",
-                    "formul": "min(ihracat; matrah)"
+                    "ad": "uretim_once",
+                    "formul": "uretim_puan > ihracat_puan",
+                    "aciklama": "Matrahı aşan indirimli kazançta önce puanı yüksek olan pay (2026'ya kadar ihracat; 2027+ üretim 12,5 puan)"
                 },
                 {
                     "ad": "uretim_kul",
-                    "formul": "min(uretim; matrah - ihracat_kul)"
+                    "formul": "eğer(uretim_once; min(uretim; matrah); min(uretim; matrah - min(ihracat; matrah)))",
+                    "aciklama": "İndirimli orana tabi üretim kazancı payı"
+                },
+                {
+                    "ad": "ihracat_kul",
+                    "formul": "min(ihracat; matrah - eğer(uretim_once; uretim_kul; 0))",
+                    "aciklama": "İndirimli orana tabi ihracat kazancı payı (en fazla matrah kadar)"
                 },
                 {
                     "ad": "vazgecilen",
@@ -1198,6 +1205,54 @@
             },
             "beklenen": {
                 "odenecek": 410000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 üretim kazancı 12,5 puan (2 dönem): 2. dönem",
+            "girdi": {
+                "mukellef": "kurum",
+                "kurum_turu": "genel",
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "zarar_asgari": 1.0,
+                "donemler": [
+                    {
+                        "ticari": 1000000.0,
+                        "kkeg": 0.0,
+                        "istisna": 0.0,
+                        "zarar": 0.0,
+                        "stopaj": 0.0,
+                        "ihracat": 0.0,
+                        "uretim": 600000.0,
+                        "asgari_dus": 0.0
+                    },
+                    {
+                        "ticari": 2000000.0,
+                        "kkeg": 100000.0,
+                        "istisna": 0.0,
+                        "zarar": 0.0,
+                        "stopaj": 0.0,
+                        "ihracat": 0.0,
+                        "uretim": 1500000.0,
+                        "asgari_dus": 0.0
+                    }
+                ],
+                "gercek_oran": 15.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 2100000.0,
+                "vazgecilen": 187500.0,
+                "hesaplanan": 337500.0,
+                "asgari": 22500.0,
+                "odenecek": 162500.0,
+                "toplamOdenen": 337500.0
             },
             "tolerans": 0.005
         }

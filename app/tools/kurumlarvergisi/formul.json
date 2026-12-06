@@ -1,6 +1,6 @@
 {
     "bicim": 1,
-    "aciklama": "Kurumlar vergisi (5520 s. KVK) = App\\Tools\\Kurumlarvergisi\\Calculator::hesapla. Matrah akışı (beyanname sırası), genel/%30 oran, indirimli oranlar (ihracat md. 32/7, üretim md. 32/8, halka arz md. 32/6; en fazla matrah kadar), yurt içi asgari kurumlar vergisi (md. 32/C), geçici vergi ve stopaj mahsubu. Oranlar hesap döneminin 31 Aralık tarihindeki parametrelerinden kodda okunur ve girdi olarak gelir. Tutarların biçim/negatif/üst sınır denetimi ve ticari kârın girilmesi formda (kodda) yapılır; açıklama notları kodda üretilir.",
+    "aciklama": "Kurumlar vergisi (5520 s. KVK) = App\\Tools\\Kurumlarvergisi\\Calculator::hesapla. Matrah akışı (beyanname sırası), genel/%30 oran, indirimli oranlar (ihracat md. 32/7, üretim md. 32/8 — 2026'ya kadar 1 puan, 2027+ 7582 s.K. ve 26 Seri No. KVGT ile 12,5 puan, halka arz md. 32/6; en fazla matrah kadar, matrahı aşarsa önce puanı yüksek olan), yurt içi asgari kurumlar vergisi (md. 32/C), geçici vergi ve stopaj mahsubu. Oranlar hesap döneminin 31 Aralık tarihindeki parametrelerinden kodda okunur ve girdi olarak gelir. Tutarların biçim/negatif/üst sınır denetimi ve ticari kârın girilmesi formda (kodda) yapılır; açıklama notları kodda üretilir.",
     "girdiler": [
         {
             "ad": "ticari",
@@ -45,7 +45,7 @@
         {
             "ad": "uretim",
             "tur": "sayi",
-            "etiket": "Üretim faaliyeti kazancı (TL)"
+            "etiket": "Üretim faaliyeti kazancının matrah payı (TL)"
         },
         {
             "ad": "halka_arz",
@@ -110,7 +110,7 @@
             "tur": "sayi",
             "etiket": "Üretim indirimi (puan)",
             "kaynak": "parametre",
-            "aciklama": "kurumlarvergisi_uretim_puan"
+            "aciklama": "kurumlarvergisi_uretim_puan (2026'ya kadar, 1) / kurumlarvergisi_uretim_puan_7582 (2027+, 12,5; KVK 32/8, 7582 s.K., 26 Seri No. KVGT) — Calculator::params seçer"
         },
         {
             "ad": "halka_arz_puan",
@@ -168,14 +168,19 @@
             "aciklama": "Genel oran ya da finansal kurum / YİD-KÖİ oranı (md. 32/1)"
         },
         {
-            "ad": "ihracat_kul",
-            "formul": "min(ihracat; matrah)",
-            "aciklama": "İndirimli orana tabi ihracat kazancı (en fazla matrah kadar)"
+            "ad": "uretim_once",
+            "formul": "uretim_puan > ihracat_puan",
+            "aciklama": "Matrahı aşan indirimli kazançta önce puanı yüksek olan pay (2026'ya kadar ihracat 5 > üretim 1; 2027+ üretim 12,5 > ihracat 5). Sıra mevzuatta açık değil; notla bildirilir."
         },
         {
             "ad": "uretim_kul",
-            "formul": "min(uretim; matrah - ihracat_kul)",
-            "aciklama": "İndirimli orana tabi üretim kazancı (matrahın kalanı kadar)"
+            "formul": "eğer(uretim_once; min(uretim; matrah); min(uretim; matrah - min(ihracat; matrah)))",
+            "aciklama": "İndirimli orana tabi üretim kazancı payı (en fazla matrah ya da ihracattan kalan matrah kadar)"
+        },
+        {
+            "ad": "ihracat_kul",
+            "formul": "min(ihracat; matrah - eğer(uretim_once; uretim_kul; 0))",
+            "aciklama": "İndirimli orana tabi ihracat kazancı payı (en fazla matrah ya da üretimden kalan matrah kadar)"
         },
         {
             "ad": "halka_arz_uygulanir",
@@ -1124,6 +1129,171 @@
             "beklenen": {
                 "hesaplanan": 180000.0,
                 "asgariNet": 30000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 üretim — 26 Seri No. örnek 1 (F A.Ş.)",
+            "girdi": {
+                "ticari": 2000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 1200000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 910000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1300000.0,
+                "genelVergi": 325000.0,
+                "vazgecilen": 113750.0,
+                "hesaplanan": 211250.0,
+                "asgariNet": 16250.0,
+                "tahakkuk": 211250.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 üretim + ihracat — 26 Seri No. 32.1.2.7 örnek 3",
+            "girdi": {
+                "ticari": 2000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 1200000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 650000.0,
+                "uretim": 260000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1300000.0,
+                "vazgecilen": 65000.0,
+                "hesaplanan": 260000.0,
+                "asgariNet": 65000.0,
+                "tahakkuk": 260000.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 üretim + halka arz — 26 Seri No. 32.1.2.10 örneği",
+            "girdi": {
+                "ticari": 2000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 350000.0,
+                "halka_arz": 1.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 500000.0,
+                "vazgecilen": 53750.0,
+                "hesaplanan": 71250.0,
+                "asgariNet": 0.0,
+                "tahakkuk": 71250.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 üretim + halka arz, zarar düşülmez → asgari KV",
+            "girdi": {
+                "ticari": 2000000.0,
+                "kkeg": 500000.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 2000000.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 350000.0,
+                "halka_arz": 1.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 0.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "hesaplanan": 71250.0,
+                "asgariNet": 196250.0,
+                "asgariFark": 125000.0,
+                "tahakkuk": 196250.0
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 matrahı aşan üretim + ihracat: önce üretim",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "zarar_istisna": 0.0,
+                "gecmis_zarar": 0.0,
+                "diger_indirim": 0.0,
+                "kurum": "genel",
+                "ihracat": 800000.0,
+                "uretim": 600000.0,
+                "halka_arz": 0.0,
+                "muaf": 0.0,
+                "asgari_dus": 0.0,
+                "zarar_asgari": 1.0,
+                "gecici": 0.0,
+                "stopaj": 0.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5,
+                "halka_arz_puan": 2.0
+            },
+            "beklenen": {
+                "matrah": 1000000.0,
+                "uretimKul": 600000.0,
+                "ihracatKul": 400000.0,
+                "vazgecilen": 95000.0,
+                "hesaplanan": 155000.0
             },
             "tolerans": 0.005
         }

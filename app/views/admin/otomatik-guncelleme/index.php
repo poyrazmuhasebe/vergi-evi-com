@@ -36,16 +36,20 @@ $sonCalismaZaman = $sonCron['zaman'] ?? null;
 $sonCalismaSonuc = '';
 if ($sonCron !== null) {
     $__gun = substr((string) $sonCron['zaman'], 0, 10);
-    $__say = ['guncel' => 0, 'guncellendi' => 0, 'bekliyor' => 0, 'hata' => 0];
+    $__say = ['guncel' => 0, 'guncellendi' => 0, 'bekliyor' => 0, 'karantina' => 0, 'eksik' => 0, 'hata' => 0];
     $__n = 0;
     foreach ($gecmisRows as $__g) {
         if (($__g['tetik'] ?? '') !== 'cron' || substr((string) ($__g['zaman'] ?? ''), 0, 10) !== $__gun) { continue; }
+        if (($__g['durum'] ?? '') === 'izleme') { continue; }
         $__n++;
-        $__t = ($__g['durum'] ?? '') === 'hata' ? 'hata' : (!empty($__g['uygulandi']) ? 'guncellendi' : (($__g['onay_durumu'] ?? '') === 'bekliyor' ? 'bekliyor' : 'guncel'));
+        // M8 (dalga 1 denetimi): karantina / eksik / okunamadı "güncel" sayılmaz
+        $__d = (string) ($__g['durum'] ?? '');
+        $__t = $__d === 'hata' ? 'hata' : ($__d === 'karantina' ? 'karantina' : (in_array($__d, ['eksik', 'okunamadi'], true) ? 'eksik'
+            : (!empty($__g['uygulandi']) ? 'guncellendi' : (($__g['onay_durumu'] ?? '') === 'bekliyor' ? 'bekliyor' : ($__d === 'guncel' || $__d === 'guncelleme_var' ? 'guncel' : 'hata')))));
         $__say[$__t]++;
     }
     $__p = [];
-    foreach (['guncel' => 'güncel', 'guncellendi' => 'güncellendi', 'bekliyor' => 'onay bekliyor', 'hata' => 'hata'] as $__k => $__e) {
+    foreach (['guncel' => 'güncel', 'guncellendi' => 'güncellendi', 'bekliyor' => 'onay bekliyor', 'karantina' => 'karantina', 'eksik' => 'eksik/okunamadı', 'hata' => 'hata'] as $__k => $__e) {
         if ($__say[$__k]) { $__p[] = $__say[$__k] . ' ' . $__e; }
     }
     $sonCalismaSonuc = $__n . ' kaynak' . ($__p ? ': ' . implode(', ', $__p) : '') . ($__n >= 20 ? ' (son kayıtlara göre)' : '');
@@ -83,7 +87,8 @@ foreach (['q', 'kategori', 'siklik', 'durum', 'mod'] as $__k) {
 }
 $f = array_intersect_key($f, array_flip(['q', 'kategori', 'siklik', 'durum', 'mod']));
 
-$durumlar = ['guncel' => 'Güncel', 'guncelleme_var' => 'Güncelleme var', 'hata' => 'Hata', 'bekliyor' => 'Onay bekliyor', 'yok' => 'Henüz sorgulanmadı'];
+$durumlar = ['guncel' => 'Güncel', 'guncelleme_var' => 'Güncelleme var', 'hata' => 'Hata', 'karantina' => 'Karantina', 'eksik' => 'Eksik', 'okunamadi' => 'Okunamadı',
+    'bekliyor' => 'Onay bekliyor', 'yok' => 'Henüz sorgulanmadı'];
 $modlar = ['otomatik' => 'Otomatik uygula', 'oneri' => 'Yalnız öner'];
 $siklikEtiket = ['gunluk' => 'Günlük', 'haftalik' => 'Haftalık', 'aylik' => 'Aylık', '3aylik' => '3 aylık', '6aylik' => '6 aylık', '6_aylik' => '6 aylık', 'yillik' => 'Yıllık'];
 $etiket = static fn (string $v, array $harita): string => $harita[$v] ?? ($v === '' ? '—' : (preg_match('/^\d/', $v) ? $v : mb_strtoupper(mb_substr($v, 0, 1)) . mb_substr($v, 1)));
@@ -189,11 +194,16 @@ $durumRozet = static function (string $durum, int $bekleyen): string {
         'guncel' => '<span class="badge badge-ok">Güncel</span>',
         'guncelleme_var' => '<span class="badge badge-info">Güncelleme var</span>',
         'hata' => '<span class="badge badge-err">Hata</span>',
+        'karantina' => '<span class="badge badge-err">Karantina</span>',
+        'okunamadi' => '<span class="badge badge-err">Okunamadı</span>',
+        'eksik' => '<span class="badge badge-warn">Eksik</span>',
         default => '<span class="badge">Sorgulanmadı</span>',
     };
 };
 ?>
-<div class="page-head"><h1>Otomatik güncelleme</h1></div>
+<?php $notRozet = isset($notRozet) && is_array($notRozet) ? $notRozet : ['alarm' => 0, 'uyari' => 0, 'toplam' => 0]; ?>
+<div class="page-head"><h1>Otomatik güncelleme</h1>
+  <a class="btn btn-ghost btn-sm" href="<?= e(admin_path('otomatik-guncelleme/notlar')) ?>"><?= icon('alert') ?> Güncelleme notları<?php if ((int) $notRozet['toplam'] > 0): ?> <span class="badge <?= (int) $notRozet['alarm'] > 0 ? 'badge-err' : 'badge-warn' ?>"><?= (int) $notRozet['toplam'] ?><span class="sr-only"> okunmamış uyarı/alarm</span></span><?php endif; ?></a></div>
 <p class="muted">Araçların kullandığı oran ve endeksler (ör. kira artış oranı, TÜFE, Yİ-ÜFE) <strong>resmî kaynaklardan</strong> sorgulanır.
 Yapılandırılmış veriden gelen ve doğrulamadan geçen yeni dönem değerleri <strong>otomatik uygulanır</strong>; eski değeri değiştiren, aralık dışı ya da
 belirsiz her sonuç <strong>onay bekleyen öneri</strong> olur. Tahmini değer hiçbir zaman yazılmaz; hata olursa hiçbir şey değişmez. Her uygulama
@@ -410,36 +420,8 @@ belirsiz her sonuç <strong>onay bekleyen öneri</strong> olur. Tahmini değer h
   <?php else: ?>
     <p class="muted">Bu değişiklikler otomatik uygulanmadı (kaynak "yalnız öner" modunda, eski bir değer değişiyor, değer olağan aralık dışında ya da veri
       yapılandırılmış değil). Resmî kaynakla karşılaştırıp onaylayın ya da reddedin.</p>
-    <?php foreach ($oneriler as $o): $oid = (int) ($o['id'] ?? 0); $kodO = (string) ($o['kod'] ?? ''); $degO = $degisiklikler($o['degisiklikler'] ?? []); ?>
-    <article class="og-oneri" aria-labelledby="og-oneri-<?= $oid ?>">
-      <header class="og-oneri-bas">
-        <h3 id="og-oneri-<?= $oid ?>"><?= e((string) ($o['kaynak_ad'] ?? ($kaynakAdi[$kodO] ?? $kodO))) ?></h3>
-        <small class="muted"><?= e($zaman((string) ($o['zaman'] ?? ''))) ?><?php if (!empty($o['mesaj'])): ?> · <?= e((string) $o['mesaj']) ?><?php endif; ?></small>
-      </header>
-      <div class="table-wrap"><table class="tbl og-fark">
-        <thead><tr><th scope="col">Parametre</th><th scope="col">Dönem / yürürlük</th><th scope="col">Eski değer</th><th scope="col">Yeni değer</th><th scope="col">Açıklama</th></tr></thead>
-        <tbody>
-        <?php foreach ($degO as $d): ?>
-          <tr>
-            <td data-etiket="Parametre"><strong><?= e((string) ($d['param_adi'] ?? $d['param'] ?? '')) ?></strong><br><small class="muted"><code><?= e((string) ($d['param'] ?? '')) ?></code></small>
-              <?php if (array_key_exists('guvenli', $d) && !$d['guvenli']): ?><br><span class="badge badge-warn">denetim gerekli</span><?php endif; ?></td>
-            <td data-etiket="Dönem / yürürlük" class="nowrap"><?= !empty($d['anahtar']) ? e((string) $d['anahtar']) . ' <small class="muted">(yeni satır)</small>' : (!empty($d['valid_from']) ? e(tr_date((string) $d['valid_from'])) : '—') ?></td>
-            <td data-etiket="Eski değer" class="og-eski"><?= $deger($d['eski'] ?? null) ?></td>
-            <td data-etiket="Yeni değer" class="og-yeni"><?= $deger($d['yeni'] ?? null) ?></td>
-            <td data-etiket="Açıklama"><?= e((string) ($d['aciklama'] ?? '')) ?><?php if (!empty($d['neden'])): ?><br><small class="og-neden">Neden onay gerekiyor: <?= e((string) $d['neden']) ?></small><?php endif; ?>
-              <?php if (!empty($d['not'])): ?><br><small class="muted og-not"><?= e((string) $d['not']) ?></small><?php endif; ?></td>
-          </tr>
-        <?php endforeach; ?>
-        <?php if (!$degO): ?><tr><td colspan="5" class="muted">Değişiklik ayrıntısı yok.</td></tr><?php endif; ?>
-        </tbody>
-      </table></div>
-      <div class="og-oneri-islem">
-        <form method="post" action="<?= e($yol('oneri', '/oneri') . '/' . $oid . '/onayla') ?>" data-confirm="Bu öneri uygulansın mı? Değerler araçlarda hemen kullanılmaya başlar."><?= csrf_field() ?>
-          <button class="btn btn-primary btn-sm" type="submit"><?= icon('check') ?> Onayla ve uygula</button></form>
-        <form method="post" action="<?= e($yol('oneri', '/oneri') . '/' . $oid . '/reddet') ?>" data-confirm="Bu öneri reddedilsin mi?"><?= csrf_field() ?>
-          <button class="btn btn-ghost btn-sm" type="submit"><?= icon('ban') ?> Reddet</button></form>
-      </div>
-    </article>
+    <?php foreach ($oneriler as $o): ?>
+    <?= $this->insert('admin/otomatik-guncelleme/_oneri-kart', ['o' => $o, 'oneriTaban' => $yol('oneri', '/oneri'), 'kaynakAdi' => $kaynakAdi]) ?>
     <?php endforeach; ?>
   <?php endif; ?>
 </section>

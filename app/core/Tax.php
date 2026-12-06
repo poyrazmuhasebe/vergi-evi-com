@@ -28,7 +28,9 @@ final class Tax
         'kidem_tavani_1' => '64948.77',
         'kidem_tavani_2' => '73729.87',
         'kidem_tavani_2_baslangic' => '2026-07-01',
-        'gecikme_zammi_aylik' => '3.7',
+        // 27.11.2026'dan itibaren aylık %3,2 (12028 s. CK, RG 27.11.2026/33443). Yalnız settings satırı yoksa kullanılır; kurulu sitede
+        // 2026 temel değeri (3.7) Site Ayarları'nda, 3.2 Parametre dönemlerinde (0049) durur.
+        'gecikme_zammi_aylik' => '3.2',
         'stopaj_smm' => '20',
         'stopaj_kira' => '20',
         'kdv_genel' => '20',
@@ -94,6 +96,9 @@ final class Tax
     public static function getAt(string $key, \DateTimeInterface $at, string $default = ''): string
     {
         $key = self::ALIASES[$key] ?? $key;
+        if (self::$iz !== null && self::$tasima === 0) {
+            self::$iz[$key] = true;
+        }
         $v = self::resolve($key, $at);
         if ($v !== null) {
             return $v;
@@ -108,6 +113,32 @@ final class Tax
             $first ??= $v;
         }
         return $first ?? self::DEFAULTS[$key] ?? self::metaDefault($key) ?? $default;
+    }
+
+    /** @var array<string, true>|null çalışma anı izi (izle): okunan parametre anahtarları; null = iz kapalı */
+    private static ?array $iz = null;
+    /** > 0 iken okumalar ize yazılmaz: clientParams'ın her sayfaya taşıdığı ortak paket "kullanım" sayılmaz. */
+    private static int $tasima = 0;
+
+    /**
+     * Çalışma anı izi: $fn çalışırken get/getAt ile okunan parametre anahtarları $anahtarlar'a yazılır (istisnada da). Statik taramanın
+     * göremediği dinamik anahtarları ('emeklizam_tufe_' . $yariYil vb.) yakalar; otomatik güncellemenin etki eşlemesi (hangi parametre
+     * hangi aracı etkiler) gölge dumanında böyle üretilir. İç içe kullanılabilir (iç iz dışa da eklenir). clientParams'ın ortak paketi
+     * (Tax::DEFAULTS anahtarları, tarifeler, kıdem tablosu) "taşıma" sayılır ve ize girmez — yoksa her araç her parametreyi kullanır görünürdü.
+     * @param string[]|null $anahtarlar
+     */
+    public static function izle(callable $fn, ?array &$anahtarlar = null): mixed
+    {
+        $dis = self::$iz;
+        self::$iz = [];
+        try {
+            return $fn();
+        } finally {
+            $ic = self::$iz ?? [];
+            $anahtarlar = array_keys($ic);
+            sort($anahtarlar);
+            self::$iz = $dis === null ? null : $dis + $ic;
+        }
     }
 
     /** @var array<string, string>|null araç meta.php 'settings' varsayılanları (anahtar => değer) */
@@ -493,14 +524,23 @@ final class Tax
     public static function clientParams(array $extraKeys = []): array
     {
         // Kıdem tavanı tarih tablosu dönemden bağımsızdır; her pakete aynısı konur (calc-kit dönem değişince paketi değiştirir).
-        $kidemTavan = self::severanceTable();
+        // Ortak paket (DEFAULTS, tarifeler, kıdem tablosu) izde "taşıma" sayılır (Tax::izle); araca özgü $extraKeys kullanım sayılır.
+        $kidemTavan = self::tasi(static fn (): array => self::severanceTable());
         $pack = static function () use ($extraKeys, $kidemTavan): array {
-            $out = [];
-            foreach (array_merge(array_keys(self::DEFAULTS), $extraKeys) as $k) {
+            $out = self::tasi(static function (): array {
+                $o = [];
+                foreach (array_keys(self::DEFAULTS) as $k) {
+                    $o[$k] = self::get($k);
+                }
+                return $o;
+            });
+            foreach ($extraKeys as $k) {
                 $out[$k] = self::get($k);
             }
-            $out['gv_tarife_ucret'] = self::tariff('ucret');
-            $out['gv_tarife_diger'] = self::tariff('diger');
+            self::tasi(static function () use (&$out): void {
+                $out['gv_tarife_ucret'] = self::tariff('ucret');
+                $out['gv_tarife_diger'] = self::tariff('diger');
+            });
             // Bu dönemin yılında yayındaki kaydı olan anahtarlar (temel yılda hepsi): yıl içi kurallar için (ör. kıdem tavanı)
             $y = self::period();
             // Bu paketin hesap tarihi (sunucuyla aynı kural; istemci kendi saatini kullanmaz)
@@ -523,5 +563,16 @@ final class Tax
             $out['_donemler'] = $all;
         }
         return $out;
+    }
+
+    /** $fn içindeki okumalar ize yazılmaz (ortak paket taşıması). */
+    private static function tasi(callable $fn): mixed
+    {
+        self::$tasima++;
+        try {
+            return $fn();
+        } finally {
+            self::$tasima--;
+        }
     }
 }

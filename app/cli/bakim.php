@@ -7,8 +7,10 @@ declare(strict_types=1);
  *
  * - Süresi dolmuş oturum dosyalarını ve sahipsiz GİB çerez kaplarını siler.
  * - Eski hız sınırı sayaçlarını, 30 günden eski giriş denemelerini, saklama süresinden (ayar audit_saklama_gun) eski yönetici
- *   işlem kayıtlarını, süresi dolmuş hesap kurtarma belirteçlerini ve 90 günden eski anonim arama kayıtlarını temizler.
- * - Ziyaretçi kuyruğunu aktarır, anonim günlük toplamları üretir, 30 günden eski ziyaretçi ayrıntısını (tam IP) siler.
+ *   işlem kayıtlarını, süresi dolmuş hesap kurtarma belirteçlerini ve 90 günden eski arama kayıtlarını temizler.
+ * - Ziyaretçi kuyruğunu aktarır, günlük toplamları üretir, 7 günden eski tam IP/UA'yı maskeler, 30 günden eski ziyaretçi
+ *   ayrıntısını siler (geçmiş yeniden hesaplama bekliyorsa önce onu yapar; migration 0082; 48 saati aşarsa maskeleme beklemez).
+ * - Otomatik güncellemenin okunmuş bilgi notlarını 180 gün sonra siler (uyarı/alarm kalıcı; migration 0081).
  * - Günlük dosyalarını döndürür / 12 aydan eskileri siler.
  * Yalnızca komut satırından çalışır; app/ klasörü web'e kapalıdır (.htaccess).
  */
@@ -105,14 +107,37 @@ try {
     } catch (Throwable) {
         $out[] = 'arama kaydı: tablo yok, atlandı';
     }
-    // Çerezsiz ziyaretçi kaydı (KVKK Aydınlatma Metni): bekleyen kuyruk aktarılır, tamamlanan günlerin anonim toplamları üretilir,
-    // 30 günden eski ayrıntı (tam IP) satırları ile eski kuyruk dosyaları ve günlük tuzlar silinir (App\Core\Ziyaretci\Depo).
+    // Otomatik güncelleme notları (OG v2 İP-3, migration 0081): okunmuş/kapatılmış BİLGİ notları 180 gün sonra silinir; uyarı ve alarm silinmez
+    try {
+        $n = App\Core\Guncelleme\NotDeposu::temizle(Database::instance());
+        $out[] = "güncelleme notu: {$n} eski bilgi notu silindi (" . App\Core\Guncelleme\NotDeposu::SAKLAMA_GUN . ' günden eski, okunmuş)';
+    } catch (Throwable) {
+        $out[] = 'güncelleme notu: tablo yok, atlandı';
+    }
+    // Çerezsiz ziyaretçi kaydı (KVKK Aydınlatma Metni): bekleyen kuyruk aktarılır, tamamlanan günlerin toplamları üretilir, tam IP/UA
+    // 7×24 saat sonra maskelenir, 30 günden eski ayrıntı (tam IP) satırları ile eski kuyruk dosyaları ve günlük tuzlar silinir, 30 günden
+    // eski ziyaret özetlerinin kimliği boşaltılıp saatleri yuvarlanır (App\Core\Ziyaretci\Depo).
     // Aktarım hatası silmeyi engellemez: 30 günlük saklama sınırı her koşulda uygulanır.
     try {
         $a = App\Core\Ziyaretci\Depo::aktar(Database::instance());
         $out[] = "ziyaretçi kaydı: {$a} satır aktarıldı";
     } catch (Throwable $e) {
         $out[] = 'ziyaretçi kaydı: aktarım yapılamadı (' . get_class($e) . ')';
+    }
+    // Ziyaretçi v2 (migration 0082): geçmişin yeni ziyaret modeli ve bot sınıflamasıyla yeniden hesaplanması bekliyorsa bir kez yapılır
+    // (yayında elle app/cli/ziyaretci-yeniden.php çalıştırılmadıysa); bitene dek tam IP/UA maskelenmez.
+    try {
+        if (App\Core\Ziyaretci\Depo::yenidenBekliyor(Database::instance())) {
+            $y = App\Core\Ziyaretci\Depo::yenidenHesapla(Database::instance());
+            $out[] = "ziyaretçi yeniden hesaplama: {$y['gun']} gün, {$y['satir']} satır, {$y['ziyaret']} ziyaret ({$y['sure_ms']} ms)";
+        }
+    } catch (Throwable $e) {
+        // Günlüğe de yazılır (denetim M2): sürekli başarısızsa YENIDEN_EN_COK_SAAT sonra maskeleme beklemeden yapılır, panel uyarır
+        $out[] = 'ziyaretçi yeniden hesaplama: yapılamadı (' . App\Core\Ziyaretci\Depo::hataOzeti($e) . ')';
+        Logger::error('Ziyaretçi geçmişi yeniden hesaplanamadı (' . App\Core\Ziyaretci\Depo::hataOzeti($e) . '); bakım her saat yeniden dener.');
+    }
+    if (App\Core\Ziyaretci\Depo::yenidenGecikti(Database::instance())) {
+        $out[] = 'ziyaretçi yeniden hesaplama: ' . App\Core\Ziyaretci\Depo::YENIDEN_EN_COK_SAAT . ' saati aştı; maskeleme beklemeden yapılıyor (UYARI)';
     }
     try {
         $n = App\Core\Ziyaretci\Depo::temizle(Database::instance());

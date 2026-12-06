@@ -78,11 +78,14 @@ $zyTemizle = static function () use ($zyDizin): void {
 $zyTemizle();
 $zyBugun = date('Y-m-d');
 $zyDun = date('Y-m-d', strtotime('-1 day'));
-$zyO1 = Kayit::ozet('203.0.113.7', 'UA-1', $zyBugun);
+// Z2: özet UA-ailesine (tarayıcı + ana sürüm | OS | cihaz) dayanır; farklı tarayıcı farklı özet verir
+$zyUa1 = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+$zyUa2 = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0';
+$zyO1 = Kayit::ozet('203.0.113.7', $zyUa1, $zyBugun);
 $eq('ziyaretçi özet: 16 onaltılık; aynı gün aynı; IP/UA/gün değişince farklı; IP özetin içinde geçmez', [
-    (bool) preg_match('/^[0-9a-f]{16}$/', $zyO1), $zyO1 === Kayit::ozet('203.0.113.7', 'UA-1', $zyBugun), $zyO1 === Kayit::ozet('203.0.113.8', 'UA-1', $zyBugun),
-    $zyO1 === Kayit::ozet('203.0.113.7', 'UA-2', $zyBugun), $zyO1 === Kayit::ozet('203.0.113.7', 'UA-1', $zyDun),
-    $zyO1 === substr(hash('sha256', '203.0.113.7|UA-1'), 0, 16), is_file($zyDizin . '/tuz-' . $zyBugun), strlen((string) file_get_contents($zyDizin . '/tuz-' . $zyBugun)),
+    (bool) preg_match('/^[0-9a-f]{16}$/', $zyO1), $zyO1 === Kayit::ozet('203.0.113.7', $zyUa1, $zyBugun), $zyO1 === Kayit::ozet('203.0.113.8', $zyUa1, $zyBugun),
+    $zyO1 === Kayit::ozet('203.0.113.7', $zyUa2, $zyBugun), $zyO1 === Kayit::ozet('203.0.113.7', $zyUa1, $zyDun),
+    $zyO1 === substr(hash('sha256', '203.0.113.7|' . $zyUa1), 0, 16), is_file($zyDizin . '/tuz-' . $zyBugun), strlen((string) file_get_contents($zyDizin . '/tuz-' . $zyBugun)),
 ], [true, true, false, false, false, false, true, 32]);
 // S4 (KVKK metni "gün bitince imha"): özet istek anında o günün tuzuyla üretilir; aktarım/özet tuza ihtiyaç duymaz → bugünden önceki
 // tuzlar tutulmaz. Geçmiş güne tuz üretilirse (gece yarısını aşan istek) hemen silinir; temizlik bugünden eskileri siler.
@@ -212,7 +215,8 @@ try {
 
     // Panel istekleri kaydedilmez (oturum açmış tam yönetici, ziyaretçi paneli dahil)
     $zyOnce = count($zyKuyruk());
-    [$kp, $op] = $zyIstek($zyAdmin . '/ziyaretciler', ['admin' => $zyTam]);
+    // Z3: /ziyaretciler artık "Bugünün özeti" (kuyruğu bu dakika dahil aktarır); kuyruğa dokunmayan canlı ekranla denenir
+    [$kp, $op] = $zyIstek($zyAdmin . '/ziyaretciler/canli', ['admin' => $zyTam]);
     $eq('ziyaretçi kayıt: panel kendini saymaz', [$kp, $zySorun($op), count($zyKuyruk()) - $zyOnce], [200, false, 0]);
 
     // Ayar kapalıyken kayıt yok
@@ -286,7 +290,7 @@ try {
         (int) $db->value('SELECT goruntuleme FROM ' . Depo::GUNLUK . " WHERE gun = ? AND boyut = 'bot' AND deger = 'Googlebot'", [$zyEski]),
         (int) $db->value('SELECT goruntuleme FROM ' . Depo::GUNLUK . " WHERE gun = ? AND boyut = 'durum' AND deger = '404' AND bot = 1", [$zyEski]),
         (int) $db->value('SELECT COUNT(*) FROM ' . Depo::GUNLUK . " WHERE gun = ? AND boyut = 'toplam'", [date('Y-m-d')]),
-    ], [[3, 2], [2, 2], [3, 2], 2, 0, 2, 1, 1, 0]);
+    ], [[3, 2], [1, 1], [3, 2], 2, 0, 2, 1, 1, 0]); // bot toplamı: Z2'den beri yalnız görüntüleme (404 isteği 'durum'/'istek' boyutunda)
     $eq('ziyaretçi toplamlar: kişisel veri yok (IP/özet/UA sütunu yok)', array_values(array_intersect(['ip', 'ziyaretci_ozet', 'ua'],
         array_keys((array) $db->fetch('SELECT * FROM ' . Depo::GUNLUK . ' LIMIT 1')))), []);
     $zyGc = Rapor::gecmis($zyEski, date('Y-m-d'), $db);
@@ -396,13 +400,13 @@ try {
     $zyAuditOnce = (int) $db->value("SELECT COUNT(*) FROM audit_log WHERE action = 'ziyaretci_goruntule'");
     $zyXss = static fn (string $o): bool => str_contains($o, '<script>alert') || str_contains($o, '<img src=x') || str_contains($o, '<b>s</b>');
     $zySayfa = [];
-    foreach (['' => 'şu an', '/gecmis?aralik=30' => 'geçmiş', '/guvenlik?saat=720' => 'güvenlik', '/ziyaretci/' . $zyZ => 'ziyaretçi', '/ip?ip=203.0.113.66' => 'ip',
+    foreach (['' => 'özet', '/canli' => 'şu an', '/gecmis?aralik=30' => 'geçmiş', '/gecmis?aralik=7&supheli=1&ic=1' => 'geçmiş süzgeçli', '/guvenlik?saat=720' => 'güvenlik', '/ziyaretci/' . $zyZ => 'ziyaretçi', '/ip?ip=203.0.113.66' => 'ip',
         '/gecmis?aralik=ozel&bas=2026-13-45&bit=x' => 'geçersiz tarih', '/ip?ip=1.2.3' => 'geçersiz ip', '/ziyaretci/zzzz' => 'geçersiz özet'] as $yol => $ad) {
         [$k, $o] = $zyIstek($zyAdmin . '/ziyaretciler' . $yol, ['admin' => $zyTam]);
         $zySayfa[$ad] = [$k, $zySorun($o), $zyXss($o), (bool) preg_match('/<script(?![^>]*\bsrc=)(?![^>]*application\/json)[^>]*>/i', $o)];
     }
     $eq('ziyaretçi panel: tüm ekranlar 200, uyarısız, XSS kaçışlı, satır içi betik yok; geçersiz girdi güvenli', $zySayfa, [
-        'şu an' => [200, false, false, false], 'geçmiş' => [200, false, false, false], 'güvenlik' => [200, false, false, false], 'ziyaretçi' => [200, false, false, false],
+        'özet' => [200, false, false, false], 'şu an' => [200, false, false, false], 'geçmiş' => [200, false, false, false], 'geçmiş süzgeçli' => [200, false, false, false], 'güvenlik' => [200, false, false, false], 'ziyaretçi' => [200, false, false, false],
         'ip' => [200, false, false, false], 'geçersiz tarih' => [200, false, false, false], 'geçersiz ip' => [302, false, false, false], 'geçersiz özet' => [404, false, false, false]]);
     [, $zyO] = $zyIstek($zyAdmin . '/ziyaretciler/ziyaretci/' . $zyZ, ['admin' => $zyTam]);
     $eq('ziyaretçi ayrıntı: UA ve yol kaçışlı görünür, IP bağlantısı, oturum yolu', [str_contains($zyO, e($zyXssUa)), str_contains($zyO, e($zyXssYol)), str_contains($zyO, '203.0.113.66'),

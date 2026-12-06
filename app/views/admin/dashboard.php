@@ -24,6 +24,22 @@
   <?php if ($isAdmin): ?><a class="stat <?= $errors7 ? 'stat-warn' : '' ?>" href="<?= e(admin_path('gunluk')) ?>"><b><?= (int) $errors7 ?></b><span>Son 7 günde hata kaydı</span></a><?php endif; ?>
 </div>
 
+<?php if (!empty($og) && is_array($og)): ?>
+<section class="card og-panel-ozet" aria-labelledby="og-panel-ozet-baslik">
+  <div class="page-head"><h2 id="og-panel-ozet-baslik">Otomatik güncelleme</h2>
+    <a class="btn btn-ghost btn-sm" href="<?= e(admin_path('otomatik-guncelleme/notlar')) ?>">Güncelleme notları</a></div>
+  <?php if (empty($og['aktif'])): ?><p class="muted">Otomatik güncelleme kapalı; değerler yalnız panelden elle sorgulanır.</p><?php endif; ?>
+  <div class="stats">
+    <a class="stat <?= (int) $og['alarm'] > 0 ? 'stat-warn' : '' ?>" href="<?= e(admin_path('otomatik-guncelleme/notlar?onem=alarm&okunmamis=1')) ?>#notlar"><b><?= (int) $og['alarm'] ?></b><span>Okunmamış alarm</span></a>
+    <a class="stat <?= (int) $og['uyari'] > 0 ? 'stat-warn' : '' ?>" href="<?= e(admin_path('otomatik-guncelleme/notlar?onem=uyari&okunmamis=1')) ?>#notlar"><b><?= (int) $og['uyari'] ?></b><span>Okunmamış uyarı</span></a>
+    <a class="stat <?= (int) $og['bekleyen'] > 0 ? 'stat-warn' : '' ?>" href="<?= e(admin_path('otomatik-guncelleme/notlar')) ?>#oneriler"><b><?= (int) $og['bekleyen'] ?></b><span>Onay bekleyen öneri</span></a>
+    <a class="stat <?= (int) $og['karantina'] > 0 ? 'stat-warn' : '' ?>" href="<?= e(admin_path('otomatik-guncelleme/notlar')) ?>#karantina"><b><?= (int) $og['karantina'] ?></b><span>Karantina (son 7 gün)</span></a>
+  </div>
+  <?php if (is_array($og['ozet'] ?? null)): ?><p class="og-gece-ozet"><strong>Son gece özeti:</strong> <?= e((string) $og['ozet']['baslik']) ?></p>
+  <?php elseif (!empty($og['aktif'])): ?><p class="muted">Henüz gece özeti yok (ilk cron koşusundan sonra görünür).</p><?php endif; ?>
+</section>
+<?php endif; ?>
+
 <section class="card">
   <h2>Son işlemler</h2>
   <?php if (!$logs): ?>

@@ -77,4 +77,4 @@ $s = Mz::sorgu(['olay' => 'evlenme', 'bas' => '2026-02-30'], $mzB);
 $eq('mazeret: geçersiz tarih', [$s['hata'], $s['hataAlan']], [Mz::MESAJ['bas'], ['bas']]);
 $s = Mz::sorgu(['olay' => 'evlenme', 'bas' => '2015-06-01'], $mzB);
 $eq('mazeret: 2016 öncesi', $s['hata'], Mz::MESAJ['bas']);
-$eq('mazeret: bayram tarihi eksik yıl', [$mz('isci', 'evlenme', '2026-12-07')['bayramEksik'], $mz('isci', 'evlenme', '2027-12-07')['bayramEksik']], [false, true]);
+$eq('mazeret: bayram tarihi eksik yıl', [$mz('isci', 'evlenme', '2026-12-07')['bayramEksik'], $mz('isci', 'evlenme', '2027-12-07')['bayramEksik'], $mz('isci', 'evlenme', '2030-12-07')['bayramEksik']], [false, false, true]); // 2031 tanımsız

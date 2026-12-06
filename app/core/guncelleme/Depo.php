@@ -20,6 +20,8 @@ use App\Core\Tax;
  * Diğerleri yürürlük tarihli dönemli değer (param_values) olur; yıl devrinde App\Core\YilDevri yeni yıl başına taşır.
  * JSON tablo parametreleri (tur tablo_satir) BUGÜN yürürlükte olan yerde güncellenir: yayındaki, temel yıl başından sonra başlayan
  * bir dönemli kayıt varsa o satır (Tax::resolve kuralı), yoksa Site Ayarları'ndaki temel değer.
+ * Takvim hedefi (OG v2 T3, tur takvim): ['tablo' => 'takvim', 'skey' => 'takvim#<id>', 'valid_from' => null, 'id' => <id>]; ham değer
+ * kaydın {"tarih","aciklama","kaynak"} JSON'udur (oku/yaz aynı biçim; geri alma ve gölge geri okuması bu metni karşılaştırır).
  */
 class Depo
 {
@@ -107,9 +109,49 @@ class Depo
             . 'kendiliğinden taşınır; Site Ayarları temel değerini değiştirecekseniz o dönemdeki değeri kaldırın.';
     }
 
+    public static function takvimHedefi(int $id): array
+    {
+        return ['tablo' => 'takvim', 'skey' => 'takvim#' . $id, 'valid_from' => null, 'id' => $id];
+    }
+
+    /** @return array{id: int, tarih: string, baslik: string, aciklama: string, kaynak: string, tur: string, is_active: int}|null */
+    public function takvimSatiri(int $id): ?array
+    {
+        $r = $this->db()->fetch('SELECT id, tarih, baslik, aciklama, kaynak, tur, is_active FROM takvim WHERE id = ?', [$id]);
+        return $r ? ['id' => (int) $r['id'], 'tarih' => substr((string) $r['tarih'], 0, 10), 'baslik' => (string) $r['baslik'],
+            'aciklama' => (string) $r['aciklama'], 'kaynak' => (string) $r['kaynak'], 'tur' => (string) $r['tur'], 'is_active' => (int) $r['is_active']] : null;
+    }
+
+    /** Takvim kaydının ham değeri (oku/yaz biçimi). */
+    public static function takvimMetni(string $tarih, string $aciklama, string $kaynak): string
+    {
+        return (string) json_encode(['tarih' => $tarih, 'aciklama' => $aciklama, 'kaynak' => $kaynak], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    /** Takvim ham değerinin biçim hatası (null = geçerli): tarih Y-m-d, açıklama ≤ 1000, kaynak ≤ 300 karakter. */
+    public static function takvimBicimHatasi(?string $metin): ?string
+    {
+        $d = $metin === null ? null : json_decode($metin, true);
+        if (!is_array($d) || !is_string($d['tarih'] ?? null) || !is_string($d['aciklama'] ?? null) || !is_string($d['kaynak'] ?? null)) {
+            return 'takvim kaydı değeri geçersiz.';
+        }
+        $dt = \DateTimeImmutable::createFromFormat('!Y-m-d', $d['tarih']);
+        if ($dt === false || $dt->format('Y-m-d') !== $d['tarih']) {
+            return 'geçersiz takvim tarihi.';
+        }
+        if (mb_strlen($d['aciklama']) > 1000 || mb_strlen($d['kaynak']) > 300) {
+            return 'takvim açıklaması (1000) ya da kaynak metni (300) çok uzun.';
+        }
+        return null;
+    }
+
     /** Hedefteki ham değer; satır yoksa null. */
     public function oku(array $hedef): ?string
     {
+        if ($hedef['tablo'] === 'takvim') {
+            $r = $this->takvimSatiri((int) $hedef['id']);
+            return $r === null ? null : self::takvimMetni($r['tarih'], $r['aciklama'], $r['kaynak']);
+        }
         if ($hedef['tablo'] === 'settings') {
             $v = $this->db()->value("SELECT svalue FROM settings WHERE sgroup = 'parametreler' AND skey = ?", [$hedef['skey']]);
         } else {
@@ -122,6 +164,18 @@ class Depo
     public function yaz(array $hedef, ?string $deger): void
     {
         $db = $this->db();
+        if ($hedef['tablo'] === 'takvim') {
+            if (($h = self::takvimBicimHatasi($deger)) !== null) {
+                throw new GuncellemeHatasi('Takvim kaydı #' . (int) $hedef['id'] . ': ' . $h, 422);
+            }
+            $v = json_decode((string) $deger, true);
+            $n = $db->update('takvim', ['tarih' => $v['tarih'], 'aciklama' => $v['aciklama'], 'kaynak' => $v['kaynak'], 'updated_at' => Database::now()],
+                'id = :id', ['id' => (int) $hedef['id']]);
+            if ($n === 0 && $this->takvimSatiri((int) $hedef['id']) === null) {
+                throw new GuncellemeHatasi('Takvim kaydı bulunamadı: #' . (int) $hedef['id'], 404);
+            }
+            return;
+        }
         if ($hedef['tablo'] === 'settings') {
             if ($deger === null) {
                 throw new GuncellemeHatasi('Temel değer silinemez.', 422);

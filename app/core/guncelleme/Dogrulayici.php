@@ -15,10 +15,22 @@ use App\Core\Tax;
  *  - Süreklilik: eski değer değişiyorsa (tablo satırı / aynı yürürlük tarihli dönem değeri) → güvenli değil; tabloda yeni satır
  *    son satırdan sonra gelmeli ve "YYYY-AA" anahtarlarında ay atlanmamalı → değilse güvenli değil; bir yıldan eski yürürlük → güvenli değil.
  *  - Kaynak otomatikUygunMu() false ya da değişikliği guvenli=false bildirdiyse → güvenli değil.
- * 'guvenli' yalnız daraltılır; güvenli olmayan değişiklik "onay bekliyor" önerisi olur.
+ *  - Parametre profili (Profiller, OG v2): mutlak aralık dışı (D) ya da birim/ölçek hatası (B) → 'karantina' = true (hiç uygulanmaz,
+ *    onaya da sunulmaz); sıçrama eşiği aşımı (D) → güvenli değil (onay). Profil varsa eski genel ±%50 kuralı yerine profil eşiği geçer.
+ *  - Önceki yıla ait dönemli değer (yürürlük < temel yıl başı; Y5) → güvenli değil (C).
+ *  - Takvim kaydı (tur takvim, OG v2 T3; yalnız TakvimKaynagi): kayıt var ve yayında olmalı, değer biçimi geçerli (aksi biçim hatası).
+ *    Yön ve pencere: yeni son gün mevcut son günden ÖNCE olamaz (geçmişe kaydırma yok), bugünden önce olamaz ve mevcut tarihten en çok
+ *    TAKVIM_AZAMI_ILERI gün ileride olabilir → aksi 'karantina' (D). Tarih değişen her kayıt güvenli değil (C, onay); yeni gün iş günü
+ *    değilse ayrıca not edilir. Değişmeyen kayıt atılır. Tek istisna: tarih ve dayanak aynı, açıklamadan yalnız "GİB takvimi
+ *    yayımlanınca teyit edilmelidir." ibaresi kalkıyorsa kaynağın 'guvenli'si korunur (otomatik uygulanabilir; Profiller 'takvim').
+ * 'guvenli' yalnız daraltılır; güvenli olmayan değişiklik "onay bekliyor" önerisi olur. Her değişikliğe 'kategori' (ilk bulgunun kodu,
+ * yoksa null) ve 'karantina' (bool) alanları eklenir.
  */
 final class Dogrulayici
 {
+    /** Takvim son gününün bir öneriyle en çok kaç gün ileri alınabileceği (süre uzatımları pratikte 1–10 gün). */
+    public const TAKVIM_AZAMI_ILERI = 30;
+
     public function __construct(private Depo $depo, private ?string $bugun = null)
     {
     }
@@ -42,7 +54,18 @@ final class Dogrulayici
             $d += ['anahtar' => null, 'eski' => null, 'yeni' => '', 'deger' => null, 'valid_from' => null, 'aciklama' => '',
                 'guvenli' => true, 'aralik' => null, 'neden' => '', 'uygulandi' => false];
             $d['guvenli'] = (bool) $d['guvenli'];
+            $d['kategori'] = null;
+            $d['karantina'] = false;
             $d['uygulandi'] = false;
+            if ($d['tur'] === 'takvim') {
+                $r = $kaynak instanceof TakvimKaynagi ? $this->takvim($d, $bugun) : 'kaynak takvim kaydı değiştiremez.';
+                if (is_string($r)) {
+                    $hatalar[] = 'Takvim kaydı #' . (is_scalar($d['anahtar']) ? (string) $d['anahtar'] : '?') . ': ' . $r;
+                } elseif ($r !== null) {
+                    $out[] = $r;
+                }
+                continue;
+            }
             if (!in_array($d['param'], $izinli, true)) {
                 $hatalar[] = $d['param'] . ': kaynak bu parametreyi güncelleyemez.';
                 continue;
@@ -86,6 +109,72 @@ final class Dogrulayici
         return [$out, $hatalar];
     }
 
+    /** @return array<string, mixed>|string|null takvim değişikliği, biçim hatası metni ya da null (değişiklik yok) */
+    private function takvim(array $d, string $bugun): array|string|null
+    {
+        $id = is_scalar($d['anahtar']) && ctype_digit((string) $d['anahtar']) ? (int) $d['anahtar'] : 0;
+        $v = $d['deger'];
+        if ($id <= 0 || $d['param'] !== 'takvim' || !is_array($v)) {
+            return 'geçersiz takvim değişikliği.';
+        }
+        $r = $this->depo->takvimSatiri($id);
+        if ($r === null) {
+            return 'kayıt bulunamadı.';
+        }
+        if ($r['is_active'] !== 1) {
+            return 'kayıt yayında değil.';
+        }
+        $yeniTarih = is_string($v['tarih'] ?? null) ? $v['tarih'] : '';
+        $yeni = Depo::takvimMetni($yeniTarih, is_string($v['aciklama'] ?? null) ? trim($v['aciklama']) : $r['aciklama'],
+            is_string($v['kaynak'] ?? null) ? trim($v['kaynak']) : $r['kaynak']);
+        if (($h = Depo::takvimBicimHatasi($yeni)) !== null) {
+            return $h;
+        }
+        $eski = Depo::takvimMetni($r['tarih'], $r['aciklama'], $r['kaynak']);
+        if ($yeni === $eski) {
+            return null;
+        }
+        // Eskimiş öneri: öneri oluşturulduktan sonra kayıt (açıklama dahil) panelden değiştiyse onay o değişikliği EZMEZ
+        $taban = substr(hash('sha256', $eski), 0, 16);
+        if (isset($d['deger']['taban']) && $d['deger']['taban'] !== $taban) {
+            return 'kayıt bu öneriden sonra değiştirilmiş (öneri eskimiş); yeniden sorgulayın.';
+        }
+        $v = (array) json_decode($yeni, true) + ['taban' => $taban];
+        $d['deger'] = $v;
+        $d['yeni'] = $yeniTarih;
+        $d['eski'] = $r['tarih'];
+        $d['param_adi'] = $r['baslik'];
+        // Öneri kartı (denetim m4): onayla yazılacak tam metin eskisiyle birlikte görünsün
+        $d['takvim_metin'] = ['eski_aciklama' => (string) $r['aciklama'], 'yeni_aciklama' => (string) ($v['aciklama'] ?? ''),
+            'eski_kaynak' => (string) $r['kaynak'], 'yeni_kaynak' => (string) ($v['kaynak'] ?? '')];
+        if ($yeniTarih !== $r['tarih']) {
+            $sinir = (new \DateTimeImmutable($r['tarih']))->modify('+' . self::TAKVIM_AZAMI_ILERI . ' days')->format('Y-m-d');
+            if ($yeniTarih < $r['tarih']) {
+                $this->guvensiz($d, 'Son gün öne (geçmişe) kaydırılamaz: mevcut ' . $r['tarih'] . ', önerilen ' . $yeniTarih . '.', 'D');
+                $d['karantina'] = true;
+            } elseif ($yeniTarih < $bugun) {
+                $this->guvensiz($d, 'Önerilen son gün (' . $yeniTarih . ') geçmişte kalıyor.', 'D');
+                $d['karantina'] = true;
+            } elseif ($yeniTarih > $sinir) {
+                $this->guvensiz($d, 'Son gün en çok ' . self::TAKVIM_AZAMI_ILERI . ' gün ileri alınabilir (önerilen ' . $yeniTarih . ', sınır ' . $sinir . ').', 'D');
+                $d['karantina'] = true;
+            }
+            $this->guvensiz($d, 'Takvim son günü değişiyor; yönetici onayı gerekir.', 'C');
+            if (!\App\Core\Takvim::isGunu(new \DateTimeImmutable($yeniTarih))) {
+                $this->guvensiz($d, 'Önerilen son gün iş günü değil.', 'C');
+            }
+        }
+        // Tek otomatik istisna (karar 2026-12-05): tarih ve dayanak aynı, açıklamadan YALNIZ "teyit edilmeli" ibaresi kalkıyor
+        $yalnizTeyit = $yeniTarih === $r['tarih'] && $v['kaynak'] === $r['kaynak']
+            && str_contains($r['aciklama'], Kaynaklar\GibVergiTakvimi::TEYIT_IBARESI)
+            && $v['aciklama'] === Kaynaklar\GibVergiTakvimi::ibareKaldir($r['aciklama']);
+        if (!$yalnizTeyit && ($d['guvenli'] || $d['neden'] === '')) {
+            // Diğer her takvim değişikliği (tarih ya da açıklama) onaya düşer
+            $this->guvensiz($d, 'Takvim kaydının açıklaması değişiyor (tarih aynı); yönetici onayı gerekir.', 'C');
+        }
+        return $d;
+    }
+
     /** @return array<string, mixed>|string|null değişiklik, biçim hatası metni ya da null (değişiklik yok) */
     private function deger(array $d, string $bugun): array|string|null
     {
@@ -111,7 +200,7 @@ final class Dogrulayici
                 return null;
             }
             $d['eski'] = $mevcut;
-            $this->guvensiz($d, $hedef['tablo'] === 'settings' ? 'Mevcut değer (Site Ayarları) değişiyor.' : 'Bu yürürlük tarihli mevcut değer değişiyor.');
+            $this->guvensiz($d, $hedef['tablo'] === 'settings' ? 'Mevcut değer (Site Ayarları) değişiyor.' : 'Bu yürürlük tarihli mevcut değer değişiyor.', 'C');
         } else {
             $etkin = Tax::getAt($d['param'], $dt);
             if ($etkin !== '' && Tablo::esit(self::sayiMi($etkin), self::sayiMi($yeni))) {
@@ -120,13 +209,26 @@ final class Dogrulayici
             $d['eski'] = $etkin === '' ? null : $etkin;
         }
         if ($vf < date('Y-m-d', strtotime($bugun . ' -1 year'))) {
-            $this->guvensiz($d, 'Yürürlük tarihi bir yıldan eski.');
+            $this->guvensiz($d, 'Yürürlük tarihi bir yıldan eski.', 'C');
+        }
+        if ($hedef['tablo'] === 'param_values' && $vf < sprintf('%04d-01-01', Tax::baseYear())) {
+            // Y5: yıl devrinden sonra gelen önceki yıl değeri yalnız o yılın tarihlerinde geçerli olur; yeni temel yıla taşınmaz
+            $this->guvensiz($d, 'Önceki yıla ait değer (temel yıl ' . Tax::baseYear() . '): onaylanırsa yalnız ' . substr($vf, 0, 4)
+                . ' tarihlerinde geçerli olur; yeni yıl için Parametre dönemlerinde 1 Ocak dönemine de girin.', 'C');
         }
         if (is_array($d['aralik'])) {
             $this->aralik($d, $yeni);
-        } elseif (is_numeric($yeni) && is_numeric($d['eski']) && (float) $d['eski'] != 0.0
+        }
+        if (Profiller::bul($d['param']) !== null) {
+            $onceki = $d['eski'];
+            if ($onceki === null && ($ok = Profiller::oncekiAnahtar($d['param'])) !== null) {
+                $onceki = Tax::getAt($ok, $dt);
+                $onceki = $onceki === '' ? null : $onceki;
+            }
+            $this->profil($d, $yeni, $onceki);
+        } elseif (!is_array($d['aralik']) && is_numeric($yeni) && is_numeric($d['eski']) && (float) $d['eski'] != 0.0
             && abs((float) $yeni / (float) $d['eski'] - 1) > 0.5) {
-            $this->guvensiz($d, 'Değer öncekine göre %50\'den fazla değişiyor.');
+            $this->guvensiz($d, 'Değer öncekine göre %50\'den fazla değişiyor.', 'D');
         }
         return $d;
     }
@@ -146,6 +248,7 @@ final class Dogrulayici
         }
         $harita = Tablo::harita($tablo, $liste);
         $sonAnahtar = $harita === [] ? '' : (string) max(array_map('strval', array_keys($harita)));
+        $sonDeger = $sonAnahtar === '' ? null : ($harita[$sonAnahtar] ?? null);
         usort($satirlar, static fn ($a, $b) => strcmp((string) $a['anahtar'], (string) $b['anahtar']));
         $out = [];
         $hatalar = [];
@@ -178,19 +281,25 @@ final class Dogrulayici
                     continue;
                 }
                 $d['eski'] = Sonuc::metin($harita[$k]);
-                $this->guvensiz($d, 'Tablodaki mevcut satırın değeri değişiyor.');
+                $onceki = $harita[$k];
+                $this->guvensiz($d, 'Tablodaki mevcut satırın değeri değişiyor.', 'C');
             } else {
                 $d['eski'] = null;
+                $onceki = $sonDeger;
                 if ($sonAnahtar !== '' && strcmp($k, $sonAnahtar) < 0) {
-                    $this->guvensiz($d, 'Yeni satır tablonun sonuna değil araya ekleniyor.');
+                    $this->guvensiz($d, 'Yeni satır tablonun sonuna değil araya ekleniyor.', 'C');
                 } elseif (($beklenen = Tablo::sonrakiAy($sonAnahtar)) !== null && $k !== $beklenen) {
-                    $this->guvensiz($d, 'Ay atlanmış: beklenen ' . $beklenen . ', gelen ' . $k . '. Kaynak yalnız son dönemi okur; aradaki ay(lar) kendiliğinden doldurulmaz, onaylamadan önce tabloya elle ekleyin.');
+                    $this->guvensiz($d, 'Ay atlanmış: beklenen ' . $beklenen . ', gelen ' . $k . '. Kaynak yalnız son dönemi okur; aradaki ay(lar) kendiliğinden doldurulmaz, onaylamadan önce tabloya elle ekleyin.', 'C');
                 }
-                $sonAnahtar = strcmp($k, $sonAnahtar) > 0 ? $k : $sonAnahtar;
+                if (strcmp($k, $sonAnahtar) > 0) {
+                    $sonAnahtar = $k;
+                    $sonDeger = $v;
+                }
             }
             if (is_array($d['aralik'])) {
                 $this->aralik($d, $v);
             }
+            $this->profil($d, $v, $onceki);
             $out[] = $d;
         }
         if ($out !== []) {
@@ -222,12 +331,26 @@ final class Dogrulayici
         }
         [$min, $max] = array_values($d['aralik']) + [null, null];
         if (!is_numeric($v) || ($min !== null && (float) $v < (float) $min) || ($max !== null && (float) $v > (float) $max)) {
-            $this->guvensiz($d, 'Değer beklenen aralığın dışında (' . Sonuc::metin($min) . ' – ' . Sonuc::metin($max) . ').');
+            $this->guvensiz($d, 'Değer beklenen aralığın dışında (' . Sonuc::metin($min) . ' – ' . Sonuc::metin($max) . ').', 'D');
         }
     }
 
-    private function guvensiz(array &$d, string $neden): void
+    /** Profil bulguları: karantina (B/D) ya da onay (sıçrama, D). */
+    private function profil(array &$d, mixed $yeni, mixed $onceki): void
     {
+        foreach (Profiller::denetle($d['param'], $yeni, $onceki) as $b) {
+            $this->guvensiz($d, $b['neden'], $b['kategori']);
+            if ($b['karar'] === Profiller::KARANTINA) {
+                $d['karantina'] = true;
+            }
+        }
+    }
+
+    private function guvensiz(array &$d, string $neden, ?string $kategori = null): void
+    {
+        if ($kategori !== null && ($d['kategori'] ?? null) === null) {
+            $d['kategori'] = $kategori;
+        }
         if ($d['guvenli']) {
             $d['neden'] = $neden;
         } elseif (!str_contains((string) $d['neden'], $neden)) {

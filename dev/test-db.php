@@ -28,6 +28,20 @@ if (App\Core\Config::isTest() && !defined('MUHASEBE_TEST_DB_HAZIR')) {
     if (getenv('MUHASEBE_TEST_DB_KORU') !== '1' || !dev_mysql_tables($__pdo)) {
         dev_mysql_drop_all($__pdo);
         dev_mysql_install($__pdo, dirname(__DIR__));
+        // Şema koruması (K1): migration'ların eklediği tablo/sütun/indeks schema.sql'de yoksa açık hata. Koruma veriye de
+        // dokunduğu için test veritabanı ardından yeniden kurulur. MUHASEBE_SEMA_KORUMA=0 ile atlanır (önerilmez).
+        if (getenv('MUHASEBE_SEMA_KORUMA') !== '0') {
+            $__fark = dev_mysql_schema_guard($__pdo);
+            dev_mysql_drop_all($__pdo);
+            dev_mysql_install($__pdo, dirname(__DIR__));
+            if ($__fark) {
+                fwrite(STDERR, "HATA (şema koruması): database/schema.sql migration'ların şemasını içermiyor; seed bu migration'ları "
+                    . "\"uygulandı\" işaretlediği için yeni kurulumda hiç koşmazlar. DDL'i schema.sql'e işleyip dev/setup.php ile "
+                    . "database.sql'i yeniden üretin:\n - " . implode("\n - ", array_slice($__fark, 0, 40)) . "\n");
+                exit(2);
+            }
+            unset($__fark);
+        }
     }
     unset($__pdo, $__cfg);
     $__mig = App\Core\Migrator::run();

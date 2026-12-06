@@ -24,7 +24,7 @@ $paramNot = static function (array $p) use ($fmt): string {
     return $p['yil'] . ' parametreleri: gerçek kişi %' . $fmt($p['gercek']) . ' (gelir vergisi tarifesinin ilk dilim oranı); kurum genel %' . $fmt($k['genel'])
         . ', finansal kurum, YİD/KÖİ ve tasarruf finansman şirketleri %' . $fmt($k['finans']) . ', asgari kurumlar vergisi %' . $fmt($k['asgari'])
         . ', indirim ihracat ' . $fmt($k['ihracat']) . ', üretim ' . $fmt($k['uretim']) . ', halka arz ' . $fmt($k['halkaArz'])
-        . ' puan. Ödeme son günleri: ' . implode(', ', $gunler) . '.';
+        . ' puan. Ödeme son günleri: ' . implode(', ', $gunler) . '.' . ($k['uretimNot'] ?? '');
 };
 $kurumMu = $in['mukellef'] === 'kurum';
 $kOnly = $kurumMu ? '' : ' hidden';
@@ -38,8 +38,8 @@ $satirlar = [
     'stopaj' => ['Kesilen stopaj', 'kesilen stopaj (kümülatif)'],
 ];
 $kurumSatirlar = [
-    'ihracat' => ['İhracat kazancı (5 puan)', 'ihracat kazancı'],
-    'uretim' => ['Üretim kazancı (1 puan)', 'üretim kazancı'],
+    'ihracat' => ['İhracat kazancı (matrah payı)', 'ihracat kazancı'],
+    'uretim' => ['Üretim kazancı (matrah payı)', 'üretim kazancı'],
     'asgaridus' => ['Asgari matrahtan düşülebilen', 'asgari matrahtan düşülebilen tutar'],
 ];
 $giris = static function (array $rows) use ($in, $inv): string {
@@ -114,7 +114,7 @@ for ($c = 1; $c <= 4; $c++) {
           <tbody><?= $giris($kurumSatirlar) ?></tbody>
         </table>
       </div>
-      <small class="muted gv-ipucu">İhracat ve üretim kazancı matrah içindeki kümülatif tutardır; indirim en fazla matrah kadar uygulanır. Asgari matrahtan düşülebilenler KVK md. 32/C'de sayılan istisna ve indirimlerdir (ör. yurt içi iştirak kazançları, teknokent ve Ar-Ge kazançları).</small>
+      <small class="muted gv-ipucu">İhracat ve üretim kazancı matrah içindeki kümülatif paydır: matrah × (kazanç ÷ ticari bilanço kârı); indirim en fazla matrah kadar uygulanır. İndirim puanları dönem parametrelerindedir (2027'den itibaren üretim 12,5 puan, ihraç edilen ürünlerin kazancı üretim satırına yazılır; %30 oranlı kurumlarda üretim kazancı hesaplanmaz). Asgari matrahtan düşülebilenler KVK md. 32/C'de sayılan istisna ve indirimlerdir (ör. yurt içi iştirak kazançları, teknokent ve Ar-Ge kazançları).</small>
       <label class="check mt-3"><input type="checkbox" name="halka_arz" value="1" <?= $in['halka_arz'] === '1' ? 'checked' : '' ?>> Payları ilk kez halka arz edildi (5 dönem, 2 puan indirim)</label>
       <label class="check mt-3"><input type="checkbox" name="asgari_muaf" value="1" <?= $in['asgari_muaf'] === '1' ? 'checked' : '' ?>> Asgari vergi uygulanmaz (faaliyete başlanan ilk 3 hesap dönemi, hasılat esaslı kazanç vb.)</label>
       <input type="hidden" name="zarar_asgari" value="0">

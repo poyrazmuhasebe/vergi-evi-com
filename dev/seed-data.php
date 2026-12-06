@@ -77,7 +77,7 @@ $settings = [
     ['head_code', '', 'analitik', '<head> içine eklenecek ek kod (yalnızca güvendiğiniz kod; çerez kullanan izleme kodu eklemeyin, onay bandı bunları yönetmez)', 'code', 5],
     ['body_end_code', '', 'analitik', '</body> öncesine eklenecek ek kod', 'code', 6],
     // Çerezsiz ziyaretçi kaydı (App\Core\Ziyaretci; migration 0074)
-    ['ziyaretci_kaydi', '1', 'analitik', 'Çerezsiz ziyaretçi kaydı (Yönetim → Ziyaretçiler): IP, sayfa, cihaz, konum 30 gün tutulur; kapalıyken hiçbir istek kaydedilmez', 'bool', 7],
+    ['ziyaretci_kaydi', '1', 'analitik', 'Çerezsiz ziyaretçi kaydı (Yönetim → Ziyaretçiler): tam IP ve tarayıcı bilgisi 7 gün sonra kısaltılır, ayrıntı kayıtları 30 gün sonra silinir; kapalıyken hiçbir istek kaydedilmez', 'bool', 7],
 
     // Ortak yıllık parametreler (app/core/Tax.php varsayılanlarıyla aynı). Kaynak: docs/ARASTIRMA_SEO_TASARIM.md §2.8
     ['parametre_yili', '2026', 'parametreler', 'Parametrelerin geçerli olduğu yıl (sayfalarda gösterilir)', 'text', 1],
@@ -124,6 +124,8 @@ $settings = [
 
     ['robots_txt', '', 'gizli', '', 'code', 0],
     ['site_indexing', '1', 'gizli', '', 'bool', 0],
+    // Ziyaretçi v2 sınıflama sürümü (migration 0082; App\Core\Ziyaretci\Depo::SINIFLAMA_SURUM): yeni kurulumda yeniden hesaplanacak geçmiş yok → güncel.
+    ['ziyaretci_siniflama_surum', '1', 'gizli', '', 'text', 99],
 ];
 
 $categories = [

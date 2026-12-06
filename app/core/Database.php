@@ -15,6 +15,7 @@ final class Database
     private static ?Database $instance = null;
     private PDO $pdo;
     private string $driver;
+    private int $savepointNo = 0;
 
     private function __construct()
     {
@@ -120,17 +121,65 @@ final class Database
         return $this->query("DELETE FROM {$table} WHERE {$where}", $params)->rowCount();
     }
 
+    /**
+     * İşlem içinde çalıştırır. İÇ İÇE çağrı (dışarıda açık işlem varken: ör. otomatik güncellemenin gölge denetimi Uygulayici'yi kendi
+     * BEGIN … ROLLBACK işlemi içinde çağırır) SAVEPOINT kullanır: iç hata yalnız kendi noktasına döner, dış işlem sürer; iç başarı
+     * RELEASE ile dış işleme katılır (asıl COMMIT/ROLLBACK dışarıdakinindir). Örtük commit (DDL) işlemi kapattıysa nokta komutu atlanır.
+     */
     public function transaction(callable $fn): mixed
     {
+        if ($this->pdo->inTransaction()) {
+            $ad = 'sp_' . (++$this->savepointNo);
+            $this->pdo->exec('SAVEPOINT ' . $ad);
+            try {
+                $result = $fn($this);
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->exec('RELEASE SAVEPOINT ' . $ad);
+                }
+                return $result;
+            } catch (\Throwable $e) {
+                if ($this->pdo->inTransaction()) {
+                    $this->pdo->exec('ROLLBACK TO SAVEPOINT ' . $ad);
+                }
+                throw $e;
+            }
+        }
         $this->pdo->beginTransaction();
         try {
             $result = $fn($this);
             $this->pdo->commit();
             return $result;
         } catch (\Throwable $e) {
-            $this->pdo->rollBack();
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
             throw $e;
         }
+    }
+
+    /** Açık işlem var mı (gölge denetiminin örtük commit nöbetçisi). */
+    public function inTransaction(): bool
+    {
+        return $this->pdo->inTransaction();
+    }
+
+    /** Dış işlem başlatır (yalnız gölge denetimi gibi kendisi ROLLBACK edecek çağıranlar; olağan yazımlar transaction() kullanır). */
+    public function begin(): void
+    {
+        if ($this->pdo->inTransaction()) {
+            throw new \LogicException('Açık bir veritabanı işlemi varken yeni dış işlem başlatılamaz.');
+        }
+        $this->pdo->beginTransaction();
+    }
+
+    /** Açık dış işlemi geri alır; işlem yoksa (örtük commit) false döner. */
+    public function rollBack(): bool
+    {
+        if (!$this->pdo->inTransaction()) {
+            return false;
+        }
+        $this->pdo->rollBack();
+        return true;
     }
 
     public static function now(): string

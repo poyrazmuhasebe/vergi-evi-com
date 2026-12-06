@@ -12,6 +12,8 @@ use App\Core\Guncelleme\GizliAyar;
 use App\Core\Guncelleme\GuncellemeHatasi;
 use App\Core\Guncelleme\IzlemeKaynagi;
 use App\Core\Guncelleme\Kaynak;
+use App\Core\Guncelleme\NotDeposu;
+use App\Core\Guncelleme\Notlar;
 use App\Core\Guncelleme\Sonuc;
 use App\Core\Guncelleme\Yonetici;
 use App\Core\Request;
@@ -65,7 +67,7 @@ final class OtomatikGuncellemeController extends AdminController
             'q' => AdminListe::q($req),
             'kategori' => mb_substr($req->str('kategori'), 0, 40),
             'siklik' => mb_substr($req->str('siklik'), 0, 20),
-            'durum' => AdminListe::secim($req, 'durum', ['guncel', 'guncelleme_var', 'hata', 'bekliyor', 'yok']),
+            'durum' => AdminListe::secim($req, 'durum', ['guncel', 'guncelleme_var', 'hata', 'karantina', 'eksik', 'okunamadi', 'bekliyor', 'yok']),
             'mod' => AdminListe::secim($req, 'mod', ['otomatik', 'oneri', 'pasif']),
         ];
         $ayar = $this->ayarDurumu($hazir);
@@ -80,6 +82,7 @@ final class OtomatikGuncellemeController extends AdminController
             'bildirimler' => $bildirimler,
             'evds' => ['kayitli' => GizliAyar::varMi(GizliAyar::EVDS), 'bozuk' => GizliAyar::bozukMu(GizliAyar::EVDS)],
             'genelYetki' => Auth::can(self::GENEL_IZIN),
+            'notRozet' => NotDeposu::rozet(),
             'sonGecmis' => $sonGecmis,
             'yollar' => self::yollar(),
             'csrf' => Csrf::token(),
@@ -192,7 +195,7 @@ final class OtomatikGuncellemeController extends AdminController
         if (!preg_match('/^[a-z0-9_]{2,60}$/', $kod)) {
             Response::json(['ok' => false, 'message' => 'Geçersiz kaynak kodu.'], 422);
         }
-        @set_time_limit(30);
+        @set_time_limit(45); // kaynak ≤10 sn + gölge denetimi (web'de ≤20 sn, Golge::WEB_SURE_SINIRI)
         try {
             $r = $this->y()->sorgula($kod, $uygula, 'panel', (int) (Auth::user()['id'] ?? 0));
         } catch (GuncellemeHatasi $e) {
@@ -246,6 +249,9 @@ final class OtomatikGuncellemeController extends AdminController
     {
         $this->requirePermission(self::IZIN);
         $this->tablolarGerekli($req);
+        if ($metot === 'oneriOnayla') {
+            @set_time_limit(45); // M6: onay da gölge (web ≤20 sn) + uygulama koşar
+        }
         if (!ctype_digit($id)) {
             $this->cevap($req, ['ok' => false, 'message' => 'Kayıt bulunamadı.'], 404, $capa);
         }
@@ -257,13 +263,100 @@ final class OtomatikGuncellemeController extends AdminController
         $this->cevap($req, $r, 200, $capa);
     }
 
-    private function cevap(Request $req, array $r, int $kod, string $capa): never
+    /** @param ?array $f notlar ekranı süzgeci (verilirse o süzgeçle notlar ekranına dönülür) */
+    private function cevap(Request $req, array $r, int $kod, string $capa, ?array $f = null): never
     {
         if ($req->isAjax()) {
             Response::json($r, $kod);
         }
         $this->flash(!empty($r['ok']) ? 'success' : 'error', (string) $r['message']);
-        $this->redirect(admin_path('otomatik-guncelleme') . $capa);
+        if ($f !== null) {
+            $this->redirect(AdminListe::url('otomatik-guncelleme/notlar', $f + ['sayfa' => (string) max(0, $req->int('sayfa'))]) . $capa);
+        }
+        // JS kapalıyken "Güncelleme notları" ekranından gelen onay/ret oraya döner
+        $this->redirect(admin_path($req->str('don') === 'notlar' ? 'otomatik-guncelleme/notlar' : 'otomatik-guncelleme') . $capa);
+    }
+
+    /**
+     * GET …/notlar — Güncelleme notları (İP-7): okunmamış uyarı/alarm özeti, onay bekleyen öneriler (gölge kanıtıyla), karantina kuyruğu
+     * (son 30 gün) ve süzülebilir not listesi (önem, kaynak, tür, yalnız okunmamış). İzin: parametre.
+     */
+    public function notlar(Request $req): void
+    {
+        $this->requirePermission(self::IZIN);
+        $hazir = Yonetici::tablolarHazir() && NotDeposu::tabloHazir();
+        $f = self::notSuzgeci($req);
+        $liste = ['kayitlar' => [], 'sayfa' => 1, 'sayfa_sayisi' => 1, 'toplam' => 0];
+        $bekleyenler = [];
+        $karantina = [];
+        $acikGecmis = [];
+        if ($hazir) {
+            $liste = (new NotDeposu())->liste($f, max(1, $req->int('sayfa', 1)));
+            $db = Database::instance();
+            $sql = 'SELECT g.*, COALESCE(NULLIF(a.name, \'\'), a.username) AS admin_adi FROM guncelleme_gecmis g LEFT JOIN admins a ON a.id = g.admin_id';
+            $bekleyenler = array_map([$this->y(), 'gecmisSatiri'], $db->fetchAll($sql . " WHERE g.onay_durumu = 'bekliyor' ORDER BY g.id DESC LIMIT 50"));
+            $karantina = array_map([$this->y(), 'gecmisSatiri'], $db->fetchAll($sql . " WHERE g.durum = 'karantina' AND g.zaman >= ? ORDER BY g.id DESC LIMIT 30",
+                [date('Y-m-d H:i:s', strtotime('-30 days'))]));
+            foreach ($db->fetchAll("SELECT DISTINCT gecmis_id FROM guncelleme_not WHERE durum = 'acik' AND gecmis_id IS NOT NULL AND tur IN ('karantina', 'golge_alarm')") as $r) {
+                $acikGecmis[(int) $r['gecmis_id']] = true;
+            }
+        }
+        $kaynakAdi = [];
+        foreach ($this->y()->kaynaklar() as $k) {
+            $kaynakAdi[$k->kod()] = $k->ad();
+        }
+        asort($kaynakAdi);
+        $this->view('admin/otomatik-guncelleme/notlar', [
+            'hazir' => $hazir, 'notlar' => $liste['kayitlar'], 'sayfa' => $liste['sayfa'], 'sayfaSayisi' => $liste['sayfa_sayisi'], 'toplam' => $liste['toplam'],
+            'f' => $f, 'ozet' => $hazir ? NotDeposu::ozetKutusu() : null, 'bekleyenler' => $bekleyenler, 'karantina' => $karantina, 'acikGecmis' => $acikGecmis,
+            'kaynakAdi' => $kaynakAdi, 'yollar' => self::yollar(), 'active' => 'otomatik-guncelleme/notlar',
+        ]);
+    }
+
+    /**
+     * POST …/notlar/okundu — okundu işaretle: 'tek' (tek not), 'id[]' (seçilenler), 'gecmis' (karantina kaydının açık notları) ya da
+     * 'tumu=1' (süzgece uyan tüm açık notlar; süzgeç alanları formda gizli). Okunan not silinmez; bilgi notları 180 gün sonra bakımda silinir.
+     */
+    public function okundu(Request $req): void
+    {
+        $this->requirePermission(self::IZIN);
+        if (!NotDeposu::tabloHazir()) {
+            $this->cevap($req, ['ok' => false, 'message' => 'Veritabanı güncellemesi gerekli (guncelleme_not tablosu yok).'], 503, '');
+        }
+        $depo = new NotDeposu();
+        $admin = (int) (Auth::user()['id'] ?? 0);
+        $f = self::notSuzgeci($req);
+        $tek = $req->int('tek');
+        $gecmis = $req->int('gecmis');
+        $idler = $req->input('id', []);
+        if ($tek > 0) {
+            $n = $depo->okundu([$tek], $admin);
+        } elseif ($gecmis > 0) {
+            $ids = array_map('intval', array_column(Database::instance()->fetchAll("SELECT id FROM guncelleme_not WHERE gecmis_id = ? AND durum = 'acik'", [$gecmis]), 'id'));
+            $n = $ids === [] ? 0 : $depo->okundu($ids, $admin);
+        } elseif (is_array($idler) && $idler !== []) {
+            $n = $depo->okundu(array_map(static fn ($v) => is_scalar($v) ? (int) $v : 0, $idler), $admin);
+        } elseif ($req->str('tumu') === '1') {
+            $n = $depo->okundu([], $admin, $f);
+        } else {
+            $this->cevap($req, ['ok' => false, 'message' => 'Okundu işaretlenecek not seçilmedi.'], 422, '', $f);
+        }
+        $r = ['ok' => true, 'message' => $n > 0 ? $n . ' not okundu olarak işaretlendi.' : 'Okunmamış not yoktu; değişiklik yapılmadı.', 'okunan' => $n,
+            'rozet' => NotDeposu::rozet()];
+        $this->cevap($req, $r, 200, '', $f);
+    }
+
+    /** @return array{onem: string, kod: string, tur: string, okunmamis: string} */
+    private static function notSuzgeci(Request $req): array
+    {
+        $kod = $req->str('kod');
+        $tur = $req->str('tur');
+        return [
+            'onem' => AdminListe::secim($req, 'onem', Notlar::ONEMLER),
+            'kod' => preg_match('/^[a-z0-9_]{2,60}$/', $kod) ? $kod : '',
+            'tur' => preg_match('/^[a-z0-9_]{2,30}$/', $tur) ? $tur : '',
+            'okunmamis' => $req->str('okunmamis') === '1' ? '1' : '',
+        ];
     }
 
     private function tablolarGerekli(Request $req, bool $json = false): void
@@ -361,7 +454,7 @@ final class OtomatikGuncellemeController extends AdminController
         if ($hazir && $son !== '') {
             // Son cron koşusunun kayıtları: koşu başında işaretlenen zamandan sonraki cron kayıtları (izleme bildirimleri ayrı sayılır)
             $r = Database::instance()->fetchAll("SELECT durum, uygulandi, onay_durumu FROM guncelleme_gecmis WHERE tetik = 'cron' AND zaman >= ?", [$son]);
-            $n = ['guncel' => 0, 'guncellendi' => 0, 'bekliyor' => 0, 'hata' => 0, 'diger' => 0];
+            $n = ['guncel' => 0, 'guncellendi' => 0, 'bekliyor' => 0, 'karantina' => 0, 'hata' => 0, 'diger' => 0];
             $kaynak = 0;
             $bildirim = 0;
             foreach ($r as $x) {
@@ -370,13 +463,13 @@ final class OtomatikGuncellemeController extends AdminController
                     continue;
                 }
                 $kaynak++;
-                $t = $x['durum'] === Sonuc::HATA ? 'hata' : ((int) $x['uygulandi'] === 1 ? 'guncellendi'
-                    : ($x['onay_durumu'] === 'bekliyor' ? 'bekliyor' : ($x['durum'] === Sonuc::GUNCEL ? 'guncel' : 'diger')));
+                $t = $x['durum'] === Sonuc::KARANTINA ? 'karantina' : (in_array($x['durum'], Sonuc::BASARISIZ, true) ? 'hata' : ((int) $x['uygulandi'] === 1 ? 'guncellendi'
+                    : ($x['onay_durumu'] === 'bekliyor' ? 'bekliyor' : ($x['durum'] === Sonuc::GUNCEL ? 'guncel' : 'diger'))));
                 $n[$t]++;
             }
             if ($kaynak > 0) {
                 $p = [];
-                foreach (['guncel' => 'güncel', 'guncellendi' => 'güncellendi', 'bekliyor' => 'onay bekliyor', 'hata' => 'hata'] as $a => $e) {
+                foreach (['guncel' => 'güncel', 'guncellendi' => 'güncellendi', 'bekliyor' => 'onay bekliyor', 'karantina' => 'karantina', 'hata' => 'hata'] as $a => $e) {
                     if ($n[$a] > 0) {
                         $p[] = $n[$a] . ' ' . $e;
                     }
@@ -469,6 +562,6 @@ final class OtomatikGuncellemeController extends AdminController
     {
         $b = admin_path('otomatik-guncelleme');
         return ['sayfa' => $b, 'sorgula' => $b . '/sorgula', 'ayar' => $b . '/ayar', 'gecmis' => $b . '/gecmis', 'oneri' => $b . '/oneri', 'gecmis_geri_al' => $b . '/gecmis',
-            'bildirim' => $b . '/bildirim'];
+            'bildirim' => $b . '/bildirim', 'notlar' => $b . '/notlar', 'okundu' => $b . '/notlar/okundu'];
     }
 }

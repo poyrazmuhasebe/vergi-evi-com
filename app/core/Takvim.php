@@ -67,13 +67,84 @@ final class Takvim
     public const AYLAR = [1 => 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
     public const GUNLER = [1 => 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
 
-    /** Dinî bayramların 1. günü (Diyanet İşleri Başkanlığı Dinî Günler takvimi; İş Günü aracındaki parametreyle aynı). */
+    /**
+     * Dinî bayramların 1. günü — YALNIZ YEDEK/VARSAYILAN. Asıl kaynak `isgunu_dini_bayramlar` ayarıdır (Site Ayarları → Yıllık
+     * Parametreler; otomatik güncelleme de oraya yazar); okumak için her yerde self::bayramlar() kullanılır. Bu dizi, ayar
+     * okunamadığında (DB'siz komut satırı, bozuk JSON) ve ayarda bulunmayan yıllar için devreye girer. Isgunu\Calculator::
+     * VARSAYILAN_BAYRAMLAR, isgunu/meta.php varsayılanı ve migration 0079 aynı veriyi taşır (dev/tests/_takvim.php eşitliği denetler).
+     * Kaynak: Diyanet İşleri Başkanlığı Dinî Günler takvimi (vakithesaplama.diyanet.gov.tr; 2028–2030: icerik=185/186/187,
+     * kontrol 05.12.2026). Arife bir önceki gün; Ramazan 3, Kurban 4 gün.
+     */
     public const BAYRAMLAR = [
         2024 => ['ramazan' => '2024-04-10', 'kurban' => '2024-06-16'],
         2025 => ['ramazan' => '2025-03-30', 'kurban' => '2025-06-06'],
         2026 => ['ramazan' => '2026-03-20', 'kurban' => '2026-05-27'],
         2027 => ['ramazan' => '2027-03-09', 'kurban' => '2027-05-16'],
+        2028 => ['ramazan' => '2028-02-26', 'kurban' => '2028-05-05'],
+        2029 => ['ramazan' => '2029-02-14', 'kurban' => '2029-04-24'],
+        2030 => ['ramazan' => '2030-02-04', 'kurban' => '2030-04-13'],
     ];
+    /** Bayram tarihlerinin tek kaynağı olan ayar anahtarı (JSON: {"2026":{"ramazan":"2026-03-20","kurban":"2026-05-27"}, …}). */
+    public const BAYRAM_AYARI = 'isgunu_dini_bayramlar';
+
+    /** @var array{0: string, 1: array<int, array{ramazan?: string, kurban?: string}>}|null son çözülen ayar metni ve sonucu */
+    private static ?array $bayramOnbellek = null;
+
+    /**
+     * Bayram ayar metnini çözer: {"2026":{"ramazan":"2026-03-20","kurban":"2026-05-27"}, …}. Geçersiz kayıtlar atlanır.
+     * @return array<int, array{ramazan?: string, kurban?: string}>
+     */
+    public static function bayramCoz(string $json): array
+    {
+        $raw = json_decode($json, true);
+        if (!is_array($raw)) {
+            return [];
+        }
+        $out = [];
+        foreach ($raw as $yil => $v) {
+            if (!is_array($v) || !preg_match('/^\d{4}$/', (string) $yil)) {
+                continue;
+            }
+            foreach (['ramazan', 'kurban'] as $k) {
+                $s = $v[$k] ?? null;
+                // Tarih, anahtarındaki yıla düşmeli (yanlış yıla yazılmış kayıt başka yılın tatillerini bozmasın).
+                if (is_string($s) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $s, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1])
+                    && (int) $m[1] === (int) $yil) {
+                    $out[(int) $yil][$k] = $s;
+                }
+            }
+        }
+        ksort($out);
+        return $out;
+    }
+
+    /**
+     * Geçerli bayram tablosu (tek okuma noktası): ayar (`isgunu_dini_bayramlar`) + ayarda bulunmayan yıl/bayramlar için
+     * self::BAYRAMLAR yedeği. Ayardaki değer yedeğin önüne geçer (panelden ya da otomatik güncellemeyle düzeltme yapılabilir).
+     * Ayar okunamazsa (veritabanı yok, sınıf yüklenemiyor) yalnız yedek döner.
+     * @return array<int, array{ramazan?: string, kurban?: string}>
+     */
+    public static function bayramlar(): array
+    {
+        $json = '';
+        if (class_exists(Tax::class)) {
+            try {
+                $json = Tax::get(self::BAYRAM_AYARI, '');
+            } catch (\Throwable) {
+                $json = '';
+            }
+        }
+        if (self::$bayramOnbellek !== null && self::$bayramOnbellek[0] === $json) {
+            return self::$bayramOnbellek[1];
+        }
+        $out = self::BAYRAMLAR;
+        foreach (self::bayramCoz($json) as $yil => $b) {
+            $out[$yil] = $b + ($out[$yil] ?? []);
+        }
+        ksort($out);
+        self::$bayramOnbellek = [$json, $out];
+        return $out;
+    }
 
     private const CACHE = 'takvim';
     /** .ics SEQUENCE başlangıcı (2026-01-01 00:00 UTC): SEQUENCE = bu andan LAST-MODIFIED'a kadar geçen dakika. */
@@ -100,8 +171,9 @@ final class Takvim
         $ekle("{$y}-08-30", 'Zafer Bayramı', false);
         $ekle("{$y}-10-28", 'Cumhuriyet Bayramı arifesi (yarım gün)', true);
         $ekle("{$y}-10-29", 'Cumhuriyet Bayramı', false);
+        $bayram = self::bayramlar()[$yil] ?? [];
         foreach (['ramazan' => ['Ramazan Bayramı', 3], 'kurban' => ['Kurban Bayramı', 4]] as $k => [$ad, $sure]) {
-            $ilk = self::BAYRAMLAR[$yil][$k] ?? null;
+            $ilk = $bayram[$k] ?? null;
             if ($ilk === null) {
                 continue;
             }
@@ -118,7 +190,8 @@ final class Takvim
     /** Bayram tarihi tanımlı mı (tanımsız yıl için kaydırma yalnız sabit tatillerle yapılır). */
     public static function bayramTanimli(int $yil): bool
     {
-        return isset(self::BAYRAMLAR[$yil]);
+        $b = self::bayramlar()[$yil] ?? [];
+        return !empty($b['ramazan']) && !empty($b['kurban']);
     }
 
     /** İş günü: hafta içi ve tam gün resmî tatil değil (yarım günler iş günüdür). */

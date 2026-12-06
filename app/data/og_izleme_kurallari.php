@@ -94,6 +94,12 @@ return [
     ['Finansman gider kısıtlaması', 'Finansman Gider',
         ['fgk_oran'],
         ['finansman-gider-kisitlamasi-hesaplama']],
+    // OG v2 T4 (takvim-analizi §3c): resmî tatil, mali tatil, idari izin — YALNIZ not. Tatil kuralları kodda (Takvim::tatiller ve JS
+    // kopyaları); idari izin VUK md. 18 kaydırması doğurmaz, GİB gerekirse sirkülerle uzatır (gib_takvim kaynağı yakalar). İdari izin
+    // genelgesinin RG başlığı çoğu zaman yalnız "… sayılı Cumhurbaşkanlığı Genelgesi"dir; bu yüzden genelge başlığı da eşlenir (gürültü kabul).
+    ['Resmî tatil, mali tatil ve idari izin (beyanname takvimi)', '2429 Sayılı|Ulusal Bayram ve Genel Tatil|Mali Tatil|5604 Sayılı|İdari İzin|Cumhurbaşkanlığı Genelgesi',
+        ['isgunu_dini_bayramlar', 'etebligat_mali_tatil'],
+        ['is-gunu-hesaplama', 'yillik-izin-hesaplama', 'e-tebligat-sure-hesaplama', 'mazeret-izni-hesaplama', 'gecikme-zammi-hesaplama', 'pismanlik-zammi-hesaplama']],
     ['Kredi kartı asgari ödeme (BDDK)', 'Banka Kartları ve Kredi Kartları',
         ['kredikarti_asgari_tarihcesi'],
         ['kredi-karti-gecikme-faizi-hesaplama']],

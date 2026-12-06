@@ -29,7 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let gzKul = 0, diKul = 0, matrah = 0, donemZarari = 0;
     if (b > 0) { gzKul = Math.min(b, g.gecmisZarar); const c = b - gzKul; diKul = Math.min(c, g.digerIndirim); matrah = c - diKul; } else { donemZarari = -b; }
     const finans = g.kurum === 'finans', oran = g.kurum === 'genel' ? p.genel : p.finans; // finansal; YİD/KÖİ ve tasarruf finansmanı: %30
-    const ihr = Math.min(g.ihracat, matrah), ur = Math.min(g.uretim, matrah - ihr), halka = g.halkaArz && !finans;
+    // Matrahı aşarsa önce puanı yüksek olan (formul.json uretim_once): 2026'ya kadar ihracat (5 > 1), 2027+ üretim (12,5 > 5)
+    const uOnce = p.uretim > p.ihracat, ur = uOnce ? Math.min(g.uretim, matrah) : Math.min(g.uretim, matrah - Math.min(g.ihracat, matrah));
+    const ihr = Math.min(g.ihracat, matrah - (uOnce ? ur : 0)), halka = g.halkaArz && !finans;
     const vazgecilen = ihr * p.ihracat / 100 + ur * p.uretim / 100 + (halka ? matrah * p.halkaArz / 100 : 0);
     const hesaplanan = matrah * oran / 100 - vazgecilen;
     const asgariZarar = g.zararAsgari ? gzKul : 0, asgariMatrah = Math.max(0, kurumKazanci - g.asgariDus - asgariZarar), asgariBrut = asgariMatrah * p.asgari / 100;
@@ -39,6 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
       asgariZarar, asgariMatrah, asgariBrut, asgariNet: g.muaf ? 0 : asgariNet, asgariFark, tahakkuk, mahsup, odenecek: Math.max(0, fark), iade: Math.max(0, -fark),
       efektif: matrah > 0 ? tahakkuk / matrah * 100 : 0, ihracatKul: ihr, uretimKul: ur };
   };
+  // Calculator::siraNotu ile aynı metin
+  // uOnce: hesapta fiilen önce üretim payı mı kullanıldı (yayındaki formülden okunur; denetim m1)
+  const siraNotu = (p, uOnce) => { const yuksek = p.uretim > p.ihracat; if (uOnce === undefined) uOnce = yuksek;
+    return 'Önce ' + (uOnce === yuksek ? 'indirimi yüksek olan ' : '') + (uOnce ? 'üretim' : 'ihracat') + ' payına, kalan matraha '
+    + (uOnce ? 'ihracat' : 'üretim') + ' payına indirim uygulandı; bu sıra mevzuatta açıkça düzenlenmemiştir, payların toplamı normalde matrahı aşmaz.'; };
   const hesapla = (g, p) => {
     const s = formulden(g, p) || sayisal(g, p);
     const finans = g.kurum === 'finans', b = s.kurumKazanci - s.zararIstisna;
@@ -47,7 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (donemZarari > 0) notlar.push('Dönem zararı ' + T(donemZarari) + '; izleyen 5 hesap döneminin kârından indirilebilir. Geçmiş yıl zararları ve kazanç şartlı indirimler bu dönem kullanılamadı.');
     if (g.gecmisZarar > gzKul && b > 0) notlar.push('Mahsup edilemeyen ' + T(g.gecmisZarar - gzKul) + ' geçmiş yıl zararı, 5 yıllık süresi dolmadıysa sonraki dönemlere devreder.');
     if (g.digerIndirim > diKul && b > 0) notlar.push('Kazanç yetersizliği nedeniyle ' + T(g.digerIndirim - diKul) + ' istisna ve indirim kullanılamadı; devredip devretmediği türüne göre değişir.');
-    if (g.ihracat > ihr || g.uretim > ur) notlar.push('İndirimli orana tabi kazançlar matrahı aştığı için indirimli oran en fazla matrah kadar uygulandı.');
+    if (g.ihracat > ihr || g.uretim > ur) { notlar.push('İndirimli orana tabi kazançlar matrahı aştığı için indirimli oran en fazla matrah kadar uygulandı.'); if (g.ihracat > 0 && g.uretim > 0) notlar.push(siraNotu(p, Math.abs(ur - Math.min(g.uretim, s.matrah)) < 0.005)); }
+    if (p.uretim7582 && ur > 0) notlar.push('Matrahın ' + T(ur) + ' tutarındaki üretim payına kurumlar vergisi oranı ' + fmt(p.uretim) + ' puan indirimli uygulandı (KVK md. 32/8, 7582 sayılı Kanun; 26 Seri No.lu tebliğ). Bu pay, matrah × (üretim kazancı ÷ ticari bilanço kârı) ile bulunur ve üretim kazancını aşamaz; ihraç edilen ürünlerin kazancı bu paya dahildir, ayrıca ihracat indirimi almaz.');
     if (g.halkaArz && finans) notlar.push('Finansal kurumlar halka arz indiriminden yararlanamadığı için 2 puan indirim uygulanmadı.');
     if (g.muaf) notlar.push('Asgari kurumlar vergisi uygulanmadı (muafiyet seçildi).');
     else {
@@ -65,11 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const clear = () => { KEYS.forEach((k) => set(k, '—')); root.querySelector('[data-o-notlar]').hidden = true; };
   const paramNot = (p) => p.yil + ' hesap dönemi: genel oran %' + fmt(p.genel) + ', finansal kurumlar, tasarruf finansman ve YİD/KÖİ şirketleri %' + fmt(p.finans)
     + ', asgari kurumlar vergisi %' + fmt(p.asgari) + ', ihracat ' + fmt(p.ihracat) + ' puan, üretim '
-    + fmt(p.uretim) + ' puan, halka arz ' + fmt(p.halkaArz) + ' puan indirim. Takvim yılı için beyan ve ödeme son günü: ' + p.sonGun + '.';
+    + fmt(p.uretim) + ' puan, halka arz ' + fmt(p.halkaArz) + ' puan indirim. Takvim yılı için beyan ve ödeme son günü: ' + p.sonGun + '.' + (p.uretimNot || '');
   const calc = () => {
     err.hidden = true; { const ssrHata = f.querySelector('.alert-error:not([data-err])'); if (ssrHata) { ssrHata.hidden = true; f.removeAttribute('aria-describedby'); } } /* JS yeniden hesaplar: sunucu hatası ekranda kalmaz */ valid();
     const p = P[f.yil.value] || P[Object.keys(P)[0]]; if (!p) return;
     root.querySelector('[data-o-param]').textContent = paramNot(p);
+    { const up = root.querySelector('[data-o-up]'), ip = root.querySelector('[data-o-ip]'); if (up) up.textContent = fmt(p.uretim); if (ip) ip.textContent = fmt(p.ihracat); }
     const kurum = ['finans', 'yid'].includes(radio('kurum')) ? radio('kurum') : 'genel';
     root.querySelector('[data-o-oran]').textContent = '%' + fmt(kurum === 'genel' ? p.genel : p.finans);
     const fail = (m, names) => { err.textContent = m; err.hidden = false; inv(names); clear(); };
@@ -83,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const big = ks.filter((k) => n[k] !== null && n[k] > 1e13);
     if (big.length) return fail('Tutar en fazla 10.000.000.000.000\u00a0TL olabilir.', big);
     if (n.ticari === null) return fail('Ticari bilanço kârını ya da zararını girin.', ['ticari']);
+    if (p.uretimHata && kurum !== 'genel' && (n.uretim ?? 0) > 0) return fail(p.uretimHata, ['uretim']); // Calculator::uretimHatasi (2027+ %30 oranlı kurumda üretim)
     const v = (k) => n[k] ?? 0;
     let r;
     try {

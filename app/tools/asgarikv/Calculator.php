@@ -150,6 +150,11 @@ final class Calculator
         if ($n['ticari'] === null) {
             return $hata('Ticari bilanço kârını ya da zararını girin.', ['ticari']);
         }
+        $kurum = in_array($in['kurum'] ?? '', ['finans', 'yid'], true) ? $in['kurum'] : 'genel';
+        $uh = Kv::uretimHatasi($p, $kurum, $n['uretim']);
+        if ($uh !== null) {
+            return $hata($uh, ['uretim']);   // Kv::HATA_URETIM (2027+ %30 oranlı kurumda üretim kazancı)
+        }
         $v = static fn (string $k): float => $n[$k] ?? 0.0;
         try {
             $sonuc = self::hesapla([
@@ -158,7 +163,7 @@ final class Calculator
                 'istisnaAsgari' => $v('istisna_asgari'),
                 'gecmisZarar' => $v('gecmis_zarar'),
                 'istisnaDiger' => $v('istisna_diger'),
-                'kurum' => in_array($in['kurum'] ?? '', ['finans', 'yid'], true) ? $in['kurum'] : 'genel',
+                'kurum' => $kurum,
                 'ihracat' => $v('ihracat'),
                 'uretim' => $v('uretim'),
                 'zararAsgari' => ($in['zarar_asgari'] ?? '1') !== '0',

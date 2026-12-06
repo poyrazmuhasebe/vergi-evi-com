@@ -291,8 +291,10 @@ try {
     $y->oneriReddet($r['gecmis_id'], 0);
     $y = new Yonetici($tuikIstemci($bulten('Kasım 2026', '2026-12-03', '350,00', '350,00')), [$tuik], null, $bugun);
     $r = $y->sorgula('tuik_kira_artis', true, 'panel', 0);
-    $eq('og aralık: %350 → aralık dışı, öneri', [$r['uygulandi'], str_contains($r['degisiklikler'][0]['neden'], 'aralığın dışında')], [false, true]);
-    $y->oneriReddet($r['gecmis_id'], 0);
+    // OG v2: kaynak aralığı (−50–300) içinde ama profilin mutlak aralığı (0–150) dışında → KARANTİNA (uygulanmaz, onaya da sunulmaz)
+    $eq('og aralık: %350 → profil aralığı dışı, karantina (öneri değil)', [$r['durum'], $r['uygulandi'], $r['onay_bekliyor'], str_contains($r['degisiklikler'][0]['neden'], 'makul aralığın dışında'),
+        $r['karantina']['kategori'] ?? null, $db->value('SELECT onay_durumu FROM guncelleme_gecmis WHERE id = ?', [$r['gecmis_id']]), $kiraSimdi()],
+        ['karantina', false, false, true, 'D', 'yok', $kira]);
 
     /** Sahte kaynak: verilen değişiklikleri döndürür. */
     $kaynak = static function (string $kod, array $params, callable $sonuc, bool $oto = true): Kaynak {
@@ -322,9 +324,11 @@ try {
     $k4 = $kaynak('t_ag', ['kira_artis_tablosu'], static fn (Istemci $h) => Istemci::json($h->get('https://127.0.0.1/x')) ? Sonuc::guncel() : Sonuc::guncel());
     $y = new Yonetici($sahte([]), [$k1, $k2, $k3, $k4], null, $bugun);
     $sonuclar = array_map(static fn ($k) => $y->sorgula($k, true, 'panel', 0), ['t_izinsiz', 't_bicim', 't_istisna', 't_ag']);
-    $eq('og biçim: izinsiz parametre / bozuk satır / istisna / SSRF → hata, HİÇBİR şey yazılmaz', [array_column($sonuclar, 'durum'), array_column($sonuclar, 'uygulandi'),
-        $kiraSimdi() === $once, $db->value("SELECT COUNT(*) FROM param_values WHERE skey = 'vergi_tecil_faizi' AND valid_from = '2027-01-01'")],
-        [['hata', 'hata', 'hata', 'hata'], [false, false, false, false], true, 0]);
+    // OG v2: biçim bozuk / izinsiz parametre → karantina (kategori B); istisna ve ağ (SSRF) → hata
+    $eq('og biçim: izinsiz parametre / bozuk satır → karantina; istisna / SSRF → hata; HİÇBİR şey yazılmaz', [array_column($sonuclar, 'durum'), array_column($sonuclar, 'uygulandi'),
+        $kiraSimdi() === $once, $db->value("SELECT COUNT(*) FROM param_values WHERE skey = 'vergi_tecil_faizi' AND valid_from = '2027-01-01'"),
+        $sonuclar[1]['karantina']['kategori'] ?? null],
+        [['karantina', 'karantina', 'hata', 'hata'], [false, false, false, false], true, 0, 'B']);
 
     // Dönemli tek değer (param_values): uygulanır, Tax tarih duyarlı okur; geri al satırı siler
     $kd = $kaynak('t_deger', ['vergi_tecil_faizi'], static fn () => Sonuc::veriler([Sonuc::deger('vergi_tecil_faizi', '30,5', '2027-01-01', 'test', true, [0, 100])]));

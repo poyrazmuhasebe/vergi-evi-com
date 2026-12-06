@@ -286,20 +286,23 @@ try {
         TcmbEvdsEndeks::ay('2026-1'), TcmbEvdsEndeks::ay('01-11-2026'), TcmbEvdsEndeks::ay('2026-13'),
     ], ['hata', 'hata', '2026-01', '2026-11', null]);
 
-    // Anahtar yok → hata değil, bilgi (TÜİK listesinden yeni ay tespiti)
+    // Anahtar yok → TÜİK listesinden yeni ay tespiti. Y1: yeni ay tabloda yoksa ya da TÜİK okunamazsa ASLA "güncel" değil.
     $tuikHarita = [
         TuikBulten::LISTE_URL => new Yanit(200, $listeJson),
         TuikBulten::BULTEN_URL . '58291' => new Yanit(200, (string) json_encode(['data' => $tufeEkim], JSON_UNESCAPED_UNICODE)),
         TuikBulten::BULTEN_URL . '58035' => new Yanit(200, (string) json_encode(['data' => $yiufeEkim], JSON_UNESCAPED_UNICODE)),
     ];
+    $eksikDurum = \App\Core\Guncelleme\Kaynaklar\TuikEndeks::eksik('')->durum; // 'eksik' (Yonetici tanıyorsa) ya da 'hata'
     $eksikTablo = $tablolar;
     unset($eksikTablo['enflasyon_tufe_tablosu']['2026-10']);
     $r = TcmbEvdsEndeks::anahtarsiz($sahte($tuikHarita), $eksikTablo);
-    $eq('og-a evds anahtarsız: yeni ay yayımlandı → "elle girin" bilgisi, durum hata değil, değişiklik yok', [
-        $r->durum, $r->degisiklikler, str_contains($r->mesaj, 'anahtarı girilmemiş'), str_contains($r->mesaj, 'TÜFE Ekim 2026'), str_contains($r->mesaj, 'Yİ-ÜFE'),
-    ], ['guncel', [], true, true, false]);
+    $eq('og-a evds anahtarsız (Y1): yeni ay yayımlandı, tabloda yok → eksik/hata (güncel DEĞİL), değişiklik yok, mesajda ay', [
+        $r->durum, $r->degisiklikler, str_contains($r->mesaj, 'anahtarı girilmemiş'), str_contains($r->mesaj, 'TÜFE Ekim 2026'), str_contains($r->mesaj, 'Yİ-ÜFE Ekim'),
+    ], [$eksikDurum, [], true, true, false]);
     $r = TcmbEvdsEndeks::anahtarsiz($sahte([]), $tablolar);
-    $eq('og-a evds anahtarsız: TÜİK de okunamazsa yine hata değil', [$r->durum, str_contains($r->mesaj, 'elle girin')], ['guncel', true]);
+    $eq('og-a evds anahtarsız (Y1): TÜİK de okunamazsa güncel DEĞİL', [$r->durum, str_contains($r->mesaj, 'okunamadı')], [$eksikDurum, true]);
+    $r = TcmbEvdsEndeks::anahtarsiz($sahte($tuikHarita), $tablolar);
+    $eq('og-a evds anahtarsız: tablolar bültenlerle aynı ayda → güncel', [$r->durum, str_contains($r->mesaj, 'tablolar güncel')], ['guncel', true]);
     $hBos = $sahte($tuikHarita);
     $y = new Yonetici($hBos, [new TcmbEvdsEndeks(static fn () => '')], null, $bugun);
     $r = $y->sorgula('tcmb_evds_endeks', false, 'panel', 0);

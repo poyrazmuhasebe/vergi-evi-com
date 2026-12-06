@@ -132,7 +132,8 @@ $asset = static function (string $f) use ($base): string {
       <label class="fld"><span>Site adresi</span><input type="url" name="base_url" required maxlength="300" value="<?= e($v['base_url']) ?>" spellcheck="false">
         <small>Otomatik algılandı. www'lu ya da www'suz, ziyaretçilerin kullanacağı adres olmalı; sonuna / koymayın.</small></label>
       <label class="k-chk"><input type="checkbox" name="trust_proxy" value="1"<?= $v['trust_proxy'] ? ' checked' : '' ?>> <span><b>Site Cloudflare arkasında</b>
-        (alan adınızın DNS'i Cloudflare'de ve turuncu bulut açık). Emin değilseniz boş bırakın; yanlış işaretlemek güvenlik sınırlarını zayıflatır.</span></label>
+        (alan adınızın DNS'i Cloudflare'de ve turuncu bulut açık). Ziyaretçi IP'si yalnız Cloudflare'in IP aralıklarından gelen bağlantılarda
+        başlıktan okunur. Emin değilseniz boş bırakın.</span></label>
       <div class="fld-row">
         <label class="fld"><span>Site adı</span><input type="text" name="site_name" required maxlength="120" value="<?= e($v['site_name']) ?>"></label>
         <label class="fld"><span>İletişim e-postası</span><input type="email" name="contact_email" required maxlength="190" value="<?= e($v['contact_email']) ?>" placeholder="iletisim@alanadiniz.com"></label>

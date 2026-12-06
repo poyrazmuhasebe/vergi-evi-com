@@ -58,7 +58,9 @@ foreach (glob(APP_PATH . '/routes/admin-nav/*.php') ?: [] as $__nf) {
   <nav class="adm-side" id="adm-side" aria-label="Yönetim menüsü">
     <?php foreach ($nav as [$p, $label, $ic]):
         if (!App\Core\Yetki::menuGorebilir($admin, (string) $p)) continue; ?>
-      <a href="<?= e(admin_path($p)) ?>" class="<?= $active === $p ? 'is-active' : '' ?>"><?= icon($ic) ?><span><?= e($label) ?></span><?php if ($p === 'kurum-talepleri' && ($bekleyenTalep ??= App\Core\KurumTalep::bekleyenSayisi(App\Core\Database::instance())) > 0): ?> <span class="badge badge-warn" aria-label="<?= (int) $bekleyenTalep ?> bekleyen talep"><?= (int) $bekleyenTalep ?></span><?php endif; ?></a>
+      <a href="<?= e(admin_path($p)) ?>" class="<?= $active === $p ? 'is-active' : '' ?>"><?= icon($ic) ?><span><?= e($label) ?></span><?php if ($p === 'kurum-talepleri' && ($bekleyenTalep ??= App\Core\KurumTalep::bekleyenSayisi(App\Core\Database::instance())) > 0): ?> <span class="badge badge-warn" aria-label="<?= (int) $bekleyenTalep ?> bekleyen talep"><?= (int) $bekleyenTalep ?></span><?php endif; ?><?php
+        // Güncelleme notları rozeti: okunmamış uyarı + alarm (alarm varsa kırmızı); yalnız menüyü gören (parametre izni) için sorgulanır
+        if ($p === 'otomatik-guncelleme/notlar' && ($ogRozet ??= App\Core\Guncelleme\NotDeposu::rozet())['toplam'] > 0): ?> <span class="badge <?= $ogRozet['alarm'] > 0 ? 'badge-err' : 'badge-warn' ?>" aria-label="<?= (int) $ogRozet['toplam'] ?> okunmamış uyarı/alarm<?= $ogRozet['alarm'] > 0 ? ', ' . (int) $ogRozet['alarm'] . ' alarm' : '' ?>"><?= (int) $ogRozet['toplam'] ?></span><?php endif; ?></a>
     <?php endforeach; ?>
     <a href="<?= e(admin_path('parola')) ?>" class="<?= $active === 'parola' ? 'is-active' : '' ?>"><?= icon('lock') ?><span>Parolam</span></a>
   </nav>

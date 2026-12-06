@@ -21,7 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const iso = (dt) => dt.toISOString().slice(0, 10);
   const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   const kisa = (dt) => dt.getUTCDate() + ' ' + AYLAR[dt.getUTCMonth()] + ' ' + String(dt.getUTCFullYear()).padStart(4, '0');
-  const bayramVar = (y) => !!(TK.bayramlar && TK.bayramlar[y]);
+  // Takvim::bayramTanimli ile aynı: yıl ancak ramazan VE kurban tanımlıysa "tanımlı" (kısmi kayıtta not verilir; tanımlı olan bayram yine düşülür)
+  const bayramVar = (y) => !!(TK.bayramlar && TK.bayramlar[y] && TK.bayramlar[y].ramazan && TK.bayramlar[y].kurban);
   const tatiller = (y) => {
     const t = {}, Y = String(y).padStart(4, '0');
     const ekle = (tr, ad, yarim) => { t[tr] = t[tr] ? [t[tr][0] + ' / ' + ad, t[tr][1] && yarim] : [ad, yarim]; };
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (y >= 2017) ekle(Y + '-07-15', 'Demokrasi ve Millî Birlik Günü', false);
     ekle(Y + '-08-30', 'Zafer Bayramı', false); ekle(Y + '-10-28', 'Cumhuriyet Bayramı arifesi (yarım gün)', true); ekle(Y + '-10-29', 'Cumhuriyet Bayramı', false);
     for (const [k, ad, sure] of [['ramazan', 'Ramazan Bayramı', 3], ['kurban', 'Kurban Bayramı', 4]]) {
-      const ilk = bayramVar(y) ? TK.bayramlar[y][k] : null; if (!ilk) continue;
+      const ilk = TK.bayramlar && TK.bayramlar[y] ? TK.bayramlar[y][k] : null; if (!ilk) continue;
       const g = d(ilk); ekle(iso(addDays(g, -1)), ad + ' arifesi (yarım gün)', true);
       for (let i = 0; i < sure; i++) ekle(iso(addDays(g, i)), ad + ' ' + (i + 1) + '. gün', false);
     }

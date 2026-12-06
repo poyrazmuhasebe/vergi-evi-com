@@ -14,7 +14,7 @@
 
   let calisiyor = false;
   const hazir = veri.hazir !== false; // tablolar kurulmamışsa sorgu düğmeleri pasif
-  const ISTEK_SURESI = 15000; // sunucu kaynağı ≤10 sn; ağ payı ile üst sınır
+  const ISTEK_SURESI = 35000; // sunucu: kaynak ≤10 sn + uygulamada gölge denetimi (≤20 sn web sınırı); ağ payı ile üst sınır
   $$('.og-js').forEach((el) => { el.hidden = false; });
 
   // ---------- Kopyala düğmeleri
@@ -152,6 +152,9 @@
     const n = Array.isArray(d.degisiklikler) ? d.degisiklikler.length : 0;
     const mesaj = d.mesaj || d.message || '';
     if (d.ok === false || d.durum === 'hata') return ['hata', 'hata', mesaj || 'Sorgu başarısız; hiçbir şey değişmedi.'];
+    if (d.durum === 'karantina') return ['hata', 'karantina (uygulanmadı)', mesaj || 'Değer güvenlik denetimini geçmedi; hiçbir şey değişmedi.'];
+    if (d.durum === 'okunamadi') return ['hata', 'okunamadı', mesaj || 'Kaynak okunamadı; hiçbir şey değişmedi.'];
+    if (d.durum === 'eksik') return ['hata', 'eksik', mesaj || 'Yeni dönem yayımlanmış ama değer alınamadı.'];
     if (d.uygulandi) return ['guncellendi', 'güncellendi' + (n ? ' (' + n + ' değişiklik)' : ''), mesaj];
     if (d.durum === 'guncelleme_var') {
       if (d.onay_bekliyor || d.onay_durumu === 'bekliyor' || uygula) return ['onay', 'onay bekliyor', mesaj || 'Öneri olarak kaydedildi; aşağıdan onaylayın.'];

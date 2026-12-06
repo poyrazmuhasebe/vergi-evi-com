@@ -17,10 +17,10 @@ $t6_2027 = require ROOT_PATH . '/database/content/beyanname-takvimi-2027.php';
 $eq('takvim üretici: 2027 dosyasıyla birebir aynı', TU::uret('2027-01-01', '2027-12-31') === $t6_2027, true);
 $eq('takvim üretici: bayram tarihi tanımsız yıl reddedilir', (static function (): string {
     try {
-        TU::uret('2028-01-01', '2028-12-31');
+        TU::uret('2031-01-01', '2031-12-31'); // 2031: Takvim::BAYRAMLAR'da yok (2024–2030)
         return 'üretildi';
     } catch (RuntimeException $e) {
-        return str_contains($e->getMessage(), '2028') ? 'reddedildi' : $e->getMessage();
+        return str_contains($e->getMessage(), '2031') ? 'reddedildi' : $e->getMessage();
     }
 })(), 'reddedildi');
 

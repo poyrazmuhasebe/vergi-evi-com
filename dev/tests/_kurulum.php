@@ -84,6 +84,12 @@ foreach ($kPdo->query('SELECT faq_json FROM tools')->fetchAll(PDO::FETCH_COLUMN)
 $eq('kurulum: SSS JSON\'ları geçerli', $kBadJson, 0);
 $eq('kurulum: Türkçe karakter korunur', $kPdo->query("SELECT svalue FROM settings WHERE skey = 'home_title'")->fetchColumn(), 'Site Adı – Ücretsiz Vergi, Muhasebe ve Maaş Hesaplama Araçları');
 $eq('kurulum: e-Arşiv deneme modu varsayılanı', $kPdo->query("SELECT svalue FROM settings WHERE skey = 'earsiv_test_mode'")->fetchColumn(), '0');
+// Yalnız veri yazan migration'ların (0080, 0085; 0082 ayarı) seed karşılığı: seed onları "uygulandı" sayar, yeni kurulumda koşmazlar.
+// Şema tarafını dev/test-db.php'deki şema koruması (dev_mysql_schema_guard) koşu başında denetler.
+$eq('kurulum: OG kaynak satırları 0080/0085 ile aynı', $kPdo->query("SELECT kod, aktif, otomatik_uygula FROM guncelleme_kaynak ORDER BY kod")->fetchAll(PDO::FETCH_NUM),
+    [['gib_takvim', 1, 0], ['gib_takvim_teyit', 1, 1], ['tcmb_evds_endeks', 0, 0], ['tuik_endeks', 1, 1]]);
+$eq('kurulum: ziyaretçi sınıflama sürümü güncel (yeni kurulumda yeniden hesaplama beklemez)',
+    $kPdo->query("SELECT svalue FROM settings WHERE skey = 'ziyaretci_siniflama_surum'")->fetchColumn(), (string) App\Core\Ziyaretci\Depo::SINIFLAMA_SURUM);
 unset($kPdo);
 
 // --- Kurulum anahtarı
@@ -111,6 +117,10 @@ $eq('kurulum: config değerleri', [$kCfg['env'], $kCfg['base_url'], $kCfg['allow
     $kCfg['db']['driver'], $kCfg['db']['name'], $kCfg['db']['user'], $kCfg['db']['pass'], $kCfg['db']['charset'], $kCfg['session']['name']],
     ['production', 'https://www.ornek.com.tr', ['www.ornek.com.tr'], true, str_repeat('ab', 32), 'panel-x9',
      'mysql', 'hesap_muh', 'hesap_kul', "p'a\\ss\$x\"; ?>", 'utf8mb4', 'MA_OTURUM']);
+$kCfgTp = eval('?>' . Installer::renderConfig($kCfgIn + ['trusted_proxies' => ['127.0.0.1', '2001:db8::/32']]));
+$eq('kurulum (O2): üretilen config trusted_proxies içerir (boş = Cloudflare; verilen liste aynen yazılır)', [array_key_exists('trusted_proxies', $kCfg), $kCfg['trusted_proxies'] ?? null,
+    $kCfgTp['trusted_proxies'] ?? null, str_contains($kCfgText, "'trusted_proxies' => []"), str_contains($kCfgText, 'Cloudflare\'in resmî IP aralıkları')],
+    [true, [], ['127.0.0.1', '2001:db8::/32'], true, true]);
 $eq('kurulum: config açıklamaları korunur', [str_contains($kCfgText, 'Yönetim paneli adresi'), str_contains($kCfgText, 'BURAYA-64'), str_contains($kCfgText, 'cpanelkullanici_')], [true, false, false]);
 
 // --- Doğrulama yardımcıları
@@ -185,6 +195,7 @@ if (App\Core\Config::isTest()) {
     $eq('kurulum MySQL: Türkçe karakter korunur', $kMy->query("SELECT svalue FROM settings WHERE skey = 'home_title'")->fetchColumn(), 'Site Adı – Ücretsiz Vergi, Muhasebe ve Maaş Hesaplama Araçları');
     $eq('kurulum MySQL: tablo karşılaştırması utf8mb4_turkish_ci', (int) $kMy->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()
         AND (table_collation <> 'utf8mb4_turkish_ci' OR engine <> 'InnoDB')")->fetchColumn(), 0);
+    $eq('kurulum MySQL: şema koruması tanımlı (dev/test-db.php koşu başında denetledi)', function_exists('dev_mysql_schema_guard'), true);
     // Yetki sınaması gerçek sunucuda: eksik yok, deneme tablosu kalmaz
     $eq('kurulum MySQL: yetki sınaması', Installer::missingPrivileges($kMy), []);
     $eq('kurulum MySQL: deneme tablosu silindi', count(array_filter(Installer::existingTables($kMy), static fn ($t) => str_starts_with($t, 'ma_kurulum_yetki_'))), 0);

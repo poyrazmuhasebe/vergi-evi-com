@@ -85,7 +85,7 @@
             "tur": "sayi",
             "etiket": "Üretim indirimi (puan)",
             "kaynak": "parametre",
-            "aciklama": "kurumlarvergisi_uretim_puan"
+            "aciklama": "kurumlarvergisi_uretim_puan (2026'ya kadar) / kurumlarvergisi_uretim_puan_7582 (2027+, 12,5; KVK 32/8, 7582 s.K.) — Kurumlarvergisi\\Calculator::params seçer"
         }
     ],
     "dogrulamalar": [],
@@ -136,14 +136,19 @@
             "aciklama": "Genel oran ya da finansal kurum / YİD-KÖİ oranı"
         },
         {
-            "ad": "ihracat_kul",
-            "formul": "min(ihracat; matrah)",
-            "aciklama": "İndirimli orana tabi ihracat kazancı (en fazla matrah kadar)"
+            "ad": "uretim_once",
+            "formul": "uretim_puan > ihracat_puan",
+            "aciklama": "Matrahı aşan indirimli kazançta önce puanı yüksek olan pay (2026'ya kadar ihracat; 2027+ üretim 12,5 puan)"
         },
         {
             "ad": "uretim_kul",
-            "formul": "min(uretim; matrah - ihracat_kul)",
-            "aciklama": "İndirimli orana tabi üretim kazancı"
+            "formul": "eğer(uretim_once; min(uretim; matrah); min(uretim; matrah - min(ihracat; matrah)))",
+            "aciklama": "İndirimli orana tabi üretim kazancı payı"
+        },
+        {
+            "ad": "ihracat_kul",
+            "formul": "min(ihracat; matrah - eğer(uretim_once; uretim_kul; 0))",
+            "aciklama": "İndirimli orana tabi ihracat kazancı payı (en fazla matrah kadar)"
         },
         {
             "ad": "vazgecilen",
@@ -490,6 +495,34 @@
                 "asgariNet": 1000000.0,
                 "fark": 400000.0,
                 "esik": 3333333.33
+            },
+            "tolerans": 0.005
+        },
+        {
+            "ad": "2027 üretim payı küçük, taşınmaz satış istisnası asgari matrahtan düşülmez → asgari KV devrede",
+            "girdi": {
+                "ticari": 1000000.0,
+                "kkeg": 0.0,
+                "istisna_asgari": 0.0,
+                "gecmis_zarar": 0.0,
+                "istisna_diger": 800000.0,
+                "kurum": "genel",
+                "ihracat": 0.0,
+                "uretim": 40000.0,
+                "zarar_asgari": 1.0,
+                "genel_oran": 25.0,
+                "finans_oran": 30.0,
+                "asgari_oran": 10.0,
+                "ihracat_puan": 5.0,
+                "uretim_puan": 12.5
+            },
+            "beklenen": {
+                "matrah": 200000.0,
+                "vazgecilen": 5000.0,
+                "hesaplanan": 45000.0,
+                "asgariNet": 95000.0,
+                "fark": 50000.0,
+                "tahakkuk": 95000.0
             },
             "tolerans": 0.005
         }

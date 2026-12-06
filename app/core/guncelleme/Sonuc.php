@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace App\Core\Guncelleme;
 
 /**
- * Kaynak sorgusunun sonucu. durum ∈ {guncel, guncelleme_var, hata}; degisiklikler: Sonuc::deger / Sonuc::tabloSatiri
+ * Kaynak sorgusunun sonucu. durum ∈ {guncel, guncelleme_var, hata, eksik, okunamadi} (karantina yalnız Yonetici'nin hat kararıdır,
+ * kaynak döndürmez); degisiklikler: Sonuc::deger / Sonuc::tabloSatiri
  * ile üretilen değişiklik dizileri. Kaynağın bildirdiği 'eski' bilgi amaçlıdır: Dogrulayici gerçek eski değeri
  * veritabanından okuyup üzerine yazar, değişmeyen satırları atar ve 'guvenli'yi daraltır (asla genişletmez).
  */
@@ -13,6 +14,16 @@ final class Sonuc
     public const GUNCEL = 'guncel';
     public const GUNCELLEME_VAR = 'guncelleme_var';
     public const HATA = 'hata';
+    /** Kaynak yeni dönemin yayımlandığını gösteriyor ama değer alınamadı (OG v2 kategori H). Asla "güncel" sayılmaz. */
+    public const EKSIK = 'eksik';
+    /** Ağ/HTTP hatası ya da kaynak sayfa yapısı değişmiş (kategori A); hatanın beklenen alt türü. */
+    public const OKUNAMADI = 'okunamadi';
+    /** Değer okundu ama bir güvenlik denetimini (biçim, mutlak aralık, gölge duman) geçmedi; uygulanmadı (Yonetici kararı). */
+    public const KARANTINA = 'karantina';
+    /** Kaynağın döndürebileceği durumlar. */
+    public const KAYNAK_DURUMLARI = [self::GUNCEL, self::GUNCELLEME_VAR, self::HATA, self::EKSIK, self::OKUNAMADI];
+    /** Değer yazılmayan, "başarısız" sayılan durumlar (panelde kırmızı/turuncu; ardışık hata sayacı). */
+    public const BASARISIZ = [self::HATA, self::EKSIK, self::OKUNAMADI, self::KARANTINA];
 
     /**
      * @param array<int, array<string, mixed>> $degisiklikler
@@ -25,7 +36,7 @@ final class Sonuc
         public readonly array $degisiklikler = [],
         public readonly array $bildirimler = [],
     ) {
-        if (!in_array($durum, [self::GUNCEL, self::GUNCELLEME_VAR, self::HATA], true)) {
+        if (!in_array($durum, self::KAYNAK_DURUMLARI, true)) {
             throw new \InvalidArgumentException('Geçersiz sonuç durumu: ' . $durum);
         }
     }
@@ -60,6 +71,18 @@ final class Sonuc
         return new self(self::HATA, $mesaj);
     }
 
+    /** Yeni dönem yayımlanmış (ör. TÜİK bülten takvimi) ama değer okunamadı: sessizce "güncel" DEMEZ (Y1). */
+    public static function eksik(string $mesaj): self
+    {
+        return new self(self::EKSIK, $mesaj);
+    }
+
+    /** Kaynak okunamadı / sayfa yapısı değişti (beklenen tablo, başlık ya da sütun yok). */
+    public static function okunamadi(string $mesaj): self
+    {
+        return new self(self::OKUNAMADI, $mesaj);
+    }
+
     /**
      * Kaynağın okuduğu değerler. Değişiklik olup olmadığına Dogrulayici karar verir; boş liste → guncel.
      * @param array<int, array<string, mixed>> $degisiklikler
@@ -91,6 +114,18 @@ final class Sonuc
         return ['param' => $param, 'tur' => 'tablo_satir', 'anahtar' => $anahtar, 'eski' => null,
             'yeni' => self::metin($deger), 'deger' => $deger, 'valid_from' => null, 'aciklama' => $aciklama, 'guvenli' => $guvenli,
             'aralik' => $aralik, 'neden' => '', 'uygulandi' => false];
+    }
+
+    /**
+     * Beyanname takvimi kaydı değişikliği (yalnız TakvimKaynagi; OG v2 T3): takvim.id = $id kaydının son günü $yeniTarih olur,
+     * açıklaması $yeniAciklama, kaynak (dayanak) metni $yeniKaynak (null → değişmez). 'eski' Dogrulayici'da kayıttan okunur.
+     * Takvim değişikliği her zaman onaya düşer (TakvimKaynagi::otomatikUygunMu false); $guvenli yalnız bilgi amaçlı daraltılır.
+     */
+    public static function takvimKaydi(int $id, string $yeniTarih, string $yeniAciklama, ?string $yeniKaynak, string $aciklama, bool $guvenli = false): array
+    {
+        $deger = ['tarih' => $yeniTarih, 'aciklama' => $yeniAciklama] + ($yeniKaynak !== null ? ['kaynak' => $yeniKaynak] : []);
+        return ['param' => 'takvim', 'tur' => 'takvim', 'anahtar' => (string) $id, 'eski' => null, 'yeni' => $yeniTarih, 'deger' => $deger,
+            'valid_from' => null, 'aciklama' => $aciklama, 'guvenli' => $guvenli, 'aralik' => null, 'neden' => '', 'uygulandi' => false];
     }
 
     /** Değeri görüntülenecek metne çevirir (sayı → olduğu gibi, dizi → JSON). */

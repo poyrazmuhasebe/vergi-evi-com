@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Kurumlar Vergisi Hesaplama. JS kapalıyken form POST ile gönderilir (çekirdek gövdeyi sorguya aktarır) ve sonuç sunucuda
  * hesaplanır; JS açıkken aynı formül ve aynı hata metinleri (views/index.php) anında çalışır.
  * Kurum türü: genel | finans | yid. Geçmiş yıl zararının asgari matrahtan düşülmesi `zarar_asgari` (varsayılan 1) ile seçilir.
- * Hesap dönemi kendi alanıyla (`yil`, 2025–2026) seçilir; oranlar yılın 31 Aralık tarihindeki dönemli parametrelerden okunur.
+ * Hesap dönemi kendi alanıyla (`yil`, Calculator::yillar(): 2025–2027; 2027+ üretim kazancı 12,5 puan, %30 oranlı kurumda Calculator::HATA_URETIM) seçilir; oranlar yılın 31 Aralık tarihindeki dönemli parametrelerden okunur.
  */
 
 use App\Core\Request;

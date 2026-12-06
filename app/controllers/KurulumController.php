@@ -98,15 +98,16 @@ final class KurulumController
     {
         $v = $data['v'];
         $ip = $req->ip();
+        $ipKey = RateLimit::istemci($ip); // IPv6 /64 önek: adres döndürerek anahtar denemesi sınırı atlatılamasın
 
         // 1) Kurulum anahtarı (veritabanına dokunmadan önce; hız sınırlı)
-        if (!RateLimit::allowed('kurulum:' . $ip, self::KEY_MAX_IP, 900) || !RateLimit::allowed('kurulum:genel', self::KEY_MAX_ALL, 3600)) {
+        if (!RateLimit::allowed('kurulum:' . $ipKey, self::KEY_MAX_IP, 900) || !RateLimit::allowed('kurulum:genel', self::KEY_MAX_ALL, 3600)) {
             $data['errors'][] = 'Çok fazla hatalı kurulum anahtarı denemesi. 15 dakika bekleyip tekrar deneyin.';
             $data['status'] = 429;
             return;
         }
         if (!Installer::verifyKey((string) ($_POST['install_key'] ?? ''))) {
-            RateLimit::hit('kurulum:' . $ip, self::KEY_MAX_IP, 900);
+            RateLimit::hit('kurulum:' . $ipKey, self::KEY_MAX_IP, 900);
             RateLimit::hit('kurulum:genel', self::KEY_MAX_ALL, 3600);
             Logger::info('Kurulum: hatalı anahtar denemesi', ['ip' => $ip]);
             $data['errors'][] = 'Kurulum anahtarı hatalı. Anahtar, paketi hazırlayan kişide <code>KURULUM-ANAHTARI.txt</code> dosyasındadır (ör. ABCD-EFGH-JKMN-PQRS).';
@@ -236,6 +237,8 @@ final class KurulumController
             'base_url' => $baseUrl,
             'allowed_hosts' => [$host],
             'trust_proxy' => $v['trust_proxy'],
+            // Boş liste = Cloudflare'in resmî IP aralıkları (Request::CLOUDFLARE_PROXIES): başlıklar yalnız Cloudflare'den gelen bağlantıda okunur.
+            'trusted_proxies' => [],
             'app_key' => bin2hex(random_bytes(32)),
             'install_key' => bin2hex(random_bytes(16)),
             'admin_path' => $v['admin_path'],
