@@ -115,6 +115,27 @@ $teYakvU = static fn (string $b, string $s): array => array_map(static fn ($r) =
 $eq('YAKV: 2024 dönemi 31.12.2025 (ilk yıl; 2023 dönemi yok), 31.12.2028 Pazar → 2 Ocak 2029 (1 Ocak tatil) 2029 aralığında, 2028 aralığında değil', [
     $teYakvU('2024-01-01', '2025-12-31'), $teYakvU('2028-01-01', '2028-12-31'), $teYakvU('2029-01-01', '2029-12-31')],
     [['2025-12-31 2024'], [], ['2029-01-02 2027', '2029-12-31 2028']]);
+// Küresel asgari tamamlayıcı KV — KVK ek md. 8/4 (15. ay), geçici md. 17/1-b (2024 dönemi ve ilk kez beyan edenler 18. ay); Tebliğ (RG 26.12.2025) 10.1.4
+$teKakv = array_values(array_filter($teSeed, static fn ($r) => $r['tur'] === 'kakv'));
+$eq('küresel ATV: seed\'de 2 kayıt (2025 dönemi 31.03.2027 genel, 30.06.2027 ilk kez), başlıklar ayrışır, kitle çok uluslu, teyit rozeti yok', [
+    array_map(static fn ($r) => $r['tarih'] . ' ' . $r['baslik'], $teKakv), TK::kitle('kakv'), TK::TURLER['kakv'] ?? null,
+    count(array_unique(array_column($teKakv, 'baslik'))), count(array_filter($teKakv, static fn ($r) => TK::teyitGerekli($r)))], [[
+    '2027-03-31 2025 hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi (genel süre)',
+    '2027-06-30 2025 hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi (ilk kez beyanname verenler)',
+], 'cokuluslu', 'Küresel Asgari Tamamlayıcı KV', 2, 0]);
+$eq('küresel ATV: metin — 750 milyon avro, diğer kurumlar yükümlü değil, öteki kaydın tarihi, bilgi beyannamesi ekte, dayanak ek md. 8/4 + geçici 17/1-b + Tebliğ', [
+    count(array_filter($teKakv, static fn ($r) => str_contains($r['aciklama'], '750 milyon avro') && str_contains($r['aciklama'], 'diğer kurumların yükümlülüğü yoktur')
+        && str_contains($r['aciklama'], 'Bilgi beyannamesi bu beyannamenin ekinde verilir') && str_contains($r['kaynak'], 'KVK ek md. 1, 7, 8/4–5 ve geçici md. 17/1-b')
+        && str_contains($r['kaynak'], 'Tebliği (RG 26.12.2025)') && mb_strlen($r['kaynak']) <= 300 && mb_strlen($r['aciklama']) <= 1000)),
+    str_contains($teKakv[0]['aciklama'] ?? '', 'ilk kez beyanname verecek mükelleflerin son günü 30 Haziran 2027 (ayrı kayıt)'),
+    str_contains($teKakv[1]['aciklama'] ?? '', 'Daha önce beyanname vermiş olanlar için son gün 31 Mart 2027'),
+    str_contains($teKakv[1]['aciklama'] ?? '', '18. ayın son günü (KVK geçici md. 17/1-b)')], [2, true, true, true]);
+$teKakvU = static fn (string $b, string $s): array => array_map(static fn ($r) => $r['tarih'] . ' ' . substr($r['baslik'], 0, 4) . (str_contains($r['baslik'], '(genel') ? ' G' : (str_contains($r['baslik'], '(ilk') ? ' I' : ''))
+    . (str_contains($r['aciklama'], App\Core\TakvimUretici::MALI_TATIL) ? ' MT' : ''),
+    array_values(array_filter(App\Core\TakvimUretici::uret($b, $s), static fn ($r) => $r['tur'] === 'kakv')));
+$eq('küresel ATV üretici: 2024 dönemi tek kayıt 30.06.2026 (herkese 18 ay), 2025 öncesi yok; 2026 dönemi 2028; 31.03/30.06.2029 hafta sonu → 02.04 / 02.07 (mali tatil teyit notu)', [
+    $teKakvU('2024-01-01', '2026-12-31'), $teKakvU('2028-01-01', '2028-12-31'), $teKakvU('2029-01-01', '2029-12-31')],
+    [['2026-06-30 2024'], ['2028-03-31 2026 G', '2028-06-30 2026 I'], ['2029-04-02 2027 G', '2029-07-02 2027 I MT']]);
 
 // Kitle süzgeci: filtre, sorgu dizgesi, .ics
 $teAktif = TK::active();
@@ -200,4 +221,26 @@ $eq('0088: silinen kayıt geri gelir, düzenlenen kayda dokunulmaz (eklenmez de)
 $teDb->update('takvim', ['tarih' => $teIlk['tarih'], 'aciklama' => $teIlk['aciklama']], 'id = :id', ['id' => $teIlk['id']]);
 $teMig['up']($teDb);
 $eq('0088 testi sonrası takvim eski sayıda', $teSay(), $teOnce);
+// Migration 0089 (küresel ATV): yalnız kakv ekler, panelden düzenlenmiş kayda dokunmaz, başka türü (YAKV) geri getirmez, idempotent
+$teKk = static fn (): array => $teDb->fetchAll("SELECT id, tarih, baslik, aciklama FROM takvim WHERE tur = 'kakv' ORDER BY id");
+$eq('0089: seed\'deki 2 küresel ATV kaydı veritabanında', array_column($teKk(), 'tarih'), array_column($teKakv, 'tarih'));
+$teM89 = require ROOT_PATH . '/database/migrations/0089_takvim_kakv.php';
+[$teKIlk, $teKSil] = $teKk();
+$teDb->update('takvim', ['tarih' => '2027-04-12', 'aciklama' => 'Panelden düzenlendi'], 'id = :id', ['id' => $teKIlk['id']]); // ±15 gün içinde (ör. sirkülerle uzatıldı)
+$teDb->delete('takvim', 'id = :id', ['id' => $teKSil['id']]);
+$teYakvSil = $teDb->fetchAll("SELECT id FROM takvim WHERE tur = 'yakv' ORDER BY id")[0]['id'] ?? 0;
+$teYakvRow = $teDb->fetchAll('SELECT tarih, baslik, aciklama, tur, arac_slug, kaynak, sort_order, is_active, created_at, updated_at FROM takvim WHERE id = ?', [$teYakvSil])[0] ?? [];
+$teDb->delete('takvim', 'id = :id', ['id' => $teYakvSil]);
+$teM89['up']($teDb);
+$teKSonra = $teKk();
+$eq('0089: silinen kayıt geri gelir, düzenlenen kayda dokunulmaz, silinen YAKV geri gelmez; ikinci çalıştırma eklemez', [
+    count($teKSonra), (bool) array_filter($teKSonra, static fn ($r) => $r['baslik'] === $teKSil['baslik'] && $r['tarih'] === $teKSil['tarih']),
+    $teDb->value('SELECT aciklama FROM takvim WHERE id = ?', [$teKIlk['id']]), (int) $teDb->value("SELECT COUNT(*) FROM takvim WHERE tur = 'yakv'"),
+    (static function () use ($teM89, $teDb, $teKk): int { $teM89['up']($teDb); return count($teKk()); })()],
+    [2, true, 'Panelden düzenlendi', count($teYakv) - 1, 2]);
+$teDb->update('takvim', ['tarih' => $teKIlk['tarih'], 'aciklama' => $teKIlk['aciklama']], 'id = :id', ['id' => $teKIlk['id']]);
+if ($teYakvRow) {
+    $teDb->insert('takvim', $teYakvRow);
+}
+$eq('0089 testi sonrası takvim eski sayıda', $teSay(), $teOnce);
 TK::flush();

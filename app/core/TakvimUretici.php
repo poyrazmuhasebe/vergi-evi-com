@@ -244,6 +244,35 @@ final class TakvimUretici
                 'yakv', '', '5520 sayılı KVK ek md. 1, 9 ve 10/3 (7524 s.K.; hesap döneminin kapandığı ayı izleyen on ikinci ayın son günü)' . $V18, 64);
         }
 
+        // Küresel asgari tamamlayıcı kurumlar vergisi (KVK ek md. 7–8; Yerel ve Küresel ATV Uygulama Genel Tebliği, RG 26.12.2025/33119,
+        // bölüm 10.1.4 ve 12.2): hesap dönemini izleyen 15. ayın son günü (takvim yılında iki yıl sonrasının 31 Mart'ı). Geçici md. 17/1-b:
+        // 2024 hesap dönemi ve ilk kez beyanname verecek mükellefler için 18. ayın son günü (30 Haziran). Bilgi beyannamesi beyannamenin
+        // ekidir (ek md. 8/5) — ayrı tarih yok. Aynı dönem için iki kayıt: başlıklar "(genel süre)" / "(ilk kez beyanname verenler)".
+        $kakvKim = 'Yalnız konsolide hasılatı önceki dört hesap döneminin en az ikisinde 750 milyon avroyu aşan çok uluslu grupların Türkiye\'deki ana ve bağlı işletmelerini ilgilendirir; diğer kurumların yükümlülüğü yoktur. ';
+        $kakvEk = 'Bilgi beyannamesi bu beyannamenin ekinde verilir. Takvim yılı hesap dönemine göredir; özel hesap döneminde süre farklıdır.';
+        $kakvKaynak = '5520 sayılı KVK ek md. 1, 7, 8/4–5 ve geçici md. 17/1-b (7524 s.K.); Yerel ve Küresel Asgari Tamamlayıcı KV Uygulama Genel Tebliği (RG 26.12.2025) 10.1.4' . $V18;
+        // Mali tatil (1–20 Temmuz) bu vergiye uygulanıp uygulanmadığı doğrulanmadı: 30 Haziran hafta sonuna düşüp Temmuz'a kayarsa teyit notu
+        $kakvTatil = static fn (array $g): array => $g['son']->format('m-d') >= '07-01' && $g['son']->format('m-d') <= '07-20' ? [self::MALI_TATIL] : [];
+        for ($Y = max($by, 2026); $Y <= $ey; $Y++) {
+            $hd = $Y - 2;
+            $ilk = Takvim::sonGun($Y, 6, 0);
+            if ($hd === 2024) {
+                $add($ilk['asil'], $ilk['son'], '2024 hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi',
+                    $kakvKim . 'İlk hesap dönemi 2024 için tüm mükelleflere 18 ay süre tanınmıştır (KVK geçici md. 17/1-b). ' . $kakvEk,
+                    'kakv', '', $kakvKaynak, 65, $kakvTatil($ilk));
+                continue;
+            }
+            $gen = Takvim::sonGun($Y, 3, 0);
+            $add($gen['asil'], $gen['son'], "{$hd} hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi (genel süre)",
+                $kakvKim . 'Hesap dönemini izleyen 15. ayın son günü. Bu vergi için ilk kez beyanname verecek mükelleflerin son günü '
+                . Takvim::tarihKisa($ilk['son']) . ' (ayrı kayıt). ' . $kakvEk,
+                'kakv', '', $kakvKaynak, 65);
+            $add($ilk['asil'], $ilk['son'], "{$hd} hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi (ilk kez beyanname verenler)",
+                $kakvKim . 'Bu vergi için ilk kez beyanname verecek mükellefler: hesap dönemini izleyen 18. ayın son günü (KVK geçici md. 17/1-b). Daha önce beyanname vermiş olanlar için son gün '
+                . Takvim::tarihKisa($gen['son']) . '. ' . $kakvEk,
+                'kakv', '', $kakvKaynak, 65, $kakvTatil($ilk));
+        }
+
         for ($Y = $by; $Y <= $ey; $Y++) {
             // Değerli konut vergisi: beyan Şubat 20, taksitler Şubat ve Ağustos sonu
             $dkKaynak = '1319 sayılı Emlak Vergisi Kanunu mükerrer md. 42–49 (7194 s.K. ile eklenen değerli konut vergisi)' . $V18;

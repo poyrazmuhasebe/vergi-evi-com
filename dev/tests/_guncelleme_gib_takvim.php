@@ -206,6 +206,16 @@ $kHab = $kBul('haberlesme');
 $kFark = GibVergiTakvimi::karsilastir(is_array($gib) ? $gib : [], array_map(static fn ($s) => $s['id'] === ($kHab['id'] ?? 0) ? ['tarih' => '2027-01-04'] + $s : $s, $site), $BUGUN);
 $eq('kapsam ekleme: haberleşme site tarihi 04.01.2027 → "GİB son günü sitedekinden ERKEN" notu, uyumlu 22', [
     $kFark['uyumlu'], (bool) array_filter($kFark['bildirimler'], static fn ($b) => str_contains($b['baslik'], 'ERKEN') && str_contains($b['baslik'], 'Haberleşme vergisi'))], [22, true]);
+// Küresel ATV (06.12.2026): GİB fikstüründe bu tür yok → eşleme satırı eklenmedi. GİB'in 2024 dönemi için kullandığı başlıklar
+// (canlı API, 06.12.2026) sınıfsız kalır ve "kapsam dışı" notuna düşer; site kaydı da sınıfsız (ters denetime girmez).
+$kKakv = ['id' => 0, 'title' => 'Küresel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi', 'description' => '2025 Yılına İlişkin Küresel Asgari Tamamlayıcı Kurumlar Vergisinin Beyanı ve Ödemesi',
+    'period' => '2025 Yılı', 'stop' => '2027-03-31'];
+$kKakvK = GibVergiTakvimi::karsilastir([$kKakv], [['id' => 1, 'tarih' => '2027-03-31', 'baslik' => '2025 hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi (genel süre)',
+    'aciklama' => '', 'kaynak' => '', 'tur' => 'kakv']], '2027-03-01');
+$eq('küresel ATV: eşleme yok — GİB kaydı kapsam dışı, site kaydı sınıfsız, "sitede var GİB\'de yok" notu çıkmaz', [
+    GibVergiTakvimi::gibSinifi($kKakv), GibVergiTakvimi::siteSinifi(['tur' => 'kakv', 'baslik' => '2025 hesap dönemi küresel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi (genel süre)']),
+    $kKakvK['kapsam_disi'], $kKakvK['eslesen'], (bool) array_filter($kKakvK['bildirimler'], static fn ($b) => str_contains($b['baslik'], 'Sitede var'))],
+    [null, null, ['Küresel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi'], 0, false]);
 
 Notlar::bellekSifirla();
 $h = $sahte($takvimJson, $duyuruJson);

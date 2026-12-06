@@ -50,6 +50,16 @@ declare(strict_types=1);
  *    birinci gününden son gününe kadar beyan ve ödeme (takvim yılında izleyen yılın 1–31 Aralık'ı). Geçici md. 17/1-b'deki 18 aylık ilk
  *    yıl süresi yalnız küresel vergi (ek md. 8) içindir. 2026 hesap dönemi → 31.12.2027 (Cuma); 2025 hesap dönemi → 31.12.2026 (GİB
  *    kaydıyla aynı). Yalnız konsolide hasılatı 750 milyon avroyu aşan çok uluslu grupları ilgilendirir (kitle "cokuluslu").
+ *
+ * Kapsam ekleme (06.12.2026; mevcut kurulumlara migration 0089 — yalnız bu türün eksik kayıtlarını ekler):
+ *  - Küresel asgari tamamlayıcı kurumlar vergisi (tür "kakv", kitle "cokuluslu"): KVK ek md. 8/4 — hesap döneminin kapandığı ayı
+ *    izleyen on beşinci ayın son günü beyan ve ödeme; geçici md. 17/1-b — 2024 hesap dönemi ve ilk kez beyanname verecek mükellefler
+ *    için on sekizinci ayın son günü. Yerel ve Küresel Asgari Tamamlayıcı Kurumlar Vergisi Uygulama Genel Tebliği (RG 26.12.2025, sayı
+ *    33119; https://www.resmigazete.gov.tr/eskiler/2025/12/20251226-9.pdf) bölüm 10.1.4 ve 12.2 aynı süreleri tekrarlar (saat 23.59).
+ *    Bilgi beyannamesi beyannamenin ekidir (ek md. 8/5, Tebliğ 10.1.2–10.1.3), ayrı süresi yok; GİB 2024 dönemi için ayrı "Bilgi
+ *    Beyannamesi" satırı yayımladı ama tarihi beyannameyle aynıydı (31.07.2026, 203 Sayılı VUK Sirküleri). 2025 hesap dönemi →
+ *    31.03.2027 (genel süre) ve 30.06.2027 (ilk kez beyanname verenler); 2026 dönemi 2028'e düşer. 2024 dönemi (30.06.2026, sirkülerle
+ *    31.07.2026) geçmişte kaldığı için eklenmedi.
  */
 
 use App\Core\TakvimUretici;
