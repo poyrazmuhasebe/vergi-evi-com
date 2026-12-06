@@ -71,7 +71,7 @@ $inv = static fn (string $n): string => $hataAlan === $n ? ' aria-invalid="true"
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#damga-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e($p['yil']) ?> parametreleri: kağıt başına üst sınır <?= e(tl($p['ust'])) ?>&nbsp;TL (488 sayılı Kanun md. 14). Formül: vergi = matrah × binde oran ÷ 1.000; nispi vergide nüsha sayısı hesaba girmez. Oranlar yönetim panelinden güncellenir.</p>
+    <p class="result-note"><?= e($p['yil']) ?> parametreleri: kağıt başına üst sınır <?= e(tl($p['ust'])) ?>&nbsp;TL (488 sayılı Kanun md. 14). Formül: vergi = matrah × binde oran ÷ 1.000; nispi vergide nüsha sayısı hesaba girmez. Oran ve tutarlar resmî kaynaklardan izlenir ve değiştiğinde güncellenir.</p>
   </section>
 </div>
 <?php $this->end(); ?>

@@ -195,7 +195,7 @@ try {
         str_contains($poCikti['özet'], 'Süzgeç: Yalnız insan'), str_contains($poCikti['özet süzgeçli'], 'Süzgeç: İnsan + şüpheli + iç trafik (yönetici)'),
         str_contains($poCikti['özet'], 'Bugün şu ana kadar 2 ziyaret'), str_contains($poCikti['özet süzgeçli'], 'Bugün şu ana kadar 4 ziyaret'),
         str_contains($poCikti['özet süzgeçli'], 'gecmis?supheli=1&amp;ic=1'), str_contains($poCikti['dönem özel'], 'name="aralik" value="ozel"'),
-        str_contains($poCikti['dönem özel'], 'Süzgeç: İnsan + iç trafik (yönetici)'), str_contains($poCikti['canlı süzgeçli'], 'canli.json?supheli=1')],
+        str_contains($poCikti['dönem özel'], 'Süzgeç: İnsan + iç trafik (yönetici)'), str_contains($poCikti['canlı süzgeçli'], 'canli-veri?supheli=1')],
         [true, true, true, true, true, true, true, true]);
     $eq('panel az veri notu ve yöntem açıklaması (çerezsiz, yaklaşık, 30 dk)', [str_contains($poCikti['özet'], 'Az veri: bugün 2 ziyaret'),
         str_contains($poCikti['özet'], 'yüzde verilmedi'), str_contains($poCikti['özet'], 'Tekil ziyaretçi çerezsiz ve yaklaşık sayılır (IP + tarayıcı + dil, günlük'),
@@ -204,7 +204,7 @@ try {
         str_contains($poCikti['dönem bugün'], e('<b>xss</b>.example'))], [true, true, true]);
     $eq('panel IP: 7 günden eski kayıt ayrıntı ve güvenlik ekranında maskeli; özet/dönem IP göstermez', [str_contains($poCikti['eski ziyaretçi'], '203.0.113.0'),
         str_contains($poCikti['eski ziyaretçi'] . $poCikti['güvenlik'], '203.0.113.77'), str_contains($poCikti['özet'] . $poCikti['dönem 7'], '203.0.113.2')], [true, false, false]);
-    [$kj, $oj] = $poIstek('/canli.json?supheli=1');
+    [$kj, $oj] = $poIstek('/canli-veri?supheli=1');
     $eq('panel canlı JSON süzgeçli: ok, seciliSayi alanı', [$kj, json_decode($oj, true)['ok'] ?? null, array_key_exists('seciliSayi', json_decode($oj, true) ?? [])], [200, true, true]);
 } finally {
     @unlink($poScript);

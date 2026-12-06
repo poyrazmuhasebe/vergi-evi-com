@@ -2,6 +2,7 @@
 /** @var App\Core\View $this */
 use App\Tools\Isverenmaliyeti\Maliyet;
 use App\Tools\Maas\Bordro;
+use App\Tools\Maas\Tesvik;
 
 $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
@@ -38,14 +39,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
       <span class="input-suffix"><input type="text" name="tutar" inputmode="decimal" autocomplete="off" value="<?= e($in['tutar']) ?>" placeholder="Örn. 50.000,00" required<?= $inv('tutar') ?>><b>TL</b></span>
       <small>Net seçildiğinde bu nete ulaşan brüt ücret bulunur. Binlik ayırıcı nokta, ondalık virgül.</small>
     </label>
-    <fieldset>
-      <legend id="ism-isyeri-lbl">İşyeri türü (Hazine teşviki, 5510 md. 81/1-ı)</legend>
-      <div class="seg" role="radiogroup" aria-labelledby="ism-isyeri-lbl"<?= $inv('isyeri') ?>>
-        <label><input type="radio" name="isyeri" value="imalat" <?= $in['isyeri'] === 'imalat' ? 'checked' : '' ?>><span>İmalat (<?= e($pct($p['puanImalat'])) ?> puan)</span></label>
-        <label><input type="radio" name="isyeri" value="diger" <?= $in['isyeri'] === 'diger' ? 'checked' : '' ?>><span>İmalat dışı (<?= e($pct($p['puanDiger'])) ?> puan)</span></label>
-        <label><input type="radio" name="isyeri" value="yok" <?= $in['isyeri'] === 'yok' ? 'checked' : '' ?>><span>Teşviksiz</span></label>
-      </div>
-    </fieldset>
+    <?= $this->insert('tool:maas/tesvik-secimi', ['p' => $p, 'secili' => $in['isyeri'], 'onek' => 'ism', 'inv' => $inv('isyeri')]) /* ortak: maaş, netten brüte, asgari ücret */ ?>
     <label class="fld"><span>Hesaplanacak ay</span>
       <select name="ay"<?= $inv('ay') ?>>
         <?php foreach (Bordro::AYLAR as $i => $ad): ?>
@@ -79,13 +73,14 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
           <tr><td>Damga vergisi (istisna sonrası)</td><td class="r" data-o="damga"><?= $o('damga') ?></td></tr>
           <tr class="total"><td>Net ücret</td><td class="r" data-o="net"><?= $o('net') ?></td></tr>
           <tr><td>İşveren SGK payı (%<?= e($pct($p['sgkIsveren'])) ?>, teşvik öncesi)</td><td class="r" data-o="sgkIsverenTesviksiz"><?= $o('sgkIsverenTesviksiz') ?></td></tr>
-          <tr><td>Hazine teşviki (<span data-o-puan><?= $sonuc ? e($pct($sonuc['puan'])) : '—' ?></span> puan)</td><td class="r" data-o="tesvik"><?= $sonuc ? '−' . tl($sonuc['tesvik']) . ' TL' : '—' ?></td></tr>
+          <tr><td>Hazine teşviki (<span data-o-puan><?= $sonuc ? e($pct($sonuc['puan'])) : '—' ?></span> puan)</td><td class="r" data-o="tesvik"><?= $sonuc ? ($sonuc['tesvik'] > 0 ? '−' : '') . tl($sonuc['tesvik']) . ' TL' : '—' ?></td></tr>
           <tr><td>İşveren SGK payı (teşvik sonrası)</td><td class="r" data-o="sgkIsveren"><?= $o('sgkIsveren') ?></td></tr>
           <tr><td>İşsizlik sigortası işveren payı (%<?= e($pct($p['issizlikIsveren'])) ?>)</td><td class="r" data-o="issizlikIsveren"><?= $o('issizlikIsveren') ?></td></tr>
           <tr class="total"><td>Toplam işveren maliyeti</td><td class="r" data-o="maliyet"><?= $o('maliyet') ?></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="tesvik-uygulanan" data-tesvik-not><?= e(Tesvik::uygulanan($in['isyeri'], $p)) ?></p>
     <div class="alert alert-warning mt-4" data-tavan <?= $sonuc && $sonuc['tavanAsimi'] > 0 ? '' : 'hidden' ?>><?= $sonuc && $sonuc['tavanAsimi'] > 0 ? e(Maliyet::tavanUyari($sonuc['tavanAsimi'], $p)) : '' ?></div>
     <div class="alert alert-warning mt-4" data-taban <?= $sonuc && $sonuc['tabanAlti'] ? '' : 'hidden' ?>><?= e(Bordro::tabanUyari($p)) ?></div>
     <div class="result-actions">

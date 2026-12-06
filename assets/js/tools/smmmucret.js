@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = tarife(), kdv = oran('kdv_genel', 20), so = oran('stopaj_smm', 20), grup = V.iller[il];
     const satirT = t && t[satir] ? t[satir][grup - 1] : undefined;
     const taban = basit ? satirT : (Array.isArray(satirT) ? satirT[isci] : undefined);
-    if (typeof taban !== 'number') throw new Error('Tarife parametresinde bu satır bulunamadı; Yıllık Parametreler\'deki tarife tablosunu kontrol edin.');
+    if (typeof taban !== 'number') throw new Error('Bu hesap için gerekli tarife tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.');
     const ilv = []; let ilaveOran = 0;
     Object.entries(V.ilaveler).forEach(([k, [o, l]]) => { if (ilaveler.includes(k)) { ilaveOran += o; ilv.push([l, r2(taban * o / 100)]); } });
     if (sube > 0) { const o = Math.min(sube * V.subeOrani, V.subeTavan); ilaveOran += o; ilv.push([subeEt(sube), r2(taban * o / 100)]); }
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (r.islem_tur === 7) n.push('Kredi tespitinde A (aktif toplamı) ' + C.tl(r.kredi_a) + ' TL, B (kredi tutarı) ' + C.tl(r.kredi_b) + ' TL. '
       + (r.kredi_taraf_secimi > 0 ? 'İkisinin toplamı ' + C.tl(p.smmm_kredi_esik) + ' TL\'yi aştığı için hangisinin uygulanacağını taraflar belirler; sonuçta tarifenin izin verdiği en düşük seçenek gösterildi.'
         : 'Toplam ' + C.tl(p.smmm_kredi_esik) + ' TL\'yi aşmadığı için yüksek olan uygulandı.') + ' Aynı rapora dayanan her ilave kredi başvurusunda ücretin 1/5\'i alınır.');
-    if (r.islem_tur === 9) n.push(nf(p.smmm_spk_denetim_saat) + ' saatten sonraki saatler için standart saat ücretinin %' + nf(p.smmm_spk_asan_saat_orani) + '\'si en az tutar olarak alındı (üstü serbestçe belirlenir).');
+    if (r.islem_tur === 9) n.push(nf(p.smmm_spk_denetim_saat) + ' saatten sonraki saatler için standart saat ücretinin %' + C.ekli(nf(p.smmm_spk_asan_saat_orani), 'si') + ' en az tutar olarak alındı (üstü serbestçe belirlenir).');
     if (tablo === 2) n.push('Gelir, kurumlar, muhtasar, ÖTV ve KDV beyannamelerini defterini tutan meslek mensubuna imzalatan mükellef, defter tutma ücreti dışında ayrıca beyanname imzalatma ücreti ödemez (Not 1). Çizelgede olmayan yeni beyanname ve bildirimlerin ücreti II-3-B\'deki tutarın altında olamaz (Not 6).');
     return n;
   };

@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Calculator::ilkTavanKaydi ile aynı: tablonun 1900 sonrası ilk satırı, en geç temel yılın 1 Ocak'ı
     const kt = C.params._kidemTavan || [], temel = yil + '-01-01', ilkTavan = kt[1] && kt[1][0] < temel ? kt[1][0] : temel;
     if (v.tavan === null && f.cikis.value < ilkTavan) msgs.push('Çıkış tarihi kayıtlı ilk kıdem tavanından (' + ilkTavan.slice(8, 10) + '.' + ilkTavan.slice(5, 7) + '.' + ilkTavan.slice(0, 4) + ') önce; o tarihte geçerli kıdem tavanını gelişmiş ayarlardan girin.');
-    if (v.tavan === null && cikisYil > +yil) msgs.push('Çıkış tarihi ' + yil + ' parametre yılından sonra; hesapta ' + yil + ' tavanı kullanıldı. O tarihte geçerli kıdem tavanını gelişmiş ayarlardan girin.');
+    if (v.tavan === null && cikisYil > +yil) msgs.push('Çıkış tarihi ' + yil + ' yılından sonra; hesapta ' + yil + ' tavanı kullanıldı. O tarihte geçerli kıdem tavanını gelişmiş ayarlardan girin.');
     if (ek && !R.ihbarHak) msgs.push('Seçilen çıkış nedeninde işçiye ihbar tazminatı ödenmez; yalnızca izin ücreti hesaplandı.');
     // Calculator::sgkSinirMesaji ile aynı metin
     if (ek && R.izinSgkTavanUygulandi) msgs.push('İzin ücretinin SGK matrahı çıkış ayının prim günü sınırıyla (' + Math.trunc(R.sgkGun) + ' gün × günlük üst sınır = ' + C.tl(R.sgkSinir) + '\u00a0TL; ayın diğer SGK matrahı düşülür) sınırlandı; SGK kesintisi ' + C.tl(R.izinSgkMatrah) + '\u00a0TL üzerinden hesaplandı.');

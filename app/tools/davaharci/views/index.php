@@ -153,7 +153,7 @@ $deger = static fn (string $k): string => $s === null ? '—' : ($k === 'bakiye'
         <tr><td>Başvurma harcı — bölge adliye, Yargıtay, Danıştay</td><td class="r"><?= e(tl($p['basvurma_ust'])) ?>&nbsp;TL</td></tr>
         <tr><td>Başvurma harcı — Anayasa Mahkemesi</td><td class="r"><?= e(tl($p['basvurma_aym'])) ?>&nbsp;TL</td></tr>
         <tr><td>Nispi karar ve ilam harcı</td><td class="r">binde <?= e(Num::format($p['nispi_binde'])) ?>, en az <?= e(tl($p['nispi_alt'])) ?>&nbsp;TL</td></tr>
-        <tr><td>Peşin harç</td><td class="r">nispi harcın 1/<?= e(Num::format($p['pesin_bolen'])) ?>'ü (ölüm ve cismani zararda 1/<?= e(Num::format($p['pesin_bolen_olum'])) ?>)</td></tr>
+        <tr><td>Peşin harç</td><td class="r">nispi harcın <?= e(ekli('1/' . Num::format($p['pesin_bolen']), 'si')) ?> (ölüm ve cismani zararda 1/<?= e(Num::format($p['pesin_bolen_olum'])) ?>)</td></tr>
         <tr><td>Maktu karar ve ilam harcı</td><td class="r"><?= e(tl($p['maktu_karar'])) ?>&nbsp;TL</td></tr>
         <tr><td>İstinaf başvurma harcı</td><td class="r"><?= e(tl($p['istinaf_basvuru'])) ?>&nbsp;TL</td></tr>
         <tr><td>Temyiz başvurma harcı</td><td class="r"><?= e(tl($p['temyiz_basvuru'])) ?>&nbsp;TL</td></tr>

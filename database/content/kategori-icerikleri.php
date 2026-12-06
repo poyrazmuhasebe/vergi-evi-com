@@ -24,7 +24,7 @@ return [
 <p>Yıllık tarifeler ve geçmiş dönem değerleri için <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> ve <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a> sayfalarına bakabilirsiniz.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>Vergi araçları hangi yılın oranlarını kullanır?</h3>
-<p>Araçlar varsayılan olarak bugünkü tarihte yürürlükte olan oranları kullanır. Bazı araçlarda formdaki "Parametre dönemi" alanından başka bir dönem seçilebilir.</p>
+<p>Araçlar varsayılan olarak bugünkü tarihte yürürlükte olan oranları kullanır. Yeni yılın oranları yayımlandıktan sonra bazı araçlarda formdaki "Hesap yılı" alanından başka bir yıl seçilebilir.</p>
 <h3>Sonuçlar resmî midir?</h3>
 <p>Hayır. Sonuçlar bilgilendirme amaçlıdır; beyanname ve ödeme gibi resmî işlemler Gelir İdaresi Başkanlığının kendi sistemlerinden yapılır.</p>
 HTML,
@@ -42,7 +42,7 @@ HTML,
 </ul>
 <p>Dönemlere göre tutarlar için <a href="/oranlar/asgari-ucret">asgari ücret</a>, <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a> ve <a href="/oranlar/kidem-tazminati-tavani">kıdem tazminatı tavanı</a> sayfalarına bakabilirsiniz.</p>
 <h2>Sık sorulan sorular</h2>
-<h3>Bordro araçları hangi yılın parametrelerini kullanır?</h3>
+<h3>Bordro araçları hangi yılın tutarlarını kullanır?</h3>
 <p>Araçlar hesap tarihinde yürürlükte olan asgari ücret, gelir vergisi tarifesi ve SGK oranlarını kullanır. Yeni yılın değerleri resmî olarak yayımlandığında güncellenir.</p>
 <h3>Sonuçlar bordronun yerine geçer mi?</h3>
 <p>Hayır. Sonuçlar bilgilendirme amaçlıdır; iş sözleşmesindeki ek ödemeler ve özel durumlar sonucu değiştirebilir.</p>

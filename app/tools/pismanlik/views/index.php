@@ -70,7 +70,7 @@ $notlar = $sonuc ? P::notlar($sonuc) : [];
           </tbody>
         </table>
       </div>
-      <small class="muted">6183 sayılı Kanun md. 51 oranları; yönetim panelinden güncellenir.</small>
+      <small class="muted">6183 sayılı Kanun md. 51 oranları; Cumhurbaşkanı kararıyla değiştiğinde güncellenir.</small>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit" data-btn><?= e($buton($mod)) ?></button>
   </form>

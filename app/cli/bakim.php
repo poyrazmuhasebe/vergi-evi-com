@@ -149,10 +149,14 @@ try {
     $out[] = 'giriş denemesi: atlandı (' . $e->getMessage() . ')';
 }
 
-// 3b) TCMB döviz kurları: güncel kurlar önceden önbelleğe alınır (oran sayfası çizimde TCMB'yi beklemesin; RateWidgets)
+// 3b) TCMB döviz kurları: güncel kurlar önceden çekilir ve kalıcı yedeğe (storage/kur/tcmb-son.json, son kontrol anıyla) yazılır;
+// oran sayfası ({{tablo:doviz-kurlari}}, TcmbKur::sayfa) çizimde TCMB'ye çıkmaz, yalnız bu yedekten okur.
 try {
     $d = App\Tools\Dovizcevirici\TcmbKur::onceden();
-    $out[] = 'TCMB kurları: ' . implode(', ', array_map(static fn ($k, $v) => "{$k} {$v}", array_keys($d), $d));
+    $y = App\Tools\Dovizcevirici\TcmbKur::yedek();
+    $out[] = 'TCMB kurları: ' . implode(', ', array_map(static fn ($k, $v) => "{$k} {$v}", array_keys($d), $d))
+        . '; yedek ' . ($y === null ? 'yok' : App\Tools\Dovizcevirici\TcmbKur::dmy($y['tablo']['tarih']) . ' (son kontrol '
+            . ($y['kontrol'] > 0 ? date('d.m.Y H:i', $y['kontrol']) : '—') . ')');
 } catch (Throwable $e) {
     $out[] = 'TCMB kurları: atlandı';
 }

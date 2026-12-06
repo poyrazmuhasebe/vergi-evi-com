@@ -68,7 +68,7 @@ $turNot = 'Tüketici kredisi: KKDF ' . $pct($p['kkdfTuketici']) . ', BSMV ' . $p
     </div>
     <label class="fld"><span>Tahsis ücreti (isteğe bağlı)</span>
       <span class="input-suffix"><input type="text" name="tahsis" inputmode="decimal" autocomplete="off" value="<?= e($in['tahsis']) ?>" placeholder="Boş: yok"<?= $inv('tahsis') ?>><b>TL</b></span>
-      <small>Kredi kullanımında peşin alınan ücret. Tüketici ve konut kredisinde en fazla anaparanın binde <?= e(Num::format($p['tahsisBinde'])) ?>'idir; bu sınıra BSMV dahil değildir.</small>
+      <small>Kredi kullanımında peşin alınan ücret. Tüketici ve konut kredisinde en fazla anaparanın binde <?= e(ekli(Num::format($p['tahsisBinde']), 'sidir')) ?>; bu sınıra BSMV dahil değildir.</small>
     </label>
     <fieldset>
       <legend id="kr-tbs-lbl">Girdiğim tahsis ücreti</legend>
@@ -105,7 +105,7 @@ $turNot = 'Tüketici kredisi: KKDF ' . $pct($p['kkdfTuketici']) . ', BSMV ' . $p
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#kredi-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <div class="alert alert-warning" data-o="tahsisUyari"<?= $s && $s['tahsisAsim'] ? '' : ' hidden' ?>>Tahsis ücretinin BSMV hariç tutarı (<span data-o="tahsisNet2"><?= $s ? e(tl($s['tahsisNet'])) . ' TL' : '' ?></span>), kredi anaparasının binde <?= e(Num::format($p['tahsisBinde'])) ?>'ini (<span data-o="tahsisSinir"><?= $s && $s['tahsisSinir'] !== null ? e(tl($s['tahsisSinir'])) . ' TL' : '' ?></span>) aşıyor.</div>
+    <div class="alert alert-warning" data-o="tahsisUyari"<?= $s && $s['tahsisAsim'] ? '' : ' hidden' ?>>Tahsis ücretinin BSMV hariç tutarı (<span data-o="tahsisNet2"><?= $s ? e(tl($s['tahsisNet'])) . ' TL' : '' ?></span>), kredi anaparasının binde <?= e(ekli(Num::format($p['tahsisBinde']), 'sini')) ?> (<span data-o="tahsisSinir"><?= $s && $s['tahsisSinir'] !== null ? e(tl($s['tahsisSinir'])) . ' TL' : '' ?></span>) aşıyor.</div>
     <div class="alert alert-info" data-o="balonUyari"<?= $balonUyari ? '' : ' hidden' ?>>Balon ödemeli plan her bankada ve her tüketici kredisinde sunulmaz; taşıt kredisinde vade ve kredi/değer sınırları BDDK düzenlemeleriyle belirlenir. Bankanızın ödeme planını esas alın.</div>
     <p class="result-note">Eşit taksit = tutar × i / (1 − (1 + i)<sup>−n</sup>); i = aylık faiz × (1 + KKDF + BSMV). Eşit anaparada her ay anapara = tutar / n; balonda taksit = (tutar − B / (1 + i)<sup>n</sup>) × i / (1 − (1 + i)<sup>−n</sup>). Kuruş farkı son taksitte kapatılır.</p>
     <p class="result-note" data-not><?= e($turNot) ?></p>

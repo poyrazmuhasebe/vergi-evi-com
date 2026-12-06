@@ -33,7 +33,7 @@ $kira = $in['islem'] === 'kira';
       <div class="seg" role="radiogroup" aria-labelledby="em-yontem-lbl">
         <?php foreach (Calculator::YONTEMLER as $k => $ad): ?><label><input type="radio" name="yontem" value="<?= e($k) ?>"<?= $chk('yontem', $k) ?>><span><?= e($ad) ?></span></label><?php endforeach; ?>
       </div>
-      <small>Yasal azami: satışta bedelin %<?= e(Num::format($p['emlak_komisyon_satis_azami'])) ?>'ü, kiralamada <?= e(Num::format($p['emlak_komisyon_kira_azami_ay'])) ?> aylık kira (KDV hariç).</small>
+      <small>Yasal azami: satışta bedelin %<?= e(ekli(Num::format($p['emlak_komisyon_satis_azami']), 'si')) ?>, kiralamada <?= e(Num::format($p['emlak_komisyon_kira_azami_ay'])) ?> aylık kira (KDV hariç).</small>
     </fieldset>
     <label class="fld" data-yontem="oran"<?= $gizle('oran') ?>><span>Anlaşılan oran (bedelin yüzdesi)</span>
       <span class="input-suffix"><input type="text" name="oran" inputmode="decimal" autocomplete="off" value="<?= e($in['oran']) ?>" placeholder="Örn. 2"<?= $inv('oran') ?>><b>%</b></span>

@@ -33,7 +33,8 @@ $hasToc = count($toc) >= 3;
       <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
       <article class="prose">
         <h1><?= e($page['title']) ?></h1>
-        <?php if (!empty($page['updated_at'])): ?><p class="meta-line">Son güncelleme: <?= e(tr_date($page['updated_at'])) ?></p><?php endif; ?>
+        <?php /* Tarih: PageController::modified (metin + yer tutucu verisi; JSON-LD dateModified ve sitemap lastmod ile aynı). */ ?>
+        <?php $guncelleme = (string) (($modified ?? null) ?: ($page['updated_at'] ?? '')); if ($guncelleme !== ''): ?><p class="meta-line">Son güncelleme: <?= e(tr_date($guncelleme)) ?></p><?php endif; ?>
         <?= $this->insert('partials/prose', ['html' => $body]) ?>
       </article>
     </div>

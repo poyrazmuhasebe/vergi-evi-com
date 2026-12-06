@@ -399,18 +399,18 @@ final class Calculator
             $n[] = 'KDV ve ÖTV iade tasdikinde asgari ücret ' . $tl($p['ymm_kdv_iade_asgari']) . '. Aynı sözleşme ve raporda yer alan iadeler tek dönem sayılır (Not 5).';
             if ($f['sozlesmesiz'] == 1 || $f['raporsuz'] == 1) {
                 $n[] = 'Uygulanan yorum (lafzi okuma): tarife önce "bu suretle hesaplanacak ücret ' . Num::tl($p['ymm_kdv_iade_asgari']) . ' TL\'den az olamaz" der; sözleşmesizlik artışı ve rapor tanzimi gerektirmeyen iade "bu tarifeye göre bulunacak ücret" üzerinden tanımlanır. Bu yüzden sıra: dilimli ücret → asgari → '
-                    . $pc($p['ymm_kdv_sozlesmesiz_artis_orani']) . ' artış → ücretin ' . $pc($p['ymm_kdv_raporsuz_orani']) . '\'i.';
+                    . $pc($p['ymm_kdv_sozlesmesiz_artis_orani']) . ' artış → ücretin ' . ekli($pc($p['ymm_kdv_raporsuz_orani']), 'si') . '.';
             }
             if ($f['raporsuz'] == 1 && $r['ucret'] < $r['asgari']) {
-                $n[] = 'Rapor tanzimi gerektirmeyen iadede ücret asgari tutarın (' . $tl($r['asgari']) . ') altına iner: tarife bu iadelerde "bu tarifeye göre bulunacak ücretin" ' . $pc($p['ymm_kdv_raporsuz_orani']) . '\'ini öngörür; Not 12\'deki taban kuralı "aksi belirtilmedikçe" geçerli olduğundan bu özel hüküm uygulandı.';
+                $n[] = 'Rapor tanzimi gerektirmeyen iadede ücret asgari tutarın (' . $tl($r['asgari']) . ') altına iner: tarife bu iadelerde "bu tarifeye göre bulunacak ücretin" ' . ekli($pc($p['ymm_kdv_raporsuz_orani']), 'sini') . ' öngörür; Not 12\'deki taban kuralı "aksi belirtilmedikçe" geçerli olduğundan bu özel hüküm uygulandı.';
             }
         }
         if ($kip !== 'maktu') {
             if ($f['hasilat'] == 1 || $f['gayrifaal'] == 1) {
-                $n[] = 'Not 12-A: ücrete esas tutar olarak hasılatın ' . $pc($p['ymm_hasilat_esasi_orani']) . '\'si alındı (' . $tl($r['esas_matrah']) . ').';
+                $n[] = 'Not 12-A: ücrete esas tutar olarak hasılatın ' . ekli($pc($p['ymm_hasilat_esasi_orani']), 'si') . ' alındı (' . $tl($r['esas_matrah']) . ').';
             }
             if ($f['gayrifaal'] == 1) {
-                $n[] = 'Gayrifaal kurumda indirimli ücret asgari maktu ücretin ' . $pc($p['ymm_gayrifaal_asgari_orani']) . '\'sinin altına inemez (Not 12).';
+                $n[] = 'Gayrifaal kurumda indirimli ücret asgari maktu ücretin ' . ekli($pc($p['ymm_gayrifaal_asgari_orani']), 'sinin') . ' altına inemez (Not 12).';
             }
             if ($r['asgari_uygulandi'] > 0) {
                 $n[] = 'Nispi ücret (' . $tl($r['nispi_son']) . ') en az ücretin altında kaldığı için ' . $tl($r['asgari_taban']) . ' uygulandı.';

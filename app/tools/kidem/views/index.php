@@ -25,7 +25,7 @@ if ($s) {
         $msgs[] = 'Çıkış tarihi kayıtlı ilk kıdem tavanından (' . date('d.m.Y', strtotime($ilkTavan)) . ') önce; o tarihte geçerli kıdem tavanını gelişmiş ayarlardan girin.';
     }
     if ($in['tavan'] === '' && $cikisYil > (int) $yil) {
-        $msgs[] = 'Çıkış tarihi ' . $yil . ' parametre yılından sonra; hesapta ' . $yil . ' tavanı kullanıldı. O tarihte geçerli kıdem tavanını gelişmiş ayarlardan girin.';
+        $msgs[] = 'Çıkış tarihi ' . $yil . ' yılından sonra; hesapta ' . $yil . ' tavanı kullanıldı. O tarihte geçerli kıdem tavanını gelişmiş ayarlardan girin.';
     }
     if ($s['ek'] && !$s['ihbarHak']) {
         $msgs[] = 'Seçilen çıkış nedeninde işçiye ihbar tazminatı ödenmez; yalnızca izin ücreti hesaplandı.';
@@ -135,7 +135,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#kidem-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Formül: min(giydirilmiş ücret, tavan) × (yıl + ay / 12 + gün / 365). Kıdem tazminatı gelir vergisinden istisnadır; damga vergisi binde <?= e($damgaBinde) ?>. İhbar ve izin ücreti kümülatif matraha göre ücret tarifesinden vergilendirilir. <?= e($yil) ?> parametreleri: Yıllık Parametreler.</p>
+    <p class="result-note">Formül: min(giydirilmiş ücret, tavan) × (yıl + ay / 12 + gün / 365). Kıdem tazminatı gelir vergisinden istisnadır; damga vergisi binde <?= e($damgaBinde) ?>. İhbar ve izin ücreti kümülatif matraha göre ücret tarifesinden vergilendirilir. Oran ve tutarlar <?= e($yil) ?> yılında yürürlükte olanlardır.</p>
   </section>
 </div>
 <?php $this->end(); ?>

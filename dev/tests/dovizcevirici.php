@@ -18,6 +18,7 @@ $dcTemizle = static function (): void {
     foreach (glob(STORAGE_PATH . Config::testCacheDir() . '/tcmbkur_*') ?: [] as $f) {
         @unlink($f);
     }
+    @unlink(Tk::yedekDosyasi()); // kalıcı son kur yedeği (Cache::clear silmez)
 };
 $dcSaat = static fn (string $s): int => (new DateTimeImmutable($s, new DateTimeZone('Europe/Istanbul')))->getTimestamp();
 $dcTemizle();
@@ -408,6 +409,65 @@ try {
         static fn (string $t): array => ['durum' => 'eski', 'tarih' => '2026-12-01', 'kurlar' => ['USD' => ['birim' => 1, 'doviz_alis' => 50.0, 'efektif_alis' => 49.0]],
             'notlar' => ['TCMB\'ye şu an ulaşılamadı. Önbellek.'], 'mesaj' => null]);
     $eq('dd kip: önbellekteki son kur uyarısı nota eklenir', [$d['q']['kur'], str_starts_with((string) $d['not'], 'TCMB\'ye şu an ulaşılamadı.')], [['50'], true]);
+    // Dış denetim F1: kalıcı son kur yedeği — Cache::clear'dan etkilenmez, geri gitmez, bozuk dosyada null, cron son kontrolü yazar
+    $dcTemizle();
+    Tk::simdiAyarla($dcSaat('2026-12-02 16:00'));
+    Tk::istemciAyarla(null); // fikstür
+    $eq('F1 yedek: başlangıçta yok → sayfa() eski davranış (gun, fikstürden ok)', [Tk::yedek(), Tk::sayfa()['durum']], [null, 'ok']);
+    // Önceki bir ziyaretçi isteğinin ağ hatası bugünü 60 sn negatif önbelleğe almış olsun: cron bunu yok sayar, tam bütçeyle dener
+    \App\Core\Cache::set('tcmbkur_h_20261202', Tk::simdi() + Tk::NEGATIF_TTL, Tk::NEGATIF_TTL);
+    $eq('F1 yedek: onceden() (bakım cron) negatif önbelleğe takılmadan bugünün ilanını doğrular → yedek 02.12.2026, son kontrol = şimdi', [Tk::onceden()['ilan'], Tk::yedek()['tablo']['tarih'],
+        Tk::yedek()['kontrol']], ['ok', '2026-12-02', $dcSaat('2026-12-02 16:00')]);
+    \App\Core\Cache::clear();
+    $dcIstekler = [];
+    Tk::istemciAyarla(static function (string $url) use (&$dcIstekler): array {
+        $dcIstekler[] = substr($url, -12);
+        return [0, ''];
+    });
+    $r = Tk::gun('2026-12-02');
+    $eq('F1 yedek: Cache::clear sonrası TCMB yok → yedekteki son kur (eski, tarihli uyarı)', [Tk::yedek()['tablo']['tarih'], $r['durum'], $r['tarih'],
+        str_contains($r['notlar'][0], '(02.12.2026 tarihli)'), $r['kurlar']['USD']['doviz_alis']], ['2026-12-02', 'eski', '2026-12-02', true, 50.7677]);
+    Tk::istemciAyarla(null);
+    Tk::gun('2026-11-27'); // daha eski tablo yedeği geri götürmez
+    $eq('F1 yedek: eski tarihli başarılı çekim yedeği değiştirmez', [Tk::yedek()['tablo']['tarih'], Tk::yedek()['kontrol']], ['2026-12-02', $dcSaat('2026-12-02 16:00')]);
+    $dcIstekler = [];
+    Tk::istemciAyarla(static function (string $url) use (&$dcIstekler): array {
+        $dcIstekler[] = substr($url, -12);
+        return [0, ''];
+    });
+    Tk::simdiAyarla($dcSaat('2026-12-02 17:00'));
+    $r = Tk::sayfa();
+    $eq('F1 sayfa: taze yedek → ok, yalnız son kontrol notu, ağ yok', [$r['durum'], $r['notlar'], $dcIstekler],
+        ['ok', ['Kurlar TCMB\'den saatte bir alınır; son kontrol 02.12.2026 16:00.'], []]);
+    Tk::simdiAyarla($dcSaat('2026-12-04 09:00'));
+    $r = Tk::sayfa();
+    $eq('F1 sayfa: bayat yedek (cron ulaşamıyor) → eski + tarihli uyarı', [$r['durum'], $r['tarih'], $r['notlar']], ['eski', '2026-12-02',
+        ['TCMB\'den güncel kur alınamadı (son başarılı kontrol 02.12.2026 16:00). Son başarılı kur tablosu (02.12.2026 tarihli) gösteriliyor; bu tarihten sonra yeni kur ilan edilmiş olabilir.']]);
+    file_put_contents(Tk::yedekDosyasi(), '{bozuk');
+    $eq('F1 yedek: bozuk dosya → null (sayfa eski davranışa döner)', Tk::yedek(), null);
+    file_put_contents(Tk::yedekDosyasi(), json_encode(['tablo' => ['tarih' => '2026-12-02', 'kurlar' => []], 'kontrol' => 1]));
+    $eq('F1 yedek: kursuz tablo → null', Tk::yedek(), null);
+    $eq('F1 sayfa: yedek kipinde hiç TCMB isteği yok', $dcIstekler, []);
+    @unlink(Tk::yedekDosyasi());
+    Tk::istemciAyarla(null);
+    // Kontrol anı olmayan yedek (doğrulanmamış çekim): bayat sayılır, saat bilgisi yazılmaz
+    Tk::simdiAyarla($dcSaat('2026-12-02 16:00'));
+    \App\Core\Cache::clear();
+    Tk::gun('2026-12-01');
+    $r = Tk::sayfa();
+    $eq('F1 sayfa: kontrol anı yok (yalnız geçmiş tarih çekimi) → eski, saatsiz uyarı', [Tk::yedek()['kontrol'], $r['durum'], $r['tarih'], str_starts_with($r['notlar'][0], 'TCMB\'den güncel kur alınamadı. Son başarılı kur tablosu (01.12.2026 tarihli)')],
+        [0, 'eski', '2026-12-01', true]);
+    // Önbellekten yanıtlanan her istekte yedek yeniden yazılmaz: aynı tablo için son kontrol en çok YEDEK_YAZ_ARALIGI'nda bir ilerler
+    Tk::gun('2026-12-02');
+    $dcK1 = Tk::yedek()['kontrol'];
+    Tk::simdiAyarla($dcSaat('2026-12-02 16:03'));
+    Tk::gun('2026-12-02');
+    $dcK2 = Tk::yedek()['kontrol'];
+    Tk::simdiAyarla($dcSaat('2026-12-02 16:06'));
+    Tk::gun('2026-12-02');
+    $eq('F1 yedek: son kontrol yazımı seyreltilir (16:00 → 16:03\'te aynı → 16:06\'da ilerler)', [$dcK1, $dcK2, Tk::yedek()['kontrol']],
+        [$dcSaat('2026-12-02 16:00'), $dcSaat('2026-12-02 16:00'), $dcSaat('2026-12-02 16:06')]);
+    $dcTemizle();
     // Kip kapalıyken (tcmb verilmeden) mevcut davranış: sorgu kurları değiştirmez
     $eq('dd kip kapalı: sorgu girilen kurla', Dd::sorgu(['degerleme' => '2025-12-31', 'kayit_turu' => 'kur', 'tur' => ['borc'], 'doviz' => ['USD'], 'tutar' => ['1.000'], 'kayit' => ['40'], 'kur' => ['42']], '2025-12-31')['sonuc']['gider'], 2000.0);
 } finally {

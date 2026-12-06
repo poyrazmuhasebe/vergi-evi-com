@@ -20,7 +20,7 @@ return [
 <li>Memur emeklisi: <code>Zamlı aylık = Mevcut aylık × (1 + enflasyon farkı) × (1 + yeni dönem toplu sözleşme artışı)</code></li>
 <li>En düşük aylık: <code>Ödenecek = en az en düşük aylık tutarı</code> (SSK ve Bağ-Kur)</li>
 </ul>
-<p>Ocak 2027 artışında kullanılacak Temmuz–Aralık 2026 TÜFE değişimi, Aralık 2026 enflasyonuyla birlikte açıklanacaktır (beklenen tarih {{tufe:yayim-2026-12}}; TÜİK yayım takvimi yayımlanınca kesinleşir). Oran açıklanmadan Ocak 2027 zammı belli olmaz; araç tahmin üretmez, oranı sizin girmeniz gerekir. Oran açıklandıktan sonra parametre olarak girildiğinde alan otomatik dolar.</p>
+<p>Ocak 2027 artışında kullanılacak Temmuz–Aralık 2026 TÜFE değişimi, Aralık 2026 enflasyonuyla birlikte açıklanacaktır (beklenen tarih {{tufe:yayim-2026-12}}; TÜİK yayım takvimi yayımlanınca kesinleşir). Oran açıklanmadan Ocak 2027 zammı belli olmaz; araç tahmin üretmez, oranı sizin girmeniz gerekir. Oran açıklanıp siteye eklendiğinde alan otomatik dolar.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Gerçekleşmiş Temmuz 2026 artışı: Ocak–Haziran 2026 döneminde 6 aylık TÜFE değişimi %17,76 olmuştur.</p>
@@ -36,7 +36,7 @@ return [
 <p>Ocak 2027 için kural: SSK ve Bağ-Kur emeklisi Temmuz–Aralık 2026 TÜFE değişimi kadar artış alır. Memur emeklisi en az toplu sözleşmedeki %5'i alır; Temmuz–Aralık 2026 enflasyonu %7'yi aşarsa aşan kısım enflasyon farkı olarak eklenir. Örneğin 40.000 TL aylık alan memur emeklisi, enflasyon %7'yi aşmazsa 42.000 TL alır.</p>
 
 <h2>En düşük emekli aylığı</h2>
-<p>Hesaplanan aylığı belirli bir tutarın altında kalan SSK ve Bağ-Kur emeklilerine aradaki fark dosya bazında ayrıca ödenir. Bu tutar 31.07.2026 tarihli Resmî Gazete'de yayımlanan kanunla Temmuz 2026 ödeme döneminden geçerli olmak üzere 23.552 TL'ye çıkarılmıştır. En düşük aylık otomatik olarak TÜFE ile artmaz; her dönem için yeni bir kanun düzenlemesi gerekir. Araç, yönetim panelindeki güncel tutarı kullanır ve sonucu bu tutarla karşılaştırır. Mevcut aylık olarak tamamlama dahil ödenen tutarı değil, e-Devlet'teki aylık bilgisinde görünen bağlanmış aylığı girin; aksi halde zam yüksek hesaplanır.</p>
+<p>Hesaplanan aylığı belirli bir tutarın altında kalan SSK ve Bağ-Kur emeklilerine aradaki fark dosya bazında ayrıca ödenir. Bu tutar 31.07.2026 tarihli Resmî Gazete'de yayımlanan kanunla Temmuz 2026 ödeme döneminden geçerli olmak üzere 23.552 TL'ye çıkarılmıştır. En düşük aylık otomatik olarak TÜFE ile artmaz; her dönem için yeni bir kanun düzenlemesi gerekir. Araç, yürürlükteki en düşük aylık tutarını kullanır ve sonucu bu tutarla karşılaştırır. Mevcut aylık olarak tamamlama dahil ödenen tutarı değil, e-Devlet'teki aylık bilgisinde görünen bağlanmış aylığı girin; aksi halde zam yüksek hesaplanır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

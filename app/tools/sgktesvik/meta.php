@@ -12,7 +12,7 @@ return [
 <h2>Formül</h2>
 <ul>
 <li><code>PEK = brüt ücret</code>; gün orantılı tabanın (asgari ücret / 30 × gün) altındaysa tabana, tavanın (taban × 9) üstündeyse tavana çekilir.</li>
-<li><code>İşveren primi = PEK × işveren SGK oranı + PEK × %2</code> (işveren SGK payı ve işsizlik işveren payı; oranlar yıllık parametrelerden gelir)</li>
+<li><code>İşveren primi = PEK × işveren SGK oranı + PEK × %2</code> (işveren SGK payı ve işsizlik işveren payı; o yıl yürürlükteki oranlar)</li>
 <li><code>Hazine indirimi = PEK × teşvik puanı / 100</code>. 2026'da imalat sektöründe (NACE C) 5 puan, diğer sektörlerde 2 puandır.</li>
 <li><code>Asgari ücret desteği = günlük destek × prim günü</code>; 2026'da günlük 42,33 TL, 30 gün için 1.269,90 TL. İşyerinde desteklenen toplam gün, 2025'in aynı ayında günlük PEK'i 1.300 TL (toplu iş sözleşmesi kapsamındaki işyerlerinde 2.600 TL) ve altında bildirilen sigortalıların gün sayısını aşamaz.</li>
 <li><code>Teşvik sonrası işveren primi = işveren primi − hazine indirimi − asgari ücret desteği</code></li>
@@ -28,7 +28,7 @@ return [
 <tr><td>Aylık toplam teşvik</td><td><strong>19.305,00 TL</strong></td><td><strong>29.214,00 TL</strong></td></tr>
 </tbody>
 </table>
-<p>Teşvik sonrası ödenecek işveren primi, işveren primi toplamından bu teşvik tutarı düşülerek bulunur; araç işveren primini yıllık parametrelerdeki işveren SGK ve işsizlik oranlarıyla hesaplar. Örnek, işyerinin 2025'in aynı ayında da 10 kişiyi 30'ar gün günlük 1.300 TL ve altı PEK ile bildirdiğini varsayar.</p>
+<p>Teşvik sonrası ödenecek işveren primi, işveren primi toplamından bu teşvik tutarı düşülerek bulunur; araç işveren primini o yıl yürürlükteki işveren SGK ve işsizlik oranlarıyla hesaplar. Örnek, işyerinin 2025'in aynı ayında da 10 kişiyi 30'ar gün günlük 1.300 TL ve altı PEK ile bildirdiğini varsayar.</p>
 <h2>Bilgi olarak: diğer işveren teşvikleri</h2>
 <p>Aşağıdaki teşvikler bu araçta hesaplanmaz; şartları çalışanın yaşına, işsizlik süresine, kayıtlı olduğu listelere ve işyerinin önceki dönem istihdamına göre değişir.</p>
 <ul>

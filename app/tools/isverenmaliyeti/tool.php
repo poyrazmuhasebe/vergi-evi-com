@@ -27,7 +27,7 @@ return [
             'tutar' => $q['tutar'] ?? '',
             'ay' => max(1, min(12, (int) ($q['ay'] ?? '1'))),
             'kum' => $q['kum'] ?? '',
-            'isyeri' => in_array($q['isyeri'] ?? '', Maliyet::ISYERI, true) ? $q['isyeri'] : 'diger',
+            'isyeri' => in_array($q['isyeri'] ?? '', Maliyet::ISYERI, true) ? $q['isyeri'] : App\Tools\Maas\Tesvik::VARSAYILAN,
         ];
         $sonuc = null;
         $hata = null;

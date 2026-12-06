@@ -73,13 +73,14 @@ final class SeoController extends Controller
         $add('takvim', '/beyanname-takvimi', $value('SELECT MAX(updated_at) FROM takvim WHERE is_active = 1'));
         $pages = $db->fetchAll('SELECT * FROM pages WHERE is_active = 1');
         foreach (array_keys(PageController::SECTIONS) as $sec) {
-            $add('section:' . $sec, '/' . $sec, $max(array_map([Seo::class, 'contentDate'], array_filter($pages, static fn ($p) => $p['section'] === $sec))));
+            // Sayfa tarihi metin + yer tutucu verisi (PageController::modified; OG oran güncellemesi lastmod'u ilerletir)
+            $add('section:' . $sec, '/' . $sec, $max(array_map([PageController::class, 'modified'], array_filter($pages, static fn ($p) => $p['section'] === $sec))));
         }
         foreach ($pages as $p) {
             if (str_contains(\App\Core\LegalText::apply((string) $p['content']), \App\Core\LegalText::MISSING)) {
                 continue; // veri sorumlusu bilgisi girilmemiş yasal sayfa noindex'tir
             }
-            $add('page:' . $p['slug'], PageController::pathOf($p), Seo::contentDate($p));
+            $add('page:' . $p['slug'], PageController::pathOf($p), PageController::modified($p));
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

@@ -53,7 +53,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>4857 sayılı İş Kanunu md. 44 (genel tatillerde çalışma) ve md. 47 (genel tatil ücreti); 2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun md. 1 ve 2; 5510 sayılı Kanun md. 80 ve 82; 4447 sayılı Kanun md. 49; 193 sayılı Gelir Vergisi Kanunu md. 23/18, 61 ve 103; 488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV-1-b. Kesinti oranları ve tarifeler sitenin ortak bordro parametrelerinden okunur (2026: brüt asgari ücret 33.030 TL, SGK tavanı 297.270 TL). Son kontrol tarihi: 23.11.2026.</p>
+<p>4857 sayılı İş Kanunu md. 44 (genel tatillerde çalışma) ve md. 47 (genel tatil ücreti); 2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun md. 1 ve 2; 5510 sayılı Kanun md. 80 ve 82; 4447 sayılı Kanun md. 49; 193 sayılı Gelir Vergisi Kanunu md. 23/18, 61 ve 103; 488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV-1-b. Kesinti oranları ve tarifeler diğer bordro araçlarıyla aynı güncel değerlerdir (2026: brüt asgari ücret 33.030 TL, SGK tavanı 297.270 TL). Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Resmî tatilde çalışana kaç yevmiye ödenir?', 'a' => 'Aylık ücretli işçiye tatil günü ücreti maaşın içinde zaten ödenir. Çalışılan her tatil günü için 4857 sayılı Kanun md. 47 uyarınca ayrıca bir günlük ücret eklenir. Toplamda o gün için iki yevmiye alınmış olur. Toplu iş sözleşmesinde daha yüksek bir oran varsa o uygulanır.'],

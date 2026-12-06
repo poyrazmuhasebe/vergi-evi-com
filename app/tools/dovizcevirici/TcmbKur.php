@@ -32,8 +32,10 @@ use App\Controllers\ToolController;
  * Tarih: YYYY-AA-GG, takvimde geçerli, 16.04.1996 (TCMB XML arşivinin ilk günü) ile bugün arası; gelecek tarih reddedilir.
  * 2005 öncesi kurlar eski TL'dir (TRL): 5083 s. Kanun md. 2 uyarınca 1.000.000'a bölünerek bugünkü TL'ye çevrilir.
  * Önbellek (App\Core\Cache, storage/cache): bulunan gün kalıcı; dosyası olmayan ya da boş (kur satırı olmayan, ör. 17.08.1999) geçmiş gün
- * 30 gün, bugün 30 dk (15.00–16.30 ilan aralığında 5 dk); ayrıca son başarılı
- * gün ("son") — TCMB'ye ulaşılamazsa yalnız güncel tarihler için açık uyarıyla kullanılır. Asla kur uydurulmaz.
+ * 30 gün, bugün 30 dk (15.00–16.30 ilan aralığında 5 dk). Son başarılı kur tablosu ise önbellekte DEĞİL, kalıcı yedektedir
+ * (storage/kur/tcmb-son.json, atomik yazım; yedekDosyasi): Cache::clear (yayın, OG, panel kaydı) ve yayindaki storage/cache
+ * temizliği onu silmez. TCMB'ye ulaşılamazsa yalnız güncel tarihler için açık uyarıyla kullanılır; oran sayfası ({{tablo:doviz-kurlari}},
+ * sayfa()) yalnız bu yedekten okur, TCMB'yi beklemez (yedeği saatlik bakım cron'u besler: onceden()). Asla kur uydurulmaz.
  * Dışa giden istek sınırı: site genelinde dakikada 120 (RateLimit); önbellekte olmayan GEÇMİŞ günler için ayrıca IP başına dakikada 10 ağa çıkan sorgu
  * (çok sorgu atan tek istemci ortak sınırı tüketip herkesi "alınamadı"ya düşüremesin; istenen tarih bugün/dün ise — 'gecerli' esasında da — muaf;
  * aşımda 'sinir' durumu ve açık mesaj). Aynı tarihe eşzamanlı istekler dosya kilidiyle tek dış isteğe iner (bekleyen işçi kilit açılınca
@@ -58,11 +60,18 @@ final class TcmbKur
      */
     public const TOPLAM_SURE = 12;
     /**
-     * Sayfa çizimi sırasında (oran sayfası {{tablo:doviz-kurlari}}) en çok bekleme (sn). Güncel kurlar bakım cron'unda
-     * (app/cli/bakim.php → onceden()) önceden çekilir; sayfa normalde yalnız önbellekten okur, önbellek yoksa en çok bu kadar bekler,
-     * yetişmezse önbellekteki son kuru (uyarıyla) ya da "ulaşılamadı" notunu basar.
+     * Sayfa çizimi sırasında (oran sayfası {{tablo:doviz-kurlari}}) en çok bekleme (sn) — YALNIZ kalıcı yedek yokken (sayfa()). Güncel
+     * kurlar bakım cron'unda (app/cli/bakim.php → onceden()) çekilip yedeğe yazılır; yedek varken sayfa TCMB'ye hiç çıkmaz. TCMB'de TLS
+     * el sıkışması ~3,1 sn olduğundan bu bütçe çoğu zaman yetmez (yedek yokken "ulaşılamadı" notu).
      */
     public const SAYFA_SURE = 2;
+    /**
+     * Kalıcı yedeğin "son kontrol" anı (TCMB'den bugünün ilan esasının başarıyla doğrulandığı an) bu kadar saniyeden eskiyse oran sayfası
+     * tabloyu bayat sayar ve tarihli uyarı basar. Bakım cron'u saatte bir (:17) çalışır: bir çalışmanın kaçırılması uyarı doğurur.
+     */
+    public const YEDEK_TAZE = 7200;
+    /** Aynı tablo için son kontrol anı en çok bu sıklıkla (sn) yeniden yazılır. */
+    public const YEDEK_YAZ_ARALIGI = 300;
     /**
      * Geri gün taraması: tur başına (paralel) istenen gün sayısı — 1 (istenen gün), 2 (hafta sonu), 4 (bayram), 6 (kalan).
      * Bir tur daha sığmayacaksa (kalan süre − en uzun tur < MIN_TUR_SURESI) o tur kalan günlerin hepsini ister: gerçek ağda
@@ -239,6 +248,10 @@ final class TcmbKur
                     $s = $durum($d);
                     if (is_array($s)) {
                         if ($istenecek === []) {
+                            if ($esas === 'ilan' && $iso === $bugun) {
+                                // Bugünden geriye yürüyüş tamamlandı: bu tablo şu an ilan edilmiş en son kurdur (yedeğin "son kontrol" anı)
+                                self::yedekYaz($s, true);
+                            }
                             return self::sonuc($s, $iso, $esas, 'ok');
                         }
                         break; // önceki bilinmeyen günler önce sorulur
@@ -320,10 +333,7 @@ final class TcmbKur
                             continue;
                         }
                         Cache::set('tcmbkur_g_' . $k, $v, 0);
-                        $son = Cache::get('tcmbkur_son');
-                        if (!is_array($son) || ($son['tarih'] ?? '') <= $v['tarih']) {
-                            Cache::set('tcmbkur_son', $v, 0);
-                        }
+                        self::yedekYaz($v, false);
                         $bilinen[$d] = $v;
                     } elseif ($kod === 404) {
                         $ttl = $d >= $bugun ? self::bugunTtl() : self::YOK_TTL;
@@ -348,9 +358,9 @@ final class TcmbKur
             return ['durum' => 'sinir', 'mesaj' => self::MESAJ_SINIR] + $bos;
         }
         if ($sorun !== null) {
-            // Yalnız güncel kur istenirken (bugün / dün) önbellekteki son kur, açık uyarıyla
-            $son = Cache::get('tcmbkur_son');
-            if ($iso >= $dun && is_array($son) && isset($son['tarih'], $son['kurlar']) && $son['tarih'] <= $bas) {
+            // Yalnız güncel kur istenirken (bugün / dün) kalıcı yedekteki son başarılı kur, açık uyarıyla
+            $son = self::yedek()['tablo'] ?? null;
+            if ($iso >= $dun && is_array($son) && $son['tarih'] <= $bas) {
                 $r = self::sonuc($son, $iso, $esas, 'eski');
                 array_unshift($r['notlar'], 'TCMB\'ye şu an ulaşılamadı. Önbellekteki son kur (' . self::dmy($son['tarih']) . ' tarihli) gösteriliyor; '
                     . 'bu tarihten sonra yeni kur ilan edilmiş olabilir.');
@@ -366,11 +376,108 @@ final class TcmbKur
     }
 
     /**
-     * Bakım cron'u: güncel kurları (bugün ilan ve bugün geçerli esasları) tam süre bütçesiyle önceden önbelleğe alır; oran sayfası
-     * çizimde TCMB'yi beklemez. @return array<string, string> esas => durum
+     * Oran sayfası ({{tablo:doviz-kurlari}}) için bugünün ilan esasındaki kurlar — TCMB'ye ÇIKMADAN, yalnız kalıcı yedekten.
+     * Yedeği saatlik bakım cron'u (onceden) tazeler. Son kontrol YEDEK_TAZE'den eskiyse durum 'eski' ve tarihli uyarı; değilse 'ok' ve
+     * nötr "son kontrol" notu. Yedek yoksa (ilk kurulum, yedek dosyası silinmiş) eski davranış: en çok SAYFA_SURE sn TCMB denenir.
+     * @return array gun() ile aynı biçim
+     */
+    public static function sayfa(): array
+    {
+        $bugun = self::bugun();
+        $y = self::yedek();
+        if ($y === null || $y['tablo']['tarih'] > $bugun) {
+            return self::gun($bugun, 'ilan', self::SAYFA_SURE);
+        }
+        $r = self::sonuc($y['tablo'], $bugun, 'ilan', 'ok');
+        $dmy = self::dmy($y['tablo']['tarih']);
+        if ($y['kontrol'] <= self::simdi() - self::YEDEK_TAZE) {
+            // "Bugünün kurları henüz ilan edilmedi" notu bayat veride doğrulanamaz: yerine tarihli uyarı
+            $r['durum'] = 'eski';
+            $r['notlar'] = array_values(array_filter($r['notlar'], static fn (string $n): bool => str_starts_with($n, '2005 öncesi')));
+            array_unshift($r['notlar'], 'TCMB\'den güncel kur alınamadı'
+                . ($y['kontrol'] > 0 ? ' (son başarılı kontrol ' . self::tarihSaat($y['kontrol']) . ')' : '')
+                . '. Son başarılı kur tablosu (' . $dmy . ' tarihli) gösteriliyor; bu tarihten sonra yeni kur ilan edilmiş olabilir.');
+            return $r;
+        }
+        $r['notlar'][] = 'Kurlar TCMB\'den saatte bir alınır; son kontrol ' . self::tarihSaat($y['kontrol']) . '.';
+        return $r;
+    }
+
+    /** Unix zamanı → "GG.AA.YYYY SS:DD" (İstanbul). */
+    private static function tarihSaat(int $ts): string
+    {
+        return (new \DateTimeImmutable('@' . $ts))->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('d.m.Y H:i');
+    }
+
+    /** Kalıcı yedek dosyası (önbellek klasörü DIŞINDA; test koşusunda test önbellek klasörünün altında). */
+    public static function yedekDosyasi(): string
+    {
+        return STORAGE_PATH . (Config::isTest() ? Config::testCacheDir() . '/kur' : '/kur') . '/tcmb-son.json';
+    }
+
+    /**
+     * Kalıcı yedek: son başarılı kur tablosu ve son kontrol anı (0 = bugünün ilanı henüz doğrulanmadı). Bozuk/eksik dosya → null.
+     * @return null|array{tablo: array{tarih:string, bulten:string, trl:bool, kurlar:array}, kontrol: int}
+     */
+    public static function yedek(): ?array
+    {
+        $f = self::yedekDosyasi();
+        $raw = is_file($f) ? @file_get_contents($f) : false;
+        $d = is_string($raw) && strlen($raw) <= self::AZAMI_BOYUT ? json_decode($raw, true) : null;
+        $t = is_array($d) ? ($d['tablo'] ?? null) : null;
+        if (!is_array($t) || !is_string($t['tarih'] ?? null) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $t['tarih'])
+            || !is_array($t['kurlar'] ?? null) || $t['kurlar'] === []) {
+            return null;
+        }
+        return ['tablo' => ['tarih' => $t['tarih'], 'bulten' => (string) ($t['bulten'] ?? ''), 'trl' => (bool) ($t['trl'] ?? false), 'kurlar' => $t['kurlar']],
+            'kontrol' => is_int($d['kontrol'] ?? null) ? $d['kontrol'] : 0];
+    }
+
+    /**
+     * Yedeği günceller: tablo, yedektekinden eski değilse yazılır; $dogrulandi → son kontrol = şimdi (bugünden geriye yürüyüşle ilan edilmiş
+     * en son kur doğrulandı).
+     * Atomik: geçici dosya + rename. Gölge kipinde (App\Core\Cache::golgede) yazılmaz; yazılamazsa hizmet kesilmez.
+     */
+    private static function yedekYaz(array $v, bool $dogrulandi): void
+    {
+        if (Cache::golgede()) {
+            return;
+        }
+        $eski = self::yedek();
+        if ($eski !== null && $eski['tablo']['tarih'] > $v['tarih']) {
+            return;
+        }
+        // Doğrulanmamış (ör. geçmiş tarih sorgusunda gelen) daha yeni tablo önceki kontrol anını korur: o an bilinen en son kurdan eski değil.
+        $kontrol = $dogrulandi ? self::simdi() : ($eski['kontrol'] ?? 0);
+        if ($eski !== null && $eski['tablo']['tarih'] === $v['tarih']
+            && ($eski['kontrol'] === $kontrol || ($dogrulandi && $eski['kontrol'] > self::simdi() - self::YEDEK_YAZ_ARALIGI))) {
+            return; // değişiklik yok ya da kontrol anı zaten yeni (önbellekten yanıtlanan her istekte dosya yeniden yazılmasın)
+        }
+        $f = self::yedekDosyasi();
+        $dir = dirname($f);
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        $json = json_encode(['tablo' => ['tarih' => $v['tarih'], 'bulten' => $v['bulten'], 'trl' => $v['trl'], 'kurlar' => $v['kurlar']],
+            'kontrol' => $kontrol], JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION);
+        $tmp = $f . '.' . getmypid() . '.' . bin2hex(random_bytes(4)) . '.tmp';
+        if ($json === false || @file_put_contents($tmp, $json) !== strlen($json) || !@rename($tmp, $f)) {
+            @unlink($tmp);
+            Logger::error('TCMB kur yedeği yazılamadı.', ['dosya' => 'storage/kur/tcmb-son.json']);
+        }
+    }
+
+    /**
+     * Bakım cron'u: güncel kurları (bugün ilan ve bugün geçerli esasları) tam süre bütçesiyle önceden önbelleğe alır ve kalıcı yedeği
+     * (son kontrol anıyla) tazeler; oran sayfası (sayfa()) çizimde TCMB'yi beklemez. @return array<string, string> esas => durum
      */
     public static function onceden(): array
     {
+        // Ziyaretçi isteklerinden kalan kısa negatif önbellek (ağ hatası, NEGATIF_TTL) cron'u durdurmaz: tam bütçeyle yeniden denenir
+        // (yoksa yedek kısa bir ağ hatası yüzünden bir saat daha doğrulanmadan kalırdı).
+        for ($i = 0, $d = self::bugun(); $i <= self::GERI_GUN + 1; $i++, $d = self::gunEkle($d, -1)) {
+            Cache::forget('tcmbkur_h_' . str_replace('-', '', $d));
+        }
         $out = [];
         foreach (self::ESASLAR as $esas) {
             try {

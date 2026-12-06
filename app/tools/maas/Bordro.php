@@ -27,15 +27,22 @@ final class Bordro
 {
     public const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
-    /** Bordro parametreleri (Site Ayarları → Yıllık Parametreler). */
+    /**
+     * Bordro parametreleri (Site Ayarları → Yıllık Parametreler).
+     * Hazine teşviki puanları: puanImalat (sgk_tesvik_imalat), puanDiger (sgk_tesvik_diger); seçim kuralı Tesvik sınıfında.
+     * tesvikPuani = varsayılan seçimin (imalat dışı) puanı — Aralık 2026'dan beri sgk_isveren_tesvik_puani okunmaz (dış denetim F4).
+     */
     public static function params(): array
     {
+        $puanDiger = Tax::float('sgk_tesvik_diger');
         return [
             'asgari' => Tax::float('asgari_ucret_brut'),
             'sgkIsci' => Tax::float('sgk_isci_orani'),
             'issizlikIsci' => Tax::float('issizlik_isci_orani'),
             'sgkIsveren' => Tax::float('sgk_isveren_orani'),
-            'tesvikPuani' => Tax::float('sgk_isveren_tesvik_puani'),
+            'tesvikPuani' => $puanDiger,
+            'puanImalat' => Tax::float('sgk_tesvik_imalat'),
+            'puanDiger' => $puanDiger,
             'issizlikIsveren' => Tax::float('issizlik_isveren_orani'),
             'tavan' => Tax::sgkCeiling(),
             'damgaBinde' => Tax::float('damga_ucret_binde'),

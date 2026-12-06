@@ -31,7 +31,7 @@ return [
 <tr><td>Kurban Bayramı</td><td>2026: 27–30 Mayıs · 2027: 16–19 Mayıs (arifeler 26 Mayıs 2026, 15 Mayıs 2027)</td><td>Arife yarım + 4 gün</td></tr>
 </tbody>
 </table>
-<p>Sabit tarihli tatiller her yıl için otomatik üretilir. Dinî bayramlar ay takvimine göre her yıl yaklaşık 11 gün öne kaydığından tarihleri yıllık parametre olarak tutulur. Bayram tarihleri tanımlı olmayan bir yıl aralığa girerse araç uyarı verir ve o yıl için yalnızca sabit tatilleri düşer. Bayram tarihleri Diyanet İşleri Başkanlığının resmî Dinî Günler takviminden (vakithesaplama.diyanet.gov.tr, 2026 ve 2027 yılları) alınmıştır; kaynak ve kontrol tarihi 22.11.2026. Diyanet takvimi şu an 2027 yılına kadar yayımlandığından 2028 ve sonraki yıllar henüz tanımlı değildir.</p>
+<p>Sabit tarihli tatiller her yıl için otomatik üretilir. Dinî bayramlar ay takvimine göre her yıl yaklaşık 11 gün öne kaydığından tarihleri yıllık parametre olarak tutulur. Bayram tarihleri tanımlı olmayan bir yıl aralığa girerse araç uyarı verir ve o yıl için yalnızca sabit tatilleri düşer. Bayram tarihleri Diyanet İşleri Başkanlığının resmî Dinî Günler takviminden (vakithesaplama.diyanet.gov.tr) alınmıştır; son kontrol tarihi 05.12.2026. Araçta {{bayram_yillari}} yıllarının bayram tarihleri tanımlıdır; sonraki yıllar Diyanet takvimi yayımlandığında eklenir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>01.05.2026 – 31.05.2026 aralığı, Cumartesi tatil, resmî tatiller düşülüyor ve arife yarım gün sayılıyor:</p>

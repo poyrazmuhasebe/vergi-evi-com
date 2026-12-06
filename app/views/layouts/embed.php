@@ -11,6 +11,9 @@ use App\Core\Embed;
 
 $seo->schemas = [];      // Yapılandırılmış veri kanonik araç sayfasında; gömme sayfası dizinlenmez.
 $seo->customSchema = '';
+// Gömme sayfası noindex (rakip/gömen sitenin bizim içerikle dizinlenmemesi için KALIR); farklı adrese canonical verilmez
+// (noindex + başka URL'ye canonical çelişkili sinyal). Yalnız <link> çıktısı kapanır, $seo->canonical değişkeni korunur.
+$seo->canonicalLink = false;
 $siteName = setting('site_name', 'Site Adı');
 // Formlar kendi sayfasına (/gom/{slug}) gönderilir ve çerçeve içinde kalır.
 // (#sonuc bağlantısı gömmede eklenmez: çerçeve kısa, JS açıkken site.js sonuca kaydırır.)

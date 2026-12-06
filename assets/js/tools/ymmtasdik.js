@@ -156,12 +156,12 @@
     if (g.kip === 'kdv') {
       n.push('KDV ve ÖTV iade tasdikinde asgari ücret ' + tlx(p.ymm_kdv_iade_asgari) + '. Aynı sözleşme ve raporda yer alan iadeler tek dönem sayılır (Not 5).');
       if (g.sozlesmesiz === 1 || g.raporsuz === 1) n.push('Uygulanan yorum (lafzi okuma): tarife önce "bu suretle hesaplanacak ücret ' + C.tl(p.ymm_kdv_iade_asgari) + ' TL\'den az olamaz" der; sözleşmesizlik artışı ve rapor tanzimi gerektirmeyen iade "bu tarifeye göre bulunacak ücret" üzerinden tanımlanır. Bu yüzden sıra: dilimli ücret → asgari → '
-        + pc(p.ymm_kdv_sozlesmesiz_artis_orani) + ' artış → ücretin ' + pc(p.ymm_kdv_raporsuz_orani) + '\'i.');
-      if (g.raporsuz === 1 && r.ucret < r.asgari) n.push('Rapor tanzimi gerektirmeyen iadede ücret asgari tutarın (' + tlx(r.asgari) + ') altına iner: tarife bu iadelerde "bu tarifeye göre bulunacak ücretin" ' + pc(p.ymm_kdv_raporsuz_orani) + '\'ini öngörür; Not 12\'deki taban kuralı "aksi belirtilmedikçe" geçerli olduğundan bu özel hüküm uygulandı.');
+        + pc(p.ymm_kdv_sozlesmesiz_artis_orani) + ' artış → ücretin ' + C.ekli(pc(p.ymm_kdv_raporsuz_orani), 'si') + '.');
+      if (g.raporsuz === 1 && r.ucret < r.asgari) n.push('Rapor tanzimi gerektirmeyen iadede ücret asgari tutarın (' + tlx(r.asgari) + ') altına iner: tarife bu iadelerde "bu tarifeye göre bulunacak ücretin" ' + C.ekli(pc(p.ymm_kdv_raporsuz_orani), 'sini') + ' öngörür; Not 12\'deki taban kuralı "aksi belirtilmedikçe" geçerli olduğundan bu özel hüküm uygulandı.');
     }
     if (g.kip !== 'maktu') {
-      if (g.hasilat === 1 || g.gayrifaal === 1) n.push('Not 12-A: ücrete esas tutar olarak hasılatın ' + pc(p.ymm_hasilat_esasi_orani) + '\'si alındı (' + tlx(r.esas_matrah) + ').');
-      if (g.gayrifaal === 1) n.push('Gayrifaal kurumda indirimli ücret asgari maktu ücretin ' + pc(p.ymm_gayrifaal_asgari_orani) + '\'sinin altına inemez (Not 12).');
+      if (g.hasilat === 1 || g.gayrifaal === 1) n.push('Not 12-A: ücrete esas tutar olarak hasılatın ' + C.ekli(pc(p.ymm_hasilat_esasi_orani), 'si') + ' alındı (' + tlx(r.esas_matrah) + ').');
+      if (g.gayrifaal === 1) n.push('Gayrifaal kurumda indirimli ücret asgari maktu ücretin ' + C.ekli(pc(p.ymm_gayrifaal_asgari_orani), 'sinin') + ' altına inemez (Not 12).');
       if (r.asgari_uygulandi > 0) n.push('Nispi ücret (' + tlx(r.nispi_son) + ') en az ücretin altında kaldığı için ' + tlx(r.asgari_taban) + ' uygulandı.');
       const e = esikNotu(g.kip, r.esas_matrah, p); if (e) n.push(e);
     }

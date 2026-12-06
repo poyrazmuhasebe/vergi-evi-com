@@ -82,6 +82,8 @@ final class ToolController extends Controller
             App::notFound();
         }
         Embed::activate();
+        // Meta robots noindex'e ek güvence: başlık HTML ayrıştırılmadan da okunur (meta noindex,follow ile aynı karar).
+        header('X-Robots-Tag: noindex, follow');
         $this->postToQuery($req, $tool);
         $this->show($req, $tool);
     }
@@ -210,7 +212,7 @@ final class ToolController extends Controller
             'canonical' => '/araclar/' . $tool['slug'],
         ]);
         // Kullanıcı kararı: parametreleri tam doğrulanmamış (beta) araçlar açık ama arama motorlarına dizinletilmez.
-        // Gömme sayfası (/gom) da dizinlenmez; canonical kanonik araç sayfasıdır.
+        // Gömme sayfası (/gom) da dizinlenmez (X-Robots-Tag başlığı embed()'de; <link rel="canonical"> layouts/embed'de kapanır).
         if (($tool['status'] ?? '') === 'beta' || Embed::active()) {
             $seo->robots = 'noindex,follow';
         }

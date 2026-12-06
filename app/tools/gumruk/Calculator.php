@@ -212,7 +212,7 @@ final class Calculator
             $n[] = 'Navlun ayrı gösterilmediği için kıymete ' . Num::format(Tax::float('gumruk_posta_emsal_navlun_eur')) . ' € emsal navlun eklendi (Ticaret Bakanlığı SSS).';
         }
         if ($f['kip'] === 'posta' && $f['kitap'] === 'evet') {
-            $n[] = 'Kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %' . Num::format($r['ilac_orani']) . '\'dır; gümrük vergisi, ÖTV ve KDV ayrıca alınmaz.';
+            $n[] = 'Kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %' . ekli(Num::format($r['ilac_orani']), 'dir') . '; gümrük vergisi, ÖTV ve KDV ayrıca alınmaz.';
             return $n;
         }
         if ($f['kip'] === 'ilac') {

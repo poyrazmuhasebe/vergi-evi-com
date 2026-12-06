@@ -3,28 +3,29 @@ declare(strict_types=1);
 
 /**
  * Asgari ücret hesaplama: 2026 asgari ücret dökümü ve işveren maliyeti (App\Tools\Asgariucret\Asgari).
- * Girdi gerektirmez; teşvik puanı GET ile değiştirilebilir. JS açıkken aynı hesap anında çalışır.
+ * Girdi gerektirmez; Hazine teşviki açık üç seçenekle seçilir: isyeri = imalat | diger (varsayılan) | yok (App\Tools\Maas\Tesvik;
+ * puanlar Yıllık Parametreler'den; eski ?puan= bağlantıları eşlenir). JS kapalıyken form POST ile gönderilir; JS açıkken aynı hesap anında çalışır.
  */
 
-use App\Core\Num;
 use App\Core\Request;
 use App\Core\View;
 use App\Tools\Asgariucret\Asgari;
 use App\Tools\Maas\Bordro;
+use App\Tools\Maas\Tesvik;
 
 return [
     'module' => 'asgariucret',
     'render' => static function (Request $req, array $tool, array $data): void {
         $p = Bordro::params();
-        $raw = $req->query('puan');
-        $in = ['puan' => is_string($raw) ? trim($raw) : str_replace('.', ',', (string) $p['tesvikPuani'])];
+        $raw = ['isyeri' => $req->query('isyeri'), 'tesvik' => $req->query('tesvik'), 'puan' => $req->query('puan')];
+        $isyeri = Tesvik::secim($raw, $p);
+        $in = ['isyeri' => $isyeri ?? Tesvik::VARSAYILAN];
         $hata = null;
-        $puan = Num::parse($in['puan']);
         try {
-            if ($puan === null || is_nan($puan)) {
-                throw new InvalidArgumentException('Teşvik puanını yalnızca rakam ve ondalık için virgülle girin (ör. 5 ya da 2,5).');
+            if ($isyeri === null) {
+                throw new InvalidArgumentException(Tesvik::HATA);
             }
-            $sonuc = Asgari::dokum($p, $puan);
+            $sonuc = Asgari::dokum($p, Tesvik::puan($isyeri, $p));
         } catch (InvalidArgumentException $e) {
             $hata = $e->getMessage();
             // Puana bağlı olmayan döküm gösterilir; teşvikli maliyet sütunu görünümde "—" basılır (varsayılan puana sessizce dönülmez).
@@ -40,7 +41,7 @@ return [
                 }
             }
         }
-        if ($raw !== null) {
+        if (array_filter($raw, static fn ($v): bool => $v !== null) !== []) {
             $data['seo']->robots = 'noindex,follow';
         }
         View::display('tool:asgariucret/index', $data + compact('p', 'in', 'sonuc', 'hata'));

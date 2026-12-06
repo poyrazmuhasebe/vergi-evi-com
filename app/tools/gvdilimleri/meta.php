@@ -65,7 +65,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>193 sayılı Gelir Vergisi Kanunu md. 103 ve md. 104; 2026 tutarları 31.12.2025 tarihli Resmî Gazete'de yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği ile belirlenmiştir. Sayfadaki tablolar yönetim panelindeki yıllık parametrelerden otomatik üretilir.</p>
+<p>193 sayılı Gelir Vergisi Kanunu md. 103 ve md. 104; 2026 tutarları 31.12.2025 tarihli Resmî Gazete'de yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği ile belirlenmiştir. Sayfadaki tablolar, hesaplama araçlarının kullandığı güncel tarifeden otomatik üretilir.</p>
 HTML,
     'faq' => [
         ['q' => '2026 gelir vergisi dilimleri kaç tanedir?', 'a' => 'Beş dilim vardır: %15, %20, %27, %35 ve %40. Ücret ve ücret dışı tarifelerde yalnızca %27 diliminin üst sınırı farklıdır (1.500.000 TL ve 1.000.000 TL).'],

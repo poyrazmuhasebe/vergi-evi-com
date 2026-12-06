@@ -97,7 +97,7 @@ $money = static fn (string $name, string $label, string $ph, string $help = ''):
         <tr><td>Geç başvuru kesintisi</td><td class="r" data-o="gecikme"><?= $s ? ($s['gecikme'] > 0 ? '−' . (int) $s['gecikme'] . ' gün' : 'Yok') : '—' ?></td></tr>
         <tr><td>Ödenecek süre</td><td class="r" data-o="kalan"><?= $s ? e(Calculator::sureMetni($s['kalanGun'])) : '—' ?></td></tr>
         <tr><td>Aylık ortalama brüt kazanç</td><td class="r" data-o="ortalama"><?= $s ? $T($s['aylikOrtalama']) : '—' ?></td></tr>
-        <tr><td>Üst sınır (brüt asgari ücretin %<?= e(Num::format((float) $p['tavanOrani'])) ?>'i)</td><td class="r" data-o="tavan"><?= $s ? $T($s['tavan']) : '—' ?></td></tr>
+        <tr><td>Üst sınır (brüt asgari ücretin %<?= e(ekli(Num::format((float) $p['tavanOrani']), 'si')) ?>)</td><td class="r" data-o="tavan"><?= $s ? $T($s['tavan']) : '—' ?></td></tr>
         <tr><td>Günlük brüt ödenek</td><td class="r" data-o="gunluk"><?= $hak ? $T($s['gunlukBrut']) : '—' ?></td></tr>
         <tr><td>Aylık brüt ödenek<span data-o-tavan<?= $hak && $s['tavanUygulandi'] ? '' : ' hidden' ?>> (üst sınır uygulandı)</span></td><td class="r" data-o="aylikBrut"><?= $hak ? $T($s['aylikBrut']) : '—' ?></td></tr>
         <tr><td>Damga vergisi (binde <?= e($damgaBinde) ?>)</td><td class="r" data-o="aylikDamga"><?= $hak ? '−' . $T($s['aylikDamga']) : '—' ?></td></tr>
@@ -129,7 +129,7 @@ $money = static fn (string $name, string $label, string $ph, string $help = ''):
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#issizlik-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e(Tax::get('parametre_yili')) ?> parametreleri: ödenek oranı %<?= e(Num::format((float) $p['oran'])) ?>, üst sınır brüt asgari ücretin %<?= e(Num::format((float) $p['tavanOrani'])) ?>'i (bugünkü asgari ücretle <?= e(tl($asgariSimdi * (float) $p['tavanOrani'] / 100)) ?>&nbsp;TL), damga vergisi binde <?= e($damgaBinde) ?>, başvuru süresi <?= (int) $p['basvuruGun'] ?> gün. Üst sınır her ödemenin tarihindeki asgari ücretle hesaplanır.</p>
+    <p class="result-note"><?= e(Tax::get('parametre_yili')) ?> parametreleri: ödenek oranı %<?= e(Num::format((float) $p['oran'])) ?>, üst sınır brüt asgari ücretin %<?= e(ekli(Num::format((float) $p['tavanOrani']), 'si')) ?> (bugünkü asgari ücretle <?= e(tl($asgariSimdi * (float) $p['tavanOrani'] / 100)) ?>&nbsp;TL), damga vergisi binde <?= e($damgaBinde) ?>, başvuru süresi <?= (int) $p['basvuruGun'] ?> gün. Üst sınır her ödemenin tarihindeki asgari ücretle hesaplanır.</p>
   </section>
 </div>
 <?php $this->end(); ?>

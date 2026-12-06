@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const f = root.querySelector('form'), err = root.querySelector('[data-err]'), taban = root.querySelector('[data-taban]'), B = window.Bordro, C = window.Calc;
   const wrap = document.querySelector('[data-plan-wrap]'), cols = JSON.parse(document.getElementById('nb-cols').textContent);
   const p = B.params();
+  // Hazine teşviki (açık üç seçenek; B.tesvik* = app/tools/maas/Tesvik.php): gereken brütü değiştirmez, yalnız işveren maliyetini
+  const isyeriEl = f.querySelector('[aria-labelledby="nb-isyeri-lbl"]'), notEl = root.querySelector('[data-tesvik-not]'), adEl = root.querySelector('[data-tesvik-ad]');
   const FR = window.Formul ? window.Formul.arac('nettenbrute') : null; // yayındaki formül (Yönetim → Hesaplama formülleri)
   let last = null, timer = 0;
   const out = (sel, v) => { const el = root.querySelector(sel); if (el) el.textContent = C.tl(v) + '\u00a0TL'; };
@@ -15,16 +17,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const valid = () => f.querySelectorAll('[aria-invalid]').forEach((x) => { x.removeAttribute('aria-invalid'); const d = strip(x); d.length ? x.setAttribute('aria-describedby', d.join(' ')) : x.removeAttribute('aria-describedby'); });
   const calc = () => {
     err.hidden = true; { const ssrHata = f.querySelector('.alert-error:not([data-err])'); if (ssrHata) { ssrHata.hidden = true; f.removeAttribute('aria-describedby'); } } /* JS yeniden hesaplar: sunucu hatası ekranda kalmaz */ taban.hidden = true; last = null; B.clear(root, wrap); valid();
+    const isyeri = B.tesvikSecim(f);
+    if (isyeri) { notEl.textContent = B.tesvikUygulanan(isyeri, p); adEl.textContent = B.tesvikEtiket(isyeri, p); }
     const net = C.num(f.net.value); if (net === null) return;
-    const puan = f.tesvik.value === '1' ? C.num(f.puan.value) : 0;
     const fail = (m, x) => { err.textContent = m; err.hidden = false; inv(x); };
-    if (Number.isNaN(net) || puan === null || Number.isNaN(puan)) return fail('Tutarları yalnızca rakam ve ondalık için virgülle girin (ör. 40.000,00).', [Number.isNaN(net) && f.net, (puan === null || Number.isNaN(puan)) && f.puan].filter(Boolean));
-    if (puan < 0 || puan > p.sgkIsveren) return fail('Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır.', f.puan);
+    if (isyeri === null) return fail(B.TESVIK_HATA, isyeriEl);
+    const puan = B.tesvikPuan(isyeri, p);
+    if (Number.isNaN(net)) return fail('Tutarları yalnızca rakam ve ondalık için virgülle girin (ör. 40.000,00).', f.net);
+    if (puan < 0 || puan > p.sgkIsveren) return fail('Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır.', isyeriEl);
     // Yayındaki formül (Formulden::nettenbrute ile aynı girdiler) varsa hesap onunla; yoksa / bozuksa B.nettenYil (yedek).
     let res = null;
     if (FR) {
       let R;
-      try { R = FR.hesapla(Object.assign({ hedef_net: net, puan }, B.formulParametre(p)), C.params); } catch (e) { return fail(e.message, e.alan ? f.elements[e.alan] : null); }
+      try { R = FR.hesapla(Object.assign({ hedef_net: net, puan }, B.formulParametre(p)), C.params); } catch (e) { return fail(e.message, e.alan ? (e.alan === 'puan' || e.alan === 'isyeri' ? isyeriEl : f.elements[e.alan] || null) : null); }
       if (R === null && FR.sunucuda) return; // süre sınırı: hesap sunucuda (form gönderilir)
       if (R) { res = B.formulYil(R, 12); if (res && !(res.rows = B.formulPlan(R.aylar, B.SATIR.concat(['hedef'])))) res = null; }
     }

@@ -48,7 +48,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu md. 60/1-g (kapsam), 60/1-c-1 (gelir testi: kişi başı geliri asgari ücretin üçte birinden az olanlar), 80 (prime esas kazanç; 6824 sayılı Kanunla 23.02.2017'de değişik), 81/1-f (prim oranı) ve 10602 sayılı Cumhurbaşkanı Kararı (RG 21.11.2025, 33084; %6, yürürlük 01.12.2025). Oran tarihçesi, gelir testi paydası ve geçmiş yılların asgari ücretleri Yıllık Parametreler ekranından güncellenir; henüz yayımlanmamış yılların asgari ücreti hesaplanmaz. Son kontrol: 02.12.2026. Hesaplama bilgilendirme amaçlıdır.</p>
+<p>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu md. 60/1-g (kapsam), 60/1-c-1 (gelir testi: kişi başı geliri asgari ücretin üçte birinden az olanlar), 80 (prime esas kazanç; 6824 sayılı Kanunla 23.02.2017'de değişik), 81/1-f (prim oranı) ve 10602 sayılı Cumhurbaşkanı Kararı (RG 21.11.2025, 33084; %6, yürürlük 01.12.2025). Oran tarihçesi, gelir testi paydası ve geçmiş yılların asgari ücretleri mevzuat değiştikçe güncellenir; henüz yayımlanmamış yılların asgari ücreti hesaplanmaz. Son kontrol: 02.12.2026. Hesaplama bilgilendirme amaçlıdır.</p>
 <p>Bağ-Kur primleri için <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a>, işçi ve işveren primleri için <a href="/araclar/sgk-primi-hesaplama">SGK primi hesaplama</a>, birikmiş prim borcunu taksitlendirmek için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme</a> araçlarına; güncel tutarlar için <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasına bakabilirsiniz.</p>
 HTML,
     'faq' => [

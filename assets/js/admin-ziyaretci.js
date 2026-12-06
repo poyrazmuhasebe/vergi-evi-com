@@ -2,6 +2,7 @@
  * - İstekler üst üste binmez: bir yanıt gelmeden yenisi başlamaz (setTimeout zinciri), 10 sn zaman aşımı (AbortController).
  * - Sekme gizliyken yoklama durur, görünür olunca hemen yenilenir. Hata üst üste gelirse aralık uzar (en çok 60 sn).
  * - Tüm metinler textContent ile basılır (UA, sayfa yolu, kaynak alan adı ziyaretçiden gelir: XSS'e karşı HTML olarak işlenmez).
+ * - Veri adresi kökün data-url niteliğinden (…/ziyaretciler/canli-veri; uzantısız: nginx `.json` isteklerini 403 ile keser).
  */
 (() => {
   'use strict';

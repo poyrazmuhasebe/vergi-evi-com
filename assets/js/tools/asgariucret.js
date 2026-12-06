@@ -8,12 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const FR = window.Formul ? window.Formul.arac('asgariucret') : null;
   const CIK = ['brut', 'sgk', 'issizlik', 'gv', 'damga', 'net', 'gunlukBrut', 'gunlukNet', 'saatlikBrut', 'saatlikNet',
     'sgkIsverenTesvikli', 'sgkIsverenTesviksiz', 'issizlikIsveren', 'maliyetTesvikli', 'maliyetTesviksiz'];
+  // Hazine teşviki (açık üç seçenek; B.tesvik* = app/tools/maas/Tesvik.php). Teşviksiz seçiliyse teşvikli sütun gizlenir.
+  const grp = f.querySelector('[aria-labelledby="asgariucret-isyeri-lbl"]'), notEl = root.querySelector('[data-tesvik-not]'), adEl = root.querySelector('[data-tesvik-ad]');
+  const sutun = (gizle) => root.querySelectorAll('[data-tesvikli]').forEach((el) => { el.hidden = gizle; });
   const out = (k, v) => { const el = root.querySelector('[data-o="' + k + '"]'); if (el) el.textContent = C.tl(v) + '\u00a0TL'; };
   const calc = () => {
-    err.hidden = true; { const ssrHata = f.querySelector('.alert-error:not([data-err])'); if (ssrHata) { ssrHata.hidden = true; f.removeAttribute('aria-describedby'); } } /* JS yeniden hesaplar: sunucu hatası ekranda kalmaz */ f.puan.removeAttribute('aria-invalid'); f.puan.removeAttribute('aria-describedby');
-    const puan = C.num(f.puan.value);
-    const fail = (m) => { err.textContent = m; err.hidden = false; f.puan.setAttribute('aria-invalid', 'true'); f.puan.setAttribute('aria-describedby', 'asgariucret-hata-js'); ['sgkIsverenTesvikli', 'maliyetTesvikli'].forEach((k) => { const el = root.querySelector('[data-o="' + k + '"]'); if (el) el.textContent = '—'; }); };
-    if (puan === null || Number.isNaN(puan)) return fail('Teşvik puanını yalnızca rakam ve ondalık için virgülle girin (ör. 5 ya da 2,5).');
+    err.hidden = true; { const ssrHata = f.querySelector('.alert-error:not([data-err])'); if (ssrHata) { ssrHata.hidden = true; f.removeAttribute('aria-describedby'); } } /* JS yeniden hesaplar: sunucu hatası ekranda kalmaz */ grp.removeAttribute('aria-invalid'); grp.removeAttribute('aria-describedby');
+    const fail = (m) => { err.textContent = m; err.hidden = false; sutun(false); grp.setAttribute('aria-invalid', 'true'); grp.setAttribute('aria-describedby', 'asgariucret-hata-js'); ['sgkIsverenTesvikli', 'maliyetTesvikli'].forEach((k) => { const el = root.querySelector('[data-o="' + k + '"]'); if (el) el.textContent = '—'; }); };
+    const isyeri = B.tesvikSecim(f);
+    if (isyeri === null) return fail(B.TESVIK_HATA);
+    const puan = B.tesvikPuan(isyeri, p);
+    notEl.textContent = B.tesvikUygulanan(isyeri, p); adEl.textContent = B.tesvikEtiket(isyeri, p); sutun(isyeri === 'yok');
     if (FR) {
       let R;
       try {
@@ -36,6 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
     out('issizlikIsveren', t.issizlikIsveren); out('issizlikIsveren2', t.issizlikIsveren);
     out('maliyetTesvikli', t.maliyet); out('maliyetTesviksiz', z.maliyet);
   };
-  f.addEventListener('input', calc);
+  f.addEventListener('input', calc); f.addEventListener('change', calc);
   f.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
 });

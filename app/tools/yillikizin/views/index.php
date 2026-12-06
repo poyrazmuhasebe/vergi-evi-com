@@ -164,7 +164,7 @@ $hidden = static fn (string $m): string => $islem === $m ? '' : ' hidden';
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#yi-<?= e($islem) ?>">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">İzin süreleri iş günüdür ve kanundaki en az sürelerdir; sözleşmeyle artırılabilir. İzin ücreti: brüt / 30 × gün; SGK işçi ve işsizlik payı çıkış ayının prim günü × günlük üst sınırına kadar, gelir vergisi kümülatif matrahla ücret tarifesinden, damga vergisi binde <?= e($damgaBinde) ?>. <?= e($yil) ?> parametreleri: Yıllık Parametreler.</p>
+    <p class="result-note">İzin süreleri iş günüdür ve kanundaki en az sürelerdir; sözleşmeyle artırılabilir. İzin ücreti: brüt / 30 × gün; SGK işçi ve işsizlik payı çıkış ayının prim günü × günlük üst sınırına kadar, gelir vergisi kümülatif matrahla ücret tarifesinden, damga vergisi binde <?= e($damgaBinde) ?>. Oran ve tutarlar <?= e($yil) ?> yılında yürürlükte olanlardır.</p>
   </section>
 </div>
 

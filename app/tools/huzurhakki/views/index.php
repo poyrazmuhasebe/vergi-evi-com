@@ -53,7 +53,7 @@ $puanlar = Calculator::tesvikPuanlari();
         <legend>İşveren SGK payında Hazine teşviki (5510 md. 81/1-ı)</legend>
         <?php foreach (Calculator::TESVIK as $k => $ad): ?><label class="check"><input type="radio" name="tesvik" value="<?= e($k) ?>" <?= $in['tesvik'] === $k ? 'checked' : '' ?>> <?= e($ad) ?><?= isset($puanlar[$k]) ? ' — ' . e(Num::format($puanlar[$k])) . ' puan' : '' ?></label>
         <?php endforeach; ?>
-        <small><?= e($bp['yil']) ?> puanları Yıllık Parametreler'den; teşvik şartlarını (ör. prim borcu bulunmaması) işveren sağlamalıdır.</small>
+        <small>Puanlar <?= e($bp['yil']) ?> yılında yürürlükte olanlardır; teşvik şartlarını (ör. prim borcu bulunmaması) işveren sağlamalıdır.</small>
       </fieldset>
     </div>
     <button class="btn btn-primary btn-block" type="submit">Hesapla</button>

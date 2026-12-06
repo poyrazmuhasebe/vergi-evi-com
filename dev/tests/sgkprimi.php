@@ -49,4 +49,4 @@ $eq('sp hata metin', $err(fn () => Prim::formdan(['brut' => '12a'], $spp)), 'Br�
 $eq('sp hata 31 gün', $err(fn () => Prim::formdan(['brut' => '1000', 'gun' => '31'], $spp)), 'Prim gün sayısını 1 ile 30 arasında tam sayı olarak girin.');
 $eq('sp hata 0 gün', $err(fn () => Prim::hesapla(1000, 0, 'diger', $spp)), 'Prim gün sayısını 1 ile 30 arasında tam sayı olarak girin.');
 $eq('sp hata işyeri', $err(fn () => Prim::hesapla(1000, 30, 'kamu', $spp)), 'İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).');
-$eq('sp hata tutarsız parametre', $err(fn () => Prim::hesapla(1000, 30, 'diger', ['myoIsci' => 20.0] + $spp)), 'SGK oran parametreleri tutarsız; Yıllık Parametreler ekranını kontrol edin.');
+$eq('sp hata tutarsız parametre', $err(fn () => Prim::hesapla(1000, 30, 'diger', ['myoIsci' => 20.0] + $spp)), 'Bu hesap için gerekli SGK oranları tanımlı değil; lütfen daha sonra tekrar deneyin.');

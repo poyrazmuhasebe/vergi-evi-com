@@ -14,7 +14,7 @@ $quick = array_slice($featured ?? [], 0, 4);
     <h1><?= e(setting('home_h1', 'Muhasebe ve vergi hesaplamaları, tek yerde')) ?></h1>
     <p class="lead"><?= e(setting('home_lead', 'KDV, tevkifat, maaş, kıdem tazminatı ve gecikme zammı gibi günlük hesapları güncel oranlarla yapın. e-Arşiv faturanızı da GİB portalına girmeden buradan kesin.')) ?></p>
     <?php if (setting('home_tanim') !== ''): ?><p class="home-tanim"><?= e(setting('home_tanim')) ?></p><?php endif; ?>
-    <?= $this->insert('partials/arama-kutusu', ['sinif' => 'hero-search', 'ornek' => 'Örn. KDV, kdv son gün, 600, asgari ücret', 'simgeli' => true]) ?>
+    <?= $this->insert('partials/arama-kutusu', ['sinif' => 'hero-search', 'ornek' => 'Araç veya konu ara', 'simgeli' => true]) ?>
     <?php if ($quick): ?>
     <p class="hero-quick"><span class="hero-quick-h">Sık kullanılanlar:</span>
       <?php foreach ($quick as $t): ?><a href="<?= e(path('/araclar/' . $t['slug'])) ?>"><?= e($t['menu_label'] ?: $t['name']) ?></a><?php endforeach; ?>

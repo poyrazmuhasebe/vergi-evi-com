@@ -74,7 +74,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
     <div class="alert alert-info mt-4" data-o-teminat <?= $plan ? '' : 'hidden' ?>><?php if ($plan): ?><?= $plan['teminat'] > 0
         ? 'Borç teminatsız tecil sınırını ' . e(tl($plan['teminatAsan'])) . ' TL aşıyor. Tahmini teminat: <strong>' . e(tl($plan['teminat'])) . ' TL</strong>.'
         : 'Borç teminatsız tecil sınırını aşmıyor; bu hesaba göre teminat gerekmez.' ?><?php endif; ?></div>
-    <p class="result-note">Teminatsız tecil sınırı: <?= e(tl($p['sinir'])) ?>&nbsp;TL (tahsil dairesi bazında tecil edilen borçların toplamı); aşan kısmın %<?= e($sayi($p['teminatOrani'])) ?>'i kadar teminat istenir (6183 md. 48, 11414 sayılı Cumhurbaşkanı Kararı).</p>
+    <p class="result-note">Teminatsız tecil sınırı: <?= e(tl($p['sinir'])) ?>&nbsp;TL (tahsil dairesi bazında tecil edilen borçların toplamı); aşan kısmın %<?= e(ekli($sayi($p['teminatOrani']), 'si')) ?> kadar teminat istenir (6183 md. 48, 11414 sayılı Cumhurbaşkanı Kararı).</p>
     <div class="result-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#vtecil-plan">Planı kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-csv><?= icon('download') ?> CSV indir</button>

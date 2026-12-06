@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Maaş zammı karşılaştırması (app/tools/maas/Zam.php ile birebir)
   const zkSonuc = root.querySelector('[data-zk-sonuc]'), zkWrap = document.querySelector('[data-zk-wrap]'), zkEk = root.querySelector('[data-zk-ek]');
   const zkTipEl = f.querySelector('[aria-labelledby="maas-zk-tip-lbl"]');
+  // Hazine teşviki (açık üç seçenek; B.tesvik* = app/tools/maas/Tesvik.php)
+  const isyeriEl = f.querySelector('[aria-labelledby="maas-isyeri-lbl"]'), notEl = root.querySelector('[data-tesvik-not]'), adEl = root.querySelector('[data-tesvik-ad]');
+  const alanEl = (a) => (a === 'puan' || a === 'isyeri' ? isyeriEl : f.elements[a] || null); // formül doğrulama alanı → form öğesi
   const zOut = (k, v) => { const el = root.querySelector('[data-z="' + k + '"]'); if (el) el.textContent = v; };
   const zClear = () => { zkSonuc.hidden = true; zkWrap.hidden = true; zkWrap.querySelector('[data-zk-plan]').replaceChildren(); };
   const zamHesap = (brut, ay, tip, deger, puan) => {
@@ -62,11 +65,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const calc = () => {
     zkEk.textContent = f.zk_tip.value === 'oran' ? '%' : 'TL'; zClear();
     err.hidden = true; { const ssrHata = f.querySelector('.alert-error:not([data-err])'); if (ssrHata) { ssrHata.hidden = true; f.removeAttribute('aria-describedby'); } } /* JS yeniden hesaplar: sunucu hatası ekranda kalmaz */ taban.hidden = true; last = null; B.clear(root, wrap); valid();
+    const isyeri = B.tesvikSecim(f);
+    if (isyeri) { notEl.textContent = B.tesvikUygulanan(isyeri, p); adEl.textContent = B.tesvikEtiket(isyeri, p); }
     const brut = C.num(f.brut.value); if (brut === null) return;
-    const tesvik = f.tesvik.value === '1', puan = tesvik ? C.num(f.puan.value) : 0, zamAy = parseInt(f.zam_ay.value, 10) || 0;
+    const zamAy = parseInt(f.zam_ay.value, 10) || 0;
     const fail = (m, el) => { err.textContent = m; err.hidden = false; inv(el); };
-    if (Number.isNaN(brut) || puan === null || Number.isNaN(puan)) return fail('Tutarları yalnızca rakam ve ondalık için virgülle girin (ör. 45.000,00).', [Number.isNaN(brut) && f.brut, (puan === null || Number.isNaN(puan)) && f.puan].filter(Boolean));
-    if (puan < 0 || puan > p.sgkIsveren) return fail('Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır.', f.puan);
+    if (isyeri === null) return fail(B.TESVIK_HATA, isyeriEl);
+    const puan = B.tesvikPuan(isyeri, p);
+    if (Number.isNaN(brut)) return fail('Tutarları yalnızca rakam ve ondalık için virgülle girin (ör. 45.000,00).', f.brut);
+    if (puan < 0 || puan > p.sgkIsveren) return fail('Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır.', isyeriEl);
     if (f.zk.checked) {
       const tip = f.zk_tip.value, ay = /^\d{1,2}$/.test(f.zk_ay.value) ? parseInt(f.zk_ay.value, 10) : 0;
       if (!['oran', 'tutar', 'brut'].includes(tip)) return fail('Zam türünü seçin (oran, tutar ya da zamlı brüt).', zkTipEl);
@@ -79,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           R = FR.hesapla(Object.assign({ aylik_brut: brut, zam_ay: ay, zamli_brut: tip === 'brut' ? deger : 0, zam_girildi: 0, puan }, B.formulParametre(p),
             { karsilastir: 1, zam_tipi: tip, zam_orani: tip === 'oran' ? deger : 0, zam_tutari: tip === 'tutar' ? deger : 0 }), C.params);
-        } catch (e) { return fail(e.message, e.alan ? (f.elements[e.alan] && e.alan !== 'zk_tip' ? f.elements[e.alan] : zkTipEl) : null); }
+        } catch (e) { return fail(e.message, e.alan ? (e.alan === 'puan' || e.alan === 'isyeri' ? isyeriEl : (f.elements[e.alan] && e.alan !== 'zk_tip' ? f.elements[e.alan] : zkTipEl)) : null); }
         if (R === null && FR.sunucuda) return;
         res = zamFormulden(R);
       }
@@ -106,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         R = FR.hesapla(Object.assign({ aylik_brut: brut, zam_ay: zamAy, zamli_brut: zb === null ? 0 : zb, zam_girildi: zb === null ? 0 : 1, puan }, B.formulParametre(p),
           { karsilastir: 0, zam_tipi: 'brut', zam_orani: 0, zam_tutari: 0 }), C.params);
-      } catch (e) { return fail(e.message, e.alan ? f.elements[e.alan] : null); }
+      } catch (e) { return fail(e.message, e.alan ? alanEl(e.alan) : null); }
       if (R === null && FR.sunucuda) return; // süre sınırı: hesap sunucuda (form gönderilir)
       res = B.formulYil(R, 12);
     }

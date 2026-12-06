@@ -122,7 +122,7 @@ $satir = static function (array $r, string $tur) use ($pct): string {
           </tbody>
         </table>
       </div>
-      <small class="muted">Oranlar yönetim panelinden güncellenir (her ocak ve temmuz ayında ve TCMB değişikliklerinde kontrol edilir).</small>
+      <small class="muted">Oranlar her ocak ve temmuz ayında ve TCMB değişikliklerinde kontrol edilir; değiştiğinde güncellenir.</small>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">Faizi hesapla</button>
   </form>

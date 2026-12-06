@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tarife = '(I) sayılı tarife — 1.1.2018 ve sonrası tescilli otomobiller';
         const gr = p.t1.gruplar, i = grup(gr, g, kk);
         const s = (p.sinir[String(tYil)] || [])[i];
-        if (!Array.isArray(s) || s.length !== gr[i].satirlar.length - 1) fail(tYil + ' yılı için taşıt değeri dilim sınırları parametrelerde tanımlı değil.');
+        if (!Array.isArray(s) || s.length !== gr[i].satirlar.length - 1) fail(tYil + ' yılı için taşıt değeri dilim sınırları henüz tanımlı değil; lütfen daha sonra tekrar deneyin.');
         const deger = olcu('deger', 'Taşıt değerini girin (KDV hariç ilk iktisap bedeli); 2018 ve sonrası tescilli otomobillerde zorunludur.');
         let d = 0; s.forEach((lim) => { if (deger > lim) d++; });
         tutar = gr[i].satirlar[d][col]; satir = d + 1;
@@ -103,13 +103,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (F) tutar = F.tarifeTutari; else if (kasko) tutar = kaskoOnceki;
     if (kasko) {
       satir -= 1;
-      notlar.push('Tarife tutarı kasko değerinin %' + String(Math.round((J.KASKO_PAYI ?? 0.05) * 10000) / 100).replace('.', ',') + '\'ini aştığı için bir önceki satırın (' + satir + '. satır) tutarı uygulandı (197 s.K. geçici md. 8).');
+      notlar.push('Tarife tutarı kasko değerinin %' + window.Calc.ekli(String(Math.round((J.KASKO_PAYI ?? 0.05) * 10000) / 100).replace('.', ','), 'sini') + ' aştığı için bir önceki satırın (' + satir + '. satır) tutarı uygulandı (197 s.K. geçici md. 8).');
     }
     const oran = F ? F.oran : (e ? p.eOran : 100);
     const yillik = F ? F.yillik : r(tutar * oran / 100);
     let ocak = F ? F.ocak : r(yillik / 2); const temmuz = F ? F.temmuz : r(yillik - ocak);
     let vadeOcak = '31.01.' + yil, vadeTemmuz = '31.07.' + yil;
-    if (e && kapsamDisi === null) notlar.push('Sadece elektrik motorlu taşıt: tarife tutarının %' + n(oran) + '\'i uygulandı.');
+    if (e && kapsamDisi === null) notlar.push('Sadece elektrik motorlu taşıt: tarife tutarının %' + window.Calc.ekli(n(oran), 'si') + ' uygulandı.');
     if (tYil === yil && kapsamDisi === null) {
       const ay = tescil.getUTCMonth() + 1;
       if (ay >= 7) {

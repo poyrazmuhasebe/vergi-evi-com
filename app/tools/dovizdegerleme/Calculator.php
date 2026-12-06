@@ -303,6 +303,18 @@ final class Calculator
         return (bool) preg_match('/^\d{4}-12-31$/D', $iso);
     }
 
+    /**
+     * Formun varsayılan değerleme günü (YYYY-AA-GG): min(dönem yılının 31 Aralık'ı, bugün) — Türkiye saati. Dönem sonu işlemleri izleyen
+     * yılın ilk aylarında yapıldığından Ocak–Mart'ta dönem yılı önceki yıldır (önceki yıl sonu); Nisan–Aralık'ta içinde bulunulan yıl,
+     * yani 31 Aralık gelene kadar bugün. Gelecek tarih önerilmez (TCMB'de kuru yoktur; "TCMB kurlarını doldur" 400 dönerdi).
+     */
+    public static function varsayilanTarih(?\DateTimeImmutable $simdi = null): string
+    {
+        $bugun = ($simdi ?? new \DateTimeImmutable('now'))->setTimezone(new \DateTimeZone('Europe/Istanbul'));
+        $yil = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 3 ? 1 : 0);
+        return min($yil . '-12-31', $bugun->format('Y-m-d'));
+    }
+
     public static function dmy(string $iso): string
     {
         return preg_match('/^\d{4}-\d{2}-\d{2}$/', $iso) ? substr($iso, 8, 2) . '.' . substr($iso, 5, 2) . '.' . substr($iso, 0, 4) : '';

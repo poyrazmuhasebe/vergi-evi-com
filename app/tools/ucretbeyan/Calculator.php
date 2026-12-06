@@ -37,7 +37,7 @@ final class Calculator
     {
         $t = $tarife ?? Tax::tariff('ucret');
         if (!isset($t[1][0], $t[3][0])) {
-            throw new \InvalidArgumentException('Ücret tarifesinde en az dört sınırlı gelir dilimi olmalı; parametreleri kontrol edin.');
+            throw new \InvalidArgumentException('Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin.');
         }
         return ['s2' => (float) $t[1][0], 's4' => (float) $t[3][0]];
     }

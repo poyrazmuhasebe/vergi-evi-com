@@ -23,7 +23,8 @@ $bad = [];
 foreach (require ROOT_PATH . '/database/content/seo.php' as $seoK => [$seoT, $seoD]) {
     $seoT = str_replace('{Yıl}', '2026', $seoT);
     $seoD = str_replace('{Yıl}', '2026', $seoD);
-    if (mb_strlen($seoT) > 60 || mb_strlen($seoD) < 140 || mb_strlen($seoD) > 160) {
+    // kurum:<slug> yalnız kısa başlık taşır (açıklama boş → KurumController üretir; dış denetim S4)
+    if (mb_strlen($seoT) > 60 || (!(str_starts_with($seoK, 'kurum:') && $seoD === '') && (mb_strlen($seoD) < 140 || mb_strlen($seoD) > 160))) {
         $bad[] = $seoK . ' (' . mb_strlen($seoT) . '/' . mb_strlen($seoD) . ')';
     }
 }

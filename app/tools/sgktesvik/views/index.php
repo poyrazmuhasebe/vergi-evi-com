@@ -6,7 +6,7 @@ $o = static fn (string $k): string => $sonuc ? tl($sonuc[$k]) : '—';
 $pct = static fn (float $v): string => '%' . str_replace('.', ',', (string) $v);
 $n = static fn (float $v): string => str_replace('.', ',', (string) $v);
 $bitisTr = date('d.m.Y', strtotime($p['destek_bitis']) ?: time());
-$destekNotu = 'Asgari ücret desteği ' . $bitisTr . "'de sona erdi; uzatılırsa yönetimden güncellenir.";
+$destekNotu = 'Asgari ücret desteği ' . $bitisTr . ' tarihinde sona erdi; süre uzatılırsa araç güncellenir.';
 // Erişilebilirlik: sunucu hatasında hatalı alan (Calculator mesajına göre) işaretlenir ve hata mesajına bağlanır.
 $nan = static fn (string $s): bool => ($x = App\Core\Num::parse($s)) !== null && is_nan($x);
 $hataAlan = match (true) {

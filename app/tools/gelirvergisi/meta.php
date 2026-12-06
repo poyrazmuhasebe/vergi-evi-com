@@ -66,7 +66,7 @@ return [
 
 <p>Birden fazla işverenden ücret alanların beyan zorunluluğu için <a href="/araclar/ucret-geliri-beyan-kontrolu">ücret geliri beyan kontrolü</a> aracına bakın.</p>
 <h2>Yasal dayanak</h2>
-<p>193 sayılı Gelir Vergisi Kanunu md. 103 (tarife) ve md. 104 (tarifenin yıllık güncellenmesi); 2026 tarifesi 31.12.2025 tarihli Resmî Gazete'de yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği ile belirlenmiştir. Tarife değerleri yönetim panelindeki yıllık parametrelerden okunur.</p>
+<p>193 sayılı Gelir Vergisi Kanunu md. 103 (tarife) ve md. 104 (tarifenin yıllık güncellenmesi); 2026 tarifesi 31.12.2025 tarihli Resmî Gazete'de yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği ile belirlenmiştir. Tarife her yıl yayımlanan Gelir Vergisi Genel Tebliği ile güncellenir.</p>
 HTML,
     'faq' => [
         ['q' => '2026 yılında gelir vergisi dilimleri nedir?', 'a' => 'Ücret gelirlerinde: 190.000 TL\'ye kadar %15, 400.000 TL\'ye kadar %20, 1.500.000 TL\'ye kadar %27, 5.300.000 TL\'ye kadar %35, aşan kısım %40. Ücret dışı gelirlerde %27 dilimi 1.000.000 TL\'de biter.'],

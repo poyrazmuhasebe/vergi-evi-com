@@ -33,7 +33,7 @@ return [
 <tr><td>Brüt ikramiye</td><td>bir yıllık tutar × (tam hizmet yılı − daha önce ikramiye alınan yıl)</td></tr>
 </tbody>
 </table>
-<p>Ek md. 70/b oranları (7417 sayılı Kanunla 15.01.2023'ten itibaren): ek gösterge 8400 ve üzeri %255; 7800–8399 %215; 7000–7799 %195; 5400–6999 %165; 3600–5399 %145; 2800–3599 %85; diğerleri %55. 2026 katsayıları: 01.01–30.06.2026 aylık 1,387871, taban 22,722793; 01.07–31.12.2026 aylık 1,575512, taban 25,794915. Katsayılar ve oranlar yönetim panelindeki parametre tablolarından güncellenir.</p>
+<p>Ek md. 70/b oranları (7417 sayılı Kanunla 15.01.2023'ten itibaren): ek gösterge 8400 ve üzeri %255; 7800–8399 %215; 7000–7799 %195; 5400–6999 %165; 3600–5399 %145; 2800–3599 %85; diğerleri %55. 2026 katsayıları: 01.01–30.06.2026 aylık 1,387871, taban 22,722793; 01.07–31.12.2026 aylık 1,575512, taban 25,794915. Katsayılar her ocak ve temmuzda yayımlanan genelgeyle, oranlar kanun değiştiğinde güncellenir.</p>
 
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Örnek 1 (en yüksek devlet memuru, Temmuz 2026):</strong> gösterge 1500, ek gösterge 8000, kıdem 500, oran %215. Bir yıllık tutar 2.363,27 + 12.604,10 + 787,76 + 25.794,92 + 32.179,83 = <strong>73.729,87 TL</strong>. Bu tutar Temmuz–Aralık 2026 kıdem tazminatı tavanıyla aynıdır. 30 tam yılda ikramiye 73.729,87 × 30 = <strong>2.211.896,10 TL</strong>.</p>

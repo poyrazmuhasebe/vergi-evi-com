@@ -65,7 +65,7 @@ $u = $p['ucret'];
       }
     ?></p>
     <p class="result-note">Toplam, tabloda gösterilen kalemlerden oluşur. Araç satışı, vekâletname gibi işlemlerdeki damga vergisi, yol ödeneği, çevirme ücreti ve noterin ayrıca tahsil edebileceği değerli kâğıt bedelleri dahil değildir.</p>
-    <p class="result-note">2026 tarifesi: noter ücreti harcın %<?= e(Num::format($u['oran'])) ?>'u (en az <?= e(tl($u['asgari'])) ?>&nbsp;TL), yazı ücreti sayfa başına <?= e(tl($u['yazi'])) ?>&nbsp;TL. Noterlik kendi tahsilat dökümünde küçük farklar olabilir; kesin tutar işlem sırasında verilen makbuzdadır.</p>
+    <p class="result-note">2026 tarifesi: noter ücreti harcın %<?= e(ekli(Num::format($u['oran']), 'si')) ?> (en az <?= e(tl($u['asgari'])) ?>&nbsp;TL), yazı ücreti sayfa başına <?= e(tl($u['yazi'])) ?>&nbsp;TL. Noterlik kendi tahsilat dökümünde küçük farklar olabilir; kesin tutar işlem sırasında verilen makbuzdadır.</p>
   </section>
 </div>
 
@@ -81,7 +81,7 @@ $u = $p['ucret'];
         <tr><td>Bedelsiz belge imza harcı (imza başına)</td><td class="r"><?= e(tl($h['imza'])) ?>&nbsp;TL</td></tr>
         <tr><td>Suret harcı (sayfa başına)</td><td class="r"><?= e(tl($h['suret'])) ?>&nbsp;TL</td></tr>
         <tr><td>İhtarname / ihbarname harcı (tebliğ nüshası başına)</td><td class="r"><?= e(tl($h['ihtar'])) ?>&nbsp;TL</td></tr>
-        <tr><td>Noter ücreti</td><td class="r">harcın %<?= e(Num::format($u['oran'])) ?>'u, en az <?= e(tl($u['asgari'])) ?>&nbsp;TL</td></tr>
+        <tr><td>Noter ücreti</td><td class="r">harcın %<?= e(ekli(Num::format($u['oran']), 'si')) ?>, en az <?= e(tl($u['asgari'])) ?>&nbsp;TL</td></tr>
         <tr><td>Taşınmaz satış sözleşmesi noter ücreti</td><td class="r">binde <?= e(Num::format($u['tasinmaz_binde'])) ?>; <?= e(tl($u['tasinmaz_min'], 0)) ?>–<?= e(tl($u['tasinmaz_max'], 0)) ?>&nbsp;TL</td></tr>
         <tr><td>Yazı ücreti (sayfa başına)</td><td class="r"><?= e(tl($u['yazi'])) ?>&nbsp;TL</td></tr>
         <tr><td>Tescil ücreti (işlem başına)</td><td class="r"><?= e(tl($u['tescil'])) ?>&nbsp;TL</td></tr>

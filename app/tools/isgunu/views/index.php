@@ -50,7 +50,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#ig-ozet">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Sabit tatiller 2429 sayılı Kanun'a göre; Ramazan Bayramı 3, Kurban Bayramı 4 gün, arifeler öğleden sonra tatildir. Bayram tarihleri yönetim panelindeki parametreden okunur.</p>
+    <p class="result-note">Sabit tatiller 2429 sayılı Kanun'a göre; Ramazan Bayramı 3, Kurban Bayramı 4 gün, arifeler öğleden sonra tatildir. Dinî bayram tarihleri Diyanet İşleri Başkanlığının Dinî Günler takviminden alınır.</p>
   </section>
 </div>
 

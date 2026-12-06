@@ -47,7 +47,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
           <span class="input-suffix"><input type="text" name="teminat" inputmode="decimal" autocomplete="off" value="<?= e(str_replace('.', ',', $in['teminat'])) ?>" aria-required="true"<?= $inv('teminat') ?>><b>%</b></span></label>
       </div>
       <label class="check"><input type="checkbox" name="dahil" value="1" <?= $in['dahil'] ? 'checked' : '' ?>> Başvuru gününü de gün sayısına kat</label>
-      <small class="muted">Kaynak: <?= e($p['kaynak']) ?>. Değerler yönetim panelinden güncellenir.</small>
+      <small class="muted">Kaynak: <?= e($p['kaynak']) ?>. Değerler mevzuat değiştiğinde güncellenir.</small>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">Ödeme planını hesapla</button>
   </form>

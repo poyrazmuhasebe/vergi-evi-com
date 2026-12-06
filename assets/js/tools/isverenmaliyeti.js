@@ -5,9 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.querySelector('[data-isverenmaliyeti]'); if (!root || !window.Calc || !window.Bordro) return;
   const C = window.Calc, B = window.Bordro, r2 = C.round2, f = root.querySelector('form'), err = root.querySelector('[data-err]');
   const tavanEl = root.querySelector('[data-tavan]'), tabanEl = root.querySelector('[data-taban]');
-  const pf = (k, d) => { const v = C.params[k]; return v === undefined || v === null || v === '' ? d : C.f(k); };
-  const p = Object.assign(B.params(), { puanImalat: pf('sgk_tesvik_imalat', 5), puanDiger: pf('sgk_tesvik_diger', 2) });
-  const ISYERI = ['imalat', 'diger', 'yok'];
+  const p = B.params(); // puanImalat / puanDiger dahil (Bordro::params); seçim kuralı B.tesvik* (Tesvik.php)
+  const ISYERI = B.TESVIK, notEl = root.querySelector('[data-tesvik-not]');
   const E = (m) => new Error(m);
   const checkBrut = (b) => {
     if (!Number.isFinite(b) || b <= 0) throw E("Brüt ücreti girin (0'dan büyük olmalı).");
@@ -28,9 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (R && SAYI.every((k) => typeof R[k] === 'number') && typeof R.tabanAlti === 'boolean') return Object.assign({}, R);
     }
     if (!(ay >= 1 && ay <= 12)) throw E('Ayı Ocak ile Aralık arasından seçin.');
-    if (!ISYERI.includes(isyeri)) throw E('İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).');
+    if (!ISYERI.includes(isyeri)) throw E(B.TESVIK_HATA);
     if (kum !== null && !(Number.isFinite(kum) && kum >= 0 && kum <= 1e10)) throw E('Önceki ayların kümülatif matrahı 0 ile 10.000.000.000\u00a0TL arasında olmalıdır.');
-    const puan = isyeri === 'imalat' ? p.puanImalat : (isyeri === 'diger' ? p.puanDiger : 0);
+    const puan = B.tesvikPuan(isyeri, p);
     if (puan < 0 || puan > p.sgkIsveren) throw E('Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır.');
     let r;
     if (tip === 'net') {
@@ -66,13 +65,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const fail = (m, x) => { clear(); err.textContent = m; err.hidden = false; inv(x === undefined ? alan(m) : x); };
   const calc = () => {
     err.hidden = true; { const ssrHata = f.querySelector('.alert-error:not([data-err])'); if (ssrHata) { ssrHata.hidden = true; f.removeAttribute('aria-describedby'); } } /* JS yeniden hesaplar: sunucu hatası ekranda kalmaz */ valid();
+    { const sec = B.tesvikSecim(f); if (sec) notEl.textContent = B.tesvikUygulanan(sec, p); } // seçilen teşvik (sonuç boşken de)
     const ts = f.tutar.value.trim(); if (ts === '') return clear();
     const tip = (f.querySelector('[name=tip]:checked') || {}).value || 'brut';
     if (tip !== 'brut' && tip !== 'net') return fail('Ücret türünü seçin (brüt ya da net).');
     const ayS = f.ay.value.trim();
     if (!/^\d{1,2}$/.test(ayS) || +ayS < 1 || +ayS > 12) return fail('Ayı Ocak ile Aralık arasından seçin.');
-    const isyeri = (f.querySelector('[name=isyeri]:checked') || {}).value || 'diger';
-    if (!ISYERI.includes(isyeri)) return fail('İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).');
+    const isyeri = B.tesvikSecim(f);
+    if (isyeri === null) return fail(B.TESVIK_HATA);
     const tutar = C.num(ts);
     if (tutar === null) return fail(tip === 'net' ? "Net ücreti girin (0'dan büyük olmalı)." : "Brüt ücreti girin (0'dan büyük olmalı).");
     const ks = f.kum.value.trim(), kum = ks === '' ? null : C.num(ks);
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const alanAdi = { tip: grp('ism-tip-lbl'), isyeri: grp('ism-isyeri-lbl'), tutar: f.tutar, ay: f.ay, kum: f.kum };
     let r; try { r = hesapla(tip, tutar, parseInt(ayS, 10), kum, isyeri); } catch (e) { return fail(e.message, e.alan ? (alanAdi[e.alan] || null) : undefined); }
     if (r === null) return;
-    root.querySelectorAll('[data-o]').forEach((el) => { const k = el.dataset.o; el.textContent = (k === 'tesvik' ? '−' : '') + C.tl(r[k]) + '\u00a0TL'; });
+    root.querySelectorAll('[data-o]').forEach((el) => { const k = el.dataset.o; el.textContent = (k === 'tesvik' && r[k] > 0 ? '−' : '') + C.tl(r[k]) + '\u00a0TL'; });
     root.querySelector('[data-o-puan]').textContent = pct(r.puan);
     tavanEl.hidden = !(r.tavanAsimi > 0); if (r.tavanAsimi > 0) tavanEl.textContent = tavanUyari(r.tavanAsimi);
     tabanEl.hidden = !r.tabanAlti; if (r.tabanAlti) tabanEl.textContent = B.tabanUyari(p);

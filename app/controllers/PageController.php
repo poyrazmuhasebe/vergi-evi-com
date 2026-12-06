@@ -27,6 +27,17 @@ final class PageController extends Controller
         return RateWidgets::apply(LegalText::apply((string) $page['content']));
     }
 
+    /**
+     * Sayfanın güncelleme tarihi (görünür "Son güncelleme", JSON-LD dateModified, article:modified_time, /oranlar kartı, sitemap
+     * lastmod — hepsi bu tek kaynaktan): metin tarihi (Seo::contentDate) ile yer tutucuların çektiği verinin tarihinin
+     * (RateWidgets::dataDate; OG/panel parametre yazımı) en yenisi. Yer tutucusuz sayfada metin tarihidir.
+     */
+    public static function modified(array $page): ?string
+    {
+        $d = array_filter([Seo::contentDate($page), RateWidgets::dataDate((string) ($page['content'] ?? ''))]);
+        return $d ? (string) max($d) : null;
+    }
+
     /** Sayfanın kalıcı adresi. */
     public static function pathOf(array $page): string
     {
@@ -73,7 +84,7 @@ final class PageController extends Controller
         $pages = Database::instance()->fetchAll('SELECT * FROM pages WHERE section = ? AND is_active = 1 ORDER BY sort_order, title', [$sec]);
         foreach ($pages as &$p) {
             $p['path'] = self::pathOf($p);
-            $p['date'] = Seo::contentDate($p) ?? (((string) ($p['published_at'] ?? '')) ?: null);
+            $p['date'] = self::modified($p) ?? (((string) ($p['published_at'] ?? '')) ?: null);
             $p['featured'] = (int) ($p['is_featured'] ?? 0) === 1;
             // Kart değeri (oranlar; pages.card_value, CardValue): çözülemezse null → kartta özet. Kart değeri çözülen sayfanın
             // içeriği (tüm canlı tablolar, ör. TCMB kurları) yalnız özet için üretilmez; parametre merkezi girişi özeti her zaman alır.
@@ -259,12 +270,12 @@ final class PageController extends Controller
         if (str_contains($html, LegalText::MISSING)) {
             $seo->robots = 'noindex,follow';
         }
+        $mod = self::modified($page);
         $crumbs = [['Ana Sayfa', '/']];
         if ($sec !== '') {
             $crumbs[] = [self::SECTIONS[$sec][0], '/' . $sec];
             // Article (oranlar/rehber): yazar ve yayıncı kurum (#organization; kişi adı/unvan yok), yayın ve içerik tarihi, OG görseli.
             $url = url($path);
-            $mod = Seo::contentDate($page);
             $pub = (string) ($page['published_at'] ?? '') ?: $mod;
             $iso = static fn (?string $d): ?string => $d ? date('c', strtotime($d)) : null;
             $seo->publishedTime = (string) $iso($pub);
@@ -307,7 +318,7 @@ final class PageController extends Controller
             ]);
             $seo->faq(self::faqFrom($html));
         }
-        $this->view('pages/page', ['seo' => $seo, 'page' => $page, 'html' => $html]);
+        $this->view('pages/page', ['seo' => $seo, 'page' => $page, 'html' => $html, 'modified' => $mod]);
     }
 
     /**
@@ -334,7 +345,8 @@ final class PageController extends Controller
 
     /**
      * Sayfa içeriğinden meta açıklama: başlıklar atlanır, bloklar arasına boşluk konur, parantez içi adresler çıkarılır,
-     * en fazla 155 karakter ve kelime sınırında kesilir.
+     * en fazla 155 karakter; tam cümleler sığdığı kadar (Seo::clip). Panelde seo_meta açıklaması olmayan sayfalar (ör. 0070 oran sayfaları)
+     * içindir; oran içeren sabit açıklama yazılmaz (OG oranı değiştirince bayatlar), açıklama her istekte güncel metinden üretilir.
      */
     public static function describe(string $html): string
     {
@@ -342,12 +354,7 @@ final class PageController extends Controller
         $html = (string) preg_replace('#</(p|li|td|th|tr|div|ul|ol|table|blockquote)>|<br\s*/?>#i', ' ', $html);
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = (string) preg_replace('#\s*\(https?://[^)\s]*\)#', '', $text);
-        $text = trim((string) preg_replace('/\s+/u', ' ', $text));
-        if (mb_strlen($text) <= 155) {
-            return $text;
-        }
-        $cut = mb_substr($text, 0, 154);
-        $sp = mb_strrpos($cut, ' ');
-        return (string) preg_replace('/[\s,;:.\-–]+$/u', '', $sp !== false && $sp > 100 ? mb_substr($cut, 0, $sp) : $cut) . '…'; // "…" önünde "." kalmaz
+        // En fazla 155 karakter, tam cümle/yan cümle sınırında (Seo::clip; "…" yalnız kelime sınırına düşülürse — dış denetim S3)
+        return Seo::clip($text, 155);
     }
 }

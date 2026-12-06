@@ -24,10 +24,24 @@ return [
         '{yil} Beyanname ve Ödeme Takvimi: KDV, Muhtasar, SGK', // {yil}: gösterilen yıllar (TakvimController), ör. "2026–2027"
         '{yil} vergi beyanname ve ödeme son günleri: KDV, muhtasar ve prim hizmet, damga, geçici vergi, gelir ve kurumlar vergisi, SGK ve e-Defter; takvime ekleyin.',
     ],
+    // Kapsam (dış denetim C4; mevcut kurulumlara migration 0092): kurumların ~%94'ü ve numaraların %99'u İstanbul; Ankara'da yalnız
+    // bakanlık/başkanlık santralleri, ülke geneli iki hat. Başlık arama niyetini (vergi dairesi / SGK telefonu) ve kapsamı birlikte
+    // söyler; H1 ("Resmî Kurum Numaraları") ve sayfa alt başlığı (kurumlar.php, veriden) ayrı. Başka il eklenirse bu ikisi güncellenmeli.
     'page:kurum-numaralari' => [
-        'Vergi Dairesi ve SGK Telefon Numaraları: Resmî Kurumlar',
-        'İstanbul vergi daireleri, SGK il ve sosyal güvenlik merkezleri ile diğer resmî kurumların santral, servis ve dahili numaraları; kuruma ve ilçeye göre arama.',
+        'İstanbul Vergi Dairesi ve SGK Telefon Numaraları',
+        "İstanbul vergi daireleri ve SGK merkezleri ile Ankara'daki bakanlık ve başkanlık santrallerinin numaraları; VİMER 189 ve ALO 170 dahil, ilçeye göre arama.",
     ],
+    // Oran sayfası açıklaması (dış denetim S3; migration 0091): ilk paragraftan otomatik açıklama (PageController::describe) bu sayfada
+    // tam cümleye sığmıyor. Oran/tutar İÇERMEZ (kurlar her gün değişir; sabit sayı bayatlar). Başlık boş: sayfa başlığı kullanılır.
+    // Oran içeren diğer 0070 sayfalarına (yasal faiz, reeskont, kredi kartı, memur/emekli zammı) açıklama yazılmaz: describe() güncel metinden üretir.
+    'page:tcmb-doviz-kurlari' => ['', "TCMB'nin her iş günü ilan ettiği gösterge döviz kurları: ABD doları, euro, sterlin ve diğer para birimlerinde döviz alış-satış ve efektif alış-satış kurları."],
+    // Kurum sayfaları (kurum:<slug>): resmî ad + " Telefon Numaraları" 60 karakteri aşan kurumlara kısa başlık (dış denetim S4;
+    // mevcut kurulumlara migration 0091). Açıklama BOŞ: KurumController'ın kurumdan ürettiği açıklama kullanılır (Seo::for boşu
+    // varsayılana bırakır). H1, açıklama ve içerikte resmî tam ad kalır.
+    'kurum:istanbul-i-no-lu-mali-hizmetler-sosyal-guvenlik-merkezi-anadolu-yakasi' => ["İstanbul I No'lu Mali Hizmetler SGM Telefonları (Anadolu)", ''],
+    'kurum:istanbul-ii-no-lu-mali-hizmetler-sosyal-guvenlik-merkezi-avrupa-yakasi' => ["İstanbul II No'lu Mali Hizmetler SGM Telefonları (Avrupa)", ''],
+    'kurum:gelir-idaresi-baskanligi-e-belge-uygulamalari' => ['Gelir İdaresi e-Belge Uygulamaları Telefon Numaraları', ''],
+    'kurum:sureyyapasa-saglik-sosyal-guvenlik-merkezi' => ['Süreyyapaşa Sağlık Sosyal Güvenlik Merkezi Telefonları', ''],
 
     // Kategoriler
     'category:vergi-hesaplamalari' => [

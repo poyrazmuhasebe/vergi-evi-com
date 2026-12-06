@@ -40,3 +40,36 @@ $eq('döviz hata kur', Dd::sorgu(['tutar' => ['', '100'], 'kayit' => ['', '4000'
 $eq('döviz hata boş gönderim', Dd::sorgu(['tutar' => ['']], '2026-12-31')['hata'], 'En az bir dövizli hesabın tutarını, kayıtlı değerini ve değerleme kurunu girin.');
 $eq('döviz hata tür', $err(fn () => Dd::hesapla([['tur' => 'x', 'doviz' => 'USD', 'tutar' => 1.0, 'kayit' => 1.0, 'kur' => 1.0]], false)), '1. satırın hesap türünü seçin.');
 $eq('döviz varsayılan tarih', Dd::sorgu([], '2026-12-31')['in']['degerleme'], '2026-12-31');
+
+// Dış denetim F2a: varsayılan değerleme günü = min(dönem yılının 31.12'si, bugün), Türkiye saati (Ocak–Mart önceki yıl sonu)
+$ddV = static fn (string $s): string => Dd::varsayilanTarih(new DateTimeImmutable($s, new DateTimeZone('Europe/Istanbul')));
+$eq('dd F2a varsayılan tarih: Aralık içi bugün, 31.12 kendisi, Ocak–Mart önceki yıl sonu, Nisan bugün', [$ddV('2026-12-06 10:00'), $ddV('2026-12-31 09:00'),
+    $ddV('2027-02-15 12:00'), $ddV('2027-03-31 23:00'), $ddV('2027-04-01 00:30')], ['2026-12-06', '2026-12-31', '2026-12-31', '2026-12-31', '2027-04-01']);
+$eq('dd F2a varsayılan tarih: UTC 21:30 (TR ertesi gün 00:30) Türkiye günüyle', Dd::varsayilanTarih(new DateTimeImmutable('2026-12-06 21:30', new DateTimeZone('UTC'))), '2026-12-07');
+$eq('dd F2a varsayılan tarih hiçbir zaman gelecek değil (bugün, TR)', Dd::varsayilanTarih() <= (new DateTimeImmutable('now', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d'), true);
+
+// F2b/F2c: araç sayfası — varsayılan tarih, Enter'ın tetiklediği ilk submit "Değerlemeyi hesapla", TCMB düğmesi JS'siz de submit, açıklama
+if (class_exists(App\Controllers\ToolController::class) && App\Core\Tools::bySlug('doviz-degerleme-hesaplama')) {
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+    $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $_SERVER['SCRIPT_NAME'] = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
+    $_SERVER['REQUEST_URI'] = '/araclar/doviz-degerleme-hesaplama';
+    $ddKeep = $_GET;
+    $_GET = [];
+    set_error_handler(static fn (int $no, string $msg): bool => str_contains($msg, 'header') || str_contains($msg, 'response code'));
+    ob_start();
+    try {
+        (new App\Controllers\ToolController())->show(new App\Core\Request(), App\Core\Tools::bySlug('doviz-degerleme-hesaplama'));
+    } finally {
+        $ddHtml = (string) ob_get_clean();
+        restore_error_handler();
+        $_GET = $ddKeep;
+    }
+    preg_match('#<form class="tool-form".*?</form>#s', $ddHtml, $ddForm);
+    preg_match_all('#<button\b[^>]*\btype="submit"[^>]*>([^<]*)#', $ddForm[0] ?? '', $ddSub);
+    $eq('dd F2b: formdaki ilk submit "Değerlemeyi hesapla" (Enter), ikinci TCMB doldur (JS kapalıyken tcmb=1 POST)', [$ddSub[1] ?? [],
+        (bool) preg_match('#<button[^>]*type="submit"[^>]*name="tcmb" value="1"[^>]*data-tcmb#', $ddForm[0] ?? '')],
+        [['Değerlemeyi hesapla', 'TCMB kurlarını değerleme gününe göre doldur'], true]);
+    $eq('dd F2a: sayfada varsayılan değerleme günü bugün/dönem sonu (gelecek değil)', str_contains($ddHtml, 'name="degerleme" min="2000-01-01" max="2100-12-31" value="' . Dd::varsayilanTarih() . '"'), true);
+    $eq('dd F2c: açıklama gerçek kullanımı anlatır', [str_contains($ddHtml, 'Yalnız kayıt tarihinde kullanılır'), str_contains($ddHtml, '"TCMB kurlarını doldur" bu günün geçerli kurlarını alır')], [false, true]);
+}

@@ -205,8 +205,10 @@ $eq('dinamik C4: kart başlığı dönem yılı', [
     \App\Core\CardValue::donemBasligi('2027 Asgari Ücret', new DateTimeImmutable('2027-01-01')),
     \App\Core\CardValue::donemBasligi('Kıdem Tazminatı Tavanı', new DateTimeImmutable('2026-12-02'))],
     ['2026 Asgari Ücret (Brüt ve Net)', '2026 Gelir Vergisi Dilimleri', '2027 Asgari Ücret', 'Kıdem Tazminatı Tavanı']);
-// Denetim C5: sayfa çiziminde TCMB beklemesi ≤ 2 sn; kurlar bakım cron'unda önceden çekilir
+// Denetim C5 + dış denetim F1: sayfa çizimi yalnız kalıcı yedekten okur (TcmbKur::sayfa); yedek yokken TCMB beklemesi ≤ 2 sn;
+// kurlar bakım cron'unda önceden çekilir
 $eq('dinamik C5: döviz sayfa bütçesi ve cron ön yükleme', [\App\Tools\Dovizcevirici\TcmbKur::SAYFA_SURE <= 2, method_exists(\App\Tools\Dovizcevirici\TcmbKur::class, 'onceden'),
-    str_contains((string) file_get_contents(ROOT_PATH . '/app/cli/bakim.php'), 'TcmbKur::onceden()'), str_contains((string) file_get_contents(ROOT_PATH . '/app/core/RateWidgets.php'), '$K::SAYFA_SURE')], [true, true, true, true]);
+    str_contains((string) file_get_contents(ROOT_PATH . '/app/cli/bakim.php'), 'TcmbKur::onceden()'), str_contains((string) file_get_contents(ROOT_PATH . '/app/core/RateWidgets.php'), '$K::sayfa()'),
+    str_contains((string) file_get_contents(ROOT_PATH . '/app/tools/dovizcevirici/TcmbKur.php'), "self::gun(\$bugun, 'ilan', self::SAYFA_SURE)")], [true, true, true, true, true]);
 $eq('dinamik C1: çok satırlı / noktalı virgüllü dayanak hücresi sayı sayılmaz', RateWidgets::sayiHucreleri('<td>GVK 94; 2009/14592 BKK<br><small>RG</small></td><td>GVK md. 103 2026 yılı</td><td>2026 yılı</td>'),
     '<td>GVK 94; 2009/14592 BKK<br><small>RG</small></td><td>GVK md. 103 2026 yılı</td><td class="n">2026 yılı</td>');

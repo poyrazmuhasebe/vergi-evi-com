@@ -36,7 +36,7 @@ $gun4b = number_format($p['gun4b'], 0, ',', '.');
           <span class="input-suffix"><input type="text" name="taban" inputmode="decimal" autocomplete="off" value="<?= e($in['taban']) ?>" aria-required="true"<?= $inv('taban') ?>><b>TL</b></span>
           <small>Varsayılan: <?= e(tl($p['taban'])) ?>&nbsp;TL (<?= e($p['taban_donem']) ?>, 5510 ek md. 19). Uygulamamak için 0 girin.</small></label>
       </div>
-      <small class="muted">Bağlama oranı üst sınırı %<?= e(str_replace('.', ',', (string) $p['ust'])) ?>. Değerler yönetim panelinden güncellenir.</small>
+      <small class="muted">Bağlama oranı üst sınırı %<?= e(str_replace('.', ',', (string) $p['ust'])) ?>. Varsayılan oran ve tutarlar mevzuat değiştiğinde güncellenir.</small>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">Emekli maaşını hesapla</button>
   </form>

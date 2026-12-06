@@ -56,7 +56,7 @@ $odemeAy = $sonuc ? (int) $sonuc['odemeSuresiAy'] : null;
       <summary>Prim oranı</summary>
       <label class="fld mt-3"><span>Borçlanma prim oranı</span>
         <span class="input-suffix"><input type="text" name="oran" inputmode="decimal" autocomplete="off" value="<?= e($in['oran']) ?>" placeholder="Boş: türe göre varsayılan"<?= $inv('oran') ?>><b>%</b></span>
-        <small>Boş bırakılırsa türe göre varsayılan uygulanır: doğumda %<?= e($pc($p['oran'])) ?>, yurt dışında %<?= e($pc($p['oranYd'])) ?>, kısmi süreli çalışmada GSS primi ödenmiş süre için %<?= e($pc($p['oranGss'])) ?>, askerlik ve diğer türlerde %<?= e($pc($p['oranAsk'])) ?>. Değerler yönetim panelinden güncellenir.</small></label>
+        <small>Boş bırakılırsa türe göre varsayılan uygulanır: doğumda %<?= e($pc($p['oran'])) ?>, yurt dışında %<?= e($pc($p['oranYd'])) ?>, kısmi süreli çalışmada GSS primi ödenmiş süre için %<?= e($pc($p['oranGss'])) ?>, askerlik ve diğer türlerde %<?= e($pc($p['oranAsk'])) ?>. Oranlar mevzuat değiştiğinde güncellenir.</small></label>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">Borçlanma tutarını hesapla</button>
   </form>

@@ -479,7 +479,7 @@ html.mnav-acik body{overflow:hidden;overscroll-behavior:none}
 /* ---------- Arama kutusu ---------- */
 .search-form{display:flex;gap:var(--space-2);margin-bottom:var(--space-4)}
 .search-form .btn{flex:none}
-.search-form input[type=search]{flex:1 1 0;min-width:0;width:auto}
+.search-form input[type=search]{flex:1 1 0;min-width:0;width:auto;text-overflow:ellipsis}
 
 /* ---------- Arama: canlı öneri (search.js, WAI-ARIA combobox) ----------
    .sg = JS ile bağlanmış form; .sg-pop açılır liste (role=listbox) formun altında, form genişliğinde.
@@ -1441,7 +1441,9 @@ img.img-koyu{display:none}
 .arac-dovizdegerleme .dd-row .dd-no{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-sm);font-weight:600}
 .arac-dovizdegerleme .dd-row label{display:flex;flex-direction:column;gap:6px;min-width:0}
 .arac-dovizdegerleme .dd-row label>span{font-weight:600;font-size:var(--fs-sm)}
-@media (min-width:768px){.arac-dovizdegerleme .dd-row{grid-template-columns:1.3fr .8fr 1fr 1fr 1fr}.arac-dovizdegerleme .dd-row .dd-tur{grid-column:auto}}
+/* ≥768px: 6'lık grid, iki sıra — üstte tür (4) + döviz (2), altta tutar + kayıtlı değer + kur (2+2+2). Tek sırada 5 sütun
+   1024–1280px'te girdileri ~65–92px'e indiriyor, büyük tutarları ve "USD"yi kırpıyordu (dış denetim U2). */
+@media (min-width:768px){.arac-dovizdegerleme .dd-row{grid-template-columns:repeat(6,minmax(0,1fr))}.arac-dovizdegerleme .dd-row .dd-tur{grid-column:span 4}.arac-dovizdegerleme .dd-row label:not(.dd-tur){grid-column:span 2}}
 .arac-dovizdegerleme .dd-h{font-size:var(--fs-base);margin:var(--space-4) 0 var(--space-2)}
 /* e-Arşiv: defterler */
 .earsiv-app .ea-defter-head{padding:0 0 var(--space-3)}
@@ -1748,3 +1750,6 @@ img.img-koyu{display:none}
 :is([data-stokmaliyet],[data-yemekyol],[data-ucretbeyan]) .tool-result .table-wrap td.r{white-space:nowrap}
 @media (max-width:767.98px){:is([data-stokmaliyet] #sm-karsilastirma,[data-yemekyol] #yemekyol-sonuc) :is(th,td):first-child{min-width:8.5rem}}
 /* === SON GRUP 4 === */
+
+/* Bordro araçları: uygulanan Hazine teşviki cümlesi (app/tools/maas/Tesvik.php; dış denetim F4) */
+.tesvik-uygulanan{font-size:var(--fs-sm);margin:var(--space-3) 0 0;padding-left:10px;border-left:3px solid var(--color-primary)}

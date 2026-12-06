@@ -19,7 +19,7 @@ return [
 <li><code>Toplam artış çarpanı = (1 + enflasyon farkı) × (1 + yeni dönem toplu sözleşme artışı)</code></li>
 <li><code>Zamlı maaş = Mevcut maaş × Toplam artış çarpanı</code></li>
 </ul>
-<p>Araç enflasyon farkını resmî duyurularda olduğu gibi yüzde olarak iki haneye yuvarlar; zamlı maaşı kuruşa yuvarlar. Ocak 2027 zammı için kullanılacak enflasyon, Temmuz–Aralık 2026 dönemindeki 6 aylık TÜFE değişimidir ve Aralık 2026 enflasyonuyla birlikte TÜİK tarafından açıklanacaktır (beklenen tarih {{tufe:yayim-2026-12}}; TÜİK yayım takvimi yayımlanınca kesinleşir). Bu oran açıklanmadan Ocak 2027 zammı kesinleşmez; araç tahmin üretmez, oranı sizin girmeniz gerekir. TÜİK oranı açıkladıktan sonra parametre olarak girildiğinde alan otomatik dolar.</p>
+<p>Araç enflasyon farkını resmî duyurularda olduğu gibi yüzde olarak iki haneye yuvarlar; zamlı maaşı kuruşa yuvarlar. Ocak 2027 zammı için kullanılacak enflasyon, Temmuz–Aralık 2026 dönemindeki 6 aylık TÜFE değişimidir ve Aralık 2026 enflasyonuyla birlikte TÜİK tarafından açıklanacaktır (beklenen tarih {{tufe:yayim-2026-12}}; TÜİK yayım takvimi yayımlanınca kesinleşir). Bu oran açıklanmadan Ocak 2027 zammı kesinleşmez; araç tahmin üretmez, oranı sizin girmeniz gerekir. Oran TÜİK tarafından açıklanıp siteye eklendiğinde alan otomatik dolar.</p>
 
 <h2>8. Dönem zam takvimi</h2>
 <p>Her zam döneminde enflasyon, bir önceki yarı yılın toplu sözleşme oranıyla karşılaştırılır. Bu nedenle eşik oran, o dönemde uygulanacak yeni artış oranı değil, önceki dönemin oranıdır:</p>
@@ -61,7 +61,7 @@ return [
 <li>Sonuç yaklaşıktır. Gerçek maaş; aylık katsayı, taban aylık katsayısı ve yan ödeme katsayısı ile gösterge, ek gösterge ve tazminat kalemleri ayrı ayrı hesaplanarak bulunur. Bazı kalemler (ör. aile yardımı, sabit ödemeler) aynı oranla artmayabilir.</li>
 <li>Net maaşa uygulanan artış brüt artışla aynı çıkmayabilir: yıl içinde artan kümülatif vergi matrahı üst dilime geçtiğinde net maaş daha az artar. Ocak ayında vergi matrahı sıfırlandığı için net artış genellikle daha yüksek görünür.</li>
 <li>Mevcut maaş olarak zam döneminden önceki 6 ayda aldığınız tutarı girin. Önceki dönemin enflasyon farkı zaten bu tutarın içindedir.</li>
-<li>Kesin katsayılar Ocak ve Temmuz başında Hazine ve Maliye Bakanlığı genelgesiyle yayımlanır; araçtaki toplu sözleşme oranları yönetim panelinden güncellenebilir.</li>
+<li>Kesin katsayılar Ocak ve Temmuz başında Hazine ve Maliye Bakanlığı genelgesiyle yayımlanır; araçtaki toplu sözleşme oranları yeni karar yayımlandığında güncellenir.</li>
 <li>Geçmiş dönemlerin memur ve emekli zam oranları <a href="/oranlar/memur-ve-emekli-zam-oranlari">memur ve emekli zam oranları</a> sayfasında tablo hâlindedir.</li>
 <li>SSK ve Bağ-Kur emeklilerinin aylık artışı farklı kurala bağlıdır: toplu sözleşme oranı yoktur, 6 aylık enflasyon oranında artış yapılır. Bu hesap için <a href="/araclar/emekli-zammi-hesaplama">Emekli Zammı Hesaplama</a> aracını kullanın.</li>
 </ul>

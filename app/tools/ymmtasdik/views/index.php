@@ -56,7 +56,7 @@ $json = static fn ($x): string => json_encode($x, JSON_HEX_TAG | JSON_HEX_AMP | 
     </div>
     <div data-kip="kdv"<?= $goster('kdv') ?>>
       <label class="check"><input type="checkbox" name="sozlesmesiz" value="1"<?= $chk($in['sozlesmesiz']) ?>> <span>Yıllık denetleme ve tasdik sözleşmesi yok (+%<?= e(Num::format($p['ymm_kdv_sozlesmesiz_artis_orani'])) ?>)</span></label>
-      <label class="check"><input type="checkbox" name="raporsuz" value="1"<?= $chk($in['raporsuz']) ?>> <span>Rapor tanzimi gerektirmeyen iade talebi (ücretin %<?= e(Num::format($p['ymm_kdv_raporsuz_orani'])) ?>'i)</span></label>
+      <label class="check"><input type="checkbox" name="raporsuz" value="1"<?= $chk($in['raporsuz']) ?>> <span>Rapor tanzimi gerektirmeyen iade talebi (ücretin %<?= e(ekli(Num::format($p['ymm_kdv_raporsuz_orani']), 'si')) ?>)</span></label>
     </div>
     <div data-kip="maktu"<?= $goster('maktu') ?>>
       <label class="fld"><span>Hizmet kalemi (Ek-3)</span>
@@ -88,8 +88,8 @@ $json = static fn ($x): string => json_encode($x, JSON_HEX_TAG | JSON_HEX_AMP | 
         </select>
       </label>
       <div data-kip="tam kdv"<?= $goster('tam kdv') ?>>
-        <label class="check"><input type="checkbox" name="hasilat" value="1"<?= $chk($in['hasilat']) ?>> <span>Not 12-A kapsamında (döviz alım-satımı, akaryakıt bayisi, ecza deposu, motorlu araç ticareti vb.): hasılatın %<?= e(Num::format($p['ymm_hasilat_esasi_orani'])) ?>'si alınır</span></label>
-        <label class="check"><input type="checkbox" name="gayrifaal" value="1"<?= $chk($in['gayrifaal']) ?>> <span>Gayrifaal kurum (hasılat %<?= e(Num::format($p['ymm_hasilat_esasi_orani'])) ?>; taban asgarinin %<?= e(Num::format($p['ymm_gayrifaal_asgari_orani'])) ?>'si)</span></label>
+        <label class="check"><input type="checkbox" name="hasilat" value="1"<?= $chk($in['hasilat']) ?>> <span>Not 12-A kapsamında (döviz alım-satımı, akaryakıt bayisi, ecza deposu, motorlu araç ticareti vb.): hasılatın %<?= e(ekli(Num::format($p['ymm_hasilat_esasi_orani']), 'si')) ?> alınır</span></label>
+        <label class="check"><input type="checkbox" name="gayrifaal" value="1"<?= $chk($in['gayrifaal']) ?>> <span>Gayrifaal kurum (hasılat %<?= e(Num::format($p['ymm_hasilat_esasi_orani'])) ?>; taban asgarinin %<?= e(ekli(Num::format($p['ymm_gayrifaal_asgari_orani']), 'si')) ?>)</span></label>
       </div>
     </details>
     <label class="check mt-3"><input type="checkbox" name="stopaj" value="1"<?= $chk($in['stopaj']) ?>> <span>Müşteri stopaj (tevkifat) yapıyor</span></label>

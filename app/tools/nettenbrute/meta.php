@@ -43,7 +43,7 @@ return [
 <li>Sözleşmede "net ücret" yazılması hâlinde yıl içindeki vergi artışını işveren üstlenir; brüt ücret her ay farklı olur. Sabit brüt kararlaştırıldığında ise net ücret yılın ikinci yarısında düşer.</li>
 <li>Hedef net, asgari ücretin netinden (28.075,50 TL) düşükse bulunan brüt asgari ücretin altında kalır; tam ay çalışan biri için bu yasal değildir, kısmi süreli çalışma için anlamlıdır.</li>
 <li>Hesap yıl başından itibaren aynı işyerinde çalışıldığını varsayar. Yemek, yol, prim, ikramiye ve engellilik indirimi dâhil değildir.</li>
-<li>İşveren SGK teşvik puanı brüt ücreti değiştirmez, yalnızca işveren maliyetini etkiler. 2026'da hazine indirimi imalat sektöründe 5 puan, imalat dışı sektörlerde 2 puandır; puanı gelişmiş ayarlardan işyerinize göre değiştirin.</li>
+<li>İşveren SGK teşvik puanı brüt ücreti değiştirmez, yalnızca işveren maliyetini etkiler. 2026'da hazine indirimi imalat sektöründe 5 puan, imalat dışı sektörlerde 2 puandır; araç varsayılan olarak imalat dışı (2 puan) hesaplar, işyeri türünü (imalat, imalat dışı ya da teşviksiz) formdan seçin.</li>
 </ul>
 
 <p>Bilinen bir brüt ücretin netini bulmak için <a href="/araclar/maas-hesaplama">brütten nete maaş hesaplama</a> aracını kullanın.</p>

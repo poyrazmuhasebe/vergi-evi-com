@@ -37,7 +37,7 @@
  "dogrulamalar": [
   {
    "kosul": "satır_sayısı(param.gv_tarife_ucret) >= 4 ve değil boş_mu(hücre(param.gv_tarife_ucret; 2; 1)) ve değil boş_mu(hücre(param.gv_tarife_ucret; 4; 1))",
-   "mesaj": "Ücret tarifesinde en az dört sınırlı gelir dilimi olmalı; parametreleri kontrol edin."
+   "mesaj": "Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin."
   },
   {
    "kosul": "birinci_secili <> 1 veya secilen_satir > 0",
@@ -787,7 +787,7 @@
      ]
     ]
    },
-   "hata": "Ücret tarifesinde en az dört sınırlı gelir dilimi olmalı; parametreleri kontrol edin."
+   "hata": "Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin."
   }
  ]
 }

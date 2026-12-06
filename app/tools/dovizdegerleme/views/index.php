@@ -25,7 +25,7 @@ $sonucAd = ['gelir' => '646', 'gider' => '656', 'yok' => '—'];
     <div class="alert alert-info" data-tcmb-not role="status"<?= $tcmb['not'] ? '' : ' hidden' ?>><?= e((string) $tcmb['not']) ?></div>
     <label class="fld"><span>Değerleme günü</span>
       <input type="date" name="degerleme" min="2000-01-01" max="2100-12-31" value="<?= e($in['degerleme']) ?>">
-      <small>Bilanço günü (31 Aralık) veya geçici vergi dönem sonu. Yalnız kayıt tarihinde kullanılır.</small>
+      <small>Bilanço günü (31 Aralık) veya geçici vergi dönem sonu. "TCMB kurlarını doldur" bu günün geçerli kurlarını alır (31 Aralık'ta tüm satırlara döviz alış, diğer günlerde kasaya efektif alış) ve önerilen kayıt bu tarihle gösterilir; kur farkını girdiğiniz kurlar belirler.</small>
     </label>
     <fieldset>
       <legend id="dd-kayit-lbl">Kayıtlı değer girişi</legend>
@@ -52,7 +52,7 @@ $sonucAd = ['gelir' => '646', 'gider' => '656', 'yok' => '—'];
             <label><span>Döviz tutarı</span>
               <input type="text" name="tutar[]" inputmode="decimal" autocomplete="off" value="<?= e($x['tutar']) ?>" placeholder="Örn. 20.000,00" aria-label="<?= $n ?>. hesap döviz tutarı"></label>
             <label><span data-kayit-lbl><?= e($kayitEtiket) ?></span>
-              <input type="text" name="kayit[]" inputmode="decimal" autocomplete="off" value="<?= e($x['kayit']) ?>" placeholder="<?= $kayitKur ? 'Örn. 41,50' : 'Örn. 830.000,00' ?>" aria-label="<?= $n ?>. hesap <?= e(mb_strtolower($kayitEtiket)) ?>"></label>
+              <input type="text" name="kayit[]" inputmode="decimal" autocomplete="off" value="<?= e($x['kayit']) ?>" placeholder="<?= $kayitKur ? 'Örn. 41,50' : 'Örn. 830.000' ?>" aria-label="<?= $n ?>. hesap <?= e(mb_strtolower($kayitEtiket)) ?>"></label>
             <label><span>Değerleme kuru</span>
               <input type="text" name="kur[]" inputmode="decimal" autocomplete="off" value="<?= e($x['kur']) ?>" placeholder="Örn. 42,8623" aria-label="<?= $n ?>. hesap değerleme kuru"></label>
           </div>
@@ -61,11 +61,13 @@ $sonucAd = ['gelir' => '646', 'gider' => '656', 'yok' => '—'];
       <button class="btn btn-ghost btn-sm mt-2" type="button" data-ekle hidden><?= icon('plus') ?> Hesap ekle</button>
       <small class="muted arac-not">Tutarı, kayıtlı değeri ve kuru boş satırlar dikkate alınmaz. 31 Aralık değerlemesinde tüm satırlara tebliğ listesindeki kuru (TCMB döviz alış) girin; diğer günlerde kasadaki efektifler için TCMB efektif alış, diğer dövizli hesaplar için döviz alış kurunu girin.</small>
     </fieldset>
+    <?php /* Enter (örtük gönderim) formdaki İLK submit düğmesini tetikler: "Değerlemeyi hesapla" TCMB düğmesinden önce gelir, yoksa
+       Enter elle girilen kurların üzerine TCMB kurlarını yazardı (dış denetim F2b). TCMB düğmesi JS kapalıyken de çalışır (tcmb=1 POST). */ ?>
+    <button class="btn btn-primary btn-block mt-4" type="submit" data-hesapla>Değerlemeyi hesapla</button>
     <div class="mt-2">
       <button class="btn btn-ghost btn-sm" type="submit" name="tcmb" value="1" data-tcmb formnovalidate>TCMB kurlarını değerleme gününe göre doldur</button>
       <small class="muted arac-not">Değerleme günü geçerli TCMB kurları (önceki iş günü ilan edilen, o gün Resmî Gazete'de yer alan) tutarı girilmiş satırlara yazılır: 31 Aralık'ta tebliğdeki gibi tüm satırlara döviz alış; diğer günlerde kasada efektif alış, diğerlerinde döviz alış. "Diğer" dövizin kurunu elle girin.</small>
     </div>
-    <button class="btn btn-primary btn-block mt-4" type="submit">Değerlemeyi hesapla</button>
   </form>
 
   <section class="tool-result">

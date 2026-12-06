@@ -15,7 +15,7 @@ $dt = static fn (?string $d): string => $d ? '<time datetime="' . e(date('Y-m-d'
   <?php else: ?>
   <?php if ($board): ?>
   <section class="rb" aria-labelledby="rb-h">
-    <div class="rb-head"><h2 id="rb-h" class="rb-h">Güncel değerler</h2><p class="rb-h-sub">Bugün yürürlükteki değerler; hesaplama araçlarının kullandığı parametrelerden okunur.</p></div>
+    <div class="rb-head"><h2 id="rb-h" class="rb-h">Güncel değerler</h2><p class="rb-h-sub">Bugün yürürlükteki değerler; hesaplama araçları da aynı değerleri kullanır.</p></div>
     <ul class="rb-grid rb-n<?= count($board) ?>">
       <?php foreach ($board as $b): $c = $b['card']; ?>
       <li><a class="rb-card" href="<?= e(path($b['path'])) ?>">

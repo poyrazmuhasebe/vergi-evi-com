@@ -109,6 +109,8 @@ final class TakvimController extends Controller
         header('Content-Type: text/calendar; charset=utf-8');
         header('Content-Disposition: attachment; filename="' . $file . '"');
         header('X-Content-Type-Options: nosniff');
+        // Takvim dosyası arama sonucunda yer almaz (dış denetim S5). robots.txt ile engellenmez: engellenirse bu başlık okunamaz.
+        header('X-Robots-Tag: noindex');
         header('Cache-Control: ' . (Request::hostTrusted() ? 'public, max-age=3600' : 'private, no-store'));
         header('Content-Length: ' . strlen($body));
         echo $body;

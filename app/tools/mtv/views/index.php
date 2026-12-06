@@ -72,7 +72,7 @@ $donemAlan = static fn (string $html): string => $inv('donem') === '' ? $html : 
       <summary>2018 öncesi tescilli otomobil: kasko değeri kontrolü</summary>
       <label class="fld"><span>Kasko değeri (isteğe bağlı)</span>
         <span class="input-suffix"><input type="text" name="kasko" inputmode="decimal" autocomplete="off" value="<?= e($in['kasko']) ?>" placeholder="Örn. 400.000"<?= $inv('kasko') ?>><b>TL</b></span>
-        <small>Sigorta Birliği'nin Ocak ayında ilan ettiği değer. (I/A) tarifesinde vergi bu değerin %<?= e(App\Core\Num::format(App\Tools\Mtv\Calculator::kaskoPayi() * 100)) ?>'ini aşarsa bir önceki satır uygulanır.</small>
+        <small>Sigorta Birliği'nin Ocak ayında ilan ettiği değer. (I/A) tarifesinde vergi bu değerin %<?= e(ekli(App\Core\Num::format(App\Tools\Mtv\Calculator::kaskoPayi() * 100), 'sini')) ?> aşarsa bir önceki satır uygulanır.</small>
       </label>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">MTV'yi hesapla</button>

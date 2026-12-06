@@ -388,7 +388,7 @@ try {
     $zyTemizle();
 
     // ---------- 11) Yetki, audit, XSS, CSV yok, aç/kapa ----------
-    $eq('ziyaretçi yetki: yol izni ayar; SEO/İçerik rolü göremez; menü yalnız ayar izniyle', [Yetki::yolIzni('ziyaretciler'), Yetki::yolIzni('ziyaretciler/canli.json'),
+    $eq('ziyaretçi yetki: yol izni ayar; SEO/İçerik rolü göremez; menü yalnız ayar izniyle', [Yetki::yolIzni('ziyaretciler'), Yetki::yolIzni('ziyaretciler/canli-veri'),
         Yetki::yolIzni('ziyaretciler/ip'), Yetki::rolIzinli('seo', 'ayar'), Yetki::rolIzinli('icerik', 'ayar'), Yetki::rolIzinli('hesap', 'ayar'), Yetki::rolIzinli('admin', 'ayar'),
         Yetki::menuGorebilir(['role' => 'seo'], 'ziyaretciler', 'ayar'), Yetki::menuGorebilir(['role' => 'admin'], 'ziyaretciler', 'ayar')],
         ['ayar', 'ayar', 'ayar', false, false, false, true, false, true]);
@@ -411,11 +411,19 @@ try {
     [, $zyO] = $zyIstek($zyAdmin . '/ziyaretciler/ziyaretci/' . $zyZ, ['admin' => $zyTam]);
     $eq('ziyaretçi ayrıntı: UA ve yol kaçışlı görünür, IP bağlantısı, oturum yolu', [str_contains($zyO, e($zyXssUa)), str_contains($zyO, e($zyXssYol)), str_contains($zyO, '203.0.113.66'),
         str_contains($zyO, 'Oturum yolu')], [true, true, true, true]);
-    [$k, $zyJ] = $zyIstek($zyAdmin . '/ziyaretciler/canli.json', ['admin' => $zyTam, 'h' => ['HTTP_X_REQUESTED_WITH' => 'fetch']]);
+    [$k, $zyJ] = $zyIstek($zyAdmin . '/ziyaretciler/canli-veri', ['admin' => $zyTam, 'h' => ['HTTP_X_REQUESTED_WITH' => 'fetch']]);
     $zyJd = json_decode($zyJ, true);
     $eq('ziyaretçi canlı JSON: ok, ziyaretçi listesinde yol ham metin (tarayıcıda textContent), betik innerHTML kullanmaz', [$k, $zyJd['ok'] ?? null,
         in_array($zyXssYol, array_column($zyJd['insan'] ?? [], 'sayfa'), true), str_contains((string) file_get_contents($zyRoot . '/assets/js/admin-ziyaretci.js'), 'innerHTML')],
         [200, true, true, false]);
+    // Dış denetim A2-ek: canlı sunucuda nginx `\.(sql|md|ini|log|sqlite|lock|json)$` istekleri PHP'ye ulaşmadan 403 alır → veri ucu uzantısız;
+    // eski canli.json rotası yok (404), sayfanın data-url'i yeni uca gider, hiçbir yönetim rotası bu uzantılarla bitmez
+    [$kEski] = $zyIstek($zyAdmin . '/ziyaretciler/canli.json', ['admin' => $zyTam, 'h' => ['HTTP_X_REQUESTED_WITH' => 'fetch']]);
+    [, $zyCanliSayfa] = $zyIstek($zyAdmin . '/ziyaretciler/canli', ['admin' => $zyTam]);
+    preg_match_all('#\$r->(?:get|post)\(\s*\'([^\']+)\'#', implode("\n", array_map('file_get_contents', glob($zyRoot . '/app/routes/admin/*.php') ?: [])), $zyRotalar);
+    $eq('ziyaretçi A2-ek: veri ucu uzantısız (canli-veri), eski canli.json 404, data-url yeni uç, nginx yasak uzantılı yönetim rotası yok', [$kEski,
+        (bool) preg_match('#data-url="[^"]*/ziyaretciler/canli-veri"#', $zyCanliSayfa), str_contains($zyCanliSayfa, 'canli.json'),
+        count($zyRotalar[1]) > 10, preg_grep('#\.(sql|md|ini|log|sqlite|lock|json)$#i', $zyRotalar[1])], [404, true, false, true, []]);
     $zyAudit = $db->fetchAll("SELECT detail, target FROM audit_log WHERE action = 'ziyaretci_goruntule' ORDER BY id DESC LIMIT 20");
     $eq('ziyaretçi audit: IP içeren ekran açılışları (şu an, güvenlik, ziyaretçi, IP) yazılır; geçmiş (anonim) yazılmaz', [
         (int) $db->value("SELECT COUNT(*) FROM audit_log WHERE action = 'ziyaretci_goruntule'") - $zyAuditOnce >= 5,
@@ -433,7 +441,7 @@ try {
 
     // SEO rolü: ekran ve JSON kapalı, IP sızmaz
     [$k1, $o1] = $zyIstek($zyAdmin . '/ziyaretciler', ['admin' => $zySeo]);
-    [$k2, $o2] = $zyIstek($zyAdmin . '/ziyaretciler/canli.json', ['admin' => $zySeo, 'h' => ['HTTP_X_REQUESTED_WITH' => 'fetch']]);
+    [$k2, $o2] = $zyIstek($zyAdmin . '/ziyaretciler/canli-veri', ['admin' => $zySeo, 'h' => ['HTTP_X_REQUESTED_WITH' => 'fetch']]);
     [$k3, $o3] = $zyIstek($zyAdmin . '/ziyaretciler/ip?ip=203.0.113.66', ['admin' => $zySeo]);
     [$k4] = $zyIstek($zyAdmin . '/ziyaretciler/disa-aktar', ['admin' => $zyTam]);
     [$k5] = $zyIstek($zyAdmin . '/ziyaretciler');

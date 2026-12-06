@@ -9,7 +9,8 @@ window.Bordro = window.Bordro || (() => {
     const f = C().f;
     return {
       asgari: f('asgari_ucret_brut'), sgkIsci: f('sgk_isci_orani'), issizlikIsci: f('issizlik_isci_orani'),
-      sgkIsveren: f('sgk_isveren_orani'), tesvikPuani: f('sgk_isveren_tesvik_puani'), issizlikIsveren: f('issizlik_isveren_orani'),
+      sgkIsveren: f('sgk_isveren_orani'), tesvikPuani: f('sgk_tesvik_diger'), issizlikIsveren: f('issizlik_isveren_orani'),
+      puanImalat: f('sgk_tesvik_imalat'), puanDiger: f('sgk_tesvik_diger'), // Hazine teşviki (Bordro::params; seçim kuralı aşağıda, Tesvik.php)
       tavan: f('asgari_ucret_brut') * f('sgk_tavan_katsayi'), damgaBinde: f('damga_ucret_binde'), yil: String(C().params.parametre_yili || ''),
     };
   };
@@ -96,5 +97,20 @@ window.Bordro = window.Bordro || (() => {
     const rows = formulPlan(R.aylar, SATIR);
     return rows && (aySayisi === undefined || rows.length === aySayisi) ? { rows, toplam: Object.fromEntries(KEYS.map((k) => [k, R['toplam_' + k]])) } : null;
   };
-  return { AYLAR, params, asgariMatrah, asgariIstisna, ay, yil, nettenAy, nettenYil, draw, csv, tabanAlti, tabanUyari, clear, SATIR, formulParametre, formulPlan, formulYil };
+  // Hazine teşviki seçimi (app/tools/maas/Tesvik.php ile birebir): imalat | diger (varsayılan) | yok; puanlar params()'tan.
+  const TESVIK = ['imalat', 'diger', 'yok'];
+  const TESVIK_HATA = 'İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).';
+  const tesvikPuan = (isyeri, p) => (isyeri === 'imalat' ? p.puanImalat : isyeri === 'diger' ? p.puanDiger : 0);
+  const puanMetni = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+  const tesvikEtiket = (isyeri, p) => (isyeri === 'imalat' ? 'İmalat (' + puanMetni(p.puanImalat) + ' puan)'
+    : isyeri === 'diger' ? 'İmalat dışı (' + puanMetni(p.puanDiger) + ' puan)' : 'Teşviksiz');
+  const tesvikUygulanan = (isyeri, p) => {
+    const puan = tesvikPuan(isyeri, p);
+    if (isyeri === 'yok' || !(puan > 0)) return 'Hazine teşviki uygulanmadı (teşviksiz): işveren SGK payı %' + puanMetni(p.sgkIsveren) + '. Teşvik net ücreti değiştirmez.';
+    return 'Uygulanan Hazine teşviki: ' + tesvikEtiket(isyeri, p) + '. İşveren SGK payı %' + puanMetni(p.sgkIsveren) + ' yerine %'
+      + puanMetni(Math.max(0, p.sgkIsveren - puan)) + ' alındı; teşvik net ücreti değiştirmez.';
+  };
+  // Formdaki seçim (name="isyeri" radyo grubu); seçili yoksa varsayılan. Geçersiz değer null döner (çağıran TESVIK_HATA verir).
+  const tesvikSecim = (form) => { const el = form.querySelector('[name=isyeri]:checked'); const v = el ? el.value : 'diger'; return TESVIK.includes(v) ? v : null; };
+  return { AYLAR, TESVIK, TESVIK_HATA, tesvikPuan, tesvikEtiket, tesvikUygulanan, tesvikSecim, params, asgariMatrah, asgariIstisna, ay, yil, nettenAy, nettenYil, draw, csv, tabanAlti, tabanUyari, clear, SATIR, formulParametre, formulPlan, formulYil };
 })();

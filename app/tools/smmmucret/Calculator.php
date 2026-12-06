@@ -249,7 +249,7 @@ final class Calculator
         $grup = $iller[$il];
         $taban = $basit ? $tarife[$satir][$grup - 1] ?? null : $tarife[$satir][$grup - 1][$isci] ?? null;
         if (!is_int($taban) && !is_float($taban)) {
-            throw new \InvalidArgumentException('Tarife parametresinde bu satır bulunamadı; Yıllık Parametreler\'deki tarife tablosunu kontrol edin.');
+            throw new \InvalidArgumentException('Bu hesap için gerekli tarife tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.'); // tarife ayarında satır/il grubu yok
         }
         $taban = (float) $taban;
         $satirlar = [];
@@ -740,7 +740,7 @@ final class Calculator
                 . ' Aynı rapora dayanan her ilave kredi başvurusunda ücretin 1/5\'i alınır.';
         }
         if ($r['islem_tur'] == 9.0) {
-            $n[] = Num::format($p['smmm_spk_denetim_saat']) . ' saatten sonraki saatler için standart saat ücretinin %' . Num::format($p['smmm_spk_asan_saat_orani']) . '\'si en az tutar olarak alındı (üstü serbestçe belirlenir).';
+            $n[] = Num::format($p['smmm_spk_denetim_saat']) . ' saatten sonraki saatler için standart saat ücretinin %' . ekli(Num::format($p['smmm_spk_asan_saat_orani']), 'si') . ' en az tutar olarak alındı (üstü serbestçe belirlenir).';
         }
         if ($tablo === 2.0) {
             $n[] = 'Gelir, kurumlar, muhtasar, ÖTV ve KDV beyannamelerini defterini tutan meslek mensubuna imzalatan mükellef, defter tutma ücreti dışında ayrıca beyanname imzalatma ücreti ödemez (Not 1). Çizelgede olmayan yeni beyanname ve bildirimlerin ücreti II-3-B\'deki tutarın altında olamaz (Not 6).';

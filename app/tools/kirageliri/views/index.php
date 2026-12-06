@@ -14,7 +14,7 @@ $paramNot = static fn (array $p): string => $p['yil'] . ' gelirleri: konut istis
     . ' TL (ücret tarifesi 3. dilim), stopajlı işyeri beyan sınırı ' . tl($p['stopajliSinir']) . ' TL (ücret dışı tarife 2. dilim), stopajsız beyan sınırı '
     . tl($p['stopajsizSinir']) . ' TL, stopaj %' . App\Core\Num::format($p['stopajOran']) . ', götürü gider %' . App\Core\Num::format($p['goturu'])
     . '. Taksit son günleri: ' . $p['taksit1'] . ' ve ' . $p['taksit2'] . ' (hafta sonu kaydırılır, resmî tatiller dikkate alınmaz).';
-$stopajPh = static fn (array $p): string => 'Boşsa brüt kiranın %' . App\Core\Num::format($p['stopajOran']) . '\'si';
+$stopajPh = static fn (array $p): string => 'Boşsa brüt kiranın %' . ekli(App\Core\Num::format($p['stopajOran']), 'si');
 ?>
 <div class="tool-layout" data-kira>
   <form class="tool-form" method="post" action="<?= e(path('/araclar/' . $tool['slug'])) ?>" novalidate<?= $hata && !$hataAlan ? ' aria-describedby="kirageliri-hata"' : '' ?>>

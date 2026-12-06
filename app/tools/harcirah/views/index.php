@@ -86,7 +86,7 @@ $donemMetni = static function (array $donemler): string {
     <div class="result-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e(App\Core\Tax::get('parametre_yili')) ?> (H) cetveli: gündelikler <?= e(implode(' / ', array_map(static fn (float $x): string => tl($x, 0), array_values($p['gundelik'])))) ?>&nbsp;TL. Konaklama sınırı ilk 10 gün gündeliğin %<?= e(Num::format($p['konaklama'][0][1] ?? 0)) ?>'ı, sonra %<?= e(Num::format($p['konaklama'][1][1] ?? 0)) ?>, 90. günden sonra müstehak gündeliğin %<?= e(Num::format($p['konaklama'][2][1] ?? 0)) ?>'ı.
+    <p class="result-note"><?= e(App\Core\Tax::get('parametre_yili')) ?> (H) cetveli: gündelikler <?= e(implode(' / ', array_map(static fn (float $x): string => tl($x, 0), array_values($p['gundelik'])))) ?>&nbsp;TL. Konaklama sınırı ilk 10 gün gündeliğin %<?= e(ekli(Num::format($p['konaklama'][0][1] ?? 0), 'si')) ?>, sonra %<?= e(Num::format($p['konaklama'][1][1] ?? 0)) ?>, 90. günden sonra müstehak gündeliğin %<?= e(ekli(Num::format($p['konaklama'][2][1] ?? 0), 'si')) ?>.
       Özel sektör basamakları <?= e($p['donem']) ?> dönemine aittir (en üst basamak <?= e(tl($p['basamaklar'][0][1] ?? 0, 0)) ?>&nbsp;TL).</p>
   </section>
 </div>

@@ -4,15 +4,16 @@ declare(strict_types=1);
 namespace App\Tools\Isverenmaliyeti;
 
 use App\Core\Num;
-use App\Core\Tax;
 use App\Tools\Maas\Bordro;
 use App\Tools\Maas\Formulden;
+use App\Tools\Maas\Tesvik;
 
 /**
  * İşveren maliyeti (tek ay). Bordro hesabı maaş aracının motorundan gelir (App\Tools\Maas\Bordro::ay / nettenAy);
  * bu sınıf yalnızca girdi doğrulaması, işyeri türüne göre Hazine teşviki puanı ve teşvik tutarı dökümünü ekler.
  *
  *   Teşvik puanı      = imalat → sgk_tesvik_imalat (5) · imalat dışı → sgk_tesvik_diger (2) · teşviksiz → 0
+ *                       (ortak kural App\Tools\Maas\Tesvik; maaş, netten brüte ve asgari ücret araçları da aynı üç seçeneği kullanır)
  *   Kümülatif matrah  = girilmişse o tutar; boşsa Ocak'tan seçilen aya kadar her ay aynı ücretin ödendiği varsayılır
  *                       (Bordro::yil / Bordro::nettenYil ile önceki aylar hesaplanır)
  *   Teşviksiz işveren SGK = SGK matrahı × işveren oranı (kuruş)
@@ -23,25 +24,17 @@ use App\Tools\Maas\Formulden;
  */
 final class Maliyet
 {
-    public const ISYERI = ['imalat', 'diger', 'yok'];
+    public const ISYERI = Tesvik::SECENEKLER;
 
-    /** Bordro parametreleri + işyeri türüne göre teşvik puanları. */
+    /** Bordro parametreleri (işyeri türüne göre teşvik puanları puanImalat / puanDiger dahil; Bordro::params). */
     public static function params(): array
     {
-        $f = static fn (string $k, string $d): float => (float) str_replace(',', '.', Tax::get($k, $d));
-        return Bordro::params() + [
-            'puanImalat' => $f('sgk_tesvik_imalat', '5'),
-            'puanDiger' => $f('sgk_tesvik_diger', '2'),
-        ];
+        return Bordro::params();
     }
 
     public static function puan(string $isyeri, array $p): float
     {
-        return match ($isyeri) {
-            'imalat' => $p['puanImalat'],
-            'diger' => $p['puanDiger'],
-            default => 0.0,
-        };
+        return Tesvik::puan($isyeri, $p);
     }
 
     /**
@@ -60,9 +53,9 @@ final class Maliyet
         if (!preg_match('/^\d{1,2}$/', $ayS) || (int) $ayS < 1 || (int) $ayS > 12) {
             throw new \InvalidArgumentException('Ayı Ocak ile Aralık arasından seçin.');
         }
-        $isyeri = $s('isyeri', 'diger');
+        $isyeri = $s('isyeri', Tesvik::VARSAYILAN);
         if (!in_array($isyeri, self::ISYERI, true)) {
-            throw new \InvalidArgumentException('İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).');
+            throw new \InvalidArgumentException(Tesvik::HATA);
         }
         $tutar = Num::parse($s('tutar'));
         if ($tutar === null) {
@@ -91,7 +84,7 @@ final class Maliyet
             throw new \InvalidArgumentException('Ayı Ocak ile Aralık arasından seçin.');
         }
         if (!in_array($isyeri, self::ISYERI, true)) {
-            throw new \InvalidArgumentException('İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).');
+            throw new \InvalidArgumentException(Tesvik::HATA);
         }
         if ($kumulatif !== null && (!is_finite($kumulatif) || $kumulatif < 0 || $kumulatif > 1e10)) {
             throw new \InvalidArgumentException('Önceki ayların kümülatif matrahı 0 ile 10.000.000.000 TL arasında olmalıdır.');

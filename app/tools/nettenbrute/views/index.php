@@ -15,9 +15,8 @@ $v = static fn (?array $a, string $k): string => $a ? tl($a[$k]) . ' TL' : '—
 $bozuk = static fn (string $k): bool => ($x = App\Core\Num::parse($in[$k])) === null || is_nan($x);
 $hataAlan = match (true) {
     !$hata => null,
-    // Biçim hatası iki alanı ilgilendirir: sayı olmayan her alan işaretlenir (teşviksizde puan kullanılmaz).
-    str_starts_with($hata, 'Tutarları') => array_keys(array_filter(['net' => $bozuk('net'), 'puan' => $in['tesvik'] === '1' && $bozuk('puan')])),
-    str_starts_with($hata, 'Teşvik puanı') => 'puan',
+    str_starts_with($hata, 'Tutarları') => $bozuk('net') ? 'net' : null,
+    str_starts_with($hata, 'Teşvik puanı'), str_starts_with($hata, 'İşyeri türünü') => 'isyeri',
     str_starts_with($hata, 'Net ücret') => 'net',
     default => null,
 };
@@ -32,19 +31,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
       <span class="input-suffix"><input type="text" name="net" inputmode="decimal" autocomplete="off" value="<?= e($in['net']) ?>" placeholder="Örn. 40.000,00" required<?= $inv('net') ?>><b>TL</b></span>
       <small>Çalışanın eline geçmesini istediğiniz aylık tutar.</small>
     </label>
-    <fieldset>
-      <legend>İşveren SGK teşviki (5510 md. 81/ı)</legend>
-      <div class="seg" role="radiogroup">
-        <label><input type="radio" name="tesvik" value="1" <?= $in['tesvik'] === '1' ? 'checked' : '' ?>><span>Teşvikli</span></label>
-        <label><input type="radio" name="tesvik" value="0" <?= $in['tesvik'] === '0' ? 'checked' : '' ?>><span>Teşviksiz</span></label>
-      </div>
-    </fieldset>
-    <details class="adv">
-      <summary>Teşvik puanı</summary>
-      <label class="fld mt-3"><span>Teşvik puanı</span>
-        <span class="input-suffix"><input type="text" name="puan" inputmode="decimal" autocomplete="off" value="<?= e($in['puan']) ?>"<?= $inv('puan') ?>><b>puan</b></span>
-        <small>İşveren SGK payından (%<?= e($pct($p['sgkIsveren'])) ?>) düşülür. 2026'da imalat sektöründe 5, imalat dışı sektörlerde 2 puan (SGK 2026/1 Genelgesi). Brüt ücreti değiştirmez, yalnız işveren maliyetini etkiler.</small></label>
-    </details>
+    <?= $this->insert('tool:maas/tesvik-secimi', ['p' => $p, 'secili' => $in['isyeri'], 'onek' => 'nb', 'inv' => $inv('isyeri')]) /* gereken brütü değiştirmez, yalnız işveren maliyetini */ ?>
     <button class="btn btn-primary btn-block mt-4" type="submit">Brüt ücreti bul</button>
   </form>
 
@@ -54,13 +41,14 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
       <caption class="sr-only">Netten brüte özet</caption>
       <tbody>
         <tr><td>Ocak net ücret</td><td class="r" data-o="net"><?= $v($rows[0] ?? null, 'net') ?></td></tr>
-        <tr><td>Ocak işveren maliyeti</td><td class="r" data-o="maliyet"><?= $v($rows[0] ?? null, 'maliyet') ?></td></tr>
+        <tr><td>Ocak işveren maliyeti — <span data-tesvik-ad><?= e(App\Tools\Maas\Tesvik::etiket($in['isyeri'], $p)) ?></span></td><td class="r" data-o="maliyet"><?= $v($rows[0] ?? null, 'maliyet') ?></td></tr>
         <tr><td>Aralık ayı gereken brüt</td><td class="r" data-o="brut12"><?= $v($rows[11] ?? null, 'brut') ?></td></tr>
         <tr class="total"><td>Yıllık toplam brüt</td><td class="r" data-t="brut"><?= $v($t, 'brut') ?></td></tr>
         <tr><td>Yıllık ortalama brüt</td><td class="r" data-t="ort"><?= $t ? tl($t['brut'] / 12) . ' TL' : '—' ?></td></tr>
         <tr><td>Yıllık işveren maliyeti</td><td class="r" data-t="maliyet"><?= $v($t, 'maliyet') ?></td></tr>
       </tbody>
     </table>
+    <p class="tesvik-uygulanan" data-tesvik-not><?= e(App\Tools\Maas\Tesvik::uygulanan($in['isyeri'], $p)) ?></p>
     <div class="alert alert-warning mt-4" data-taban <?= $rows && App\Tools\Maas\Bordro::tabanAlti($rows, $p) ? '' : 'hidden' ?>><?= e(App\Tools\Maas\Bordro::tabanUyari($p)) ?></div>
     <div class="result-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#nb-bordro">Tabloyu kopyala</button>
@@ -76,7 +64,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
 <?= $this->insert('tool:maas/tablo', ['id' => 'nb-bordro', 'cols' => $cols, 'rows' => $rows, 'toplam' => $t, 'baslik' => '12 aylık brüt ücret tablosu']) ?>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>
-<script type="application/json" id="calc-params"><?= json_encode(App\Core\Tax::clientParams(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/json" id="calc-params"><?= json_encode(App\Core\Tax::clientParams(['sgk_tesvik_imalat', 'sgk_tesvik_diger']), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script type="application/json" id="nb-cols"><?= json_encode(array_map(null, array_keys($cols), array_values($cols)), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script src="<?= e(asset('js/calc-kit.js')) ?>" defer></script>
 <?= $this->insert('tool:maas/bordro-js') ?>

@@ -73,7 +73,7 @@
   const notMetin = (g, r) => {
     const n = [];
     if (g.kip !== 'normal' && g.navlun_bos === 'evet') n.push('Navlun ayrı gösterilmediği için kıymete ' + C.fmt(C.f('gumruk_posta_emsal_navlun_eur')) + ' € emsal navlun eklendi (Ticaret Bakanlığı SSS).');
-    if (g.kip === 'posta' && g.kitap === 'evet') { n.push('Kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %' + C.fmt(r.ilac_orani) + '\'dır; gümrük vergisi, ÖTV ve KDV ayrıca alınmaz.'); return n; }
+    if (g.kip === 'posta' && g.kitap === 'evet') { n.push('Kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %' + C.ekli(C.fmt(r.ilac_orani), 'dir') + '; gümrük vergisi, ÖTV ve KDV ayrıca alınmaz.'); return n; }
     if (g.kip === 'ilac') { n.push('Tek ve maktu vergi gümrük vergisi, ÖTV ve KDV\'nin yerine geçer; yalnız rapor veya reçeteyle gerçek kişiye gelen ilaç ve takviye edici gıdada (brüt 30 kg\'a kadar) uygulanır.'); return n; }
     if (g.kip === 'posta') {
       n.push('06.02.2026\'dan itibaren bireysel posta ve hızlı kargo gönderilerinde 30 avroluk muafiyet yoktur; vergiler ilk avrodan itibaren normal usulde hesaplanır.');

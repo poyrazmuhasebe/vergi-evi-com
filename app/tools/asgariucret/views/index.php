@@ -5,8 +5,9 @@ $this->start('tool');
 $pct = static fn (float $v): string => str_replace('.', ',', rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.'));
 $s = $sonuc;
 $o = static fn (string $k): string => tl($s[$k]) . ' TL';
-// Teşvik puanı geçersizse teşvikli sütun hesaplanmaz.
+// Teşvik seçimi geçersizse teşvikli sütun hesaplanmaz; teşviksiz seçildiğinde teşvikli sütun gizlenir (iki sütun aynı olurdu).
 $ot = static fn (string $k): string => $hata ? '—' : $o($k);
+$gizli = $in['isyeri'] === 'yok' && !$hata ? ' hidden' : '';
 ?>
 <div class="tool-layout arac-asgariucret" data-asgari>
   <form class="tool-form" method="post" action="<?= e(path('/araclar/' . $tool['slug'])) ?>" novalidate>
@@ -21,10 +22,7 @@ $ot = static fn (string $k): string => $hata ? '—' : $o($k);
         <tr><td>İşveren SGK / işsizlik işveren</td><td class="r">%<?= e($pct($p['sgkIsveren'])) ?> / %<?= e($pct($p['issizlikIsveren'])) ?></td></tr>
       </tbody>
     </table>
-    <label class="fld"><span>İşveren SGK teşvik puanı</span>
-      <span class="input-suffix"><input type="text" name="puan" inputmode="decimal" autocomplete="off" value="<?= e($in['puan']) ?>" aria-required="true"<?= $hata ? ' aria-invalid="true" aria-describedby="asgariucret-hata"' : '' ?>><b>puan</b></span>
-      <small>Teşvikli maliyette işveren SGK payından düşülür (5510 md. 81/ı). 2026'da imalat sektöründe 5, imalat dışı sektörlerde 2 puan (SGK 2026/1 Genelgesi). Varsayılan: <?= e($pct($p['tesvikPuani'])) ?> puan.</small>
-    </label>
+    <?= $this->insert('tool:maas/tesvik-secimi', ['p' => $p, 'secili' => $in['isyeri'], 'onek' => 'asgariucret', 'inv' => $hata ? ' aria-invalid="true" aria-describedby="asgariucret-hata"' : '']) ?>
     <button class="btn btn-primary btn-block" type="submit">Asgari ücreti hesapla</button>
   </form>
 
@@ -46,15 +44,16 @@ $ot = static fn (string $k): string => $hata ? '—' : $o($k);
     <h3 class="ara-h">İşveren maliyeti</h3>
     <div class="table-wrap">
       <table class="tbl" id="asgari-maliyet">
-        <thead><tr><th scope="col">Kalem</th><th scope="col" class="r">Teşvikli</th><th scope="col" class="r">Teşviksiz</th></tr></thead>
+        <thead><tr><th scope="col">Kalem</th><th scope="col" class="r" data-tesvikli<?= $gizli ?>><span data-tesvik-ad><?= e(App\Tools\Maas\Tesvik::etiket($in['isyeri'], $p)) ?></span></th><th scope="col" class="r">Teşviksiz</th></tr></thead>
         <tbody>
-          <tr><td>Brüt ücret</td><td class="r" data-o="brut3"><?= $o('brut') ?></td><td class="r" data-o="brut4"><?= $o('brut') ?></td></tr>
-          <tr><td>İşveren SGK payı</td><td class="r" data-o="sgkIsverenTesvikli"><?= $ot('sgkIsverenTesvikli') ?></td><td class="r" data-o="sgkIsverenTesviksiz"><?= $o('sgkIsverenTesviksiz') ?></td></tr>
-          <tr><td>İşveren işsizlik payı</td><td class="r" data-o="issizlikIsveren"><?= $o('issizlikIsveren') ?></td><td class="r" data-o="issizlikIsveren2"><?= $o('issizlikIsveren') ?></td></tr>
-          <tr class="total"><td>Toplam maliyet</td><td class="r" data-o="maliyetTesvikli"><?= $ot('maliyetTesvikli') ?></td><td class="r" data-o="maliyetTesviksiz"><?= $o('maliyetTesviksiz') ?></td></tr>
+          <tr><td>Brüt ücret</td><td class="r" data-tesvikli data-o="brut3"<?= $gizli ?>><?= $o('brut') ?></td><td class="r" data-o="brut4"><?= $o('brut') ?></td></tr>
+          <tr><td>İşveren SGK payı</td><td class="r" data-tesvikli data-o="sgkIsverenTesvikli"<?= $gizli ?>><?= $ot('sgkIsverenTesvikli') ?></td><td class="r" data-o="sgkIsverenTesviksiz"><?= $o('sgkIsverenTesviksiz') ?></td></tr>
+          <tr><td>İşveren işsizlik payı</td><td class="r" data-tesvikli data-o="issizlikIsveren"<?= $gizli ?>><?= $o('issizlikIsveren') ?></td><td class="r" data-o="issizlikIsveren2"><?= $o('issizlikIsveren') ?></td></tr>
+          <tr class="total"><td>Toplam maliyet</td><td class="r" data-tesvikli data-o="maliyetTesvikli"<?= $gizli ?>><?= $ot('maliyetTesvikli') ?></td><td class="r" data-o="maliyetTesviksiz"><?= $o('maliyetTesviksiz') ?></td></tr>
         </tbody>
       </table>
     </div>
+    <p class="tesvik-uygulanan" data-tesvik-not><?= e(App\Tools\Maas\Tesvik::uygulanan($in['isyeri'], $p)) ?></p>
     <div class="result-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#asgari-dokum">Dökümü kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
@@ -79,7 +78,7 @@ $ot = static fn (string $k): string => $hata ? '—' : $o($k);
 </section>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>
-<script type="application/json" id="calc-params"><?= json_encode(App\Core\Tax::clientParams(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/json" id="calc-params"><?= json_encode(App\Core\Tax::clientParams(['sgk_tesvik_imalat', 'sgk_tesvik_diger']), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script src="<?= e(asset('js/calc-kit.js')) ?>" defer></script>
 <?= $this->insert('tool:maas/bordro-js') ?>
 <?= App\Core\Formul\Arac::istemciBlogu('asgariucret') /* yayındaki formül (JSON veri bloğu) + formul.js; yoksa boş */ ?>

@@ -59,7 +59,7 @@ return [
 <li>193 sayılı Gelir Vergisi Kanunu md. 94 ve 2009/14592 sayılı BKK</li>
 <li>11344 sayılı Cumhurbaşkanı Kararı (RG 19.05.2026/33258; yalnız nükleer santral istihkakına %1 bendi ekledi)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Ödemenin niteliği ve anlaşma hükümleri her işlemde ayrıca değerlendirilmelidir. Stopaj oranları Yıllık Parametreler'den gelir ve son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> Ödemenin niteliği ve anlaşma hükümleri her işlemde ayrıca değerlendirilmelidir. Stopaj oranları son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
 
 <h2>İlgili araçlar</h2>
 <ul>

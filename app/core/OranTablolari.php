@@ -621,8 +621,8 @@ final class OranTablolari
             $h .= '<tr><th scope="row">' . e(self::dmy($t)) . ($t > $bugun ? ' <small>(ilan edildi, henüz yürürlükte değil)</small>' : '') . '</th><td>'
                 . e(self::pct($r)) . '</td><td>' . e(self::pct($a)) . '</td><td>' . e($prev === null ? '—' : self::puan($r - $prev[1])) . '</td></tr>';
         }
-        return $h . '</tbody></table><p class="meta-line">Tablo sitedeki oran parametresinden üretilir; TCMB yeni oran '
-            . 'ilan ettiğinde otomatik güncellemeyle yeni satır eklenir. Reeskont oranı vadesine en çok 3 ay kalan senetler için uygulanır.</p>';
+        return $h . '</tbody></table><p class="meta-line">Tablo, hesaplama araçlarının kullandığı güncel oranlardan üretilir; TCMB yeni oran '
+            . 'ilan ettiğinde tabloya yeni satır eklenir. Reeskont oranı vadesine en çok 3 ay kalan senetler için uygulanır.</p>';
     }
 
     /** TCMB azami kredi kartı faiz oranları tarihçesi (yeniden eskiye): yürürlük, bitiş, dilim sınırları, akdi / gecikme. */
@@ -649,7 +649,7 @@ final class OranTablolari
         }
         return $h . '</tbody></table><p class="meta-line">Dilimler ekstredeki dönem borcuna göredir: 1. dilim alt sınırın altı, 2. dilim iki sınır arası, '
             . '3. dilim üst sınırın üstü (kurumsal kartlarda her zaman 3. dilim). Satır yalnız oran değiştiğinde eklenir; TCMB oranları her ay yeniden '
-            . 'ilan eder, değişmeyen aylar önceki satırın süresi içindedir. Tablo sitedeki oran parametresinden üretilir.</p>';
+            . 'ilan eder, değişmeyen aylar önceki satırın süresi içindedir. Tablo, hesaplama araçlarının kullandığı güncel oranlardan üretilir.</p>';
     }
 
     /** Kanuni faiz tarihçesi satırının dayanağı (yürürlük tarihine göre); türetilmiş yarıyıllar ayrıca yazılır. */

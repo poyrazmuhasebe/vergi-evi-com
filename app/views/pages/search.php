@@ -46,7 +46,7 @@ $satir = static function (array $o) use ($hl): string {
 ?>
 <div class="container search-page">
   <div class="page-head"><h1>Sitede ara</h1></div>
-  <?= $this->insert('partials/arama-kutusu', ['sinif' => 'search-page-form', 'ornek' => 'Örn. KDV, kdv son gün, 600, Kadıköy vergi dairesi', 'deger' => $kisisel ? '' : $q, 'odak' => true]) ?>
+  <?= $this->insert('partials/arama-kutusu', ['sinif' => 'search-page-form', 'ornek' => 'Araç, oran veya kurum ara', 'deger' => $kisisel ? '' : $q, 'odak' => true]) ?>
 
   <?php if ($kisisel && $s['yonlendir']): ?>
     <div class="sr-yonlendir" role="note">

@@ -30,15 +30,9 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
       <span class="input-suffix"><input type="text" name="brut" inputmode="decimal" autocomplete="off" value="<?= e($in['brut']) ?>" placeholder="Örn. 45.000,00" required<?= $inv('brut') ?>><b>TL</b></span>
       <small>Binlik ayırıcı nokta, ondalık virgül: 45.000,00</small>
     </label>
-    <fieldset>
-      <legend>İşveren SGK teşviki (5510 md. 81/ı)</legend>
-      <div class="seg" role="radiogroup">
-        <label><input type="radio" name="tesvik" value="1" <?= $in['tesvik'] === '1' ? 'checked' : '' ?>><span>Teşvikli</span></label>
-        <label><input type="radio" name="tesvik" value="0" <?= $in['tesvik'] === '0' ? 'checked' : '' ?>><span>Teşviksiz</span></label>
-      </div>
-    </fieldset>
+    <?= $this->insert('tool:maas/tesvik-secimi', ['p' => $p, 'secili' => $in['isyeri'], 'onek' => 'maas', 'inv' => $inv('isyeri')]) ?>
     <details class="adv"<?= $in['zam_ay'] >= 2 ? ' open' : '' ?>>
-      <summary>Yıl içi zam ve teşvik puanı</summary>
+      <summary>Yıl içi zam</summary>
       <div class="fld-row mt-3">
         <label class="fld"><span>Zam ayı</span>
           <select name="zam_ay">
@@ -50,9 +44,6 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
         <label class="fld"><span>Zamlı brüt ücret</span>
           <span class="input-suffix"><input type="text" name="zam_brut" inputmode="decimal" autocomplete="off" value="<?= e($in['zam_brut']) ?>" placeholder="Örn. 50.000,00"<?= $inv('zam_brut') ?>><b>TL</b></span></label>
       </div>
-      <label class="fld"><span>Teşvik puanı</span>
-        <span class="input-suffix"><input type="text" name="puan" inputmode="decimal" autocomplete="off" value="<?= e($in['puan']) ?>"<?= $inv('puan') ?>><b>puan</b></span>
-        <small>İşveren SGK payından (%<?= e($pct($p['sgkIsveren'])) ?>) düşülür. 2026'da imalat sektöründe 5, imalat dışı sektörlerde 2 puan (SGK 2026/1 Genelgesi). Teşviksiz seçildiğinde dikkate alınmaz.</small></label>
     </details>
     <details class="adv"<?= $zk ? ' open' : '' ?> data-zk-blok>
       <summary>Maaş zammı: zamsız ve zamlı net karşılaştırması</summary>
@@ -103,7 +94,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
           </tbody>
         </table>
       </div>
-      <p class="result-note">Net fark aydan aya değişir: gelir vergisi yıl başından biriken matraha uygulandığından üst dilime geçilen aylarda zamlı netin artışı küçülür. Aylık fark aşağıdaki karşılaştırma tablosundadır. Teşvik puanı yalnız işveren maliyetini etkiler.</p>
+      <p class="result-note">Net fark aydan aya değişir: gelir vergisi yıl başından biriken matraha uygulandığından üst dilime geçilen aylarda zamlı netin artışı küçülür. Aylık fark aşağıdaki karşılaştırma tablosundadır. Hazine teşviki yalnız işveren maliyetini etkiler.</p>
     </div>
     <table class="tbl" id="maas-ozet">
       <caption class="sr-only">Ocak ayı bordro özeti</caption>
@@ -114,12 +105,13 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
         <tr><td>Gelir vergisi (istisna sonrası)</td><td class="r" data-o="gv"><?= $v($r1, 'gv') ?></td></tr>
         <tr><td>Damga vergisi (istisna sonrası)</td><td class="r" data-o="damga"><?= $v($r1, 'damga') ?></td></tr>
         <tr class="total"><td>Net ücret</td><td class="r" data-o="net2"><?= $v($r1, 'net') ?></td></tr>
-        <tr><td>İşveren maliyeti (aylık)</td><td class="r" data-o="maliyet"><?= $v($r1, 'maliyet') ?></td></tr>
+        <tr><td>İşveren maliyeti (aylık) — <span data-tesvik-ad><?= e(App\Tools\Maas\Tesvik::etiket($in['isyeri'], $p)) ?></span></td><td class="r" data-o="maliyet"><?= $v($r1, 'maliyet') ?></td></tr>
         <tr><td>Yıllık toplam net</td><td class="r" data-t="net"><?= $v($t, 'net') ?></td></tr>
         <tr><td>Yıllık ortalama net</td><td class="r" data-t="ort"><?= $t ? tl($t['net'] / 12) . ' TL' : '—' ?></td></tr>
         <tr><td>Yıllık işveren maliyeti</td><td class="r" data-t="maliyet"><?= $v($t, 'maliyet') ?></td></tr>
       </tbody>
     </table>
+    <p class="tesvik-uygulanan" data-tesvik-not><?= e(App\Tools\Maas\Tesvik::uygulanan($in['isyeri'], $p)) ?></p>
     <div class="alert alert-warning mt-4" data-taban <?= $sonuc && App\Tools\Maas\Bordro::tabanAlti($sonuc['rows'], $p) ? '' : 'hidden' ?>><?= e(App\Tools\Maas\Bordro::tabanUyari($p)) ?></div>
     <div class="result-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#maas-bordro">Tabloyu kopyala</button>
@@ -128,7 +120,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
     </div>
     <p class="result-note"><?= e($p['yil']) ?> parametreleri: brüt asgari ücret <?= tl($p['asgari']) ?>&nbsp;TL, SGK tavanı <?= tl($p['tavan']) ?>&nbsp;TL,
       SGK işçi %<?= e($pct($p['sgkIsci'])) ?>, işsizlik işçi %<?= e($pct($p['issizlikIsci'])) ?>, işveren SGK %<?= e($pct($p['sgkIsveren'])) ?>
-      (teşvikle <?= e($pct($p['tesvikPuani'])) ?> puan indirim), işveren işsizlik %<?= e($pct($p['issizlikIsveren'])) ?>, damga binde <?= e($pct($p['damgaBinde'])) ?>.
+      (Hazine teşviki: imalat <?= e($pct($p['puanImalat'])) ?>, imalat dışı <?= e($pct($p['puanDiger'])) ?> puan), işveren işsizlik %<?= e($pct($p['issizlikIsveren'])) ?>, damga binde <?= e($pct($p['damgaBinde'])) ?>.
       Gelir vergisi kümülatif matraha göre aydan aya artabilir; tam bir yıl aynı işverende çalışıldığı varsayılır.</p>
   </section>
 </div>
@@ -149,7 +141,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
 <?= $this->insert('tool:maas/tablo', ['id' => 'maas-bordro', 'cols' => $cols, 'rows' => $sonuc['rows'] ?? [], 'toplam' => $t, 'baslik' => '12 aylık bordro tablosu']) ?>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>
-<script type="application/json" id="calc-params"><?= json_encode(App\Core\Tax::clientParams(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/json" id="calc-params"><?= json_encode(App\Core\Tax::clientParams(['sgk_tesvik_imalat', 'sgk_tesvik_diger']), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script type="application/json" id="maas-cols"><?= json_encode(array_map(null, array_keys($cols), array_values($cols)), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?></script>
 <script src="<?= e(asset('js/calc-kit.js')) ?>" defer></script>
 <?= $this->insert('tool:maas/bordro-js') ?>

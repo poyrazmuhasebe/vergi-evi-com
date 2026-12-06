@@ -316,10 +316,86 @@ final class RateWidgets
         return array_key_exists($key, Tax::DEFAULTS) || Tax::metaDefault($key) !== null;
     }
 
-    /** Testler: grup önbelleğini sıfırla. */
+    /** Testler: grup ve veri tarihi önbelleklerini sıfırla. */
     public static function flush(): void
     {
         self::$gruplar = null;
+        self::$veriTarihleri = null;
+    }
+
+    /** @var array<string, string>|null parametre anahtarı => verinin en yeni yazım zamanı (istek başına iki sorgu) */
+    private static ?array $veriTarihleri = null;
+
+    /**
+     * İçeriğin yer tutucularla ({{kira:oran}}, {{tablo:yiufe}} …) çektiği verinin en yeni yazım tarihi; yer tutucu yoksa null
+     * (dış denetim S2b). Otomatik güncelleme (OG) ve yönetim paneli parametreyi değiştirince settings.updated_at ya da yayındaki
+     * param_values.updated_at ilerler; sayfa metni (pages.updated_at) değişmez. Oran sayfasının görünür "Son güncelleme" tarihi,
+     * JSON-LD dateModified ve sitemap lastmod bu tarihle metin tarihinin en yenisidir (PageController::modified).
+     * Yalnız sayfanın gerçekten okuduğu anahtarlar sayılır (dataKeys; sahte tazelik yok). Panel ayarı yalnız değer değişince yazılır.
+     */
+    public static function dataDate(string $content): ?string
+    {
+        $keys = self::dataKeys($content);
+        if (!$keys) {
+            return null;
+        }
+        if (self::$veriTarihleri === null) {
+            self::$veriTarihleri = [];
+            try {
+                $db = Database::instance();
+                foreach ($db->fetchAll('SELECT skey, updated_at FROM settings WHERE updated_at IS NOT NULL') as $r) {
+                    self::$veriTarihleri[(string) $r['skey']] = (string) $r['updated_at'];
+                }
+                foreach ($db->fetchAll("SELECT skey, MAX(updated_at) AS u FROM param_values WHERE status = 'yayinda' AND updated_at IS NOT NULL GROUP BY skey") as $r) {
+                    $k = (string) $r['skey'];
+                    if (!isset(self::$veriTarihleri[$k]) || (string) $r['u'] > self::$veriTarihleri[$k]) {
+                        self::$veriTarihleri[$k] = (string) $r['u'];
+                    }
+                }
+            } catch (\Throwable) {
+                // veritabanı yok / tablo henüz yok: veri tarihi bilinmiyor
+            }
+        }
+        $d = [];
+        foreach ($keys as $k) {
+            $v = self::$veriTarihleri[$k] ?? '';
+            if ($v !== '' && strtotime($v) !== false) {
+                $d[] = $v;
+            }
+        }
+        return $d ? max($d) : null;
+    }
+
+    /**
+     * İçerikteki yer tutucuların okuduğu parametre anahtarları (sıralı). Elle eşleme tablosu yok: yer tutucular Tax::izle altında
+     * çözülür ve okunan anahtarlar kaydedilir (dinamik anahtarlar dahil). Sonuç yer tutucu kümesine göre önbelleklenir (1 gün;
+     * OG önbelleği temizleyince yeniden üretilir) — sitemap her sayfayı yeniden çözmez. {{tablo:doviz-kurlari}} parametre okumaz
+     * ve TCMB'ye ağ isteği yapar; izden çıkarılır.
+     * @return string[]
+     */
+    public static function dataKeys(string $content): array
+    {
+        if (!str_contains($content, '{{') || !preg_match_all('/\{\{\s*([a-z_]+):([a-z0-9_-]+)\s*\}\}/', $content, $m)) {
+            return [];
+        }
+        $yer = [];
+        foreach ($m[1] as $i => $ns) {
+            $y = $ns . ':' . $m[2][$i];
+            if ($y !== 'tablo:doviz-kurlari') {
+                $yer[$y] = true;
+            }
+        }
+        if (!$yer) {
+            return [];
+        }
+        $yer = array_keys($yer);
+        sort($yer);
+        $keys = Cache::remember('rw_veri_anahtarlari_' . md5(implode(',', $yer)), 86400, static function () use ($yer): array {
+            $anahtarlar = [];
+            Tax::izle(static fn () => self::apply(implode("\n", array_map(static fn (string $y): string => '{{' . $y . '}}', $yer))), $anahtarlar);
+            return $anahtarlar ?? [];
+        });
+        return is_array($keys) ? array_values(array_filter($keys, 'is_string')) : [];
     }
 
     /**
@@ -372,7 +448,7 @@ final class RateWidgets
         $h .= '</tbody></table>';
         $p = \App\Tools\Kredikarti\Calculator::parametreler(static fn (string $k, string $d): string => Tax::get($k, $d));
         $ileri = array_values(array_filter($p['oran'], static fn ($r) => $r[0] > $bugun));
-        $not = 'Tablo sitedeki oran parametresinden üretilir; TCMB yeni oranları ilan ettiğinde güncellenir.';
+        $not = 'Tablo, kredi kartı hesaplama aracının kullandığı güncel oranlardan üretilir; TCMB yeni oranları ilan ettiğinde güncellenir.';
         if ($ileri) {
             $not .= ' İlan edilmiş sonraki oranlar ' . $tr($ileri[0][0]) . ' tarihinden itibaren uygulanacaktır.';
         }
@@ -381,17 +457,18 @@ final class RateWidgets
 
     /**
      * {{tablo:doviz-kurlari}}: bugün ilan edilmiş (yoksa son iş günü) TCMB gösterge niteliğindeki kurlar — döviz alış/satış, efektif alış/satış.
-     * Veri App\Tools\Dovizcevirici\TcmbKur::gun() ile: önbellekte varsa TCMB'ye istek gitmez (bulunan gün kalıcı, ilan edilmemiş bugün
-     * 30 dk / ilan aralığında 5 dk; ağ hatası 60 sn negatif önbellek; site geneli dakikada 120 dış istek sınırı). TCMB'ye ulaşılamazsa
-     * önbellekteki son başarılı tablo "TCMB'ye ulaşılamadı" notuyla, o da yoksa yalnız not basılır; her iki durumda sayfanın HTTP
-     * önbelleği KISA_ONBELLEK'e iner. Kur asla tahmin edilmez. Geçmiş tarih için döviz çevirici aracına bağlantı içerik metnindedir.
+     * Veri App\Tools\Dovizcevirici\TcmbKur::sayfa() ile: sayfa TCMB'ye çıkmaz, saatlik bakım cron'unun tazelediği kalıcı yedekten
+     * (son başarılı tablo + son kontrol anı; Cache::clear onu silmez) okur. Son kontrol TcmbKur::YEDEK_TAZE'den eskiyse tablo tarihli
+     * "güncel kur alınamadı" uyarısıyla basılır; yedek hiç yoksa en çok SAYFA_SURE sn TCMB denenir, olmazsa yalnız not basılır. Bayat
+     * tablo ve notta sayfanın HTTP önbelleği KISA_ONBELLEK'e iner. Kur asla tahmin edilmez. Geçmiş tarih için döviz çevirici aracına
+     * bağlantı içerik metnindedir.
      */
     private static function dovizKurlari(): string
     {
         $K = \App\Tools\Dovizcevirici\TcmbKur::class;
         try {
-            // Sayfa çizimi TCMB'yi beklemez: kurlar bakım cron'unda önceden çekilir (TcmbKur::onceden); önbellek yoksa ≤ SAYFA_SURE sn
-            $r = $K::gun($K::bugun(), 'ilan', $K::SAYFA_SURE);
+            // Sayfa çizimi TCMB'yi beklemez: kurlar bakım cron'unda çekilip kalıcı yedeğe yazılır (TcmbKur::onceden); yedek yoksa ≤ SAYFA_SURE sn
+            $r = $K::sayfa();
         } catch (\Throwable $e) {
             Logger::error('Döviz kurları tablosu üretilemedi', ['hata' => $e->getMessage()]);
             $r = ['durum' => 'hata', 'kurlar' => [], 'notlar' => [], 'mesaj' => $K::MESAJ_HATA];

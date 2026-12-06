@@ -15,7 +15,7 @@ return [
     'asgari-ucret' => ['2027 Asgari Ücret: Brüt, Net ve İşveren Maliyeti', <<<'HTML'
 <p>2027 asgari ücret brüt, net ve işveren maliyeti tutarları; 2026'da brüt 33.030,00 TL, net 28.075,50 TL. 2027 tutarı Aralık'ta açıklanınca tablo güncellenir.</p>
 <h2>Güncel asgari ücret tablosu</h2>
-<p>Aşağıdaki tablo sitedeki bordro parametrelerinden üretilir. 2026 değerleri yürürlüktedir; 2027 sütunu, yeni asgari ücret Resmî Gazete'de yayımlanıp sisteme işlenene kadar "Bekleniyor" olarak görünür. Tablo bekâr, tam ay çalışan ve herhangi bir teşvikten yararlanmayan bir işçi için hazırlanmıştır.</p>
+<p>Aşağıdaki tablo, bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2026 değerleri yürürlüktedir; 2027 sütunu, yeni asgari ücret Resmî Gazete'de yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür. Tablo bekâr, tam ay çalışan ve herhangi bir teşvikten yararlanmayan bir işçi için hazırlanmıştır.</p>
 {{tablo:asgari-ucret}}
 <p>2026 yılında brüt asgari ücret aylık 33.030,00 TL, net asgari ücret 28.075,50 TL'dir. Bu tutarlar 1 Ocak 2026 ile 31 Aralık 2026 arasında geçerlidir. Brüt ile net arasındaki fark yalnızca SGK işçi payı ve işsizlik sigortası işçi payından oluşur; asgari ücrete isabet eden gelir vergisi ve damga vergisi istisna kapsamında olduğu için kesilmez.</p>
 <h2>2027 asgari ücreti ne zaman belli olur?</h2>
@@ -79,7 +79,7 @@ HTML, 10],
     'gelir-vergisi-dilimleri' => ['2027 Gelir Vergisi Dilimleri: Ücret ve Ücret Dışı Gelirler', <<<'HTML'
 <p>2027 gelir vergisi dilimleri ve oranları; 2026 tarifesi %15'ten %40'a beş dilimlidir. Ücret ve ücret dışı gelirlerde 3. dilim farkı ve kümülatif matrah.</p>
 <h2>Gelir vergisi tarifesi</h2>
-<p>Gelir Vergisi Kanunu'nun 103. maddesindeki tarife, ücret gelirleri ve ücret dışı gelirler için iki ayrı tablo halinde gösterilir. Tablolar sitedeki vergi parametrelerinden üretilir. 2027 tarifesi yayımlanana kadar 2027 sütunu "Bekleniyor" görünür.</p>
+<p>Gelir Vergisi Kanunu'nun 103. maddesindeki tarife, ücret gelirleri ve ücret dışı gelirler için iki ayrı tablo halinde gösterilir. Tablolar, gelir vergisi hesaplama araçlarının kullandığı güncel tarifeden üretilir. 2027 tarifesi yayımlanana kadar 2027 sütunu "Bekleniyor" görünür.</p>
 <h3>Ücret gelirleri</h3>
 {{tablo:gv-ucret}}
 <h3>Ücret dışı gelirler</h3>
@@ -146,7 +146,7 @@ HTML, 20],
     'sgk-taban-tavan' => ['2027 SGK Taban ve Tavan: Prime Esas Kazanç Sınırları', <<<'HTML'
 <p>2027 SGK taban ve tavan tutarları ile prim oranları; 2026'da prime esas kazanç tabanı 33.030 TL, tavanı 297.270 TL. Yeni değerler asgari ücretle belirlenir.</p>
 <h2>Prime esas kazanç sınırları</h2>
-<p>Tablo sitedeki SGK parametrelerinden üretilir. 2027 sınırları, 2027 asgari ücreti yayımlanıp sisteme işlenene kadar "Bekleniyor" olarak görünür.</p>
+<p>Tablo, SGK ve bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2027 sınırları, 2027 asgari ücreti yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür.</p>
 {{tablo:sgk-sinirlar}}
 <p>2026 yılında 4/a kapsamındaki sigortalılar için prime esas kazanç alt sınırı (taban) aylık 33.030 TL, üst sınırı (tavan) 297.270 TL'dir. Taban brüt asgari ücrete eşittir; tavan ise tabanın 9 katıdır.</p>
 <h2>Taban ve tavan ne anlama gelir?</h2>
@@ -214,7 +214,7 @@ HTML, 30],
     'kidem-tazminati-tavani' => ['2027 Kıdem Tazminatı Tavanı', <<<'HTML'
 <p>2027 kıdem tazminatı tavanı ve dayanağı; 2026'da tavan Ocak'ta 64.948,77 TL, Temmuz'da 73.729,87 TL oldu. 2027 Ocak tavanı memur katsayısıyla belli olur.</p>
 <h2>Kıdem tazminatı tavanı tablosu</h2>
-<p>Tablo sitedeki parametrelerden üretilir. 2027 Ocak dönemi tavanı açıklanıp sisteme işlenene kadar ilgili sütun "Bekleniyor" görünür.</p>
+<p>Tablo, kıdem tazminatı hesaplama aracının kullandığı güncel değerlerden üretilir. 2027 Ocak dönemi tavanı açıklanıp siteye eklenene kadar ilgili sütun "Bekleniyor" görünür.</p>
 {{tablo:kidem-tavani}}
 <p>2026 yılının ilk yarısında (1 Ocak – 30 Haziran) kıdem tazminatı tavanı 64.948,77 TL, ikinci yarısında (1 Temmuz – 31 Aralık) 73.729,87 TL'dir.</p>
 <h2>Tavan neden vardır, nasıl belirlenir?</h2>
@@ -336,7 +336,7 @@ HTML, 50],
     'gecikme-zammi-ve-tecil-faizi-orani' => ['Gecikme Zammı ve Tecil Faizi Oranı', <<<'HTML'
 <p>Bugün yürürlükteki gecikme zammı oranı aylık %{{deger:gecikme_zammi_aylik}}, vergi dairesi alacaklarında tecil faizi oranı yıllık %{{deger:vergi_tecil_faizi}}. Gecikme zammı, gecikme faizi ve tecil faizi arasındaki farklar ve ay kesri hesabı.</p>
 <h2>Güncel gecikme zammı</h2>
-<p>Tablo sitedeki parametrelerden üretilir. Oran bir Cumhurbaşkanı Kararı ile değiştiğinde parametre güncellenir ve tablo kendiliğinden yeni oranı gösterir.</p>
+<p>Tablo, hesaplama araçlarının kullandığı güncel oranlardan üretilir. Oran bir Cumhurbaşkanı Kararı ile değiştiğinde tablo yeni oranla güncellenir.</p>
 {{tablo:gecikme-zammi}}
 <p>Gecikme zammı oranı 27 Kasım 2026'dan itibaren aylık %3,2 olarak belirlenmiştir (Cumhurbaşkanı Kararı 12028, Resmî Gazete 27.11.2026, sayı 33443; kararda ayrı bir yürürlük tarihi olmadığından yayım günü esas alınır). 13 Kasım 2025–26 Kasım 2026 arasında aylık %3,7 uygulanmıştır (Cumhurbaşkanı Kararı 10556). Bugün yürürlükteki oran: aylık %{{deger:gecikme_zammi_aylik}} ({{gecikme:baslangic}} tarihinden beri).</p>
 <p>Vergi dairesi alacaklarında tecil faizi oranı, Tahsilat Genel Tebliği (Seri: C Sıra No: 10, Resmî Gazete 27.11.2026) ile 27 Kasım 2026'dan itibaren yıllık %29'dur; önceki oran yıllık %39'du (Seri: C Sıra No: 9, 13.11.2025'ten itibaren). 27.11.2026'dan önce başvurulup sonra tecil edilen borçlarda başvuru tarihinden 26.11.2026'ya kadar %39, sonrasında %29 uygulanır; tecil kararı 27.11.2026'dan önce verilmiş ve ödenmekte olan borçlarda ise 27.11.2026'ya kadar vadesi gelen taksitlere %39, sonra vadesi gelen taksitlere %29 uygulanır (Seri: A Sıra No: 1, A/11-a). SGK alacaklarında da 5510 sayılı Kanun md. 88 gereği 6183 sayılı Kanun uygulandığından (tecil bu maddedeki istisnalar arasında değildir) Kurum aynı oranı uygular: SGK tecil faizi de 27.11.2026'dan itibaren yıllık %29'dur. Bugün yürürlükteki tecil faizi: vergi dairesi alacaklarında yıllık %{{deger:vergi_tecil_faizi}}, SGK alacaklarında yıllık %{{deger:sgk_tecil_faizi}}.</p>
@@ -405,7 +405,7 @@ HTML, 60],
     'kira-artis-orani' => ['Kira Artış Oranı: Aylık TÜFE 12 Aylık Ortalama Tablosu', <<<'HTML'
 <p>{{kira:uygulama-ay}} ayında yenilenen kira sözleşmelerinde uygulanacak en yüksek artış oranı: <strong>%{{kira:oran}}</strong> ({{kira:veri-ay}} TÜFE 12 aylık ortalama değişimi, TÜİK açıklama tarihi {{kira:ilan}}). Aşağıdaki tablo her ayın oranını, dayandığı veri ayını ve açıklanma tarihini gösterir.</p>
 <h2>Aylık kira artış oranları</h2>
-<p>Tablo sitedeki parametreden üretilir ve TÜİK yeni ayın verisini açıkladığında güncellenir. Henüz açıklanmamış ay "Açıklanacak" olarak, beklenen tarihle birlikte görünür; bu satır için tahmin yapılmaz.</p>
+<p>Tablo, kira artış hesaplama aracının kullandığı verilerden üretilir ve TÜİK yeni ayın verisini açıkladığında güncellenir. Henüz açıklanmamış ay "Açıklanacak" olarak, beklenen tarihle birlikte görünür; bu satır için tahmin yapılmaz.</p>
 {{tablo:kira-artis}}
 <h2>Kira artış oranı nedir?</h2>
 <p>Konut ve çatılı işyeri kiralarında yenilenen kira yılında kiraya yapılacak artış, 6098 sayılı Türk Borçlar Kanunu'nun 344. maddesine göre bir önceki kira yılında tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranını geçemez. Taraflar sözleşmede daha yüksek bir oran yazmış olsa bile sınırı aşan kısım geçersizdir. Sözleşmede artış oranı yazmıyorsa da bu sınır, kiraya verenin isteyebileceği en yüksek artışı belirler.</p>
@@ -448,14 +448,14 @@ HTML, 60],
 <li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi aylık bültenleri (12 aylık ortalamalara göre değişim)</li>
 <li>7409 ve 7456 sayılı Kanunlar (konut kiralarında geçici %25 sınırı, 11.06.2022–01.07.2024)</li>
 </ul>
-<p>Son kontrol: 23.11.2026</p>
+<p>Tablodaki son veri ayı: {{kira:veri-ay}} (TÜİK açıklama tarihi {{kira:ilan}}).</p>
 HTML, 55],
 
     // Yİ-ÜFE aylık endeks tablosu: {{tablo:yiufe}} → App\Core\Yiufe::widget (yiufe_tablosu parametresi). Migration 0019.
     'yi-ufe-endeksi' => ['Yİ-ÜFE Endeksi (2003=100) Aylık Tablo', <<<'HTML'
 <p>Yurt içi üretici fiyat endeksi (Yİ-ÜFE, 2003=100) tablodaki son veriye göre {{yiufe:son-ay}} itibarıyla {{yiufe:son-deger}} düzeyindedir. Aşağıdaki tablo Ocak 2006'dan bu yana her ayın endeks düzeyini gösterir; değer artış kazancı endekslemesi, yeniden değerleme ve enflasyon düzeltmesi hesaplarında doğrudan kullanılabilir.</p>
 <h2>Aylık Yİ-ÜFE endeks tablosu</h2>
-<p>Tablo sitedeki parametreden üretilir ve TÜİK yeni ayın verisini açıkladığında güncellenir. TÜİK bir ayın verisini izleyen ayın 3'ünde (hafta sonuysa ilk iş günü) yayımlar; {{yiufe:sonraki-ay}} verisinin açıklanması beklenen tarih: {{yiufe:sonraki-tarih}}.</p>
+<p>Tablo, hesaplama araçlarının kullandığı Yİ-ÜFE verilerinden üretilir ve TÜİK yeni ayın verisini açıkladığında güncellenir. TÜİK bir ayın verisini izleyen ayın 3'ünde (hafta sonuysa ilk iş günü) yayımlar; {{yiufe:sonraki-ay}} verisinin açıklanması beklenen tarih: {{yiufe:sonraki-tarih}}.</p>
 {{tablo:yiufe}}
 <h2>Yİ-ÜFE endeksi ne işe yarar?</h2>
 <ul>
@@ -580,7 +580,7 @@ HTML, 62],
     'tufe-endeksi-tablosu' => ['TÜFE Endeksi (2025=100) Aylık Tablo', <<<'HTML'
 <p>Tüketici fiyat endeksi (TÜFE, 2025=100) tablodaki son veriye göre {{tufe:son-ay}} itibarıyla {{tufe:son-deger}} düzeyindedir; aylık değişim {{tufe:aylik}}, yıllık değişim {{tufe:yillik}}. Aşağıdaki tablo 2003'ten bu yana her ayın endeks düzeyini gösterir.</p>
 <h2>Aylık TÜFE endeks tablosu</h2>
-<p>Tablo sitedeki parametreden üretilir; <a href="/araclar/enflasyon-hesaplama">enflasyon hesaplama</a> aracı da aynı veriyi kullanır. TÜİK bir ayın verisini izleyen ayın 3'ünde (hafta sonuysa ilk iş günü) yayımlar; {{tufe:sonraki-ay}} verisinin açıklanması beklenen tarih: {{tufe:sonraki-tarih}}.</p>
+<p>Tablo, TÜİK'in açıkladığı TÜFE verilerinden üretilir; <a href="/araclar/enflasyon-hesaplama">enflasyon hesaplama</a> aracı da aynı veriyi kullanır. TÜİK bir ayın verisini izleyen ayın 3'ünde (hafta sonuysa ilk iş günü) yayımlar; {{tufe:sonraki-ay}} verisinin açıklanması beklenen tarih: {{tufe:sonraki-tarih}}.</p>
 {{tablo:tufe}}
 <h2>Baz yılı: 2025=100</h2>
 <p>TÜİK, Ocak 2026 verisiyle TÜFE'nin baz yılını 2003=100'den 2025=100'e taşıdı ve seriyi Ocak 2005'e kadar geriye bağladı; 2025 yılının ortalaması 100'dür. Bu yüzden tablodaki değerler eski 2003=100 bazlı değerlerle doğrudan karşılaştırılamaz: iki ay arasındaki değişim her zaman aynı serinin iki değerinden hesaplanmalıdır. 2003 ve 2004 satırları resmî seride yoktur; 2003=100 serisinden zincirleme yöntemle türetilmiştir ve tabloda işaretlidir.</p>
@@ -614,13 +614,13 @@ HTML, 62],
 <li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi aylık bültenleri (2025=100)</li>
 <li>TCMB Elektronik Veri Dağıtım Sistemi (EVDS), seri TP.TUKFIY2025.GENEL</li>
 </ul>
-<p>Tablodan hesaplanan Ekim 2026 aylık (%2,58) ve yıllık (%29,77) değişimler TÜİK bülteniyle karşılaştırılmıştır. Son kontrol: 02.12.2026</p>
+<p>Tablodan hesaplanan Ekim 2026 aylık (%2,58) ve yıllık (%29,77) değişimler TÜİK bülteniyle karşılaştırılmıştır (son kontrol: 02.12.2026); sonraki aylar resmî kaynaktan eklenir. Tablodaki son veri ayı: {{tufe:son-ay}}.</p>
 HTML, 64],
 
     'defter-tutma-hadleri' => ['Defter Tutma Hadleri: Bilanço Esasına Geçiş Sınırları', <<<'HTML'
 <p>2026 yılında bilanço esasına göre defter tutma hadleri yıllık alışlarda 2.500.000 TL, satışlarda 3.500.000 TL, hizmet işlerinde gayrisafi iş hasılatında 1.200.000 TL'dir (VUK md. 177; 588 Sıra No.lu VUK Genel Tebliği). 2027 hadleri henüz yayımlanmamıştır.</p>
 <h2>Defter tutma hadleri tablosu</h2>
-<p>Tablo, <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracının kullandığı parametreden üretilir. Yeni yılın hadleri VUK genel tebliği Resmî Gazete'de yayımlandığında tabloya eklenir.</p>
+<p>Tablo, <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracının kullandığı güncel hadlerden üretilir. Yeni yılın hadleri VUK genel tebliği Resmî Gazete'de yayımlandığında tabloya eklenir.</p>
 {{tablo:defter-hadleri}}
 <h2>Hadler nasıl uygulanır?</h2>
 <ul>
@@ -707,7 +707,7 @@ HTML, 68],
     'damga-vergisi-oranlari' => ['Damga Vergisi Oranları ve Tutarları: (1) Sayılı Tablo', <<<'HTML'
 <p>2026'da damga vergisi sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}}; KDV beyannamesinde 791,00 TL, kurumlar vergisi beyannamesinde 1.605,80 TL'dir. 488 sayılı Kanuna ekli (1) sayılı tablonun tamamı aşağıdadır.</p>
 <h2>(1) sayılı tablo: oran ve tutarlar</h2>
-<p>Binde oranlı (nispi) satırlar kâğıttaki para tutarına uygulanır; TL yazan (maktu) satırlar kâğıt başına ödenir. Sözleşme, kira, kefalet, ihale ve ücret oranları <a href="/araclar/damga-vergisi-hesaplama">damga vergisi hesaplama</a> aracının kullandığı parametrelerden gelir.</p>
+<p>Binde oranlı (nispi) satırlar kâğıttaki para tutarına uygulanır; TL yazan (maktu) satırlar kâğıt başına ödenir. Sözleşme, kira, kefalet, ihale ve ücret oranları <a href="/araclar/damga-vergisi-hesaplama">damga vergisi hesaplama</a> aracının kullandığı güncel oranlardan gelir.</p>
 {{tablo:damga-1}}
 <h2>Hesaplama örnekleri (2026)</h2>
 <table>
@@ -774,7 +774,7 @@ HTML, 70],
 <p>Tutarlar resmî kaynakta yayımlandıktan sonra güncellenir. Bilgilendirme amaçlıdır; kesin değer için ilgili mevzuat metni esas alınır. Dayanak eşlemesi son kontrol: 02.12.2026</p>
 HTML, 72],
     'ticaret-sicili-harclari' => ['Ticaret Sicili Harçları 2026: Tescil Harcı, TTSG İlanı ve Oda Ücretleri', <<<'HTML'
-<p>Şirket kuruluşunda, adres ve unvan değişikliğinde, şube açılışında ve kapanışta ticaret siciline ödenen harçlar tüm Türkiye'de aynıdır: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümünde yer alır ve 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edilmiştir. Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücreti kelime sayısına göre hesaplanır; oda hizmet ücretleri ise her odanın kendi tarifesine göre değişir. Aşağıdaki tablolar <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracının kullandığı parametrelerden üretilir.</p>
+<p>Şirket kuruluşunda, adres ve unvan değişikliğinde, şube açılışında ve kapanışta ticaret siciline ödenen harçlar tüm Türkiye'de aynıdır: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümünde yer alır ve 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edilmiştir. Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücreti kelime sayısına göre hesaplanır; oda hizmet ücretleri ise her odanın kendi tarifesine göre değişir. Aşağıdaki tablolar <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracının kullandığı güncel tutarlardan üretilir.</p>
 <h2>Tescil harçları</h2>
 <p>Anonim, limited şirket ve kooperatiflerin kuruluşu, sermaye artırımı, pay devri, birleşme, bölünme ve tür değişikliği işlemleri harçtan müstesnadır (HK md. 123/2). Kollektif ve adi komandit şirketin kuruluşu ise harca tabidir. Temsilci harcı tescil edilen her kişi için ayrı alınır; şube açılışında şube müdürü için de ödenir.</p>
 {{tablo:ts-harclar}}
@@ -943,7 +943,7 @@ HTML, 61],
 <h2>Güncel reeskont ve avans faiz oranı</h2>
 <p>Türkiye Cumhuriyet Merkez Bankası'nın reeskont işlemlerinde uyguladığı iskonto oranı yıllık <strong>%{{reeskont:oran}}</strong>, avans işlemlerinde uyguladığı faiz oranı yıllık <strong>%{{reeskont:avans}}</strong>; oranlar {{reeskont:baslangic}} tarihinden beri geçerlidir. Bir önceki dönemde ({{reeskont:onceki-baslangic}} tarihinden itibaren) reeskont oranı %{{reeskont:onceki-oran}}, avans oranı %{{reeskont:onceki-avans}} idi.</p>
 <h2>Reeskont ve avans faiz oranları tarihçesi</h2>
-<p>Tablo sitedeki oran parametresinden üretilir. TCMB yeni oran ilan ettiğinde otomatik güncelleme yeni satırı ekler ve bu sayfadaki güncel oran cümleleri de kendiliğinden değişir.</p>
+<p>Tablo, hesaplama araçlarının kullandığı güncel orandan üretilir. TCMB yeni oran ilan ettiğinde tabloya yeni satır eklenir ve bu sayfadaki güncel oran cümleleri de kendiliğinden değişir.</p>
 {{tablo:reeskont-tarihce}}
 <h2>Dayanak ve kullanıldığı yerler</h2>
 <p>Reeskont ve avans faiz oranlarını TCMB belirler ve "Reeskont ve Avans Faiz Oranları" sayfasında yürürlük tarihiyle ilan eder. Reeskont oranı vadesine en çok 3 ay kalan senetler karşılığında uygulanan iskonto oranıdır. Oranlar şu hesaplarda kullanılır:</p>
@@ -1085,7 +1085,7 @@ HTML, 67],
 <p>{{zam:son-donem}} artışı: SSK (4/a) ve Bağ-Kur (4/b) emeklilerinin aylıkları önceki altı ayın TÜFE değişimi kadar, yani <strong>%{{zam:ssk-oran}}</strong> artırıldı. Memur aylıkları ve memur emeklilerinin aylıkları, %{{zam:memur-tsz}} toplu sözleşme artışı ve %{{zam:memur-fark}} enflasyon farkıyla toplam <strong>%{{zam:memur-oran}}</strong> arttı. En düşük emekli aylığı {{zam:en-dusuk-donem}} döneminden itibaren {{zam:en-dusuk}} TL'dir.</p>
 <p>Sıradaki dönem: {{zam:sonraki-donem}}. SSK ve Bağ-Kur emeklisinin artışı, {{zam:sonraki-veri-ay}} TÜFE verisiyle (beklenen açıklama tarihi {{zam:sonraki-tarih}}) belli olacak altı aylık enflasyon kadardır. Memurlar için toplu sözleşme artışı %{{zam:sonraki-tsz}}; önceki altı ayın enflasyonu %{{zam:sonraki-esik}} toplu sözleşme oranını aşarsa aşan kısım enflasyon farkı olarak eklenir. Oran açıklanmadan tahmin yazılmaz.</p>
 <h2>Zam oranları tablosu</h2>
-<p>Tablo sitedeki parametrelerden üretilir: altı aylık TÜFE değişimi (TÜİK), memur toplu sözleşme oranları ve memur aylık katsayıları (Hazine ve Maliye Bakanlığı genelgeleri). TÜİK yeni veriyi açıkladığında otomatik güncellemeyle tablo ve bu sayfadaki cümleler kendiliğinden değişir.</p>
+<p>Tablo, hesaplama araçlarının kullandığı güncel değerlerden üretilir: altı aylık TÜFE değişimi (TÜİK), memur toplu sözleşme oranları ve memur aylık katsayıları (Hazine ve Maliye Bakanlığı genelgeleri). TÜİK yeni veriyi açıkladığında tablo ve bu sayfadaki cümleler kendiliğinden güncellenir.</p>
 {{tablo:zam-tarihce}}
 <h2>Dayanak</h2>
 <ul>

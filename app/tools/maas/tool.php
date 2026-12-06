@@ -6,6 +6,8 @@ declare(strict_types=1);
  * JS kapalıyken form GET ile gönderilir ve tablo sunucuda hesaplanır (App\Tools\Maas\Bordro);
  * JS açıkken aynı formül views/bordro-js.php ile anında çalışır. Yayındaki formül varsa (Formulden::maas) iki yolda da hesap onunla yapılır.
  * Maaş zammı kipi (zk = 1): zam oranı / tutarı / zamlı brütle zamsız ve zamlı yıl karşılaştırılır (App\Tools\Maas\Zam; formülde karsilastir = 1).
+ * Hazine teşviki: açık üç seçenek isyeri = imalat | diger (varsayılan) | yok (App\Tools\Maas\Tesvik; puanlar Yıllık Parametreler'den).
+ * Eski bağlantıların tesvik/puan parametreleri Tesvik::secim ile eşlenir.
  */
 
 use App\Core\Formul\DogrulamaHatasi;
@@ -14,6 +16,7 @@ use App\Core\Request;
 use App\Core\View;
 use App\Tools\Maas\Bordro;
 use App\Tools\Maas\Formulden;
+use App\Tools\Maas\Tesvik;
 use App\Tools\Maas\Zam;
 
 return [
@@ -24,10 +27,10 @@ return [
             return is_string($v) ? trim($v) : $d;
         };
         $p = Bordro::params();
+        $isyeri = Tesvik::secim(['isyeri' => $req->query('isyeri'), 'tesvik' => $req->query('tesvik'), 'puan' => $req->query('puan')], $p);
         $in = [
             'brut' => $q('brut'),
-            'tesvik' => $q('tesvik', '1') === '0' ? '0' : '1',
-            'puan' => $q('puan', str_replace('.', ',', (string) $p['tesvikPuani'])),
+            'isyeri' => $isyeri ?? Tesvik::VARSAYILAN,
             'zam_ay' => max(0, min(12, (int) $q('zam_ay', '0'))),
             'zam_brut' => $q('zam_brut'),
             // Maaş zammı karşılaştırması (kip)
@@ -42,13 +45,17 @@ return [
         if ($in['brut'] !== '') {
             try {
                 $brut = Num::parse($in['brut']);
-                $puan = $in['tesvik'] === '1' ? Num::parse($in['puan']) : 0.0;
-                if ($brut === null || is_nan($brut) || $puan === null || is_nan($puan)) {
-                    $hataAlan = array_keys(array_filter(['brut' => $brut === null || is_nan($brut), 'puan' => $puan === null || is_nan($puan)]));
+                if ($isyeri === null) {
+                    $hataAlan = 'isyeri';
+                    throw new InvalidArgumentException(Tesvik::HATA);
+                }
+                $puan = Tesvik::puan($isyeri, $p);
+                if ($brut === null || is_nan($brut)) {
+                    $hataAlan = 'brut';
                     throw new InvalidArgumentException('Tutarları yalnızca rakam ve ondalık için virgülle girin (ör. 45.000,00).');
                 }
                 if ($puan < 0 || $puan > $p['sgkIsveren']) {
-                    $hataAlan = 'puan';
+                    $hataAlan = 'isyeri';
                     throw new InvalidArgumentException('Teşvik puanı 0 ile işveren SGK oranı arasında olmalıdır.');
                 }
                 if ($in['zk'] === '1') {
@@ -79,7 +86,7 @@ return [
             } catch (InvalidArgumentException $e) {
                 $hata = $e->getMessage();
                 if ($e instanceof DogrulamaHatasi && $e->alan !== null) {
-                    $hataAlan = $e->alan; // formül doğrulamasının alanı (mesaj metninden bağımsız)
+                    $hataAlan = $e->alan === 'puan' ? 'isyeri' : $e->alan; // formül doğrulamasının alanı (mesaj metninden bağımsız; puan = teşvik seçimi)
                 }
                 // Bordro tutar hatası: aylık brüt geçerliyse sorun zamlı brüttedir (görünüm betiğiyle aynı kural).
                 if ($hataAlan === null && $in['zk'] === '1' && !str_starts_with($hata, 'Brüt ücret')) {

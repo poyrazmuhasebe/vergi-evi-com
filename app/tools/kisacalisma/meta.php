@@ -57,7 +57,7 @@ return [
 
 <p>İş sözleşmesi sona ererse alınabilecek ödenek için <a href="/araclar/issizlik-maasi-hesaplama">işsizlik maaşı hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
-<p>4447 sayılı İşsizlik Sigortası Kanunu ek md. 2 (hak kazanma cümleleri 7495 sayılı Kanun md. 1 ile değişik, 25.1.2024); Kısa Çalışma ve Kısa Çalışma Ödeneği Yönetmeliği; 488 sayılı Damga Vergisi Kanunu. Kaynak: mevzuat.gov.tr güncel 4447 sayılı Kanun metni. %60 oranı, %150 üst sınır oranı, 450 ve 120 gün şartları ile 3 ve 6 aylık süreler yönetim panelindeki parametrelerden okunur. Asgari ücret ve damga oranı sitenin ortak 2026 parametreleridir. Son kontrol tarihi: 23.11.2026.</p>
+<p>4447 sayılı İşsizlik Sigortası Kanunu ek md. 2 (hak kazanma cümleleri 7495 sayılı Kanun md. 1 ile değişik, 25.1.2024); Kısa Çalışma ve Kısa Çalışma Ödeneği Yönetmeliği; 488 sayılı Damga Vergisi Kanunu. Kaynak: mevzuat.gov.tr güncel 4447 sayılı Kanun metni. %60 oranı, %150 üst sınır oranı, 450 ve 120 gün şartları ile 3 ve 6 aylık süreler mevzuat değiştiğinde güncellenir. Asgari ücret ve damga oranı diğer bordro araçlarıyla aynı 2026 değerleridir. Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => '2026 yılında en yüksek kısa çalışma ödeneği ne kadar?', 'a' => 'Aylık ödenek brüt asgari ücretin %150\'sini geçemez. 2026\'da üst sınır 49.545,00 TL brüt, binde 7,59 damga vergisi düşüldükten sonra 49.168,95 TL nettir.'],

@@ -50,6 +50,8 @@ if (App\Core\Config::isTest() && !defined('MUHASEBE_TEST_DB_HAZIR')) {
         exit(2);
     }
     App\Core\Cache::clear();
+    // Kalıcı TCMB son kur yedeği (Cache::clear kapsamı dışında; test kipinde storage/cache/test[-kanal]/kur) her koşuda sıfırlanır
+    @unlink(App\Tools\Dovizcevirici\TcmbKur::yedekDosyasi());
     // Test hız sınırı sayaçları (App\Core\RateLimit, test kipinde storage/cache/test/rl_*.json) her koşuda sıfırlanır
     foreach (glob(STORAGE_PATH . App\Core\Config::testCacheDir() . '/rl_*.json') ?: [] as $__f) {
         @unlink($__f);

@@ -21,7 +21,7 @@ $satir = static function (array $g) use ($sayi): string {
 <?= $this->insert('admin/ziyaretciler/_suzgec', ['suzgec' => $suzgec, 'gizli' => []]) ?>
 <?php if ($hata): ?><div class="alert alert-warning" role="alert"><?= e($hata) ?></div><?php endif; ?>
 <?php if ($veri): ?>
-<div data-zy-canli data-url="<?= e(admin_path('ziyaretciler/canli.json') . $suzgec['qs']) ?>">
+<div data-zy-canli data-url="<?= e(admin_path('ziyaretciler/canli-veri') . $suzgec['qs']) ?>">
 <section class="ak-kartlar" aria-label="Son <?= (int) Rapor::CANLI_DAKIKA ?> dakika">
   <div class="card ak-kart"><span class="muted">Şu an sitede (son <?= (int) Rapor::CANLI_DAKIKA ?> dk)</span><strong data-zy="seciliSayi"><?= $sayi($veri['seciliSayi']) ?></strong><small class="muted">tekil ziyaretçi (<?= e(mb_strtolower($suzgec['etiket'])) ?>) · şüpheli <span data-zy="supheliSayi"><?= $sayi($veri['supheliSayi']) ?></span>, iç <span data-zy="icSayi"><?= $sayi($veri['icSayi']) ?></span><?= !$suzgec['supheli'] && !$suzgec['ic'] ? ' (ayrı)' : '' ?></small></div>
   <div class="card ak-kart"><span class="muted">Sayfa görüntüleme</span><strong data-zy="goruntuleme"><?= $sayi($veri['goruntuleme']) ?></strong><small class="muted">son <?= (int) Rapor::CANLI_DAKIKA ?> dakika, seçili süzgeç (bot hariç)</small></div>

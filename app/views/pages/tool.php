@@ -27,7 +27,8 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
     <?php if (!empty($tool['intro'])): ?><p class="lead"><?= e($tool['intro']) ?></p><?php elseif (!empty($tool['short_desc'])): ?><p class="lead"><?= e($tool['short_desc']) ?></p><?php endif; ?>
   </div></div>
   <div class="meta-line">
-    <?php if (!empty($tool['updated_at'])): ?><span>Son güncelleme: <time datetime="<?= e(date('Y-m-d', strtotime($tool['updated_at']))) ?>"><?= e(tr_date($tool['updated_at'])) ?></time></span><?php endif; ?>
+    <?php /* Görünür tarih = JSON-LD dateModified = sitemap lastmod (tek kaynak: Seo::contentDate; sıra/menü/durum yazımı ilerletmez). */ ?>
+    <?php if (($icerikTarihi = \App\Core\Seo::contentDate($tool)) !== null): ?><span>Son güncelleme: <time datetime="<?= e(date('Y-m-d', strtotime($icerikTarihi))) ?>"><?= e(tr_date($icerikTarihi)) ?></time></span><?php endif; ?>
     <?php $kontrol = tool_reviewer($tool); if ($kontrol !== ''): ?><span>İçerik kontrolü: <?= e($kontrol) ?></span><?php endif; ?>
     <?php if ($tool['status'] === 'beta'): ?><span class="badge badge-beta">Beta</span><?php endif; ?>
   </div>

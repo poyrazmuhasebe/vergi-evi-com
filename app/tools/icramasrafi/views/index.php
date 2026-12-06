@@ -69,7 +69,7 @@ if ($s) {
         <tbody>
           <tr><th scope="rowgroup" colspan="2">Takip açılışı</th></tr>
           <tr data-g="basvurma"<?= $mts ? ' hidden' : '' ?>><td>Başvurma harcı</td><td class="r" data-o="basvurma"><?= e($v('basvurma')) ?></td></tr>
-          <tr data-g="mts"<?= $mts ? '' : ' hidden' ?>><td>MTS harcı (alacağın %<?= e(Num::format($p['mts_yuzde'])) ?>'si)</td><td class="r" data-o="mts_harci"><?= e($v('mts_harci')) ?></td></tr>
+          <tr data-g="mts"<?= $mts ? '' : ' hidden' ?>><td>MTS harcı (alacağın %<?= e(ekli(Num::format($p['mts_yuzde']), 'si')) ?>)</td><td class="r" data-o="mts_harci"><?= e($v('mts_harci')) ?></td></tr>
           <tr><td>Peşin harç (ilamsız takipte binde <?= e(Num::format($p['pesin_binde'])) ?>)</td><td class="r" data-o="pesin"><?= e($v('pesin')) ?></td></tr>
           <tr><td>Vekâletname suret harcı</td><td class="r" data-o="vekalet_suret"><?= e($v('vekalet_suret')) ?></td></tr>
           <tr><td>Baro vekâlet pulu</td><td class="r" data-o="vekalet_pulu_toplam"><?= e($v('vekalet_pulu_toplam')) ?></td></tr>

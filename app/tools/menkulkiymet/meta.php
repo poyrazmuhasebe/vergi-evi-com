@@ -64,7 +64,7 @@ return [
 <li>4936 sayılı CK (DİBS %0, 22.12.2021'den itibaren iktisap); 11444 sayılı CK (RG 20.06.2026/33286; DİBS ve kamu kira sertifikalarında %0 oranın 31.12.2026'ya uzatılması)</li>
 <li>GİB, GVK Geçici 67. Madde Uygulaması Gerçek Kişilere Yönelik Vergi Rehberi (Şubat 2026, Yayın No 598)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar Yıllık Parametreler'den gelir; aracı kurumun uyguladığı oran esastır. 11107 ve 11444 sayılı kararların Resmî Gazete metinleri yeniden doğrulanacaktır. Son kontrol: 02.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar yürürlükteki stopaj oranlarıdır; aracı kurumun uyguladığı oran esastır. 11107 ve 11444 sayılı kararların Resmî Gazete metinleri yeniden doğrulanacaktır. Son kontrol: 02.12.2026.</p>
 
 <h2>İlgili araçlar</h2>
 <ul>

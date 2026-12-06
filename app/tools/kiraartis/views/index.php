@@ -145,7 +145,7 @@ $acik = $in['oran'] !== '' || $in['baslangic'] !== '';
       </tbody>
     </table>
   </div>
-  <p class="meta-line">Seçili yenileme ayı vurgulanır. "Yeni kira" sütunu girdiğiniz kiraya o ayın azami oranı uygulandığında ulaşılan tutardır. Oranlar yönetim panelinden her ay güncellenir; TÜİK bülteniyle karşılaştırarak kullanın.</p>
+  <p class="meta-line">Seçili yenileme ayı vurgulanır. "Yeni kira" sütunu girdiğiniz kiraya o ayın azami oranı uygulandığında ulaşılan tutardır. Oranlar her ay TÜİK enflasyon bülteni yayımlandıktan sonra güncellenir; sözleşmede kullanmadan önce TÜİK bülteniyle karşılaştırın.</p>
 </section>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>

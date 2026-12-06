@@ -20,20 +20,19 @@ return [
         $r->get('/kur', static fn (Request $q) => TcmbKur::jsonYanit($q));
     },
     'render' => static function (Request $req, array $tool, array $data): void {
-        $bugun = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
-        // Dönem sonu işlemleri izleyen yılın ilk aylarında yapılır: Ocak–Mart'ta önceki yıl sonu önerilir.
-        $yil = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 3 ? 1 : 0);
+        // min(dönem yılının 31 Aralık'ı, bugün): Ocak–Mart'ta önceki yıl sonu, sonra bugün (gelecek tarih önerilmez; dış denetim F2a)
+        $varsayilan = Calculator::varsayilanTarih();
         $q = [];
         foreach (['degerleme', 'kayit_turu', 'tur', 'doviz', 'tutar', 'kayit', 'kur'] as $k) {
             $q[$k] = $req->query($k);
         }
         $tcmb = ['not' => null, 'hata' => null];
         if ($req->query('tcmb') === '1') {
-            $d = Calculator::tcmbDoldur($q, $yil . '-12-31');
+            $d = Calculator::tcmbDoldur($q, $varsayilan);
             $q = $d['q'];
             $tcmb = ['not' => $d['not'], 'hata' => $d['hata']];
         }
-        $r = Calculator::sorgu($q, $yil . '-12-31');
+        $r = Calculator::sorgu($q, $varsayilan);
         if ($q['tutar'] !== null) {
             $data['seo']->robots = 'noindex,follow';
         }

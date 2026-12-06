@@ -12,7 +12,8 @@ use App\Controllers\Admin\ZiyaretcilerController;
 return static function (\App\Core\Router $r): void {
     $r->get('/ziyaretciler', [ZiyaretcilerController::class, 'ozet']);
     $r->get('/ziyaretciler/canli', [ZiyaretcilerController::class, 'canli']);
-    $r->get('/ziyaretciler/canli.json', [ZiyaretcilerController::class, 'canliJson']);
+    // Uzantısız (dış denetim A2-ek): canlı sunucuda nginx `\.json$` istekleri PHP'ye ulaşmadan 403 ile keser; eski canli.json kaldırıldı
+    $r->get('/ziyaretciler/canli-veri', [ZiyaretcilerController::class, 'canliJson']);
     $r->get('/ziyaretciler/gecmis', [ZiyaretcilerController::class, 'gecmis']);
     $r->get('/ziyaretciler/guvenlik', [ZiyaretcilerController::class, 'guvenlik']);
     $r->get('/ziyaretciler/ziyaretci/{z}', [ZiyaretcilerController::class, 'ziyaretci']);

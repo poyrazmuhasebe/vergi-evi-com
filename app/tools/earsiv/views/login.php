@@ -24,7 +24,7 @@ $this->start('tool');
       <?php endif; ?>
       <button class="btn btn-primary btn-block mt-3" type="submit"><?= icon('lock') ?> Giriş yap</button>
     </form>
-    <p class="result-note"><?= icon('shield') ?> GİB şifreniz sunucumuzda kaydedilmez. Yalnızca giriş isteğini GİB'e iletmek için kullanılır; oturum anahtarı şifrelenmiş olarak tutulur ve çıkışta ya da <?= (int) setting('earsiv_idle_minutes', '20') ?> dakika işlem yapılmadığında silinir.</p>
+    <p class="result-note"><?= icon('shield') ?> GİB şifreniz sunucumuzda kaydedilmez. Yalnızca giriş isteğini GİB'e iletmek için kullanılır; oturum anahtarı şifrelenmiş olarak tutulur ve çıkışta ya da <?= App\Core\LegalText::earsivDakika() ?> dakika işlem yapılmadığında silinir.</p>
   </div>
   <div class="tool-result">
     <?= App\Core\Theme::img('earsiv-hero', ['loading' => 'eager']) ?>

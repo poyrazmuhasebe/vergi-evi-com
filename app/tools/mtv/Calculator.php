@@ -177,7 +177,7 @@ final class Calculator
                 $i = self::grup($gr, $g, $e ? 'kw' : 'cc');
                 $sinirlar = $p['sinir'][(string) $tYil][$i] ?? null;
                 if (!is_array($sinirlar) || count($sinirlar) !== count($gr[$i]['satirlar']) - 1) {
-                    throw new InvalidArgumentException($tYil . ' yılı için taşıt değeri dilim sınırları parametrelerde tanımlı değil.');
+                    throw new InvalidArgumentException($tYil . ' yılı için taşıt değeri dilim sınırları henüz tanımlı değil; lütfen daha sonra tekrar deneyin.');
                 }
                 $deger = $olcu('deger', 'Taşıt değerini girin (KDV hariç ilk iktisap bedeli); 2018 ve sonrası tescilli otomobillerde zorunludur.');
                 $d = 0;
@@ -234,7 +234,7 @@ final class Calculator
         }
         if ($kasko) {
             $satir = $satir - 1;
-            $notlar[] = 'Tarife tutarı kasko değerinin %' . Num::format(self::kaskoPayi() * 100) . '\'ini aştığı için bir önceki satırın (' . $satir . '. satır) tutarı uygulandı (197 s.K. geçici md. 8).';
+            $notlar[] = 'Tarife tutarı kasko değerinin %' . ekli(Num::format(self::kaskoPayi() * 100), 'sini') . ' aştığı için bir önceki satırın (' . $satir . '. satır) tutarı uygulandı (197 s.K. geçici md. 8).';
         }
         $oran = $f !== null ? $f['oran'] : ($e ? (float) $p['eOran'] : 100.0);
         $yillik = $f !== null ? $f['yillik'] : Num::round2($tutar * $oran / 100);
@@ -243,7 +243,7 @@ final class Calculator
         $vadeOcak = '31.01.' . $yil;
         $vadeTemmuz = '31.07.' . $yil;
         if ($e && $kapsamDisi === null) {
-            $notlar[] = 'Sadece elektrik motorlu taşıt: tarife tutarının %' . self::n($oran) . '\'i uygulandı.';
+            $notlar[] = 'Sadece elektrik motorlu taşıt: tarife tutarının %' . ekli(self::n($oran), 'si') . ' uygulandı.';
         }
         if ($tYil === $yil && $kapsamDisi === null) {
             $ay = (int) $tescil->format('n');

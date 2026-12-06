@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!['imalat', 'diger', 'yok'].includes(isyeri)) throw E('İşyeri türünü seçin (imalat, imalat dışı ya da teşviksiz).');
     const puan = isyeri === 'imalat' ? p.puanImalat : (isyeri === 'diger' ? p.puanDiger : 0);
     const gssIsciOran = p.sgkIsci - p.myoIsci, kvOran = p.sgkIsveren - p.myoIsveren - p.gssIsveren;
-    if (p.asgari <= 0 || p.katsayi < 1 || gssIsciOran < 0 || kvOran < -1e-9 || puan < 0 || puan > p.sgkIsveren) throw E('SGK oran parametreleri tutarsız; Yıllık Parametreler ekranını kontrol edin.');
+    if (p.asgari <= 0 || p.katsayi < 1 || gssIsciOran < 0 || kvOran < -1e-9 || puan < 0 || puan > p.sgkIsveren) throw E('Bu hesap için gerekli SGK oranları tanımlı değil; lütfen daha sonra tekrar deneyin.');
     const taban = p.asgari / 30 * gun, tavan = taban * p.katsayi;
     const pek = r2(Math.min(Math.max(brut, taban), tavan)), o = (oran) => r2(pek * oran / 100);
     const sgkIsci = o(p.sgkIsci), sgkIsveren = o(p.sgkIsveren), myoIsci = o(p.myoIsci), myoIsveren = o(p.myoIsveren), gssIsveren = o(p.gssIsveren);

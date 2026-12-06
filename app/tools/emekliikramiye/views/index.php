@@ -82,7 +82,7 @@ $kt = Calculator::katsayilar();
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#emekliikramiye-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Kayıtlı katsayılar: <?php foreach ($kt as $i => $r): ?><?= $i ? '; ' : '' ?><?= e($tarihTr($r[0])) ?>'ten aylık <?= e(Num::format($r[1], 6)) ?>, taban <?= e(Num::format($r[2], 6)) ?><?php endforeach; ?>. Sonuç brüt tahmindir; kesin tutarı SGK belirler. Unsur satırları kuruşa yuvarlanmış gösterilir, yıllık tutar yuvarlanmamış toplamdan bulunur.</p>
+    <p class="result-note">Kayıtlı katsayılar: <?php foreach ($kt as $i => $r): ?><?= $i ? '; ' : '' ?><?= e($tarihTr($r[0])) ?> tarihinden itibaren aylık <?= e(Num::format($r[1], 6)) ?>, taban <?= e(Num::format($r[2], 6)) ?><?php endforeach; ?>. Sonuç brüt tahmindir; kesin tutarı SGK belirler. Unsur satırları kuruşa yuvarlanmış gösterilir, yıllık tutar yuvarlanmamış toplamdan bulunur.</p>
   </section>
 </div>
 <?php $this->end(); ?>

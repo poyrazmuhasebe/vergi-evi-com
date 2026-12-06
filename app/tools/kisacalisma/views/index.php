@@ -66,7 +66,7 @@ $fld = static fn (string $name, string $label, string $ph, string $suffix, strin
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#kisacalisma-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e(Tax::get('parametre_yili')) ?> parametreleri: ödenek oranı %<?= e(Num::format($p['oran'])) ?>, üst sınır brüt asgari ücretin %<?= e(Num::format($p['tavanOrani'])) ?>'i (<?= tl($p['asgari'] * $p['tavanOrani'] / 100) ?>&nbsp;TL; günlük <?= tl($p['asgari'] * $p['tavanOrani'] / 100 / 30) ?>&nbsp;TL), damga vergisi binde <?= e(Num::format($p['damgaBinde'])) ?>, hak şartı son 3 yılda <?= (int) $p['primGun'] ?> gün prim ve son <?= (int) $p['hizmetGun'] ?> gün hizmet akdi. Aylık ödenek günü, azalan haftalık saat oranıyla tahmin edilir.</p>
+    <p class="result-note"><?= e(Tax::get('parametre_yili')) ?> parametreleri: ödenek oranı %<?= e(Num::format($p['oran'])) ?>, üst sınır brüt asgari ücretin %<?= e(ekli(Num::format($p['tavanOrani']), 'si')) ?> (<?= tl($p['asgari'] * $p['tavanOrani'] / 100) ?>&nbsp;TL; günlük <?= tl($p['asgari'] * $p['tavanOrani'] / 100 / 30) ?>&nbsp;TL), damga vergisi binde <?= e(Num::format($p['damgaBinde'])) ?>, hak şartı son 3 yılda <?= (int) $p['primGun'] ?> gün prim ve son <?= (int) $p['hizmetGun'] ?> gün hizmet akdi. Aylık ödenek günü, azalan haftalık saat oranıyla tahmin edilir.</p>
   </section>
 </div>
 <?php $this->end(); ?>

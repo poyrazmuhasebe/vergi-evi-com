@@ -68,14 +68,14 @@ $gmH = $gmRender('kdv-hesaplama', true);
 $eq('embed: düzen ve içerik', [
     str_contains($gmH, 'class="is-embed"'),
     str_contains($gmH, '<meta name="robots" content="noindex,follow">'),
-    str_contains($gmH, '<link rel="canonical" href="' . e(url('/araclar/kdv-hesaplama')) . '">'),
+    str_contains($gmH, 'rel="canonical"'), // dış denetim S1: noindex gömme sayfası farklı adrese canonical vermez
     str_contains($gmH, 'action="' . e(path('/gom/kdv-hesaplama')) . '" target="_self"'),
     str_contains($gmH, 'action="' . e(path('/araclar/kdv-hesaplama')) . '"'),
     str_contains($gmH, 'class="site-header"'), str_contains($gmH, 'class="site-footer"'),
     str_contains($gmH, 'Sıkça sorulan sorular'), str_contains($gmH, 'İlgili araçlar'), str_contains($gmH, 'cerez-bandi'),
     str_contains($gmH, 'application/ld+json'), str_contains($gmH, 'embed-code'),
     (bool) preg_match('#Kaynak: <a href="' . preg_quote(e(url('/araclar/kdv-hesaplama')), '#') . '" target="_blank" rel="noopener">#', $gmH),
-], [true, true, true, true, false, false, false, false, false, false, false, false, true]);
+], [true, true, false, true, false, false, false, false, false, false, false, false, true]);
 $gmActive->setValue(null, false);
 
 // Normal araç sayfası: gömme bölümü (açık ayar) ve yazdırma başlığı; hariç araçta gömme bölümü yok
@@ -120,8 +120,9 @@ if ($gmProbe === null) {
     $eq('HTTP /gom: 200, X-Frame-Options yok, frame-ancestors var, çerez yok', [
         $gmR['code'], isset($gmR['h']['x-frame-options']),
         str_contains($gmR['h']['content-security-policy'][0] ?? '', "; frame-ancestors ") && str_starts_with($gmR['h']['content-security-policy'][0] ?? '', "default-src 'self'; script-src 'self'"), isset($gmR['h']['set-cookie']),
-        str_contains($gmR['body'], 'content="noindex,follow"'), str_contains($gmR['body'], 'rel="canonical" href="' . $gmBase . '/araclar/kdv-hesaplama"'),
-    ], [200, false, true, false, true, true]);
+        str_contains($gmR['body'], 'content="noindex,follow"'), str_contains($gmR['body'], 'rel="canonical"'),
+        $gmR['h']['x-robots-tag'][0] ?? '',
+    ], [200, false, true, false, true, false, 'noindex, follow']);
     $gmP = $gmFetch('/gom/kdv-hesaplama', 'POST', 'tutar=1000&oran=20&tip=haric');
     $eq('HTTP POST /gom: CSRF\'siz hesap, çerez yok', [$gmP['code'], str_contains($gmP['body'], '1.200,00&nbsp;TL'), isset($gmP['h']['set-cookie']), isset($gmP['h']['x-frame-options'])], [200, true, false, false]);
     $gmA = $gmFetch('/araclar/kdv-hesaplama');

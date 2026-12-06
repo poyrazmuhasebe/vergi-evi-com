@@ -13,6 +13,11 @@ final class Seo
     public string $title = '';
     public string $description = '';
     public string $canonical = '';
+    /**
+     * <link rel="canonical"> basılsın mı. Gömme sayfası (/gom/*) noindex olduğu için farklı adrese canonical vermez (noindex +
+     * başka URL'ye canonical çelişkili sinyaldir); $canonical DEĞİŞKENİ boşaltılmaz — JSON-LD @id tabanı (pageUrl) ve og:url ondan türer.
+     */
+    public bool $canonicalLink = true;
     public string $robots = 'index,follow';
     public string $ogTitle = '';
     public string $ogDescription = '';
@@ -367,7 +372,7 @@ final class Seo
             $h[] = '<meta name="description" content="' . e($this->description) . '">';
         }
         $h[] = '<meta name="robots" content="' . e($this->robots) . '">';
-        if ($canonical !== '') {
+        if ($canonical !== '' && $this->canonicalLink) {
             $h[] = '<link rel="canonical" href="' . e($canonical) . '">';
         }
         $h[] = '<meta property="og:locale" content="tr_TR">';
@@ -466,12 +471,36 @@ final class Seo
     /** Meta açıklamanın üst sınırı: üstü arama sonucunda kesilir (asıl düzeltme metnin kendisini kısaltmaktır; bu bir güvenlik ağı). */
     public const DESCRIPTION_MAX = 160;
 
-    /** En fazla DESCRIPTION_MAX karakter; aşan metin kelime sınırında kesilip "…" ile biter. */
+    /**
+     * En fazla $max karakter (dış denetim S3: cümle ortasından kesme yok). Aşan metinde sırayla:
+     *  1. Baştan tam cümleler (". ", "! ", "? " + büyük harf) sığdığı kadar alınır; sığmayan ilk cümle önce rakam içeren parantez
+     *     açıklamaları ("(31.07.2026 tarihinden beri)") atılarak, olmazsa son "; " yan cümlesinde "." ile bitirilerek denenir.
+     *     Sonuç en az $max'ın %45'i ise "…" KONMAZ (metin kesilmedi, tam cümleyle bitti).
+     *  2. Aksi hâlde kelime sınırında kesilir ve "…" eklenir ("…" yalnız gerçekten yarıda kalan metinde).
+     */
     public static function clip(string $s, int $max = self::DESCRIPTION_MAX): string
     {
         $s = trim((string) preg_replace('/\s+/u', ' ', $s));
         if (mb_strlen($s) <= $max) {
             return $s;
+        }
+        $out = '';
+        foreach (preg_split('/(?<=[.!?])\s+(?=\p{Lu})/u', $s) ?: [] as $sentence) {
+            $join = static fn (string $x): string => $out === '' ? $x : $out . ' ' . $x;
+            if (mb_strlen($join($sentence)) <= $max) {
+                $out = $join($sentence);
+                continue;
+            }
+            $kisa = trim((string) preg_replace('/\s*\([^()]*\d[^()]*\)/u', '', $sentence));
+            if ($kisa !== $sentence && mb_strlen($join($kisa)) <= $max) {
+                $out = $join($kisa);
+            } elseif (($p = mb_strrpos(mb_substr($kisa, 0, max(0, $max - mb_strlen($join('')))), '; ')) !== false && $p > 0) {
+                $out = $join(rtrim(mb_substr($kisa, 0, $p), ' ,:–-') . '.');
+            }
+            break;
+        }
+        if ($out !== '' && mb_strlen($out) <= $max && mb_strlen($out) >= (int) ceil($max * 0.45)) {
+            return $out;
         }
         $cut = mb_substr($s, 0, $max - 1);
         $sp = mb_strrpos($cut, ' ');

@@ -17,7 +17,18 @@ $sayi = static fn (int $n): string => number_format($n, 0, ',', '.');
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
   <header class="kr-bas">
     <h1>Resmî Kurum Numaraları</h1>
-    <p class="lead">Vergi daireleri, SGK merkezleri ve diğer resmî kurumların santral, servis ve dahili numaraları — <?= $sayi($toplamKurum) ?> kurum, <?= $sayi($toplamNo) ?> numara.</p>
+    <?php
+    // Kapsam cümlesi veriden: bugün kurumlar İstanbul + Ankara'daki merkezler + ülke geneli hatlar (D4 C4). Başka bir il eklenirse
+    // cümle o illerin adlarıyla genel biçime döner; "yalnız İstanbul" iddiası veriyle çelişmez.
+    $ilAdlari = array_values(array_filter($iller, static fn ($ad, $k) => $k !== 'türkiye geneli', ARRAY_FILTER_USE_BOTH));
+    $yalnizIstanbulAnkara = array_diff(array_keys($iller), ['istanbul', 'ankara', 'türkiye geneli']) === [];
+    $ilListesi = count($ilAdlari) > 1 ? implode(', ', array_slice($ilAdlari, 0, -1)) . ' ve ' . end($ilAdlari) : (string) ($ilAdlari[0] ?? '');
+    ?>
+    <?php if ($yalnizIstanbulAnkara && isset($iller['istanbul'])): ?>
+    <p class="lead">İstanbul'daki vergi daireleri, SGK il müdürlükleri ve sosyal güvenlik merkezleri ile Ankara'daki bakanlık, başkanlık ve genel müdürlük santralleri; VİMER 189 ve ALO 170 gibi ülke geneli hatlar dahil <?= $sayi($toplamKurum) ?> kurum, <?= $sayi($toplamNo) ?> numara. Diğer illerin numaraları henüz eklenmedi.</p>
+    <?php else: ?>
+    <p class="lead"><?= $ilListesi !== '' ? e($ilListesi) . ' illerindeki vergi daireleri' : 'Vergi daireleri' ?>, SGK merkezleri ve diğer resmî kurumların santral, servis ve dahili numaraları; ülke geneli hatlar dahil <?= $sayi($toplamKurum) ?> kurum, <?= $sayi($toplamNo) ?> numara.</p>
+    <?php endif; ?>
     <p class="kr-bas-eylem"><a href="#numara-talebi">Numara öner ya da hata bildir</a></p>
   </header>
 

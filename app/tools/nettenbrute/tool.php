@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 /**
  * Netten brüte maaş hesaplama: her ay için hedef nete ulaşan brüt ücret (App\Tools\Maas\Bordro::nettenYil, ikili arama).
- * JS kapalıyken form GET ile gönderilir ve tablo sunucuda hesaplanır; JS açıkken maas/views/bordro-js.php aynı aramayı yapar.
+ * JS kapalıyken form gönderilir ve tablo sunucuda hesaplanır; JS açıkken maas/views/bordro-js.php aynı aramayı yapar.
+ * Hazine teşviki: açık üç seçenek isyeri = imalat | diger (varsayılan) | yok (App\Tools\Maas\Tesvik; eski tesvik/puan bağlantıları eşlenir).
  */
 
 use App\Core\Num;
@@ -11,6 +12,7 @@ use App\Core\Request;
 use App\Core\View;
 use App\Tools\Maas\Bordro;
 use App\Tools\Maas\Formulden;
+use App\Tools\Maas\Tesvik;
 
 return [
     'module' => 'nettenbrute',
@@ -20,18 +22,21 @@ return [
             return is_string($v) ? trim($v) : $d;
         };
         $p = Bordro::params();
+        $isyeri = Tesvik::secim(['isyeri' => $req->query('isyeri'), 'tesvik' => $req->query('tesvik'), 'puan' => $req->query('puan')], $p);
         $in = [
             'net' => $q('net'),
-            'tesvik' => $q('tesvik', '1') === '0' ? '0' : '1',
-            'puan' => $q('puan', str_replace('.', ',', (string) $p['tesvikPuani'])),
+            'isyeri' => $isyeri ?? Tesvik::VARSAYILAN,
         ];
         $sonuc = null;
         $hata = null;
         if ($in['net'] !== '') {
             try {
                 $net = Num::parse($in['net']);
-                $puan = $in['tesvik'] === '1' ? Num::parse($in['puan']) : 0.0;
-                if ($net === null || is_nan($net) || $puan === null || is_nan($puan)) {
+                if ($isyeri === null) {
+                    throw new InvalidArgumentException(Tesvik::HATA);
+                }
+                $puan = Tesvik::puan($isyeri, $p);
+                if ($net === null || is_nan($net)) {
                     throw new InvalidArgumentException('Tutarları yalnızca rakam ve ondalık için virgülle girin (ör. 40.000,00).');
                 }
                 if ($puan < 0 || $puan > $p['sgkIsveren']) {

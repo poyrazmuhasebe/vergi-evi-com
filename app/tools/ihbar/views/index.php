@@ -70,7 +70,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#ihbar-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Formül: giydirilmiş aylık ücret / 30 × bildirim haftası × 7. Gelir vergisi kümülatif matraha göre ücret tarifesinden, damga vergisi binde <?= e($damgaBinde) ?> oranıyla hesaplanır; SGK primi kesilmez. <?= e(Tax::get('parametre_yili')) ?> parametreleri: Yıllık Parametreler.</p>
+    <p class="result-note">Formül: giydirilmiş aylık ücret / 30 × bildirim haftası × 7. Gelir vergisi kümülatif matraha göre ücret tarifesinden, damga vergisi binde <?= e($damgaBinde) ?> oranıyla hesaplanır; SGK primi kesilmez. Oran ve tutarlar <?= e(Tax::get('parametre_yili')) ?> yılında yürürlükte olanlardır.</p>
   </section>
 </div>
 <?php $this->end(); ?>

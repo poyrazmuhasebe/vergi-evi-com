@@ -136,7 +136,7 @@ $istemci = ['yil' => Tax::period(), 'katsayilar' => $kt, 'engelli' => Calculator
         </label>
         <label class="fld"><span>BES otomatik katılım</span>
           <select name="bes"<?= $inv('bes') ?>><option value="hayir"<?= $sec('bes', 'hayir') ?>>Yok</option><option value="evet"<?= $sec('bes', 'evet') ?>>Var</option></select>
-          <small>5510'da prime esas kazancın %<?= e(Num::format(Calculator::p('memur_bes_orani'), 0)) ?>'ü kendiliğinden hesaplanır.</small>
+          <small>5510'da prime esas kazancın %<?= e(ekli(Num::format(Calculator::p('memur_bes_orani'), 0), 'si')) ?> kendiliğinden hesaplanır.</small>
         </label>
         <label class="fld"><span>BES kesintisi (yalnız 5434)</span>
           <span class="input-suffix"><input type="text" name="bes_tutar" inputmode="decimal" autocomplete="off" value="<?= e($in['bes_tutar']) ?>" placeholder="Bordrodaki tutar"<?= $inv('bes_tutar') ?>><b>TL</b></span>

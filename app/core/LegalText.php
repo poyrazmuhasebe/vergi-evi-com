@@ -47,12 +47,10 @@ final class LegalText
             'whatsapp_yanitlayan' => $v('whatsapp_yanitlayan') !== '' ? e($v('whatsapp_yanitlayan')) : 'bir mali müşavir',
             'site_adi' => e(Settings::get('site_name', 'Site Adı')),
             'site_adresi' => e(url('/')),
-            // e-Arşiv GİB oturumu: ayar (en az 5 dk), site oturumundan uzun olamaz (app/tools/earsiv/State.php ile aynı kural)
-            'earsiv_dakika' => (string) min(
-                max(5, (int) Settings::get('earsiv_idle_minutes', '20')),
-                max(30, intdiv((int) Config::get('session.idle_timeout', 1800), 60))
-            ),
-            'oturum_dakika' => (string) max(30, intdiv((int) Config::get('session.idle_timeout', 1800), 60)),
+            'earsiv_dakika' => (string) self::earsivDakika(),
+            'oturum_dakika' => (string) self::oturumDakika(),
+            // İş günü ve takvim araçlarında tanımlı dinî bayram yılları (Takvim::bayramlar tek kaynak); yalnız istenirse hesaplanır.
+            'bayram_yillari' => static fn (): string => self::bayramYillari(),
             // Çerez tercihi bağlantısı yalnızca onay bandı varsa (GA4 tanımlıysa) anlamlıdır.
             'cerez_tercih' => preg_match('/^G-[A-Z0-9]+$/', Settings::get('ga_id', ''))
                 ? 'Onayınızı istediğiniz zaman <a href="#cerez-tercihleri">çerez tercihleri</a> bağlantısından (sayfanın alt kısmında da bulunur) değiştirebilirsiniz; onayı geri aldığınızda analitik çerezler silinir.'
@@ -62,11 +60,47 @@ final class LegalText
         // ve App\Core\RateWidgets'ta çözülür; bu desen iki nokta içermediği için onlara dokunmaz).
         return (string) preg_replace_callback('/\{\{\s*([a-z_]+)\s*\}\}/', static function ($m) use ($map): string {
             if (isset($map[$m[1]])) {
-                return $map[$m[1]];
+                return $map[$m[1]] instanceof \Closure ? ($map[$m[1]])() : $map[$m[1]];
             }
             Logger::error('İçerik yer tutucusu çözülemedi', ['yer_tutucu' => mb_substr($m[0], 0, 80)]);
             return '';
         }, $html);
+    }
+
+    /**
+     * Site oturumunun (MA_OTURUM) gerçek hareketsizlik süresi, dakika: Session::start() oturumu tam olarak
+     * session.idle_timeout saniye sonra sıfırlar (alt sınır yok); metin bu süreyi olduğu gibi söyler.
+     */
+    public static function oturumDakika(): int
+    {
+        return max(1, intdiv((int) Config::get('session.idle_timeout', 1800), 60));
+    }
+
+    /**
+     * e-Arşiv GİB oturumunun gerçek hareketsizlik süresi, dakika: ayar en az 5 dk (app/tools/earsiv/State.php::isLoggedIn ile
+     * aynı kural); site oturumu daha önce biterse GİB oturumu da onunla kapanır (Session onExpire), bu yüzden ondan uzun olamaz.
+     * Yasal metinler, e-Arşiv aracı içeriği ({{earsiv_dakika}}) ve giriş ekranı bu tek değeri gösterir.
+     */
+    public static function earsivDakika(): int
+    {
+        return min(max(5, (int) Settings::get('earsiv_idle_minutes', '20')), self::oturumDakika());
+    }
+
+    /** Bayram tarihleri tanımlı yıllar: ardışıksa "2024–2030", değilse "2024, 2026 ve 2027". */
+    public static function bayramYillari(): string
+    {
+        $yillar = array_values(array_filter(array_keys(Takvim::bayramlar()), static fn ($y): bool => Takvim::bayramTanimli((int) $y)));
+        sort($yillar);
+        if ($yillar === []) {
+            return '';
+        }
+        $ilk = (int) $yillar[0];
+        $son = (int) end($yillar);
+        if (count($yillar) > 1 && $son - $ilk + 1 === count($yillar)) {
+            return $ilk . '–' . $son;
+        }
+        $son = array_pop($yillar);
+        return $yillar === [] ? (string) $son : implode(', ', $yillar) . ' ve ' . $son;
     }
 
     /** @return string[] eksik zorunlu bilgilerin etiketleri */

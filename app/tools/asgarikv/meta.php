@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Asgari kurumlar vergisi nedir?</h2>
 <p>7524 sayılı Kanunla 5520 sayılı Kurumlar Vergisi Kanunu'na eklenen 32/C maddesine göre, 2025 ve sonraki hesap dönemlerinde hesaplanan kurumlar vergisi, <strong>indirim ve istisnalar düşülmeden önceki kurum kazancının %10'undan</strong> az olamaz. İndirim ve istisnalar düşülmeden önceki kurum kazancı, dönem sonu ticari bilanço kârına kanunen kabul edilmeyen giderlerin (KKEG) eklenmesiyle bulunur (md. 32/C-6). Hesaplanan vergi bu tutarın altında kalırsa aradaki fark eklenir ve asgari vergi tahakkuk eder. Hüküm geçici vergi dönemlerinde de uygulanır (md. 32/C-4).</p>
-<p>Bu araç, beyannamenin tamamını değil, yalnızca karşılaştırmayı yapar: asgari vergi devrede mi, fark ne kadar ve matrah hangi tutarın altına inerse asgari vergi uygulanır. Oranlar sitedeki kurumlar vergisi aracının parametrelerinden okunur.</p>
+<p>Bu araç, beyannamenin tamamını değil, yalnızca karşılaştırmayı yapar: asgari vergi devrede mi, fark ne kadar ve matrah hangi tutarın altına inerse asgari vergi uygulanır. Oranlar, sitedeki kurumlar vergisi hesaplama aracının kullandığı güncel oranlardır.</p>
 
 <h2>Asgari matrahtan düşülebilen ve düşülemeyen kalemler</h2>
 <p>Asgari matrah hesabında kurum kazancından yalnızca 32/C-2'de sayılan istisna ve indirimler düşülür:</p>

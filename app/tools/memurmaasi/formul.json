@@ -584,7 +584,7 @@
   },
   {
    "kosul": "engelli_indirimi >= 0 ve engelli_indirimi <= 1000000",
-   "mesaj": "Engellilik indirimi tutarı geçersiz (Yıllık Parametreler: engelli_indirim_tutarlari).",
+   "mesaj": "Bu engellilik derecesi için indirim tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.",
    "alan": "engelli"
   },
   {

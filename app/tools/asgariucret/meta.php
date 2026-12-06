@@ -40,7 +40,7 @@ return [
 <ul>
 <li>SGK prime esas kazancın alt sınırı (taban) da brüt asgari ücrettir. Tam ay çalışan bir sigortalı için daha düşük kazanç bildirilemez.</li>
 <li>Asgari ücret desteği, genç ve kadın istihdamı gibi diğer teşvikler bu hesaba dâhil değildir; işveren maliyeti yalnızca 5510 sayılı Kanun md. 81/ı kapsamındaki hazine indirimini dikkate alır.</li>
-<li>Teşvik puanı borçsuzluk ve bildirgelerin süresinde verilmesi gibi şartlara bağlıdır. 2026'da hazine indirimi imalat sektöründe 5 puan, imalat dışı sektörlerde 2 puandır; puanı alandan işyerinize göre değiştirin.</li>
+<li>Teşvik puanı borçsuzluk ve bildirgelerin süresinde verilmesi gibi şartlara bağlıdır. 2026'da hazine indirimi imalat sektöründe 5 puan, imalat dışı sektörlerde 2 puandır; araç varsayılan olarak imalat dışı (2 puan) hesaplar, işyeri türünü (imalat, imalat dışı ya da teşviksiz) formdan seçin.</li>
 <li>Kısmi süreli ya da eksik günlü çalışmalarda brüt ücret çalışılan güne göre orantılanır; bu araç tam ay çalışmayı esas alır.</li>
 </ul>
 

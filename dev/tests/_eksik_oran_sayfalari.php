@@ -35,9 +35,10 @@ $eoSay = static fn (float|int|string $v): string => str_replace('.', ',', (strin
 // Döviz kurları: sabit saat (02.12.2026 16:00, ilan saatinden sonra) + fikstür → ağ yok
 TcmbKur::simdiAyarla((new DateTimeImmutable('2026-12-02 16:00', new DateTimeZone('Europe/Istanbul')))->getTimestamp());
 $eoKurTemizle = static function (): void {
-    foreach (['tcmbkur_g_20261202', 'tcmbkur_y_20261202', 'tcmbkur_h_20261202', 'tcmbkur_b_20261202', 'tcmbkur_son'] as $k) {
+    foreach (['tcmbkur_g_20261202', 'tcmbkur_y_20261202', 'tcmbkur_h_20261202', 'tcmbkur_b_20261202'] as $k) {
         Cache::forget($k);
     }
+    @unlink(TcmbKur::yedekDosyasi()); // kalıcı son kur yedeği (Cache::clear silmez)
     for ($i = 1; $i <= 14; $i++) {
         $k = date('Ymd', strtotime('2026-12-02 -' . $i . ' days'));
         foreach (['g', 'y', 'h', 'b'] as $o) {
@@ -233,7 +234,14 @@ $eq('eksik oranlar döviz: bugünkü tablo (fikstür 02.12.2026), normal önbell
     str_contains($eoDv, 'ulaşılamadı'), RateWidgets::$onbellekSiniri,
 ], [true, true, true, true, false, null]);
 
-// TCMB'ye ulaşılamıyor; tcmbkur_son (son başarılı tablo) var → bayat tablo + uyarı, kısa önbellek
+// Dış denetim F1: ilk çizim kalıcı yedeği (son kontrol anıyla) yazdı; sonraki çizimler TCMB'ye ÇIKMAZ, yalnız yedekten okur
+$eoYedek = TcmbKur::yedek();
+$eq('eksik oranlar döviz F1: ilk başarılı çizim kalıcı yedeği önbellek klasörü dışında yazar (tarih, son kontrol)', [
+    is_array($eoYedek), $eoYedek['tablo']['tarih'] ?? null, ($eoYedek['kontrol'] ?? 0) === TcmbKur::simdi(), str_contains(TcmbKur::yedekDosyasi(), '/kur/tcmb-son.json'),
+    is_file(TcmbKur::yedekDosyasi()), glob(dirname(TcmbKur::yedekDosyasi()) . '/*.tmp') ?: [],
+], [true, '2026-12-02', true, true, true, []]);
+
+// TCMB'ye ulaşılamıyor ama son kontrol taze (< YEDEK_TAZE): tablo uyarısız, ağa çıkılmaz (eski hata: TCMB çalışırken "ulaşılamadı")
 $eoIstek = 0;
 TcmbKur::istemciAyarla(static function (string $url) use (&$eoIstek): array {
     $eoIstek++;
@@ -242,14 +250,40 @@ TcmbKur::istemciAyarla(static function (string $url) use (&$eoIstek): array {
 foreach (['g', 'y', 'h', 'b'] as $o) {
     Cache::forget('tcmbkur_' . $o . '_20261202');
 }
-$eoSon = Cache::get('tcmbkur_son');
+RateWidgets::$onbellekSiniri = null;
 $eoDv2 = $eoRender('tcmb-doviz-kurlari');
-$eq('eksik oranlar döviz: TCMB yok, son başarılı tablo uyarıyla, sayfa açılır, kısa önbellek', [
-    is_array($eoSon), str_starts_with($eoDv2, 'HATA'), str_contains($eoDv2, "TCMB'ye şu an ulaşılamadı"), str_contains($eoDv2, '50,7677'),
-    str_contains($eoDv2, '/araclar/doviz-cevirici'), RateWidgets::$onbellekSiniri, $eoIstek > 0,
-], [true, false, true, true, true, RateWidgets::KISA_ONBELLEK, true]);
+$eq('eksik oranlar döviz F1: taze yedek → tablo, "ulaşılamadı" yok, son kontrol notu, TCMB isteği yok, normal önbellek', [
+    str_starts_with($eoDv2, 'HATA'), str_contains($eoDv2, 'ulaşılamadı'), str_contains($eoDv2, 'alınamadı'), str_contains($eoDv2, '50,7677'),
+    str_contains($eoDv2, 'son kontrol 02.12.2026 16:00'), $eoIstek, RateWidgets::$onbellekSiniri,
+], [false, false, false, true, true, 0, null]);
 
-// Negatif önbellek: ardışık görüntülemede TCMB'ye yeniden gidilmez
+// Önbellek temizliği (yayın, OG, panel kaydı: Cache::clear) yedeği silmez; sayfa yine yedekten, ağsız
+Cache::clear();
+$eoDvTemiz = $eoRender('tcmb-doviz-kurlari');
+$eq('eksik oranlar döviz F1: Cache::clear sonrası yedek okunur, tablo var, TCMB isteği yok', [
+    is_file(TcmbKur::yedekDosyasi()), str_contains($eoDvTemiz, '<tr id="kur-usd">'), str_contains($eoDvTemiz, '50,7677'), str_contains($eoDvTemiz, 'alınamadı'), $eoIstek,
+], [true, true, true, false, 0]);
+
+// Son kontrol bayat (cron TCMB'ye 2 saattir ulaşamıyor): tablo tarihli uyarıyla, kısa önbellek; yanıltıcı "henüz ilan edilmedi" notu yok
+TcmbKur::simdiAyarla((new DateTimeImmutable('2026-12-03 18:30', new DateTimeZone('Europe/Istanbul')))->getTimestamp());
+RateWidgets::$onbellekSiniri = null;
+$eoDvBayat = $eoRender('tcmb-doviz-kurlari');
+$eq('eksik oranlar döviz F1: bayat yedek → tablo + tarihli uyarı (tablo tarihi, son kontrol), kısa önbellek, TCMB isteği yok', [
+    str_starts_with($eoDvBayat, 'HATA'), str_contains($eoDvBayat, '50,7677'),
+    str_contains($eoDvBayat, "TCMB'den güncel kur alınamadı (son başarılı kontrol 02.12.2026 16:00). Son başarılı kur tablosu (02.12.2026 tarihli) gösteriliyor"),
+    str_contains($eoDvBayat, 'henüz ilan edilmedi'), RateWidgets::$onbellekSiniri, $eoIstek,
+], [false, true, true, false, RateWidgets::KISA_ONBELLEK, 0]);
+// Tazelik sınırı: tam YEDEK_TAZE − 1 sn taze, YEDEK_TAZE bayat
+$eoKontrol = TcmbKur::yedek()['kontrol'];
+TcmbKur::simdiAyarla($eoKontrol + TcmbKur::YEDEK_TAZE - 1);
+$eoS1 = TcmbKur::sayfa()['durum'];
+TcmbKur::simdiAyarla($eoKontrol + TcmbKur::YEDEK_TAZE);
+$eq('eksik oranlar döviz F1: YEDEK_TAZE sınırı (taze → ok, sınırda → eski)', [$eoS1, TcmbKur::sayfa()['durum'], $eoIstek], ['ok', 'eski', 0]);
+TcmbKur::simdiAyarla((new DateTimeImmutable('2026-12-02 16:00', new DateTimeZone('Europe/Istanbul')))->getTimestamp());
+
+// Yedek yokken (eski davranış) TCMB'ye ulaşılamazsa: önbellekteki gün yine ağsız, bugünün negatif önbelleği ardışık çizimde ağa çıkmaz
+@unlink(TcmbKur::yedekDosyasi());
+$eoRender('tcmb-doviz-kurlari');
 $eoIstek = 0;
 $eoRender('tcmb-doviz-kurlari');
 $eq('eksik oranlar döviz: 60 sn negatif önbellek, ikinci görüntülemede TCMB isteği yok', $eoIstek, 0);

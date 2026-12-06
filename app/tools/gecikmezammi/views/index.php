@@ -52,7 +52,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
           </tbody>
         </table>
       </div>
-      <small class="muted">Oranlar yönetim panelinden güncellenir.</small>
+      <small class="muted">Oranlar Resmî Gazete'de yayımlanan Cumhurbaşkanı kararlarından izlenir ve değiştiğinde güncellenir.</small>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">Gecikme zammını hesapla</button>
   </form>

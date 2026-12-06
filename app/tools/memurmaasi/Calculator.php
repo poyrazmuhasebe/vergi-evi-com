@@ -383,7 +383,7 @@ final class Calculator
             throw $h('BES kesintisini 0 ile 1.000.000 TL arasında girin.', 'bes_tutar');
         }
         if (!$ara($g['engelli_indirimi'], 0, 1000000)) {
-            throw $h('Engellilik indirimi tutarı geçersiz (Yıllık Parametreler: engelli_indirim_tutarlari).', 'engelli');
+            throw $h('Bu engellilik derecesi için indirim tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.', 'engelli'); // ayar: engelli_indirim_tutarlari
         }
         if (!$ara($g['kumulatif_matrah'], 0, 10000000000)) {
             throw $h('Kümülatif vergi matrahını 0 ile 10.000.000.000 TL arasında girin.', 'kumulatif');

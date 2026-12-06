@@ -83,7 +83,7 @@ $kdvGoster = $v !== null && $v['kdvOrani'] > 0;
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#stopaj-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Oranlar: GVK md. 94, 2009/14592 sayılı BKK ve değişiklikleri (Yıllık Parametreler: stopaj_smm, stopaj_kira, stopaj_oranlar). Formül: stopaj = brüt × oran; brüt = net ÷ (1 − oran); KDV brüt üzerinden. Tutarlar kuruşa yuvarlanır.</p>
+    <p class="result-note">Oranlar: GVK md. 94, 2009/14592 sayılı BKK ve değişiklikleri. Formül: stopaj = brüt × oran; brüt = net ÷ (1 − oran); KDV brüt üzerinden. Tutarlar kuruşa yuvarlanır.</p>
   </section>
 </div>
 <?php $this->end(); ?>

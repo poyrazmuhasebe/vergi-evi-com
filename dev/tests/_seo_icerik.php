@@ -21,7 +21,9 @@ $siT = [];
 $siD = [];
 foreach ($siSeo as $k => [$t, $d]) {
     $siT[mb_strtolower($siY($t))][] = $k;
-    $siD[$siY($d)][] = $k;
+    if ($d !== '') { // kurum:<slug> kısa başlık kayıtlarında açıklama boş (KurumController üretir)
+        $siD[$siY($d)][] = $k;
+    }
     if ((str_starts_with($k, 'tool:') || str_starts_with($k, 'category:'))
         && (mb_strlen($siY($t)) > 60 || mb_strlen($siY($d)) < 140 || mb_strlen($siY($d)) > 155)) {
         $siBad[] = $k;

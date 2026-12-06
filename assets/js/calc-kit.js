@@ -156,6 +156,57 @@
     for (const [from, x] of t) { if (from <= iso) v = x; else break; }
     return v;
   };
+  // Türkçe ek (app/helpers.php sayi_son_sozcuk / ek ile birebir aynı kural): ek, sayının okunuşundaki son sözcüğe göre kurulur.
+  // sonSozcuk(50) → 'elli' · ('12,5') → 'beş' · ('31.12.2026') → 'altı' (yıl) · ('1/4') → 'bir' (pay) · (0) → 'sıfır'
+  // ek(50, 'si') → "'si" · ek('31.12.2026', 'de') → "'da"; türler: de den e i si sini sinin sidir in le ler dir.
+  const sonSozcuk = (sayi) => {
+    let tam, ond = '';
+    if (typeof sayi === 'number') {
+      if (!Number.isFinite(sayi)) return '';
+      const s = Number.isInteger(sayi) ? String(Math.abs(sayi)) : Math.abs(sayi).toFixed(10).replace(/0+$/, '').replace(/\.$/, '');
+      if (/e/i.test(s)) return '';
+      [tam, ond = ''] = s.split('.');
+    } else {
+      const s = String(sayi ?? '').replace(/[\s\u00a0\u202f]+/g, '').replace(/^[%+\-\u2212]+/, '');
+      let m;
+      if ((m = /^\d{1,2}\.\d{1,2}\.(\d{4})$/.exec(s))) tam = m[1];
+      else if ((m = /^(\d+)\/\d+$/.exec(s))) tam = m[1];
+      else if (/^\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(s) || /^\d+(?:,\d+)?$/.test(s)) [tam, ond = ''] = s.replace(/\./g, '').split(',');
+      else if (/^\d+\.\d+$/.test(s)) [tam, ond] = s.split('.');
+      else {
+        const k = s.replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr-TR');
+        return (/(\p{L}+)\P{L}*$/u.exec(k) || [])[1] || '';
+      }
+    }
+    const rakam = (ond !== '' ? ond : tam).replace(/^0+/, '');
+    if (rakam === '') return 'sıfır';
+    const birler = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
+    const onlar = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+    const buyuk = ['', 'bin', 'milyon', 'milyar', 'trilyon', 'katrilyon', 'kentilyon'];
+    const dolu = rakam.padStart(Math.ceil(rakam.length / 3) * 3, '0');
+    for (let i = 0, e = dolu.length; e > 0; i++, e -= 3) {
+      const g = dolu.slice(e - 3, e);
+      if (g === '000') continue;
+      if (i > 0) return buyuk[i] || '';
+      return g[2] !== '0' ? birler[+g[2]] : (g[1] !== '0' ? onlar[+g[1]] : 'yüz');
+    }
+    return 'sıfır';
+  };
+  const EK_TURLERI = ['de', 'den', 'e', 'i', 'si', 'sini', 'sinin', 'sidir', 'in', 'le', 'ler', 'dir'];
+  const ek = (sayi, tur) => {
+    if (!EK_TURLERI.includes(tur)) throw new Error('Bilinmeyen ek türü: ' + tur);
+    const w = sonSozcuk(sayi), u = w.match(/[aeıioöuü]/g);
+    if (!u) return "'" + tur;
+    const v = u[u.length - 1], a = 'aıou'.includes(v) ? 'a' : 'e';
+    const i = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }[v];
+    const unlu = /[aeıioöuü]$/.test(w), d = /[fstkçşhp]$/.test(w) ? 't' : 'd';
+    return "'" + {
+      de: d + a, den: d + a + 'n', e: (unlu ? 'y' : '') + a, i: (unlu ? 'y' : '') + i, si: (unlu ? 's' : '') + i,
+      sini: (unlu ? 's' : '') + i + 'n' + i, sinin: (unlu ? 's' : '') + i + 'n' + i + 'n', sidir: (unlu ? 's' : '') + i + 'd' + i + 'r', in: (unlu ? 'n' : '') + i + 'n',
+      le: (unlu ? 'y' : '') + 'l' + a, ler: 'l' + a + 'r', dir: d + i + 'r',
+    }[tur];
+  };
+  const ekli = (sayi, tur) => String(sayi) + ek(sayi, tur); // ekli('%50', 'si') → "%50'si"
   window.Calc = { num, round2, tl, params, f, incomeTax, incomeTaxCumulative, tariffBreakdown, stampOnWage, td, csv, date, fd, days,
-    fmt, pct, markErrors, clearErrors, kredi, kdvOranlari, severanceCeiling };
+    fmt, pct, markErrors, clearErrors, kredi, kdvOranlari, severanceCeiling, sonSozcuk, ek, ekli };
 })();
