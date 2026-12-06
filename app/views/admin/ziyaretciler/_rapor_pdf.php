@@ -5,6 +5,9 @@
  * olan yöneticiye görünür (formaction ile ayrı uç; JS gerekmez). GET formu: dönem seçimi + özel aralık (JS kapalıyken tarih alanları
  * hep görünür, sunucu doğrular; JS açıkken yalnız "Özel aralık" seçiliyken — assets/js/admin-rapor-pdf.js).
  * Geçersiz dönemde controller buraya (#rapor-pdf) döner: uyarı ve girilen değerler RaporController::GIRDI tek seferlik iletisinden.
+ * Kalıcı ziyaretçi verisi beklemesinde (iletide 'neden' dolu; QA n4) uyarının altında Kurulum kontrolleri (Özet; yalnız tam yönetici
+ * görür) ve Hata günlüğü ('sistem' izni) bağlantıları — yönetim yolu iletiye yazılmaz, admin_path ile üretilir.
+ * QA n5 (kabul edilen risk, kullanıcı kararı): örtüşen çok sayıda raporun aynı kişiye verilmemesi için kısa not.
  * Faz D: hiçbir dönem bugünü içermez — tarih alanlarının en büyüğü dün; özel aralık en az Donem::EN_KISA_OZEL gün (başlangıcın en büyüğü
  * dün − 6); "Bu ay" henüz yeterli tam gün yokken (ayın 1–7'si) devre dışı ve nedeni yazılı (Donem::coz ile aynı kural; sunucu yine doğrular).
  * @var App\Core\View $this
@@ -35,6 +38,14 @@ $genel = Auth::can('ayar') && Auth::can('seo');
 $ana = $tur === 'arama' ? 'arama-kayitlari/rapor-pdf' : 'ziyaretciler/rapor-pdf';
 $kaynak = $tur === 'arama' ? 'arama-kayitlari' : 'ziyaretciler';
 $hata = (string) ($girdi['hata'] ?? '');
+$kalici = $hata !== '' && isset(RaporController::NEDENLER[(string) ($girdi['neden'] ?? '')]);
+$baglantilar = [];
+if ($kalici && (Auth::user()['role'] ?? '') === 'admin') {
+    $baglantilar[] = ['Kurulum kontrolleri', admin_path() . '#kurulum-kontrolleri'];
+}
+if ($kalici && Auth::can('sistem')) {
+    $baglantilar[] = ['Hata günlüğü', admin_path('gunluk')];
+}
 $tarih = static fn (string $k): string => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($girdi[$k] ?? '')) ? (string) $girdi[$k] : '';
 ?>
 <section class="card rp-pdf" id="rapor-pdf" aria-labelledby="rapor-pdf-b">
@@ -43,7 +54,10 @@ $tarih = static fn (string $k): string => preg_match('/^\d{4}-\d{2}-\d{2}$/', (s
     şehir yer almaz; tüm sayılar <?= (int) Gizlilik::YUVARLAMA ?>'in katına yuvarlanır, 1–4 arası sayılar “<?= e(Gizlilik::KUCUK_METIN) ?>” yazılır.
     Arama sorguları yalnız dönemde en az <?= (int) Gizlilik::ARAMA_ESIK ?> kez ve en az bir günde <?= (int) Gizlilik::ARAMA_EN_AZ_ISTEMCI ?> farklı
     cihaz/bağlantıdan aranmışsa ve kişisel veri biçimi taşımıyorsa gösterilir.</p>
-  <?php if ($hata !== ''): ?><div class="alert alert-error" role="alert"><?= e($hata) ?></div><?php endif; ?>
+  <?php if ($hata !== ''): ?><div class="alert alert-error" role="alert"><?= e($hata) ?><?php if ($kalici): ?>
+    <span class="rp-baglanti"><?php if ($baglantilar): ?>Bakın:
+      <?php foreach ($baglantilar as $i => [$ad, $href]): ?><?= $i > 0 ? ' · ' : '' ?><a href="<?= e($href) ?>"><?= e($ad) ?></a><?php endforeach; ?>
+    <?php else: ?>Site yöneticisine bildirin.<?php endif; ?></span><?php endif; ?></div><?php endif; ?>
   <form method="get" action="<?= e(admin_path($ana)) ?>" class="rp-form" data-rapor-pdf>
     <input type="hidden" name="kaynak" value="<?= e($kaynak) ?>">
     <fieldset class="fld rp-donem">
@@ -72,6 +86,7 @@ $tarih = static fn (string $k): string => preg_match('/^\d{4}-\d{2}-\d{2}$/', (s
       <?php endif; ?>
     </div>
   </form>
+  <p class="muted zy-kucuk rp-ortusme">Aynı kişiye aynı dönemi kapsayan çok sayıda (örtüşen) rapor vermeyin; birlikte değerlendirilince küçük sayılar daraltılabilir.</p>
   <p class="muted zy-kucuk">Her indirme işlem kaydına yazılır (yalnız rapor türü ve dönem). Yönetici başına dakikada en çok <?= (int) RaporController::SINIR ?> rapor.</p>
 </section>
 <script src="<?= e(asset('js/admin-rapor-pdf.js')) ?>" defer></script>

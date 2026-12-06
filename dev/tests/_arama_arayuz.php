@@ -39,7 +39,7 @@ $eq('arama-arayuz: JS kişisel kuralı PHP ile aynı', [
 // Gerçek eşitlik: personalKind node ile aynı örneklerde koşturulur (node yoksa atlanır)
 $aaNode = trim((string) shell_exec('command -v node 2>/dev/null'));
 if ($aaNode !== '' && preg_match('/  const personalKind = \(q\) => \{.*?\n  \};\n/s', $aaJs, $aaFn)) {
-    $aaOrnek = ['12345678901', '123 456 789 01', '1234567890', 'TR33 0006 1005 1978 6457 8413 26', 'iban tr330006100519786457841326', '02124531234',
+    $aaOrnek = ['gelir vergisi 2026 158.000', 'kira 2026 1.200.000', 'asgari ücret 2026 22.104,50', '2026 0532 123 45 67', 'vkn 1.234.567.890', '12345678901', '123 456 789 01', '1234567890', 'TR33 0006 1005 1978 6457 8413 26', 'iban tr330006100519786457841326', '02124531234',
         '0212 453 12 34', '600', '034254', 'kdv 12345678901', '1234567890123', '4857 sayılı', 'vkn 123.456.78.90', 'a.b@c.com.tr bilgi',
         '+90 (212) 453 12 34', '0532-123-45-67', 'alo 170', '444 0 486', 'TR33 0006', 'x@y'];
     $aaTmp = tempnam(sys_get_temp_dir(), 'pk') . '.js';

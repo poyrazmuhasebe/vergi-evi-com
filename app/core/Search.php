@@ -672,7 +672,10 @@ final class Search
         }
         // Sorgudaki rakam öbekleri (boşlukla bölünmüş yazımlar dahil: "123 456 789 01")
         $rakam = (string) preg_replace('/\D+/', ' ', $q);
-        foreach ([preg_replace('/(?<=\d)[\s.\-]+(?=\d)/', '', $q), $rakam] as $metin) {
+        // Yıl (19xx/20xx) ve noktalı tutar (1.000.000, 22.104,50) öbekleri komşu öbekle birleştirilmez: "gelir vergisi 2026 158.000"
+        // VKN, "kira 2026 1.200.000" TCKN sayılmaz (PDF rapor bakım turu). Aynı kural search.js ve tablo-suzgec.js'de.
+        $korunan = (string) preg_replace('/(?<![\d.,])((?:19|20)\d{2}|\d{1,3}(?:\.\d{3})+(?:,\d+)?)(?![\d.,])/', '|$1|', $q);
+        foreach ([preg_replace('/(?<=\d)[\s.\-]+(?=\d)/', '', $korunan), $rakam] as $metin) {
             if (preg_match_all('/\d+/', (string) $metin, $m)) {
                 foreach ($m[0] as $d) {
                     if (strlen($d) === 11 && $d[0] !== '0') {

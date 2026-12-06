@@ -34,7 +34,7 @@
     const s = raw.replace(/[\s.\-/]+/g, '').toUpperCase();
     if (/TR\d{24}/.test(s) || /(?<![A-Z0-9])TR\d{2}[0-9A-Z]{20,26}/.test(s)) return 'iban';
     if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(raw)) return 'eposta';
-    for (const t of [raw.replace(/(\d)[\s.\-]+(?=\d)/g, '$1'), raw.replace(/\D+/g, ' ')]) {
+    for (const t of [raw.replace(/(?<![\d.,])((?:19|20)\d{2}|\d{1,3}(?:\.\d{3})+(?:,\d+)?)(?![\d.,])/g, '|$1|').replace(/(\d)[\s.\-]+(?=\d)/g, '$1'), raw.replace(/\D+/g, ' ')]) {
       for (const d of t.match(/\d+/g) || []) {
         if (d.length === 11 && d[0] !== '0') return 'tckn';
         if (d.length === 10) return 'vkn';

@@ -152,6 +152,25 @@ Search::ara('qqxzzv sonuçsuz', 'oneri', true);
 $eq('arama çekirdek: kişisel/e-posta/telefon sorguları günlükte yok', (int) $ac->value('SELECT COUNT(*) FROM arama_kayitlari WHERE sorgu <> ?', ['qqxzzv sonuçsuz']), 0);
 $eq('arama çekirdek: Gunluk::hassas', array_map([Gunluk::class, 'hassas'], ['10000000146', 'a@b.co', '05321234567', '(0212) 453 00 00', 'kdv 2026', 'vuk 232', '001201']),
     [true, true, true, true, false, false, false]);
+// Bakım turu n3 (2026-12-06; biçim tanıma): uçtan uca kayıt — ayrık yıl + tutar kaydedilir; Search::kisiselTur'a takılmayan öbekli kart,
+// gizlenmiş e-posta, etiketli numara ve yazıyla IP kaydedilmez (Gunluk::hassas = KisiselBicim::tur). Numaralar uydurmadır (test kartı).
+foreach (['asgari ücret 2026 22.104', 'kdv 1.000.000', '4111 1111 1111 1111', 'ahmet (at) firma (dot) com', 'tc 123|456|789|01', '192nokta168nokta1nokta10'] as $acQ) {
+    Search::ara($acQ, 'sayfa', true);
+}
+$eq('arama çekirdek: n3 — yıl + tutar kaydedilir, kart/e-posta/etiketli numara/IP kaydedilmez',
+    array_column($ac->fetchAll('SELECT sorgu FROM arama_kayitlari WHERE sorgu <> ? ORDER BY sorgu', ['qqxzzv sonuçsuz']), 'sorgu'),
+    ['asgari ücret 2026 22.104', 'kdv 1.000.000']);
+$ac->delete('arama_kayitlari', 'sorgu <> ?', ['qqxzzv sonuçsuz']);
+// QA bakım turu MAJOR-1 / m4 (gerçek kaydet yolu): görünmez karakterli, düzen dışı ve yıl öbeğiyle başlayan sağlamalı TCKN, önekli telefon,
+// gizlenmiş e-posta ve TR'siz IBAN gövdesi kaydedilmez; yıl + tutar kaydedilir. Numaralar uydurmadır (sağlaması üretildi).
+foreach (["12345\u{200B}678950", "98765\u{00AD}43217", '12 345 678 950', '1 2 3 4 5 6 7 8 9 5 0', '1985 000 0160', '2026 111 111 6', '0532 12 34 567',
+    'ahmet.yilmaz gmail.com', 'ahmet(a)gmail.com', '0006 1005 1978 6457 8413 26', 'vergi 2026 158 000', 'kira 2026 1.200.000'] as $acQ) {
+    Search::ara($acQ, 'sayfa', true);
+}
+$eq('arama çekirdek: QA bakım — görünmez karakter / düzen dışı / yıllı kimlik, telefon, gizlenmiş e-posta, IBAN gövdesi kaydedilmez',
+    array_column($ac->fetchAll('SELECT sorgu FROM arama_kayitlari WHERE sorgu <> ? ORDER BY sorgu', ['qqxzzv sonuçsuz']), 'sorgu'),
+    ['kira 2026 1.200.000', 'vergi 2026 158 000']);
+$ac->delete('arama_kayitlari', 'sorgu <> ?', ['qqxzzv sonuçsuz']);
 
 // --- Arama günlüğü: sayfa her sorguyu, öneri yalnız sonuçsuz; aynı gün + sorgu sayaç
 Search::ara('KDV  Hesaplama', 'sayfa', true);

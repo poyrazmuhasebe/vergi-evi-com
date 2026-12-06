@@ -19,6 +19,7 @@ use App\Controllers\Admin\RaporController;
 use App\Core\Arama\Gunluk;
 use App\Core\Config;
 use App\Core\Database;
+use App\Core\Health;
 use App\Core\Rapor\Donem;
 use App\Core\Rapor\Gizlilik;
 use App\Core\Rapor\RaporPdf;
@@ -161,7 +162,7 @@ $rpYeni = static fn (string $rol, string $ek) => $db->insert('admins', ['usernam
     'password_hash' => password_hash('Rapor-Panel-123', PASSWORD_DEFAULT), 'role' => $rol, 'is_active' => 1, 'must_change_password' => 0, 'created_at' => Database::now()]);
 // Hız sınırı yönetici başınadır: her grup ayrı yönetici (dakikada 10'u aşmasın)
 $rpId = ['z' => $rpYeni('admin', 'z'), 'a' => $rpYeni('admin', 'a'), 'g' => $rpYeni('admin', 'g'), 'h' => $rpYeni('admin', 'h'), 'h2' => $rpYeni('admin', 'h2'),
-    'k' => $rpYeni('admin', 'k'), 'rl' => $rpYeni('admin', 'rl'), 'seo' => $rpYeni('seo', 'seo'), 'icerik' => $rpYeni('icerik', 'ic')];
+    'k' => $rpYeni('admin', 'k'), 'n4' => $rpYeni('admin', 'n4'), 'rl' => $rpYeni('admin', 'rl'), 'seo' => $rpYeni('seo', 'seo'), 'icerik' => $rpYeni('icerik', 'ic')];
 $rpKullanici = (string) $db->value('SELECT username FROM admins WHERE id = ?', [$rpId['z']]);
 $rpScript = sys_get_temp_dir() . '/rp-istek-' . getmypid() . '.php';
 $rpSar = 'function header(string $h, bool $r = true, int $c = 0): void { $GLOBALS["__rp_h"][] = $h; \header($h, $r, $c); }';
@@ -411,6 +412,10 @@ try {
         'ua' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'k' => '', 's' => '', 'l' => 1, 'dl' => 'tr', 'r' => '']) . "\n");
     $db->query('DELETE FROM ' . Depo::GUNLUK . ' WHERE gun = ?', [$dun]);
     $rpAuditOnce = count($rpAudit());
+    /** Bakım turu n4: bu dosyanın ürettiği "bekleme" günlük satırları (test günlüğü: Logger::dir() test önbelleğinde; alt süreç de aynısına yazar) */
+    $rpGunlukSatir = static fn (): array => array_values(array_filter(preg_split('/\R/u', (string) @file_get_contents(App\Core\Logger::dir() . '/app-' . date('Y-m') . '.log')) ?: [],
+        static fn (string $l): bool => str_contains($l, 'PDF rapor üretilmedi, ziyaretçi verisi bekleniyor')));
+    $rpGunlukOnce = count($rpGunlukSatir());
     $kilit = Depo::kilitle(false);
     try {
         $t0 = microtime(true);
@@ -463,6 +468,177 @@ try {
         return $out;
     })(), [false, false, true]);
 
+    // ---------- Bakım turu (QA n4): bekleme nedeni, ileti, günlük (seyreltme, kişisel veri yok), panel bağlantıları, sağlık uyarısı ----------
+    $rpYasakGunluk = ['198.51.100', '203.0.113', 'Mozilla', 'Chrome', 'RpTestUA', 'kdv hesaplama', 'fedcba', '0123456789abcdef', $rpYon . '/', ROOT_PATH, '/araclar/'];
+    $rpGunlukTemiz = static fn (array $satirlar): array => array_values(array_filter($rpYasakGunluk, static fn (string $y): bool => str_contains(implode("\n", $satirlar), $y)));
+    $rpYeniSatir = array_slice($rpGunlukSatir(), $rpGunlukOnce);
+    $eq('n4 günlük: kilit başkasındayken bekleme "aktarim" (geçici) INFO olarak bir kez yazılır; IP/UA/sorgu/yol yok', [count($rpYeniSatir),
+        str_contains($rpYeniSatir[0] ?? '', '] INFO: '), str_contains($rpYeniSatir[0] ?? '', 'neden: aktarim (aktarım sürüyor, geçici); takılan gün ' . $dun),
+        str_contains($rpYeniSatir[0] ?? '', 'rapor ziyaretci, dönem '), $rpGunlukTemiz($rpYeniSatir)], [1, true, true, true, []]);
+
+    $rpKuyrukAd = static fn (string $g, string $saat, string $ek = ''): string => Kayit::dizin() . '/kuyruk-' . (new DateTimeImmutable($g . ' ' . $saat, $rpTz))->format('YmdHi') . '.jsonl' . $ek;
+    $rpSatirJson = json_encode(['t' => (new DateTimeImmutable($dun . ' 10:00:30', $rpTz))->getTimestamp(), 'ip' => '198.51.100.24', 'z' => '0123456789abcdef', 'm' => 'G',
+        'y' => '/araclar/kdv-hesaplama', 'd' => 200, 'ua' => 'Mozilla/5.0 RpTestUA/7.7', 'k' => '', 's' => '', 'l' => 1, 'dl' => 'tr', 'r' => '']) . "\n";
+    $rpOnceki = (new DateTimeImmutable($dun, $rpTz))->modify('-1 day')->format('d.m.Y');
+    $rpYolYok = static fn (string $m): bool => !str_contains($m, $rpYon . '/') && !str_contains($m, 'yonetim') && !str_contains($m, ROOT_PATH);
+
+    // Uçtan uca "takili": dünün 10:00 dosyası taşınamıyor (chattr +i; QA n4 senaryosu). Aktarım bu istekte yapılır, dosya kalır, yaşı ≥ ESIK_DK.
+    $rpTakiliGirdi = null;
+    $rpChattr = function_exists('posix_geteuid') && posix_geteuid() === 0 && $rpArac('chattr');
+    if ($rpChattr) {
+        $f = $rpKuyrukAd($dun, '10:00');
+        file_put_contents($f, $rpSatirJson);
+        exec('chattr +i ' . escapeshellarg($f) . ' 2>&1', $rpCikti, $rpRc);
+        if ($rpRc === 0) {
+            $once1 = count($rpGunlukSatir());
+            try {
+                [$k, $o, $h, $fl] = $rpIstek('/ziyaretciler/rapor-pdf?donem=son7', 'n4');
+                [$k2, , , $fl2] = $rpIstek('/ziyaretciler/genel-rapor-pdf?donem=son30', 'n4');
+                $kaldi = is_file($f);
+            } finally {
+                exec('chattr -i ' . escapeshellarg($f) . ' 2>&1');
+                @unlink($f);
+            }
+            $g = $fl[RaporController::GIRDI] ?? [];
+            $rpTakiliGirdi = $g;
+            $hm = (string) ($g['hata'] ?? '');
+            $yeni = array_slice($rpGunlukSatir(), $once1);
+            $eq('n4 uçtan uca (taşınamayan kuyruk dosyası, chattr +i): 302 panel, PDF yok, neden "takili", kalıcı ileti (gün, süre, taşınamıyor, 7 gün, önceki güne kadar öneri), "birkaç dakika" yok, yönetim yolu yok', [
+                $k, str_starts_with($o, '%PDF-'), str_ends_with((string) ($h['location'] ?? ''), $rpYon . '/ziyaretciler#rapor-pdf'), $kaldi, $g['neden'] ?? null,
+                str_starts_with($hm, 'PDF rapor indirilemedi: Ziyaretçi kuyruğunda ' . Donem::tarihMetni($dun) . ' gününe ait, '), (bool) preg_match('/, \d+ (saattir|dakikadır) aktarılamayan/u', $hm),
+                str_contains($hm, 'taşınamıyor'), str_contains($hm, Depo::KUYRUK_EN_ESKI_GUN . ' gün sonra beklenmez'), str_contains($hm, 'bitişi en geç ' . $rpOnceki . ' seçebilirsiniz'),
+                str_contains($hm, 'sistem günlüğüne kaydedildi') && str_contains($hm, 'yazma iznini kontrol edin'), str_contains($hm, 'Birkaç dakika'), $rpYolYok($hm), $k2, ($fl2[RaporController::GIRDI]['neden'] ?? null)],
+                [302, false, true, true, 'takili', true, true, true, true, true, true, false, true, 302, 'takili']);
+            $eq('n4 günlük (takili): iki istekte tek ERROR satırı (seyreltme: aynı neden + gün saatte bir), neden/gün/dosya adı/süre/rapor yazılı, kişisel veri yok', [
+                count($yeni), str_contains($yeni[0] ?? '', '] ERROR: '), str_contains($yeni[0] ?? '', 'neden: takili (kuyruk dosyası takılı ya da taşınamıyor, kalıcı); takılan gün ' . $dun),
+                str_contains($yeni[0] ?? '', 'en eskisi ' . basename($f) . ', '), $rpGunlukTemiz($yeni)], [1, true, true, true, []]);
+        } else {
+            @unlink($f);
+            $rpChattr = false;
+        }
+    }
+    if (!$rpChattr) {
+        echo "BİLGİ: chattr kullanılamıyor (root/ext4 değil) — taşınamayan dosyanın uçtan uca denemesi atlandı (sınıflama doğrudan sınanır).\n";
+    }
+
+    // Uçtan uca "zaman": dünün yarım aktarım dosyasının değişiklik zamanı 3 gün ileride (Depo o zamana dek yeniden denemez)
+    $f = $rpKuyrukAd($dun, '10:00', '.isleniyor');
+    file_put_contents($f, $rpSatirJson);
+    touch($f, time() + 3 * 86400);
+    $once1 = count($rpGunlukSatir());
+    try {
+        [$k, $o, , $fl] = $rpIstek('/ziyaretciler/rapor-pdf?donem=son7', 'n4');
+        $kaldi = is_file($f);
+    } finally {
+        @unlink($f);
+    }
+    $hm = (string) ($fl[RaporController::GIRDI]['hata'] ?? '');
+    $yeni = array_slice($rpGunlukSatir(), $once1);
+    $eq('n4 uçtan uca (gelecek tarihli .isleniyor): 302, PDF yok, neden "zaman", ileti "sunucu saati" + öneri; tek ERROR satırı, kişisel veri yok', [$k, str_starts_with($o, '%PDF-'), $kaldi,
+        $fl[RaporController::GIRDI]['neden'] ?? null, str_contains($hm, 'değişiklik zamanı ileri bir tarihte (sunucu saati kaymış olabilir)'), str_contains($hm, 'bitişi en geç ' . $rpOnceki),
+        $rpYolYok($hm), count($yeni), str_contains($yeni[0] ?? '', '] ERROR: ') && str_contains($yeni[0] ?? '', 'neden: zaman (zaman damgası tutarsız, kalıcı)'), $rpGunlukTemiz($yeni)],
+        [302, false, true, 'zaman', true, true, true, 1, true, []]);
+
+    // Sınıflama (doğrudan; "şimdi" denetimli): dünün 23:59 dosyası gece 00:10'da geçici, 05:00'te kalıcı; kilit alınamadıysa hep geçici
+    $rpSon7 = static fn (string $saat): Donem => Donem::coz(['donem' => 'son7'], new DateTimeImmutable($bugun . ' ' . $saat, $rpTz));
+    $rpSinif = static fn (?array $b): ?array => $b === null ? null : [$b['neden'], $b['kalici'], $b['gun'], $b['sayi'], $b['yasDk']];
+    $sonuc = [];
+    $f = $rpKuyrukAd($dun, '23:59');
+    file_put_contents($f, '');
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('00:10'), $db));
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('05:00'), $db));
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('05:00'), $db, false));
+    $rpB = ['takili' => RaporController::ziyaretciBekleme($rpSon7('05:00'), $db), 'gecici' => RaporController::ziyaretciBekleme($rpSon7('00:10'), $db)];
+    $f2 = $rpKuyrukAd($once, '12:00');
+    file_put_contents($f2, '');
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('05:00'), $db));   // en eski dosya belirler: gün = önceki gün, 2 dosya
+    @unlink($f2);
+    @unlink($f);
+    $f3 = $rpKuyrukAd($dun, '10:00', '.isleniyor');
+    file_put_contents($f3, '');
+    touch($f3, $rpSon7('00:10')->simdi + 86400);
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('00:10'), $db, false));   // ileri zaman: kilit alınamasa da "zaman"
+    $rpB['zaman'] = RaporController::ziyaretciBekleme($rpSon7('00:10'), $db);
+    @unlink($f3);
+    file_put_contents($rpKuyrukAd($dun, '10:00', '.hata'), '');
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('05:00'), $db));   // .hata beklenmez, dün özetli → null
+    @unlink($rpKuyrukAd($dun, '10:00', '.hata'));
+    // Kuyruk boş, dün özetlenmemiş (ham kayıt var)
+    $rpOzetYedek = $db->fetchAll('SELECT * FROM ' . Depo::GUNLUK . ' WHERE gun = ?', [$dun]);
+    $db->query('DELETE FROM ' . Depo::GUNLUK . ' WHERE gun = ?', [$dun]);
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('00:10'), $db));
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('05:00'), $db));
+    $sonuc[] = $rpSinif(RaporController::ziyaretciBekleme($rpSon7('05:00'), $db, false));
+    $rpB['ozet'] = RaporController::ziyaretciBekleme($rpSon7('05:00'), $db);
+    $rpB['ozetGecici'] = RaporController::ziyaretciBekleme($rpSon7('00:10'), $db);
+    foreach ($rpOzetYedek as $r) {
+        $db->insert(Depo::GUNLUK, $r);
+    }
+    $eq('n4 sınıflama: aktarım (<' . RaporController::ESIK_DK . ' dk ya da kilit alınamadı) geçici; takılı dosya, ileri zaman, özetlenemeyen gün (≥ eşik) kalıcı; en eski dosyanın günü; .hata beklenmez', $sonuc, [
+        ['aktarim', false, $dun, 1, 10], ['takili', true, $dun, 1, 300], ['aktarim', false, $dun, 1, 300], ['takili', true, $once, 2, 2459], ['zaman', true, $dun, 1, 849],
+        null, ['ozet', false, $dun, 0, 10], ['ozet', true, $dun, 0, 300], ['aktarim', false, $dun, 0, 300]]);
+
+    $iletiler = array_map([RaporController::class, 'beklemeIletisi'], $rpB);
+    $eq('n4 ileti: geçici (aktarım, kısa özet) = "birkaç dakika" iletisi; kalıcılar nedene göre (takılı: 5 saattir + taşınamıyor; zaman: sunucu saati; özet: özetlenemiyor), hepsinde önceki güne kadar öneri, yönetim yolu yok', [
+        $iletiler['gecici'] === RaporController::BEKLIYOR, $iletiler['ozetGecici'] === RaporController::BEKLIYOR,
+        str_contains($iletiler['takili'], Donem::tarihMetni($dun) . ' gününe ait, 5 saattir aktarılamayan kayıt dosyası var (dosya taşınamıyor'),
+        str_contains($iletiler['zaman'], 'sunucu saati kaymış olabilir'), str_contains($iletiler['ozet'], 'günü 5 saattir özetlenemiyor'),
+        array_map(static fn (string $m): bool => str_contains($m, 'bitişi en geç ' . $rpOnceki . ' seçebilirsiniz.'), [$iletiler['takili'], $iletiler['zaman'], $iletiler['ozet']]),
+        array_map($rpYolYok, $iletiler), array_map(static fn (string $m): bool => str_contains($m, 'Birkaç dakika'), [$iletiler['takili'], $iletiler['zaman'], $iletiler['ozet']])],
+        [true, true, true, true, true, [true, true, true], array_fill_keys(array_keys($iletiler), true), [false, false, false]]);
+
+    // Günlük: özet (kalıcı) ilk kez → ERROR; aynısı ikinci kez → yazılmaz; IP/UA yok
+    $once1 = count($rpGunlukSatir());
+    RaporController::beklemeGunlugu($rpB['ozet'], 'genel', $rpSon7('05:00'));
+    RaporController::beklemeGunlugu($rpB['ozet'], 'genel', $rpSon7('05:00'));
+    $yeni = array_slice($rpGunlukSatir(), $once1);
+    $eq('n4 günlük (özet, kalıcı): tek ERROR satırı (ikinci çağrı seyreltilir), "kuyruk boş, gün N dakika önce bitti", kişisel veri yok', [count($yeni),
+        str_contains($yeni[0] ?? '', '] ERROR: ') && str_contains($yeni[0] ?? '', 'neden: ozet (gün henüz özetlenmedi, kalıcı); takılan gün ' . $dun . '; kuyruk boş, gün 300 dakika önce bitti; rapor genel'),
+        $rpGunlukTemiz($yeni)], [1, true, []]);
+
+    // Panel: kalıcı beklemede uyarının altında Kurulum kontrolleri + Hata günlüğü bağlantıları (url ile); geçicide yok
+    $rpKaliciGirdi = $rpTakiliGirdi ?? ['donem' => 'son7', 'bas' => '', 'bit' => '', 'hata' => 'PDF rapor indirilemedi: ' . $iletiler['takili'], 'tur' => 'ziyaretci', 'neden' => 'takili'];
+    [$k, $o] = $rpIstek('/ziyaretciler', 'h', [RaporController::GIRDI => $rpKaliciGirdi]);
+    [$k2, $o2] = $rpIstek('/ziyaretciler', 'h', [RaporController::GIRDI => ['donem' => 'son7', 'bas' => '', 'bit' => '', 'hata' => 'PDF rapor indirilemedi: ' . RaporController::BEKLIYOR, 'tur' => 'ziyaretci', 'neden' => '']]);
+    $eq('n4 panel: kalıcı beklemede uyarı + "Bakın:" Kurulum kontrolleri (Özet#kurulum-kontrolleri) · Hata günlüğü bağlantıları; geçici beklemede bağlantı yok; CSP', [$k,
+        (bool) preg_match('/role="alert">PDF rapor indirilemedi: Ziyaretçi kuyruğunda/u', $o), str_contains($o, 'class="rp-baglanti"'),
+        str_contains($o, '<a href="' . path($rpYon) . '#kurulum-kontrolleri">Kurulum kontrolleri</a>'), str_contains($o, '<a href="' . path($rpYon . '/gunluk') . '">Hata günlüğü</a>'),
+        (bool) preg_match('/\son[a-z]+\s*=/i', $o), $k2, str_contains($o2, 'role="alert">PDF rapor indirilemedi: ' . RaporController::BEKLIYOR), str_contains($o2, 'rp-baglanti')],
+        [200, true, true, true, true, false, 200, true, false]);
+    $f = $rpKuyrukAd($once, '12:00');
+    file_put_contents($f, '');   // kurulum kontrolleri listesi boş olmasın (takılı kuyruk uyarısı)
+    [$k, $o] = $rpIstek('', 'h');
+    @unlink($f);
+    $eq('n4 panel: Özet sayfasındaki kurulum kontrolleri bölümünün çapası var (bağlantının hedefi) ve takılı kuyruk uyarısı listede', [$k, str_contains($o, 'id="kurulum-kontrolleri"'),
+        str_contains($o, 'Ziyaretçi kuyruğu takılı: 1 kuyruk dosyası')], [200, true, true]);
+
+    // Sağlık uyarısı (Health::ziyaretciKuyrukUyarisi; Kurulum kontrolleri listesinde 'warning')
+    $eq('n4 sağlık: takılı ziyaretçi kuyruğu uyarısı (yalnız eski ya da ileri zamanlı dosyada; genç, .hata ve 7 günden eski dosyada yok), Health::checks içinde warning', (static function () use ($rpTz): array {
+        $simdi = time();
+        $ad = static fn (int $t, string $ek = ''): string => Kayit::dizin() . '/kuyruk-' . (new DateTimeImmutable('@' . $t))->setTimezone($rpTz)->format('YmdHi') . '.jsonl' . $ek;
+        $out = [Health::ziyaretciKuyrukUyarisi($simdi)];
+        foreach ([[$simdi - 300, ''], [$simdi - 3 * 86400, '.hata'], [$simdi - 20 * 86400, '']] as [$t, $ek]) {
+            file_put_contents($ad($t, $ek), '');
+        }
+        $out[] = Health::ziyaretciKuyrukUyarisi($simdi);
+        file_put_contents($ad($simdi - 3 * 3600 - 60), '');
+        $m = (string) Health::ziyaretciKuyrukUyarisi($simdi);
+        $out[] = [str_starts_with($m, 'Ziyaretçi kuyruğu takılı: 1 kuyruk dosyası ' . (Health::KUYRUK_UYARI_SN / 3600) . ' saatten uzun süredir aktarılmadı'),
+            str_contains($m, '3 saat önce'), str_contains($m, 'aktarımı bu dosyaları taşıyamıyordur') && str_contains($m, 'yazma iznini kontrol edin'), !str_contains($m, 'Hata günlüğünde') && !preg_match('#(storage/|app/|/yonetim|' . preg_quote(ROOT_PATH, '#') . ')#', $m), str_contains($m, 'ileri bir tarihte')];
+        $c = array_values(array_filter(Health::checks(), static fn (array $h): bool => str_starts_with($h['message'], 'Ziyaretçi kuyruğu takılı')));
+        $out[] = [count($c), $c[0]['level'] ?? ''];
+        $ileri = $ad($simdi - 600, '.isleniyor');
+        file_put_contents($ileri, '');
+        touch($ileri, $simdi + 86400);
+        $m = (string) Health::ziyaretciKuyrukUyarisi($simdi);
+        $out[] = [str_contains($m, '1 yarım kalmış aktarım dosyasının değişiklik zamanı ileri bir tarihte'), str_contains($m, '1 kuyruk dosyası')];
+        foreach (glob(Kayit::dizin() . '/kuyruk-*') ?: [] as $f) {
+            @unlink($f);
+        }
+        $out[] = Health::ziyaretciKuyrukUyarisi($simdi);
+        return $out;
+    })(), [null, null, [true, true, true, true, false], [1, 'warning'], [true, true], null]);
+
     // ---------- Panel formu ----------
     [$k, $o] = $rpIstek('/ziyaretciler', 'h');
     $eq('panel özet: PDF rapor bölümü (fieldset/legend, 6 dönem, özel tarih alanları JS\'siz görünür, genel düğme, ayrı betik), CSP', [$k, $rpSorun($o),
@@ -494,6 +670,11 @@ try {
     [$k, $o] = $rpIstek('/arama-kayitlari', 'h');
     $eq('panel arama kayıtları (tam yönetici): genel rapor düğmesi var; form [data-liste-sonuc] dışında', [$k, str_contains($o, 'genel-rapor-pdf'),
         strpos($o, 'id="rapor-pdf"') > strpos($o, 'data-liste-sonuc')], [200, true, true]);
+    $rpN5 = 'Aynı kişiye aynı dönemi kapsayan çok sayıda (örtüşen) rapor vermeyin; birlikte değerlendirilince küçük sayılar daraltılabilir.';
+    [, $oz] = $rpIstek('/ziyaretciler', 'h');
+    [, $oa] = $rpIstek('/arama-kayitlari', 'seo');
+    $eq('n5 panel notu (örtüşen raporlar): Ziyaretçiler ve Arama kayıtları rapor kutusunda (tek parça), birer kez', [substr_count($oz, $rpN5), substr_count($oa, $rpN5),
+        substr_count($o, $rpN5)], [1, 1, 1]);
     [$k, $o] = $rpIstek('/ziyaretciler', 'h', [RaporController::GIRDI => ['donem' => 'ozel', 'bas' => '2026-11-01', 'bit' => '2099-01-01', 'hata' => 'PDF rapor indirilemedi: Bitiş tarihi en geç dün olabilir (rapor bugünü içermez).', 'tur' => 'ziyaretci']]);
     $eq('panel: hatalı dönemden dönüşte uyarı formun yanında (role=alert) ve girilen değerler korunur', [$k, (bool) preg_match('/role="alert">PDF rapor indirilemedi: Bitiş tarihi en geç dün olabilir \(rapor bugünü içermez\)\./', $o),
         str_contains($o, 'value="ozel" checked'), str_contains($o, 'name="bas" value="2026-11-01"'), str_contains($o, 'name="bit" value="2099-01-01"')], [200, true, true, true, true]);

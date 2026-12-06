@@ -15,6 +15,9 @@ declare(strict_types=1);
  *                          beyannamesi", "yurt dışı", "demir kdv"). Düşürür: belirsiz bir AD (erkek/kadin listesinde) + ikinci bir
  *                          belirsiz ad ya da soyad ("deniz umut", "fatih aydın"); kesin ad/soyad zaten tek başına düşürür ("umut kaya").
  *                          Yalnız belirsiz soyadlarından oluşan sorgu ("altın gümüş", "demir çelik") düşmez (kişi adı değil, ürün/sektör).
+ *  - ekliSozcuk          : kesin ad + çekim eki biçiminde olup ASCII yazımı da olağan sözcük olan sözcükler (arif + e → arife,
+ *                          tarhan + a → tarhana); ad sayılmaz. Türkçe harfle farklı yazılanlar ("yaşını", "eşinin") yazım uyumuyla
+ *                          zaten ayrılır, listeye girmez; ASCII "yasinin", "esinin" addır.
  *  - ifadeler            : ad içeren ama kişi olmayan yerleşik ifadeler (ilçe, üniversite, kurum adları); kontrolden önce sorgudan
  *                          çıkarılır ("yunus emre vergi dairesi" düşmez; "yunus emre yılmaz" yine düşer).
  * Bakım: yeni araç/sayfa adı bir adla çakışırsa (dev/tests/_rapor_verisi.php araç adlarını tarar) sözcük 'belirsiz'e ya da ifade
@@ -127,7 +130,12 @@ return [
         // vergi dairesi / ilçe adı olan adlar ve soyadlar (app/tools/vergidairesi/data.php ile tarandı)
         'karataş', 'karakuş', 'gönen', 'bozkurt', 'gökalp', 'arda', 'selim', 'altıntaş', 'demirci', 'türkoğlu', 'korkut', 'kumru', 'özalp',
         'sarıkaya', 'aras', 'eyüp', 'keleş', 'tunca',
+        // QA yeniden denetim n1 (2026-12-06): site içeriğinde olağan sözcük olarak geçen adlar/soyadlar ("vergi ziyaı", "evrak aslı",
+        // "duran varlık", "demirbaş", "sona eren", "fahrî", "aslan payı", "koç burcu", "bilgine", "kalkanı", "erbaş", "öneri")
+        'ziya', 'aslı', 'duran', 'demirbaş', 'eren', 'fahri', 'aslan', 'burcu', 'bilgin', 'kalkan', 'erbaş', 'öner',
     ],
+    // Kök + ek biçiminde ama olağan sözcük (QA n1; bakım turu m5'te kök listesi yerine sözcük listesine indirildi: "yasinin maaşı" addır)
+    'ekliSozcuk' => ['arife', 'tarhana'],
     // Ad içeren yerleşik ifadeler (kişi değil): ad kontrolünden önce sorgudan çıkarılır.
     'ifadeler' => [
         'yunus emre', 'mimar sinan', 'fatih sultan mehmet', 'mustafa kemal', 'kemal paşa', 'mustafa kemal paşa', 'gazi osman paşa',
@@ -136,5 +144,7 @@ return [
         // vergi dairesi adları (kişi adı taşıyan ya da ad + ek gibi görünen; app/tools/vergidairesi/data.php ile tarandı)
         'yahya galip', 'muhammet karagüzel', 'koca seyit', 'süleyman nazif', 'cahit sıtkı tarancı', 'asım gündüz', 'hasan tahsin',
         'adil oral', 'şehit cihan güneş', 'ali fuat cebesoy', 'namık kemal', 'topçu meydanı', 'tunceli', 'kürtün',
+        // bitişik ad + soyad gibi görünen yer adları (QA n7 bitişik ad-soyad kuralı; site içeriği ve vergi dairesi listesiyle tarandı)
+        'çankaya',
     ],
 ];

@@ -4,7 +4,7 @@
   <?php if (App\Core\Yetki::menuGorebilir($admin, 'onbellek-temizle')): ?><form method="post" action="<?= e(admin_path('onbellek-temizle')) ?>"><?= csrf_field() ?><button class="btn btn-ghost btn-sm" type="submit"><?= icon('refresh') ?> Önbelleği temizle</button></form><?php endif; ?>
 </div>
 <?php if ($health): ?>
-<section class="card">
+<section class="card" id="kurulum-kontrolleri">
   <h2>Kurulum kontrolleri</h2>
   <ul class="health-list">
   <?php foreach ($health as $h): ?>

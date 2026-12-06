@@ -14,7 +14,7 @@ use App\Core\TextMatch;
  * Anonim arama günlüğü (tablo arama_kayitlari; migration 0068, KVKK Aydınlatma Metni satırı).
  * Yalnız normalleştirilmiş sorgu (≤ 80 karakter), sonuç sayısı, yüzey ve gün tutulur; IP, çerez, oturum ya da zaman damgası YOK.
  * Aynı gün + yüzey + sorgu tek satırdır, sayaç artar. 90 günden eski satırlar app/cli/bakim.php ile silinir.
- * Kişisel veri biçimli sorgular (TCKN, VKN, IBAN, e-posta, telefon, 7+ haneli sayı) asla yazılmaz.
+ * Kişisel veri biçimli sorgular (sağlamalı TCKN/VKN, IBAN, e-posta, telefon, kart, aralıksız 10+ haneli sayı, IP; KisiselBicim) yazılmaz.
  * Yüzey 'sayfa' (/arama) her sorguyu, 'oneri' (yazarken öneri kutusu) yalnız sonuçsuz sorguları yazar: her tuş vuruşundaki
  * yarım kelimeler popüler listesini kirletmesin, öneri ucu her istekte veritabanına yazmasın. Salt rakamlı öneri sorguları
  * (yazılmakta olan kimlik/telefon numarası önekleri) hiç yazılmaz.
@@ -35,22 +35,15 @@ final class Gunluk
     public const ISTEMCI_SAAT = 30;
     public const GUNLUK_SATIR = 3000;
 
-    /** Sorgu günlüğe yazılamayacak kadar hassas mı (kişisel veri biçimi)? */
+    /**
+     * Sorgu günlüğe yazılamayacak kadar hassas mı (kişisel veri BİÇİMİ: e-posta, IBAN, sağlamalı TCKN/VKN, telefon, Luhn'lu kart,
+     * aralıksız 10+ hane, IP). Kural tek yerde: KisiselBicim::tur (görünmez biçim karakterleri atılır, NFKC, Unicode rakam; harfle
+     * kesilmeyen öbeklerin her penceresi — TCKN ve önekli telefon düzenden bağımsız, VKN/kart yıl/tutar öbeği yoksa düzenden bağımsız).
+     * Ayrık yıl + tutar ("asgari ücret 2026 22.104", "kdv 1.000.000") kaydedilir; dışarı verilen rapor 7+ haneli sayıyı yine gizler.
+     */
     public static function hassas(string $q): bool
     {
-        if (Search::kisiselTur($q) !== null || str_contains($q, '@')) {
-            return true;
-        }
-        // Telefon: (+90) (0) 5xx/2xx/3xx/4xx xxx xx xx
-        if (preg_match('/(?:\+?\s*90[\s.\-]*)?(?:0[\s.\-]*)?\(?[2-5]\d{2}\)?[\s.\-]*\d{3}[\s.\-]*\d{2}[\s.\-]*\d{2}/', $q)) {
-            return true;
-        }
-        // Uzun sayı dizileri (kart, abone, sicil numaraları …). Tam genişlik/biçimli rakamlar NFKC ile ASCII'ye; rakamlar arasındaki
-        // harf ya da rakam olmayan HER ayırıcı birleştirilir (PDF rapor QA MAJOR-1 / yeniden denetim n2).
-        if (class_exists(\Normalizer::class)) {
-            $q = (string) (\Normalizer::normalize($q, \Normalizer::FORM_KC) ?: $q);
-        }
-        return (bool) preg_match('/\d{7,}/u', (string) preg_replace('/(?<=\d)[^\p{L}\p{N}]+(?=\d)/u', '', $q));
+        return KisiselBicim::tur($q) !== null;
     }
 
     /** Görüntü biçimi: Türkçe küçük harf, tek boşluk, en çok 80 karakter. */

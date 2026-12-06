@@ -152,7 +152,10 @@ final class AramaRaporu
     {
         $y = [
             'Arama günlüğü anonimdir: IP, çerez, oturum ve saat tutulmaz; yalnız gün, normalleştirilmiş sorgu (küçük harf), sonuç sayısı ve aramanın yapıldığı yer. '
-                . 'Aynı cihaz/bağlantı aynı sorguyu günde bir kez saydırır. Kişisel veri biçimli sorgular (TC kimlik, vergi no, IBAN, e-posta, telefon, 7+ haneli sayı) hiç kaydedilmez.',
+                . 'Aynı cihaz/bağlantı aynı sorguyu günde bir kez saydırır. TC kimlik, vergi no, IBAN, e-posta, telefon, kart numarası ve IP adresi biçimli '
+                . 'sorgular ile 10+ haneli bitişik sayılar kaydedilmez (biçim ve sağlama hanesiyle, her öbeklemede ve görünmez karakterler atılarak '
+                . 'tanınır; yıl ya da tutarla yan yana yazılmış vergi no ve kart numarasının bazı yazımları sayılı olağan sorgudan ayırt edilemediği için '
+                . 'kaydedilebilir; kaydedilen öteki sayılı sorgular da raporda aşağıdaki kurallarla gizlenir).',
             'Raporda sorgu metni yalnız dönemde en az ' . Gizlilik::ARAMA_ESIK . ' kez ve en az bir günde ' . Gizlilik::ARAMA_EN_AZ_ISTEMCI . ' farklı cihaz/bağlantıdan '
                 . '(aynı kişinin iki cihazı iki ayrı sayılabilir) aranmışsa ve kişisel veri biçimi taşımıyorsa gösterilir: kişi adı ya da '
                 . 'soyadı içeren (sonuç bulsa da), e-posta (gizlenmiş yazımlar dahil), IP adresi, URL/alan adı, adres, plaka, herhangi bir ayırıcıyla bölünmüş 7+ haneli '

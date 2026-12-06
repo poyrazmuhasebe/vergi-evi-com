@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Rapor;
 
 use App\Core\Arama\Gunluk;
+use App\Core\Arama\KisiselBicim;
 use App\Core\Config;
 use App\Core\Search;
 
@@ -17,8 +18,8 @@ use App\Core\Search;
  *  - Tablo satırı: eşik sayısı (kişiye en yakın sayım: günlük tekil toplamı ya da ziyaret) KUCUK'tan küçükse satır "Diğer"e toplanır;
  *    süzgeçten düşen (gizli) satırlar da "Diğer"e gider. Adı "Diğer" olan gerçek değer de "Diğer"e karışır.
  *  - Arama sorgusu: dönemde en az ARAMA_ESIK kez + aynı gün en az ARAMA_EN_AZ_ISTEMCI farklı istemci (tek kişinin her gün aynı şeyi
- *    araması yetmez) + içerik süzgeci (sorguNedeni: NFKC, her ayırıcıyla bölünmüş 7+ rakam, IP, e-posta ve gizlenmiş yazımı, URL,
- *    ad/soyad, 5'ten çok sözcük, Latin dışı yazı …).
+ *    araması yetmez) + içerik süzgeci (sorguNedeni: kayıt anı tanıyıcısı KisiselBicim EK KATMAN olarak, üstüne SIKI kurallar: her
+ *    ayırıcıyla bölünmüş 7+ rakam, geniş IP, e-posta ve gizlenmiş yazımı, URL, ad/soyad, 5'ten çok sözcük, Latin dışı yazı …).
  *  - Sayfa yolu: yalnız herkese açık yollar; ad, rapor sınıfında veritabanındaki herkese açık kayıttan (araç/sayfa/kategori/kurum) çözülür.
  */
 final class Gizlilik
@@ -43,9 +44,26 @@ final class Gizlilik
     public const OS_AILELERI = ['Windows' => 'Windows', 'Android' => 'Android', 'iOS' => 'iOS', 'iPadOS' => 'iPadOS', 'macOS' => 'macOS', 'Mac OS' => 'macOS',
         'Linux' => 'Linux', 'Chrome OS' => 'ChromeOS', 'ChromeOS' => 'ChromeOS', 'HarmonyOS' => 'HarmonyOS'];
 
-    /** E-posta sağlayıcıları: sorguda geçerse e-posta (ya da gizlenmiş e-posta) sayılır. */
-    private const EPOSTA_SAGLAYICI = ['gmail', 'googlemail', 'hotmail', 'outlook', 'yahoo', 'icloud', 'yandex', 'mynet', 'msn', 'protonmail',
-        'proton', 'gmx', 'aol', 'ttmail', 'superonline', 'windowslive'];
+    /**
+     * Yönlendirende düşen iç/yerel alan sonları (RFC 6761/6762/8375 ve yaygın ev ağı adları): .local, .lan, .home(.arpa), .internal, .box
+     * (fritz.box), .router, .modem, .gateway, .ip (speedport.ip) …
+     */
+    private const IC_TLD = 'localhost|local|lan|internal|intranet|corp|home|localdomain|private|test|invalid|example|onion|arpa|box|router|modem|gateway|'
+        . 'ip|domain|wlan|dhcp|homenet|mshome\.net|localnet|workgroup|priv|alt';
+
+    /**
+     * Yönlendirende düşen alanlar (alt alanlarıyla): IP gömülü joker DNS (nip.io, sslip.io, xip.io, *.ipv6-literal.net), yerel test adları,
+     * modem/router yönetim adları (fritz.box, myfritz.net, routerlogin.net, tplinkwifi.net, speedport.ip, asusrouter.com, …), kişisel
+     * dinamik DNS (duckdns, no-ip, dyndns, ddns.net, synology.me, myqnapcloud …) ve tünel adresleri (ngrok, trycloudflare, loca.lt …):
+     * hepsi tek bir evi/kişiyi ya da geliştirme makinesini işaret eder (QA n7).
+     */
+    private const IC_ALAN = 'nip\.io|sslip\.io|xip\.io|localtest\.me|lvh\.me|traefik\.me|ipv6-literal\.net|fritz\.box|myfritz\.net|routerlogin\.(?:net|com)|'
+        . 'tplinkwifi\.net|tplinklogin\.net|tplinkrepeater\.net|tplinkmodem\.net|mywifiext\.(?:net|com)|asusrouter\.com|router\.asus\.com|'
+        . 'miwifi\.com|huaweimobilewifi\.com|dlinkrouter\.local|airtelwifi\.com|zyxel\.ip|speedport\.ip|easy\.box|'
+        . 'duckdns\.org|no-ip\.(?:com|org|biz|info)|noip\.me|ddns\.net|hopto\.org|zapto\.org|sytes\.net|serveftp\.com|dyndns\.org|dyndns\.info|'
+        . 'dynu\.net|dnsalias\.(?:com|net|org)|homeip\.net|synology\.me|myds\.me|myqnapcloud\.com|tailscale\.net|ts\.net|'
+        . 'ngrok\.io|ngrok\.app|ngrok-free\.app|ngrok-free\.dev|ngrok\.dev|trycloudflare\.com|loca\.lt|localtunnel\.me|serveo\.net|'
+        . 'localhost\.run|lhr\.life|pagekite\.me|telebit\.cloud|devtunnels\.ms|github\.dev|gitpod\.io|webcontainer\.io';
 
     /** Alan adı sonu (URL / alan adı biçimli sorgu ve gizlenmiş e-posta için). */
     private const TLD = 'com|net|org|gov|edu|tr|io|me|info|biz|co|app|dev|xyz|de|uk|eu|online|site|ai|tv|us|ru|nl|fr|it|es|pro|shop|store|tech|club|web|blog|k12|bel|gen|pol|tsk|name|az|cc';
@@ -59,7 +77,7 @@ final class Gizlilik
     private const EK_INCE = ['e', 'i', 'u', 'ye', 'yi', 'yu', 'in', 'un', 'nin', 'nun', 'de', 'te', 'den', 'ten', 'le', 'yle'];
     private const EK_KALIN = ['a', 'i', 'u', 'ya', 'yi', 'yu', 'in', 'un', 'nin', 'nun', 'da', 'ta', 'dan', 'tan', 'la', 'yla'];
 
-    /** @var array{kesin: array<string, true>, belirsiz: array<string, true>, belirsizAd: array<string, true>, belirsizSoyad: array<string, true>, ifadeler: list<list<string>>}|null */
+    /** @var array<string, mixed>|null sözlük (yapısı: sozluk() dönüş türü) */
     private static ?array $sozluk = null;
 
     // ---------------- Sayılar ----------------
@@ -142,6 +160,9 @@ final class Gizlilik
                 . self::KUCUK . '\'ten az ziyaretçiye ya da ziyarete dayanan satırlar "' . self::DIGER . '" satırında toplanır.',
             'Eşikler ve yuvarlama, farklı raporların karşılaştırılmasıyla tek bir kişinin ortaya çıkarılmasını zorlaştırmak içindir; istatistiksel '
                 . 'bir gizlilik güvencesi değildir.',
+            // QA yeniden denetim n5 (kullanıcı kararı: kabul + not)
+            'Aynı döneme ait çok sayıda örtüşen rapor birlikte değerlendirilirse küçük sayılar daraltılabilir; aynı alıcıya aynı dönemi kapsayan '
+                . 'çok sayıda rapor verilmemelidir.',
         ];
     }
 
@@ -154,47 +175,21 @@ final class Gizlilik
     }
 
     /**
-     * Sorgunun rapordaki (ve süzgeçteki) biçimi: Unicode NFKC (intl varsa; yoksa tam genişlik karakterler ve Unicode boşluklar elle),
-     * her Unicode rakamı ASCII'ye, sonra Gunluk::normal (Türkçe küçük harf, tek boşluk).
+     * Sorgunun rapordaki (ve süzgeçteki) biçimi: KisiselBicim::metin (Unicode NFKC — intl yoksa tam genişlik karakterler ve Unicode
+     * boşluklar elle —, her Unicode rakamı ASCII'ye), sonra Gunluk::normal (Türkçe küçük harf, tek boşluk).
      */
     public static function sorguMetni(string $q): string
     {
-        $q = mb_scrub($q, 'UTF-8');
-        if (class_exists(\Normalizer::class)) {
-            $n = \Normalizer::normalize($q, \Normalizer::FORM_KC);
-            if (is_string($n)) {
-                $q = $n;
-            }
-        } else {
-            $q = (string) preg_replace_callback('/[\x{FF01}-\x{FF5E}]/u', static fn (array $m): string => chr(mb_ord($m[0], 'UTF-8') - 0xFEE0), $q);
-            $q = (string) preg_replace('/[\x{00A0}\x{1680}\x{2000}-\x{200A}\x{202F}\x{205F}\x{3000}]/u', ' ', $q);
-        }
-        $q = (string) preg_replace_callback('/(?![0-9])\p{Nd}/u', static fn (array $m): string => self::rakam($m[0]), $q);
-        return Gunluk::normal($q);
-    }
-
-    /** Unicode ondalık rakam → ASCII rakam (bilinmeyen blokta olduğu gibi; o zaman Latin dışı yazı kuralı düşürür). */
-    private static function rakam(string $c): string
-    {
-        if (class_exists(\IntlChar::class)) {
-            $v = \IntlChar::charDigitValue($c);
-            return is_int($v) && $v >= 0 && $v <= 9 ? (string) $v : $c;
-        }
-        $cp = mb_ord($c, 'UTF-8');
-        foreach ([0x0660, 0x06F0, 0x07C0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0E50, 0x0ED0, 0x0F20,
-            0x1040, 0x17E0, 0x1810, 0xFF10] as $sifir) {
-            if ($cp >= $sifir && $cp < $sifir + 10) {
-                return (string) ($cp - $sifir);
-            }
-        }
-        return $c;
+        return Gunluk::normal(KisiselBicim::metin($q, false));
     }
 
     /**
      * Sorgu neden gösterilemez (test ve belge için kısa kod) ya da null. Kodlar: bos, uzun (60+ karakter ya da 5'ten çok sözcük), yazi
-     * (Latin dışı yazı, emoji, sıfır genişlikli/olağan dışı karakter), kisisel (TCKN/VKN/IBAN/telefon), eposta (@, [at], (at), " at ",
-     * [dot], " dot ", e-posta sağlayıcısı), ip (IPv4/IPv6), rakam (her türlü ayırıcıyla bölünmüş 7+ rakam), url, iban, plaka, adres,
-     * anlamsiz, ad (ad/soyad; SONUÇ BULAN sorguda da). $sonucVar artık kullanılmıyor (geri uyum).
+     * (Latin dışı yazı, emoji, sıfır genişlikli/olağan dışı karakter), kisisel (kayıt anı biçimleri — KisiselBicim: sağlamalı TCKN/VKN,
+     * IBAN, telefon, kart, etiketli numara, aralıksız 10+ hane — ve Search::kisiselTur), eposta (@, [at], (at), " at ", [dot], " dot ",
+     * e-posta sağlayıcısı), ip (IPv4/IPv6, iki noktasız ve "nokta" yazımı dahil), rakam (her türlü ayırıcıyla ya da 1–3 harfle bölünmüş
+     * 7+ rakam), url, iban, plaka, adres, anlamsiz, ad (ad/soyad, bitişik ad+soyad, rakamlı ad; SONUÇ BULAN sorguda da). $sonucVar artık
+     * kullanılmıyor (geri uyum).
      */
     public static function sorguNedeni(string $q, bool $sonucVar = false): ?string
     {
@@ -209,7 +204,13 @@ final class Gizlilik
         if (preg_match('/[^\p{Latin}\x20-\x7E’‘“”–—…₺€·«»°]/u', $q)) {
             return 'yazi';
         }
-        if (Gunluk::hassas($q) || Search::kisiselTur($q) !== null) {
+        // Kayıt anı tanıyıcısı (KisiselBicim: sağlamalı TCKN/VKN, telefon, kart, IBAN, e-posta, IP, aralıksız 10+ hane) ek katman olarak;
+        // Search::kisiselTur (sağlamasız 10/11 hane) da düşürür. Aşağıdaki kurallar bundan sıkıdır (rapor süzgeci sıkı kalır).
+        $tur = KisiselBicim::tur($q);
+        if ($tur === 'eposta' || $tur === 'ip') {
+            return $tur;
+        }
+        if ($tur !== null || Search::kisiselTur($q) !== null) {
             return 'kisisel';
         }
         if (str_contains($q, '@')) {
@@ -220,13 +221,16 @@ final class Gizlilik
         }
         // Rakamlar arasındaki her harf-dışı ayırıcı (boşluk . - / _ , + ( ) …) atılır: "123/456/789/01", "123_456_7890"
         $birlesik = (string) preg_replace('/(?<=[0-9])[^\p{L}0-9]+(?=[0-9])/u', '', $q);
-        if (preg_match('/[0-9]{7,}/', $birlesik) || Search::kisiselTur($birlesik) !== null) {
+        // Harf + rakam karışık sözcükte 1–3 harfle bölünmüş rakamlar da birleşir ("tc 123x456x789x01", "1a2b3c4d5e6f7"; QA n7)
+        $harfli = (string) preg_replace('/(?<=[0-9])[^\s0-9]{1,3}(?=[0-9])/u', '', $q);
+        if (preg_match('/[0-9]{7,}/', $birlesik) || preg_match('/[0-9]{7,}/', $harfli) || Search::kisiselTur($birlesik) !== null) {
             return 'rakam';
         }
-        if (self::epostaGizli($q)) {
+        if (KisiselBicim::epostaGizli($q, true)) {
             return 'eposta';
         }
-        if (preg_match('~://|\bwww\s*\.|(?<![\p{L}0-9])[\p{L}0-9-]{2,}(?:\s*\.\s*|\s+(?:nokta|dot)\s+)(?:' . self::TLD . ')(?![\p{L}0-9])~u', $q)) {
+        if (preg_match('~://|\bwww\s*\.|(?<![\p{L}0-9])[\p{L}0-9-]{2,}(?:\s*\.\s*|\s+(?:nokta|dot)\s+)(?:' . self::TLD . ')(?![\p{L}0-9])~u', $q)
+            || preg_match('~(?<![\p{L}0-9])[\p{L}0-9-]{2,}\s+(?:com|net|org|gov|edu|k12|bel|gen|av|biz|info)\s+tr(?![\p{L}0-9])~u', $q)) {
             return 'url';
         }
         // IBAN (TR + 24), TCKN/VKN/telefon biçimleri Gunluk::hassas + Search::kisiselTur'da; ek: boşluklu IBAN öneki, araç plakası
@@ -260,34 +264,13 @@ final class Gizlilik
         return self::adVar($sozcukler) ? 'ad' : null;
     }
 
-    /** IPv4 (nokta, tire, alt çizgi, virgül, eğik çizgi ya da boşlukla 4 öbek) ya da IPv6 (kısaltılmış "::" dahil) deseni var mı. */
+    /**
+     * IP deseni (geniş: KisiselBicim::ipVar($q, true)) — IPv4 her ayırıcıyla 4 öbek, "nokta"/"dot" yazımı, IPv6 iki noktalı ve iki noktasız
+     * ("2001-db8--1", "2001.db8.0.1", "2001 db8 85a3 8a2e 7334"; QA n7).
+     */
     public static function ipVar(string $q): bool
     {
-        $q = mb_strtolower($q);
-        if (preg_match('/(?<![0-9])[0-9]{1,3}(?:(?:\s*[.\-_,\/]\s*|\s+)[0-9]{1,3}){3}(?![0-9])/', $q)) {
-            return true;
-        }
-        if (preg_match_all('/(?<![0-9a-z:])[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}(?![0-9a-z:])/', $q, $m)) {
-            foreach ($m[0] as $aday) {
-                // "10:30:45" (saat) ipv6 sayılmaz: "::", 3+ iki nokta ya da onaltılık harf gerekir
-                if (preg_match('/[0-9a-f]/', $aday) && (str_contains($aday, '::') || substr_count($aday, ':') >= 3 || preg_match('/[a-f]/', $aday))) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /** Gizlenmiş e-posta: [at] (at) {at} <at>, [dot] (dot), sözcükler arasında yalın " at " / " dot ", e-posta sağlayıcısı adı. */
-    private static function epostaGizli(string $q): bool
-    {
-        if (preg_match('/[\[\(\{<]\s*(?:at|et|dot|nokta)\s*[\]\)\}>]/u', $q)) {
-            return true;
-        }
-        if (preg_match('/\p{L}[\s._\-]+(?:at|dot)[\s._\-]+[\p{L}0-9]/u', $q)) {
-            return true;
-        }
-        return (bool) preg_match('/(?<![\p{L}0-9])(?:' . implode('|', self::EPOSTA_SAGLAYICI) . ')(?![\p{L}0-9])/u', $q);
+        return KisiselBicim::ipVar($q, true);
     }
 
     /** ASCII katlama (küçük harf girdi; karakter sayısı korunur). */
@@ -319,24 +302,35 @@ final class Gizlilik
         }
         $bAd = $bSoyad = 0;
         foreach ($katli as $i => $w) {
-            if ($atla[$i] || !preg_match('/^\p{L}{2,}$/u', $w)) {
+            if ($atla[$i]) {
                 continue;
             }
-            if (isset($s['kesin'][$w])) {
+            if (!preg_match('/^\p{L}{2,}$/u', $w)) {
+                // Harf + rakam karışık sözcük ("ahmet1985", "ahmetyilmaz1985"; QA n7): rakamlar atılıp harf kısmı denetlenir
+                $harf = (string) preg_replace('/[0-9]+/', '', $w);
+                $harfOzgun = (string) preg_replace('/[0-9]+/', '', $sozcukler[$i]);
+                if (preg_match('/[0-9]/', $w) && preg_match('/^\p{L}{2,}$/u', $harf) && !self::sozlukte($s['belirsiz'], $harfOzgun, $harf)
+                    && (self::sozlukte($s['kesin'], $harfOzgun, $harf) || self::bitisikAd($harfOzgun, $harf, $s))) {
+                    return true;
+                }
+                continue;
+            }
+            $o = $sozcukler[$i];
+            if (self::sozlukte($s['kesin'], $o, $w)) {
                 return true;
             }
-            if (isset($s['belirsizAd'][$w])) {
+            if (self::sozlukte($s['belirsizAd'], $o, $w)) {
                 $bAd++;
                 continue;
             }
-            if (isset($s['belirsizSoyad'][$w])) {
+            if (self::sozlukte($s['belirsizSoyad'], $o, $w)) {
                 $bSoyad++;
                 continue;
             }
-            if (isset($s['belirsiz'][$w])) {
+            if (self::sozlukte($s['belirsiz'], $o, $w)) {
                 continue; // belirsiz listede ama ad/soyad listesinde değil (yer adı): ek denetimi de yok
             }
-            if (self::ekliAd($sozcukler[$i], $w, $s['kesin'])) {
+            if (self::ekliAd($o, $w, $s['kesin'], $s['ekliSozcuk']) || self::bitisikAd($o, $w, $s)) {
                 return true;
             }
         }
@@ -345,15 +339,20 @@ final class Gizlilik
 
     /**
      * Kesin ad + çekim eki ("ahmetin", "hasanın", "ayşeye"): kök en az 3 harf, ek ünlü uyumuna uygun (kökün son ünlüsü; "sinema" =
-     * "sinem" + "a" uyumsuz → ad değil).
+     * "sinem" + "a" uyumsuz → ad değil). Kök yazım uyumuyla aranır: "yaşını", "eşinin" (ş) "yasin"/"esin" değildir, ama ASCII "yasinin",
+     * "esinin" addır (QA bakım turu m5). 'ekliSozcuk': ASCII yazımı da kök + ek olan olağan sözcükler ("arife", "tarhana") ad sayılmaz.
      * @param array<string, true> $kesin
+     * @param array<string, true> $ekliSozcuk
      */
-    private static function ekliAd(string $ozgun, string $katli, array $kesin): bool
+    private static function ekliAd(string $ozgun, string $katli, array $kesin, array $ekliSozcuk = []): bool
     {
+        if (isset($ekliSozcuk[$katli])) {
+            return false;
+        }
         $boy = mb_strlen($katli);
         for ($k = $boy - 1; $k >= 3; $k--) {
             $kok = mb_substr($katli, 0, $k);
-            if (!isset($kesin[$kok])) {
+            if (!self::sozlukte($kesin, mb_substr($ozgun, 0, $k), $kok)) {
                 continue;
             }
             $ek = mb_substr($katli, $k);
@@ -366,13 +365,70 @@ final class Gizlilik
         return false;
     }
 
-    /** @return array{kesin: array<string, true>, belirsiz: array<string, true>, belirsizAd: array<string, true>, belirsizSoyad: array<string, true>, ifadeler: list<list<string>>} */
+    /**
+     * Bitişik yazılmış ad + soyad ("ahmetyilmaz", "ayseyilmaz"; QA n7): sözcük, sözlükteki bir ad (en az 3 harf) ile sözlükteki bir SOYAD
+     * (en az 3 harf) birleşimiyse true. Ad + ad ("bayram"+"lara", "ali"+"mına") bilerek sayılmaz (olağan sözcüklerle çakışıyor); iki
+     * parça da 'belirsiz' ise ("can"+"kaya" değil; "sultan"+"gazi") ad sayılmaz. Tek sözcüklük yerleşik adlar ("çankaya", "yunusemre")
+     * 'ifadeler'den çıkarıldığı için buraya gelmez.
+     * @param array{ad: array<string, true>, soyad: array<string, true>, belirsiz: array<string, true>} $s
+     */
+    private static function bitisikAd(string $ozgun, string $w, array $s): bool
+    {
+        $boy = mb_strlen($w);
+        for ($k = 3; $k <= $boy - 3; $k++) {
+            $on = mb_substr($w, 0, $k);
+            $son = mb_substr($w, $k);
+            if (self::sozlukte($s['ad'], mb_substr($ozgun, 0, $k), $on) && self::sozlukte($s['soyad'], mb_substr($ozgun, $k), $son)
+                && !(isset($s['belirsiz'][$on]) && isset($s['belirsiz'][$son]))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Katlanmış $katli kümede mi VE özgün yazım sözlükteki bir yazımla uyumlu mu: her harf ya aynı, ya sözlük harfinin ASCII karşılığı
+     * ("ayse" = "ayşe", "sukru" = "şükrü"), ya da ı/i (büyük harfle "YASIN" → "yasın"). Türkçe harfi sözlükte olmayan yerde taşıyan sözcük
+     * o ad değildir: "yaşın" ≠ "yasin", "eşin" ≠ "esin", "çan" ≠ "can" (QA n1).
+     * @param array<string, true> $kume
+     */
+    private static function sozlukte(array $kume, string $ozgun, string $katli): bool
+    {
+        if (!isset($kume[$katli])) {
+            return false;
+        }
+        $o = mb_str_split($ozgun);
+        foreach (self::sozluk()['yazim'][$katli] ?? [] as $yazim) {
+            $y = mb_str_split($yazim);
+            if (count($y) !== count($o)) {
+                continue;
+            }
+            $uyar = true;
+            foreach ($o as $p => $c) {
+                if ($c !== $y[$p] && $c !== self::katla($y[$p]) && !(($c === 'ı' || $c === 'i') && ($y[$p] === 'ı' || $y[$p] === 'i'))) {
+                    $uyar = false;
+                    break;
+                }
+            }
+            if ($uyar) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** @return array{kesin: array<string, true>, belirsiz: array<string, true>, belirsizAd: array<string, true>, belirsizSoyad: array<string, true>, ad: array<string, true>, soyad: array<string, true>, yazim: array<string, array<string, string>>, ekliSozcuk: array<string, true>, ifadeler: list<list<string>>} */
     private static function sozluk(): array
     {
         if (self::$sozluk !== null) {
             return self::$sozluk;
         }
         $v = require dirname(__DIR__, 2) . '/data/rapor/adlar.php';
+        $yazim = [];
+        foreach (array_merge($v['erkek'], $v['kadin'], $v['soyad'], $v['belirsiz']) as $x) {
+            $x = mb_strtolower(trim($x));
+            $yazim[self::katla($x)][$x] = $x;
+        }
         $k = static fn (array $l): array => array_fill_keys(array_map(static fn (string $x): string => self::katla(mb_strtolower(trim($x))), $l), true);
         $ad = $k(array_merge($v['erkek'], $v['kadin']));
         $soyad = $k($v['soyad']);
@@ -386,6 +442,10 @@ final class Gizlilik
             'belirsiz' => $belirsiz,
             'belirsizAd' => array_intersect_key($belirsiz, $ad),
             'belirsizSoyad' => array_diff_key(array_intersect_key($belirsiz, $soyad), $ad),
+            'ad' => $ad,
+            'soyad' => $soyad,
+            'yazim' => $yazim,
+            'ekliSozcuk' => $k($v['ekliSozcuk'] ?? []),
             'ifadeler' => $ifadeler,
         ];
     }
@@ -429,9 +489,9 @@ final class Gizlilik
     /**
      * Yönlendiren alan adı (küçük harf, www. atılmış) ya da null. Düşenler (QA m1): IP adresi; içinde IP gömülü ad (nokta/tire ile 4 sayı
      * öbeği: 10.0.0.5.nip.io, 10-0-0-5.sslip.io, dsl88-230-1-2.ttnet.net.tr — ev bağlantısının ters DNS adı); 5+ rakamlı etiket (abone/
-     * müşteri numarası); joker DNS servisleri (nip.io, sslip.io, xip.io, localtest.me, lvh.me); yerel/iç adlar (localhost, .local, .lan,
-     * .internal, .intranet, .corp, .home, .home.arpa, .localdomain, .private, .test, .invalid, .example, .onion); tek etiketli (noktasız)
-     * ad; kendi sitemiz ve alt alanları.
+     * müşteri numarası); IC_TLD (yerel/iç adlar: localhost, .local, .lan, .internal, .home.arpa, .box, .router …) ve IC_ALAN (joker DNS,
+     * *.ipv6-literal.net, fritz.box ve modem adları, kişisel dinamik DNS, tünel adresleri); iki noktasız IPv6 / onaltılık öbek gömülü ad
+     * ("2001-db8--1.ipv6-literal.net"); tek etiketli (noktasız) ad; kendi sitemiz ve alt alanları.
      */
     public static function alanAdi(string $d): ?string
     {
@@ -439,11 +499,22 @@ final class Gizlilik
         $d = (string) preg_replace('/^www\./', '', $d);
         if ($d === '' || strlen($d) > 100 || filter_var(trim($d, '[]'), FILTER_VALIDATE_IP) !== false
             || !preg_match('/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/', $d)
-            || preg_match('/(?:^|\.)(?:localhost|local|lan|internal|intranet|corp|home|localdomain|private|test|invalid|example|onion|arpa)$/', $d)
-            || preg_match('/(?:^|\.)(?:nip\.io|sslip\.io|xip\.io|localtest\.me|lvh\.me|traefik\.me)$/', $d)
+            || preg_match('/(?:^|\.)(?:' . self::IC_TLD . ')$/', $d)
+            || preg_match('/(?:^|\.)(?:' . self::IC_ALAN . ')$/', $d)
             || preg_match('/(?<![0-9])[0-9]{1,3}[.\-][0-9]{1,3}[.\-][0-9]{1,3}[.\-][0-9]{1,3}(?![0-9])/', $d)
-            || preg_match('/[0-9]{5,}/', $d)) {
+            || preg_match('/[0-9]{5,}/', $d)
+            || KisiselBicim::ipVar(str_replace('.', ' ', (string) preg_replace('/\.[a-z0-9-]+\.[a-z]{2,24}$/', '', $d)), true)) {
             return null;
+        }
+        // Alt alan adında kişi adı (QA bakım turu m5: "ahmet-yilmaz.blogspot.com", "ayse.kaya.wordpress.com", "ahmetyilmaz.github.io"):
+        // kayıtlı alan (son iki etiket; .com.tr gibi ikinci düzeyde son üç) dışındaki etiketler ad süzgecinden geçer
+        $kayitli = preg_match('/\.(?:com|net|org|gov|edu|k12|bel|gen|av|biz|info|tv|web|name|tsk|pol|dr|bbs|tel)\.tr$/', $d) ? 3 : 2;
+        $etiket = explode('.', $d);
+        if (count($etiket) > $kayitli) {
+            $alt = preg_split('/[.\-_]+/', implode('.', array_slice($etiket, 0, -$kayitli)), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+            if ($alt !== [] && self::adVar($alt)) {
+                return null;
+            }
         }
         $kendi = mb_strtolower((string) preg_replace('/^www\./', '', (string) parse_url((string) Config::get('base_url', ''), PHP_URL_HOST)));
         foreach (array_filter(['alanadi.com', $kendi]) as $k) {

@@ -99,7 +99,7 @@ if ($tekNode !== '') {
 }
 
 // ---------------------------------------------------------------- Kaynak: değişken sayının arkasına elle yazılmış ek yok
-// Kalıp: PHP "?>'si", ") . '\'si", JS ") + '\'si" (ek; ardından harf gelmez). "TL'yi" gibi birim ekleri kapsam dışı (önceki ") yok).
+// Kalıp: PHP kapanış etiketi + "'si", ") . '\'si", JS ") + '\'si" (ek; ardından harf gelmez). "TL'yi" gibi birim ekleri kapsam dışı (önceki ") yok).
 $tekKalip = <<<'RE'
 /(?:\?>|\)\s*[.+]\s*)(?:'\\'|\\'|')(?:s?[ıiuü]d[ıiuü]r|[dt][ıiuü]r|s?[ıiuü](?:n[ıiuü]n?)?|n?[ıiuü]n|[dt][ae]n?|y?[ae]|y?l[ae])(?![\p{L}])/u
 RE;

@@ -9,6 +9,11 @@ namespace App\Core;
  */
 final class Health
 {
+    /** Ziyaretçi kuyruğunda bu kadar saniyedir aktarılmamış dosya uyarı üretir (bakım cron'u saatte bir: bir tur kaçırılabilir). */
+    public const KUYRUK_UYARI_SN = 7200;
+    /** Yarım kalmış aktarım dosyasının (.isleniyor) değişiklik zamanı bundan fazla ileride ise zaman damgası tutarsızdır. */
+    public const KUYRUK_ILERI_SN = 300;
+
     /**
      * @return array<int, array{level: 'error'|'warning', message: string}>
      */
@@ -137,8 +142,72 @@ final class Health
         if (($z = \App\Core\Ziyaretci\Depo::uyari()) !== null) {
             $add('error', $z);
         }
+        if (($z = self::ziyaretciKuyrukUyarisi()) !== null) {
+            $add('warning', $z);
+        }
 
         return $out;
+    }
+
+    /**
+     * Ziyaretçi kuyruğunun beklenen dosyaları (Depo'nun beklediği küme: .jsonl ve .jsonl.isleniyor; kenara alınmış .hata ve
+     * Depo::KUYRUK_EN_ESKI_GUN'den eski dosyalar hariç), dakikaya göre sıralı. Ad uygulama saat dilimiyle (Europe/Istanbul) okunur.
+     * Salt okuma (dosyaya dokunmaz); RaporController::ziyaretciBekleme de kullanır.
+     * @return list<array{ad: string, dk: int, gun: string, isleniyor: bool, mtime: int}>
+     */
+    public static function ziyaretciKuyrugu(?int $simdi = null): array
+    {
+        $simdi ??= time();
+        $tz = new \DateTimeZone('Europe/Istanbul');
+        $out = [];
+        foreach (glob(\App\Core\Ziyaretci\Kayit::dizin() . '/kuyruk-*') ?: [] as $f) {
+            if (!preg_match('/kuyruk-(\d{12})\.jsonl(\.isleniyor)?$/', $f, $m)) {
+                continue; // .hata ya da tanınmayan ad
+            }
+            $t = \DateTimeImmutable::createFromFormat('!YmdHi', $m[1], $tz);
+            if ($t === false || $t->getTimestamp() < $simdi - \App\Core\Ziyaretci\Depo::KUYRUK_EN_ESKI_GUN * 86400) {
+                continue;
+            }
+            $out[] = ['ad' => basename($f), 'dk' => $t->getTimestamp(), 'gun' => $t->format('Y-m-d'), 'isleniyor' => ($m[2] ?? '') !== '',
+                'mtime' => (int) @filemtime($f)];
+        }
+        usort($out, static fn (array $a, array $b): int => $a['dk'] <=> $b['dk']);
+        return $out;
+    }
+
+    /**
+     * Takılı ziyaretçi kuyruğu (PDF rapor n4): KUYRUK_UYARI_SN'den uzun süredir aktarılmamış dosya ya da değişiklik zamanı ileride olan
+     * yarım aktarım dosyası. Böyle bir dosyanın günü ve sonrası özetlenmez (Depo::ozetle bekler): ziyaretçi ekranlarının günlük tabloları
+     * ve PDF rapor o güne takılır — en çok Depo::KUYRUK_EN_ESKI_GUN gün. Kişisel veri yok (yalnız dosya adı = dakika). Yoksa null.
+     */
+    public static function ziyaretciKuyrukUyarisi(?int $simdi = null): ?string
+    {
+        $simdi ??= time();
+        $eski = $ileri = [];
+        foreach (self::ziyaretciKuyrugu($simdi) as $k) {
+            if ($k['isleniyor'] && $k['mtime'] > $simdi + self::KUYRUK_ILERI_SN) {
+                $ileri[] = $k;
+            } elseif ($k['dk'] + 60 <= $simdi - self::KUYRUK_UYARI_SN) {
+                $eski[] = $k;
+            }
+        }
+        if (!$eski && !$ileri) {
+            return null;
+        }
+        $gun = \App\Core\Ziyaretci\Depo::KUYRUK_EN_ESKI_GUN;
+        $sonuc = 'Ziyaretçi kuyruğu takılı: ';
+        if ($ileri) {
+            $sonuc .= count($ileri) . ' yarım kalmış aktarım dosyasının değişiklik zamanı ileri bir tarihte (en eskisi ' . $ileri[0]['ad']
+                . '; sunucu saati kaymış olabilir), dosya o zamana kadar yeniden denenmez. ';
+        }
+        if ($eski) {
+            $saat = intdiv($simdi - $eski[0]['dk'] - 60, 3600);
+            $sonuc .= count($eski) . ' kuyruk dosyası ' . (int) (self::KUYRUK_UYARI_SN / 3600) . ' saatten uzun süredir aktarılmadı (en eskisi ' . $eski[0]['ad']
+                . ', ' . ($saat >= 48 ? intdiv($saat, 24) . ' gün' : $saat . ' saat') . ' önce). Zamanlanmış bakım görevi çalışmıyor olabilir: Ziyaretçiler ekranını açmak aktarımı yapar. Dosya yine kalıyorsa ziyaretçi '
+                . 'aktarımı bu dosyaları taşıyamıyordur: ziyaretçi kuyruğu klasörünün ve dosyaların sahibini/yazma iznini kontrol edin (web sunucusu kullanıcısı yazabilmeli). ';
+        }
+        return $sonuc . 'O gün ve sonrası özetlenmez; ziyaretçi tabloları ve PDF rapor bekler (en çok ' . $gun . ' gün; sonra dosya beklenmez ve o dakikanın kayıtları '
+            . 'rapora girmez). Taşıma hatası günlüğe yazılmaz; bu uyarı tek kaynaktır.';
     }
 
     /** Son 7 gündeki ERROR kaydı sayısı. */

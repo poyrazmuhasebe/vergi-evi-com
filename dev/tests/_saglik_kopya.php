@@ -48,6 +48,17 @@ try {
     $m = $skMesajlar();
     $eq('Sağlık: geliştirme kopyasında bilinçli durumlar susar, gerçek uyarı (e-Arşiv sahte kipi) yine görünür',
         array_map(static fn ($p) => $varMi($m, $p), $parcalar), [false, false, false, false, true]);
+    // Takılı ziyaretçi kuyruğu (PDF rapor n4) gerçek sorundur: geliştirme kopyasında da görünür; dosya yokken görünmez (test kuyruk klasörü)
+    $skKuyruk = App\Core\Ziyaretci\Kayit::dizin() . '/kuyruk-' . date('YmdHi', time() - 3 * 86400) . '.jsonl';
+    @mkdir(dirname($skKuyruk), 0770, true);
+    $skOnce = $varMi($skMesajlar(), 'Ziyaretçi kuyruğu takılı');
+    file_put_contents($skKuyruk, '');
+    try {
+        $skSonra = $varMi($skMesajlar(), 'Ziyaretçi kuyruğu takılı');
+    } finally {
+        @unlink($skKuyruk);
+    }
+    $eq('Sağlık: takılı ziyaretçi kuyruğu uyarısı geliştirme kopyasında da görünür (yalnız takılı dosya varken)', [$skOnce, $skSonra], [false, true]);
 
     $skKur('production', true);
     $m = $skMesajlar();
