@@ -16,7 +16,8 @@ namespace App\Core;
  *  - e-Defter berat: gelir vergisi mükellefleri ayın 10'u, diğerleri 14'ü; aylık yüklemede dönemi izleyen 4. ay, Aralık dönemi yıllık
  *    beyanname ayını izleyen ay (gelir: Nisan, diğer: Mayıs); geçici vergi dönemi bazında beyan ayını izleyen ay
  *
- * Ek türler (ÖTV, BSMV, KKDF, ÖİV, ŞOV, konaklama, turizm payı, DHV, GKKP, DKV, VİV, defter tasdiki): ekTurler(); dayanaklar 2027 dosyasında.
+ * Ek türler (ÖTV, BSMV, KKDF, ÖİV, ŞOV, konaklama, turizm payı, DHV, GKKP, DKV, VİV, defter tasdiki, haberleşme vergisi, yerel asgari
+ * tamamlayıcı KV): ekTurler(); dayanaklar 2027 dosyasında.
  * Dinî bayram tarihi Takvim::bayramlar()'da tanımlı olmayan bir yıl aralığa girerse üretim reddedilir (kaydırma eksik kalır).
  */
 final class TakvimUretici
@@ -218,6 +219,9 @@ final class TakvimUretici
             $g = Takvim::sonGun($sy, $sm, 0);
             $add($g['asil'], $g['son'], "Dijital hizmet vergisi beyannamesi ({$don})", 'Dijital hizmet sağlayıcılarının (reklam, içerik, aracılık platformları) dijital hizmet vergisinin beyanı ve ödemesi için son gün.',
                 'dhv', '', '7194 sayılı Kanun md. 6 (dijital hizmet vergisi; izleyen ayın son günü)' . $V18, 89);
+            // Haberleşme vergisi (belediye vergisi): bir ayda tahsil edilen ücretlere isabet eden vergi, izleyen ayın sonuna kadar
+            $add($g['asil'], $g['son'], "Haberleşme vergisi beyannamesi ({$don})", 'Belediye sınırları içinde tahsil edilen telefon, teleks, faks ve data ücretleri üzerinden alınan haberleşme vergisinin ilgili belediyeye beyanı ve ödemesi için son gün. Kanuna göre mükellef bu ücretleri tahsil eden Posta Telgraf Telefon İdaresidir; aboneler ve diğer işletmeler beyan etmez.',
+                'haberlesme', '', '2464 sayılı Belediye Gelirleri Kanunu md. 29–33 (tahsilatı izleyen ayın sonu)' . $V18, 92);
             $ucAy = in_array($m, [3, 6, 9, 12], true);
             $add($g['asil'], $g['son'], "Turizm payı beyannamesi ({$don})", 'Kurumlar vergisi mükelleflerinin aylık turizm payı beyanı ve ödemesi için son gün.'
                 . ($ucAy ? ' Üç aylık beyan eden diğer mükellefler ' . $ceyrek[intdiv($m, 3)] . ' ' . $y . ' dönemini de bu tarihte beyan eder.' : ''),
@@ -226,6 +230,18 @@ final class TakvimUretici
                 $add($g['asil'], $g['son'], 'Geri kazanım katılım payı beyannamesi (' . $ceyrek[intdiv($m, 3)] . ' ' . $y . ')', 'Plastik poşet, ambalaj, lastik, pil, elektrikli eşya ve benzeri ürünleri piyasaya sürenlerin üç aylık geri kazanım katılım payı beyanı ve ödemesi için son gün.',
                     'gkkp', '', '2872 sayılı Çevre Kanunu ek md. 11 (üç aylık dönemi izleyen ayın son günü)' . $V18, 91);
             }
+        }
+
+        // Yerel asgari tamamlayıcı kurumlar vergisi (KVK ek md. 10/3; 7524 s.K.): takvim yılı hesap dönemi için izleyen yılın Aralık ayı
+        // (1–31 Aralık). İlk hesap dönemi 2024 (son gün 31.12.2025). Geçici md. 17/1-b'deki 18 aylık ilk yıl süresi yalnız KÜRESEL vergi
+        // (ek md. 8) içindir. Bir önceki yıldan başlanır: 31 Aralık tatile denk gelirse son gün Ocak'a kayabilir.
+        for ($Y = max($by - 1, 2025); $Y <= $ey; $Y++) {
+            $hd = $Y - 1;
+            $g = Takvim::sonGun($Y, 12, 0);
+            $add($g['asil'], $g['son'], "{$hd} hesap dönemi yerel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi",
+                'Yalnız konsolide hasılatı, önceki dört hesap döneminin en az ikisinde 750 milyon avro karşılığı Türk lirasını aşan çok uluslu işletme gruplarının Türkiye\'deki bağlı işletmelerini ilgilendirir; diğer kurumların bu beyannameyle yükümlülüğü yoktur. '
+                . "Takvim yılı hesap döneminde beyan ve ödeme 1–31 Aralık {$Y} arasında yapılır; özel hesap döneminde süre farklıdır.",
+                'yakv', '', '5520 sayılı KVK ek md. 1, 9 ve 10/3 (7524 s.K.; hesap döneminin kapandığı ayı izleyen on ikinci ayın son günü)' . $V18, 64);
         }
 
         for ($Y = $by; $Y <= $ey; $Y++) {

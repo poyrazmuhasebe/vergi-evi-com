@@ -26,7 +26,7 @@ $teBad = array_values(array_filter($teSeed, static fn ($r) => !TK::isGunu(new Da
     || mb_strlen($r['kaynak']) > 300 || mb_strlen($r['baslik']) > 200 || mb_strlen($r['aciklama']) > 1000 || !isset(TK::TURLER[$r['tur']])));
 $eq('ek türler: iş günü, kaynaklı, alan uzunlukları', array_column($teBad, 'baslik'), []);
 
-// Aralık 2026 ek kayıtları — EY 2026 takvimiyle aynı (turizm payı GİB süre tablosundan; EY'deki "haberleşme vergisi" eklenmedi)
+// Aralık 2026 ek kayıtları — EY 2026 takvimiyle aynı (turizm payı GİB süre tablosundan); haberleşme vergisi ve 2025 YAKV GİB 2026 takvimiyle aynı (06.12.2026)
 $teAralik = array_values(array_filter($teSeed, static fn ($r) => substr($r['tarih'], 0, 7) === '2026-12' && TK::kitle($r['tur']) !== 'genel' || in_array($r['tur'], ['defter'], true) && substr($r['tarih'], 0, 4) === '2026'));
 $eq('Aralık 2026 ek türler: tarih + başlık', array_map(static fn ($r) => $r['tarih'] . ' ' . $r['baslik'], $teAralik), [
     '2026-12-10 ÖTV (I) sayılı liste beyannamesi (16–30 Kasım 2026)',
@@ -40,8 +40,10 @@ $eq('Aralık 2026 ek türler: tarih + başlık', array_map(static fn ($r) => $r[
     '2026-12-25 ÖTV (I) sayılı liste beyannamesi (1–15 Aralık 2026)',
     '2026-12-28 Konaklama vergisi beyannamesi (Kasım 2026)',
     '2026-12-31 2027 yılında kullanılacak defterlerin açılış tasdiki',
+    '2026-12-31 2025 hesap dönemi yerel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi',
     '2026-12-31 Dijital hizmet vergisi beyannamesi (Kasım 2026)',
     '2026-12-31 Turizm payı beyannamesi (Kasım 2026)',
+    '2026-12-31 Haberleşme vergisi beyannamesi (Kasım 2026)',
 ]);
 $teBul = static function (string $baslik) use ($teSeed): array {
     foreach ($teSeed as $r) {
@@ -72,6 +74,47 @@ $eq('turizm payı: üç aylık beyan notu yalnız çeyrek sonrası ay', [
 $eq('teyit rozeti: e-Defter ve Haziran 2 No.lu KDV evet, ek türler hayır', [
     TK::teyitGerekli($teBul('2 No.lu KDV beyannamesi (Haziran 2027)')), TK::teyitGerekli(['aciklama' => 'x']),
     count(array_filter($teSeed, static fn ($r) => TK::kitle($r['tur']) !== 'genel' && TK::teyitGerekli($r)))], [true, false, 0]);
+
+// Kapsam ekleme (06.12.2026): haberleşme vergisi — 2464 s.K. md. 33 (tahsilatı izleyen ayın sonu) + VUK md. 18; Aralık 2026–Kasım 2027
+$teHab = array_values(array_filter($teSeed, static fn ($r) => $r['tur'] === 'haberlesme'));
+$eq('haberleşme: 13 kayıt (Kasım 2026 – Kasım 2027), hafta sonu kaydırmaları (31.01, 28.02, 31.07, 31.10.2027)', array_map(static fn ($r) => $r['tarih'] . ' ' . $r['baslik'], $teHab), [
+    '2026-12-31 Haberleşme vergisi beyannamesi (Kasım 2026)',
+    '2027-02-01 Haberleşme vergisi beyannamesi (Aralık 2026)',
+    '2027-03-01 Haberleşme vergisi beyannamesi (Ocak 2027)',
+    '2027-03-31 Haberleşme vergisi beyannamesi (Şubat 2027)',
+    '2027-04-30 Haberleşme vergisi beyannamesi (Mart 2027)',
+    '2027-05-31 Haberleşme vergisi beyannamesi (Nisan 2027)',
+    '2027-06-30 Haberleşme vergisi beyannamesi (Mayıs 2027)',
+    '2027-08-02 Haberleşme vergisi beyannamesi (Haziran 2027)',
+    '2027-08-31 Haberleşme vergisi beyannamesi (Temmuz 2027)',
+    '2027-09-30 Haberleşme vergisi beyannamesi (Ağustos 2027)',
+    '2027-11-01 Haberleşme vergisi beyannamesi (Eylül 2027)',
+    '2027-11-30 Haberleşme vergisi beyannamesi (Ekim 2027)',
+    '2027-12-31 Haberleşme vergisi beyannamesi (Kasım 2027)',
+]);
+$eq('haberleşme: kaydırma notu yalnız kayan 4 kayıtta; dayanak 2464 md. 29–33 + VUK md. 18; kitle dijital; teyit rozeti yok', [
+    count(array_filter($teHab, static fn ($r) => str_contains($r['aciklama'], 'izleyen ilk iş gününe uzar (VUK md. 18)'))),
+    str_contains($teBul('Haberleşme vergisi beyannamesi (Aralık 2026)')['aciklama'] ?? '', 'Kanuni son gün 31 Ocak 2027 (hafta sonu)'),
+    count(array_filter($teHab, static fn ($r) => str_contains($r['kaynak'], '2464 sayılı Belediye Gelirleri Kanunu md. 29–33') && str_ends_with($r['kaynak'], 'VUK md. 18'))),
+    TK::kitle('haberlesme'), count(array_filter($teHab, static fn ($r) => TK::teyitGerekli($r)))], [4, true, 13, 'dijital', 0]);
+// GİB 2026 örneği: Ocak 2026 dönemi 28 Şubat 2026 Cumartesi → 2 Mart 2026 (GİB takvimiyle aynı)
+$teHab26 = array_values(array_filter(App\Core\TakvimUretici::uret('2026-01-01', '2026-12-31'), static fn ($r) => $r['tur'] === 'haberlesme'));
+$eq('haberleşme 2026 (GİB 2026 takvimiyle): 12 kayıt, Ocak 2026 dönemi 02.03.2026', [count($teHab26), $teHab26[1]['tarih'] ?? null, $teHab26[1]['baslik'] ?? null],
+    [12, '2026-03-02', 'Haberleşme vergisi beyannamesi (Ocak 2026)']);
+// YAKV — KVK ek md. 10/3 (izleyen 12. ayın 1'i–son günü); ilk dönem 2024 (31.12.2025); küçük işletme notu
+$teYakv = array_values(array_filter($teSeed, static fn ($r) => $r['tur'] === 'yakv'));
+$eq('YAKV: 2 kayıt (2025 dönemi 31.12.2026, 2026 dönemi 31.12.2027), kitle çok uluslu, 750 milyon avro ve hesap dönemi notu', [
+    array_map(static fn ($r) => $r['tarih'] . ' ' . $r['baslik'], $teYakv), TK::kitle('yakv'),
+    count(array_filter($teYakv, static fn ($r) => str_contains($r['aciklama'], '750 milyon avro') && str_contains($r['aciklama'], 'diğer kurumların bu beyannameyle yükümlülüğü yoktur')
+        && str_contains($r['kaynak'], 'KVK ek md. 1, 9 ve 10/3'))),
+    str_contains($teYakv[1]['aciklama'] ?? '', '1–31 Aralık 2027'), count(array_filter($teYakv, static fn ($r) => TK::teyitGerekli($r)))], [
+    ['2026-12-31 2025 hesap dönemi yerel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi', '2027-12-31 2026 hesap dönemi yerel asgari tamamlayıcı kurumlar vergisi beyannamesi ve ödemesi'],
+    'cokuluslu', 2, true, 0]);
+$teYakvU = static fn (string $b, string $s): array => array_map(static fn ($r) => $r['tarih'] . ' ' . substr($r['baslik'], 0, 4),
+    array_values(array_filter(App\Core\TakvimUretici::uret($b, $s), static fn ($r) => $r['tur'] === 'yakv')));
+$eq('YAKV: 2024 dönemi 31.12.2025 (ilk yıl; 2023 dönemi yok), 31.12.2028 Pazar → 2 Ocak 2029 (1 Ocak tatil) 2029 aralığında, 2028 aralığında değil', [
+    $teYakvU('2024-01-01', '2025-12-31'), $teYakvU('2028-01-01', '2028-12-31'), $teYakvU('2029-01-01', '2029-12-31')],
+    [['2025-12-31 2024'], [], ['2029-01-02 2027', '2029-12-31 2028']]);
 
 // Kitle süzgeci: filtre, sorgu dizgesi, .ics
 $teAktif = TK::active();
@@ -135,4 +178,26 @@ $eq('0076: seed kayıtlarının tümü veritabanında', $teOnce >= count($teSeed
 $teMig = require ROOT_PATH . '/database/migrations/0076_takvim_ek_turler.php';
 $teMig['up']($teDb);
 $eq('0076: ikinci çalıştırma kayıt eklemez', $teSay(), $teOnce);
+// Migration 0088 (haberleşme + YAKV): yalnız bu iki türü ekler, panelden düzenlenmiş kayda dokunmaz, idempotent
+$teYeni = static fn (): array => $teDb->fetchAll("SELECT id, tarih, baslik, aciklama FROM takvim WHERE tur IN ('haberlesme', 'yakv') ORDER BY id");
+$eq('0088: seed\'deki 15 haberleşme + YAKV kaydı veritabanında', count($teYeni()), count($teHab) + count($teYakv));
+$teM88 = require ROOT_PATH . '/database/migrations/0088_takvim_yakv_haberlesme.php';
+$teIlk = $teYeni()[0];
+$teDb->update('takvim', ['tarih' => '2027-01-05', 'aciklama' => 'Panelden düzenlendi'], 'id = :id', ['id' => $teIlk['id']]); // ±15 gün içinde elle değiştirilmiş
+$teSil = $teYeni()[1];
+$teDb->delete('takvim', 'id = :id', ['id' => $teSil['id']]);
+$teOtvOnce = (int) $teDb->value("SELECT COUNT(*) FROM takvim WHERE tur = 'otv'");
+$teDb->delete('takvim', "tur = 'otv' AND baslik = ?", [$teBul('ÖTV (III) sayılı liste beyannamesi (Kasım 2026)')['baslik'] ?? '']);
+$teM88['up']($teDb);
+$teSonra = $teYeni();
+$eq('0088: silinen kayıt geri gelir, düzenlenen kayda dokunulmaz (eklenmez de), diğer türler (silinen ÖTV) eklenmez; ikinci çalıştırma eklemez', [
+    count($teSonra), (bool) array_filter($teSonra, static fn ($r) => $r['baslik'] === $teSil['baslik'] && $r['tarih'] === $teSil['tarih']),
+    $teDb->value('SELECT aciklama FROM takvim WHERE id = ?', [$teIlk['id']]), count(array_filter($teSonra, static fn ($r) => $r['baslik'] === $teIlk['baslik'])),
+    (int) $teDb->value("SELECT COUNT(*) FROM takvim WHERE tur = 'otv'") === $teOtvOnce - 1,
+    (static function () use ($teM88, $teDb, $teYeni): int { $teM88['up']($teDb); return count($teYeni()); })()],
+    [count($teHab) + count($teYakv), true, 'Panelden düzenlendi', 1, true, count($teHab) + count($teYakv)]);
+// geri yükle: düzenlenen kayıt ve silinen ÖTV
+$teDb->update('takvim', ['tarih' => $teIlk['tarih'], 'aciklama' => $teIlk['aciklama']], 'id = :id', ['id' => $teIlk['id']]);
+$teMig['up']($teDb);
+$eq('0088 testi sonrası takvim eski sayıda', $teSay(), $teOnce);
 TK::flush();

@@ -40,6 +40,10 @@ return [
     ['gelir', '^Yıllık Gelir Vergisi Beyan', null, 'gelir', 'gelir vergisi beyannamesi ve 1', true],
     ['kurumlar', '^Kurumlar Vergisi Beyan', null, 'kurumlar', 'kurumlar vergisi beyannamesi', true],
     ['defter', '^Yasal Defterlerin Açılış', null, 'defter', 'açılış tasdiki', true],
+    // 2026-12-06 kapsam ekleme (takvim-analizi.md "Kapsam ekleme: YAKV + haberleşme"): GİB title "Haberleşme Vergisi Beyan ve Ödemesi"
+    // (dönem "Kasım 2026 Dönemi"), "Yerel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi" (dönem "2025 Yılı" → ±15 gün eşleme)
+    ['haberlesme', '^Haberleşme Vergisi', null, 'haberlesme', '^Haberleşme vergisi', true],
+    ['yakv', '^Yerel Asgari Tamamlayıcı Kurumlar Vergisi', null, 'yakv', 'yerel asgari tamamlayıcı kurumlar vergisi', true],
     ['edefter_gelir', '^Elektronik Defter', 'Gelir Vergisi Mükelleflerinin', 'edefter', '^e-Defter berat yükleme \(gelir', false],
     ['edefter_diger', '^Elektronik Defter', 'Diğer Mükelleflerin', 'edefter', '^e-Defter berat yükleme \(kurumlar', false],
 ];

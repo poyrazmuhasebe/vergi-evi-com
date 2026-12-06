@@ -33,6 +33,8 @@ final class Takvim
         'turizm' => 'Turizm Payı',
         'sov' => 'Şans Oyunları Vergisi',
         'gkkp' => 'Geri Kazanım Katılım Payı',
+        'haberlesme' => 'Haberleşme Vergisi',
+        'yakv' => 'Yerel Asgari Tamamlayıcı KV',
         'diger' => 'Diğer',
     ];
 
@@ -42,8 +44,10 @@ final class Takvim
         'otv' => ['ÖTV mükellefleri', ['otv']],
         'finans' => ['Banka, sigorta ve finans', ['bsmv', 'kkdf']],
         'turizm' => ['Turizm ve konaklama', ['konaklama', 'turizm']],
-        'dijital' => ['Dijital hizmet ve iletişim', ['dhv', 'oiv']],
+        'dijital' => ['Dijital hizmet ve iletişim', ['dhv', 'oiv', 'haberlesme']],
         'sektorel' => ['Diğer sektörel (şans oyunları, geri kazanım)', ['sov', 'gkkp']],
+        // Yerel asgari tamamlayıcı KV yalnız konsolide hasılatı 750 milyon avroyu aşan çok uluslu grupları ilgilendirir (KVK ek md. 1)
+        'cokuluslu' => ['Çok uluslu gruplar (küresel asgari vergi)', ['yakv']],
     ];
 
     /** Türün kitlesi (tanımsız tür: genel). */

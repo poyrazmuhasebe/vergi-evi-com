@@ -165,16 +165,47 @@ $yon = static fn (Istemci $h) => (new Yonetici($h, [new GibVergiTakvimi($BUGUN),
 $gib = GibVergiTakvimi::cek($sahte($takvimJson), $BUGUN, '2027-01-19');
 $site = GibVergiTakvimi::siteKayitlari($BUGUN, '2027-01-19');
 $k = GibVergiTakvimi::karsilastir(is_array($gib) ? $gib : [], $site, $BUGUN);
-$eq('fark yok: 43 pencere içi GİB kaydı (8 pencere dışı e-Defter atılır), 21 site kaydı eşleşir ve hepsi uyumlu, uzatma yok', [
+$eq('fark yok: 43 pencere içi GİB kaydı (8 pencere dışı e-Defter atılır), 23 site kaydı (haberleşme + YAKV dahil) eşleşir ve hepsi uyumlu, uzatma yok', [
     is_array($gib) ? count($gib) : $gib->mesaj, $k['eslesen'], $k['uyumlu'], $k['uzatma'],
-], [43, 21, 21, 0]);
+], [43, 23, 23, 0]);
 $eq('fark yok: öneri yok; teyit ibaresi değişiklikleri AYRI listede (4, e-Defter, tarih aynı); tek not = kapsam dışı türler', [
     $k['degisiklikler'], $k['teyit'], count($k['teyit_degisiklikler']),
     count(array_filter($k['teyit_degisiklikler'], static fn ($d) => str_contains($d['deger']['aciklama'], GibVergiTakvimi::TEYIT_IBARESI))),
     count(array_filter($k['teyit_degisiklikler'], static fn ($d) => $d['guvenli'])),
     count($k['bildirimler']), str_starts_with($k['bildirimler'][0]['baslik'] ?? '', 'Sitenin takviminde bulunmayan GİB türleri'),
     in_array('Haberleşme Vergisi Beyan ve Ödemesi', $k['kapsam_disi'], true),
-], [[], 4, 4, 0, 4, 1, true, true]);
+    in_array('Yerel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi', $k['kapsam_disi'], true), count($k['kapsam_disi']),
+    str_contains($k['bildirimler'][0]['baslik'] ?? '', 'Haberleşme') || str_contains($k['bildirimler'][0]['baslik'] ?? '', 'Yerel Asgari'),
+], [[], 4, 4, 0, 4, 1, true, false, false, 14, false]);
+// Kapsam ekleme (06.12.2026): haberleşme (Kasım 2026) ve 2025 YAKV GİB kayıtlarıyla birebir (31.12.2026), sınıf eşlemesi iki yönlü
+$kBul = static function (string $tur) use ($site): array {
+    foreach ($site as $s) {
+        if ($s['tur'] === $tur && substr($s['tarih'], 0, 7) === '2026-12') {
+            return $s;
+        }
+    }
+    return [];
+};
+$gBul = static function (string $baslik) use ($gib): array {
+    foreach (is_array($gib) ? $gib : [] as $g) {
+        if ($g['title'] === $baslik) {
+            return $g;
+        }
+    }
+    return [];
+};
+$eq('kapsam ekleme: GİB ↔ site sınıfı haberlesme/yakv, aynı son gün (31.12.2026), dönem okuma (Kasım 2026 / YAKV ±15 gün)', [
+    GibVergiTakvimi::gibSinifi($gBul('Haberleşme Vergisi Beyan ve Ödemesi')), GibVergiTakvimi::siteSinifi($kBul('haberlesme')),
+    GibVergiTakvimi::gibSinifi($gBul('Yerel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi')), GibVergiTakvimi::siteSinifi($kBul('yakv')),
+    GibVergiTakvimi::siteSinifi(['tur' => 'kurumlar', 'baslik' => '2026 hesap dönemi kurumlar vergisi beyannamesi ve ödemesi']),
+    $gBul('Haberleşme Vergisi Beyan ve Ödemesi')['stop'] ?? null, $kBul('haberlesme')['tarih'] ?? null, $kBul('yakv')['tarih'] ?? null,
+    GibVergiTakvimi::siteDonemi($kBul('haberlesme')['baslik'] ?? ''), GibVergiTakvimi::siteDonemi($kBul('yakv')['baslik'] ?? ''),
+], ['haberlesme', 'haberlesme', 'yakv', 'yakv', 'kurumlar', '2026-12-31', '2026-12-31', '2026-12-31', '2026-11', null]);
+// Site kaydı tarihi kaydırılırsa (ör. panelden yanlış girildi) GİB farkı not olarak düşer — eşleme gerçekten bu kayıtları karşılaştırıyor
+$kHab = $kBul('haberlesme');
+$kFark = GibVergiTakvimi::karsilastir(is_array($gib) ? $gib : [], array_map(static fn ($s) => $s['id'] === ($kHab['id'] ?? 0) ? ['tarih' => '2027-01-04'] + $s : $s, $site), $BUGUN);
+$eq('kapsam ekleme: haberleşme site tarihi 04.01.2027 → "GİB son günü sitedekinden ERKEN" notu, uyumlu 22', [
+    $kFark['uyumlu'], (bool) array_filter($kFark['bildirimler'], static fn ($b) => str_contains($b['baslik'], 'ERKEN') && str_contains($b['baslik'], 'Haberleşme vergisi'))], [22, true]);
 
 Notlar::bellekSifirla();
 $h = $sahte($takvimJson, $duyuruJson);
@@ -182,7 +213,7 @@ $yh = $yon($h);
 $r = $yh->sorgula($K, true, 'cron', 0);
 $tarihlerAyni = static fn (): bool => $db->fetchAll('SELECT id, tarih FROM takvim ORDER BY id') === array_map(static fn ($x) => ['id' => $x['id'], 'tarih' => $x['tarih']], $tumTakvim);
 $eq('yonetici fark yok (gib_takvim): 2 POST (takvim + duyuru), "GİB\'le uyumlu", öneri yok, hiçbir tarih değişmez, 1 not', [
-    count($h->cagrilar), $r['durum'], $r['uygulandi'], $r['onay_bekliyor'], str_contains($r['mesaj'], "21'i GİB'le uyumlu"), $tarihlerAyni(), $r['bildirim'] ?? null,
+    count($h->cagrilar), $r['durum'], $r['uygulandi'], $r['onay_bekliyor'], str_contains($r['mesaj'], "23'i GİB'le uyumlu"), $tarihlerAyni(), $r['bildirim'] ?? null,
 ], [2, 'guncel', false, false, true, true, 1]);
 $govde = json_decode($h->cagrilar[0][1], true);
 $eq('yonetici: GİB isteği pencere [bugün, bugün+45] ve sayfa 0', [$govde['searchRequestListDTOS'][0]['value'] ?? null, str_contains($h->cagrilar[0][0], 'page=0&size=100')],

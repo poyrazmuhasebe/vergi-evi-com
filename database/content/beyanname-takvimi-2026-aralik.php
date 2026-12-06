@@ -15,6 +15,9 @@ declare(strict_types=1);
  * (https://www.ey.com/tr_tr/services/tax/vergi-takvimi) ile karşılaştırıldı: 2 No.lu KDV 25.12, KDV / muhtasar ve prim hizmet / damga
  * 28.12, SGK primi 31.12 aynı. e-Defter berat tarihleri (10 ve 14 Aralık) tebliğ kuralından hesaplanmıştır.
  *
+ * 06.12.2026: haberleşme vergisi (Kasım 2026, 31.12) ve 2025 hesap dönemi yerel asgari tamamlayıcı kurumlar vergisi (31.12) eklendi;
+ * ikisi de GİB 2026 takvimiyle aynı (dayanaklar 2027 dosyasında; mevcut kurulumlara migration 0088).
+ *
  * Elde düzenlemeyin: yeni dönem dosyası app/cli/takvim-uret.php ile üretilir (insan kontrolünden sonra yayımlanır).
  */
 
