@@ -25,7 +25,10 @@ $bosSuzgec = ['q' => $f['q'], 'sonucsuz' => $f['sonucsuz'], 'yuzey' => $f['yuzey
     'aralik' => in_array((string) $f['aralik'], ['', '30'], true) ? '' : (string) $f['aralik']];
 ?>
 <div class="page-head"><h1>Arama kayıtları</h1>
-  <a class="btn btn-ghost" href="<?= e(L::url('arama-kayitlari/disa-aktar', ['sayfa' => ''] + $p)) ?>" download><?= icon('download') ?> CSV indir</a>
+  <div class="actions">
+    <a class="btn btn-ghost" href="#rapor-pdf"><?= icon('download') ?> PDF rapor</a>
+    <a class="btn btn-ghost" href="<?= e(L::url('arama-kayitlari/disa-aktar', ['sayfa' => ''] + $p)) ?>" download><?= icon('download') ?> CSV indir</a>
+  </div>
 </div>
 <p class="muted">Site aramasında yazılan sorgular, anonim olarak: yalnız küçük harfe çevrilmiş sorgu, sonuç sayısı, gün ve yüzey tutulur.
 IP adresi, çerez ve oturum bilgisi kaydedilmez; T.C. kimlik, vergi kimlik, IBAN, e-posta ve telefon biçimindeki sorgular hiç yazılmaz.
@@ -123,4 +126,6 @@ günde en çok <?= (int) Gunluk::GUNLUK_SATIR ?> farklı sorgu tutulur.</p>
 </section>
 <?php endif; ?>
 </div>
+<?php /* PDF rapor formu [data-liste-sonuc] DIŞINDA: süzgeç değişince yalnız o bölüm fetch ile yenilenir, form ve betiği yerinde kalır */ ?>
+<?= $this->insert('admin/ziyaretciler/_rapor_pdf', ['tur' => 'arama']) ?>
 <?= L::betikler() ?>

@@ -216,7 +216,7 @@ try {
     // İşaretli sürüm: 'fazla' çıktısı sabit 12345 — yalnız formül yolu bu değeri verebilir.
     $kkLog = static function (): int {
         $n = 0;
-        foreach (glob(STORAGE_PATH . '/logs/app-*.log') ?: [] as $f) {
+        foreach (glob(App\Core\Logger::dir() . '/app-*.log') ?: [] as $f) {
             $n += substr_count((string) file_get_contents($f), '"arac":"kredikarti"');
         }
         return $n;

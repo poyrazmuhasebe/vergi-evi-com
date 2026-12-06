@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use App\Controllers\Admin\RaporController;
 use App\Controllers\Admin\ZiyaretcilerController;
 
 /*
@@ -19,4 +20,7 @@ return static function (\App\Core\Router $r): void {
     $r->get('/ziyaretciler/ziyaretci/{z}', [ZiyaretcilerController::class, 'ziyaretci']);
     $r->get('/ziyaretciler/ip', [ZiyaretcilerController::class, 'ip']);
     $r->post('/ziyaretciler/ayar', [ZiyaretcilerController::class, 'ayar']);
+    // Anonim PDF rapor (docs/planlar/pdf-rapor/D3.md; uzantısız). Genel rapor (ziyaretçi + arama) yol izni 'ayar', controller ayrıca 'seo' ister
+    $r->get('/ziyaretciler/rapor-pdf', [RaporController::class, 'ziyaretci']);
+    $r->get('/ziyaretciler/genel-rapor-pdf', [RaporController::class, 'genel']);
 };

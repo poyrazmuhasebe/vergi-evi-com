@@ -23,7 +23,12 @@ final class Health
         $local = $host === '' || in_array($host, ['localhost', '127.0.0.1', '[::1]'], true)
             || str_ends_with($host, '.localhost') || str_ends_with($host, '.test');
 
-        if (Config::get('env') !== 'production') {
+        // Geliştirme kopyası (config.php 'gelistirme_kopyasi' => true; yalnız env != production iken geçerli): üretime özgü ve bu kopyada
+        // BİLİNÇLİ olan durumlar (env, panel adresi, HTTPS, dizinleme kapalı, yedek klasörüne ACL ile erişimsizlik) uyarı üretmez.
+        // Diğer tüm denetimler (klasör izinleri, .htaccess, eklentiler, bekleyen migration, ziyaretçi deposu, e-Arşiv kipi…) aynen çalışır.
+        $kopya = Config::get('env') !== 'production' && Config::get('gelistirme_kopyasi', false) === true;
+
+        if (Config::get('env') !== 'production' && !$kopya) {
             $add($local ? 'warning' : 'error', "Ortam (env) 'production' değil: hata ayrıntıları ziyaretçilere gösterilir. Canlıda config.php içinde env = 'production' olmalı.");
         }
         $key = (string) Config::get('app_key', '');
@@ -33,10 +38,10 @@ final class Health
         if (!Request::hostTrusted()) {
             $add($local ? 'warning' : 'error', 'base_url ve allowed_hosts boş: canonical, sitemap ve yönlendirme adresleri istemcinin Host başlığından üretiliyor. Birini doldurun.');
         }
-        if (trim((string) Config::get('admin_path', 'yonetim'), '/') === 'yonetim') {
+        if (!$kopya && trim((string) Config::get('admin_path', 'yonetim'), '/') === 'yonetim') {
             $add('warning', "Yönetim paneli varsayılan adreste (/yonetim). config.php içinde admin_path'i tahmin edilmesi zor bir değere çevirmeniz önerilir.");
         }
-        if (!$local && !Request::isHttps()) {
+        if (!$local && !$kopya && !Request::isHttps()) {
             $add('error', 'Site HTTPS üzerinden açılmıyor. Oturum çerezleri ve GİB girişleri için SSL sertifikası zorunludur.');
         }
         if (Config::get('trust_proxy', false) === true && !Request::fromTrustedProxy()) {
@@ -45,7 +50,7 @@ final class Health
                 . 'yok sayılıyor ve tüm ziyaretçiler vekilin adresiyle görünebilir. Site Cloudflare arkasında değilse config.php içinde trust_proxy = false '
                 . 'yapın; başka bir vekil kullanıyorsanız adresini trusted_proxies listesine ekleyin.');
         }
-        if (Settings::get('site_indexing', '1') !== '1') {
+        if (!$kopya && Settings::get('site_indexing', '1') !== '1') {
             $add('warning', 'Arama motoru dizinleme kapalı (robots.txt tüm siteyi engelliyor). Site Ayarları → Genel bölümünden açabilirsiniz.');
         }
         if (Settings::get('earsiv_mock', '0') === '1') {
@@ -70,7 +75,9 @@ final class Health
         }
         // Panel yedekleri (Yönetim → Yedekleme): klasör yazılabilir mi, son yedek kaç gün önce
         $bdir = Backup::dir();
-        if (is_dir($bdir) && !is_writable($bdir)) {
+        if ($kopya && is_dir($bdir) && !is_readable($bdir)) {
+            // Geliştirme kopyası: storage/backups'a erişim bilinçli olarak kapalı (güvenlik G3); panel yedeği bu kopyada kullanılmaz.
+        } elseif (is_dir($bdir) && !is_writable($bdir)) {
             $add('error', 'storage/backups klasörü yazılabilir değil: panelden yedek alınamaz (sahibi web kullanıcısı, izin 700 olmalı).');
         } elseif (!is_dir($bdir) && !is_writable(STORAGE_PATH)) {
             $add('warning', 'storage/backups klasörü yok ve storage yazılabilir değil: panelden yedek alınamaz.');

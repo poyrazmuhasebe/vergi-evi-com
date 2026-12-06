@@ -263,7 +263,7 @@ try {
     // M2: bekleme YENIDEN_EN_COK_SAAT'i aşınca (ayar 3 gün önce '0' oldu, hesaplama hiç bitmedi) maskeleme yine yapılır; günlük + panel uyarısı
     $zgDb->query('UPDATE settings SET svalue = ?, updated_at = ? WHERE skey = ?', ['0', date('Y-m-d H:i:s', $zgSimdi - 3 * 86400), 'ziyaretci_siniflama_surum']);
     $zgYeni8 = $zgSatirEkle(8, '203.0.113.88');
-    $zgGunluk = STORAGE_PATH . '/logs/app-' . date('Y-m') . '.log';
+    $zgGunluk = App\Core\Logger::dir() . '/app-' . date('Y-m') . '.log';
     $zgGunlukOnce = is_file($zgGunluk) ? (int) filesize($zgGunluk) : 0;
     $zgGecikti = [Depo::yenidenGecikti($zgDb, $zgSimdi), Depo::maskele($zgDb, $zgSimdi), $zgDb->value('SELECT ip FROM ' . Depo::TABLO . ' WHERE id = ?', [$zgYeni8]),
         Depo::uyari($zgDb) !== null, str_contains((string) @file_get_contents($zgGunluk, false, null, $zgGunlukOnce), 'yeniden hesaplanamadı')];

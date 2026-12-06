@@ -302,7 +302,7 @@ $eq('arama çekirdek: yazım önerisi', Search::ara('beyanname takvmi')['oneri']
 // ================================================================ denetim düzeltmeleri (docs/denetim/site-arama-denetimi.md)
 
 // --- MAJOR 1: dizin klasörü yazılamazsa hızlı başarısızlık; sonuç yine döner; günlüğe saatte bir uyarı
-$acLog = static fn (): int => substr_count((string) @file_get_contents(STORAGE_PATH . '/logs/app-' . date('Y-m') . '.log'), 'Arama dizini');
+$acLog = static fn (): int => substr_count((string) @file_get_contents(App\Core\Logger::dir() . '/app-' . date('Y-m') . '.log'), 'Arama dizini');
 foreach (glob(rtrim(sys_get_temp_dir(), '/') . '/vergievi-arama-uyari-*') ?: [] as $f) {
     @unlink($f);
 }

@@ -52,7 +52,11 @@ ini_set('display_errors', $isDev ? '1' : '0');
 // Yığın izlerinde fonksiyon argümanları (ör. şifre) hiçbir ortamda yer almasın.
 ini_set('zend.exception_ignore_args', '1');
 ini_set('log_errors', '1');
-ini_set('error_log', STORAGE_PATH . '/logs/php-error.log');
+// Test kipinde Logger::dir() storage/cache/test[-kanal]/logs (testlerin "headers already sent" vb. uyarıları geliştirme günlüğüne karışmaz)
+if (App\Core\Config::isTest()) {
+    @mkdir(App\Core\Logger::dir(), 0775, true);
+}
+ini_set('error_log', App\Core\Logger::dir() . '/php-error.log');
 
 set_exception_handler(static function (Throwable $e) use ($isDev): void {
     App\Core\Logger::error($e->getMessage(), ['file' => $e->getFile(), 'line' => $e->getLine()]);

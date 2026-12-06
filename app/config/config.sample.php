@@ -7,6 +7,10 @@ return [
     // 'production' | 'development'
     'env' => 'production',
 
+    // Yalnız geliştirme/deneme kopyası için true (env != production iken geçerli): yönetim panelindeki kurulum kontrolleri
+    // üretime özgü uyarıları (env, varsayılan panel adresi, HTTPS, dizinleme kapalı, okunamayan yedek klasörü) göstermez.
+    'gelistirme_kopyasi' => false,
+
     // Boş bırakılırsa istekten otomatik tespit edilir (alt klasör kurulumlarını da destekler).
     // Örn: 'https://www.ornek.com'
     'base_url' => '',

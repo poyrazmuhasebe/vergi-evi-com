@@ -129,4 +129,5 @@ $sayi = static fn (int|float $n): string => number_format((float) $n, 0, ',', '.
   </section>
 </div>
 <?php endif; ?>
+<?= $this->insert('admin/ziyaretciler/_rapor_pdf', ['tur' => 'ziyaretci']) ?>
 <?= $this->insert('admin/ziyaretciler/_alt', ['geo' => $geo]) ?>

@@ -26,9 +26,18 @@ final class Logger
         self::write('INFO', $message, $context);
     }
 
+    /**
+     * Günlük klasörü. Test kipinde (MUHASEBE_TEST_DB=1) storage/cache/test[-kanal]/logs: testlerin bilerek ürettiği hatalar
+     * geliştirme sitesinin günlüğüne ve yönetim panelindeki "Son 7 günde hata kaydı" sayısına karışmaz.
+     */
+    public static function dir(): string
+    {
+        return STORAGE_PATH . (Config::isTest() ? Config::testCacheDir() . '/logs' : '/logs');
+    }
+
     private static function write(string $level, string $message, array $context): void
     {
-        $dir = STORAGE_PATH . '/logs';
+        $dir = self::dir();
         if (!is_dir($dir)) {
             @mkdir($dir, 0775, true);
         }
@@ -58,7 +67,7 @@ final class Logger
     /** Eski aylık günlükleri siler; php-error.log çok büyüdüyse arşivler. */
     public static function prune(): void
     {
-        $dir = STORAGE_PATH . '/logs';
+        $dir = self::dir();
         $limit = date('Y-m', strtotime('-' . self::KEEP_MONTHS . ' months'));
         foreach (glob($dir . '/app-*.log') ?: [] as $f) {
             if (preg_match('/app-(\d{4}-\d{2})/', basename($f), $m) && $m[1] < $limit) {
@@ -79,7 +88,7 @@ final class Logger
      */
     public static function recent(int $limit = 100, ?string $level = null): array
     {
-        $files = glob(STORAGE_PATH . '/logs/app-*.log') ?: [];
+        $files = glob(self::dir() . '/app-*.log') ?: [];
         usort($files, static fn ($a, $b) => filemtime($b) <=> filemtime($a));
         $out = [];
         foreach (array_slice($files, 0, 3) as $file) {

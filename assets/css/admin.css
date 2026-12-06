@@ -456,3 +456,14 @@ tr.is-drag{opacity:.5}
 .zy-lejant{flex-wrap:wrap}
 .zg-kap{overflow-x:auto}
 @media (max-width:640px){.zg-kap .zg{min-width:600px}}
+/* === PDF rapor formu (ziyaretçiler özeti, arama kayıtları; D3) === */
+.rp-pdf{margin-top:var(--space-4)}
+.rp-pdf fieldset{border:0;padding:0;margin:0 0 var(--space-3);min-width:0}
+.rp-pdf legend{padding:0;margin-bottom:6px;font-weight:600;font-size:var(--fs-sm)}
+.rp-pdf .seg{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));width:100%;max-width:46rem}
+.rp-tarihler{display:flex;flex-wrap:wrap;gap:0 var(--space-3)}
+.rp-tarihler .fld{margin-bottom:var(--space-2);flex:1 1 10rem;max-width:14rem}
+.rp-dugmeler{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.rp-pdf .rp-kapali span{opacity:.5;cursor:not-allowed}
+.rp-pdf .rp-kapali span:hover{background:none}
+.rp-pdf small.rp-not{display:block;margin-top:4px}

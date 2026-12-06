@@ -110,7 +110,7 @@ $eq('eposta: file taşıması', [
     is_file(dirname($dosya) . '/.htaccess'),
 ], [true, 'file', true, true, true, true]);
 // Günlükte alıcı maskeli, içerik yok
-$gunluk = (string) @file_get_contents(STORAGE_PATH . '/logs/app-' . date('Y-m') . '.log');
+$gunluk = (string) @file_get_contents(App\Core\Logger::dir() . '/app-' . date('Y-m') . '.log');
 $eq('eposta: günlükte açık adres/içerik yok', [str_contains($gunluk, 'alici@ornek.com'), str_contains($gunluk, 'Gövde metni'), str_contains($gunluk, 'a***@ornek.com')], [false, false, true]);
 if (is_file($dosya)) {
     @unlink($dosya);

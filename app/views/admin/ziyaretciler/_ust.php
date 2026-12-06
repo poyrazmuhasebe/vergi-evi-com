@@ -1,6 +1,6 @@
 <?php
 /**
- * Ziyaretçi paneli ortak başlığı: sekmeler, kayıt durumu ve aç/kapa (POST + CSRF). Değişkenler: $sekme, $acik, $baslik; isteğe bağlı $suzgec
+ * Ziyaretçi paneli ortak başlığı: sekmeler, kayıt durumu ve aç/kapa (POST + CSRF), anonim PDF rapor formuna bağlantı (Bugünün özeti #rapor-pdf). Değişkenler: $sekme, $acik, $baslik; isteğe bağlı $suzgec
  * (ZiyaretcilerController::suzgec): verilirse seçili süzgeç başlıkta görünür ve özet/canlı/dönem sekmeleri süzgeci taşır.
  * @var App\Core\View $this
  */
@@ -16,6 +16,7 @@ $qs = $suzgec['qs'] ?? '';
     <span class="badge <?= $acik ? 'badge-ok' : 'badge-warn' ?>"><?= $acik ? 'Kayıt açık' : 'Kayıt kapalı' ?></span>
     <button class="btn btn-ghost btn-sm" type="submit"<?= $acik ? ' data-confirm="Ziyaretçi kaydı kapatılsın mı? Kapalıyken hiçbir istek kaydedilmez."' : '' ?>><?= $acik ? 'Kaydı kapat' : 'Kaydı aç' ?></button>
   </form>
+  <a class="btn btn-ghost btn-sm" href="<?= e(admin_path('ziyaretciler') . '#rapor-pdf') ?>"><?= icon('download') ?> PDF rapor</a>
 </div>
 <nav class="zy-sekmeler" aria-label="Ziyaretçi paneli görünümleri">
   <?php foreach ($sekmeler as $yol => $ad): ?>

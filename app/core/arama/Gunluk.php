@@ -45,8 +45,12 @@ final class Gunluk
         if (preg_match('/(?:\+?\s*90[\s.\-]*)?(?:0[\s.\-]*)?\(?[2-5]\d{2}\)?[\s.\-]*\d{3}[\s.\-]*\d{2}[\s.\-]*\d{2}/', $q)) {
             return true;
         }
-        // Uzun sayı dizileri (kart, abone, sicil numaraları …)
-        return (bool) preg_match('/\d{7,}/', (string) preg_replace('/(?<=\d)[\s.\-]+(?=\d)/', '', $q));
+        // Uzun sayı dizileri (kart, abone, sicil numaraları …). Tam genişlik/biçimli rakamlar NFKC ile ASCII'ye; rakamlar arasındaki
+        // harf ya da rakam olmayan HER ayırıcı birleştirilir (PDF rapor QA MAJOR-1 / yeniden denetim n2).
+        if (class_exists(\Normalizer::class)) {
+            $q = (string) (\Normalizer::normalize($q, \Normalizer::FORM_KC) ?: $q);
+        }
+        return (bool) preg_match('/\d{7,}/u', (string) preg_replace('/(?<=\d)[^\p{L}\p{N}]+(?=\d)/u', '', $q));
     }
 
     /** Görüntü biçimi: Türkçe küçük harf, tek boşluk, en çok 80 karakter. */

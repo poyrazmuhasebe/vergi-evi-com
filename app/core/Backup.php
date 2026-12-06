@@ -63,6 +63,12 @@ final class Backup
 
     private static ?string $dirOverride = null;
 
+    /** Klasördeki adlar; klasör yok ya da okunamıyorsa (ör. geliştirme kopyasında bilinçli ACL) uyarı üretmeden boş liste. */
+    private static function dosyalar(string $dir): array
+    {
+        return is_dir($dir) && is_readable($dir) ? (scandir($dir) ?: []) : [];
+    }
+
     /** Yedek klasörü. Test kipinde kanal önbelleğinin altında (geliştirme yedeklerine karışmaz). */
     public static function dir(): string
     {
@@ -142,7 +148,7 @@ final class Backup
             return [];
         }
         $out = [];
-        foreach (scandir($dir) ?: [] as $f) {
+        foreach (self::dosyalar($dir) as $f) {
             if (!preg_match(self::NAME_RE, $f, $m) || is_link($dir . '/' . $f) || !is_file($dir . '/' . $f)) {
                 continue;
             }
@@ -235,7 +241,7 @@ final class Backup
         if (!is_dir($dir) || self::isRunning()) {
             return [];
         }
-        return array_values(array_filter(scandir($dir) ?: [], static fn ($f) => (bool) preg_match(self::LEFTOVER_RE, $f)));
+        return array_values(array_filter(self::dosyalar($dir), static fn ($f) => (bool) preg_match(self::LEFTOVER_RE, $f)));
     }
 
     /** Yedek sürmüyorsa artıkları siler (kilit alınarak; yarışsız). Silinen dosya sayısı. */
@@ -262,7 +268,7 @@ final class Backup
     private static function cleanupLeftovers(string $dir): int
     {
         $n = 0;
-        foreach (scandir($dir) ?: [] as $f) {
+        foreach (self::dosyalar($dir) as $f) {
             if (preg_match(self::LEFTOVER_RE, $f) && (is_file($dir . '/' . $f) || is_link($dir . '/' . $f)) && @unlink($dir . '/' . $f)) {
                 $n++;
             }
@@ -323,7 +329,7 @@ final class Backup
     {
         $dir = self::dir();
         $out = [];
-        foreach (is_dir($dir) ? (scandir($dir) ?: []) : [] as $f) {
+        foreach (self::dosyalar($dir) as $f) {
             if (preg_match(self::QUEUE_RE, $f) && !is_link($dir . '/' . $f)) {
                 $j = json_decode((string) @file_get_contents($dir . '/' . $f), true);
                 if (is_array($j) && isset(self::TYPES[$j['type'] ?? ''])) {
