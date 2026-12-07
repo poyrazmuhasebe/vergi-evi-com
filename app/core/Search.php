@@ -656,32 +656,63 @@ final class Search
     }
 
     /**
-     * Kişisel veri biçimi (sorgunun herhangi bir yerinde): 'iban' (TR IBAN, kısmi yazım dahil), 'eposta', 'tckn' (11 hane, 0 ile
-     * başlamaz), 'vkn' (10 hane), 'telefon' (TR sabit/mobil: (+90)(0) [2-5]xx xxx xx xx). Rakamlar arası boşluk/nokta/tire yok sayılır.
+     * Kişisel veri biçimi (sorgunun herhangi bir yerinde): 'iban' (TR IBAN, kısmi yazım dahil), 'eposta', 'tckn' (aralıksız 11 hane,
+     * 0 ile başlamaz; öbekli yazımda sağlama tutmalı), 'vkn' (aralıksız 10 hane; öbekli yazımda sağlama tutmalı), 'telefon' (TR
+     * sabit/mobil: (+90)(0) [2-5]xx xxx xx xx).
      * Böyle sorgu aranmaz, günlüğe yazılmaz, değeri yanıtta yansıtılmaz. İstemci kopyaları AYNI kural: assets/js/search.js ve
      * assets/js/tablo-suzgec.js personalKind (dev/tests/_arama_arayuz.php node ile eşitliği denetler).
      */
     public static function kisiselTur(string $q): ?string
     {
-        $s = strtoupper((string) preg_replace('/[\s.\-\/]+/u', '', $q));
+        // Ön işlem (iki JS kopyasıyla AYNI): biçim karakterleri (U+200B, U+00AD, BOM…) silinir, NFKC (tam genişlik rakam → ASCII),
+        // her Unicode boşluk (NBSP, U+2009, U+3000…) → ' '.
+        $q = (string) preg_replace('/\p{Cf}+/u', '', mb_scrub($q, 'UTF-8'));
+        if (class_exists(\Normalizer::class) && is_string($n = \Normalizer::normalize($q, \Normalizer::FORM_KC))) {
+            $q = $n;
+        }
+        $q = (string) preg_replace('/[\p{Z}\t\n\v\f\r]/u', ' ', $q);
+        $s = strtoupper((string) preg_replace('/[\s.\-\/]+/', '', $q));
         if (preg_match('/TR\d{24}/', $s) || preg_match('/(?<![A-Z0-9])TR\d{2}[0-9A-Z]{20,26}/', $s)) {
             return 'iban';
         }
         if (preg_match('/[^\s@]+@[^\s@]+\.[a-z]{2,}/i', $q)) {
             return 'eposta';
         }
-        // Sorgudaki rakam öbekleri (boşlukla bölünmüş yazımlar dahil: "123 456 789 01")
-        $rakam = (string) preg_replace('/\D+/', ' ', $q);
-        // Yıl (19xx/20xx) ve noktalı tutar (1.000.000, 22.104,50) öbekleri komşu öbekle birleştirilmez: "gelir vergisi 2026 158.000"
-        // VKN, "kira 2026 1.200.000" TCKN sayılmaz (PDF rapor bakım turu). Aynı kural search.js ve tablo-suzgec.js'de.
-        $korunan = (string) preg_replace('/(?<![\d.,])((?:19|20)\d{2}|\d{1,3}(?:\.\d{3})+(?:,\d+)?)(?![\d.,])/', '|$1|', $q);
-        foreach ([preg_replace('/(?<=\d)[\s.\-]+(?=\d)/', '', $korunan), $rakam] as $metin) {
-            if (preg_match_all('/\d+/', (string) $metin, $m)) {
+        // 1) Aralıksız 10/11 hane: sağlama aranmaz (yazım hatalı numara da doğrulama aracına gider)
+        if (preg_match_all('/\d+/', $q, $m)) {
+            foreach ($m[0] as $d) {
+                if (strlen($d) === 11 && $d[0] !== '0') {
+                    return 'tckn';
+                }
+                if (strlen($d) === 10) {
+                    return 'vkn';
+                }
+            }
+        }
+        // 1b) Yalnız numaradan oluşan girdi ("123 456 789 01"): tüm öbekler tek numara sayılır, sağlama aranmaz
+        if (preg_match('/^[\d\s.\-]+$/', $q)) {
+            $d = (string) preg_replace('/\D+/', '', $q);
+            if (strlen($d) === 11 && $d[0] !== '0') {
+                return 'tckn';
+            }
+            if (strlen($d) === 10) {
+                return 'vkn';
+            }
+        }
+        // 2) Öbekli yazım ("123 456 789 01", "2012 3456 789"): birleşen öbekler YALNIZ sağlama tutarsa. Yıl (19xx/20xx) ve noktalı tutar
+        // öbekleri komşusuyla birleşmez ("gelir vergisi 2026 158.000", "2026 1600 50 1000" kişisel sayılmaz); noktalı tutar yoksa
+        // engelsiz birleşim yalnız TCKN için denenir (iki sağlama hanesi; yıl görünümlü öbekle başlayan TCKN).
+        $tutar = '(?<![\d.,])\d{1,3}(?:\.\d{3})+(?:,\d+)?(?![\d.,])';
+        $birlestir = static fn (string $t): string => (string) preg_replace('/(?<=\d)[\s.\-]+(?=\d)/', '', $t);
+        $korunan = $birlestir((string) preg_replace('/(?<![\d.,])((?:19|20)\d{2}|\d{1,3}(?:\.\d{3})+(?:,\d+)?)(?![\d.,])/', '|$1|', $q));
+        $engelsiz = preg_match('/' . $tutar . '/', $q) ? '' : $birlestir($q);
+        foreach ([[$korunan, true], [$engelsiz, false]] as [$metin, $vknDe]) {
+            if (preg_match_all('/\d+/', $metin, $m)) {
                 foreach ($m[0] as $d) {
-                    if (strlen($d) === 11 && $d[0] !== '0') {
+                    if (strlen($d) === 11 && \App\Core\Arama\KisiselBicim::tcknGecerli($d)) {
                         return 'tckn';
                     }
-                    if (strlen($d) === 10) {
+                    if ($vknDe && strlen($d) === 10 && \App\Core\Arama\KisiselBicim::vknGecerli($d)) {
                         return 'vkn';
                     }
                 }

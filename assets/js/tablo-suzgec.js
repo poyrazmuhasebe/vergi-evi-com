@@ -30,14 +30,44 @@
 
   // Kişisel veri biçimi: App\Core\Search::kisiselTur ve assets/js/search.js personalKind ile BİREBİR aynı (test denetler).
   const personalKind = (q) => {
-    const raw = String(q);
+    const tc = (d) => {
+      if (!/^[1-9]\d{10}$/.test(d)) return false;
+      const h = Array.from(d, Number);
+      const t = h[0] + h[2] + h[4] + h[6] + h[8], c = h[1] + h[3] + h[5] + h[7];
+      return (((t * 7 - c) % 10) + 10) % 10 === h[9] && h.slice(0, 10).reduce((a, b) => a + b, 0) % 10 === h[10];
+    };
+    const vk = (d) => {
+      if (!/^\d{10}$/.test(d)) return false;
+      const h = Array.from(d, Number);
+      let t = 0;
+      for (let i = 0; i < 9; i++) {
+        const x = (h[i] + 9 - i) % 10;
+        if (x === 0) continue;
+        const p = (x * 2 ** (9 - i)) % 9;
+        t += p === 0 ? 9 : p;
+      }
+      return (10 - (t % 10)) % 10 === h[9];
+    };
+    const raw = String(q).replace(/\p{Cf}+/gu, '').normalize('NFKC').replace(/\s/g, ' ');
     const s = raw.replace(/[\s.\-/]+/g, '').toUpperCase();
     if (/TR\d{24}/.test(s) || /(?<![A-Z0-9])TR\d{2}[0-9A-Z]{20,26}/.test(s)) return 'iban';
     if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(raw)) return 'eposta';
-    for (const t of [raw.replace(/(?<![\d.,])((?:19|20)\d{2}|\d{1,3}(?:\.\d{3})+(?:,\d+)?)(?![\d.,])/g, '|$1|').replace(/(\d)[\s.\-]+(?=\d)/g, '$1'), raw.replace(/\D+/g, ' ')]) {
+    for (const d of raw.match(/\d+/g) || []) {
+      if (d.length === 11 && d[0] !== '0') return 'tckn';
+      if (d.length === 10) return 'vkn';
+    }
+    if (/^[\d\s.\-]+$/.test(raw)) {
+      const d = raw.replace(/\D+/g, '');
+      if (d.length === 11 && d[0] !== '0') return 'tckn';
+      if (d.length === 10) return 'vkn';
+    }
+    const merge = (t) => t.replace(/(\d)[\s.\-]+(?=\d)/g, '$1');
+    const guarded = merge(raw.replace(/(?<![\d.,])((?:19|20)\d{2}|\d{1,3}(?:\.\d{3})+(?:,\d+)?)(?![\d.,])/g, '|$1|'));
+    const open = /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?:,\d+)?(?![\d.,])/.test(raw) ? '' : merge(raw);
+    for (const [t, vknToo] of [[guarded, true], [open, false]]) {
       for (const d of t.match(/\d+/g) || []) {
-        if (d.length === 11 && d[0] !== '0') return 'tckn';
-        if (d.length === 10) return 'vkn';
+        if (d.length === 11 && tc(d)) return 'tckn';
+        if (vknToo && d.length === 10 && vk(d)) return 'vkn';
       }
     }
     if (/(?<!\d)(?:\+?90[\s.\-]*)?(?:0[\s.\-]*)?\(?[2-5]\d{2}\)?[\s.\-]*\d{3}[\s.\-]*\d{2}[\s.\-]*\d{2}(?!\d)/.test(raw)) return 'telefon';
