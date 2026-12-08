@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Guncelleme;
 
 /**
- * Not kalıcılaştırma hedefi (OG v2 İP-3): varsayılan uygulama NotDeposu (guncelleme_not + storage/logs/guncelleme-notlari.log); bu arayüzü
+ * Not kalıcılaştırma hedefi: varsayılan uygulama NotDeposu (guncelleme_not + storage/logs/guncelleme-notlari.log); bu arayüzü
  * uygulayan başka bir hedef Notlar::hedef(...) ile takılabilir (testler). Kalıcı ayrıntı ayrıca guncelleme_gecmis satırında
  * (durum karantina + JSON karantina/golge) durur.
  */

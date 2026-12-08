@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Finansal Oran Analizi (app/tools/finansaloran): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/finansal-oran-analizi.md §4:
- * Ö1–Ö4 KİK, Ö7–Ö9 tecil, Ö10 genel oranlar), kenar durumlar ve hatalar. dev/test-araclar.php yükler.
+ * Finansal Oran Analizi (app/tools/finansaloran): mevzuat dosyasındaki çözülmüş örnekler:
+ * Ö1–Ö4 KİK, Ö7–Ö9 tecil, Ö10 genel oranlar, kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 
 use App\Tools\Finansaloran\Calculator as Fo;
@@ -92,7 +92,7 @@ $eq('fo girdisiz açılış', [$foS([])['sonuc'], $foS([])['hata']], [null, null
 $eq('fo bilanço yılı metni', Fo::yilMetni(Fo::girdi(['ihale_tarihi' => '2027-03-20']), ['bilanco_yili' => 2025.0]),
     'İhale tarihi 20.03.2027: 2025 yılı bilançosu sunulur. Kriterler sağlanamazsa 2025 ile 2024 ve 2023 yıllarının tutar ortalaması kullanılabilir.');
 
-// Denetim A (elle1/sonuc.md §5) vakaları
+// Denetim vakaları
 $r = Fo::hesapla(Fo::girdi(['kip' => 'kik', 'ihale_tarihi' => '2026-06-10', 'k1_dv' => '1.000.000', 'k1_yyi_maliyet' => '200.000', 'k1_kvyk' => '1.200.000',
     'k1_yyi_hakedis' => '150.000', 'k1_ta' => '3.000.000', 'k1_ok' => '500.000', 'k1_kvbb' => '240.000', 'teklif' => '4.000.000', 'toplam_ciro' => '900.000', 'is_ciro' => '650.000']));
 $near('fo denetim yapım 1 yıl', [$r['kik']['cari_oran'], $r['kik']['ozkaynak_orani'], $r['kik']['kvbb_orani']], [0.7619, 0.1786, 0.48], 0.0001);

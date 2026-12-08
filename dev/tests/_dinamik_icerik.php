@@ -147,7 +147,7 @@ try {
         str_contains($kiraSayfa, 'Aralık 2026 yenilemeleri için %30,95 düzeyindedir'),
         str_contains($kiraSayfa, 'Aralık 2026 verisinin açıklanması beklenen tarih 04.01.2027; bu oran Ocak 2027 yenilemelerine uygulanacaktır'),
         str_contains($kiraSayfa, '20.000 × %31,23 = 6.246,00 TL'), // tarihli örnek sabit kalır
-        str_contains($kiraSayfa, '<td class="n">%30,95</td>'), // sayı hücresi (denetim C1: yalnız td.n bölünmez)
+        str_contains($kiraSayfa, '<td class="n">%30,95</td>'), // sayı hücresi (yalnız td.n bölünmez)
     ], [true, true, true, true, true]);
     $eq('dinamik e2e: araç içeriği, SSS ve FAQPage JSON-LD yeni oranı gösterir', [
         str_contains($kiraArac, 'kira yılı Aralık 2026 ayında yenilenen bir sözleşmede, 03.12.2026 tarihinde açıklanan Kasım 2026 verisi (%30,95) kullanılır'),
@@ -169,7 +169,7 @@ $eq('dinamik e2e: geri alındı, metin yine Ekim 2026 verisini gösterir', [
     str_contains($sayfa('kira-artis-orani'), 'oranı: <strong>%31,23</strong> (Ekim 2026 TÜFE'),
 ], [true, true]);
 
-// Denetim S6: {{deger:x}} yalnız Yıllık Parametreler (sgroup 'parametreler'); diğer gruplar (WhatsApp numarası, saklama süresi, gizli
+// {{deger:x}} yalnız Yıllık Parametreler (sgroup 'parametreler'); diğer gruplar (WhatsApp numarası, saklama süresi, gizli
 // eski anahtarlar, e-posta) içerikte okunamaz. Mevcut içeriklerde (sayfalar, araç içerik/SSS, kategori metni, kod içerikleri) kullanılan
 // tüm deger anahtarları hâlâ çözülür.
 RateWidgets::flush();
@@ -193,11 +193,11 @@ $eq('dinamik S6: içeriklerde kullanılan tüm deger anahtarları çözülür ('
 $eq('dinamik S6: parametre dışı ayarlar okunamaz (boş basılır)', [RateWidgets::apply('a{{deger:whatsapp_numara}}b{{deger:audit_saklama_gun}}c{{deger:embed_aktif}}d{{deger:earsiv_idle_minutes}}e'),
     RateWidgets::degerIzinli('asgari_ucret_brut'), RateWidgets::degerIzinli('whatsapp_numara'), RateWidgets::degerIzinli('ziyaretci_kaydi')], ['abcde', true, false, false]);
 
-// Denetim C1: oran tablolarında yalnız kısa sayı/tarih hücreleri "n" (bölünmez); metin ve " / " çiftleri sarılır
+// Oran tablolarında yalnız kısa sayı/tarih hücreleri "n" (bölünmez); metin ve " / " çiftleri sarılır
 $eq('dinamik C1: sayı hücresi işaretleme', RateWidgets::sayiHucreleri('<td>%27,83</td><td class="x">01.12.2026</td><td>Mukavelenameler ve taahhütnameler</td><td>%3,08 / %3,38</td><td>—</td><td>binde 9,48</td><td colspan="2">Sıra No 5</td>'),
     '<td class="n">%27,83</td><td class="x n">01.12.2026</td><td>Mukavelenameler ve taahhütnameler</td><td>%3,08 / %3,38</td><td class="n">—</td><td class="n">binde 9,48</td><td colspan="2" class="n">Sıra No 5</td>');
 
-// Denetim C2: TÜİK yayım tarihi beklenen ve dinamik (Yiufe::beklenenYayim); C4: kart başlığı yılı yürürlükteki değerin yılını aşmaz
+// TÜİK yayım tarihi beklenen ve dinamik (Yiufe::beklenenYayim); C4: kart başlığı yılı yürürlükteki değerin yılını aşmaz
 $eq('dinamik C2: {{tufe:yayim-2026-12}} beklenen yayım tarihi', [RateWidgets::apply('{{tufe:yayim-2026-12}}'), RateWidgets::apply('{{tufe:yayim-2026-12}}') === (new DateTimeImmutable(\App\Core\Yiufe::beklenenYayim('2026-12')))->format('d.m.Y')], ['04.01.2027', true]);
 $eq('dinamik C4: kart başlığı dönem yılı', [
     \App\Core\CardValue::donemBasligi('2027 Asgari Ücret (Brüt ve Net)', new DateTimeImmutable('2026-12-02')),
@@ -205,7 +205,7 @@ $eq('dinamik C4: kart başlığı dönem yılı', [
     \App\Core\CardValue::donemBasligi('2027 Asgari Ücret', new DateTimeImmutable('2027-01-01')),
     \App\Core\CardValue::donemBasligi('Kıdem Tazminatı Tavanı', new DateTimeImmutable('2026-12-02'))],
     ['2026 Asgari Ücret (Brüt ve Net)', '2026 Gelir Vergisi Dilimleri', '2027 Asgari Ücret', 'Kıdem Tazminatı Tavanı']);
-// Denetim C5 + dış denetim F1: sayfa çizimi yalnız kalıcı yedekten okur (TcmbKur::sayfa); yedek yokken TCMB beklemesi ≤ 2 sn;
+// Sayfa çizimi yalnız kalıcı yedekten okur (TcmbKur::sayfa); yedek yokken TCMB beklemesi ≤ 2 sn;
 // kurlar bakım cron'unda önceden çekilir
 $eq('dinamik C5: döviz sayfa bütçesi ve cron ön yükleme', [\App\Tools\Dovizcevirici\TcmbKur::SAYFA_SURE <= 2, method_exists(\App\Tools\Dovizcevirici\TcmbKur::class, 'onceden'),
     str_contains((string) file_get_contents(ROOT_PATH . '/app/cli/bakim.php'), 'TcmbKur::onceden()'), str_contains((string) file_get_contents(ROOT_PATH . '/app/core/RateWidgets.php'), '$K::sayfa()'),

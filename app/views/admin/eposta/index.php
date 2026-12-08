@@ -34,7 +34,7 @@ $durum = ['ok' => ['badge-ok', 'Uygun'], 'warn' => ['badge-warn', 'Eksik'], 'fai
 
 <section class="card">
   <h2>DNS denetimi <small class="muted">(canlı sorgu)</small></h2>
-  <p class="muted">Kayıtlar alan adının DNS yönetiminden (Hostinger) eklenir; adım adım rehber: <code>docs/panel/eposta-dns.md</code>. Değişikliklerin yayılması birkaç dakika ile birkaç saat sürebilir; sayfayı yenileyerek yeniden denetleyin.</p>
+  <p class="muted">Kayıtlar alan adının DNS sağlayıcısındaki yönetim ekranından eklenir; eklenecek değerler aşağıdaki “Beklenen” sütununda, sunucu tarafı kurulum <code>docs/KURULUM.md</code> içinde (“E-posta” adımı). Değişikliklerin yayılması birkaç dakika ile birkaç saat sürebilir; sayfayı yenileyerek yeniden denetleyin.</p>
   <div class="table-wrap"><table class="tbl eposta-dns">
     <thead><tr><th>Kayıt</th><th>Durum</th><th>Bulunan</th><th>Beklenen</th></tr></thead>
     <tbody>

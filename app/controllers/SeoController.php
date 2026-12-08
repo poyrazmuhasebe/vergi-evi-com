@@ -71,6 +71,9 @@ final class SeoController extends Controller
             }
         }
         $add('takvim', '/beyanname-takvimi', $value('SELECT MAX(updated_at) FROM takvim WHERE is_active = 1'));
+        if (\App\Core\Embed::enabled()) {
+            $add('gom', '/gom', $allTools); // gömme tanıtım sayfası (liste araçlardan üretilir); /gom/{slug} noindex, haritada yok
+        }
         $pages = $db->fetchAll('SELECT * FROM pages WHERE is_active = 1');
         foreach (array_keys(PageController::SECTIONS) as $sec) {
             // Sayfa tarihi metin + yer tutucu verisi (PageController::modified; OG oran güncellemesi lastmod'u ilerletir)

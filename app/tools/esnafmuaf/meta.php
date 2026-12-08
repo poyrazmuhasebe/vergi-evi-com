@@ -8,7 +8,7 @@ return [
     'icon' => 'shield',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Faaliyetinizi seçip birkaç soruyu yanıtlayın; GVK md. 9 esnaf muaflığı, GVK md. 46–48 basit usul ve 2026\'da yürürlüğe giren 10380 sayılı Cumhurbaşkanı Kararı kurallarına göre muaf mı, basit usulde mi, gerçek usulde mi vergilendirileceğinizi gerekçesi ve yükümlülükleriyle görün.',
+    'intro' => 'Ticari faaliyette bulunan gerçek kişi üç durumdan birine girer: esnaf muaflığı (GVK md. 9), basit usul (GVK md. 46–48) ya da gerçek usul. Hangisinin geçerli olduğu, 2026\'da yürürlüğe giren 10380 sayılı Cumhurbaşkanı Kararı kurallarıyla birkaç soruda belli olur.',
     'content' => <<<'HTML'
 <h2>Üç vergilendirme durumu</h2>
 <p>Ticari faaliyette bulunan gerçek kişiler üç gruptan birine girer. <strong>Esnaf muaflığında</strong> (GVK md. 9) gelir vergisi mükellefiyeti doğmaz; defter tutulmaz, beyanname verilmez. <strong>Basit usulde</strong> (GVK md. 46–48) mükellefiyet vardır ama defter tutulmaz ve kazanç 2021'den beri GVK mükerrer md. 20/A ile gelir vergisinden istisnadır. Bu ikisine girmeyenler <strong>gerçek usulde</strong> defter tutar, gelir, geçici vergi ve KDV beyannamesi verir.</p>

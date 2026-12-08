@@ -5,7 +5,7 @@ return [
     'slug' => 'tecil-faizi-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Vergi borcunuzu 6183 sayılı Kanun md. 48 kapsamında taksitlendirdiğinizde her taksite eklenecek tecil faizini ve ödeme planını hesaplayın.',
+    'intro' => 'Tecil borcu silmez: tecil tarihine kadar işlemiş gecikme zammı borca eklenir, kalan tutara her taksitin ödeneceği güne kadar tecil faizi işler. Hesap 6183 sayılı Kanun md. 48 kapsamındaki taksitlendirme içindir.',
     'content' => <<<'HTML'
 <h2>Vergi borcu tecili nedir?</h2>
 <p>Vadesinde ödenemeyen vergi borçları, 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun'un 48. maddesine göre borçlunun başvurusu üzerine tecil edilerek taksitle ödenebilir. Tecil için borcun hemen ödenmesinin ya da cebren tahsilinin borçluyu çok zor duruma düşürecek olması gerekir ve talep vergi dairesince değerlendirilir. Tecil borcu silmez; tecil tarihine kadar işlemiş gecikme zammı borca eklenir, tecil tarihinden itibaren ise gecikme zammı yerine <strong>tecil faizi</strong> uygulanır.</p>
@@ -55,7 +55,7 @@ return [
 <li>Tecil süresi en fazla <strong>72 aydır</strong>. 6183 sayılı Kanun md. 48'deki 36 aylık süre, 7582 sayılı Kanun (Resmî Gazete 04.06.2026) ile 72 aya çıkarılmıştır. Vergi dairesi borçlunun mali durumuna göre daha kısa süre belirleyebilir; örneğin Seri: B Sıra No: 20 Tebliğ'de süre likidite oranına göre 36, 48 veya 72 taksit, KDV ve BSMV borçlarında en fazla 12 taksit olarak belirlenmiştir.</li>
 <li>Tecil şartlarına uyulmaması (taksitin süresinde ödenmemesi, yeni borçların ödenmemesi) halinde tecil bozulur ve kalan borç için gecikme zammı yeniden işler.</li>
 <li>Teminat: tahsil dairesi bazında tecil edilen borçların toplamı <strong>10.000.000 TL</strong>'yi (bu tutar dahil) aşmıyorsa teminat aranmaz; aşan borçlarda teminat, sınırı aşan kısmın yarısıdır. 7582 sayılı Kanun (Resmî Gazete 04.06.2026, sayı 33270) md. 1 ile 6183 md. 48/2'deki tutar "bir milyon Türk lirası" olarak değiştirilmiş; bu tutar Cumhurbaşkanınca değiştirilebildiğinden 11414 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 13.06.2026, sayı 33279) ile 10.000.000 TL olarak uygulanmaktadır. Basında geçen "1 milyon TL" kanun metnindeki tutardır, uygulanan sınır 10 milyon TL'dir. Araç tahmini teminatı bu kurala göre gösterir; teminat türlerini vergi dairesi belirler.</li>
-<li>Tecil edilen borca, tecil tarihine kadar hesaplanan gecikme zammını eklemeyi unutmayın. Bunun için gecikme zammı hesaplama aracını kullanabilirsiniz.</li>
+<li>Tecil edilen borca tecil tarihine kadar hesaplanan gecikme zammı da eklenir; bu tutarı gecikme zammı hesaplama aracıyla bulun.</li>
 <li>SGK ve Bağ-Kur prim borçları için SGK'nın kendi genelgeleri ve teminat sınırları geçerlidir; SGK borcu taksitlendirme aracını kullanın.</li>
 </ul>
 

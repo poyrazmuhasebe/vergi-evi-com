@@ -123,7 +123,7 @@ final class Calculator
             throw new \InvalidArgumentException('Asgari ücret desteği tutarı 0 veya daha büyük olmalıdır.');
         }
         if ($asgari <= 0 || $tavanKatsayi < 1) {
-            throw new \InvalidArgumentException('Bu hesap için gerekli asgari ücret ve tavan bilgisi tanımlı değil; lütfen daha sonra tekrar deneyin.');
+            throw new \InvalidArgumentException('Asgari ücret ya da SGK tavan tutarı eksik olduğu için teşvik hesaplanamadı; sayfanın altındaki Hata bildirin bağlantısından haber verin.');
         }
         $taban = $asgari / 30 * $gun;
         $pek = Num::round2(min(max($brut, $taban), $taban * $tavanKatsayi));

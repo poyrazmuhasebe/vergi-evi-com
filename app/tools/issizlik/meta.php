@@ -4,11 +4,12 @@ declare(strict_types=1);
 return [
     'slug' => 'issizlik-maasi-hesaplama',
     'name' => 'İşsizlik Maaşı Hesaplama',
+    'short_desc' => 'Son 4 ayın brüt kazancı ve son 3 yıldaki prim gününe göre işsizlik maaşı hakkı var mı, kaç gün sürer, ayda ne kadar yatar?',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'wallet',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Son 4 ayın brüt kazancını, son 3 yıldaki prim gününüzü ve iş sözleşmesinin sona erme nedenini girin; işsizlik ödeneğine hak kazanıp kazanmadığınızı, kaç gün alacağınızı, aylık brüt ve net tutarı ve tahmini ödeme günlerini görün.',
+    'intro' => 'İş sözleşmesi kendi isteği ve kusuru dışında sona eren sigortalıya İŞKUR işsizlik ödeneği, yani işsizlik maaşı öder. Hak için son 3 yıldaki prim günü, tutar için son 4 ayın brüt kazancı esas alınır.',
     'content' => <<<'HTML'
 <h2>İşsizlik maaşı nedir, kimler alabilir?</h2>
 <p>Halk arasında işsizlik maaşı denen ödeme, 4447 sayılı İşsizlik Sigortası Kanunu'ndaki <strong>işsizlik ödeneğidir</strong>. İş sözleşmesi kendi isteği ve kusuru dışında sona eren sigortalıya, yeni bir iş bulana kadar belirli bir süre İŞKUR tarafından ödenir. Kaynağı, çalışırken brüt ücretten kesilen işsizlik sigortası primidir; bu nedenle ödenek bir sosyal yardım değil, sigorta hakkıdır.</p>
@@ -74,7 +75,7 @@ return [
 
 <p>İş sözleşmesi sürerken çalışma süresi azaltıldıysa <a href="/araclar/kisa-calisma-odenegi-hesaplama">kısa çalışma ödeneği hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
-<p>4447 sayılı İşsizlik Sigortası Kanunu md. 48 (başvuru ve gecikme), md. 50 (ödenek süresi, tutarı, üst sınır, damga vergisi dışında kesinti yapılmaması, ödeme günü) ve md. 51 (hak kazanma şartları); 4857 sayılı İş Kanunu md. 17, 24 ve 25. Tutar örnekleri ve 2026 üst sınırı: İŞKUR, <a href="https://www.iskur.gov.tr/is-arayan/issizlik-sigortasi/issizlik-odenegi/">İşsizlik Ödeneği</a> sayfası. Oran, üst sınır oranı, süre tablosu ve başvuru süresi mevzuat değiştiğinde güncellenir. Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 48 (başvuru ve gecikme), md. 50 (ödenek süresi, tutarı, üst sınır, damga vergisi dışında kesinti yapılmaması, ödeme günü) ve md. 51 (hak kazanma şartları); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 17, 24 ve 25. Tutar örnekleri ve 2026 üst sınırı: İŞKUR, <a href="https://www.iskur.gov.tr/is-arayan/issizlik-sigortasi/issizlik-odenegi/">İşsizlik Ödeneği</a> sayfası. Oran, üst sınır oranı, süre tablosu ve başvuru süresi mevzuat değiştiğinde güncellenir. Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => '2026 yılında en yüksek işsizlik maaşı ne kadar?', 'a' => 'Brüt ödenek aylık brüt asgari ücretin %80\'ini aşamaz. 2026 brüt asgari ücreti 33.030 TL olduğundan en yüksek ödenek 26.424,00 TL brüt, binde 7,59 damga vergisi düşüldükten sonra 26.223,44 TL nettir.'],

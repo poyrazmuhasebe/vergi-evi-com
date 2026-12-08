@@ -5,7 +5,7 @@ return [
     'slug' => 'asgari-ucret-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => '2026 asgari ücretinin brüt, kesinti, net, günlük ve saatlik dökümünü; işveren maliyetini teşvikli ve teşviksiz olarak görün.',
+    'intro' => 'Asgari ücretin netini bulmak için brütten yalnız SGK ve işsizlik sigortası işçi payları düşülür; gelir ve damga vergisi istisnadır. 2026 tutarları günlük ve saatlik karşılıklarıyla, işveren maliyeti de teşvikli ve teşviksiz olarak verilir.',
     'content' => <<<'HTML'
 <h2>Asgari ücret nasıl hesaplanır?</h2>
 <p>Asgari ücret, Asgari Ücret Tespit Komisyonu tarafından brüt olarak belirlenir ve Resmî Gazete'de yayımlanır. 2026 yılı için aylık brüt asgari ücret <strong>33.030,00 TL</strong>'dir ve yıl boyunca geçerlidir. Çalışanın eline geçen net tutar, brütten yalnızca SGK ve işsizlik sigortası işçi paylarının düşülmesiyle bulunur; çünkü asgari ücretin gelir vergisi ve damga vergisi 2022'den bu yana istisna kapsamındadır.</p>
@@ -46,8 +46,8 @@ return [
 
 <p>Asgari ücretle çalışırken işten ayrılanların alabileceği ödeneği <a href="/araclar/issizlik-maasi-hesaplama">işsizlik maaşı hesaplama</a> aracıyla bulabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>4857 sayılı İş Kanunu md. 39 (asgari ücret), Asgari Ücret Tespit Komisyonu kararı (Aralık 2025, Resmî Gazete), 5510 sayılı Kanun md. 81 ve 82, 4447 sayılı Kanun md. 49, 193 sayılı Gelir Vergisi Kanunu md. 23/18, 488 sayılı Damga Vergisi Kanunu (2) sayılı tablo (ücretlere ilişkin kâğıtlarda asgari ücret istisnası). Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı asgari ücret sayfası.</p>
-<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): işveren prim oranları için 7566 sayılı Kanun md. 23 (Resmî Gazete 19.12.2025, sayı 33112); hazine indirimi puanları için SGK 2026/1 sayılı Genelge; damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği; aylık istisna tutarları ve kıst ücret uygulaması için 319 Seri No.lu GV Genel Tebliği ve GİB Ücret Gelirleri Rehberi.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 39 (asgari ücret), Asgari Ücret Tespit Komisyonu kararı (Aralık 2025, Resmî Gazete), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 81 ve 82, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı Kanun</a> md. 49, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 23/18, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> (2) sayılı tablo (ücretlere ilişkin kâğıtlarda asgari ücret istisnası). Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı asgari ücret sayfası.</p>
+<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): işveren prim oranları için 7566 sayılı Kanun md. 23 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">Resmî Gazete 19.12.2025, sayı 33112</a>); hazine indirimi puanları için SGK 2026/1 sayılı Genelge; damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği; aylık istisna tutarları ve kıst ücret uygulaması için 319 Seri No.lu GV Genel Tebliği ve GİB Ücret Gelirleri Rehberi.</p>
 HTML,
     'faq' => [
         ['q' => '2026 net asgari ücret ne kadar?', 'a' => '2026 yılında brüt asgari ücret 33.030,00 TL, net asgari ücret 28.075,50 TL\'dir. Yıl ortasında ara zam yapılmamıştır.'],

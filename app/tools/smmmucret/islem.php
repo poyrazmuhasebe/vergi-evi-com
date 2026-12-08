@@ -9,7 +9,7 @@ declare(strict_types=1);
  *   6 sürekli danışmanlık, 7 kredi tespiti (A/B), 8 kontrol ve revizyon (aylık karşılık × ay; en az asgari), 9 SPK denetimi (96 saat sonrası %50);
  *   tablo 2 = Tablo II, 3 = Tablo III, 4 = Ek-2. Etiketler ve birimler 'kalemler'de (kod => [etiket, grup, birim]).
  * 'dilimler': dilimli kalemlerin [kümülatif üst sınır, oran %] tabloları (son satır [null, oran]); 'danismanlik': Ek-2 1-A aylık ücret basamakları.
- * Üretim: ozel-gelistirme-paketi/p1-smmm/gelistirme/uret.py (docs/arastirma/yeni-araclar/p1-smmm-tarife-2026.json'dan).
+ * Üretim: ozel-gelistirme-paketi/p1-smmm/gelistirme/uret.py.
  */
 return [
  'kalemler' => [

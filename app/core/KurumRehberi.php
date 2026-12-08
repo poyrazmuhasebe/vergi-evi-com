@@ -744,7 +744,7 @@ final class KurumRehberi
         return null;
     }
 
-    /** Hizmet binası adındaki ilçeden farklı mı (karar 2026-12-02: 63 kurumda not fazlaydı). */
+    /** Hizmet binası adındaki ilçeden farklı mı (63 kurumda not fazlaydı). */
     public static function binaFarkli(array $k): bool
     {
         // Yalnız adında başka bir ilçe geçen ve binası başka ilçede olan kurum (ör. Bakırköy VD → Fatih); adında ilçe geçmeyen

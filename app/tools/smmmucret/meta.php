@@ -12,7 +12,7 @@ return [
     'icon' => 'book',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Serbest muhasebeci mali müşavirlerin defter tutma hizmeti için 2026 yılında uygulanacak aylık asgari ücreti il grubu, mükellef türü ve işçi sayısına göre bulun. "Beyanname ve işlem ücretleri" kipinde beyanname, şirket kuruluşu, değişiklik, rapor, vergi iadesi takibi, danışmanlık, tasfiye ve fizibilite gibi hizmetlerin tarife ücreti hesaplanır. Ücretin KDV hariç tutarı, KDV ve serbest meslek stopajı birlikte gösterilir.',
+    'intro' => 'Serbest muhasebeci mali müşavirlerin alacağı ücretin alt sınırı her yıl yayımlanan tarifeyle belirlenir; 2026 tarifesinde defter tutma ücreti il grubu, mükellef türü ve işçi sayısına göre değişir. Beyanname, kuruluş, rapor ve danışmanlık gibi işlerin ücreti ayrı bir kiptedir.',
     'content' => <<<'HTML'
 <h2>SMMM asgari ücret tarifesi nedir?</h2>
 <p>3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu'nun 46. maddesi, meslek mensuplarının hizmet karşılığı alacakları ücretin asgari sınırlarının her yıl tarifeyle belirlenmesini öngörür. 2026 yılı tarifesi 17.12.2025 tarihli ve 33110 sayılı Resmî Gazete'de yayımlanmış ve 01.01.2026'da yürürlüğe girmiştir. Tarifenin Ek-2 Not 1 hükmüne göre serbest muhasebecilik tarifesindeki ücretler ve notlar, gruplar itibarıyla serbest muhasebeci mali müşavirler için de geçerlidir; bu yüzden defter tutma ücretleri Ek-1-A Tablo I'den alınır.</p>

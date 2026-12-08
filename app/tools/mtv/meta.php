@@ -91,7 +91,7 @@ return [
     'category' => 'vergi-hesaplamalari',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Taşıt türünü, motor hacmini veya elektrik motoru gücünü, model yılını, ilk tescil tarihini ve gerekiyorsa taşıt değerini girin; yıllık motorlu taşıtlar vergisini, Ocak ve Temmuz taksitlerini ve uygulanan tarife satırını görün.',
+    'intro' => 'Motorlu taşıtlar vergisi oranla değil, tarifedeki satırdan okunur. Satırı taşıtın türü, motor hacmi ya da elektrik motoru gücü, model yılı, ilk tescil tarihi ve gerekiyorsa taşıt değeri belirler; vergi Ocak ve Temmuz\'da iki taksitte ödenir.',
     'content' => <<<'HTML'
 <h2>MTV nasıl hesaplanır?</h2>
 <p>Motorlu taşıtlar vergisi (MTV), trafik siciline kayıtlı taşıtın sahibinden her yıl alınan maktu bir vergidir. Tutar bir oranla değil, 197 sayılı Kanun'a ekli tarifelerden okunur. Hangi satırın uygulanacağını taşıtın cinsi, motor silindir hacmi (elektrikli taşıtlarda motor gücü), yaşı ve 2018'den sonra tescil edilen otomobillerde taşıt değeri belirler. Hesap şu sırayla yapılır:</p>
@@ -141,7 +141,7 @@ return [
 
 <p>Araç alımında ödenen özel tüketim vergisi için <a href="/araclar/otv-hesaplama">ÖTV hesaplama</a>, sürücü belgesi harcı için <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>197 sayılı Motorlu Taşıtlar Vergisi Kanunu md. 2 (yaş ve taşıt değeri tanımları), md. 5 ((I) sayılı tarife ve elektrikli otomobil, motosiklet kuralları), md. 6 ((II) sayılı tarife), md. 9 (Ocak ve Temmuz taksitleri), md. 10 (yeniden değerleme ve kesir kuralı), md. 11 (yaşın model yılına göre belirlenmesi) ve geçici md. 8 ((I/A) sayılı tarife). 2026 tutarları, 30.12.2025 tarihli ve 10783 sayılı Cumhurbaşkanı Kararı ile %18,95 olarak belirlenen artış oranına göre hazırlanan Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58) ile ilan edilmiştir (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer). 2027 tutarları Aralık sonunda yayımlandığında güncellenecektir. Kaynak ve kontrol tarihi: 22.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=197&amp;MevzuatTur=1&amp;MevzuatTertip=5">197 sayılı Motorlu Taşıtlar Vergisi Kanunu</a> md. 2 (yaş ve taşıt değeri tanımları), md. 5 ((I) sayılı tarife ve elektrikli otomobil, motosiklet kuralları), md. 6 ((II) sayılı tarife), md. 9 (Ocak ve Temmuz taksitleri), md. 10 (yeniden değerleme ve kesir kuralı), md. 11 (yaşın model yılına göre belirlenmesi) ve geçici md. 8 ((I/A) sayılı tarife). 2026 tutarları, 30.12.2025 tarihli ve 10783 sayılı Cumhurbaşkanı Kararı ile %18,95 olarak belirlenen artış oranına göre hazırlanan Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58) ile ilan edilmiştir (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>). 2027 tutarları Aralık sonunda yayımlandığında güncellenecektir. Kaynak ve kontrol tarihi: 22.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'MTV hesabında taşıtın yaşı nasıl bulunur?', 'a' => 'Yaş model yılına göre takvim yılı esas alınarak bulunur ve taşıt model yılında 1 yaşında sayılır. 2024 model bir taşıt 2025\'te 2, 2026\'da 3 yaşındadır. Tescil veya satın alma tarihi yaşı etkilemez.'],

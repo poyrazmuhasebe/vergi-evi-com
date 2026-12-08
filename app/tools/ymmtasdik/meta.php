@@ -11,8 +11,8 @@ return [
     'icon' => 'receipt',
     'status' => 'live',
     'is_active' => 1,
-    'short_desc' => '2026 YMM asgari ücret tarifesine göre tam tasdik ve KDV iade tasdik ücretini dilim dilim, asgari tutar, il grubu indirimi ve KDV ile hesaplayın.',
-    'intro' => 'Yeminli mali müşavirlerin tam tasdik (yıllık gelir ve kurumlar vergisi beyannamesi tasdiki) ve KDV/ÖTV iade tasdiki için 2026 tarifesindeki asgari ücreti net satış veya iade tutarından dilim dilim hesaplayın. Maktu ücretli Ek-3 kalemleri de seçilebilir. Sonuçta tarifenin belirsiz cümlelerinde hangi okumanın uygulandığı ayrıca yazılır.',
+    'short_desc' => '2026 YMM asgari ücret tarifesine göre tam tasdik ve KDV iade tasdik ücreti; dilim dilim, asgari tutar, il grubu indirimi ve KDV ile.',
+    'intro' => 'YMM tasdik ücretlerinin alt sınırı, her yıl yayımlanan asgari ücret tarifesinin Ek-3 bölümündedir; 2026 tarifesinde tam tasdik ve KDV/ÖTV iade tasdik ücreti net satış ya da iade tutarından dilim dilim bulunur. Tarifenin belirsiz cümlelerinde hangi okumanın uygulandığı sonuçta ayrıca yazılır.',
     'content' => <<<'HTML'
 <h2>YMM asgari ücret tarifesi nedir?</h2>
 <p>3568 sayılı Kanun'un 46. maddesi uyarınca serbest muhasebeci mali müşavirler ve yeminli mali müşavirler (YMM) için her yıl bir asgari ücret tarifesi yayımlanır. 2026 tarifesi Hazine ve Maliye Bakanlığı (Gelir İdaresi Başkanlığı) tebliği olarak <strong>17.12.2025 tarihli ve 33110 sayılı Resmî Gazete</strong>'de yayımlanmış, 01.01.2026'da yürürlüğe girmiştir. YMM tasdik ücretleri tarifenin <strong>Ek-3</strong> bölümündedir.</p>

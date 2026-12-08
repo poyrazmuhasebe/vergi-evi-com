@@ -20,7 +20,7 @@ final class Rapor
      * Son CANLI_DAKIKA dakikadaki ziyaretçiler (veritabanı + henüz aktarılmamış kuyruk). Botlar ayrı listede; insan listesinde süzgeçle
      * seçilen şüpheli ve iç trafik (yönetici) satırları 'kova' alanıyla işaretli gelir; kova sayıları ayrı verilir (insanSayi yalnız kova 0). Aktarılmamış
      * kuyruk satırının sınıfı ön değerdir (bot adı); kesin puan aktarımda hesaplanır. Görüntüleme = GET ve durum < 400 (Depo::GORUNTULEME).
-     * Z3 süzgeci: $kovalar (varsayılan [0]) insan listesine giren kovaları, görüntüleme ve sayfa sayımını, seciliSayi'yı belirler.
+     * Süzgeci: $kovalar (varsayılan [0]) insan listesine giren kovaları, görüntüleme ve sayfa sayımını, seciliSayi'yı belirler.
      * @param list<int> $kovalar
      * @return array{simdi: string, insan: list<array>, bot: list<array>, sayfalar: list<array{0: string, 1: int}>, insanSayi: int, seciliSayi: int, botSayi: int, supheliSayi: int, icSayi: int, goruntuleme: int}
      */
@@ -126,7 +126,7 @@ final class Rapor
     }
 
     /**
-     * Gün × kova toplamları [g görüntüleme, z tekil]: TEK TANIM (denetim M1.3). Tekil = o gün görüntülemesi olan farklı günlük kimlik
+     * Gün × kova toplamları [g görüntüleme, z tekil]: TEK TANIM. Tekil = o gün görüntülemesi olan farklı günlük kimlik
      * (ziyaretci_kayitlari.ziyaretci; iç Referer bağlamasıyla aynı ziyarete bağlanan iki kimlik iki tekildir). Tamamlanmış günler
      * ziyaretci_gunluk 'toplam' satırlarından (aynı tanımla Depo::gunVerisi üretir), bugün ve özeti henüz üretilmemiş günler doğrudan
      * ayrıntıdan. Dönem raporu, özet ekranı ve ziyaretOzeti::tekil bu fonksiyonu kullanır.
@@ -293,7 +293,7 @@ final class Rapor
             'secili' => ['toplam' => $topla($toplam), 'gunler' => array_map($topla, $gunler), 'saatler' => array_map($topla, $saatler), 'boyut' => $secListe]];
     }
 
-    // ---------- Ziyaret sorguları (Z3 ekranları için; kaynak: ziyaretler tablosu, IP/UA içermez, 400 gün) ----------
+    // ---------- Ziyaret sorguları (ekranları için; kaynak: ziyaretler tablosu, IP/UA içermez, 400 gün) ----------
     // Ortak kurallar: [bas, bit] gün aralığı (bit dahil), $kovalar (varsayılan [0] insan; 2 şüpheli, 3 iç trafik eklenebilir).
     // Yalnız en az bir sayfa görüntülemesi olan ziyaretler sayılır (yalnız 404/POST'tan oluşan ziyaret sayılmaz). Bugün için panel
     // önce Depo::aktar(..., zorla: true) çağırmalıdır. Hemen çıkma = tek görüntülemeli ziyaret / ziyaret. Süre = son − ilk istek;
@@ -301,7 +301,7 @@ final class Rapor
 
     /**
      * @param list<int> $kovalar
-     * @param ?string $basKadar 'Y-m-d H:i:s': yalnız bu ana kadar BAŞLAMIŞ ziyaretler (Z3: "dün bu saate kadar" karşılaştırması)
+     * @param ?string $basKadar 'Y-m-d H:i:s': yalnız bu ana kadar BAŞLAMIŞ ziyaretler ("dün bu saate kadar" karşılaştırması)
      * @return array{0: string, 1: list<string>} WHERE parçası ve değerleri
      */
     private static function ziyaretKosul(string $bas, string $bit, array $kovalar, ?string $basKadar = null): array
@@ -476,7 +476,7 @@ final class Rapor
     }
 
     /**
-     * Kayıtlı yol panelde BAĞLANTI olarak verilebilir mi? (denetim m7) Yol ziyaretçinin yazdığı adrestir: "/%5Cornek.com" kayıtta
+     * Kayıtlı yol panelde BAĞLANTI olarak verilebilir mi? Yol ziyaretçinin yazdığı adrestir: "/%5Cornek.com" kayıtta
      * "/\\ornek.com" olur ve tarayıcı "/\\" dizisini "//" sayıp dış siteye gider; sekme/satır sonu gibi denetim karakterleri de
      * tarayıcıda atılır ("/\t/ornek.com" → "//ornek.com"). Yalnız tek "/" ile başlayan, "\\", "//", boşluk ve denetim karakteri
      * içermeyen yol bağlanır; gerisi düz metin gösterilir.

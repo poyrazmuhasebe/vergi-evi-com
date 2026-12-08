@@ -8,7 +8,7 @@ return [
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Fatura türünü ve faturanın size ulaştığı tarihi girin; e-Arşiv ve e-Fatura iptal talebinin, TTK md. 21/2 itirazının, Ba-Bs etkisi için itiraz kabulünün ve VUK md. 231/5 fatura düzenleme süresinin son gününü ve kalan günü görün.',
+    'intro' => 'Hatalı faturayı düzeltmenin yolu faturanın türüne ve aradan geçen süreye göre değişir: e-Arşiv ve e-Fatura iptal talebinin, TTK md. 21/2 itirazının ve VUK md. 231/5 fatura düzenleme süresinin son günü ayrı ayrıdır.',
     'content' => <<<'HTML'
 <h2>Hangi süreler hesaplanır?</h2>
 <p>Hatalı bir faturayı düzeltmenin yolu, faturanın türüne ve aradan geçen süreye göre değişir. Araç dört süreyi birlikte gösterir:</p>

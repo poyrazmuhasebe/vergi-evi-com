@@ -5,12 +5,12 @@ return [
     'slug' => 'toplu-kdv-hesaplama',
     'name' => 'Toplu KDV Hesaplama (Fiyat Listesi)',
     'menu_label' => 'Toplu KDV',
-    'short_desc' => 'Excel\'den yapıştırdığınız fiyat listesinin KDV dahil ve hariç tutarlarını tek seferde hesaplayın.',
+    'short_desc' => 'Fiyat listesini Excel\'den yapıştırdığınızda her satırın KDV hariç, KDV ve KDV dahil tutarı tek seferde çıkar.',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Ürün adı ve tutar sütunlarını Excel\'den kopyalayıp yapıştırın; her satırın KDV hariç, KDV ve KDV dahil tutarı ile oranlara göre toplamlar tek seferde hesaplanır. Sonucu tablo olarak kopyalayabilir ya da CSV olarak indirebilirsiniz.',
+    'intro' => 'Ürün adı ve tutar sütunları Excel\'den yapıştırılınca her satırın KDV hariç, KDV ve KDV dahil tutarı ile oranlara göre toplamlar tek seferde çıkar. Sonucu tablo olarak kopyalayabilir ya da CSV olarak indirebilirsiniz.',
     'content' => <<<'HTML'
 <h2>Toplu KDV hesaplama ne işe yarar?</h2>
 <p>Fiyat listesi hazırlarken, tedarikçiden gelen KDV dahil listeyi muhasebe kaydına uygun hâle getirirken ya da bir teklifin KDV'li toplamını kontrol ederken onlarca satırı tek tek hesaplamak hem zaman alır hem de hataya açıktır. Bu araç, Excel'den ya da bir metin dosyasından yapıştırdığınız listenin her satırı için KDV hariç tutarı, KDV'yi ve KDV dahil tutarı hesaplar; altta oranlara göre ara toplamları verir. Satırlar tarayıcınızda hesaplanır, hiçbir yere kaydedilmez.</p>

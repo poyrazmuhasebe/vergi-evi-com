@@ -38,11 +38,11 @@ $eq('hh hata azami', $err(fn () => Hh::hesapla('brut', 2e8, 1, 0, $hhP, false, t
 $eq('hh hata kümülatif', $err(fn () => Hh::hesapla('brut', 1000, 1, -5, $hhP, false, true)), 'Önceki kümülatif matrah 0 veya daha büyük olmalıdır.');
 // İmalat dışı teşvik 2 puan (içerikteki not: işveren SGK %19,75, maliyet 60.875,00 TL); beta gerekçesi ve özelge konusu içerikte
 $near('hh imalat dışı 2 puan', $hhK(Hh::hesapla('brut', 50000, 1, 0, ['tesvikPuani' => 2.0] + $hhP, true, true, 0, true), ['sgkIsveren', 'maliyet']), [9875, 60875]);
-// İçerik (denetim m4–m6): Bolu özelgesi birincil atıf, SGK dayanakları (5510 md. 4/1-b-3, 53/2; 2013/11 §1.21, §1.24), DVK IV-1-b; "beta durumundadır" yok
+// İçerik: Bolu özelgesi birincil atıf, SGK dayanakları (5510 md. 4/1-b-3, 53/2; 2013/11 §1.21, §1.24), DVK IV-1-b; "beta durumundadır" yok
 $eq('hh içerik notları', [str_contains($hhMeta['content'], '60.875,00'), str_contains($hhMeta['content'], 'Limited şirket ortaklarına'), str_contains($hhMeta['content'], 'E-68509125-120.03[2022/18]-10124'),
     str_contains($hhMeta['content'], '4/1-b-3'), str_contains($hhMeta['content'], 'md. 53/2'), str_contains($hhMeta['content'], '§1.21 ve §1.24'), str_contains($hhMeta['content'], 'IV-1-b'),
     str_contains($hhMeta['content'], 'Son kontrol: 02.12.2026'), str_contains($hhMeta['content'] . json_encode($hhMeta['faq'], JSON_UNESCAPED_UNICODE), 'beta durumunda')], [true, true, true, true, true, true, true, true, false]);
-// Teşvik seçimi (denetim m7; 5510 md. 81/1-ı): yok / imalat dışı 2 / imalat 5 (puanlar açık verilir; Yıllık Parametreler sgk_tesvik_diger / sgk_tesvik_imalat)
+// Teşvik seçimi (5510 md. 81/1-ı): yok / imalat dışı 2 / imalat 5 (puanlar açık verilir; Yıllık Parametreler sgk_tesvik_diger / sgk_tesvik_imalat)
 $hhPuan = ['diger' => 2.0, 'imalat' => 5.0];
 $hhT = static fn (string $t): array => Hh::hesapla('brut', 50000, 1, 0, Hh::tesvikliParametre($hhP, $t, $hhPuan), true, true, 0, $t !== 'yok');
 $near('hh teşvik yok / 2 / 5 puan: maliyet', [$hhT('yok')['maliyet'], $hhT('diger')['maliyet'], $hhT('imalat')['maliyet'], $hhT('diger')['puan'], $hhT('yok')['puan']], [61875, 60875, 59375, 2, 0]);

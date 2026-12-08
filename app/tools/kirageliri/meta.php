@@ -7,7 +7,7 @@ return [
     'category' => 'vergi-hesaplamalari',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Konut ve işyeri kira gelirinizi girin; konut istisnası, götürü ya da gerçek gider, beyan sınırları, stopaj mahsubu ve iki taksitle ödenecek gelir vergisini 2025 veya 2026 gelirleri için görün.',
+    'intro' => 'Kira geliri, yıl içinde fiilen tahsil edilen kiralar üzerinden vergilenir; konut istisnası, götürü ya da gerçek gider ve stopaj mahsubundan sonra kalan vergi iki taksitte ödenir. 2025 ve 2026 gelirleri ayrı ayrı seçilebilir.',
     'content' => <<<'HTML'
 <h2>Kira geliri vergisi nasıl hesaplanır?</h2>
 <p>Konut ya da işyeri kiraya verilerek elde edilen gelir, Gelir Vergisi Kanunu'na göre gayrimenkul sermaye iradıdır (GVK md. 70) ve tahsil esasına göre vergilendirilir: bir yılın geliri, o yıl içinde fiilen tahsil edilen kiralardır (GVK md. 72). Hesap dört adımda yapılır.</p>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Bugünün özeti (ziyaretçi panelinin açılış ekranı; Z3). IP göstermez. Veri: ZiyaretcilerController::ozetVerisi.
+ * Bugünün özeti (ziyaretçi panelinin açılış ekranı). IP göstermez. Veri: ZiyaretcilerController::ozetVerisi.
  * @var App\Core\View $this
  */
 use App\Core\Ziyaretci\Cozumleyici;

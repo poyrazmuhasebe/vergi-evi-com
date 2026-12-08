@@ -7,7 +7,7 @@ namespace App\Core\Guncelleme;
  * Otomatik güncelleme kaynağı (adaptör). Yeni kaynak = app/core/guncelleme/kaynaklar/<Sinif>.php içinde bu arayüzü uygulayan
  * TEK sınıf (namespace App\Core\Guncelleme\Kaynaklar); KaynakKaydi klasörü tarayıp kendiliğinden bulur, başka kayıt gerekmez.
  *
- * Kurallar (docs: BRIEF "OG", tasarım kararı 1):
+ * Kurallar:
  *  - Yalnız RESMÎ kaynaktan YAPILANDIRILMIŞ veri okunur (JSON/XML/CSV); HTML ayrıştırması belirsizse otomatikUygunMu() false döner.
  *  - Ağ erişimi YALNIZ verilen Istemci ile (izin listesi, https, boyut/süre sınırı). Kaynak tek istekte bitmeli (≤ 8 sn).
  *  - Uydurma/tahmin değer ASLA üretilmez: okunamayan değer için Sonuc::hata döner. Eski/yeni karşılaştırması, süreklilik ve

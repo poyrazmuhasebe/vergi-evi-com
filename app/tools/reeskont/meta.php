@@ -5,12 +5,12 @@ return [
     'slug' => 'reeskont-hesaplama',
     'name' => 'Reeskont Hesaplama (İç ve Dış İskonto)',
     'menu_label' => 'Reeskont',
-    'short_desc' => 'Vadesi gelmemiş alacak ve borç senetlerinin dönem sonu reeskontunu VUK 281 ve 285\'e göre iç veya dış iskontoyla, TCMB oranı ve muhasebe kaydıyla hesaplayın.',
+    'short_desc' => 'Vadesi gelmemiş alacak ve borç senetlerinin reeskontunu VUK 281 ve 285\'e göre iç ya da dış iskontoyla yapar; TCMB oranını ve kaydı gösterir.',
     'category' => 'donem-sonu-ve-degerleme',
     'icon' => 'layers',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Senetlerin tutarını ve vadesini, değerleme gününü girin; değerleme gününde geçerli TCMB oranıyla iç veya dış iskonto yöntemine göre reeskont tutarını, senetlerin değerlenmiş değerini ve önerilen 122/322 kayıtlarını görün.',
+    'intro' => 'Vadesi bilanço gününden sonra olan senedin içindeki faiz unsuru reeskontla ayrılır ve senet değerleme gününün değerine indirilir; o gün geçerli TCMB oranıyla iç ya da dış iskonto yöntemi kullanılır, kayıt 122/322 hesaplarına yapılır.',
     'content' => <<<'HTML'
 <h2>Reeskont nedir?</h2>
 <p>Vadesi bilanço gününden sonra olan bir senedin nominal değeri, vade tarihine kadar işleyecek faizi de içerir. Reeskont, bu faiz unsurunu senetten ayırıp senedi değerleme gününün değerine indirme işlemidir. Vergi Usul Kanunu'na göre vadesi gelmemiş alacak senetleri (md. 281) ve borç senetleri (md. 285) değerleme gününün kıymetine irca edilebilir. Reeskont isteğe bağlıdır; ancak alacak senetlerini reeskonta tabi tutan mükellef borç senetlerini de aynı şekilde değerlemek zorundadır (md. 285 son fıkra).</p>

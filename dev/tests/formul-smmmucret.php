@@ -212,7 +212,7 @@ try {
             (bool) $R(0, 1), array_values(array_filter(['ilce', 'ilkiki', 'engelli', 'yolcu', 'gayrifaal'], static fn ($k) => $k === 'gayrifaal' ? !$R(0, 40) : !$R(0, 3))),
             (bool) $R(0, 1), $R(0, 4) ? 20.0 : $R(0, 9999) / 100, $R(0, 4) ? 20.0 : $R(0, 9999) / 100);
         if (!$R(0, 4)) {
-            $ig['indirim_yolcu'] = 1.0; // ham girdi: bilanço dışı satırda Not 4.6'yı formül ve islemKod da süzmeli (denetim Y2-B M1)
+            $ig['indirim_yolcu'] = 1.0; // ham girdi: bilanço dışı satırda Not 4.6'yı formül ve islemKod da süzmeli
         }
         [$a, $b] = $fxIkiYol(static fn () => Sm::islemHesap($ig, $smIpar));
         if (serialize($fxSifir($a)) !== serialize($fxSifir($b))) {

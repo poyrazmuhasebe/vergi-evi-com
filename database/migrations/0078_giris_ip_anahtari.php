@@ -5,7 +5,7 @@ use App\Core\Database;
 use App\Core\RateLimit;
 
 /*
- * Güvenlik denetimi O1 (2026-12-03): yönetici giriş IP kilidi IPv6'da /64 önek anahtarıyla sayılır (adres döndürerek atlatılamasın).
+ * Yönetici giriş IP kilidi IPv6'da /64 önek anahtarıyla sayılır (adres döndürerek atlatılamasın).
  *  - login_attempts.ip_anahtar VARCHAR(45) NOT NULL DEFAULT '': RateLimit::istemci(ip) — IPv4 adresin kendisi, IPv6 "<16 onaltılık>::/64".
  *    ip sütunu ham adresi (kayıt amaçlı) tutmaya devam eder; Auth::isLocked artık ip_anahtar'a bakar.
  *  - Mevcut satırlar doldurulur (her farklı ip için bir UPDATE; tablo bakım cron'unda 30 günde temizlenir, küçük kalır).

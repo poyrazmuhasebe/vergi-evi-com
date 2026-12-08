@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Döviz Çevirici (app/tools/dovizcevirici) ve döviz değerleme "TCMB kurunu doldur" kipi — AĞ OLMADAN.
  * Kurlar: dev/tests/dovizcevirici-fikstur/ (TCMB'den alınmış gerçek dosyalar: 02.12.2026, 01.12.2026, 27.11.2026, 25.05.2026,
  * 31.12.2025, 30.12.2025, 31.12.2004) ya da sahte istemci (TcmbKur::istemciAyarla). Test kipinde TcmbKur ağa çıkmaz.
- * Mevzuat: docs/arastirma/yeni-araclar/doviz-cevirici.md. dev/test-araclar.php yükler.
+ * dev/test-araclar.php yükler.
  */
 
 use App\Core\Config;
@@ -278,7 +278,7 @@ try {
     fclose($dcKilit);
     Tk::saatAyarla(null);
 
-    // Denetim D5: aynı anda en çok ESZAMANLI_DIS (2) işçi TCMB'ye çıkar (flock yuvaları); doluysa beklemeden "yogun"
+    // Aynı anda en çok ESZAMANLI_DIS (2) işçi TCMB'ye çıkar (flock yuvaları); doluysa beklemeden "yogun"
     $dcTemizle();
     $dcIstekler = [];
     Tk::istemciAyarla(static function (string $url) use ($dcFx, &$dcIstekler): array {
@@ -409,7 +409,7 @@ try {
         static fn (string $t): array => ['durum' => 'eski', 'tarih' => '2026-12-01', 'kurlar' => ['USD' => ['birim' => 1, 'doviz_alis' => 50.0, 'efektif_alis' => 49.0]],
             'notlar' => ['TCMB\'ye şu an ulaşılamadı. Önbellek.'], 'mesaj' => null]);
     $eq('dd kip: önbellekteki son kur uyarısı nota eklenir', [$d['q']['kur'], str_starts_with((string) $d['not'], 'TCMB\'ye şu an ulaşılamadı.')], [['50'], true]);
-    // Dış denetim F1: kalıcı son kur yedeği — Cache::clear'dan etkilenmez, geri gitmez, bozuk dosyada null, cron son kontrolü yazar
+    // Kalıcı son kur yedeği — Cache::clear'dan etkilenmez, geri gitmez, bozuk dosyada null, cron son kontrolü yazar
     $dcTemizle();
     Tk::simdiAyarla($dcSaat('2026-12-02 16:00'));
     Tk::istemciAyarla(null); // fikstür

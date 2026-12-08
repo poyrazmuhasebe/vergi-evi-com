@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Memur maaşı testleri — dev/test-araclar.php yükler ($eq, $near, $err, $d).
- * Vakalar: docs/arastirma/yeni-araclar/memur-maasi-vakalar.json (V1–V7 sentetik, kalem kalem resmî formülle çözülmüş; V8 resmî net).
+ * Vakalar: dev/tests/memurmaasi-fikstur/vakalar.json (V1–V7 sentetik, kalem kalem resmî formülle çözülmüş; V8 resmî net).
  * V1–V7 kuruşu kuruşuna; V8: HMB 02.07.2026 genelgesi md. 3 net 102.085,23 TL ile ±5 TL (araştırma §9.4: hesap 102.087,31, fark 2,08 TL,
  * nedeni belirlenemedi — beta notu). Genelge GV'yi ilk dilimden (kümülatif 0, istisna 4.211,33) hesaplıyor: bu varsayım ay = 1 ve
  * Temmuz 2026 katsayılarıyla (tek satırlık katsayı tablosu) kurulur.
@@ -12,7 +12,7 @@ declare(strict_types=1);
 use App\Core\Settings;
 use App\Tools\Memurmaasi\Calculator as Mm;
 
-$mmVaka = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/docs/arastirma/yeni-araclar/memur-maasi-vakalar.json'), true);
+$mmVaka = json_decode((string) file_get_contents(__DIR__ . '/memurmaasi-fikstur/vakalar.json'), true);
 // Vaka girdisi → Calculator::hesapla girdisi (formül girdi adları + yil, ay, engelli_derece)
 $mmGirdi = static function (array $v, ?float $kum = null, ?int $ay = null): array {
     $g = $v['girdi'];
@@ -34,7 +34,7 @@ $mmGirdi = static function (array $v, ?float $kum = null, ?int $ay = null): arra
 };
 $r2 = static fn (float $x): float => round($x + 1e-9, 2);
 // Kümülatif girilmeyen (tahmini) vakalar: araştırma dosyası "(ay − 1) × bu ayın matrahı" varsayımıyla çözülmüştü; araç artık önceki her ayı
-// O AYIN katsayılarıyla hesaplar (denetim C6, 2026-12-02). Kümülatife bağlı alanların yeni değerleri (koddaki hesap = formül, eşitlik testi
+// O AYIN katsayılarıyla hesaplar. Kümülatife bağlı alanların yeni değerleri (koddaki hesap = formül, eşitlik testi
 // formul-memurmaasi). Doğrulama: V1 tahmini kümülatif = V1b'deki bordro kümülatifi 151.158,96 (Ocak–Haziran aynı kadro, 2026/1 katsayıları).
 $mmTahmin = [
     'V1' => ['onceki_kumulatif' => 151158.96, 'gv_hesaplanan' => 4289.89, 'asgari_gv_istisnasi' => 4289.89, 'gelir_vergisi' => 0.0, 'toplam_kesinti' => 4879.32, 'net_maas' => 66185.91],

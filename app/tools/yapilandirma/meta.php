@@ -5,8 +5,8 @@ return [
     'slug' => 'yapilandirma-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'short_desc' => 'Yapılandırma senaryosu: 7440 ve 7326 sayılı Kanunların katsayılarıyla peşin ve taksitli ödenecek tutarları karşılaştırın.',
-    'intro' => 'Vergi ve SGK borçları için yapılandırma senaryosu: gecikme zammı yerine Yİ-ÜFE güncellemesi, peşin ödeme indirimi ve geçmiş kanunların taksit katsayılarıyla ödenecek tutarları karşılaştırın.',
+    'short_desc' => '7440 ve 7326 sayılı Kanunların katsayılarıyla vergi borcu yapılandırma senaryosu: peşin ve taksitli ödeme tutarları.',
+    'intro' => 'Vadesi geçmiş borç için yapılandırmaya tecilden farklı olarak yalnız bir kanun çıktığında başvurulabilir; borç özel bir kanunla, gecikme zammı gibi fer\'i alacaklardan kısmen vazgeçilerek yeniden hesaplanır. Vergi ve SGK borçlarında senaryolar geçmiş kanunların katsayılarıyla kurulur.',
     'content' => <<<'HTML'
 <h2>Borç yapılandırması nedir?</h2>
 <p>Yapılandırma, vadesi geçmiş vergi, SGK primi ve diğer kamu alacaklarının özel bir kanunla, fer'i alacaklardan (gecikme zammı, gecikme faizi, bazı cezalar) kısmen vazgeçilerek yeniden hesaplanması ve peşin ya da taksitle ödenmesidir. Son yıllarda 6736, 7143, 7256, 7326 ve 7440 sayılı kanunlarla benzer düzenlemeler yapılmıştır. Yapılandırma, her zaman başvurulabilen tecilden farklıdır: yalnızca bir kanun çıktığında ve o kanunun belirlediği süre içinde başvurulabilir.</p>

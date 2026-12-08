@@ -5,7 +5,7 @@ return [
     'slug' => 'serbest-meslek-makbuzu-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Brüt, net ya da tahsil edilecek tutardan başlayarak serbest meslek makbuzundaki brüt ücreti, %20 gelir vergisi stopajını, KDV\'yi ve müşteriden alınacak toplamı hesaplayın.',
+    'intro' => 'Serbest meslek makbuzunun merkezinde brüt ücret vardır: %20 gelir vergisi stopajı ve KDV bu tutar üzerinden ayrı ayrı hesaplanır, müşteriden alınacak toplam da brütten çıkar. Hesaba brüt, net ya da tahsil edilecek tutardan başlanabilir.',
     'content' => <<<'HTML'
 <h2>Serbest meslek makbuzu nasıl hesaplanır?</h2>
 <p>Avukat, mali müşavir, mimar, mühendis, doktor, danışman gibi serbest meslek erbabı her tahsilat için serbest meslek makbuzu (SMM) ya da elektronik ortamda e-SMM düzenler. Makbuzun merkezinde <strong>brüt ücret</strong> bulunur. Gelir vergisi stopajı ve KDV bu brüt tutar üzerinden ayrı ayrı hesaplanır:</p>

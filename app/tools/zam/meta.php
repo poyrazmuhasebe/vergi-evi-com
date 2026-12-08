@@ -10,7 +10,7 @@ return [
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Bir fiyata veya maaşa yüzde zam ya da indirim uygulayın; art arda yapılan zamların toplam etkisini, iki fiyat arasındaki değişim oranını ve zamlı ya da indirimli fiyattan eski fiyatı hesaplayın.',
+    'intro' => 'Zamlı tutar, eski tutara zam oranı kadar eklenerek bulunur; art arda yapılan zamlar toplanmaz, her biri bir öncekinin sonucuna uygulanır. Zamlı ya da indirimli fiyattan eski fiyata geri dönmek de mümkündür.',
     'content' => <<<'HTML'
 <h2>Zam nasıl hesaplanır?</h2>
 <p>Zamlı tutar, eski tutarın zam oranı kadar artırılmasıyla bulunur: <code>Zamlı tutar = Eski tutar × (1 + Oran / 100)</code>. 45.000 TL'lik bir maaşa %10 zam yapıldığında yeni maaş 45.000 × 1,10 = 49.500 TL olur. İndirimde aynı hesap ters yönde yapılır: <code>İndirimli tutar = Tutar × (1 − Oran / 100)</code>.</p>

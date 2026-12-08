@@ -20,7 +20,7 @@ use App\Core\Tax;
  * Diğerleri yürürlük tarihli dönemli değer (param_values) olur; yıl devrinde App\Core\YilDevri yeni yıl başına taşır.
  * JSON tablo parametreleri (tur tablo_satir) BUGÜN yürürlükte olan yerde güncellenir: yayındaki, temel yıl başından sonra başlayan
  * bir dönemli kayıt varsa o satır (Tax::resolve kuralı), yoksa Site Ayarları'ndaki temel değer.
- * Takvim hedefi (OG v2 T3, tur takvim): ['tablo' => 'takvim', 'skey' => 'takvim#<id>', 'valid_from' => null, 'id' => <id>]; ham değer
+ * Takvim hedefi (tur takvim): ['tablo' => 'takvim', 'skey' => 'takvim#<id>', 'valid_from' => null, 'id' => <id>]; ham değer
  * kaydın {"tarih","aciklama","kaynak"} JSON'udur (oku/yaz aynı biçim; geri alma ve gölge geri okuması bu metni karşılaştırır).
  */
 class Depo

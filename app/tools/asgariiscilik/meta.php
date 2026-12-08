@@ -9,7 +9,7 @@ return [
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'users',
     'short_desc' => 'Özel bina inşaatı ve ihale işlerinde SGK asgari işçilik tutarını, eksik işçilik farkını ve fark primini 2026 ÇŞB birim maliyetleriyle hesaplayın.',
-    'intro' => 'Yapı alanı, yapı sınıfı ve iş türünü girin; ÇŞB yapı yaklaşık birim maliyetiyle inşaat maliyetini, SGK\'ya bildirilmesi gereken asgari işçiliği, eksik kalan farkı ve fark primini görün. İhale işlerinde hakediş tutarıyla hesaplayın.',
+    'intro' => 'Asgari işçilik, bir inşaat ya da ihale işinin yapılabilmesi için SGK\'ya bildirilmesi gereken en az işçilik tutarıdır; bildirilen kazanç bunun altında kalırsa fark için prim istenir. İnşaat maliyeti ÇŞB yapı yaklaşık birim maliyetinden, ihale işlerinde hakediş tutarından yola çıkar.',
     'content' => <<<'HTML'
 <h2>Asgari işçilik nedir?</h2>
 <p>Asgari işçilik, bir inşaat ya da ihale işinin yapılabilmesi için gereken en az işçilik tutarıdır. 5510 sayılı Kanun'un 85. maddesine göre özel nitelikteki inşaatlarda ve kamu ihalesiyle yaptırılan işlerde SGK, yeterli işçilik bildirilip bildirilmediğini araştırır. Bildirilen prime esas kazançlar asgari işçilikten azsa aradaki fark için prim, gecikme cezası ve gecikme zammıyla birlikte tahakkuk ettirilir. İlişiksizlik belgesi de bu araştırmanın sonucuna bağlıdır.</p>

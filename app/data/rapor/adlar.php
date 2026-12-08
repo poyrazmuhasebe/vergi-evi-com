@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Anonim rapor — arama sorgusu ad/soyad süzgecinin sözlüğü (App\Core\Rapor\Gizlilik::sorguNedeni, kod 'ad').
- * Derleme yöntemi ve gerekçe: docs/planlar/pdf-rapor/D2.md "Faz D düzeltmeleri". Kısaca: TÜİK'in yayımladığı "en çok kullanılan
+ * Kısaca: TÜİK'in yayımladığı "en çok kullanılan
  * adlar / soyadlar" listelerinde (genel nüfus ve son yılların doğumları) yıllardır üst sıralarda görülen adlar ile Türkiye'de yaygın
  * bilinen adlar ve soyadlar ELLE derlendi (internetten dosya indirilmedi; bilgi derleyenin genel bilgisidir). Liste tam değildir;
  * amaç dışarı verilen raporda ad/soyad içeren aramaların büyük çoğunluğunu yakalamaktır.
@@ -130,11 +130,11 @@ return [
         // vergi dairesi / ilçe adı olan adlar ve soyadlar (app/tools/vergidairesi/data.php ile tarandı)
         'karataş', 'karakuş', 'gönen', 'bozkurt', 'gökalp', 'arda', 'selim', 'altıntaş', 'demirci', 'türkoğlu', 'korkut', 'kumru', 'özalp',
         'sarıkaya', 'aras', 'eyüp', 'keleş', 'tunca',
-        // QA yeniden denetim n1 (2026-12-06): site içeriğinde olağan sözcük olarak geçen adlar/soyadlar ("vergi ziyaı", "evrak aslı",
+        // Site içeriğinde olağan sözcük olarak geçen adlar/soyadlar ("vergi ziyaı", "evrak aslı",
         // "duran varlık", "demirbaş", "sona eren", "fahrî", "aslan payı", "koç burcu", "bilgine", "kalkanı", "erbaş", "öneri")
         'ziya', 'aslı', 'duran', 'demirbaş', 'eren', 'fahri', 'aslan', 'burcu', 'bilgin', 'kalkan', 'erbaş', 'öner',
     ],
-    // Kök + ek biçiminde ama olağan sözcük (QA n1; bakım turu m5'te kök listesi yerine sözcük listesine indirildi: "yasinin maaşı" addır)
+    // Kök + ek biçiminde ama olağan sözcük (kök listesi yerine sözcük listesine indirildi: "yasinin maaşı" addır)
     'ekliSozcuk' => ['arife', 'tarhana'],
     // Ad içeren yerleşik ifadeler (kişi değil): ad kontrolünden önce sorgudan çıkarılır.
     'ifadeler' => [
@@ -144,7 +144,7 @@ return [
         // vergi dairesi adları (kişi adı taşıyan ya da ad + ek gibi görünen; app/tools/vergidairesi/data.php ile tarandı)
         'yahya galip', 'muhammet karagüzel', 'koca seyit', 'süleyman nazif', 'cahit sıtkı tarancı', 'asım gündüz', 'hasan tahsin',
         'adil oral', 'şehit cihan güneş', 'ali fuat cebesoy', 'namık kemal', 'topçu meydanı', 'tunceli', 'kürtün',
-        // bitişik ad + soyad gibi görünen yer adları (QA n7 bitişik ad-soyad kuralı; site içeriği ve vergi dairesi listesiyle tarandı)
+        // bitişik ad + soyad gibi görünen yer adları (bitişik ad-soyad kuralı; site içeriği ve vergi dairesi listesiyle tarandı)
         'çankaya',
     ],
 ];

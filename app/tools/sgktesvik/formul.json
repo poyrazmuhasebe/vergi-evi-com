@@ -81,7 +81,7 @@
     },
     {
       "kosul": "asgari_ucret > 0 ve tavan_katsayisi >= 1",
-      "mesaj": "Bu hesap için gerekli asgari ücret ve tavan bilgisi tanımlı değil; lütfen daha sonra tekrar deneyin."
+      "mesaj": "Asgari ücret ya da SGK tavan tutarı eksik olduğu için teşvik hesaplanamadı; sayfanın altındaki Hata bildirin bağlantısından haber verin."
     }
   ],
   "adimlar": [

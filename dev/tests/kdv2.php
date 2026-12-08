@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * KDV-2 ve yurt dışı hizmet stopajı (app/tools/kdv2): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/kdv2-sorumlu-sifatiyla-hesaplama.md §4),
+ * KDV-2 ve yurt dışı hizmet stopajı (app/tools/kdv2): mevzuat dosyasındaki çözülmüş örnekler,
  * kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 

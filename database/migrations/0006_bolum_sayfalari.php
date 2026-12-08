@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * /oranlar ve /rehber sayfaları (Faz 2.2–2.3): database/content/oranlar.php ve rehberler.php içeriğinden
+ * /oranlar ve /rehber sayfaları: database/content/oranlar.php ve rehberler.php içeriğinden
  * YALNIZCA eksik sayfalar eklenir; var olan (panelden düzenlenmiş olabilecek) sayfalara dokunulmaz.
  */
 return [

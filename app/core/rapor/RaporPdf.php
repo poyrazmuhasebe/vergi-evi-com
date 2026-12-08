@@ -7,7 +7,7 @@ use App\Core\Database;
 use App\Core\Pdf\Belge;
 
 /**
- * Anonim PDF raporunun düzeni (docs/planlar/pdf-rapor/D3.md): D2'nin zaten anonimleştirilmiş dizilerini (ZiyaretciRaporu::veri,
+ * Anonim PDF raporunun düzeni: D2'nin zaten anonimleştirilmiş dizilerini (ZiyaretciRaporu::veri,
  * AramaRaporu::veri) D1'in App\Core\Pdf\Belge yazıcısıyla sayfaya döker. Veri seçmez, süzmez, sayı üretmez: gizlilik D2'nin işidir;
  * bu sınıf yalnız biçimler (int → binlik, float → yüzde, null → "—", '<5' olduğu gibi).
  *
@@ -79,7 +79,7 @@ final class RaporPdf
             return $b->cikti();
         }
 
-        // Ortak gizlilik/dönem maddeleri iki raporda birebir aynıdır (D2 Faz D): ilk dolu olan alınır, yoksa doğrudan Gizlilik::notlar
+        // Ortak gizlilik/dönem maddeleri iki raporda birebir aynıdır: ilk dolu olan alınır, yoksa doğrudan Gizlilik::notlar
         $gizlilik = [];
         foreach ($parcalar as $p) {
             if ($gizlilik === [] && !empty($p['gizlilik']) && is_array($p['gizlilik'])) {
@@ -106,7 +106,7 @@ final class RaporPdf
         return $b->cikti();
     }
 
-    /** Hücre biçimi (D2.md "D3 için notlar" 3): int → "1.234", float (yüzde) → "%12,3", null → "—", dizgi ('<5', ad) olduğu gibi. */
+    /** Hücre biçimi: int → "1.234", float (yüzde) → "%12,3", null → "—", dizgi ('<5', ad) olduğu gibi. */
     public static function hucre(mixed $v): string
     {
         return match (true) {
@@ -170,7 +170,7 @@ final class RaporPdf
         self::kutular($b, (array) ($v['kutular'] ?? []));
         $ayri = $v['ozet']['ayriTutulan'] ?? null;
         if (is_array($ayri)) {
-            // D2 Faz D: yalnız bot + şüpheli (yönetici trafiği dış raporda hiçbir yerde yok — QA m4)
+            // Yalnız bot + şüpheli (yönetici trafiği dış raporda hiçbir yerde yok)
             $b->metin('Ayrı tutulan sayfa istekleri: bot ' . self::hucre($ayri['bot'] ?? null) . ' · şüpheli ' . self::hucre($ayri['supheli'] ?? null)
                 . ' — sayılara katılmadı.', ['punto' => 8, 'renk' => Belge::RENK_SOLUK, 'sonra' => 2]);
         }

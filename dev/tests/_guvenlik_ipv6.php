@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Güvenlik denetimi O1 regresyonu (docs/denetim/guvenlik-1a-uygulama.md): IP tabanlı tüm hız sınırı / kilit anahtarları IPv6'da /64
+ * Regresyonu: IP tabanlı tüm hız sınırı / kilit anahtarları IPv6'da /64
  * önekine indirilir (RateLimit::istemci). Aynı /64'ten iki farklı adres AYNI sayacı doldurmalı, başka /64 etkilenmemeli:
  *  - yönetici girişi (HTTP; login_attempts.ip_anahtar, migration 0078; ip sütunu ham adresi korur),
  *  - e-Arşiv GİB girişi (HTTP, deneme kipi + hatalı şifre → LIMIT-IP; kod anahtarları HMAC'li, günlük kod sınırı D4, site geneli 30/dk),

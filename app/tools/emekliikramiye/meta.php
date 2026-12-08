@@ -8,8 +8,8 @@ return [
     'name' => 'Memur (4/c) Emekli İkramiyesi Hesaplama',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'users',
-    'short_desc' => 'Memur emekli ikramiyesini derece, kademe, ek gösterge ve hizmet yılına göre 2026 katsayılarıyla hesaplayın; beş unsurun dökümü ve yıllık tutar.',
-    'intro' => 'Derece, kademe, ek gösterge ve ikramiyeye esas tam hizmet yılını girin; emeklilik tarihinin katsayılarıyla bir yıllık ikramiye tutarını ve brüt emekli ikramiyesini görün.',
+    'short_desc' => 'Derece, kademe, ek gösterge ve hizmet yılından 2026 katsayılarıyla memur emekli ikramiyesini bulur; beş unsurun dökümünü ve yıllık tutarı verir.',
+    'intro' => 'Memur emekli ikramiyesi, her tam fiili hizmet yılı için emekli aylığına esas tutarın bir aylığı olarak ödenir. Tutar emeklilik tarihindeki katsayılara bağlıdır.',
     'content' => <<<'HTML'
 <h2>Memur emekli ikramiyesi nasıl hesaplanır?</h2>
 <p>Emekli ikramiyesi, 5434 sayılı T.C. Emekli Sandığı Kanunu'nun 89. maddesine göre emekli aylığı bağlanan ya da toptan ödeme yapılan iştirakçiye, <strong>her tam fiili hizmet yılı için</strong> emekli aylığına esas tutarın bir aylığı olarak ödenir. 1 Ekim 2008'den sonra ilk kez kamu görevine başlayan 4/1-c'liler için de aynı yöntem 5434 ek madde 82 ile uygulanır. Hesap iki adımdan oluşur: bir yıllık tutarın bulunması ve tam yıl sayısıyla çarpılması.</p>

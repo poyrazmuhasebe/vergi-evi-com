@@ -5,12 +5,12 @@ return [
     'slug' => 'leasing-kredi-karsilastirma',
     'name' => 'Leasing mi Kredi mi? Maliyet Karşılaştırma',
     'menu_label' => 'Leasing mi Kredi mi',
-    'short_desc' => 'Banka kredisi ile finansal kiralama teklifini KDV, BSMV, KKDF ve paranın zaman değeriyle karşılaştırın; iki seçeneğin net bugünkü değerini ve farkı görün.',
+    'short_desc' => 'KDV, BSMV, KKDF ve paranın zaman değeri hesaba katılarak leasing ile banka kredisinin maliyet karşılaştırması.',
     'category' => 'faiz-ve-gecikme',
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Varlık bedelini, banka kredisinin faiz ve vadesini, leasing teklifindeki aylık kirayı girin. Araç iki yolun aylık nakit çıkışlarını KDV ve kredi vergileriyle çıkarır, aynı iskonto oranıyla bugüne indirger ve hangisinin daha ucuz olduğunu gösterir.',
+    'intro' => 'Leasing ile krediyi taksit tutarına bakarak karşılaştırmak yanıltır; KDV\'nin ödenme zamanı, BSMV ve KKDF, peşinat ve satın alma opsiyonu iki yolda farklıdır. Bu yüzden iki yolun nakit çıkışları aynı iskonto oranıyla bugüne indirgenir.',
     'content' => <<<'HTML'
 <h2>Leasing mi kredi mi: neye göre karar verilir?</h2>
 <p>Bir makineyi, aracı ya da ekipmanı finanse etmenin iki yaygın yolu vardır: banka kredisiyle satın almak ya da finansal kiralama (leasing) şirketinden kiralamak. Taksit tutarlarını yan yana koymak yanıltıcı olabilir; iki yolda <strong>KDV'nin ödenme zamanı</strong>, kredi faizine eklenen <strong>BSMV ve KKDF</strong>, peşinat, dosya masrafı ve satın alma opsiyonu farklıdır. Doğru karşılaştırma, her iki yolun aylık nakit çıkışlarını aynı iskonto oranıyla bugüne indirgeyip <strong>net bugünkü değerlerini</strong> (NBD) karşılaştırmaktır. Düşük NBD daha ucuz seçenektir.</p>

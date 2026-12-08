@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Settings;
 
 /*
- * Ortak Yİ-ÜFE (2003=100) aylık endeks tablosu (Faz 5):
+ * Ortak Yİ-ÜFE (2003=100) aylık endeks tablosu:
  *  - yiufe_tablosu parametresi (Site Ayarları → Yıllık Parametreler; JSON "YYYY-AA": endeks; app/tools/degerartis/meta.php) — yoksa eklenir
  *  - /oranlar/yi-ufe-endeksi sayfası (database/content/oranlar.php) — yoksa eklenir
  *  - seo_meta: page:yi-ufe-endeksi (database/content/seo.php) — kaydı yoksa ya da boşsa

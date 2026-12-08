@@ -7,7 +7,7 @@ return [
     'category' => 'bordro-sgk-tazminat',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Hizmet akdiyle çalışan (4/a) sigortalının brüt ücreti ve prim gününe göre prime esas kazancı, sigorta kollarına göre işçi ve işveren SGK primlerini ve Hazine teşvikini hesaplayın.',
+    'intro' => 'SGK primi, o ay bildirilen prime esas kazanca sigorta kollarının işçi ve işveren oranları uygulanarak bulunur; kazanç, gün sayısıyla orantılı alt ve üst sınırın dışına çıkamaz. Hesap hizmet akdiyle çalışanlar (4/a) içindir.',
     'content' => <<<'HTML'
 <h2>SGK primi nasıl hesaplanır?</h2>
 <p>SGK primi, sigortalının o ay için bildirilen prime esas kazancı (PEK) üzerinden hesaplanır. PEK; ücret, prim, ikramiye ve benzeri prime tabi tüm kazançların toplamıdır. Bu tutar, gün sayısıyla orantılı bir alt sınırın altında ve üst sınırın üstünde olamaz. Prim tutarı, PEK'e sigorta kollarının işçi ve işveren oranları uygulanarak bulunur. Bu araç 4/a kapsamındaki, yani bir işverene hizmet akdiyle bağlı çalışan sigortalılar içindir.</p>

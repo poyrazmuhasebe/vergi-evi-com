@@ -584,7 +584,7 @@
   },
   {
    "kosul": "engelli_indirimi >= 0 ve engelli_indirimi <= 1000000",
-   "mesaj": "Bu engellilik derecesi için indirim tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.",
+   "mesaj": "Seçilen engellilik derecesinin indirim tutarı eksik; maaş hesaplanamadı. Hata bildirin bağlantısından haber verin.",
    "alan": "engelli"
   },
   {

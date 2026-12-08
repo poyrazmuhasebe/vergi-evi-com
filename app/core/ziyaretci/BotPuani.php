@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Ziyaretci;
 
 /**
- * Bot puanı ve sınıf: insan (i) / şüpheli (s) / bot (b) — ziyaretçi v2, Z2 dalga 1 (Z4 ilk dalga); Z1 raporu §2.1, §3.5.
+ * Bot puanı ve sınıf: insan (i) / şüpheli (s) / bot (b)
  *
  * Puan KİMLİK-GÜN düzeyinde hesaplanır (bir günlük özetin o günkü bütün istekleri) ve o kimliğin o günkü bütün satırlarına yazılır;
  * her aktarımda o gün dokunulan kimlikler için yeniden hesaplanır (gün içinde biriken belirti geriye dönük sınıfı değiştirir).
@@ -14,7 +14,7 @@ namespace App\Core\Ziyaretci;
  *   DIL         Accept-Language yok (tarayıcı her sayfada gönderir)              +60
  *   HIZ         60 sn içinde >= HIZ_DAKIKA istek ya da >= HIZ_ARDISIK kez < 2 sn  +30
  *               (ardışık sayımına yalnız sayfa görüntülemeleri — GET, durum < 400 — girer: form gönderip dönmek ya da
- *               Ctrl+tıkla 2 sekme açmak gerçek kişiyi tek başına şüpheliye itmesin; denetim m9)
+ *               Ctrl+tıkla 2 sekme açmak gerçek kişiyi tek başına şüpheliye itmesin)
  *   BASLIK      HTTPS'te modern tarayıcı iddiası + Sec-Fetch-* başlığı yok        +30
  *   HATA404     404 oranı > %50                                                   +25
  *   COK_IP      aynı ham UA aynı gün >= max(6, günün IP'lerinin %10'u) IP'de      +20
@@ -23,10 +23,10 @@ namespace App\Core\Ziyaretci;
  *
  *   Sınıf: >= BOT_ESIK (60) bot, >= SUPHE_ESIK (30) şüpheli, altı insan. "Şüpheli" raporlarda insanlardan ayrı gösterilir.
  *
- * Varlık dosyası (CSS/JS/görsel) isteği PHP'ye ulaşmadığı için ilk dalgada ölçülemez; Z1'in en güçlü sinyali olan "JS çalıştı"
- * işareti (beacon, dalga 2) gelince −60 bileşeni eklenecek. Tek başına hiçbir zayıf belirti (TR dışı, eski sürüm, çok IP) şüpheli
+ * Varlık dosyası (CSS/JS/görsel) isteği PHP'ye ulaşmadığı için ilk dalgada ölçülemez; en güçlü sinyali olan "JS çalıştı"
+ * işareti (beacon) gelince −60 bileşeni eklenecek. Tek başına hiçbir zayıf belirti (TR dışı, eski sürüm, çok IP) şüpheli
  * eşiğine ulaşmaz; ikisi birlikte ya da bir güçlü belirti (hız, başlık eksikliği) gerekir. Eşikler dev/tests/_ziyaretci_bot.php ile
- * sınanır ve docs/denetim/ziyaretci-v2-analiz.md "Uygulama (Z2 dalga 1)" bölümünde belgelidir.
+ * sınanır.
  *
  * İç trafik (VE_IC çerezi ya da o gün etkin yönetici oturumuyla aynı IP + aynı UA-ailesi) puandan bağımsız ayrı bir bayraktır.
  */

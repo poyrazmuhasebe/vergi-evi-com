@@ -10,7 +10,7 @@ use App\Core\Guncelleme\Sonuc;
 use App\Core\Guncelleme\TakvimKaynagi;
 
 /**
- * GİB vergi takvimi karşılaştırması (OG v2 T2/T4; docs/arastirma/otomatik-guncelleme/takvim-analizi.md §3a–b).
+ * GİB vergi takvimi karşılaştırması.
  * GİB portalının anahtarsız JSON API'sinden (belgesiz; POST) [bugün, bugün+PENCERE_GUN] aralığındaki son günler okunur ve sitedeki
  * takvim kayıtlarıyla app/data/takvim_gib_esleme.php eşlemesiyle karşılaştırılır:
  *  - Tarih aynı → "GİB'le uyumlu" (sayı mesajda). Kayıt "GİB takvimi yayımlanınca teyit edilmelidir." ibaresini taşıyorsa ibareyi
@@ -175,7 +175,7 @@ final class GibVergiTakvimi implements TakvimKaynagi
                     return Sonuc::okunamadi('GİB vergi takvimi kaydında son gün (stopdate) ya da başlık okunamadı.');
                 }
                 if ($stop < $bas || $stop > $bit) {
-                    // GİB süzgeci uzun yükleme süreli e-Defter kayıtlarını pencere dışından da döndürüyor (2026-12-05 gözlemi): atılır
+                    // GİB süzgeci uzun yükleme süreli e-Defter kayıtlarını pencere dışından da döndürüyor: atılır
                     $disarida++;
                     continue;
                 }

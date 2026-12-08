@@ -41,7 +41,7 @@ $eq('döviz hata boş gönderim', Dd::sorgu(['tutar' => ['']], '2026-12-31')['ha
 $eq('döviz hata tür', $err(fn () => Dd::hesapla([['tur' => 'x', 'doviz' => 'USD', 'tutar' => 1.0, 'kayit' => 1.0, 'kur' => 1.0]], false)), '1. satırın hesap türünü seçin.');
 $eq('döviz varsayılan tarih', Dd::sorgu([], '2026-12-31')['in']['degerleme'], '2026-12-31');
 
-// Dış denetim F2a: varsayılan değerleme günü = min(dönem yılının 31.12'si, bugün), Türkiye saati (Ocak–Mart önceki yıl sonu)
+// Varsayılan değerleme günü = min(dönem yılının 31.12'si, bugün), Türkiye saati (Ocak–Mart önceki yıl sonu)
 $ddV = static fn (string $s): string => Dd::varsayilanTarih(new DateTimeImmutable($s, new DateTimeZone('Europe/Istanbul')));
 $eq('dd F2a varsayılan tarih: Aralık içi bugün, 31.12 kendisi, Ocak–Mart önceki yıl sonu, Nisan bugün', [$ddV('2026-12-06 10:00'), $ddV('2026-12-31 09:00'),
     $ddV('2027-02-15 12:00'), $ddV('2027-03-31 23:00'), $ddV('2027-04-01 00:30')], ['2026-12-06', '2026-12-31', '2026-12-31', '2026-12-31', '2027-04-01']);

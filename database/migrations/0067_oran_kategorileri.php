@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Bölüm sayfası kategorileri (Oranlar mega menüsü; docs/planlar/oranlar-mega-menu.md):
+ * Bölüm sayfası kategorileri (Oranlar mega menüsü):
  *  - page_categories (section, slug, name, sort_order; UNIQUE(section, slug)) — Yönetim → Sayfa kategorileri.
  *  - pages.category_id (NULL = kategorisiz → menüde "Diğer"), pages.show_in_menu (0 = bölüm menüsünde gösterilmez).
  *  - Varsayılan 4 oran kategorisi ve atamalar database/content/oran-kategorileri.php'den: kategori (section, slug) yoksa

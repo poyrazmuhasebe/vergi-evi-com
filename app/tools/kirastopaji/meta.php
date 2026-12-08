@@ -5,7 +5,7 @@ return [
     'slug' => 'kira-stopaji-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'İşyeri kirasında brüt kira, %20 stopaj ve kiralayana ödenecek net tutarı brütten nete ya da netten brüte hesaplayın; aylık ve dönem toplamlarını görün.',
+    'intro' => 'Gerçek kişiden işyeri kiralayan şirket, esnaf ya da serbest meslek erbabı brüt kiradan %20 stopaj keser ve kalanı ev sahibine öder. Hesap brütten nete de netten brüte de yapılabilir; aylık tutarın yanında dönem toplamı da yer alır.',
     'content' => <<<'HTML'
 <h2>Kira stopajı nasıl hesaplanır?</h2>
 <p>Bir şirket, esnaf, serbest meslek erbabı ya da kamu idaresi gibi vergi sorumlusu, gerçek kişiden işyeri kiraladığında kira bedelinin tamamını ev sahibine ödemez. Kira sözleşmesindeki <strong>brüt kira</strong> üzerinden %20 gelir vergisi kesintisi (stopaj) yapar, kalan <strong>net kirayı</strong> kiralayana öder ve kestiği vergiyi muhtasar beyanname ile vergi dairesine yatırır.</p>

@@ -7,7 +7,7 @@ use App\Core\Arama\Gunluk;
 use App\Core\Database;
 
 /**
- * Anonim site araması raporu verisi (tablo arama_kayitlari; şema docs/planlar/pdf-rapor/D2.md). Salt okuma.
+ * Anonim site araması raporu verisi (tablo arama_kayitlari). Salt okuma.
  * Kayıt modeli (App\Core\Arama\Gunluk): satır = gün × yüzey × normalleştirilmiş sorgu; sayac = o gün o sorguyu arayan istemci sayısı
  * (aynı istemci günde bir kez sayılır); yüzey 'sayfa' (/arama) her sorguyu, 'oneri' (yazarken öneri kutusu) yalnız sonuçsuz sorguları yazar;
  * kayıtlar Gunluk::SAKLAMA_GUN (90) gün tutulur.
@@ -50,7 +50,7 @@ final class AramaRaporu
                 $dusen++;
             }
         }
-        $sirala = static function (array &$satirlar): void { // yuvarlanmış sayıya göre, eşitlikte sorgu (QA n6: ham sıra sızdırmasın)
+        $sirala = static function (array &$satirlar): void { // yuvarlanmış sayıya göre, eşitlikte sorgu (ham sıra sızdırmasın)
             usort($satirlar, static fn (array $a, array $b): int => [Gizlilik::siraAnahtari((int) $b['adet']), (string) $a['sorgu']]
                 <=> [Gizlilik::siraAnahtari((int) $a['adet']), (string) $b['sorgu']]);
         };

@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sinirlar = () => {
     const t = C.params.gv_tarife_ucret || [];
-    if (!(t[1] && t[1][0] !== null && t[3] && t[3][0] !== null)) fail('Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin.');
+    if (!(t[1] && t[1][0] !== null && t[3] && t[3][0] !== null)) fail('Gelir vergisi tarifesinin dilim sınırları eksik olduğu için beyan sınırı kontrol edilemedi; Hata bildirin bağlantısından haber verin.');
     return { s2: +t[1][0], s4: +t[3][0] };
   };
 

@@ -30,7 +30,7 @@ use App\Core\Num;
  *   (TCMB 2020/7 md. 10/1; Uygulama Talimatı md. 3/e): karşılaştırma BSMV hariç tutarla yapılır, aşılırsa uyarı verilir.
  * - Maliyet oranı: (P − tahsis) = Σ taksit_k / (1 + m)^k denklemini sağlayan aylık m (ikiye bölme yöntemi);
  *   yıllık bileşik = (1 + m)^12 − 1.
- * - Ödeme planı türü (kip, 02.12.2026; docs/arastirma/yeni-araclar/kip-kredi-esitanapara-balon.md):
+ * - Ödeme planı türü (kip):
  *   · anuite (varsayılan): yukarıdaki eşit taksit.
  *   · esit_anapara (azalan taksit): her ay anapara = tutar / vade (kuruşa; son ayda kalanın tamamı), taksit = anapara + faiz + KKDF + BSMV
  *     (kuruşa); vergiler yine faiz üzerinden. "taksit" çıktısı ilk taksittir (ilkTaksit), sonTaksit ayrıca verilir.

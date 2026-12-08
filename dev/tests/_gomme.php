@@ -68,7 +68,7 @@ $gmH = $gmRender('kdv-hesaplama', true);
 $eq('embed: düzen ve içerik', [
     str_contains($gmH, 'class="is-embed"'),
     str_contains($gmH, '<meta name="robots" content="noindex,follow">'),
-    str_contains($gmH, 'rel="canonical"'), // dış denetim S1: noindex gömme sayfası farklı adrese canonical vermez
+    str_contains($gmH, 'rel="canonical"'), // Noindex gömme sayfası farklı adrese canonical vermez
     str_contains($gmH, 'action="' . e(path('/gom/kdv-hesaplama')) . '" target="_self"'),
     str_contains($gmH, 'action="' . e(path('/araclar/kdv-hesaplama')) . '"'),
     str_contains($gmH, 'class="site-header"'), str_contains($gmH, 'class="site-footer"'),
@@ -86,6 +86,37 @@ $eq('araç sayfası: gömme kodu ve yazdırma başlığı', [
 ], [Embed::enabled(), Embed::enabled(), true, true, true, false]);
 $gmV = $gmRender('vkn-dogrulama', false);
 $eq('araç sayfası: VKN\'de gömme kodu yok', str_contains($gmV, 'Bu aracı sitenize ekleyin'), false);
+
+// Gömme kodundaki atıf: iframe dışında, bağlantı metni yalnız marka adı, kanonik araç sayfasına; nofollow/gizleme yok
+$gmAtif = $gmKdv ? Embed::atif($gmKdv) : '';
+$eq('gömme kodu: atıf satırı iframe dışında, marka adı çapası', [
+    str_contains($gmCode, '</iframe>' . "\n" . $gmAtif),
+    (bool) preg_match('#^<p[^>]*>Hesaplama: <a href="' . preg_quote(e(url('/araclar/kdv-hesaplama')), '#') . '">([^<]*)</a></p>$#', $gmAtif, $gmAm),
+    $gmAm[1] ?? null, str_contains($gmAtif, 'display:none'), str_contains($gmAtif, 'nofollow'),
+], [true, true, e(Settings::get('site_name', 'Site Adı')), false, false]);
+
+// /gom tanıtım sayfası: dizinlenir, yalnız gömülebilir araçlar, her birinde kod ve önizleme; JSON-LD geçerli
+$_SERVER['REQUEST_URI'] = '/gom';
+set_error_handler(static fn () => true);
+ob_start();
+try {
+    (new App\Controllers\ToolController())->embedHub(new Request());
+} finally {
+    $gmHub = (string) ob_get_clean();
+    restore_error_handler();
+}
+preg_match_all('#<details class="embed-code" id="gom-([a-z0-9-]+)">#', $gmHub, $gmHm);
+$gmHariç = array_values(array_filter(array_map(static fn ($m) => Tools::byModule($m)['slug'] ?? null, Embed::EXCLUDED_MODULES)));
+preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $gmHub, $gmLd);
+$eq('/gom: dizinlenir, gömülebilir araçların tamamı, hariçler yok, kod ve önizleme, geçerli JSON-LD', [
+    str_contains($gmHub, '<meta name="robots" content="index,follow">'), str_contains($gmHub, 'rel="canonical" href="' . e(url('/gom')) . '"'),
+    str_contains($gmHub, '<h1>Hesaplama araçlarını sitenize ekleyin</h1>'),
+    count($gmHm[1]), array_values(array_intersect($gmHm[1], $gmHariç)),
+    substr_count($gmHub, 'data-embed-code'), str_contains($gmHub, 'href="' . e(path('/gom/kdv-hesaplama')) . '" rel="nofollow"'),
+    $gmLd[1] !== [] && array_filter($gmLd[1], static fn ($j) => !is_array(json_decode($j, true))) === [],
+    Embed::active(),
+], [true, true, true, count($gmEmbeddable), [], count($gmEmbeddable), true, true, false]);
+$eq('araç sayfası: /gom tanıtım sayfasına bağlantı', str_contains($gmN, 'href="' . e(path('/gom')) . '"'), Embed::enabled());
 $_GET = $keepGetG;
 
 // HTTP: yalnız yerel sunucu çalışıyorsa
@@ -129,6 +160,9 @@ if ($gmProbe === null) {
     $gmCsp = $gmA['h']['content-security-policy'][0] ?? '';
     $eq('HTTP normal sayfa: SAMEORIGIN, CSP frame-ancestors \'self\', script-src satır içi izinsiz', [$gmA['h']['x-frame-options'][0] ?? '', str_ends_with($gmCsp, "frame-ancestors 'self'"),
         (bool) preg_match('/script-src [^;]*;/', $gmCsp, $gmM) && !str_contains($gmM[0], 'unsafe-inline')], ['SAMEORIGIN', true, true]);
+    $gmT = $gmFetch('/gom');
+    $eq('HTTP /gom tanıtım: 200, SAMEORIGIN (çerçevelenmez), dizinlenir', [$gmT['code'] ?? null, $gmT['h']['x-frame-options'][0] ?? '',
+        isset($gmT['h']['x-robots-tag'])], [200, 'SAMEORIGIN', false]);
     $gm404 = $gmFetch('/gom/vkn-dogrulama');
     $eq('HTTP /gom 404 sayfası çerçevelenemez', $gm404['h']['x-frame-options'][0] ?? '', 'SAMEORIGIN');
 }

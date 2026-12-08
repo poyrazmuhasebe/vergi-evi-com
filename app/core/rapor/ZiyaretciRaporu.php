@@ -11,12 +11,12 @@ use App\Core\Ziyaretci\Ongoru;
 use App\Core\Ziyaretci\Rapor;
 
 /**
- * Anonim ziyaretçi raporu verisi (PDF'e girecek düz dizi; şema docs/planlar/pdf-rapor/D2.md). Salt okuma; panel ile AYNI tanımlar:
+ * Anonim ziyaretçi raporu verisi (PDF'e girecek düz dizi). Salt okuma; panel ile AYNI tanımlar:
  * sayılar App\Core\Ziyaretci\Rapor'un işlevlerinden (gunToplamlari = tekil/görüntülemenin tek tanımı, ziyaretOzeti, gunlukZiyaret,
  * kanallar, girisSayfalari, araclar) ve günlük özet tablosundan (ziyaretci_gunluk; panelin dönem raporundaki dağılım tablolarıyla aynı
  * kaynak). Yalnız insan trafiği (kova 0 — panelin varsayılan süzgeci). Her sayı Gizlilik'ten geçer (5'in katına yuvarlama; eşikler ham
  * sayıyla); IP, ziyaretçi kimliği, UA/tarayıcı, bölge/şehir hiç okunmaz; yönetici (iç, kova 3) trafiği hiçbir sayıda yer almaz.
- * Donem bugünü içermez (kullanıcı kararı 5); bu sınıf yazmaz.
+ * Donem bugünü içermez; bu sınıf yazmaz.
  */
 final class ZiyaretciRaporu
 {
@@ -79,7 +79,7 @@ final class ZiyaretciRaporu
         $oncesi = $ilk !== null && $d->bit < $ilk;
         $ziyaretYok = $ziyaretYok || $oncesi;
         $n = (int) $zo['ziyaret'];
-        // Ayrı tutulan = bot (kova 1) + şüpheli (kova 2). Yönetici (iç, kova 3) ne sayı ne oran olarak dışarı verilir (QA m4).
+        // Ayrı tutulan = bot (kova 1) + şüpheli (kova 2). Yönetici (iç, kova 3) ne sayı ne oran olarak dışarı verilir.
         $ayri = $kovaG[1] + $kovaG[2];
         // Sayımlar yuvarlanır (Gizlilik::yuvarla); oranlar yalnız yuvarlanmış sayılardan; eşikler ham sayıyla
         $ozet = [

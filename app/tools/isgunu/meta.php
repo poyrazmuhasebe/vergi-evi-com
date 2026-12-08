@@ -5,7 +5,7 @@ return [
     'slug' => 'is-gunu-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Başlangıç ve bitiş tarihini seçin; hafta sonlarını, resmî tatilleri ve dinî bayramları düşerek iki tarih arasındaki iş günü sayısını bulun. Cumartesi çalışılan işyerleri ve yarım gün arifeler için seçenekler vardır.',
+    'intro' => 'İki tarih arasındaki takvim günlerinden hafta tatili, resmî tatiller ve dinî bayramlar çıkarılınca iş günü sayısı kalır. Cumartesi çalışılan işyerleri ve yarım gün arifeler için ayrı seçenek vardır.',
     'content' => <<<'HTML'
 <h2>İş günü nasıl hesaplanır?</h2>
 <p>İş günü sayısı, iki tarih arasındaki takvim günlerinden hafta tatili ve resmî tatil günleri çıkarılarak bulunur. Sözleşmelerde "iş günü" olarak belirlenen teslim ve ödeme süreleri, proje planları, puantaj ve fazla mesai kontrolleri ile kurum içi işlem sürelerinin takibinde bu sayıya ihtiyaç duyulur.</p>

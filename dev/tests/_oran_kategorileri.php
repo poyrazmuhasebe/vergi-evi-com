@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Oranlar mega menüsü altyapısı (docs/planlar/oranlar-mega-menu.md; migration 0067):
+ * Oranlar mega menüsü altyapısı (migration 0067):
  *  - Menu::sectionColumns sözleşmesi: sıra, "Diğer" yedeği, kategori yoksa [], show_in_menu, önbellek temizliği
  *  - migration 0067 idempotent; panelden atanmış kategoriye dokunmaz
  *  - Yönetim → Sayfa kategorileri: ekle / yeniden adlandır / slug / sıra / sil (sayfalar kategorisiz kalır), sayfa düzenlemede
@@ -72,9 +72,9 @@ $eq('oran kategorileri: eski biçimli önbellek satırı uyarı/boş menü üret
     count($okEskiL), count($okEskiC)], [[], false, $okAktif() - 1, 4]);
 Menu::forgetSections();
 $eq('oran kategorileri: forgetSections eski anahtarı da siler', Cache::get('menu_section_oranlar'), null);
-// Rehber konuları 0071 ile (okuma listesi konu etiketi/çipleri; docs/planlar/hub-tasarimlari.md); tanımsız bölüm → []
+// Rehber konuları 0071 ile (okuma listesi konu etiketi/çipleri); tanımsız bölüm → []
 $eq('oran kategorileri: rehber konuları (0071); tanımsız bölüm → []', [array_column(Menu::sectionColumns('rehber'), 'slug'), Menu::sectionColumns('yok'), Menu::sectionColumns('')],
-    [['e-fatura-e-arsiv', 'sirket-kurulusu'], [], []]);
+    [['e-fatura-e-arsiv', 'sirket-kurulusu', 'takvim-ve-tatiller'], [], []]);
 $eq('oran kategorileri: sectionLinks sınırsız (eski 12 sınırı yok), gizli sayfa hariç', count(Menu::sectionLinks('oranlar')),
     (int) $okDb->value("SELECT COUNT(*) FROM pages WHERE section = 'oranlar' AND is_active = 1 AND show_in_menu = 1"));
 

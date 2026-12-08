@@ -1,5 +1,5 @@
 <?php /** @var App\Core\View $this */ $this->layout('layouts/main', ['seo' => $seo]);
-/* /rehber okuma listesi (docs/planlar/hub-tasarimlari.md): öne çıkan büyük kart + liste (konu etiketi, okuma süresi, güncellenme).
+/* /rehber okuma listesi: öne çıkan büyük kart + liste (konu etiketi, okuma süresi, güncellenme).
    Konu çipleri yalnız ≥2 yazılı konularda (?konu=), ?sayfa=N sayfalama (PageController::readingList). Kartın tamamı tıklanır
    (başlık bağlantısı ::after ile kaplar; tek bağlantı). */
 $dt = static fn (?string $d): string => $d ? '<time datetime="' . e(date('Y-m-d', (int) strtotime($d))) . '">' . e(tr_date($d)) . '</time>' : '';
@@ -35,7 +35,7 @@ $meta = static function (array $p, bool $topic = true) use ($dt): string {
     <p class="rd-eyebrow">Öne çıkan rehber<?php if ($hero['topic']): ?> · <span class="rd-topic"><?= e($hero['topic']['name']) ?></span><?php endif; ?></p>
     <h2 class="rd-hero-h"><a href="<?= e(path($hero['path'])) ?>"><?= e($hero['title']) ?></a></h2>
     <p class="rd-hero-s"><?= e($hero['summary']) ?></p>
-    <p class="rd-meta"><?= $meta($hero, false) ?><span class="rd-go" aria-hidden="true">Rehberi oku →</span></p>
+    <p class="rd-meta"><?= $meta($hero, false) ?><span class="rd-go" aria-hidden="true">Rehberi oku</span></p>
   </article>
   <?php endif; ?>
   <?php if ($list): ?>

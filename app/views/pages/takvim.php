@@ -57,6 +57,26 @@ $sirId = $siradaki ? (int) $siradaki['id'] : 0;
     <a class="btn btn-ghost btn-sm" href="<?= e($icsUrl) ?>" download><?= icon('calendar') ?> <?= $f['aktif'] ? 'Bu listeyi' : 'Tümünü' ?> takvime ekle (.ics)</a>
   </p>
 
+  <details class="takvim-abone embed-code">
+    <summary>Takviminize abone olun: yeni ve değişen son günler kendiliğinden gelsin</summary>
+    <div>
+      <p>.ics dosyasını indirmek bugünkü listenin kopyasını ekler. Abonelikte ise takvim uygulamanız bu adresi düzenli aralıklarla yeniden okur; süre uzatımları ve yeni eklenen son günler ayrıca bir şey yapmadan görünür.<?= $f['kitle'] !== '' || $f['tur'] !== '' ? ' Adres seçtiğiniz kitle ve tür süzgecini içerir.' : '' ?></p>
+      <label class="fld"><span>Abonelik adresi</span>
+        <input type="text" readonly spellcheck="false" value="<?= e($aboneUrl) ?>" data-embed-code>
+      </label>
+      <p>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy-embed data-copy-ok="Adres kopyalandı">Adresi kopyala</button>
+        <a class="btn btn-ghost btn-sm" href="<?= e((string) preg_replace('#^https?://#i', 'webcal://', $aboneUrl)) ?>" rel="nofollow"><?= icon('calendar') ?> Takvim uygulamasında aç</a>
+      </p>
+      <ul>
+        <li><strong>Google Takvim:</strong> bilgisayardan takvimi açın, sol menüde "Diğer takvimler" yanındaki + işaretinden "URL ile"yi seçip adresi yapıştırın. Telefondaki Google Takvim uygulaması aboneliği bu hesaptan alır.</li>
+        <li><strong>Outlook:</strong> Takvim görünümünde "Takvim ekle" → "Web'den abone ol" adımlarıyla adresi yapıştırın ve bir ad verin.</li>
+        <li><strong>iPhone ve Mac:</strong> "Takvim uygulamasında aç" bağlantısına dokunup aboneliği onaylayın. Elle eklemek için iPhone'da Ayarlar → Takvim → Hesaplar → Hesap Ekle → Diğer → "Abone Olunan Takvim Ekle".</li>
+      </ul>
+      <p class="muted">Google aboneliği kendi takvimine göre seyrek yeniler (birkaç saatte bir ile bir gün arası); son gün yaklaşırken bu sayfadan da kontrol edin.</p>
+    </div>
+  </details>
+
   <?php if ($siradaki): $sd = new DateTimeImmutable((string) $siradaki['tarih']); ?>
     <p class="takvim-sira-ozet">Sıradaki son gün: <a href="#t-<?= $sirId ?>"><strong><?= e(T::tarihKisa($sd)) ?> <?= e(T::gunAdi($sd)) ?></strong> — <?= e($siradaki['baslik']) ?></a></p>
   <?php endif; ?>

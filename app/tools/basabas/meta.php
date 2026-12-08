@@ -8,7 +8,7 @@ return [
     'icon' => 'briefcase',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Sabit giderleri, birim satış fiyatını ve birim değişken maliyeti girin; başabaş satış miktarını ve tutarını, katkı payını, hedef kâr için gereken satışı ve güvenlik marjını görün.',
+    'intro' => 'Hangi satış düzeyinde ne kâr ne zarar edeceğinizi başabaş noktası gösterir: toplam gelirin toplam gidere eşit olduğu nokta. Hedef kâr için gereken satış ve güvenlik marjı da aynı hesaptan çıkar.',
     'content' => <<<'HTML'
 <h2>Başabaş noktası nedir?</h2>
 <p>Başabaş noktası, bir işletmenin toplam gelirinin toplam giderine eşit olduğu, yani ne kâr ne zarar ettiği satış düzeyidir. Bu noktanın altındaki her satış zarar, üstündeki her satış kâr demektir. Maliyet muhasebesinde maliyet-hacim-kâr analizi olarak da anılan bu hesap; fiyat belirleme, yeni bir ürün ya da şube açma, kira veya personel artışının satış hedefine etkisini görme gibi kararlarda kullanılır.</p>

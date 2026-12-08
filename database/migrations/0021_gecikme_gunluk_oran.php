@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Gecikme zammı oran sayfası (Faz 5): ay kesrinde günlük oran 6 haneye yukarı yuvarlanır (%3,7 → %0,1234; örnek 185,10 TL),
+ * Gecikme zammı oran sayfası: ay kesrinde günlük oran 6 haneye yukarı yuvarlanır (%3,7 → %0,1234; örnek 185,10 TL),
  * gecikme faizi tanımı (tahakkuk / yargı kararı tebliği; ay kesri dikkate alınmaz) ve pişmanlık aracı bağlantısı.
  * Sayfa yalnız bir önceki varsayılan metinle eşleşiyorsa güncellenir; panelden düzenlenmişse dokunulmaz.
  */

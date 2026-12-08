@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** İcra masrafı (app/tools/icramasrafi): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/icra-masrafi-hesaplama.md §4), hatalar. */
+/** İcra masrafı (app/tools/icramasrafi): mevzuat dosyasındaki çözülmüş örnekler, hatalar. */
 
 use App\Tools\Icramasrafi\Calculator as Im;
 
@@ -36,6 +36,6 @@ $q = Im::sorgu(['takip_turu' => 'ilamsiz', 'tutar' => '100.000', 'asama' => 'hac
 $near('icramasrafi sorgu', [$q['sonuc']['acilis_toplam'], $q['sonuc']['vekalet']], [1765, 16000]);
 $eq('icramasrafi sorgu hata alanı', Im::sorgu(['takip_turu' => 'ilamsiz', 'asama' => 'satis', 'tutar' => '100', 'avans' => 'x'], $imP, '2026-12-02')['hataAlan'], ['avans']);
 $eq('icramasrafi boş açılış', Im::sorgu([], $imP, '2026-12-02')['dolu'], false);
-// Denetim A (m1): eksik seçim JS ile aynı hata
+// Eksik seçim JS ile aynı hata
 $eq('icramasrafi sorgu tür eksik', Im::sorgu(['tutar' => '100.000', 'asama' => 'haciz_oncesi'], $imP, '2026-12-02')['hata'], 'Takip türünü seçin.');
 $eq('icramasrafi sorgu aşama eksik', Im::sorgu(['tutar' => '100.000', 'takip_turu' => 'ilamsiz'], $imP, '2026-12-02')['hataAlan'], ['asama']);

@@ -8,7 +8,7 @@ use App\Core\Guncelleme\Notlar;
 use App\Core\Tax;
 
 /*
- * Dış denetim F4 (Aşama 3b, docs/denetim/dis-denetim/D1.md): bordro araçlarında (asgari ücret, maaş, netten brüte, işveren maliyeti)
+ * Bordro araçlarında (asgari ücret, maaş, netten brüte, işveren maliyeti)
  * Hazine teşviki açık üç seçenek oldu — İmalat (sgk_tesvik_imalat) / İmalat dışı (sgk_tesvik_diger, VARSAYILAN) / Teşviksiz
  * (App\Tools\Maas\Tesvik). Değer DEĞİŞMEZ; yalnız parametre notları (settings.label) güncellenir. İdempotent; SQLite ve MySQL uyumlu.
  *  1) sgk_tesvik_imalat: 5 puan 5510 geçici md. 108'e dayanır ve 31.12.2026'da biter; Cumhurbaşkanı 31.12.2027'ye kadar uzatabilir.

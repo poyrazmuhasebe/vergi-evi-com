@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Çerezsiz ziyaretçi kaydı ve paneli (dalga AA "Ziyaretçi paneli"; App\Core\Ziyaretci\*, migration 0074).
+ * Çerezsiz ziyaretçi kaydı ve paneli ("Ziyaretçi paneli"; App\Core\Ziyaretci\*, migration 0074).
  * Kapsam: UA/bot/referrer çözümleme, tekil özet günlük değişir, kayıt kapsamı (HTML sayfa; panel, JSON uçları, HEAD hariç; sorgu dizesi
  * ve tam referrer yazılmaz), ayar kapalıyken kayıt yok, süre bütçesi (< 2 ms), kuyruk → veritabanı aktarımı, IPv6, konum (yerel ikili
  * dosya; yoksa bilinmiyor), toplamlar, 30 gün silme + toplamlar korunur, yetki ('ayar'), audit, XSS (UA, yol), CSV yok, aç/kapa.
@@ -78,7 +78,7 @@ $zyTemizle = static function () use ($zyDizin): void {
 $zyTemizle();
 $zyBugun = date('Y-m-d');
 $zyDun = date('Y-m-d', strtotime('-1 day'));
-// Z2: özet UA-ailesine (tarayıcı + ana sürüm | OS | cihaz) dayanır; farklı tarayıcı farklı özet verir
+// Özet UA-ailesine (tarayıcı + ana sürüm | OS | cihaz) dayanır; farklı tarayıcı farklı özet verir
 $zyUa1 = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 $zyUa2 = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0';
 $zyO1 = Kayit::ozet('203.0.113.7', $zyUa1, $zyBugun);
@@ -215,7 +215,7 @@ try {
 
     // Panel istekleri kaydedilmez (oturum açmış tam yönetici, ziyaretçi paneli dahil)
     $zyOnce = count($zyKuyruk());
-    // Z3: /ziyaretciler artık "Bugünün özeti" (kuyruğu bu dakika dahil aktarır); kuyruğa dokunmayan canlı ekranla denenir
+    // /ziyaretciler artık "Bugünün özeti" (kuyruğu bu dakika dahil aktarır); kuyruğa dokunmayan canlı ekranla denenir
     [$kp, $op] = $zyIstek($zyAdmin . '/ziyaretciler/canli', ['admin' => $zyTam]);
     $eq('ziyaretçi kayıt: panel kendini saymaz', [$kp, $zySorun($op), count($zyKuyruk()) - $zyOnce], [200, false, 0]);
 
@@ -290,7 +290,7 @@ try {
         (int) $db->value('SELECT goruntuleme FROM ' . Depo::GUNLUK . " WHERE gun = ? AND boyut = 'bot' AND deger = 'Googlebot'", [$zyEski]),
         (int) $db->value('SELECT goruntuleme FROM ' . Depo::GUNLUK . " WHERE gun = ? AND boyut = 'durum' AND deger = '404' AND bot = 1", [$zyEski]),
         (int) $db->value('SELECT COUNT(*) FROM ' . Depo::GUNLUK . " WHERE gun = ? AND boyut = 'toplam'", [date('Y-m-d')]),
-    ], [[3, 2], [1, 1], [3, 2], 2, 0, 2, 1, 1, 0]); // bot toplamı: Z2'den beri yalnız görüntüleme (404 isteği 'durum'/'istek' boyutunda)
+    ], [[3, 2], [1, 1], [3, 2], 2, 0, 2, 1, 1, 0]); // bot toplamı: yalnız görüntüleme (404 isteği 'durum'/'istek' boyutunda)
     $eq('ziyaretçi toplamlar: kişisel veri yok (IP/özet/UA sütunu yok)', array_values(array_intersect(['ip', 'ziyaretci_ozet', 'ua'],
         array_keys((array) $db->fetch('SELECT * FROM ' . Depo::GUNLUK . ' LIMIT 1')))), []);
     $zyGc = Rapor::gecmis($zyEski, date('Y-m-d'), $db);
@@ -416,7 +416,7 @@ try {
     $eq('ziyaretçi canlı JSON: ok, ziyaretçi listesinde yol ham metin (tarayıcıda textContent), betik innerHTML kullanmaz', [$k, $zyJd['ok'] ?? null,
         in_array($zyXssYol, array_column($zyJd['insan'] ?? [], 'sayfa'), true), str_contains((string) file_get_contents($zyRoot . '/assets/js/admin-ziyaretci.js'), 'innerHTML')],
         [200, true, true, false]);
-    // Dış denetim A2-ek: canlı sunucuda nginx `\.(sql|md|ini|log|sqlite|lock|json)$` istekleri PHP'ye ulaşmadan 403 alır → veri ucu uzantısız;
+    // Canlı sunucuda nginx `\.(sql|md|ini|log|sqlite|lock|json)$` istekleri PHP'ye ulaşmadan 403 alır → veri ucu uzantısız;
     // eski canli.json rotası yok (404), sayfanın data-url'i yeni uca gider, hiçbir yönetim rotası bu uzantılarla bitmez
     [$kEski] = $zyIstek($zyAdmin . '/ziyaretciler/canli.json', ['admin' => $zyTam, 'h' => ['HTTP_X_REQUESTED_WITH' => 'fetch']]);
     [, $zyCanliSayfa] = $zyIstek($zyAdmin . '/ziyaretciler/canli', ['admin' => $zyTam]);

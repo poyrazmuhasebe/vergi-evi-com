@@ -31,7 +31,7 @@ final class DashboardController extends AdminController
         $stats['talep_bekleyen'] = \App\Core\KurumTalep::bekleyenSayisi($db);
         $logs = $db->fetchAll('SELECT l.*, a.username FROM audit_log l LEFT JOIN admins a ON a.id = l.admin_id ORDER BY l.id DESC LIMIT 12');
         $isAdmin = (\App\Core\Auth::user()['role'] ?? '') === 'admin';
-        // Otomatik güncelleme özet kutusu (İP-7): yalnız 'parametre' izni olana; tablolar yoksa gösterilmez
+        // Otomatik güncelleme özet kutusu: yalnız 'parametre' izni olana; tablolar yoksa gösterilmez
         $og = null;
         if (\App\Core\Yetki::izinVar(\App\Core\Auth::user(), 'parametre') && \App\Core\Guncelleme\NotDeposu::tabloHazir()) {
             try {

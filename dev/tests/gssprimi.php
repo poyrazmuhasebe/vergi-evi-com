@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * GSS primi (app/tools/gssprimi). Örnekler: docs/arastirma/yeni-araclar/gss-primi-hesaplama.md §4 (5510 md. 60/1-g, 80, 81/1-f;
+ * GSS primi (app/tools/gssprimi). (5510 md. 60/1-g, 80, 81/1-f;
  * 10602 s. CK: 01.12.2025'ten %6). Asgari ücret tablosu sabit verilir (2025: 26.005,50; 2026: 33.030).
  */
 

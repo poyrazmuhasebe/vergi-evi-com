@@ -9,8 +9,8 @@ return [
     'menu_label' => 'Şirket Kuruluş Masrafı',
     'category' => 'ticari-hesaplamalar',
     'icon' => 'briefcase',
-    'short_desc' => 'Limited, anonim, şahıs, kollektif, komandit ve kooperatif kuruluşu ile adres değişikliği, sermaye artırımı, şube ve kapanışta ticaret sicili harcını, TTSG ilanını ve oda ücretlerini hesaplayın.',
-    'intro' => 'İşletme türünü ve işlemi seçin, ilan kelime sayısını girin; ticaret sicili harcını, belge harcını, Türkiye Ticaret Sicili Gazetesi ilan ücretini, Rekabet Kurumu payını ve İstanbul Ticaret Odası 2026 hizmet ücretleriyle tahmini toplamı görün. Başka bir odadaysanız oda ücretlerini kendiniz girebilirsiniz.',
+    'short_desc' => 'Şirket kuruluşunda (limited, anonim, şahıs, kollektif, komandit, kooperatif) ve sonraki tescillerde ticaret sicili harcı, TTSG ilanı ve oda ücretleri.',
+    'intro' => 'Ticaret siciline yapılan her tescilde üç ana kalem ödenir: sicil harcı, Türkiye Ticaret Sicili Gazetesi ilan ücreti ve odanın hizmet ücreti. Oda ücretleri İstanbul Ticaret Odası 2026 tarifesindendir; başka bir odadaysanız kendiniz girebilirsiniz.',
     'content' => <<<'HTML'
 <h2>Şirket kuruluş masrafı nasıl hesaplanır?</h2>
 <p>Ticaret siciline yapılan her tescilde ödenen tutar üç parçadan oluşur. Birincisi <strong>ticaret sicili harçlarıdır</strong>: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümünde yer alır, tutarları her yıl Harçlar Kanunu Genel Tebliği ile ilan edilir ve tüm Türkiye'de aynıdır. İkincisi <strong>Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücretidir</strong>: ilanın kelime sayısıyla birim fiyatın çarpımıdır. Üçüncüsü <strong>odanın hizmet ücretleridir</strong>: kuruluş tasdik, defter tasdik, ilan gideri gibi kalemler her odanın kendi tarifesine göre değişir. Limited ve anonim şirket kuruluşunda ve sermaye artırımında bunlara sermayenin on binde dördü olan <strong>Rekabet Kurumu payı</strong> eklenir.</p>

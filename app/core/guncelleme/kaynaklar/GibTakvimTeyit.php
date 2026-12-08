@@ -8,8 +8,8 @@ use App\Core\Guncelleme\Sonuc;
 use App\Core\Guncelleme\TakvimKaynagi;
 
 /**
- * GİB takvimiyle TARİHİ BİREBİR tutan kayıtlardan "GİB takvimi yayımlanınca teyit edilmelidir." ibaresini kaldırır (karar 2026-12-05:
- * otomatik; tarih değişmez). gib_takvim ile aynı GİB yanıtını kullanır (GibVergiTakvimi::analiz; aynı koşuda ek istek yok) ama ayrı
+ * GİB takvimiyle TARİHİ BİREBİR tutan kayıtlardan "GİB takvimi yayımlanınca teyit edilmelidir." ibaresini kaldırır:
+ * otomatik; tarih değişmez. gib_takvim ile aynı GİB yanıtını kullanır (GibVergiTakvimi::analiz; aynı koşuda ek istek yok) ama ayrı
  * kaynak koduyla çalışır: değişiklikleri ayrı geçmiş kaydında durur, süre uzatımı önerilerinden bağımsız onaylanır/geri alınır.
  * Otomatik uygulama hattı: Dogrulayici yalnız "tarih ve dayanak aynı, açıklamadan yalnız ibare kalkıyor" değişikliğini güvenli bırakır;
  * gölge (duman) ve Profiller ('takvim') denetiminden geçer; uygulanınca "bilgi" notu düşer. Kaynak ayarı otomatik_uygula=0 ise öneri olur.

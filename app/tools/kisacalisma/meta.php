@@ -8,7 +8,7 @@ return [
     'icon' => 'users',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Son 12 ayın prime esas kazancını, normal ve kısa çalışma dönemindeki haftalık çalışma sürelerini girin. Kısa çalışma ödeneğinin günlük, aylık ve toplam tutarını 2026 üst sınırı ve damga vergisi kesintisiyle hesaplayın, hak kazanma şartlarını kontrol edin.',
+    'intro' => 'İşyerinde çalışma süresi kriz ya da zorlayıcı sebeple geçici olarak azaltıldığında, işçinin çalışamadığı süre için İşsizlik Sigortası Fonu\'ndan kısa çalışma ödeneği ödenir. Hak kazanma şartları ayrıca kontrol edilir; tutar son 12 ayın kazancına ve 2026 üst sınırına bağlıdır.',
     'content' => <<<'HTML'
 <h2>Kısa çalışma ödeneği nedir?</h2>
 <p>Genel ekonomik, sektörel ya da bölgesel kriz veya zorlayıcı sebeplerle işyerinde haftalık çalışma süresi geçici olarak önemli ölçüde azaltılabilir ya da faaliyet tamamen veya kısmen durdurulabilir. Bu durumda işçinin çalışamadığı süre için İşsizlik Sigortası Fonu'ndan gelir desteği ödenir. Bu ödemenin adı <strong>kısa çalışma ödeneğidir</strong> ve 4447 sayılı Kanun'un ek 2. maddesinde düzenlenir. Kısa çalışma talebini işveren İŞKUR'a yapar. Uygunluk tespitinden sonra ödenek her ayın 5'inde doğrudan işçiye ödenir.</p>

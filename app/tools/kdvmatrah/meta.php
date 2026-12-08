@@ -5,7 +5,7 @@ return [
     'slug' => 'iki-bilinmeyenli-kdv-matrah-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Genel toplamı ve toplam KDV\'si bilinen, iki farklı KDV oranı içeren satışların her orana düşen matrahını ve KDV\'sini bulun. Z raporu ve mali hafıza raporu kontrolü için.',
+    'intro' => 'Satışlar iki farklı KDV oranından yapılmışsa ve elde yalnız genel toplam ile toplam KDV varsa, her orana düşen matrah ve KDV iki bilinmeyenli denklemle bulunur; Z raporu ve mali hafıza raporu kontrolünde işe yarar.',
     'content' => <<<'HTML'
 <h2>Bu hesaplama ne işe yarar?</h2>
 <p>Yazar kasa (ÖKC) kullanan işletmelerde Z raporları eksik geldiğinde, aylık <strong>mali hafıza raporundan</strong> yalnızca dönemin toplam satışı ve toplam KDV'si görülebilir. Satışlar iki farklı oranda (ör. %10 ve %20) yapılmışsa, beyannamede her oranın matrahını ayrı göstermek gerekir. İki bilinmeyenli denklemle bu matrahlar toplamdan geriye doğru bulunur.</p>

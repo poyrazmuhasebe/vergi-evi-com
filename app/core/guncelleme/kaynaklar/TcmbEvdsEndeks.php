@@ -153,7 +153,7 @@ final class TcmbEvdsEndeks implements Kaynak
 
     /**
      * Anahtar yokken: TÜİK bültenlerinden yayımlanmış son ayı bulup tabloyla karşılaştırır (değişiklik üretmez).
-     * Y1 (og-v2-mimari): yeni ay yayımlanmış ama tabloda yoksa ya da TÜİK listesi okunamadıysa sonuç ASLA "güncel" değildir —
+     * Y1: yeni ay yayımlanmış ama tabloda yoksa ya da TÜİK listesi okunamadıysa sonuç ASLA "güncel" değildir —
      * 'eksik' (Sonuc destekliyorsa) ya da hata döner; yalnız tablolar bültenlerle aynı aydaysa "güncel". Anahtarsız asıl yol
      * tuik_endeks kaynağıdır (bu kaynak 0080 ile pasif).
      * @param array<string, array> $tablolar

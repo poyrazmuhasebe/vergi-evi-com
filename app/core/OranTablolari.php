@@ -46,7 +46,7 @@ final class OranTablolari
     private const FATURA_SINIRI = [2025 => 9900, 2026 => 12000];
     private const FATURA_PARAM = 'kdvtevkifat_alt_sinir';
 
-    /** Parametre merkezinde dayanağı henüz teyit edilmeyen anahtarlar için not (oran-parametre-merkezi.md §3.1). */
+    /** Parametre merkezinde dayanağı henüz teyit edilmeyen anahtarlar için not. */
     private const PARAM_NOT = [
         'emeklimaasi_en_dusuk_aylik' => 'Dayanak (kanun ve RG künyesi) teyit ediliyor.',
         'emeklizam_en_dusuk_aylik' => 'Dayanak (kanun ve RG künyesi) teyit ediliyor.',
@@ -54,7 +54,7 @@ final class OranTablolari
     ];
 
     /**
-     * Satır çapası önekleri (site araması derin bağlantısı, docs/planlar/site-arama.md): satır kimliği render anında üretilir,
+     * Satır çapası önekleri (site araması derin bağlantısı): satır kimliği render anında üretilir,
      * içerik (DB) değişmez. Açık kimlikli tablolar: hesap planı hp-<kod>, amortisman am-<sıra no>, damga dv-<sıra>,
      * parametre merkezi p-<anahtar>. Diğerleri satirKimlikleri() ile ilk hücreden: önek + slug ("2026" → fs-2026).
      */

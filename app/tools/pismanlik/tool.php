@@ -29,7 +29,7 @@ return [
         }
         $buYil = (int) (new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul')))->format('Y');
         $tatiller = Calculator::tatilListesi((int) substr($rates[0][0] ?? '2009', 0, 4), $buYil + 3);
-        // Kısmi kayıt (yalnız ramazan ya da kurban) "tanımlı" sayılmaz: Takvim::bayramTanimli ile aynı kural (OG v2 denetim M7)
+        // Kısmi kayıt (yalnız ramazan ya da kurban) "tanımlı" sayılmaz: Takvim::bayramTanimli ile aynı kural
         $bayramYillari = array_values(array_filter(array_keys(App\Core\Takvim::bayramlar()), static fn ($y): bool => App\Core\Takvim::bayramTanimli((int) $y)));
         View::display('tool:pismanlik/index', $data + compact('rates', 'in', 'sonuc', 'hata', 'uyumlu', 'ortakOran', 'tatiller', 'bayramYillari'));
     },

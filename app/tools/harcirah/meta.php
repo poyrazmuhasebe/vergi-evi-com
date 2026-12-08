@@ -8,7 +8,7 @@ return [
     'icon' => 'briefcase',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Yurt içi geçici görevde kadro ve ek gösterge grubuna göre 2026 gündeliğini, belgeli konaklama giderinin ödenebilecek kısmını ve yol giderini hesaplayın. Özel sektörde ödenen gündeliğin gelir vergisinden istisna kısmını görün.',
+    'intro' => 'Geçici görev yolluğu üç kalemden oluşur: gerçek yol gideri, her gün için gündelik ve sınır içinde kalan belgeli konaklama gideri. 2026 gündeliği kadro ve ek gösterge grubuna göre değişir; özel sektörde gündeliğin yalnız bir kısmı gelir vergisinden istisnadır.',
     'content' => <<<'HTML'
 <h2>Harcırah nedir?</h2>
 <p>Harcırah, 6245 sayılı Harcırah Kanunu'na göre görev nedeniyle bulunduğu yerin dışına giden personele ödenen yol gideri, gündelik, aile masrafı ve yer değiştirme masrafının ortak adıdır. Yurt içinde geçici görevle başka bir yere gönderilen memur ve sözleşmeli personele <strong>geçici görev yolluğu</strong> ödenir. Geçici görev yolluğu üç kalemden oluşur: gerçek yol gideri, her gün için gündelik ve belgelenen konaklama giderinin sınır içindeki kısmı.</p>

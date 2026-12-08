@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 /**
- * Ziyaretçi v2 — bağımsız denetim düzeltmeleri (docs/denetim/ziyaretci-v2-denetim.md "Düzeltmeler"): M1 (iç Referer bağlama yalnız
+ * Bağımsız denetim düzeltmeleri: M1 (iç Referer bağlama yalnız
  * aynı iç trafik değeri ve o gün ilk kez görülen kimlik; puanlamadan sonra farklı kovadaki satırlar ayrı ziyaret; tekil tek tanım ve
- * ekranlar arası tutarlılık), Z5 (30 günden eski ziyaret özetleri saate yuvarlanır), m5 (idempotent aktarım), m7 (güvenli yol
+ * ekranlar arası tutarlılık), (30 günden eski ziyaret özetleri saate yuvarlanır), m5 (idempotent aktarım), m7 (güvenli yol
  * bağlantısı), m8 (VE_IC parola değişince geçersiz). M2 ve metin denetimleri _ziyaretci_gizlilik.php'de. Fikstürler yalnız belgelenmiş
  * örnek adresler kullanır. dev/test-araclar.php yükler; $eq kullanılabilir.
  */
@@ -188,7 +188,7 @@ try {
         $db->query('UPDATE ' . Depo::AKTARILAN . ' SET zaman = ?', [date('Y-m-d H:i:s', time() - 9 * 86400)])->rowCount() > 0,
         Depo::temizle($db) >= 0, (int) $db->value('SELECT COUNT(*) FROM ' . Depo::AKTARILAN)], [true, true, 0]);
 
-    // ---------- Z5: 30 günden eski ziyaret özetleri saate yuvarlanır ----------
+    // ---------- 30 günden eski ziyaret özetleri saate yuvarlanır ----------
     $zdBosalt();
     $zdZ = static function (int $gunOnce, string $saat, int $sn, int $gor) use ($db): int {
         $g = date('Y-m-d', strtotime('-' . $gunOnce . ' days'));

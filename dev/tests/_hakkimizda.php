@@ -183,3 +183,23 @@ $eq('araç sayfası JSON-LD: jobTitle yok, unvan geçmez, publisher @id = Organi
     $hkOrgId === url('/') . '#organization',
     $hkArt['Article']['publisher']['@id'] ?? null,
 ], [true, false, false, $hkOrgId, true, $hkOrgId]);
+
+// Hazırlayan kişi: Organization founder ve araç reviewedBy aynı Person @id'sine (Hakkımızda #hazirlayan) bağlı; yalnız ad, unvan yok.
+// Ad ayarı boşsa founder basılmaz. sameAs yalnız ayar doluysa ve yalnız https adresleri.
+$hkKisi = static function (string $ad, string $sameAs) use ($hkDb): void {
+    $hkDb->query('UPDATE settings SET svalue = ? WHERE skey = ?', [$ad, 'vs_ad_soyad']);
+    $hkDb->query('UPDATE settings SET svalue = ? WHERE skey = ?', [$sameAs, 'org_same_as']);
+    Settings::flush();
+};
+$hkKisi('Ayşe Örnek', "https://www.linkedin.com/company/ornek\njavascript:alert(1)\nhttp://duz.example");
+$hkOrgK = App\Core\Seo::organizationSchema();
+$hkToolK = $hkSchemas($hkRender('/araclar/kdv-hesaplama', static fn () => (new App\Controllers\ToolController())->showBySlug(new Request(), 'kdv-hesaplama'))) ?? [];
+$hkKisi('', '');
+$hkOrgBos = App\Core\Seo::organizationSchema();
+$hkToolBos = $hkSchemas($hkRender('/araclar/kdv-hesaplama', static fn () => (new App\Controllers\ToolController())->showBySlug(new Request(), 'kdv-hesaplama'))) ?? [];
+$hkPid = url('/hakkimizda') . '#hazirlayan';
+$eq('JSON-LD hazırlayan: founder ve reviewedBy aynı Person @id, yalnız ad; boş ayarda founder ve sameAs yok', [
+    $hkOrgK['founder'] ?? null, $hkToolK['WebPage']['reviewedBy']['@id'] ?? null, $hkOrgK['sameAs'] ?? null,
+    array_key_exists('founder', $hkOrgBos), array_key_exists('sameAs', $hkOrgBos), isset($hkToolBos['WebPage']['reviewedBy']['@id']),
+    (bool) preg_match('#id="hazirlayan"#', (require ROOT_PATH . '/database/content/kurumsal-sayfalar.php')['hakkimizda'][1]),
+], [['@type' => 'Person', '@id' => $hkPid, 'name' => 'Ayşe Örnek'], $hkPid, ['https://www.linkedin.com/company/ornek'], false, false, false, true]);

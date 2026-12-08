@@ -8,7 +8,7 @@ return [
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Ticari bilanço kârı, KKEG, geçmiş yıl zararı ve istisna tutarlarını girin; %10 yurt içi asgari kurumlar vergisinin devreye girip girmediğini, hesaplanan vergiyle farkını ve asgari vergiyi tetikleyen eşik matrahı yıllık beyan veya geçici vergi dönemi için görün.',
+    'intro' => 'Hesaplanan kurumlar vergisi, indirim ve istisnalar düşülmeden önceki kurum kazancının %10\'undan az olamaz; yurt içi asgari kurumlar vergisi bu alt sınırdır ve yıllık beyanda ya da geçici vergi döneminde devreye girip girmediği eşik matrahla birlikte görünür.',
     'content' => <<<'HTML'
 <h2>Asgari kurumlar vergisi nedir?</h2>
 <p>7524 sayılı Kanunla 5520 sayılı Kurumlar Vergisi Kanunu'na eklenen 32/C maddesine göre, 2025 ve sonraki hesap dönemlerinde hesaplanan kurumlar vergisi, <strong>indirim ve istisnalar düşülmeden önceki kurum kazancının %10'undan</strong> az olamaz. İndirim ve istisnalar düşülmeden önceki kurum kazancı, dönem sonu ticari bilanço kârına kanunen kabul edilmeyen giderlerin (KKEG) eklenmesiyle bulunur (md. 32/C-6). Hesaplanan vergi bu tutarın altında kalırsa aradaki fark eklenir ve asgari vergi tahakkuk eder. Hüküm geçici vergi dönemlerinde de uygulanır (md. 32/C-4).</p>

@@ -249,7 +249,7 @@ final class Calculator
         $grup = $iller[$il];
         $taban = $basit ? $tarife[$satir][$grup - 1] ?? null : $tarife[$satir][$grup - 1][$isci] ?? null;
         if (!is_int($taban) && !is_float($taban)) {
-            throw new \InvalidArgumentException('Bu hesap için gerekli tarife tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.'); // tarife ayarında satır/il grubu yok
+            throw new \InvalidArgumentException('Seçilen hizmet ve il grubu için tarifede tutar yok; ücret hesaplanamadı. Bu eksiği Hata bildirin bağlantısından iletin.'); // tarife ayarında satır/il grubu yok
         }
         $taban = (float) $taban;
         $satirlar = [];

@@ -8,8 +8,8 @@ return [
     'name' => 'Doğum İzni Hesaplama (8 + 16 Hafta)',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'users',
-    'short_desc' => 'Doğum izninin başlangıç, bitiş ve işe dönüş tarihlerini 8+16 hafta kuralıyla hesaplayın; erken doğum, çoğul gebelik, yarım çalışma ve doğum parası.',
-    'intro' => 'Tahmini doğum tarihini girin; 7578 sayılı Kanunla 24 haftaya çıkan analık izninin başlangıç ve bitiş tarihlerini, işe dönüş gününü, yarım çalışma süresini ve isterseniz SGK analık ödeneğini (doğum parası) görün.',
+    'short_desc' => 'Doğum izni ne zaman başlar, ne zaman biter, işe hangi gün dönülür (8+16 hafta; erken doğum ve çoğul gebelik dahil)?',
+    'intro' => 'Analık izni 7578 sayılı Kanunla 24 haftaya çıktı: doğumdan önce 8, sonra 16 hafta. İşe dönüş günü ve yarım çalışma süresi tahmini doğum tarihinden çıkar; SGK analık ödeneği (doğum parası) istenirse ayrıca eklenir.',
     'content' => <<<'HTML'
 <h2>Doğum izni kaç hafta?</h2>
 <p>4857 sayılı İş Kanunu'nun 74. maddesi, 7578 sayılı Kanunla (RG 01.05.2026/33240, yayımı tarihinde yürürlükte) değiştirildi. Kadın işçinin analık izni artık <strong>doğumdan önce 8, doğumdan sonra 16 hafta, toplam 24 hafta</strong>dır. Çoğul gebelikte doğum öncesine 2 hafta eklenir ve toplam 26 hafta olur. Doktor onayıyla doğuma <strong>2 hafta</strong> kalana kadar çalışılabilir; çalışılan süre doğum sonrasına eklenir. Eşin babalık izni 10 güne çıktı. Aynı süreler 657 sayılı Kanuna tabi memurlar için de uygulanır.</p>

@@ -9,8 +9,8 @@ declare(strict_types=1);
  */
 return [
     'vergi-hesaplamalari' => <<<'HTML'
-<h2>Vergi hesaplama araçları hakkında</h2>
-<p>Bu bölümdeki araçlar katma değer vergisi, gelir ve kurumlar vergisi, stopaj, damga vergisi, gayrimenkul ve taşıt vergileri ile vergi cezaları gibi konularda tutarı adım adım hesaplar. Her araç seçilen dönemde yürürlükte olan oran ve tarifeyi kullanır; kullanılan değer, formül ve mevzuat dayanağı aracın sayfasında yazılıdır.</p>
+<h2>KDV, gelir vergisi, stopaj ve diğer vergiler</h2>
+<p>Katma değer vergisi, gelir ve kurumlar vergisi, stopaj, damga vergisi, gayrimenkul ve taşıt vergileri ile vergi cezalarında tutar, işlemin yapıldığı dönemde yürürlükte olan oran ve tarifeyle bulunur; geçmiş bir dönem hesaplanırken o dönemin oranı seçilir. Kullanılan değer, formül ve mevzuat dayanağı her hesabın kendi sayfasında yazılıdır.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>KDV ve tevkifat:</strong> <a href="/araclar/kdv-hesaplama">KDV hesaplama</a>, <a href="/araclar/kdv-tevkifat-hesaplama">tevkifat hesaplama</a>, <a href="/araclar/tevkifat-kodu-bul">tevkifat kodları</a>, toplu ya da iki bilinmeyenli KDV hesapları ve ödenecek ya da devreden KDV için <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a>; yurt dışından hizmet alımında <a href="/araclar/kdv2-sorumlu-sifatiyla-hesaplama">KDV-2 sorumlu sıfatıyla KDV</a>.</li>
@@ -30,8 +30,8 @@ return [
 HTML,
 
     'bordro-sgk-tazminat' => <<<'HTML'
-<h2>Bordro, SGK ve tazminat araçları hakkında</h2>
-<p>Bu bölümdeki araçlar ücret bordrosu, sosyal güvenlik primleri, işten ayrılışta ödenen tazminatlar, emeklilik ve çeşitli ödenekler için hesap yapar. Asgari ücret, prime esas kazanç sınırları ve kıdem tazminatı tavanı gibi değerler seçilen dönemdeki resmî tutarlardan alınır ve aracın sayfasında gösterilir.</p>
+<h2>Ücret, prim, tazminat ve emeklilik</h2>
+<p>Bordrodaki net ücretten işten ayrılışta ödenen tazminata kadar bu hesapların çoğu birkaç resmî tutara dayanır: asgari ücret, prime esas kazanç sınırları ve kıdem tazminatı tavanı. Bu tutarlar seçilen dönemin resmî değerlerinden alınır ve her hesabın sayfasında gösterilir; sosyal güvenlik primleri, emeklilik ve çeşitli ödenekler de aynı dönem değerleriyle hesaplanır.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>Maaş ve bordro:</strong> <a href="/araclar/maas-hesaplama">brütten nete maaş hesaplama</a>, <a href="/araclar/netten-brute-maas-hesaplama">netten brüte maaş hesaplama</a>, <a href="/araclar/asgari-ucret-hesaplama">asgari ücret hesaplama</a>, işveren maliyeti, fazla mesai, <a href="/araclar/saatlik-ucret-hesaplama">saatlik ücret hesaplama</a> ve yemek-yol istisnası.</li>
@@ -49,8 +49,8 @@ HTML,
 HTML,
 
     'faiz-ve-gecikme' => <<<'HTML'
-<h2>Faiz ve gecikme araçları hakkında</h2>
-<p>Bu bölümdeki araçlar vergi ve SGK borçlarında gecikme zammı, tecil faizi ve yapılandırma tutarlarını, alacaklarda yasal ve ticari faizi, kredi ve mevduat hesaplarını gösterir. Dönem içinde değişen oranlar her dönem için ayrı ayrı uygulanır ve hesap dökümünde gösterilir.</p>
+<h2>Gecikme zammı, tecil, yasal faiz, kredi ve mevduat</h2>
+<p>Vadesinde ödenmeyen vergi ve SGK borcuna gecikme zammı, taksitlendirilen borca tecil faizi işler; alacaklarda ise yasal ya da ticari faiz uygulanır. Oran dönem içinde değiştiyse her dönem kendi oranıyla ayrı hesaplanır ve dökümde ayrı satırda görünür; yapılandırma tutarları, kredi ve mevduat hesapları da bu bölümdedir.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>Vergi ve SGK borçları:</strong> <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a>, <a href="/araclar/tecil-faizi-hesaplama">tecil faizi hesaplama</a>, <a href="/araclar/yapilandirma-hesaplama">yapılandırma hesaplama</a>, SGK borcu taksitlendirme ve pişmanlık zammı.</li>
@@ -66,8 +66,8 @@ HTML,
 HTML,
 
     'donem-sonu-ve-degerleme' => <<<'HTML'
-<h2>Dönem sonu ve değerleme araçları hakkında</h2>
-<p>Bu bölümdeki araçlar bilanço günü yapılan değerleme ve dağıtım işlemlerini hesaplar: amortisman, yeniden değerleme, reeskont, yabancı paraların değerlemesi, stok maliyeti, peşin giderlerin dağıtımı ve kıdem tazminatı karşılığı. Her araç Vergi Usul Kanunu'ndaki değerleme ölçüsünü ve önerilen muhasebe kaydını birlikte gösterir.</p>
+<h2>Bilanço günü değerleme ve dağıtım işlemleri</h2>
+<p>Amortisman, yeniden değerleme, reeskont, yabancı paraların değerlemesi, stok maliyeti, peşin giderlerin dağıtımı ve kıdem tazminatı karşılığı bilanço günü yapılan işlemlerdir; tutarı Vergi Usul Kanunu'ndaki değerleme ölçüsü belirler. Her hesap bu ölçüyü önerilen muhasebe kaydıyla birlikte gösterir.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>Duran varlıklar:</strong> <a href="/araclar/amortisman-hesaplama">amortisman hesaplama</a>, <a href="/araclar/yeniden-degerleme-hesaplama">yeniden değerleme hesaplama</a> ve enflasyon düzeltmesi katsayısı.</li>
@@ -83,8 +83,8 @@ HTML,
 HTML,
 
     'ticari-hesaplamalar' => <<<'HTML'
-<h2>Ticari hesaplama araçları hakkında</h2>
-<p>Bu bölümdeki araçlar günlük ticari işlerde sık yapılan hesapları kolaylaştırır: yüzde, zam ve iskonto, kâr marjı, kira artışı, tarih ve vade hesapları, yatırım değerlendirmesi ve hizmet ücretleri. Her araçta formül ve sayısal örnek birlikte verilir.</p>
+<h2>Zam, iskonto, kâr marjı, kira artışı ve vade</h2>
+<p>Tezgâhta ve cari hesapta her gün dönen hesaplar: yüzde, zam ve iskonto, kâr marjı, kira artışı, tarih ve vade hesapları, yatırım değerlendirmesi ve hizmet ücretleri. Her birinde formül ve sayısal örnek birlikte verilir.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>Yüzde ve fiyat:</strong> <a href="/araclar/yuzde-hesaplama">yüzde hesaplama</a>, <a href="/araclar/zam-hesaplama">zam hesaplama</a>, <a href="/araclar/iskonto-hesaplama">iskonto hesaplama</a> ve <a href="/araclar/kar-marji-hesaplama">kâr marjı hesaplama</a>; pazaryeri satışında komisyon ve kargo sonrası kâr için <a href="/araclar/pazaryeri-kar-hesaplama">pazaryeri kâr hesaplama</a> ve kargo ücretine esas ağırlık için <a href="/araclar/desi-hesaplama">desi hesaplama</a>.</li>
@@ -100,8 +100,8 @@ HTML,
 HTML,
 
     'fatura-ve-belge' => <<<'HTML'
-<h2>Fatura ve belge araçları hakkında</h2>
-<p>Bu bölümdeki araçlar fatura ve benzeri belgelerin düzenlenmesine yardımcı olur: GİB e-Arşiv Portal üzerinden fatura düzenleme yardımcısı, e-Fatura ve e-Arşiv'e geçiş zorunluluğunun kontrolü, proforma fatura, tutarın yazıyla yazılması, gider pusulası ve müstahsil makbuzu hesapları ile itiraz ve iptal süreleri.</p>
+<h2>Fatura düzenleme, belge türleri ve itiraz süreleri</h2>
+<p>GİB e-Arşiv Portal üzerinden fatura düzenleme yardımcısı, e-Fatura ve e-Arşiv'e geçiş zorunluluğunun kontrolü, proforma fatura ve tutarın yazıyla yazılması belge düzenlerken; gider pusulası ve müstahsil makbuzu hesapları esnaf muafından, çiftçiden ya da mükellef olmayandan alımda; itiraz ve iptal süreleri ise hatalı bir fatura geldiğinde kullanılır.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>Elektronik belge:</strong> <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> yardımcısı ve <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura zorunluluğu kontrolü</a>.</li>
@@ -115,8 +115,8 @@ HTML,
 HTML,
 
     'dogrulama-araclari' => <<<'HTML'
-<h2>Doğrulama araçları hakkında</h2>
-<p>Bu bölümdeki araçlar vergi kimlik numarası, TC kimlik numarası ve TR IBAN'ın kontrol basamaklarını algoritmayla denetler; ödeme ve fatura öncesinde yazım hatalarını bulmaya yardımcı olur. Kontrol yalnızca numaranın biçimsel olarak geçerli olup olmadığını gösterir, kişi ya da firma kaydı sorgulanmaz.</p>
+<h2>VKN, TC kimlik numarası ve IBAN kontrolü</h2>
+<p>Vergi kimlik numarası ile TC kimlik numarasının son haneleri, TR IBAN'da ise ülke kodundan sonraki iki hane kontrol basamağıdır ve algoritmayla denetlenir; yanlış yazılmış bir hane çoğu zaman ödeme ya da fatura öncesinde bu basamaklarla yakalanır. Kontrol yalnızca numaranın biçimsel olarak geçerli olup olmadığını gösterir, kişi ya da firma kaydı sorgulanmaz.</p>
 <ul>
 <li><a href="/araclar/vkn-dogrulama">VKN doğrulama</a>: 10 haneli vergi kimlik numarası.</li>
 <li><a href="/araclar/tckn-dogrulama">TC kimlik numarası doğrulama</a>: 11 haneli kimlik numarası.</li>
@@ -129,8 +129,8 @@ HTML,
 HTML,
 
     'harc-ve-yargi-giderleri' => <<<'HTML'
-<h2>Harç ve yargı gideri araçları hakkında</h2>
-<p>Bu bölümdeki araçlar dava açarken, dava sürerken ve icra takibinde ödenen başlıca giderleri hesaplar: 492 sayılı Harçlar Kanunu'na bağlı (1) sayılı tarifedeki yargı ve icra harçları, Avukatlık Asgari Ücret Tarifesi'ne göre vekalet ücreti ve takip açılışında yatırılan masraflar. Harç tutarları yılbaşında, vekalet ücreti tarifesi ise Resmî Gazete'de yayımlandığı gün değişir; her araç kullandığı tarifeyi ve dayanağını kendi sayfasında gösterir.</p>
+<h2>Dava harcı, icra masrafı ve vekalet ücreti</h2>
+<p>Dava açarken, dava sürerken ve icra takibinde ödenen başlıca giderler üç kaynaktan gelir: 492 sayılı Harçlar Kanunu'na bağlı (1) sayılı tarifedeki yargı ve icra harçları, Avukatlık Asgari Ücret Tarifesi'ne göre vekalet ücreti ve takip açılışında yatırılan masraflar. Harç tutarları yılbaşında, vekalet ücreti tarifesi ise Resmî Gazete'de yayımlandığı gün değişir; her hesap kullandığı tarifeyi ve dayanağını kendi sayfasında gösterir.</p>
 <h2>Alt başlıklar</h2>
 <ul>
 <li><strong>Dava harçları:</strong> <a href="/araclar/dava-harci-hesaplama">dava harcı hesaplama</a> ile başvurma harcı, peşin harç, ıslah ve tamamlama harcı, karar sonrası bakiye ya da iade ve istinaf veya temyize başvuru harçları.</li>

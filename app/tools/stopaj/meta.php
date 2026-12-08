@@ -5,13 +5,13 @@ return [
     'slug' => 'stopaj-hesaplama',
     'name' => 'Stopaj Hesaplama',
     'menu_label' => 'Stopaj (GVK 94)',
-    'short_desc' => 'Serbest meslek, kira, telif, inşaat hakedişi, kâr payı ve internet reklam ödemelerinde gelir vergisi stopajını brütten nete ve netten brüte hesaplayın.',
+    'short_desc' => 'Serbest meslek, kira, telif, inşaat hakedişi, kâr payı ve internet reklam ödemelerinde gelir vergisi stopajı; brütten nete ve netten brüte.',
     'keywords' => 'stopaj, gelir vergisi stopajı, vergi kesintisi, tevkifat, serbest meslek stopajı, smm stopaj, kira stopajı, telif stopajı, hakediş stopajı, kâr payı stopajı, gvk 94, brütten nete stopaj',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Serbest meslek, kira, telif, yıllara yaygın inşaat hakedişi, kâr payı ve internet reklam ödemelerinde GVK 94 gelir vergisi stopajını ödeme türüne göre brütten nete ya da netten brüte hesaplayın; serbest meslek ve kira için KDV satırını görün.',
+    'intro' => 'Ödemeyi yapan taraf brüt tutardan gelir vergisi stopajını kesip alıcı adına vergi dairesine yatırır (GVK 94); serbest meslek, kira, telif, yıllara yaygın inşaat hakedişi, kâr payı ve internet reklam ödemelerinde brütten nete ya da netten brüte çevrilir.',
     'content' => <<<'HTML'
 <h2>Stopaj nedir, nasıl hesaplanır?</h2>
 <p>Gelir Vergisi Kanunu'nun 94. maddesinde sayılan kurumlar, şirketler, gerçek usulde vergilendirilen tüccarlar ve serbest meslek erbabı, belirli ödemeleri yaparken alıcının vergisini kaynakta keser. Bu kesintiye <strong>stopaj</strong> ya da tevkifat denir. Ödemeyi yapan, brüt tutardan stopajı düşer, kalan neti alıcıya öder ve kestiği vergiyi ödemeyi izleyen ayın 26'sına kadar muhtasar ve prim hizmet beyannamesiyle beyan edip öder.</p>
@@ -69,8 +69,8 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 18, 42, 70, 94 ve 98.</li>
-<li>2009/14592 sayılı Bakanlar Kurulu Kararı (Resmî Gazete 03.02.2009, sayı 27130) ve değişiklikleri: 476 sayılı CBK (RG 19.12.2018; internet reklam, 01.01.2019'dan itibaren), 3491 sayılı CBK (RG 04.02.2021; yıllara yaygın inşaat %5, 01.03.2021), 9286 sayılı CBK (RG 22.12.2024; kâr payı %15), 9707 sayılı CBK (RG 30.03.2025; raylı sistem ve gemi inşaatı %1, 01.04.2025), 11344 sayılı CBK (RG 19.05.2026, sayı 33258; nükleer santral inşaatı %1, 01.06.2026'dan itibaren yapılan ödemeler).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 18, 42, 70, 94 ve 98.</li>
+<li>2009/14592 sayılı Bakanlar Kurulu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2009/02/20090203.htm">Resmî Gazete 03.02.2009, sayı 27130</a>) ve değişiklikleri: 476 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2018/12/20181219.htm">RG 19.12.2018</a>; internet reklam, 01.01.2019'dan itibaren), 3491 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2021/02/20210204.htm">RG 04.02.2021</a>; yıllara yaygın inşaat %5, 01.03.2021), 9286 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241222.htm">RG 22.12.2024</a>; kâr payı %15), 9707 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2025/03/20250330.htm">RG 30.03.2025</a>; raylı sistem ve gemi inşaatı %1, 01.04.2025), 11344 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260519.htm">RG 19.05.2026, sayı 33258</a>; nükleer santral inşaatı %1, 01.06.2026'dan itibaren yapılan ödemeler).</li>
 </ul>
 <p>Son kontrol tarihi: 01.12.2026.</p>
 HTML,

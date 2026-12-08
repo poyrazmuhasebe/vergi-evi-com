@@ -7,8 +7,8 @@ return [
     'is_active' => 1,
     'name' => 'Kambiyo Vergisi Hesaplama (Döviz ve Altın Alımı BSMV)',
     'category' => 'vergi-hesaplamalari',
-    'short_desc' => 'Döviz alırken bankanın kestiği binde 2 kambiyo vergisini (BSMV) ve ödenecek toplamı hesaplayın; TL bütçeyle alınabilecek döviz miktarını da bulun.',
-    'intro' => 'Döviz miktarını ve bankanın satış kurunu girin; döviz tutarını, binde 2 kambiyo vergisini ve bankaya ödeyeceğiniz toplamı görün. Ters hesapla elinizdeki TL bütçeyle vergi dahil ne kadar döviz alabileceğinizi bulun. Sonuç bilgilendirme amaçlıdır.',
+    'short_desc' => 'Bankadan döviz alırken kesilen binde 2 kambiyo vergisi (BSMV), ödenecek toplam ve TL bütçeyle alınabilecek döviz miktarı.',
+    'intro' => 'Bankadan döviz alırken ödenen kambiyo vergisi, bankanın döviz satışında aldığı binde 2 oranındaki banka ve sigorta muameleleri vergisidir; ters hesap, eldeki TL bütçeyle vergi dahil ne kadar döviz alınabileceğini gösterir. Sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>Kambiyo vergisi nedir?</h2>
 <p>Halk arasında "kambiyo vergisi" denen kesinti, bankaların ve yetkili müesseselerin döviz satışı üzerinden aldığı banka ve sigorta muameleleri vergisidir (BSMV). 6802 sayılı Gider Vergileri Kanununun 33. maddesi kambiyo muamelelerinde oranı belirleme yetkisini Cumhurbaşkanına verir. 3031 sayılı Cumhurbaşkanı Kararı (RG 30.09.2020/31260) ile oran <strong>binde 2</strong> (%0,2) olarak belirlenmiştir ve Kasım 2026 sonu itibarıyla değişmemiştir.</p>
@@ -55,7 +55,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Kesin tutar bankanın dekontundaki tutardır; kur makası ve masraflar hesaba katılmaz. Son kontrol: 02.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Döviz işlemlerinde diğer kalemler</h2>
 <ul>
 <li><a href="/araclar/kur-farki-hesaplama">Kur farkı hesaplama</a></li>
 <li><a href="/araclar/doviz-degerleme-hesaplama">Döviz değerleme hesaplama</a></li>

@@ -72,7 +72,7 @@ final class PageController extends Controller
     public const REHBER_SAYFA = 20;
 
     /**
-     * /oranlar (canlı gösterge paneli) ve /rehber (okuma listesi): bölümdeki sayfaların dizini (docs/planlar/hub-tasarimlari.md).
+     * /oranlar (canlı gösterge paneli) ve /rehber (okuma listesi): bölümdeki sayfaların dizini.
      */
     public function hub(Request $req): void
     {
@@ -91,7 +91,9 @@ final class PageController extends Controller
             $p['card'] = $sec === 'rehber' ? null : CardValue::resolve($p['card_value'] ?? null);
             // Kart başlığı değerin dönemiyle tutarlı: kart değeri bugün yürürlükteki tutardır (CardValue); sayfa başlığı gelecek yılı
             // öne alsa da ("2027 Asgari Ücret", değerler henüz 2026) kartta baştaki yıl değerin yılıyla değiştirilir.
-            $p['card_title'] = $p['card'] !== null ? CardValue::donemBasligi((string) $p['title']) : (string) $p['title'];
+            // Kart değeri yeni yılın durumunu anlatıyorsa ({{yeniyil:…}}, ör. "2027 tarifesi bekleniyor") başlıktaki yıl değerle zaten tutarlıdır.
+            $p['card_title'] = $p['card'] !== null && !str_contains((string) ($p['card_value'] ?? ''), '{{yeniyil:')
+                ? CardValue::donemBasligi((string) $p['title']) : (string) $p['title'];
             $html = $p['card'] === null || (int) ($p['show_in_menu'] ?? 1) !== 1 ? self::content($p) : '';
             $p['summary'] = $html !== '' ? self::describe($html) : '';
             if ($sec === 'rehber') {
@@ -266,6 +268,11 @@ final class PageController extends Controller
             'canonical' => $path,
             'og_type' => $sec !== '' ? 'article' : 'website',
         ]);
+        // Panelde girilen başlık/açıklamadaki {{ad:anahtar}} (ör. kira oranı ve ayı) parametreden çözülür; böylece ay ve oran
+        // değişince başlık elle güncellenmeden değişir. Çözülemeyen yer tutucuda varsayılana (sayfa başlığı / içerik özeti) düşülür.
+        foreach (['title' => (string) $page['title'], 'description' => self::describe($html), 'ogTitle' => '', 'ogDescription' => ''] as $k => $yedek) {
+            $seo->{$k} = CardValue::fill((string) $seo->{$k}) ?? $yedek;
+        }
         // Zorunlu veri sorumlusu bilgisi girilmemiş yasal sayfa arama motoruna açılmaz.
         if (str_contains($html, LegalText::MISSING)) {
             $seo->robots = 'noindex,follow';
@@ -354,7 +361,7 @@ final class PageController extends Controller
         $html = (string) preg_replace('#</(p|li|td|th|tr|div|ul|ol|table|blockquote)>|<br\s*/?>#i', ' ', $html);
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = (string) preg_replace('#\s*\(https?://[^)\s]*\)#', '', $text);
-        // En fazla 155 karakter, tam cümle/yan cümle sınırında (Seo::clip; "…" yalnız kelime sınırına düşülürse — dış denetim S3)
+        // En fazla 155 karakter, tam cümle/yan cümle sınırında (Seo::clip; "…" yalnız kelime sınırına düşülürse)
         return Seo::clip($text, 155);
     }
 }

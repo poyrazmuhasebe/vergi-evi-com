@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Settings;
 
 /*
- * Kira artış oranı (Faz 4):
+ * Kira artış oranı:
  *  - kira_artis_tablosu parametresi (Site Ayarları → Yıllık Parametreler; JSON, aylık TÜFE 12 aylık ortalama değişimi) — yoksa eklenir
  *  - /oranlar/kira-artis-orani sayfası (database/content/oranlar.php) — yoksa eklenir
  *  - seo_meta: page:kira-artis-orani ve tool:kira-artis-orani-hesaplama (database/content/seo.php) — kaydı yoksa ya da boşsa

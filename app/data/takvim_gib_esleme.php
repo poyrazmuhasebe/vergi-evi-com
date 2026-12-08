@@ -3,8 +3,7 @@ declare(strict_types=1);
 
 /*
  * GİB vergi takvimi ↔ site takvimi (takvim tablosu) tür eşlemesi — kaynak gib_takvim (App\Core\Guncelleme\Kaynaklar\GibVergiTakvimi).
- * Dayanak: docs/arastirma/otomatik-guncelleme/takvim-analizi.md §3a (2026'da 22 türde 248 eşleşme; prototip
- * docs/arastirma/otomatik-guncelleme/gib-takvim-karsilastir.php.txt). Desenler sınırlayıcısız PCRE, büyük/küçük harf duyarsız (u).
+ * (2026'da 22 türde 248 eşleşme). Desenler sınırlayıcısız PCRE, büyük/küçük harf duyarsız (u).
  *
  * Satır: [sınıf, GİB title deseni, GİB description deseni (null: yok), site tur, site baslik deseni, ters denetim].
  *  - Bir GİB kaydı İLK eşleşen satırın sınıfına girer (sıra önemli: ÖTV listeleri, e-Defter gelir/diğer).
@@ -40,11 +39,11 @@ return [
     ['gelir', '^Yıllık Gelir Vergisi Beyan', null, 'gelir', 'gelir vergisi beyannamesi ve 1', true],
     ['kurumlar', '^Kurumlar Vergisi Beyan', null, 'kurumlar', 'kurumlar vergisi beyannamesi', true],
     ['defter', '^Yasal Defterlerin Açılış', null, 'defter', 'açılış tasdiki', true],
-    // 2026-12-06 kapsam ekleme (takvim-analizi.md "Kapsam ekleme: YAKV + haberleşme"): GİB title "Haberleşme Vergisi Beyan ve Ödemesi"
+    // Kapsam ekleme: GİB title "Haberleşme Vergisi Beyan ve Ödemesi"
     // (dönem "Kasım 2026 Dönemi"), "Yerel Asgari Tamamlayıcı Kurumlar Vergisi Beyan ve Ödemesi" (dönem "2025 Yılı" → ±15 gün eşleme)
     ['haberlesme', '^Haberleşme Vergisi', null, 'haberlesme', '^Haberleşme vergisi', true],
     ['yakv', '^Yerel Asgari Tamamlayıcı Kurumlar Vergisi', null, 'yakv', 'yerel asgari tamamlayıcı kurumlar vergisi', true],
-    // 2026-12-06 (takvim-analizi.md "Kapsam ekleme: 7440 taksitleri"): GİB title "7440 Sayılı Kanunun Taksit Ödemesi", dönem "43. Taksit"
+    // GİB title "7440 Sayılı Kanunun Taksit Ödemesi", dönem "43. Taksit"
     // (dönem okunmaz → ±15 gün içindeki en yakın site kaydı; taksitler bir ay arayla olduğundan tek aday kalır)
     ['y7440', '^7440 Sayılı Kanun', null, 'yapilandirma', '^7440 sayılı Kanun yapılandırması', true],
     ['edefter_gelir', '^Elektronik Defter', 'Gelir Vergisi Mükelleflerinin', 'edefter', '^e-Defter berat yükleme \(gelir', false],

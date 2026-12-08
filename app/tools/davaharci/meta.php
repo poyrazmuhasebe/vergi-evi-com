@@ -5,12 +5,12 @@ return [
     'slug' => 'dava-harci-hesaplama',
     'name' => 'Dava Harcı Hesaplama 2026 (Peşin, Islah, Karar, İstinaf)',
     'menu_label' => 'Dava Harcı',
-    'short_desc' => 'Dava değerinden başvurma ve peşin harcı, gider avansını, ıslah harcını, karar sonrası bakiyeyi ve istinaf, temyiz harçlarını 2026 tarifesiyle hesaplayın.',
+    'short_desc' => 'Dava değerinden başvurma ve peşin harç, gider avansı, ıslah harcı, karar sonrası bakiye ile istinaf ve temyiz harçları; 2026 tarifesi.',
     'category' => 'harc-ve-yargi-giderleri',
     'icon' => 'scale',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Hukuk davasında açılışta, ıslahta, karar sonrasında ve kanun yoluna başvururken ödenecek harçları dava değerinden hesaplayın. Tutarlar 492 sayılı Harçlar Kanunu\'na bağlı (1) sayılı tarifenin 2026 değerleridir.',
+    'intro' => 'Hukuk davasında harç tek seferde ödenmez: açılışta başvurma ve peşin harç, değer artırılırsa ıslah harcı, kararda kalan harç, kanun yolunda ayrıca istinaf ya da temyiz harcı yatırılır. Tutarlar 492 sayılı Harçlar Kanunu\'na bağlı (1) sayılı tarifenin 2026 değerleridir.',
     'content' => <<<'HTML'
 <h2>Dava harcı nasıl hesaplanır?</h2>
 <p>Hukuk davalarında harç tek seferde ödenmez. Dava açılırken <strong>başvurma harcı</strong> ve <strong>peşin karar ve ilam harcı</strong> yatırılır, avukatla açılan davada vekâletname suret harcı eklenir. Bunlara ek olarak Hukuk Muhakemeleri Kanunu'nun 120. maddesine göre <strong>gider avansı</strong> istenir. Dava değeri sonradan artırılırsa ıslah (tamamlama) harcı, karar verildiğinde ise karar ve ilam harcının kalan kısmı ödenir.</p>

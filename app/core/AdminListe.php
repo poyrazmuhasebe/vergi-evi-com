@@ -4,10 +4,10 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Yönetim paneli listeleri için ortak arama / süzgeç / sayfalama yardımcısı (İP-10, 2026-12).
+ * Yönetim paneli listeleri için ortak arama / süzgeç / sayfalama yardımcısı.
  *
  * Süzgeçler GET parametreleriyle çalışır (JS kapalıyken de); sayfa geçişlerinde süzgeç korunur. Metin araması (suz(),
- * dalga AA): ortak akıllı eşleşme TextMatch — Türkçe karakter/büyük-küçük harf duyarsız, kök ve önek, eş anlamlı (ortak
+ *): ortak akıllı eşleşme TextMatch — Türkçe karakter/büyük-küçük harf duyarsız, kök ve önek, eş anlamlı (ortak
  * sözlük 'genel'), birden çok kelimede VE, yazım hatası yalnız başka eşleşme yoksa ("odeme" → "Ödeme", "katma değer" → KDV,
  * "kdv hesaplma" → KDV Hesaplama); eski alt dize kuralı da geçerli ("kdv-hes", "lama" → hesaplama). Büyük tablolar
  * (işlem kaydı, hata bildirimleri, arama kayıtları) sqlSuz(): SQL ön süzgeç + PHP son süzgeç, sayfalama PHP'de (doğru toplam).
@@ -66,7 +66,7 @@ final class AdminListe
     }
 
     /**
-     * Panel listelerinin TEK arama yardımcısı (dalga AA, 2026-12): satırları sorguya göre süzer, özgün sıra korunur.
+     * Panel listelerinin TEK arama yardımcısı: satırları sorguya göre süzer, özgün sıra korunur.
      * Eşleşme = TextMatch (Türkçe karakter/büyük-küçük harf, kök, önek, eş anlamlı 'genel' sözlük, birden çok kelimede AND)
      * ∪ eski kural (sorgunun her sözcüğü katlanmış metinde alt dize: "lama" → hesaplama, "1" → #12; davranış kaybı olmasın).
      * Yazım hatası (levenshtein) yalnız başka eşleşme yoksa: önce yazım hatasız; hiçbir satır uymazsa ya da bir kelimenin listede

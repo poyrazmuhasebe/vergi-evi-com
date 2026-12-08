@@ -9,7 +9,7 @@ use App\Core\Formul\Hata;
 use App\Core\Formul\Tanim;
 
 /*
- * Dış denetim Departman 4 (içerik) Aşama 3b düzeltmeleri — veri kısmı (docs/denetim/dis-denetim/D4.md). İdempotent.
+ * İçerik düzeltmeleri — veri kısmı. İdempotent.
  *  1) C1-B pages (oranlar): "Tablo sitedeki … parametrelerinden üretilir", "yayımlanıp sisteme işlenene kadar", "otomatik güncelleme yeni
  *     satırı ekler" gibi iç sistem dili kullanıcıya dönük cümlelerle değişti (database/content/oranlar.php, 13 sayfa). sha256 korumalı
  *     (0064/0091 kalıbı): mevcut metin bir önceki varsayılanla birebir aynıysa yeni metin yazılır; panelden düzenlenmişse dokunulmaz,

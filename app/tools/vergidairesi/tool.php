@@ -58,7 +58,7 @@ return [
             $data['seo']->canonical = '/araclar/' . $tool['slug'] . '?sayfa=' . $sayfa;
             $data['seo']->title = \App\Core\Seo::fill($data['seo']->title) . ' (Sayfa ' . $sayfa . ')';
             // Sayfa bilgisi başta (sayfalar ayrışır); açıklama önekle birlikte 160'a sığacak biçimde tam cümle/yan cümlede kısaltılır
-            // (dış denetim S3: önek açıklamayı taşırıp ortadan kesilmesine yol açıyordu).
+            // (önek açıklamayı taşırıp ortadan kesilmesine yol açıyordu).
             $onek = 'Sayfa ' . $sayfa . ' / ' . $toplamSayfa . ': ';
             $data['seo']->description = $onek . \App\Core\Seo::clip(\App\Core\Seo::fill($data['seo']->description), \App\Core\Seo::DESCRIPTION_MAX - mb_strlen($onek));
         }

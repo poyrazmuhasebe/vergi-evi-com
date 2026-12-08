@@ -8,7 +8,7 @@ return [
     'icon' => 'users',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Yönetim kurulu üyelerine ödenen huzur hakkının gelir vergisi, damga vergisi, asgari ücret istisnası ve varsa SGK kesintilerini brütten nete veya netten brüte hesaplayın; kümülatif matrahı ve şirket maliyetini görün.',
+    'intro' => 'Yönetim kurulu üyelerine ödenen huzur hakkı Gelir Vergisi Kanunu\'na göre ücrettir ve ücret gibi vergilenir; gelir ve damga vergisi, asgari ücret istisnası ve varsa SGK kesintisi brütten nete ya da netten brüte hesaplanır.',
     'content' => <<<'HTML'
 <h2>Huzur hakkı nasıl vergilendirilir?</h2>
 <p>Anonim şirketlerde yönetim kurulu üyelerine, tutarı esas sözleşmede veya genel kurul kararında belirlenmek şartıyla huzur hakkı ödenebilir (TTK md. 394). Gelir Vergisi Kanunu'nun 61. maddesi (fıkra 3, bent 4) yönetim ve denetim kurulu başkan ve üyelerine bu sıfatları nedeniyle ödenen para, ayın ve menfaatleri açıkça <strong>ücret</strong> sayar; ödemenin "huzur hakkı" adıyla yapılması bu niteliği değiştirmez. Bu nedenle huzur hakkı, ödeyen şirket tarafından GVK md. 94/1 uyarınca ücret tarifesiyle (GVK md. 103) kümülatif olarak gelir vergisi kesintisine ve 488 sayılı Damga Vergisi Kanunu'na ekli (1) sayılı tablonun IV-1-b fıkrası uyarınca binde 7,59 damga vergisine tabi tutulur; muhtasar ve prim hizmet beyannamesiyle beyan edilir.</p>

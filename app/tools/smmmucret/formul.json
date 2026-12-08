@@ -754,7 +754,7 @@
         },
         {
             "kosul": "kip = \"islem\" veya (taban_var = 1)",
-            "mesaj": "Bu hesap için gerekli tarife tutarı tanımlı değil; lütfen daha sonra tekrar deneyin."
+            "mesaj": "Seçilen hizmet ve il grubu için tarifede tutar yok; ücret hesaplanamadı. Bu eksiği Hata bildirin bağlantısından iletin."
         },
         {
             "kosul": "kip <> \"islem\" veya tablo_tam(kalem; param.smmm_islem_tarifesi; 2; 0) > 0",
@@ -2771,7 +2771,7 @@
                 "isci_yuzden_fazla": 0,
                 "ayni": 0
             },
-            "hata": "Bu hesap için gerekli tarife tutarı tanımlı değil; lütfen daha sonra tekrar deneyin."
+            "hata": "Seçilen hizmet ve il grubu için tarifede tutar yok; ücret hesaplanamadı. Bu eksiği Hata bildirin bağlantısından iletin."
         },
         {
             "ad": "İlave coklukdv (%10): İstanbul limited hizmet 1–3 işçi",

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * OG v2 dalga 2 — GİB vergi takvimi kaynağı (gib_takvim), Istemci::post, takvim hedefi (Uygulayici/Dogrulayici), gün içi ek kontrol,
+ * GİB vergi takvimi kaynağı (gib_takvim), Istemci::post, takvim hedefi (Uygulayici/Dogrulayici), gün içi ek kontrol,
  * T4 duyuru/RG izleme, M7. AĞ YOK: sahte İstemci + dev/tests/gib-takvim-fikstur (GİB API yanıtları, 05.12.2026; duyuru HTML gövdeleri
  * boşaltılmış). Test veritabanında değiştirilen takvim kayıtları, ayarlar ve geçmiş satırları sonunda geri yüklenir.
  */

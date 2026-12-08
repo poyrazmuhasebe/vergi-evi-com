@@ -8,7 +8,7 @@ return [
     'icon' => 'layers',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Bilançodaki yabancı kaynak ve öz kaynak tutarlarıyla dönemin finansman giderlerini girin; yabancı kaynağın öz kaynağı aşan kısmına isabet eden giderin %10\'u olan kanunen kabul edilmeyen gider tutarını görün.',
+    'intro' => 'Yabancı kaynakları öz kaynağını aşan işletme, aşan kısma isabet eden finansman giderinin %10\'unu matrahtan indiremez; bu tutar kanunen kabul edilmeyen gider olur.',
     'content' => <<<'HTML'
 <h2>Finansman gider kısıtlaması nedir?</h2>
 <p>Yabancı kaynakları öz kaynaklarını aşan işletmeler, işletmede kullandıkları yabancı kaynaklara ait faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzeri giderlerin, aşan kısma isabet eden tutarının belli bir oranını vergi matrahından indiremez. Kurumlar için dayanak 5520 sayılı Kurumlar Vergisi Kanunu md. 11/1-i, ticari kazanç sahibi gerçek kişiler için 193 sayılı Gelir Vergisi Kanunu md. 41/9'dur. Kanun oranın yabancı kaynak giderlerinin %10'unu aşmamak üzere Cumhurbaşkanınca belirlenmesini öngörür; 3490 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 04.02.2021, sayı 31385) oranı <strong>%10</strong> olarak belirlemiş ve 01.01.2021'den itibaren başlayan dönemlerde uygulanmasını sağlamıştır. Oran bu karardan sonra değiştirilmemiştir.</p>

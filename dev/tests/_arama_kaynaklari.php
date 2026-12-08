@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Site araması kaynak sağlayıcıları (Arama Kaynakları departmanı; docs/planlar/site-arama.md "Sözleşme"):
+ * Site araması kaynak sağlayıcıları:
  * app/core/arama/kaynaklar/{HesapPlani, Amortisman, Damga, TicaretSicili, OranSatirlari, Endeks, VergiDairesi, Kurum,
  * Tevkifat, SgkCikis, Parametre, Sss}. Denetlenen: sözleşme biçimi, belge sayısı (verinin kaynağıyla), url çapasının sayfada
  * GERÇEKTEN bulunması (sayfa render edilip id aranır), gizli/kişisel veri yokluğu, tablo değerlerinin dizinlenmemesi, ?ara=

@@ -9,7 +9,7 @@ use App\Core\Arama\Kaynak;
 use App\Core\Arama\Metin;
 
 /**
- * Site araması (docs/planlar/site-arama.md). Metin işleme, sorgu derleme (eş anlamlı öbekleri), kök ve vurgu App\Core\TextMatch
+ * Site araması. Metin işleme, sorgu derleme (eş anlamlı öbekleri), kök ve vurgu App\Core\TextMatch
  * ortak çekirdeğindedir; burada ters dizin biçimi, alan maskeleri, kaynaklar arası puanlama/gruplama ve sorgu türü algılama bulunur.
  *
  * - Kaynaklar: app/core/arama/kaynaklar/*.php (App\Core\Arama\Kaynak), parçalı dizin App\Core\Arama\Dizin.
@@ -86,7 +86,7 @@ final class Search
         'tckn' => ['T.C. kimlik numarası gibi görünüyor: T.C. Kimlik No Doğrulama aracını açın', '/araclar/tckn-dogrulama'],
         'vkn' => ['Vergi kimlik numarası gibi görünüyor: VKN Doğrulama aracını açın', '/araclar/vkn-dogrulama'],
         'iban' => ['IBAN gibi görünüyor: IBAN Doğrulama aracını açın', '/araclar/iban-dogrulama'],
-        'eposta' => ['E-posta adresi gibi görünüyor: kişisel veri aranmaz ve kaydedilmez. Tüm araçlara göz atın', '/araclar'],
+        'eposta' => ['E-posta adresi gibi görünüyor: kişisel veri aranmaz ve kaydedilmez. Tüm araçların listesini açın', '/araclar'],
         'telefon' => ['Telefon numarası gibi görünüyor: numara aranmaz ve kaydedilmez. Kurum telefonları için Kurum Numaraları rehberini açın',
             '/kurum-numaralari'],
     ];
@@ -619,7 +619,7 @@ final class Search
     // ---------------------------------------------------------------- ara(): gruplu site araması (sözleşme)
 
     /**
-     * Sözleşmedeki sonuç (docs/planlar/site-arama.md): ['q','tur','en_iyi','gruplar','oneri','yonlendir'].
+     * Sözleşmedeki sonuç: ['q','tur','en_iyi','gruplar','oneri','yonlendir'].
      * $yuzey: 'oneri' (grup başına 3) | 'sayfa' (grup başına 10). $kaydet: anonim arama günlüğüne yaz (yalnız denetleyiciler).
      */
     public static function ara(string $q, string $yuzey = 'oneri', bool $kaydet = false, string $grup = '', int $offset = 0, int $limit = 0): array

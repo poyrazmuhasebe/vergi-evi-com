@@ -177,7 +177,7 @@ final class Calculator
                 $i = self::grup($gr, $g, $e ? 'kw' : 'cc');
                 $sinirlar = $p['sinir'][(string) $tYil][$i] ?? null;
                 if (!is_array($sinirlar) || count($sinirlar) !== count($gr[$i]['satirlar']) - 1) {
-                    throw new InvalidArgumentException($tYil . ' yılı için taşıt değeri dilim sınırları henüz tanımlı değil; lütfen daha sonra tekrar deneyin.');
+                    throw new InvalidArgumentException($tYil . ' yılında tescil edilen otomobillerin taşıt değeri dilim sınırları henüz sitede yok; bu taşıtın vergisi hesaplanamıyor.');
                 }
                 $deger = $olcu('deger', 'Taşıt değerini girin (KDV hariç ilk iktisap bedeli); 2018 ve sonrası tescilli otomobillerde zorunludur.');
                 $d = 0;

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** İşten çıkış testleri — dev/test-araclar.php yükler. Örnekler: docs/arastirma/yeni-araclar/isten-cikis-hesaplama.md §4. */
+/** İşten çıkış testleri — dev/test-araclar.php yükler. */
 
 use App\Tools\Istencikis\Calculator as Ic;
 use App\Tools\Kidem\Calculator as Kidem;
@@ -44,7 +44,7 @@ $eq('istencikis izin', $g('2020-01-01', '2026-04-01', ['izin' => '400'])['hataAl
 $eq('istencikis brüt', $g('2020-01-01', '2026-04-01', ['brut' => '0'])['hata'], 'Aylık brüt ücreti girin (0\'dan büyük olmalı).');
 $eq('istencikis biçim', $g('2020-01-01', '2026-04-01', ['kum' => 'abc'])['hataAlan'], ['kum']);
 $eq('istencikis tarih yok', $ic(['brut' => '1000', 'giris' => ''])['hata'], 'Giriş ve çıkış tarihlerini seçin.');
-// Denetim m1: JS kapalıyken boş çıkış tarihi / neden varsayılana dönmez
+// JS kapalıyken boş çıkış tarihi / neden varsayılana dönmez
 $eq('istencikis boş çıkış', $ic(['giris' => '2020-01-01', 'cikis' => '', 'brut' => '40000', 'neden' => 'isveren'])['hataAlan'], ['cikis']);
 $eq('istencikis boş neden', $ic(['giris' => '2020-01-01', 'cikis' => '2026-04-01', 'brut' => '40000'])['hata'], 'Geçerli bir çıkış nedeni seçin.');
 $eq('istencikis boş form varsayılanı', [$ic([])['in']['cikis'], $ic([])['in']['neden']], ['2026-12-02', 'isveren']);

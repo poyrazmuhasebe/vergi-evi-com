@@ -7,7 +7,7 @@ return [
     'is_active' => 1,
     'name' => 'Finansal Oran Analizi (Cari Oran, Özkaynak, İhale Yeterliği)',
     'category' => 'donem-sonu-ve-degerleme',
-    'short_desc' => 'Bilançodan KİK ihale yeterlik kriterlerini, vergi ve SGK tecilinde likidite oranını, cari oran, asit-test, devir hızı ve kârlılık oranlarını hesaplayın.',
+    'short_desc' => 'Bilançodan KİK ihale yeterlik kriterleri, vergi ve SGK tecilinde likidite oranı; cari oran, asit-test, devir hızı ve kârlılık oranları.',
     'intro' => 'Tek ekranda üç analiz: kamu ihalelerinde ekonomik ve mali yeterlik (cari oran, özkaynak oranı, kısa vadeli banka borçları ve iş hacmi), 6183 sayılı Kanuna göre tecilde likidite oranı ve genel finansal oranlar. Tutarları bilanço ve gelir tablosundan girersiniz; sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>Finansal oran analizi ne işe yarar?</h2>
@@ -57,7 +57,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> KİK yeterliğini ihale komisyonu, tecil süresini vergi dairesi veya SGK belirler; çıkan süre azami süredir. İhale dokümanındaki kriterleri ve belge şartlarını ayrıca kontrol edin. Genel oranlar için verilen yorumlar sektöre göre değişir, yatırım tavsiyesi değildir. Son kontrol: 01.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Oranlara giren kalemler için hesaplar</h2>
 <ul>
 <li><a href="/araclar/tecil-faizi-hesaplama">Tecil faizi hesaplama</a></li>
 <li><a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme</a></li>

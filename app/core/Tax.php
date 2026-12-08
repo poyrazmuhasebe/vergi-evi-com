@@ -6,7 +6,6 @@ namespace App\Core;
 /**
  * Ortak vergi / bordro parametreleri ve formülleri. Değerler Site Ayarları → Yıllık Parametreler'den
  * (settings tablosu, sgroup='parametreler') okunur; ayar yoksa aşağıdaki 2026 varsayılanları kullanılır.
- * Kaynaklar: docs/ARASTIRMA_SEO_TASARIM.md §2.8.
  *
  * Tarife biçimi (JSON): [[dilim_üst_sınırı, oran_yüzde], ..., [null, oran_yüzde]]
  */
@@ -470,13 +469,34 @@ final class Tax
         // Tavan, seçili dönemden bağımsız olarak işten çıkış tarihinde yürürlükteki değerlerle belirlenir.
         // (Yıl içi ikinci dönem tavanı aynı yılın dönem kaydına kidem_tavani_2 + kidem_tavani_2_baslangic olarak girilir.)
         $num = static fn (string $k): float => (float) str_replace(',', '.', self::getAt($k, $date, self::DEFAULTS[$k] ?? ''));
-        // İkinci dönem tavanı, başlangıcı çıkış yılı içindeyse ya da çıkış yılı için henüz yeni tavan yayımlanmamışsa
-        // (en son bilinen tavan) uygulanır; yeni yılın Ocak tavanı yayındaysa önceki yılın Temmuz tavanı kullanılmaz.
+        // Çıkış gününde en son başlamış tavan uygulanır. İkinci dönem tavanı başladıysa ve Ocak tavanından sonra başladıysa o geçerlidir;
+        // yeni yılın Ocak tavanı girildiyse önceki yılın Temmuz tavanı onun gerisinde kalır. Sonraki yarıyılın tutarı henüz girilmemişse
+        // (Ocak'ta yeni yıl, Temmuz'da ikinci dönem) en son bilinen tavan kullanılır; sonraki yıllara eski bir Temmuz tavanı taşınmaz.
         $start = self::getAt('kidem_tavani_2_baslangic', $date, self::DEFAULTS['kidem_tavani_2_baslangic']);
-        $y = (int) $date->format('Y');
-        $second = $date->format('Y-m-d') >= $start
-            && ((int) substr($start, 0, 4) === $y || !self::hasValueInYear('kidem_tavani_1', $y));
+        $second = $date->format('Y-m-d') >= $start && $start >= self::effectiveFrom('kidem_tavani_1', $date);
         return $second ? $num('kidem_tavani_2') : $num('kidem_tavani_1');
+    }
+
+    /**
+     * Anahtarın $at gününde yürürlükteki değerinin başladığı gün (resolve ile aynı kural): yayındaki dönemli kaydın valid_from'u; değer
+     * Site Ayarları'ndan geliyorsa temel yılın 1 Ocak'ı (temel yıldan önceki günlerde '0000-01-01').
+     */
+    private static function effectiveFrom(string $key, \DateTimeInterface $at): string
+    {
+        $date = $at->format('Y-m-d');
+        $baseStart = sprintf('%04d-01-01', self::baseYear());
+        $from = null;
+        $value = null;
+        foreach (self::overrides()[$key] ?? [] as [$f, $v]) {
+            if ($f <= $date && ($f >= $baseStart || $date < $baseStart)) {
+                $from = $f;
+                $value = $v;
+            }
+        }
+        if ($from !== null && $value !== '') {
+            return $from;
+        }
+        return $date >= $baseStart ? $baseStart : '0000-01-01';
     }
 
     /**

@@ -56,7 +56,7 @@ final class Calculator
 
     /**
      * Tarihe $n ay ekler; gün, hedef ayın gün sayısına kırpılır (31.01 + 1 ay = 28/29.02).
-     * YALNIZ $n ≥ 0 içindir: "+-N months" PHP'de +N ay olur (kodda negatif çağrı yok; formüldeki ay_ekle negatifte doğrudur — dalga 3a denetimi m4).
+     * YALNIZ $n ≥ 0 içindir: "+-N months" PHP'de +N ay olur (kodda negatif çağrı yok; formüldeki ay_ekle negatifte doğrudur).
      */
     public static function addMonths(\DateTimeImmutable $d, int $n): \DateTimeImmutable
     {

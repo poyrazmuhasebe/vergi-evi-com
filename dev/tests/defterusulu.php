@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Defter Tutma Usulü ve Sınıf Tespiti (app/tools/defterusulu). Örnekler: docs/arastirma/yeni-araclar/defter-tutma-usulu-tespiti.md §4
+ * Defter Tutma Usulü ve Sınıf Tespiti (app/tools/defterusulu).
  * (VUK 177–180; 2026 hadleri 588 Sıra No.lu VUK GT).
  */
 

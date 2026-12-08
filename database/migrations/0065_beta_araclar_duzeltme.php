@@ -9,13 +9,13 @@ use App\Core\Formul\Hata;
 use App\Core\Formul\Tanim;
 
 /*
- * Beta araçlar denetimi düzeltmeleri (docs/denetim/beta-araclar-denetimi.md: M1 + m1–m7): desi-hesaplama ve huzur-hakki-hesaplama. İdempotent.
+ * Beta araçlar denetimi düzeltmeleri: desi-hesaplama ve huzur-hakki-hesaplama. İdempotent.
  *  1. Ayar desi_bolen_secenekleri: seçeneklere tür eklendi ([ad, bölen, tür]; "kg" = sonuç kg, "iata" = sonuç kg + IATA TACT 3.9.4
  *     yuvarlaması). Yalnız değer bir önceki varsayılanla birebir aynıysa yeni varsayılana çevrilir; panelden değiştirilmişse dokunulmaz,
  *     audit_log'a not düşülür (IATA seçeneğine elle ,"iata" eklenmeli). default_value her durumda yeni varsayılan olur.
  *  2. tools content / faq_json (iki araç): yalnız mevcut metin bir önceki varsayılanla (sha256; 0064 kalıbı) aynıysa meta.php'deki yeni
  *     metinle güncellenir; panelden düzenlenmişse dokunulmaz, not düşülür. status'a DOKUNULMAZ.
- *  3. Formüller (yalnız desi ve huzurhakki; 0045/0052 kuralı, docs/panel/formul-sistemi.md §7): kaydı yoksa sürüm 1; kaydı varsa YALNIZ son
+ *  3. Formüller (yalnız desi ve huzurhakki; 0045/0052 kuralı): kaydı yoksa sürüm 1; kaydı varsa YALNIZ son
  *     sürüm sistemin eklediği ve yayındaki sürümse ve koddaki tanım farklıysa yeni sürüm eklenir; testler geçerse yayına alınır.
  *     Yöneticinin dokunduğu formüle dokunulmaz (desi aracı o durumda IATA seçeneğinde koddaki hesabı kullanır: Calculator::formulIataBilir).
  */

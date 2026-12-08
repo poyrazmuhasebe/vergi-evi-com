@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Ziyaretçi v2 — Z2 dalga 1 (ziyaret modeli, kanal, iç Referer bağlama, sayım tanımı, iç trafik VE_IC, bot puanı, IP/UA maskeleme,
+ * (ziyaret modeli, kanal, iç Referer bağlama, sayım tanımı, iç trafik VE_IC, bot puanı, IP/UA maskeleme,
  * geçmişi yeniden hesaplama, yedek hariç tutma, gölge çizim koruması). Fikstürler yalnız belgelenmiş örnek adresler kullanır
  * (192.0.2.x, 198.51.100.x, 203.0.113.x, 2001:db8::). dev/test-araclar.php yükler; $eq kullanılabilir.
  */
@@ -440,7 +440,7 @@ try {
         $zoB['table_rows']['ziyaretci_kayitlari'] ?? null, in_array('storage/ziyaretci', (new ReflectionClassConstant(Backup::class, 'EXCLUDE_DIRS'))->getValue(), true)],
         [true, true, false, false, false, true, 0, true]);
 
-    // l) Panel: geçmiş ekranı süzgeçlerle 200, uyarısız; Z3 kanal/giriş sorguları boş aralıkta güvenli
+    // l) Panel: geçmiş ekranı süzgeçlerle 200, uyarısız; kanal/giriş sorguları boş aralıkta güvenli
     $eq('rapor: boş aralıkta ziyaret sorguları güvenli', [Rapor::ziyaretOzeti('2001-01-01', '2001-01-02', [0, 2, 3], $db)['ziyaret'], Rapor::kanallar('2001-01-01', '2001-01-02', [9], $db),
         Rapor::kovalar([9, -1, '2', 2]), count(Rapor::gunlukZiyaret('2001-01-01', '2001-01-03', [0], $db))], [0, [], [2], 3]);
 } finally {

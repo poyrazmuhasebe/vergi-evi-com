@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Ziyaretçi v2 — Z3 panel: bugünün özeti (karşılaştırma, kurallı öngörüler, az veri), dönem raporu (giriş/çıkış, kanal, günlük ziyaret),
+ * Panel: bugünün özeti (karşılaştırma, kurallı öngörüler, az veri), dönem raporu (giriş/çıkış, kanal, günlük ziyaret),
  * süzgeçler (varsayılan yalnız insan; ?supheli=1, ?ic=1; başlıkta görünür), canlı süzgeç, ekranlar 200, boş veri, XSS (yol, referer, araç
  * yolu), 7 günden eski IP'nin ekranda maskeli görünmesi. Fikstürler yalnız belgelenmiş örnek adresler (203.0.113.x). dev/test-araclar.php yükler.
  */

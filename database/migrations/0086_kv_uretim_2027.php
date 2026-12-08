@@ -11,7 +11,7 @@ use App\Core\Tax;
 
 /*
  * Kurumlar vergisi 2027+ üretim kazancı (KVK md. 32/8, 7582 s.K. md. 8, RG 04.06.2026; 26 Seri No. KVGT, RG 04.07.2026 sayı 33300).
- * Ayrıntı: docs/arastirma/kurumlar-vergisi-2027-uretim.md. İdempotent; SQLite ve MySQL uyumlu; panelde değiştirilmiş değere dokunulmaz.
+ * İdempotent; SQLite ve MySQL uyumlu; panelde değiştirilmiş değere dokunulmaz.
  *  1) settings: kurumlarvergisi_uretim_puan_7582 = 12.5 (Yıllık Parametreler; 2027 ve sonraki hesap dönemlerinde üretim puanı —
  *     App\Tools\Kurumlarvergisi\Calculator::params seçer). Dönemli kayıt (param_values 2027-01-01) BİLİNÇLİ OLARAK kullanılmadı:
  *     2027-01-01 dönemi yalnız bu anahtarla açılırsa parametre_yili 2027 olur (tüm araçlar "2027 parametreleri" der) ya da yönetici

@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\KurumRehberi;
 
 /*
- * Kurum başına temiz adresli sayfa: /kurum-numaralari/{slug} (Tasarım B, kullanıcı onayı 2026-12-02).
+ * Kurum başına temiz adresli sayfa: /kurum-numaralari/{slug} (Tasarım B).
  *  - kurumlar.slug VARCHAR(120) NULL (benzersiz): kurum adından (Türkçe karakter dönüşümü; çakışmada il, sonra -2, -3 …).
  *  - kurum_slug_gecmisi: kurum adı değişince eski slug buraya yazılır; eski adres 301 ile yeni adrese gider (kalıcı).
  *  - Slug'lar KurumRehberi::slugEsitle ile doldurulur (aynı işlev rehber önbelleği yenilenirken de çalışır: yönetimden eklenen ya da

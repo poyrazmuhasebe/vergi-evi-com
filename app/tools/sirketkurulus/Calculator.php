@@ -9,7 +9,7 @@ use App\Core\Num;
 use App\Core\Tax;
 
 /**
- * Şirket kuruluşu ve ticaret sicili işlemlerinin masrafı (kaynak: docs/arastirma/yeni-araclar/p2-ito-harc.md).
+ * Şirket kuruluşu ve ticaret sicili işlemlerinin masrafı.
  *   Harç: 492 s. HK (1) sayılı tarife C-I (2026: HKGT Seri No 98, RG 31.12.2025/33124 5. Mük.); grup a) gerçek kişi ve kooperatif,
  *   b) kollektif / adi komandit, c) limited / anonim. Kuruluş (limited, anonim, kooperatif), sermaye artırımı ve pay devri HK md. 123/2
  *   ile müstesna. Belge: tasdikname C-II-2. TTSG: kelime × birim (İTO 2026 tablosu; dayanak 5174 md. 71). Rekabet: 4054 md. 39/1-c.

@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Takvim;
 
 /*
- * Beyanname takvimi metin düzeltmeleri (Faz 4 denetimi) — mevcut kurulumlar için:
+ * Beyanname takvimi metin düzeltmeleri — mevcut kurulumlar için:
  *  - e-Defter kayıtlarının dayanağı: 1 Sıra No.lu Elektronik Defter Genel Tebliği md. 4.3.4, 5 Sıra No.lu Değişiklik Tebliğiyle
  *    değişik (RG 8.11.2024, sayı 32716).
  *  - Haziran 2027 dönemi 2 No.lu KDV kaydının açıklamasına mali tatil teyit notu.

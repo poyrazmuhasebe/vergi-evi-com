@@ -66,11 +66,11 @@ $near('otv asgari kapalı', Otv::ileri(350000, $dl('ev', null, 150), ['asgari' =
 // Ters hesapta ÖTV ve oranla ÖTV aynı (yuvarlanmış) matrahtan: EV 200 kW, 3.000.000 TL
 $r = Otv::geri(3000000, $dl('ev', null, 200), $op);
 $near('otv ters yuvarlama tutarlı', [$r['otv'], $r['oranla'], round($r['matrah'] + $r['otv'] + $r['kdv'], 2)], [round($r['matrah'] * 0.65, 2), round($r['matrah'] * 0.65, 2), 3000000]);
-// İçerik: boşluk durumunda hesap yapılmadığı, madde numarası ve son kontrol tarihi; araç denetimden geçti (2026-12-02), live
+// İçerik: boşluk durumunda hesap yapılmadığı, madde numarası ve son kontrol tarihi; araç denetimden geçti, live
 $otvMeta = require dirname(__DIR__, 2) . '/app/tools/otv/meta.php';
 $eq('otv içerik notları', [str_contains($otvMeta['content'], 'Kararda satır yok'), str_contains($otvMeta['content'], 'genel hibrit'), str_contains($otvMeta['content'], 'Son kontrol tarihi: 02.12.2026'), $otvMeta['status']], [true, false, true, 'live']);
 
-// Denetim (docs/denetim/otv-denetimi.md §2): 30 elle hesap vakası — [tip, cc, kw, fiyat, oran, ÖTV, KDV, anahtar teslim] (null = denetimde verilmedi)
+// Denetim: 30 elle hesap vakası — [tip, cc, kw, fiyat, oran, ÖTV, KDV, anahtar teslim] (null = denetimde verilmedi)
 foreach ([
     'V1' => ['icten', 1300, null, 600000, 70, 420000, 204000, 1224000],
     'V2' => ['icten', 1400, null, 650000, 70, 455000, 221000, 1326000],
@@ -149,7 +149,7 @@ $near('otv cc 50 alt sınır kabul', Otv::ileri(600000, $dl('icten', 50, null), 
 $near('otv 2.0 lt doğru giriş 1.998', $ov(Otv::ileri(1000000, $dl('icten', 1998, null), $op)), [150, 1500000, 500000, 3000000]);
 $eq('otv elektrikli cc denetlenmez', Otv::dilimler('ev', 2, 150, $op)['dilimler'][0], [1650000.0, 25.0]);
 
-// Motosiklet kipi (docs/arastirma/yeni-araclar/kip-otv-motosiklet.md §4; oranlar GİB (II) sayılı liste 31.07.2026, 87.11): matrah dilimi yok, asgari yok
+// Motosiklet kipi (oranlar GİB (II) sayılı liste 31.07.2026, 87.11): matrah dilimi yok, asgari yok
 $m = static fn (array $q): array => Otv::form(['arac' => 'motosiklet'] + $q, $op);
 $mv = static fn (array $f): array => [$f['sonuc']['oran'] ?? null, $f['sonuc']['otv'] ?? null, $f['sonuc']['kdv'] ?? null, $f['sonuc']['toplam'] ?? null];
 $eq('otv moto varsayılan tarife geçerli', [Otv::gecerliMoto(json_decode(Otv::VARSAYILAN_TARIFE_MOTO, true)), $op['moto']], [true, json_decode(Otv::VARSAYILAN_TARIFE_MOTO, true)]);

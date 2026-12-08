@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Leasing mi kredi mi (app/tools/leasing). Örnekler: docs/arastirma/yeni-araclar/leasing-kredi-karsilastirma.md §4. Kredi planı kredi
+ * Leasing mi kredi mi (app/tools/leasing). Kredi planı kredi
  * aracının motoru; ticari BSMV %5, KKDF %0 (test kurulumu). Araştırmadaki kredi NBD'si (1.085.174,23) son taksitteki kuruş farkını
  * (taksitler toplamı 1.522.146,65) içermez; planla hesap 1.085.174,32'dir.
  */

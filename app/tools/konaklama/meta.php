@@ -7,8 +7,8 @@ return [
     'is_active' => 1,
     'name' => 'Konaklama Vergisi Hesaplama',
     'category' => 'vergi-hesaplamalari',
-    'short_desc' => 'Otel ve pansiyon faturasında konaklama vergisini hizmet tarihindeki oranla (%1 veya %2), KDV ve fatura toplamıyla hesaplayın; KDV dahil tutardan ayrıştırın.',
-    'intro' => 'Geceleme tarihini ve KDV hariç bedeli girin; konaklama vergisini, KDV\'yi ve fatura toplamını görün. Her şey dahil fiyattan matrahı ayrıştırabilir, oranın değiştiği tarihlere yayılan konaklamayı gece gece hesaplayabilirsiniz. Sonuç bilgilendirme amaçlıdır.',
+    'short_desc' => 'Otel ve pansiyon faturasında hizmet tarihindeki oranla (%1 veya %2) konaklama vergisi, KDV ve fatura toplamı; KDV dahil tutardan ayrıştırma.',
+    'intro' => 'Konaklama vergisini otel, pansiyon gibi tesisler geceleme hizmeti üzerinden hesaplar ve faturada ayrıca gösterir. Oran değiştiyse konaklama gece gece ayrılır, her şey dahil fiyattan matrah da ayrıştırılabilir. Sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>Konaklama vergisi nedir?</h2>
 <p>Konaklama vergisi, 6802 sayılı Gider Vergileri Kanununun 34. maddesiyle getirilen ve otel, motel, tatil köyü, pansiyon, apart otel, misafirhane, kamping, dağ evi ve yayla evi gibi tesislerdeki <strong>geceleme hizmetinden</strong> alınan bir vergidir. Gecelemeyle birlikte satılıp tesiste sunulan yeme, içme, havuz, spor ve termal gibi hizmetler de vergiye dahildir. Mükellef hizmeti sunan işletmedir; vergi faturada ayrıca gösterilir.</p>
@@ -67,7 +67,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Kesin tutar faturadaki ve beyannamedeki tutardır. Son kontrol: 02.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Otel faturası ve seyahat giderleri</h2>
 <ul>
 <li><a href="/araclar/kdv-hesaplama">KDV hesaplama</a></li>
 <li><a href="/araclar/pazaryeri-kar-hesaplama">Pazaryeri kâr hesaplama</a></li>

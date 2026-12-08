@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Memur emekli ikramiyesi testleri — dev/test-araclar.php yükler ($eq, $near, $err, $d). Örnekler: docs/arastirma/yeni-araclar/emekli-ikramiyesi-hesaplama.md §4. */
+/** Memur emekli ikramiyesi testleri — dev/test-araclar.php yükler ($eq, $near, $err, $d). */
 
 use App\Tools\Emekliikramiye\Calculator as Ei;
 
@@ -40,7 +40,7 @@ $eq('emekliikramiye sorgu boş', Ei::sorgu([], '2026-12-02')['dolu'], false);
 $q = Ei::sorgu(['yil' => 'abc', 'tarih' => '2026-07-01'], '2026-12-02');
 $eq('emekliikramiye sorgu biçim', [$q['hata'], $q['hataAlan']], ['Sayıları yalnızca rakamla girin (ondalık için virgül).', ['yil']]);
 $eq('emekliikramiye sorgu alan', Ei::sorgu(['yil' => '0', 'ay' => '5', 'derece' => '1', 'kademe' => '4', 'tarih' => '2026-07-01'], '2026-12-02')['hataAlan'], ['yil']);
-// Denetim m1: JS kapalıyken boş tarih/derece/kademe varsayılana dönmez
+// JS kapalıyken boş tarih/derece/kademe varsayılana dönmez
 $eq('emekliikramiye boş tarih', Ei::sorgu(['yil' => '30', 'derece' => '1', 'kademe' => '4', 'tarih' => ''], '2026-12-02')['hataAlan'], ['tarih']);
 $eq('emekliikramiye boş derece', Ei::sorgu(['yil' => '30', 'kademe' => '4', 'tarih' => '2026-07-01'], '2026-12-02')['hata'], 'Dereceyi seçin (1–15).');
 $eq('emekliikramiye boş kademe', Ei::sorgu(['yil' => '30', 'derece' => '1', 'tarih' => '2026-07-01'], '2026-12-02')['hataAlan'], ['kademe']);

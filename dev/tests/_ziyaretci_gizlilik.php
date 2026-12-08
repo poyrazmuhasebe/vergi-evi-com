@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Ziyaretçi v2 — Z5 gizlilik regresyon testleri (docs/denetim/ziyaretci-v2-analiz.md "Uygulama (Z5 KVKK)").
+ * Gizlilik regresyon testleri.
  * KVKK Aydınlatma Metni, Gizlilik ve Çerez politikalarının söz verdiği davranışı uçtan uca ölçer:
  *  1) Metin ↔ kod tutarlılığı (7 gün kısaltma, 30 gün silme, 400 gün ziyaret özeti, VE_IC 90 gün; "anonim"/unvan yok) ve migration 0083
  *     (önceki varsayılan → yeni metin; panelde düzenlenmiş metinde yalnız ilgili parça; parça yoksa denetim notu; etiket).

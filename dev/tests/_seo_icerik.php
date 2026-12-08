@@ -40,7 +40,7 @@ $siKiraTool = (string) file_get_contents((string) (glob($siRoot . '/app/tools/ki
 $siOranlar = (string) file_get_contents($siRoot . '/database/content/oranlar.php');
 $eq('kira artışı: araç ve oran sayfası ayrışır, karşılıklı bağlantı', [
     str_starts_with($siSeo['tool:kira-artis-orani-hesaplama'][0], 'Kira Artış Oranı Hesaplama'),
-    str_starts_with($siSeo['page:kira-artis-orani'][0], 'TÜFE 12 Aylık Ortalama'),
+    str_starts_with($siSeo['page:kira-artis-orani'][0], 'Kira Artış Oranı {{kira:uygulama-ay}}: %{{kira:oran}}'),
     str_contains($siSeo['page:kira-artis-orani'][0], 'Hesaplama'),
     str_contains($siKiraTool, 'href="/oranlar/kira-artis-orani"'),
     str_contains($siOranlar, 'href="/araclar/kira-artis-orani-hesaplama"'),

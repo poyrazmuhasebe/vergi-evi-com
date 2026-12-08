@@ -62,7 +62,7 @@ $z = $s(0);
 $eq('kıdem izin SGK tavan altı', [$z['sgkMatrah'], $z['sgkTavanUygulandi'], $z['sgk']], [100000.0, false, 15000.0]);
 $eq('kıdem SGK matrahı negatif', $err(fn () => Kidem::hesapla(['giris' => $d('2020-01-01'), 'cikis' => $d('2026-01-01'), 'brut' => 30000, 'sgkAy' => -1])), 'Çıkış ayının SGK matrahı 0 veya pozitif olmalıdır.');
 
-// Faz 2.6: içerik — bildirimsiz fesihte bildirim süresi içindeki tavan istisnası, sabit SGK tavanı yok, 1,5 yıl uyarısı, durum live
+// İçerik — bildirimsiz fesihte bildirim süresi içindeki tavan istisnası, sabit SGK tavanı yok, 1,5 yıl uyarısı, durum live
 $km = require dirname(__DIR__, 2) . '/app/tools/kidem/meta.php';
 $kFaq = implode(' ', array_column($km['faq'], 'a'));
 $eq('kıdem meta', [
@@ -102,7 +102,7 @@ $eq('kıdem 2025 tavanı', [$k25['tavan'], $k25['sure']['yil'], $k25['sure']['ay
 $eq('kıdem 2024 Mart tavanı', Kidem::hesapla(['giris' => $d('2015-01-01'), 'cikis' => $d('2024-03-31'), 'brut' => 120000])['tavan'], 35058.58);
 $eq('kıdem ilk tavan kaydı', Kidem::ilkTavanKaydi(), '2024-01-01');
 // 5510 md. 82: izin ücretinin SGK sınırı = çıkış ayının prim günü × günlük üst sınır (33.030 × 9 / 30 = 9.909), ayın diğer matrahı düşülür.
-// Y1 araştırması (isten-cikis-hesaplama.md) örnek 3: 10 gün çalışma, son maaş 83.333,33, izin 20 gün → sınır 99.090, SGK matrahı 15.756,67.
+// Y1 araştırması örnek 3: 10 gün çalışma, son maaş 83.333,33, izin 20 gün → sınır 99.090, SGK matrahı 15.756,67.
 $o3 = Kidem::hesapla(['giris' => $d('2023-07-01'), 'cikis' => $d('2026-07-10'), 'brut' => 250000, 'neden' => 'isveren', 'ek' => true, 'izin' => 20,
     'kum' => 1275000, 'sgkAy' => 83333.33]);
 $eq('kıdem örnek 3 izin SGK (prim günü)', [$o3['izin']['brut'], $o3['izin']['sgkGun'], $o3['izin']['sgkSinir'], $o3['izin']['sgkMatrah'], $o3['izin']['sgkTavanUygulandi'],

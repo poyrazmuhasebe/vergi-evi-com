@@ -193,7 +193,7 @@ $eq('formül koruma: ' . count($fkModuller) . ' araç, formül reddedince sayfa 
 $eq('formül koruma: kusur nöbeti her araçta formüle ulaşır (' . count($fkModuller) . '/' . count($fkModuller) . ')', $fkUlasmayan, []);
 $eq('formül koruma: formül kusurunda koddaki hesap (HTML aynı)', $fkKusur, []);
 
-// Kip koruması (denetim Y2-B m3): yayındaki formül kipten ÖNCEKİ sürümse (canlı main db6d98e'deki tanım) kip girdileri koddaki hesaba gider,
+// Kip koruması: yayındaki formül kipten ÖNCEKİ sürümse (canlı main db6d98e'deki tanım) kip girdileri koddaki hesaba gider,
 // eski türler eski formülle çalışır; sonuç koddaki hesapla aynı ve doğrulama hatası yok. git yoksa atlanır.
 $fkEskiTanim = static function (string $m): ?array {
     $j = @shell_exec('git -C ' . escapeshellarg(ROOT_PATH) . ' show db6d98e:app/tools/' . $m . '/formul.json 2>/dev/null');

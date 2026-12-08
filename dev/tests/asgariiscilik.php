@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** SGK asgari işçilik testleri — dev/test-araclar.php yükler. Örnekler: docs/arastirma/yeni-araclar/asgari-iscilik-hesaplama.md §4 (SGK Genelgesi 2026/16). */
+/** SGK asgari işçilik testleri — dev/test-araclar.php yükler. (SGK Genelgesi 2026/16). */
 
 use App\Tools\Asgariiscilik\Calculator as Ai;
 
@@ -48,7 +48,7 @@ $eq('asgariiscilik sınıf', $oz('2026-01-01', '2026-04-01', [['5', 'VI-A', '9']
 $eq('asgariiscilik biçim', $oz('2026-01-01', '2026-04-01', [['5', 'III-B', '9']], 'abc')['hata'], 'Sayıları yalnızca rakamla girin (ondalık için virgül).');
 $eq('asgariiscilik ihale oran yok', $ai(['tur' => 'ihale', 'hakedis' => '5', 'iis' => 'x'])['hataAlan'], ['ioran']);
 $eq('asgariiscilik 30 yıl', $oz('1990-01-01', '2026-04-01', [['100', 'III-B', '9']])['hata'], 'İnşaata başlama ile iş bitim yılı arasında en çok 30 yıl olabilir.');
-// Denetim M2: 2021–2025 tebliğlerinin tüm sınıfları (yılın son tebliği)
+// 2021–2025 tebliğlerinin tüm sınıfları (yılın son tebliği)
 $eq('asgariiscilik 2025 başlangıç', [$oz('2025-03-01', '2026-06-01', [['1000', 'II-A', '9']])['sonuc']['ruhsatlar'][0]['bm'] ?? null], [6600.0]);
 $eq('asgariiscilik 2025 tüm sınıflar', array_values(array_filter(Ai::SINIFLAR, static fn (string $s): bool => $oz('2025-03-01', '2026-06-01', [['100', $s, '9']])['hata'] !== null)), []);
 $eq('asgariiscilik 2021–2024 ortalama', $oz('2021-01-01', '2025-05-01', [['100', 'III-B', '9']])['sonuc']['gereken'] ?? null, 50371.88);

@@ -50,7 +50,7 @@ final class Health
             $add('error', 'Site HTTPS üzerinden açılmıyor. Oturum çerezleri ve GİB girişleri için SSL sertifikası zorunludur.');
         }
         if (Config::get('trust_proxy', false) === true && !Request::fromTrustedProxy()) {
-            // Güvenlik denetimi O2: başlıklar bu istekte yok sayıldı (IP = REMOTE_ADDR). Ya site artık vekil arkasında değil ya da liste eksik.
+            // Başlıklar bu istekte yok sayıldı (IP = REMOTE_ADDR). Ya site artık vekil arkasında değil ya da liste eksik.
             $add('warning', 'trust_proxy açık ama bu isteğin geldiği adres (REMOTE_ADDR) güvenilir vekil listesinde değil: ziyaretçi IP başlıkları '
                 . 'yok sayılıyor ve tüm ziyaretçiler vekilin adresiyle görünebilir. Site Cloudflare arkasında değilse config.php içinde trust_proxy = false '
                 . 'yapın; başka bir vekil kullanıyorsanız adresini trusted_proxies listesine ekleyin.');

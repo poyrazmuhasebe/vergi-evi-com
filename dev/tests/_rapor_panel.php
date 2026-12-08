@@ -2,12 +2,12 @@
 declare(strict_types=1);
 
 /**
- * Anonim PDF rapor — panel ve düzen (D3; docs/planlar/pdf-rapor/D3.md): App\Core\Rapor\RaporPdf (fikstür diziyle saf düzen: başlık,
+ * Anonim PDF rapor — panel ve düzen (D3): App\Core\Rapor\RaporPdf (fikstür diziyle saf düzen: başlık,
  * dönem, anonim ibaresi + kısa yuvarlama notu, KPI, seri, bölümler, yöntem; boş dönem tek sayfa; genel raporda 'gizlilik' maddeleri bir
  * kez; "yönetici (iç)" yok) ve
  * App\Controllers\Admin\RaporController (her istek ayrı PHP sürecinde index.php ile — _arama_kayitlari_panel.php kalıbı): üç uç × her
  * dönem türü 200 + %PDF- + başlıklar/dosya adı, yetki (rol × uç), hatalı dönem → panele dönüş + Türkçe uyarı, hız sınırı (429),
- * işlem kaydı, boş dönem, Faz D dönem kuralları (bitişi bugün olan özel aralık, 7 günden kısa aralık, ayın 1–7'sinde "bu ay" → ret),
+ * işlem kaydı, boş dönem, dönem kuralları (bitişi bugün olan özel aralık, 7 günden kısa aralık, ayın 1–7'sinde "bu ay" → ret),
  * kuyruk aktarımı ve veri tamlığı (aktarım kilidi başkasındayken dünün kuyruğu / özetlenmemiş gün → "özetleniyor" uyarısı, PDF yok;
  * kilit boşalınca aktarılıp özetlenir), PDF metninde yönetim yolu / IP / kişisel veri / sunucu yolu yok ve sayımlar 5'in katı ya da '<5',
  * panel formu (izne göre genel rapor düğmesi, JS'siz tarih alanları, en büyük tarih dün, "bu ay" devre dışı/açıklamalı, CSP). CLI'da headers_list() boş olduğundan alt süreç
@@ -261,7 +261,7 @@ try {
         return $bul;
     };
     /**
-     * Kabul (Faz D): PDF metninde her SAYIM 5'in katı ya da "<5". Sayım dışı sayılar ayıklanır: "Yöntem ve gizlilik" bölümü (son bölüm;
+     * Kabul: PDF metninde her SAYIM 5'in katı ya da "<5". Sayım dışı sayılar ayıklanır: "Yöntem ve gizlilik" bölümü (son bölüm;
      * sabit yöntem metni "1–4", "2.213 → 2.215", "30 dakika"… içerir), kapak satırları (Dönem/Oluşturma/İçerik/kısa yuvarlama ibaresi),
      * alt bilgi, tarihler (uzun ve kısa), saat, yüzde, ondalık, süre ("1 dk 10 sn", "30 dk"), "N gün", sayfa ve bölüm numaraları, bölüm
      * notlarındaki eşikler ("en az 3 kez", "en çok 10").
@@ -283,7 +283,7 @@ try {
     // ---------- Her dönem türü × üç uç: 200, %PDF-, başlıklar, dosya adı, işlem kaydı ----------
     $rpUclar = ['ziyaretci' => ['/ziyaretciler/rapor-pdf', 'z', 'Ziyaretçi raporu'], 'arama' => ['/arama-kayitlari/rapor-pdf', 'a', 'Arama raporu'],
         'genel' => ['/ziyaretciler/genel-rapor-pdf', 'g', 'Genel rapor']];
-    // Faz D: özel aralık en az 7 gün ve bitiş en geç dün; "bu ay" ayın 1–7'sinde reddedilir (bu dosya her gün koşar: beklenti bugünün tarihine göre)
+    // Özel aralık en az 7 gün ve bitiş en geç dün; "bu ay" ayın 1–7'sinde reddedilir (bu dosya her gün koşar: beklenti bugünün tarihine göre)
     $rpOzel = ['donem' => 'ozel', 'bas' => (new DateTimeImmutable('now', $rpTz))->modify('-10 days')->format('Y-m-d'), 'bit' => $dun];
     $rpBuayHata = (static function (): string {
         try {
@@ -293,8 +293,9 @@ try {
             return $e->getMessage();
         }
     })();
-    $rpDonemler = ['son7' => ['donem' => 'son7'], 'son30' => ['donem' => 'son30'], 'son90' => ['donem' => 'son90'], 'gecenay' => ['donem' => 'gecenay'], 'ozel' => $rpOzel]
-        + ($rpBuayHata === '' ? ['buay' => ['donem' => 'buay']] : []);
+    // 'ozel' en sonda: aşağıdaki işlem kaydı denetimi son satırın özel aralık olmasına dayanır (ayın 8'inden sonra 'buay' da listeye girer)
+    $rpDonemler = ['son7' => ['donem' => 'son7'], 'son30' => ['donem' => 'son30'], 'son90' => ['donem' => 'son90'], 'gecenay' => ['donem' => 'gecenay']]
+        + ($rpBuayHata === '' ? ['buay' => ['donem' => 'buay']] : []) + ['ozel' => $rpOzel];
     $rpAuditOnce = count($rpAudit());
     $rpMetinler = [];
     foreach ($rpUclar as $tur => [$yol, $kim, $ad]) {
@@ -368,7 +369,7 @@ try {
         ['/ziyaretciler/genel-rapor-pdf?donem=ozel&kaynak=arama-kayitlari', 'arama-kayitlari', 'Başlangıç tarihi geçersiz', 'h'],
         ['/ziyaretciler/genel-rapor-pdf?donem=ozel&kaynak=' . rawurlencode('https://kotu.example'), 'ziyaretciler', 'Başlangıç tarihi geçersiz', 'h2']];
     if ($rpBuayHata !== '') {
-        // Ayın 1–7'si: "bu ay" henüz yeterli tam gün içermez (Donem; ana oturum kararı) — panelde seçenek devre dışı, sunucu yine reddeder
+        // Ayın 1–7'si: "bu ay" henüz yeterli tam gün içermez (Donem) — panelde seçenek devre dışı, sunucu yine reddeder
         $rpHataListe[] = ['/arama-kayitlari/rapor-pdf?donem=buay', 'arama-kayitlari', 'Bu ay henüz ' . Donem::EN_KISA_OZEL . ' tam gün dolmadı', 'h2'];
     }
     foreach ($rpHataListe as [$u, $geri, $mesaj, $kim]) {
@@ -402,7 +403,7 @@ try {
     $eq('rapor hız sınırı: 10 indirme, 11. → 429 Türkçe sayfa (PDF yok); başka yönecinin sınırı ayrı', [array_count_values($kodlar), $k, str_starts_with($o, '%PDF-'),
         str_contains($o, 'Çok fazla rapor isteği'), str_contains($o, 'bir dakika'), $rpSorun($o), $k2], [[200 => 10], 429, false, true, true, false, 200]);
 
-    // ---------- Veri tamlığı (QA m5): aktarım kilidi başkasındayken dünün kuyruğu / özetlenmemiş gün → PDF yok, "özetleniyor" ----------
+    // ---------- Veri tamlığı: aktarım kilidi başkasındayken dünün kuyruğu / özetlenmemiş gün → PDF yok, "özetleniyor" ----------
     // Dünün son dakikasının kuyruk dosyası elle yazılır (Kayit::yaz değil: tuz süreç belleğinde tutulur, sonraki test dosyaları etkilenmesin)
     // ve dünün günlük özeti silinir. Kilidi bu süreç tutar (flock; alt süreçteki rapor isteği alamaz → KILIT_BEKLE kadar bekler).
     $rpKuyruk = Kayit::dizin() . '/kuyruk-' . (new DateTimeImmutable($dun . ' 23:59:00', $rpTz))->format('YmdHi') . '.jsonl';
@@ -412,7 +413,7 @@ try {
         'ua' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'k' => '', 's' => '', 'l' => 1, 'dl' => 'tr', 'r' => '']) . "\n");
     $db->query('DELETE FROM ' . Depo::GUNLUK . ' WHERE gun = ?', [$dun]);
     $rpAuditOnce = count($rpAudit());
-    /** Bakım turu n4: bu dosyanın ürettiği "bekleme" günlük satırları (test günlüğü: Logger::dir() test önbelleğinde; alt süreç de aynısına yazar) */
+    /** Bu dosyanın ürettiği "bekleme" günlük satırları (test günlüğü: Logger::dir() test önbelleğinde; alt süreç de aynısına yazar) */
     $rpGunlukSatir = static fn (): array => array_values(array_filter(preg_split('/\R/u', (string) @file_get_contents(App\Core\Logger::dir() . '/app-' . date('Y-m') . '.log')) ?: [],
         static fn (string $l): bool => str_contains($l, 'PDF rapor üretilmedi, ziyaretçi verisi bekleniyor')));
     $rpGunlukOnce = count($rpGunlukSatir());
@@ -468,7 +469,7 @@ try {
         return $out;
     })(), [false, false, true]);
 
-    // ---------- Bakım turu (QA n4): bekleme nedeni, ileti, günlük (seyreltme, kişisel veri yok), panel bağlantıları, sağlık uyarısı ----------
+    // ---------- bekleme nedeni, ileti, günlük (seyreltme, kişisel veri yok), panel bağlantıları, sağlık uyarısı ----------
     $rpYasakGunluk = ['198.51.100', '203.0.113', 'Mozilla', 'Chrome', 'RpTestUA', 'kdv hesaplama', 'fedcba', '0123456789abcdef', $rpYon . '/', ROOT_PATH, '/araclar/'];
     $rpGunlukTemiz = static fn (array $satirlar): array => array_values(array_filter($rpYasakGunluk, static fn (string $y): bool => str_contains(implode("\n", $satirlar), $y)));
     $rpYeniSatir = array_slice($rpGunlukSatir(), $rpGunlukOnce);
@@ -482,7 +483,7 @@ try {
     $rpOnceki = (new DateTimeImmutable($dun, $rpTz))->modify('-1 day')->format('d.m.Y');
     $rpYolYok = static fn (string $m): bool => !str_contains($m, $rpYon . '/') && !str_contains($m, 'yonetim') && !str_contains($m, ROOT_PATH);
 
-    // Uçtan uca "takili": dünün 10:00 dosyası taşınamıyor (chattr +i; QA n4 senaryosu). Aktarım bu istekte yapılır, dosya kalır, yaşı ≥ ESIK_DK.
+    // Uçtan uca "takili": dünün 10:00 dosyası taşınamıyor (chattr +i). Aktarım bu istekte yapılır, dosya kalır, yaşı ≥ ESIK_DK.
     $rpTakiliGirdi = null;
     $rpChattr = function_exists('posix_geteuid') && posix_geteuid() === 0 && $rpArac('chattr');
     if ($rpChattr) {

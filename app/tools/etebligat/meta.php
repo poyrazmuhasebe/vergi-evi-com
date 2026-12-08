@@ -7,8 +7,8 @@ return [
     'is_active' => 1,
     'name' => 'e-Tebligat Tebliğ Tarihi ve Süre Hesaplama',
     'category' => 'vergi-hesaplamalari',
-    'short_desc' => 'e-Tebligatın tebliğ sayıldığı günü (iletimi izleyen 5. gün) ve dava, uzlaşma, ceza indirimi ve ödeme emri sürelerinin son gününü tatilleri dikkate alarak bulun.',
-    'intro' => 'e-Tebligat kutunuza düşen ihbarname, ödeme emri ya da idari işlemin iletim tarihini girin; tebliğ sayılan tarihi ve dava açma, uzlaşma, cezada indirim, ödeme emrine itiraz sürelerinin son gününü görün. Hafta sonu, resmî tatil, mali tatil ve adli ara verme dikkate alınır. Sonuç bilgilendirme amaçlıdır.',
+    'short_desc' => 'e-Tebligat hangi gün tebliğ edilmiş sayılır (iletimi izleyen 5. gün), dava, uzlaşma, ceza indirimi ve ödeme emri süreleri ne zaman biter?',
+    'intro' => 'e-Tebligat, iletildiği tarihi izleyen beşinci günün sonunda tebliğ edilmiş sayılır; daha önce açmanız bu tarihi öne çekmez. Dava, uzlaşma, cezada indirim ve ödeme emrine itiraz süreleri bu tarihe göre işler, hafta sonu, resmî tatil, mali tatil ve adli ara verme hesaba katılır. Sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>e-Tebligat ne zaman tebliğ edilmiş sayılır?</h2>
 <p>Vergi Usul Kanununun 107/A maddesine göre elektronik ortamda tebligat, muhataba <strong>iletildiği tarihi izleyen beşinci günün sonunda</strong> yapılmış sayılır. Madde 7587 sayılı Kanunun 9. maddesiyle değişti ve 01.07.2026'dan itibaren "elektronik adrese ulaştığı" yerine "sistem ile muhatabına iletildiği" ifadesini kullanıyor; hesap kuralı aynı kaldı. Tebligatı beşinci günden önce açmanız tebliğ tarihini öne çekmez.</p>
@@ -71,7 +71,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Tebligattaki açıklama ve süreler esastır; hak kaybına uğramamak için süreyi son güne bırakmayın. Vergi dışı UETS ve UYAP tebligatları ayrı düzenlemelere tabidir. Son kontrol: 02.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Tebliğden sonra işleyen süre ve cezalar</h2>
 <ul>
 <li><a href="/araclar/is-gunu-hesaplama">İş günü hesaplama</a></li>
 <li><a href="/araclar/gun-hesaplama">Tarih ve gün farkı hesaplama</a></li>

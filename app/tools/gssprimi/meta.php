@@ -5,12 +5,12 @@ return [
     'slug' => 'gss-primi-hesaplama',
     'name' => 'GSS Primi Hesaplama (Genel Sağlık Sigortası)',
     'menu_label' => 'GSS Primi',
-    'short_desc' => 'Yalnız genel sağlık sigortalısı olanların (5510 md. 60/1-g) aylık ve dönemlik GSS primini asgari ücret ve güncel %6 oranla hesaplayın; gelir testi ön değerlendirmesi.',
+    'short_desc' => 'Başka bir sigortası olmayıp GSS primini kendisi ödeyenler (5510 md. 60/1-g) için asgari ücret ve %6 oranla aylık ve dönemlik prim; gelir testi ön değerlendirmesi.',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'users',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Başlangıç ayını ve kaç aylık primi hesaplamak istediğinizi seçin. Araç her ayın brüt asgari ücreti ve o aydaki prim oranıyla aylık GSS primini ve dönem toplamını hesaplar; isterseniz hane geliriyle gelir testi ön değerlendirmesi yapar.',
+    'intro' => 'GSS primini kendisi ödeyenler; çalışmayan, emekli olmayan, başka bir kapsamda sigortalı olmayan ve kimsenin bakmakla yükümlü olduğu kişi sayılmayan vatandaşlardır. Prim her ayın brüt asgari ücreti ve o aydaki oranla hesaplanır.',
     'content' => <<<'HTML'
 <h2>GSS primi kimleri kapsar?</h2>
 <p>Genel sağlık sigortası (GSS) primini kendisi ödeyenler, 5510 sayılı Kanun'un 60. maddesinin birinci fıkrasının (g) bendindeki kişilerdir: çalışmayan, emekli olmayan, başka bir kapsamda sigortalı olmayan, eşinin ya da anne-babasının <strong>bakmakla yükümlü olduğu kişi</strong> sayılmayan ve başka bir ülkede sağlık sigortası hakkı bulunmayan Türk vatandaşları. Çalışan eşin üzerinden sağlık hizmeti alabilen ya da 4/a, 4/b veya 4/c kapsamında sigortalı olan kişi bu primi ayrıca ödemez.</p>

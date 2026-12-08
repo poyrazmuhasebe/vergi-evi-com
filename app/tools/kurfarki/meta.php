@@ -5,12 +5,12 @@ return [
     'slug' => 'kur-farki-hesaplama',
     'name' => 'Kur Farkı Hesaplama (Kur Farkı Faturası ve KDV)',
     'menu_label' => 'Kur Farkı',
-    'short_desc' => 'Döviz cinsinden alacak ve borçlarda lehte/aleyhte kur farkını, tahsilatta kur farkı faturasının matrahını ve KDV\'sini, dönem sonu değerleme farkını ve 646/656 kayıtlarını hesaplayın.',
+    'short_desc' => 'Dövizli alacak tahsil edildiğinde ya da borç ödendiğinde lehte/aleyhte kur farkı, kur farkı faturasının matrahı ve KDV\'si; dönem sonu değerleme farkı ve 646/656 kayıtları.',
     'category' => 'donem-sonu-ve-degerleme',
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Döviz tutarını, işlem kurunu ve tahsil/ödeme ya da değerleme kurunu girin; kur farkını, gerekiyorsa kur farkı faturasının matrahını ve KDV\'sini, önerilen muhasebe kaydıyla birlikte görün.',
+    'intro' => 'Faturanın kaydedildiği gündeki kur ile tahsil ya da ödeme günündeki kur farklıysa TL karşılıklar arasında kur farkı doğar: kur artınca döviz alacağı olanın lehine, döviz borcu olanın aleyhine. Gerekiyorsa kur farkı faturası KDV\'siyle birlikte kesilir.',
     'content' => <<<'HTML'
 <h2>Kur farkı ne zaman doğar?</h2>
 <p>Bedeli döviz cinsinden veya dövize endeksli belirlenen bir satış ya da alışta, faturanın kaydedildiği gündeki kur ile alacağın tahsil edildiği veya borcun ödendiği gündeki kur farklıysa TL karşılıklar arasında fark oluşur. Kur artmışsa döviz alacağı olan işletme lehine (kambiyo kârı), döviz borcu olan işletme aleyhine (kambiyo zararı) fark doğar; kur düşmüşse durum tersine döner.</p>

@@ -62,7 +62,7 @@ $near('sm sorgu koop', [$r['hata'], $r['sonuc']['aylik'] ?? null], [null, 5323.2
 $eq('sm sorgu üye harf', Sm::sorgu(['il' => 'İstanbul', 'satir' => 'koop_ihale', 'isci' => '0', 'uye' => 'yüz'])['hata'], 'Üye sayısını 0 ile 1.000.000 arasında tam sayı olarak girin.');
 $eq('sm apartman notu', [Sm::sorgu(['il' => 'Bursa', 'satir' => 'isletme_apartman', 'isci' => '0'])['sonuc']['apartman'], Sm::sorgu([])['in']['stopaj']], [true, true]);
 
-// ── "Beyanname ve işlem ücretleri" kipi (Tablo II, III, Ek-2) — docs/arastirma/yeni-araclar/p1-smmm-tarife-2026.md C.1 test vakaları (12) ──
+// ── "Beyanname ve işlem ücretleri" kipi (Tablo II, III, Ek-2) — ──
 $smIp = Sm::islemParams();
 foreach (Sm::ISLEM_SKALER as $smK => $smD) {
     $smIp[$smK] = $smD; // kod varsayılanı (yerel parametre değişse de sabit)
@@ -113,7 +113,7 @@ $r = $smI('Van', 'III-1-D', ['iind' => ['ilce', 'engelli', 'ilkiki']]);
 $near('sm işlem indirim zinciri (4.4 Tablo III\'e uygulanmaz)', [$r['indirim_tutari_ilce'], $r['indirim_tutari_ilkiki'], $r['indirim_tutari_engelli'], $r['aylik']], [1037.5, 0, 778.12, 2334.38]);
 $near('sm işlem 4.3 yüzdeli kaleme uygulanmaz', $smI('Sivas', 'III-4-A', ['matrah' => 400000.0, 'iind' => ['ilce']])['aylik'], 12000);
 $near('sm işlem 4.4 ve 4.6 Tablo II', $smI('Bursa', 'II-2', ['iind' => ['ilkiki', 'yolcu']])['aylik'], 3864 * 0.5 * 0.75);
-// Denetim Y2-B M1: Not 4.6 yalnız bilanço usulünde defter tutanlar (İstanbul, II-2, işletme defteri: 3.864; II-1-A yalnız Not 4.1 → 1.932)
+// Not 4.6 yalnız bilanço usulünde defter tutanlar (İstanbul, II-2, işletme defteri: 3.864; II-1-A yalnız Not 4.1 → 1.932)
 $r = $smI('İstanbul', 'II-2', ['satir' => 'isletme_ticari', 'iind' => ['yolcu']]);
 $near('sm işlem M1 yolcu işletme defteri II-2', [$r['aylik'], $r['indirim_tutari_yolcu']], [3864, 0]);
 $near('sm işlem M1 yolcu işletme defteri II-1-A', $smI('İstanbul', 'II-1-A', ['satir' => 'isletme_ticari', 'iind' => ['yolcu']])['aylik'], 1932);

@@ -5,12 +5,12 @@ return [
     'slug' => 'icra-masrafi-hesaplama',
     'name' => 'İcra Masrafı Hesaplama 2026 (Harç, Tahsil, Cezaevi Harcı)',
     'menu_label' => 'İcra Masrafı',
-    'short_desc' => 'İcra takibinde başvurma ve peşin harç, vekalet suret harcı, tebligat, tahsil harcı, cezaevi harcı ve icra vekalet ücretini 2026 tarifesiyle hesaplayın.',
+    'short_desc' => 'İcra takibi açarken ve tahsilde ödenecek başvurma ve peşin harç, vekalet suret harcı, tebligat, tahsil ve cezaevi harcı ile icra vekalet ücreti; 2026 tarifesi.',
     'category' => 'harc-ve-yargi-giderleri',
     'icon' => 'scale',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Takip türünü, takip tutarını ve borçlu sayısını girin; takip açılışında yatırılacak harç ve masraflar ile tahsil aşamasında doğacak tahsil harcı, cezaevi harcı ve icra vekalet ücreti kalem kalem hesaplanır.',
+    'intro' => 'İcra masrafı iki aşamada doğar: takip açılırken alacaklının yatırdığı harç ve masraflar, tahsil aşamasında ise tahsil harcı, cezaevi harcı ve icra vekalet ücreti. Her kalem takip türüne, tutarına ve borçlu sayısına göre değişir.',
     'content' => <<<'HTML'
 <h2>İcra masrafları nelerden oluşur?</h2>
 <p>İcra ve iflas harçları 492 sayılı Harçlar Kanunu'na bağlı (1) sayılı tarifenin (B) bölümündedir. Takip açılırken alacaklı şu kalemleri öder:</p>

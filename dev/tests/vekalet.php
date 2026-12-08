@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Vekalet ücreti (app/tools/vekalet): mevzuat dosyasındaki çözülmüş örnekler E1–E16 (docs/arastirma/yeni-araclar/vekalet-ucreti-hesaplama.md §4), tarife seçimi, hatalar. */
+/** Vekalet ücreti (app/tools/vekalet): mevzuat dosyasındaki çözülmüş örnekler E1–E16, tarife seçimi, hatalar. */
 
 use App\Tools\Vekalet\Calculator as Vk;
 
@@ -51,11 +51,11 @@ $eq('vekalet sorgu tarih biçimi', Vk::sorgu(['tur' => 'dava', 'tarih' => '2026-
 $eq('vekalet boş açılış', Vk::sorgu([], $vkT, $vkK, '2026-12-02')['dolu'], false);
 $eq('vekalet bozuk tarife → varsayılan', count(Vk::tarifeler('[{"yururluk":"x"}]')), 2);
 $eq('vekalet icraUcreti (ortak giriş)', Vk::icraUcreti(300000.0, null, false, '2026-12-02')['ucret'] ?? null, 48000.0);
-// Denetim A (M1): kira, tahliye, nafaka — md. 9/1 maktu taban, yıllık tutar tavanı yok
+// Kira, tahliye, nafaka — md. 9/1 maktu taban, yıllık tutar tavanı yok
 $near('vekalet M1 2026 tahliye 2.000', $vkU($vk26, ['tur' => 'kira', 'mahkeme' => 'sulh_hukuk', 'kira_tur' => 'tahliye', 'aylik' => 2000.0])['ucret'], 30000);
 $near('vekalet M1 2027 kira tespiti 11.000/10.000', $vkU($vk27, ['tur' => 'kira', 'mahkeme' => 'sulh_hukuk', 'kira_tur' => 'tespit', 'aylik' => 11000.0, 'eski_kira' => 10000.0])['ucret'], 40000);
 $near('vekalet M1 2027 nafaka 3.000 aile', $vkU($vk27, ['tur' => 'kira', 'mahkeme' => 'asliye', 'kira_tur' => 'nafaka', 'aylik' => 3000.0])['ucret'], 62000);
 $eq('vekalet M1 uygulanan maktu taban', $vkU($vk27, ['tur' => 'kira', 'mahkeme' => 'asliye', 'kira_tur' => 'nafaka', 'aylik' => 3000.0])['uygulanan'], 2.0);
 $near('vekalet M1 erken yarısı', $vkU($vk27, ['tur' => 'kira', 'mahkeme' => 'sulh_hukuk', 'kira_tur' => 'tahliye', 'aylik' => 2000.0, 'erken' => true])['ucret'], 20000);
-// Denetim A (m1): eksik seçim JS ile aynı hata
+// Eksik seçim JS ile aynı hata
 $eq('vekalet sorgu tür eksik', Vk::sorgu(['kabul' => '1.000'], $vkT, $vkK, '2026-12-02')['hata'], 'Hesap türünü seçin.');

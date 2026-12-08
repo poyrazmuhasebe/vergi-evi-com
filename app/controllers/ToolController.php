@@ -14,7 +14,7 @@ use App\Core\Tools;
 
 final class ToolController extends Controller
 {
-    /** Hesap POST'u (/araclar/{slug}, /gom/{slug}) hız sınırı: IP başına dakikada 60 (CSRF istisnası olduğu için; dalga 3a denetimi). */
+    /** Hesap POST'u (/araclar/{slug}, /gom/{slug}) hız sınırı: IP başına dakikada 60 (CSRF istisnası olduğu için). */
     public const POST_SINIRI = 60;
     /** postToQuery'nin bir dizi alanından aktardığı en çok öğe (fazlası sessizce kesilmez; girdi uyarısı verilir). */
     public const DIZI_SINIRI = 300;
@@ -75,6 +75,32 @@ final class ToolController extends Controller
      * /gom/{slug} — gömülebilir araç (başka sitelerde iframe). Aynı render akışı; pages/tool iskeleti Embed::active()
      * iken layouts/embed düzenine geçer (site başlığı/menü/içerik/SSS yok). Hariç araçlar ya da kapalı ayar → 404.
      */
+    /**
+     * /gom — gömülebilir araçların tanıtım sayfası (dizinlenir): kategoriye göre liste, her aracın kodu ve önizleme bağlantısı,
+     * kullanım koşulları. Liste Embed::allows ile süzülür (hariç modüller hiç görünmez). Gömme kapalıysa 404.
+     */
+    public function embedHub(Request $req): void
+    {
+        if (!Embed::enabled()) {
+            App::notFound();
+        }
+        $seo = Seo::for('gom', [
+            'title' => 'Sitenize Hesaplama Aracı Ekleyin: Ücretsiz Gömme Kodları',
+            'description' => 'KDV, maaş, kıdem tazminatı ve diğer hesaplama araçlarını kendi sitenize iframe koduyla ekleyin. Ücretsiz ve reklamsız; oranlar kendiliğinden güncellenir.',
+            'canonical' => '/gom',
+        ]);
+        $seo->breadcrumbs([['Ana Sayfa', '/'], ['Araçlar', '/araclar'], ['Sitenize ekleyin', '/gom']]);
+        $groups = [];
+        foreach (Tools::grouped() as $k => $g) {
+            $tools = array_values(array_filter($g['tools'], static fn (array $t): bool => Embed::allows($t)));
+            if ($tools) {
+                $groups[$k] = ['category' => $g['category'], 'tools' => $tools];
+            }
+        }
+        $this->itemList($seo, array_merge(...array_map(static fn ($g) => $g['tools'], array_values($groups)) ?: [[]]));
+        $this->view('pages/gom', ['seo' => $seo, 'groups' => $groups]);
+    }
+
     public function embed(Request $req, string $slug): void
     {
         $tool = Tools::bySlug(strtolower($slug));
@@ -211,7 +237,7 @@ final class ToolController extends Controller
             'description' => $tool['short_desc'],
             'canonical' => '/araclar/' . $tool['slug'],
         ]);
-        // Kullanıcı kararı: parametreleri tam doğrulanmamış (beta) araçlar açık ama arama motorlarına dizinletilmez.
+        // Parametreleri tam doğrulanmamış (beta) araçlar açık ama arama motorlarına dizinletilmez.
         // Gömme sayfası (/gom) da dizinlenmez (X-Robots-Tag başlığı embed()'de; <link rel="canonical"> layouts/embed'de kapanır).
         if (($tool['status'] ?? '') === 'beta' || Embed::active()) {
             $seo->robots = 'noindex,follow';
@@ -240,8 +266,9 @@ final class ToolController extends Controller
             'hasPart' => $faq ? ['@id' => $page . '#faq'] : null,
             'publisher' => Seo::orgRef(),
             'dateModified' => $mod ? date('c', strtotime($mod)) : null,
-            // İnceleyen: yalnız ad (unvan yok — işleten mali müşavir değildir; vs_unvan bilinçli olarak kullanılmaz).
-            'reviewedBy' => $kontrol !== '' ? ['@type' => 'Person', 'name' => trim(setting('vs_ad_soyad')) ?: $kontrol] : null,
+            // İnceleyen: yalnız ad (unvan yok — işleten mali müşavir değildir; vs_unvan bilinçli olarak kullanılmaz). Hazırlayan kişi
+            // (vs_ad_soyad) Hakkımızda'daki kimliğiyle (@id) bağlanır; ad ayarı boşsa aracın kendi inceleyen adı kimliksiz kalır.
+            'reviewedBy' => $kontrol !== '' ? (Seo::personRef() ?? ['@type' => 'Person', 'name' => $kontrol]) : null,
             'lastReviewed' => $kontrol !== '' && $mod ? date('Y-m-d', strtotime($mod)) : null,
         ], static fn ($v) => $v !== null));
         $seo->addSchema(array_filter([
@@ -272,7 +299,7 @@ final class ToolController extends Controller
         }
 
         $manifest = Tools::manifest((string) $tool['module']);
-        $data = ['seo' => $seo, 'tool' => $tool, 'faq' => $faq, 'related' => Tools::related($tool)];
+        $data = ['seo' => $seo, 'tool' => $tool, 'faq' => $faq, 'related' => Tools::related($tool), 'ilgiliSayfalar' => Tools::ilgiliSayfalar($tool)];
 
         if ($manifest && isset($manifest['render']) && is_callable($manifest['render'])) {
             ($manifest['render'])($req, $tool, $data);
@@ -299,7 +326,7 @@ final class ToolController extends Controller
                 header('Retry-After: 60');
                 \App\Core\View::display('pages/429', ['seo' => Seo::for('429', ['title' => 'Çok fazla arama isteği']),
                     'baslik' => 'Çok fazla arama isteği',
-                    'aciklama' => 'Kısa sürede çok sayıda arama yapıldı. Lütfen bir dakika bekleyip yeniden deneyin.'], 429);
+                    'aciklama' => 'Kısa sürede çok sayıda arama yapıldı; sınır bir dakika içinde kalkar.'], 429);
                 return;
             }
         }
@@ -319,7 +346,7 @@ final class ToolController extends Controller
 
     /**
      * GET /arama/oneri?q=… — anlık arama önerileri (JSON). Oturum başlatmaz (App::run), 60 sn önbelleklenebilir (panel değişikliği tarayıcıda en çok 1 dk bayat).
-     * Sözleşme (docs/planlar/site-arama.md): {"q","tur","en_iyi","gruplar","oneri","yonlendir"} — Search::ara(q, 'oneri').
+     * Sözleşme: {"q","tur","en_iyi","gruplar","oneri","yonlendir"} — Search::ara(q, 'oneri').
      * Geçiş (bir sürüm daha): eski {"items":[{name,url,category,desc,icon}] (≤8),"categories":[{name,url}],"pages":[{name,url}] (≤3),
      * "suggestion"} aynı yanıtta, aynı sıralamadan türetilir. IP başına dakikada ONERI_SINIRI istek (aşımda 429).
      */

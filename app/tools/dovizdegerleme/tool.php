@@ -20,7 +20,7 @@ return [
         $r->get('/kur', static fn (Request $q) => TcmbKur::jsonYanit($q));
     },
     'render' => static function (Request $req, array $tool, array $data): void {
-        // min(dönem yılının 31 Aralık'ı, bugün): Ocak–Mart'ta önceki yıl sonu, sonra bugün (gelecek tarih önerilmez; dış denetim F2a)
+        // min(dönem yılının 31 Aralık'ı, bugün): Ocak–Mart'ta önceki yıl sonu, sonra bugün (gelecek tarih önerilmez)
         $varsayilan = Calculator::varsayilanTarih();
         $q = [];
         foreach (['degerleme', 'kayit_turu', 'tur', 'doviz', 'tutar', 'kayit', 'kur'] as $k) {

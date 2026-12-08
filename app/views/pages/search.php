@@ -135,7 +135,7 @@ $satir = static function (array $o) use ($hl): string {
     <ul class="chips"><?php foreach ($populer as $t): ?><li><a class="chip" href="<?= e(path('/araclar/' . $t['slug'])) ?>"><?= e($t['menu_label'] ?: $t['name']) ?></a></li><?php endforeach; ?></ul>
     <?php endif; ?>
     <?php if ($kategoriler): ?>
-    <h2 class="search-empty-h">Kategorilere göz atın</h2>
+    <h2 class="search-empty-h">Kategoriler</h2>
     <ul class="chips"><?php foreach ($kategoriler as $c): ?><li><a class="chip" href="<?= e(path('/kategori/' . $c['category']['slug'])) ?>"><?= e($c['category']['name']) ?> <span class="chip-n">(<?= (int) $c['count'] ?>)</span></a></li><?php endforeach; ?></ul>
     <?php endif; ?>
     <p><a href="<?= e(path('/araclar')) ?>">Tüm araçlar</a> · <a href="<?= e(path('/oranlar')) ?>">Oranlar ve tablolar</a></p>

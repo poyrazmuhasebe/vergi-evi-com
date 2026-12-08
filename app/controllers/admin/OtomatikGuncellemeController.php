@@ -22,9 +22,9 @@ use App\Core\Settings;
 use App\Core\Tools;
 
 /**
- * Yönetim → Otomatik güncelleme (iş "OG"). İzin: parametre (tam yönetici + Hesaplama sorumlusu) — sayfa, sorgu, kaynak başına
+ * Yönetim → Otomatik güncelleme. İzin: parametre (tam yönetici + Hesaplama sorumlusu) — sayfa, sorgu, kaynak başına
  * aktif/mod, öneri onay/ret, geri al. Genel aç/kapat ve EVDS API anahtarı site geneli ayarlardır: ek olarak 'ayar' izni gerekir.
- * Sayfa verisi: altyapi/GORUNUM-VERILERI.md (panel ajanının ortak-istekler.md'deki adlar da eş anlamlı olarak verilir).
+ * Görünüm bazı değerleri iki adla alır: ayrıntılı dizi ve kısa eş adlar.
  * Panel sorgusu İSTEMCİ GÜDÜMLÜ: tarayıcı her istekte TEK kaynak POST eder (…/sorgula); sunucuda uzun süren arka plan işi yok.
  * Tüm POST'lar CSRF ara katmanından geçer (App.php yönetim grubu); JSON uçları X-CSRF-Token başlığını kullanır.
  */
@@ -87,7 +87,7 @@ final class OtomatikGuncellemeController extends AdminController
             'yollar' => self::yollar(),
             'csrf' => Csrf::token(),
             'f' => $f,
-            // Panel ajanının önerdiği eş adlar (panel/ortak-istekler.md)
+            // Aynı değerlerin görünümün kullandığı kısa adları
             'aktif' => $ayar['aktif'],
             'sonCalisma' => $ayar['son_calisma'],
             'sonCalismaSonuc' => $ayar['son_calisma_sonuc'],
@@ -278,7 +278,7 @@ final class OtomatikGuncellemeController extends AdminController
     }
 
     /**
-     * GET …/notlar — Güncelleme notları (İP-7): okunmamış uyarı/alarm özeti, onay bekleyen öneriler (gölge kanıtıyla), karantina kuyruğu
+     * GET …/notlar — Güncelleme notları: okunmamış uyarı/alarm özeti, onay bekleyen öneriler (gölge kanıtıyla), karantina kuyruğu
      * (son 30 gün) ve süzülebilir not listesi (önem, kaynak, tür, yalnız okunmamış). İzin: parametre.
      */
     public function notlar(Request $req): void
@@ -408,7 +408,7 @@ final class OtomatikGuncellemeController extends AdminController
         return $satirlar;
     }
 
-    /** @return array<int, array<string, mixed>> GORUNUM-VERILERI.md "Kaynak satırı" */
+    /** @return array<int, array<string, mixed>> */
     private function kaynakSatirlari(): array
     {
         $bekleyen = [];

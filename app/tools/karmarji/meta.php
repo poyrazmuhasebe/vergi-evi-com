@@ -5,7 +5,7 @@ return [
     'slug' => 'kar-marji-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Maliyet ve satış fiyatından kâr marjını ve kâr oranını (markup) bulun ya da hedeflediğiniz marja göre satış fiyatını hesaplayın. Tutarları KDV dahil veya hariç girebilirsiniz.',
+    'intro' => 'Kâr marjı kârı satış fiyatına, kâr oranı (markup) maliyete göre ölçer; bu yüzden aynı ürün için markup her zaman marjdan büyüktür. Tutarlar KDV dahil ya da hariç girilebilir.',
     'content' => <<<'HTML'
 <h2>Kâr marjı nasıl hesaplanır?</h2>
 <p>Kâr marjı, satış fiyatının yüzde kaçının kâr olarak işletmede kaldığını gösterir. Kâr oranı (markup ya da maliyet üzerine kâr) ise maliyetin üzerine yüzde kaç eklendiğini ifade eder. İkisi aynı kârı farklı tabana göre ölçer: marj <strong>satışa</strong>, markup <strong>maliyete</strong> göre hesaplanır. Bu nedenle aynı ürün için markup her zaman marjdan büyüktür ve fiyatlama yaparken hangi oranın kastedildiği açıkça belirtilmelidir.</p>

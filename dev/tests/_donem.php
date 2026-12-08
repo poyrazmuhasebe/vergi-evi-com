@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Faz 2.1 dönem altyapısı (App\Core\Tax): yayındaki dönemli değerler, taslağın kullanılmaması, dönem seçimi, istemci paketi.
+ * App\Core\Tax: yayındaki dönemli değerler, taslağın kullanılmaması, dönem seçimi, istemci paketi.
  * Yerel veritabanında geçici satırlar açar ve sonunda siler (işlem sonunda geri alınır).
  * dev/test-araclar.php tarafından yüklenir; $eq, $near kullanılabilir.
  */

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Otomatik güncelleme paneli (iş "OG", Panel departmanı): görünümler fikstür veriyle (GORUNUM-VERILERI.md sözleşmesi) uyarı/hata
+ * Otomatik güncelleme paneli: görünümler fikstür veriyle uyarı/hata
  * vermeden üretilmeli; CSP (satır içi betik, on*= ve style= yok), JS kapalıyken çalışan formlar, süzgeç, cron yardımı, modal iskeleti,
  * öneri/geçmiş formları ve JS dosyasının istemci güdümlü döngü kuralları denetlenir. dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
@@ -82,7 +82,7 @@ $eq('og panel: cron yardımı (crontab satırı, cron.d, cPanel komutu, elle, g�
     str_contains($h, '/srv/site/storage/logs/guncelleme.log'), str_contains($h, 'Cron İşleri'), str_contains($h, 'Neden saatte bir?'),
     str_contains($h, 'og-cron-uyari'), substr_count($h, 'data-og-kopyala='),
 ], [true, true, true, true, true, true, true, true, 4]);
-// Denetim MAJOR-2: crontab satırı linux_komut (gerçek PHP yolu), cPanel komutu ayrı; elle deneme sudo -u; kilit sorunu uyarısı
+// Crontab satırı linux_komut (gerçek PHP yolu), cPanel komutu ayrı; elle deneme sudo -u; kilit sorunu uyarısı
 [$hc, $sc] = $ogRender('admin/otomatik-guncelleme/index', array_merge($ogVeri, ['cron' => [
     'linux' => "0 * * * * www-data /usr/bin/php8.3 '/srv/site/app/cli/guncelle.php' >/dev/null 2>&1", 'linux_komut' => "0 * * * * /usr/bin/php8.3 '/srv/site/app/cli/guncelle.php' >/dev/null 2>&1",
     'linux_kullanici' => 'www-data', 'cpanel' => "/usr/bin/php8.3 '/srv/site/app/cli/guncelle.php' >/dev/null 2>&1", 'betik' => '/srv/site/app/cli/guncelle.php', 'php' => '/usr/bin/php8.3',
@@ -93,16 +93,16 @@ $eq('og panel: crontab satırı gerçek PHP yolu (linux_komut), cPanel ayrı, su
     str_contains($hc, 'sudo -u www-data /usr/bin/php8.3'), str_contains($hc, '/usr/local/bin/php'), str_contains($hc, 'Kilit/günlük dosyası yazılamıyor — sahibini/iznini düzeltin'),
     str_contains($hc, 'storage/cache/guncelleme-cron.lock'), str_contains($hc, 'command -v php'), $ogCspTemiz($hc)],
     [[], true, true, true, false, true, true, true, [false, false, false]]);
-// Denetim MINOR-8: 'ayar' izni yoksa genel anahtar ve EVDS formu yok, durum okunur
+// 'ayar' izni yoksa genel anahtar ve EVDS formu yok, durum okunur
 [$hy, $sy] = $ogRender('admin/otomatik-guncelleme/index', array_merge($ogVeri, ['genelYetki' => false, 'evds' => ['kayitli' => true, 'bozuk' => false]]));
 $eq('og panel: genel ayar yetkisi yokken formlar gizli, kaynak formu var', [$sy, str_contains($hy, 'name="aktif"'), str_contains($hy, 'name="evds_api_anahtari"'),
     str_contains($hy, 'yalnız Site ayarları yetkisi olan yönetici'), str_contains($hy, 'data-og-kaynak-form'), str_contains($hy, '>Kayıtlı<')], [[], false, false, true, true, true]);
-// Denetim MAJOR-1 (c): öneri ve uygulanmış geçmiş satırında yazım yeri / yıl devri notu
+// Öneri ve uygulanmış geçmiş satırında yazım yeri / yıl devri notu
 $ogNotlu = array_merge($ogDegisim, ['tur' => 'deger', 'anahtar' => null, 'param' => 'gecikme_zammi_aylik', 'valid_from' => '2026-11-27', 'not' => 'Dönemli değer <yıl devri>']);
 [$hn, $sn] = $ogRender('admin/otomatik-guncelleme/index', array_merge($ogVeri, ['bekleyenler' => [$ogGecmis(7, 'cron', 'guncelleme_var', false, 'bekliyor', [$ogNotlu])],
     'sonGecmis' => [$ogGecmis(9, 'panel', 'guncelleme_var', true, 'yok', [array_merge($ogNotlu, ['uygulandi' => true])])]]));
 $eq('og panel: değişiklik notu (kaçışlı) öneride ve geçmişte', [$sn, substr_count($hn, 'Dönemli değer &lt;yıl devri&gt;')], [[], 2]);
-// Denetim m4: takvim önerisi kartı — kayıt kimliği "(yeni satır)" etiketsiz; onayla yazılacak açıklama/dayanak (eskisiyle) görünür, kaçışlı
+// Takvim önerisi kartı — kayıt kimliği "(yeni satır)" etiketsiz; onayla yazılacak açıklama/dayanak (eskisiyle) görünür, kaçışlı
 $ogTakvim = ['param' => 'takvim', 'param_adi' => 'KDV beyannamesi', 'tur' => 'takvim', 'anahtar' => '42', 'eski' => '2026-12-26', 'yeni' => '2026-12-29',
     'valid_from' => null, 'aciklama' => 'GİB süre uzatımı', 'guvenli' => false, 'neden' => 'Takvim son günü değişiyor', 'uygulandi' => false, 'not' => '',
     'takvim_metin' => ['eski_aciklama' => 'Kasım dönemi', 'yeni_aciklama' => 'Kasım dönemi <uzatıldı>', 'eski_kaynak' => '', 'yeni_kaynak' => 'VUK Sirküleri 999']];
@@ -207,7 +207,7 @@ $eq('og panel: JS sözleşmesi', [
 $ogCss = (string) file_get_contents(ROOT_PATH . '/assets/css/admin.css');
 $eq('og panel: CSS bölümü tek ve işaretli', [substr_count($ogCss, '/* === Otomatik güncelleme (OG, panel) === */'), substr_count($ogCss, '/* === SON: Otomatik güncelleme (OG, panel) === */')], [1, 1]);
 
-// ---------- İP-7: Güncelleme notları ekranı, öneri gölge kanıtı, ALARM rozeti (fikstür)
+// ---------- Güncelleme notları ekranı, öneri gölge kanıtı, ALARM rozeti (fikstür)
 $ogGolgeOz = ['durum' => 'gecti', 'neden' => '', 'alarm' => false, 'paket' => ['tuik_tufe'], 'sayfa' => 130, 'vaka' => 1673, 'degisen_vaka' => 4, 'yazim' => 1, 'sure_ms' => 3400,
     'etkilenen' => ['kira-artis <x>'], 'sorunlar' => [], 'onceden' => [], 'metin' => []];
 $ogKarantina = $ogGecmis(12, 'cron', 'karantina', false, 'yok') + ['karantina' => ['kategori' => 'F', 'nedenler' => ['kira-artis: sayfa <b>patladı</b>'], 'alarm' => true],
@@ -293,7 +293,7 @@ $ogIstek = static function (string $m, string $u, array $p = [], bool $ajax = fa
     $kod = preg_match('/@@KOD:(\d+)\s*$/', $out, $m2) ? (int) $m2[1] : 0;
     return [$kod, preg_replace('/\n@@KOD:\d+\s*$/', '', $out)];
 };
-// Denetim m7: yalnız PHP hata/uyarı izi ve ham SQL/yakalanmamış istisna — sayfadaki geçmiş mesajı ("RuntimeException: araç bozuldu",
+// Yalnız PHP hata/uyarı izi ve ham SQL/yakalanmamış istisna — sayfadaki geçmiş mesajı ("RuntimeException: araç bozuldu",
 // _guncelleme_golge'nin yazdığı) yanlış pozitif vermesin (sıra bağımlılığı).
 $ogSorun = static fn (string $o): bool => (bool) preg_match('/(?:<b>)?(?:Fatal error|Parse error|Warning|Notice|Deprecated)(?:<\/b>)?:\s.{0,300}\bon line\b|SQLSTATE\[|Uncaught\s+\w*(?:Exception|Error)\b/is', $o);
 try {
@@ -353,7 +353,7 @@ try {
     $eq('og panel (gerçek, b): incelendi → kapanır, ikinci kez 409', [$k, (string) $ogDb->value('SELECT onay_durumu FROM guncelleme_gecmis WHERE id = ?', [$ogBid]),
         $ogIstek('POST', $ogPanel . '/otomatik-guncelleme/bildirim/' . $ogBid . '/incelendi', [], true)[0]], [200, 'incelendi', 409]);
     $ogDb->delete('guncelleme_gecmis', 'id = ?', [$ogBid]);
-    // İP-7: Güncelleme notları ekranı, menü rozeti, okundu uçları, panel ana sayfası özet kutusu, yetki
+    // Güncelleme notları ekranı, menü rozeti, okundu uçları, panel ana sayfası özet kutusu, yetki
     if (App\Core\Guncelleme\NotDeposu::tabloHazir()) {
         $ogNid = [];
         foreach ([['alarm', 'ardisik_hata'], ['uyari', 'karantina'], ['bilgi', 'uygulandi']] as $i => [$on, $tu]) {

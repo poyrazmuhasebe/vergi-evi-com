@@ -9,10 +9,9 @@ use App\Core\Config;
 use App\Core\Search;
 
 /**
- * Dışarıya (üçüncü kişiye) verilen anonim raporun gizlilik kuralları (docs/planlar/pdf-rapor/D2.md "Gizlilik kuralları" ve
- * "Faz D düzeltmeleri"). Saf işlevler (veritabanı yok). Rapor sınıfları ham sayıyı yalnız bu sınıftan geçirerek diziye koyar.
+ * Dışarıya (üçüncü kişiye) verilen anonim raporun gizlilik kuralları. Saf işlevler (veritabanı yok). Rapor sınıfları ham sayıyı yalnız bu sınıftan geçirerek diziye koyar.
  *
- *  - Yuvarlama (kullanıcı kararı 5): her sayım en yakın 5'in katına yuvarlanır (yuvarla); 0 → 0, 1–4 → '<5'. Toplamlar ayrı
+ *  - Yuvarlama: her sayım en yakın 5'in katına yuvarlanır (yuvarla); 0 → 0, 1–4 → '<5'. Toplamlar ayrı
  *    yuvarlanır. Eşik kararları (KUCUK, ARAMA_ESIK, "Diğer"e toplama) ham sayıyla verilir, sonra yuvarlanır.
  *  - Oran/yüzde: yalnız yuvarlanmış pay ve paydadan (bir ondalık); payda yuvarlanmışken 5'ten küçükse ya da pay '<5' ise null.
  *  - Tablo satırı: eşik sayısı (kişiye en yakın sayım: günlük tekil toplamı ya da ziyaret) KUCUK'tan küçükse satır "Diğer"e toplanır;
@@ -26,7 +25,7 @@ final class Gizlilik
 {
     public const KUCUK = 5;
     public const KUCUK_METIN = '<5';
-    /** Yuvarlama adımı: sayımlar en yakın YUVARLAMA katına (kullanıcı kararı 5). */
+    /** Yuvarlama adımı: sayımlar en yakın YUVARLAMA katına. */
     public const YUVARLAMA = 5;
     /** Ortalama süre hassasiyeti (saniye). */
     public const SURE_ADIM = 10;
@@ -55,7 +54,7 @@ final class Gizlilik
      * Yönlendirende düşen alanlar (alt alanlarıyla): IP gömülü joker DNS (nip.io, sslip.io, xip.io, *.ipv6-literal.net), yerel test adları,
      * modem/router yönetim adları (fritz.box, myfritz.net, routerlogin.net, tplinkwifi.net, speedport.ip, asusrouter.com, …), kişisel
      * dinamik DNS (duckdns, no-ip, dyndns, ddns.net, synology.me, myqnapcloud …) ve tünel adresleri (ngrok, trycloudflare, loca.lt …):
-     * hepsi tek bir evi/kişiyi ya da geliştirme makinesini işaret eder (QA n7).
+     * hepsi tek bir evi/kişiyi ya da geliştirme makinesini işaret eder.
      */
     private const IC_ALAN = 'nip\.io|sslip\.io|xip\.io|localtest\.me|lvh\.me|traefik\.me|ipv6-literal\.net|fritz\.box|myfritz\.net|routerlogin\.(?:net|com)|'
         . 'tplinkwifi\.net|tplinklogin\.net|tplinkrepeater\.net|tplinkmodem\.net|mywifiext\.(?:net|com)|asusrouter\.com|router\.asus\.com|'
@@ -83,7 +82,7 @@ final class Gizlilik
     // ---------------- Sayılar ----------------
 
     /**
-     * Dışarı verilen sayım (kullanıcı kararı 5): 0 (ve negatif) → 0; 1–4 → '<5'; ≥ 5 → en yakın 5'in katı (2.213 → 2.215, 7 → 5, 8 → 10,
+     * Dışarı verilen sayım: 0 (ve negatif) → 0; 1–4 → '<5'; ≥ 5 → en yakın 5'in katı (2.213 → 2.215, 7 → 5, 8 → 10,
      * 12 → 10, 13 → 15). Tamsayıda "tam yarı" olmaz (5'in katlarının ortası x,5).
      */
     public static function yuvarla(int $n): int|string
@@ -160,7 +159,7 @@ final class Gizlilik
                 . self::KUCUK . '\'ten az ziyaretçiye ya da ziyarete dayanan satırlar "' . self::DIGER . '" satırında toplanır.',
             'Eşikler ve yuvarlama, farklı raporların karşılaştırılmasıyla tek bir kişinin ortaya çıkarılmasını zorlaştırmak içindir; istatistiksel '
                 . 'bir gizlilik güvencesi değildir.',
-            // QA yeniden denetim n5 (kullanıcı kararı: kabul + not)
+            // Kabul + not
             'Aynı döneme ait çok sayıda örtüşen rapor birlikte değerlendirilirse küçük sayılar daraltılabilir; aynı alıcıya aynı dönemi kapsayan '
                 . 'çok sayıda rapor verilmemelidir.',
         ];
@@ -221,7 +220,7 @@ final class Gizlilik
         }
         // Rakamlar arasındaki her harf-dışı ayırıcı (boşluk . - / _ , + ( ) …) atılır: "123/456/789/01", "123_456_7890"
         $birlesik = (string) preg_replace('/(?<=[0-9])[^\p{L}0-9]+(?=[0-9])/u', '', $q);
-        // Harf + rakam karışık sözcükte 1–3 harfle bölünmüş rakamlar da birleşir ("tc 123x456x789x01", "1a2b3c4d5e6f7"; QA n7)
+        // Harf + rakam karışık sözcükte 1–3 harfle bölünmüş rakamlar da birleşir ("tc 123x456x789x01", "1a2b3c4d5e6f7")
         $harfli = (string) preg_replace('/(?<=[0-9])[^\s0-9]{1,3}(?=[0-9])/u', '', $q);
         if (preg_match('/[0-9]{7,}/', $birlesik) || preg_match('/[0-9]{7,}/', $harfli) || Search::kisiselTur($birlesik) !== null) {
             return 'rakam';
@@ -266,7 +265,7 @@ final class Gizlilik
 
     /**
      * IP deseni (geniş: KisiselBicim::ipVar($q, true)) — IPv4 her ayırıcıyla 4 öbek, "nokta"/"dot" yazımı, IPv6 iki noktalı ve iki noktasız
-     * ("2001-db8--1", "2001.db8.0.1", "2001 db8 85a3 8a2e 7334"; QA n7).
+     * ("2001-db8--1", "2001.db8.0.1", "2001 db8 85a3 8a2e 7334").
      */
     public static function ipVar(string $q): bool
     {
@@ -306,7 +305,7 @@ final class Gizlilik
                 continue;
             }
             if (!preg_match('/^\p{L}{2,}$/u', $w)) {
-                // Harf + rakam karışık sözcük ("ahmet1985", "ahmetyilmaz1985"; QA n7): rakamlar atılıp harf kısmı denetlenir
+                // Harf + rakam karışık sözcük ("ahmet1985", "ahmetyilmaz1985"): rakamlar atılıp harf kısmı denetlenir
                 $harf = (string) preg_replace('/[0-9]+/', '', $w);
                 $harfOzgun = (string) preg_replace('/[0-9]+/', '', $sozcukler[$i]);
                 if (preg_match('/[0-9]/', $w) && preg_match('/^\p{L}{2,}$/u', $harf) && !self::sozlukte($s['belirsiz'], $harfOzgun, $harf)
@@ -340,7 +339,7 @@ final class Gizlilik
     /**
      * Kesin ad + çekim eki ("ahmetin", "hasanın", "ayşeye"): kök en az 3 harf, ek ünlü uyumuna uygun (kökün son ünlüsü; "sinema" =
      * "sinem" + "a" uyumsuz → ad değil). Kök yazım uyumuyla aranır: "yaşını", "eşinin" (ş) "yasin"/"esin" değildir, ama ASCII "yasinin",
-     * "esinin" addır (QA bakım turu m5). 'ekliSozcuk': ASCII yazımı da kök + ek olan olağan sözcükler ("arife", "tarhana") ad sayılmaz.
+     * "esinin" addır. 'ekliSozcuk': ASCII yazımı da kök + ek olan olağan sözcükler ("arife", "tarhana") ad sayılmaz.
      * @param array<string, true> $kesin
      * @param array<string, true> $ekliSozcuk
      */
@@ -366,7 +365,7 @@ final class Gizlilik
     }
 
     /**
-     * Bitişik yazılmış ad + soyad ("ahmetyilmaz", "ayseyilmaz"; QA n7): sözcük, sözlükteki bir ad (en az 3 harf) ile sözlükteki bir SOYAD
+     * Bitişik yazılmış ad + soyad ("ahmetyilmaz", "ayseyilmaz"): sözcük, sözlükteki bir ad (en az 3 harf) ile sözlükteki bir SOYAD
      * (en az 3 harf) birleşimiyse true. Ad + ad ("bayram"+"lara", "ali"+"mına") bilerek sayılmaz (olağan sözcüklerle çakışıyor); iki
      * parça da 'belirsiz' ise ("can"+"kaya" değil; "sultan"+"gazi") ad sayılmaz. Tek sözcüklük yerleşik adlar ("çankaya", "yunusemre")
      * 'ifadeler'den çıkarıldığı için buraya gelmez.
@@ -389,7 +388,7 @@ final class Gizlilik
     /**
      * Katlanmış $katli kümede mi VE özgün yazım sözlükteki bir yazımla uyumlu mu: her harf ya aynı, ya sözlük harfinin ASCII karşılığı
      * ("ayse" = "ayşe", "sukru" = "şükrü"), ya da ı/i (büyük harfle "YASIN" → "yasın"). Türkçe harfi sözlükte olmayan yerde taşıyan sözcük
-     * o ad değildir: "yaşın" ≠ "yasin", "eşin" ≠ "esin", "çan" ≠ "can" (QA n1).
+     * o ad değildir: "yaşın" ≠ "yasin", "eşin" ≠ "esin", "çan" ≠ "can".
      * @param array<string, true> $kume
      */
     private static function sozlukte(array $kume, string $ozgun, string $katli): bool
@@ -487,7 +486,7 @@ final class Gizlilik
     }
 
     /**
-     * Yönlendiren alan adı (küçük harf, www. atılmış) ya da null. Düşenler (QA m1): IP adresi; içinde IP gömülü ad (nokta/tire ile 4 sayı
+     * Yönlendiren alan adı (küçük harf, www. atılmış) ya da null. Düşenler: IP adresi; içinde IP gömülü ad (nokta/tire ile 4 sayı
      * öbeği: 10.0.0.5.nip.io, 10-0-0-5.sslip.io, dsl88-230-1-2.ttnet.net.tr — ev bağlantısının ters DNS adı); 5+ rakamlı etiket (abone/
      * müşteri numarası); IC_TLD (yerel/iç adlar: localhost, .local, .lan, .internal, .home.arpa, .box, .router …) ve IC_ALAN (joker DNS,
      * *.ipv6-literal.net, fritz.box ve modem adları, kişisel dinamik DNS, tünel adresleri); iki noktasız IPv6 / onaltılık öbek gömülü ad
@@ -506,7 +505,7 @@ final class Gizlilik
             || KisiselBicim::ipVar(str_replace('.', ' ', (string) preg_replace('/\.[a-z0-9-]+\.[a-z]{2,24}$/', '', $d)), true)) {
             return null;
         }
-        // Alt alan adında kişi adı (QA bakım turu m5: "ahmet-yilmaz.blogspot.com", "ayse.kaya.wordpress.com", "ahmetyilmaz.github.io"):
+        // Alt alan adında kişi adı ("ahmet-yilmaz.blogspot.com", "ayse.kaya.wordpress.com", "ahmetyilmaz.github.io"):
         // kayıtlı alan (son iki etiket; .com.tr gibi ikinci düzeyde son üç) dışındaki etiketler ad süzgecinden geçer
         $kayitli = preg_match('/\.(?:com|net|org|gov|edu|k12|bel|gen|av|biz|info|tv|web|name|tsk|pol|dr|bbs|tel)\.tr$/', $d) ? 3 : 2;
         $etiket = explode('.', $d);
@@ -573,7 +572,7 @@ final class Gizlilik
      */
     /**
      * Sıralama anahtarı: yuvarlanmış değer (1–4 → 0). Satırlar ham sayıyla sıralanırsa aynı yuvarlanmış değerdeki satırların sırası
-     * ham farkı sızdırır (QA yeniden denetim n6); eşitlikte etiket (alfabetik) belirler.
+     * ham farkı sızdırır; eşitlikte etiket (alfabetik) belirler.
      */
     public static function siraAnahtari(int $n): int
     {

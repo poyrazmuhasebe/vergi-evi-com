@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Yeni araçlar Y1 (docs/YENI_ARACLAR_PLANI.md): "Harç ve Yargı Giderleri" kategorisi (dava harcı, vekalet ücreti, icra masrafı).
+ * Yeni araçlar Y1: "Harç ve Yargı Giderleri" kategorisi (dava harcı, vekalet ücreti, icra masrafı).
  * Yalnız yoksa eklenir (idempotent). Kategori sayfa metni database/content/kategori-icerikleri.php'de varsa ve kategori içeriği boşsa yazılır.
  * Araç kayıtlarını CodeSync (app/cli/esitle.php) meta.php'den ekler.
  */

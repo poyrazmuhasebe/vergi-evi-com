@@ -9,7 +9,7 @@ return [
     'menu_label' => 'Sermaye Artırımı',
     'category' => 'ticari-hesaplamalar',
     'short_desc' => 'Limited ve anonim şirkette sermaye artırımının Rekabet Kurumu payını, harç ve damga istisnasını, oda ve ilan ücretleriyle toplam masrafı hesaplayın.',
-    'intro' => 'Mevcut ve yeni sermayeyi girin; artan kısmın on binde dördü olan Rekabet Kurumu payını, istisna kalemlerini ve girdiğiniz oda, ilan ve noter ücretleriyle toplam masrafı görün. Asgari sermayeye yükseltme zorunluluğu için uyarı da verir.',
+    'intro' => 'Sermaye artırımının kanundan doğan tek oransal maliyeti Rekabet Kurumu payıdır: artan kısmın on binde dördü. Oda, ilan ve noter ücretleri girilen tutarlarla toplam masrafa eklenir; asgari sermayeye yükseltme zorunluluğu varsa uyarı çıkar.',
     'content' => <<<'HTML'
 <h2>Sermaye artırımı masrafı nasıl hesaplanır?</h2>
 <p>Limited ve anonim şirketlerde sermaye artırımının kanundan doğan tek oransal maliyeti <strong>Rekabet Kurumu payıdır</strong>: 4054 sayılı Kanun'un 39. maddesine göre sermaye artırımında artan kısmın on binde dördü Rekabet Kurumu hesabına yatırılır. Sermaye artırımına ilişkin ticaret sicil işlemleri Harçlar Kanunu md. 123'teki istisna nedeniyle harçtan, artırımla ilgili kâğıtlar Damga Vergisi Kanunu'na ekli (2) sayılı tablonun IV-16 fıkrası nedeniyle damga vergisinden müstesnadır.</p>

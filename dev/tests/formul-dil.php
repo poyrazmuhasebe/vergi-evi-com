@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Formül dili dalga 3a ekleri (docs/panel/formul-dil-ekleri.md) — dev/test-araclar.php yükler ($eq).
+ * Formül dili — dev/test-araclar.php yükler ($eq).
  *  1. Örnek tanımlar (dev/tests/formul-dil-ornekler.json: plan, işlevler, kayıt, ikili_ara, kök_bul, bugünkü_değer, liste, grupla, sırala,
  *     tarih işlevleri, boş değer, doğrulamada "sonra"): derlenir, testleri geçer, kaynak gidiş-dönüşü sabit; rastgele girdilerde JS = PHP.
  *  2. Tanım hataları (derleme mesajları) PHP = JS; güvenlik sınırları (satır, işlem bütçesi, özyineleme yok).

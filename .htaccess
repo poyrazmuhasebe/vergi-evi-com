@@ -18,7 +18,9 @@ AddDefaultCharset UTF-8
   # Uygulama klasörlerine ve gizli dosyalara doğrudan erişimi kapat
   RewriteRule ^(app|storage|database|docs|dev)(/|$) - [F,L]
   RewriteRule (^|/)\. - [F,L]
-  RewriteRule ^(CLAUDE\.md|README\.md|router\.php)$ - [F,L]
+  # Belge dosyaları (*.md) ve yerel geliştirme yönlendiricisi sunulmaz
+  RewriteRule \.md$ - [F,L,NC]
+  RewriteRule ^router\.php$ - [F,L]
 
   # Sondaki eğik çizgiyi kaldır (tekil URL)
   RewriteCond %{REQUEST_FILENAME} !-d

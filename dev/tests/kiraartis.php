@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Kira artış oranı (TBK md. 344) testleri — docs/ARASTIRMA_FAZ4.md bölüm 1 tablosuyla. */
+/** Kira artış oranı (TBK md. 344) testleri — bölüm 1 tablosuyla. */
 
 use App\Tools\Kiraartis\Calculator as Ka;
 

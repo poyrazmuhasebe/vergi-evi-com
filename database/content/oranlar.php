@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Oran ve tutar sayfaları (/oranlar/{slug}).
- * Kaynak: docs/ARASTIRMA_FAZ2.md bölüm A (2026 değerleri ve 2027 yayım durumu). Son kontrol: 22.11.2026.
+ * Bölüm A (2026 değerleri ve 2027 yayım durumu). Son kontrol: 22.11.2026.
  * {{tablo:ad}} yer tutucuları sayfa gösterilirken App\Core\RateWidgets ile parametre dönemlerinden üretilen
  * canlı tablolara dönüşür; 2027 değerleri yayına alınana kadar ilgili sütun "Bekleniyor" görünür.
  * Metinde geçen sayılar 2026 değerleridir; 2027 için tahmin yazılmaz. Değerler değiştiğinde metin de güncellenmelidir.
@@ -217,6 +217,9 @@ HTML, 30],
 <p>Tablo, kıdem tazminatı hesaplama aracının kullandığı güncel değerlerden üretilir. 2027 Ocak dönemi tavanı açıklanıp siteye eklenene kadar ilgili sütun "Bekleniyor" görünür.</p>
 {{tablo:kidem-tavani}}
 <p>2026 yılının ilk yarısında (1 Ocak – 30 Haziran) kıdem tazminatı tavanı 64.948,77 TL, ikinci yarısında (1 Temmuz – 31 Aralık) 73.729,87 TL'dir.</p>
+<h2>Çıkış tarihine göre tavan: 2024'ten bugüne</h2>
+<p>Eski bir fesih için hesap yapıyorsanız sözleşmenin sona erdiği günü içeren satırdaki tavanı kullanın.</p>
+{{tablo:kidem-tavan-donem}}
 <h2>Tavan neden vardır, nasıl belirlenir?</h2>
 <p>1475 sayılı İş Kanunu'nun yürürlükte kalan 14. maddesine göre işçiye her tam hizmet yılı için 30 günlük giydirilmiş brüt ücreti tutarında kıdem tazminatı ödenir. Ancak bir yıl için ödenecek tutar, en yüksek devlet memuruna 5434 sayılı Kanun hükümlerine göre bir hizmet yılı için ödenecek emeklilik ikramiyesini geçemez. Bu üst sınıra kıdem tazminatı tavanı denir.</p>
 <p>Emeklilik ikramiyesi memur maaş katsayıları üzerinden hesaplandığı için tavan da bu katsayılara bağlıdır. Katsayılar yılda iki kez, Ocak ve Temmuz'da yeniden belirlenir; bu nedenle tavan da yılda iki kez değişir. Yeni katsayılar Hazine ve Maliye Bakanlığı genelgesiyle duyurulur.</p>
@@ -259,10 +262,10 @@ HTML, 30],
 <p>Hesaplamalar bilgilendirme amaçlıdır; toplu iş sözleşmesi veya iş sözleşmesindeki özel hükümler sonucu değiştirebilir.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li>1475 sayılı İş Kanunu, md. 14</li>
-<li>5434 sayılı T.C. Emekli Sandığı Kanunu (emeklilik ikramiyesi)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1475&amp;MevzuatTur=1&amp;MevzuatTertip=5">1475 sayılı İş Kanunu</a>, md. 14</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&amp;MevzuatTur=1&amp;MevzuatTertip=3">5434 sayılı T.C. Emekli Sandığı Kanunu</a> (emeklilik ikramiyesi)</li>
 <li>Çalışma ve Sosyal Güvenlik Bakanlığı, 2026 yılı kıdem tazminatı tavanı duyuruları</li>
-<li>Kamu Görevlileri Hakem Kurulu kararı (Resmî Gazete 27.08.2025)</li>
+<li>Kamu Görevlileri Hakem Kurulu kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250827.htm">Resmî Gazete 27.08.2025</a>)</li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>
 HTML, 40],
@@ -280,14 +283,14 @@ HTML, 40],
 <tr><td>2026</td><td>%27,83</td><td>599 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 24.11.2026, sayı 33440); 2027 tutarlarında uygulanır</td></tr>
 </tbody>
 </table>
-<p>599 Sıra No.lu Tebliğ'e göre %27,83 oranı, 2026 yılına ait son geçici vergi döneminde de uygulanır. Oranın ilan edilmesi 2027 tutarlarının da ilan edildiği anlamına gelmez: yeni maktu tutarlar ayrı tebliğlerle (VUK hadleri ve cezalar, harçlar, damga vergisi, MTV gibi) genellikle Aralık sonunda yayımlanır. Bu sayfanın son kontrol tarihi itibarıyla bu tebliğler yayımlanmamıştır.</p>
+<p>599 Sıra No.lu Tebliğ'e göre %27,83 oranı, 2026 yılına ait son geçici vergi döneminde de uygulanır. Oranın ilan edilmesi 2027 tutarlarının da ilan edildiği anlamına gelmez: yeni maktu tutarlar ayrı tebliğlerle (VUK hadleri ve cezalar, harçlar, damga vergisi, MTV gibi) genellikle Aralık sonunda yayımlanır. Bu sayfanın son kontrol tarihi itibarıyla bu tebliğler yayımlanmamıştır. Hangi tutarın açıklandığını <a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a> gösterir.</p>
 <h2>Hangi tutarları etkiler?</h2>
 <p>Yeniden değerleme oranı tek başına bir vergi değildir; başka kanunlardaki tutarların artırılmasında ölçü olarak kullanılır. Başlıca etkilediği alanlar:</p>
 <ul>
 <li><strong>Vergi Usul Kanunu'ndaki maktu had ve tutarlar:</strong> fatura düzenleme sınırı, amortismana tabi olmayacak demirbaş tutarı, defter tutma hadleri gibi tutarlar.</li>
 <li><strong>Vergi cezaları:</strong> özel usulsüzlük (VUK md. 353) ve usulsüzlük cezalarındaki maktu tutarlar. 2026'da uygulanan ceza tutarları 588 Sıra No.lu VUK Genel Tebliği ile ilan edilmiştir.</li>
-<li><strong>Harçlar:</strong> 492 sayılı Harçlar Kanunu'na bağlı tarifelerdeki maktu harç tutarları.</li>
-<li><strong>Motorlu taşıtlar vergisi:</strong> MTV tarifesindeki tutarlar yeniden değerleme oranında artar; ancak Cumhurbaşkanı artışı farklı belirleyebilir. Örneğin 2026 yılında MTV tutarları, 2025 tutarlarının 1,1895 katı olarak uygulanmıştır; yani artış %25,49 değil %18,95 olmuştur.</li>
+<li><strong>Harçlar:</strong> 492 sayılı Harçlar Kanunu'na bağlı tarifelerdeki maktu harç tutarları. Pasaport, sürücü belgesi, IMEI ve dava harçlarının 2026 tutarları ve 2027 durumu: <a href="/oranlar/harc-tutarlari">harç tutarları</a>.</li>
+<li><strong>Motorlu taşıtlar vergisi:</strong> MTV tarifesindeki tutarlar yeniden değerleme oranında artar; ancak Cumhurbaşkanı artışı farklı belirleyebilir. Örneğin 2026 yılında MTV tutarları, 2025 tutarlarının 1,1895 katı olarak uygulanmıştır; yani artış %25,49 değil %18,95 olmuştur. Motor hacmine göre tarife: <a href="/oranlar/mtv-tutarlari">MTV tutarları</a>.</li>
 <li><strong>Damga vergisi maktu tutarları ve üst sınırı:</strong> 2026'da Cumhurbaşkanı Kararı (10783) ile 2025 tutarlarının 1,1895 katı olarak belirlenmiştir.</li>
 <li><strong>Gelir vergisi kanunundaki istisna ve hadler:</strong> çeşitli istisna tutarları ve beyan sınırları.</li>
 </ul>
@@ -482,7 +485,7 @@ HTML, 55],
 </ul>
 <p>Ekim 2026'ya kadarki endeks değerleri TCMB üretici fiyatları tablosundaki aylık ve yıllık değişimlerle karşılaştırılarak kontrol edilmiştir (son kontrol: 23.11.2026); sonraki aylar resmî kaynaktan eklenir. Tablodaki son veri ayı: {{yiufe:son-ay}}.</p>
 HTML, 57],
-    // ---- Başvuru tabloları (02.12.2026): {{tablo:…}} → App\Core\OranTablolari (RateWidgets). Kaynak: docs/arastirma/yeni-araclar/oran-*.md.
+    // ---- Başvuru tabloları (02.12.2026): {{tablo:…}} → App\Core\OranTablolari (RateWidgets).
     // Mevcut kurulumlara migration 0054 ekler (yalnız yoksa).
     'amortisman-oranlari-faydali-omur' => ['Amortisman Oranları ve Faydalı Ömür Listesi (VUK 333)', <<<'HTML'
 <p>Amortisman oranları, 333 Sıra No.lu VUK Genel Tebliği ekindeki listede her iktisadi kıymet için belirlenen faydalı ömre göre bulunur: normal oran 100 ÷ faydalı ömürdür (ör. 5 yıl → %20, 50 yıl → %2). Aşağıdaki tabloda listenin değişiklikler işlenmiş 744 satırı yer alır.</p>
@@ -882,7 +885,7 @@ HTML, 74],
 </ul>
 <p>2024/1–2026/2 katsayıları Bakanlığın yayımladığı genelge metinleriyle karşılaştırılmıştır; 07.07.2025 tarihli genelgenin değerleri genelge metninin aktarımından alınmış ve bir önceki ile bir sonraki genelgedeki artış oranlarıyla doğrulanmıştır. Bilgilendirme amaçlıdır; bordroda kurumunuzun uyguladığı genelge esastır. Son kontrol: 02.12.2026</p>
 HTML, 76],
-    // Eksik oran sayfaları (dalga AA, eleştiri 3; migration 0070): güncel değer yer tutucularla, tarihçe tabloları OranTablolari'dan
+    // Eksik oran sayfaları (eleştiri 3; migration 0070): güncel değer yer tutucularla, tarihçe tabloları OranTablolari'dan
     // ({{tablo:reeskont-tarihce}}, {{tablo:kredikarti-tarihce}}, {{tablo:yasal-faiz}}, {{tablo:ticari-faiz}}, {{tablo:zam-tarihce}}),
     // döviz kurları RateWidgets'tan ({{tablo:doviz-kurlari}}, TcmbKur önbelleği). Sabit sayılar yalnız "… örneği" işaretli tarihli örneklerde.
     'yasal-faiz-orani' => ['Yasal Faiz Oranı: Kanuni ve Ticari Temerrüt Faizi', <<<'HTML'
@@ -1132,4 +1135,106 @@ HTML, 67],
 </ul>
 <p>Oranlar TÜİK endeksleri ve memur katsayı genelgeleriyle karşılaştırılmıştır. Bilgilendirme amaçlıdır; kesin aylık SGK ve kurumun hesabıyla belli olur. Son kontrol: 02.12.2026</p>
 HTML, 77],
+
+    'zam-ve-oran-tablosu' => ['2027 Zam ve Oran Tablosu: Açıklananlar ve Bekleyenler', <<<'HTML'
+<p>Ocak 2027 bordrosu, emekli aylığı ya da MTV ödemesi için hangi tutarın kesinleştiğini bilmek gerekiyorsa tek tek kurum duyurusu aramak yerine aşağıdaki tabloya bakın. Her kalem ayrı bir kararla belli olur; açıklanan kalemde 2027 değeri, açıklanmayanda şu an geçerli 2026 değeri yazar.</p>
+<h2>2027'de açıklananlar ve bekleyenler</h2>
+{{tablo:zam-tablosu-2027}}
+<h2>Hangi tutar ne zaman belli olur?</h2>
+<ul>
+<li><strong>Asgari ücret, SGK taban ve tavanı:</strong> Asgari Ücret Tespit Komisyonu kararıyla belirlenir; 2026 tutarı 23 Aralık 2025'te açıklanmıştı. SGK tabanı brüt asgari ücrete, tavanı bunun 9 katına eşit olduğundan üçü aynı gün kesinleşir.</li>
+<li><strong>SSK ve Bağ-Kur emekli zammı:</strong> Temmuz–Aralık 2026 TÜFE değişimi kadardır. TÜİK Aralık verisini Ocak başında açıklar (beklenen tarih {{tufe:yayim-2026-12}}).</li>
+<li><strong>Memur ve memur emeklisi zammı:</strong> toplu sözleşmedeki Ocak 2027 artışı %5'tir; Temmuz–Aralık 2026 enflasyonu %7'yi aşarsa aşan kısım enflasyon farkı olarak eklenir. Katsayılar Hazine ve Maliye Bakanlığı genelgesiyle ilan edilir.</li>
+<li><strong>Kıdem tazminatı tavanı:</strong> memur katsayılarından hesaplandığı için Ocak tavanı katsayı genelgesiyle aynı gün belli olur.</li>
+<li><strong>Gelir vergisi dilimleri, MTV ve harçlar:</strong> yeniden değerleme oranı esas alınarak güncellenir; 2026 oranı %27,83'tür (599 Sıra No.lu VUK Genel Tebliği). Geçerli olan tebliğde ilan edilen tutardır. 2026'da MTV ve harçlarda Cumhurbaşkanı Kararıyla %18,95 artış uygulanmış, tutarlar 31.12.2025 tarihli Resmî Gazete'nin 5. mükerreriyle yayımlanmıştı.</li>
+</ul>
+<h2>Değişiklik günlüğü</h2>
+<p>Bir 2027 değeri resmî kaynakta yayımlanıp siteye işlendiğinde tarih ve saatiyle aşağıya eklenir; bağlı oran sayfaları ve hesaplama araçları aynı anda yeni değeri kullanmaya başlar. Sonradan yapılan düzeltme ayrı satır olarak görünür.</p>
+{{tablo:zam-gunlugu-2027}}
+<h2>Tablo nasıl dolduruluyor?</h2>
+<p>Bir değer ancak resmî metin yayımlandıktan sonra girilir: Resmî Gazete, TÜİK bülteni ya da Hazine ve Maliye Bakanlığı genelgesi. Haberlerde dolaşan beklenti ve senaryo rakamları kullanılmaz; açıklanmamış bir yıl için tahmini tutar yazılmaz. Süreç <a href="/editoryal-ilkeler#oranlar-nasil-guncellenir">Editoryal İlkeler</a> sayfasında anlatılıyor.</p>
+<h2>Kalemlerin ayrıntılı sayfaları</h2>
+<ul>
+<li><a href="/oranlar/asgari-ucret">Asgari ücret</a>, <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a>, <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a></li>
+<li><a href="/oranlar/memur-ve-emekli-zam-oranlari">Memur ve emekli zam oranları</a>, <a href="/oranlar/memur-maas-katsayilari">memur maaş katsayıları</a>, <a href="/oranlar/kidem-tazminati-tavani">kıdem tazminatı tavanı</a></li>
+<li><a href="/oranlar/mtv-tutarlari">MTV tutarları</a>, <a href="/oranlar/harc-tutarlari">harç tutarları</a>, <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a></li>
+<li>Bayram ve tatil günleri: <a href="/rehber/resmi-tatiller-2027">2027 resmî tatiller</a></li>
+</ul>
+<h2>Hesaplama araçları</h2>
+<ul>
+<li><a href="/araclar/maas-hesaplama">Maaş hesaplama</a> ve <a href="/araclar/asgari-ucret-hesaplama">asgari ücret hesaplama</a>: yeni asgari ücret ve dilimler işlenince 2027 dönemi seçilebilir.</li>
+<li><a href="/araclar/emekli-zammi-hesaplama">Emekli zammı hesaplama</a> ve <a href="/araclar/memur-maas-zammi-hesaplama">memur maaş zammı hesaplama</a>: kendi aylığınız üzerinde artışı gösterir.</li>
+<li><a href="/araclar/mtv-hesaplama">MTV hesaplama</a> ve <a href="/araclar/harc-hesaplama">harç hesaplama</a>: taşıt ve belge türüne göre tutar.</li>
+</ul>
+<h2>Kaynaklar</h2>
+<ul>
+<li>Resmî Gazete (asgari ücret kararı; gelir vergisi, motorlu taşıtlar vergisi ve harçlar genel tebliğleri)</li>
+<li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi bültenleri</li>
+<li>Hazine ve Maliye Bakanlığı, "Mali ve Sosyal Haklar" genelgeleri</li>
+<li>Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı, Resmî Gazete 27.08.2025, sayı 32999</li>
+<li>599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, Resmî Gazete 24.11.2026, sayı 33440</li>
+</ul>
+HTML, 5],
+
+    'mtv-tutarlari' => ['MTV Tarifesi 2027: Motor Hacmine Göre Tutar Tablosu', <<<'HTML'
+<p>Aracınızın Ocak 2027 MTV taksiti 2027 tarifesiyle ödenir; tarife Aralık sonunda Motorlu Taşıtlar Vergisi Genel Tebliği ile ilan edilir. Tebliğ yayımlanana kadar aşağıdaki tabloda 2026 tutarları ve 2027 sütununda "Bekleniyor" görünür. Kendi taşıtınızın vergisini ve taksitlerini <a href="/araclar/mtv-hesaplama">MTV hesaplama</a> aracı bulur.</p>
+<h2>Otomobil MTV tutarları</h2>
+{{tablo:mtv-2027}}
+<h2>MTV tutarı neye göre değişir?</h2>
+<ul>
+<li><strong>Taşıtın cinsi:</strong> otomobil, arazi taşıtı ve motosiklet (I) sayılı tarifeye; panelvan, minibüs, otobüs, kamyonet ve kamyon (II) sayılı tarifeye tabidir.</li>
+<li><strong>Motor silindir hacmi:</strong> sadece elektrik motorlu taşıtlarda bunun yerine motor gücü (kW) kullanılır.</li>
+<li><strong>Yaş:</strong> taşıt, model yılında 1 yaşındadır; 2025 model bir otomobil 2027'de 3 yaşındadır.</li>
+<li><strong>Taşıt değeri:</strong> 2018 ve sonrasında ilk kez tescil edilen otomobillerde satır, ilk tescil yılının değer sınırlarıyla seçilir ve sonraki yıllarda değişmez. 2017 ve öncesinde tescil edilenlere değer dilimi olmayan (I/A) sayılı tarife uygulanır.</li>
+<li><strong>Elektrikli taşıt:</strong> sadece elektrik motorlu taşıtta MTV, tarife tutarının %25'idir.</li>
+</ul>
+<h2>2027 tarifesi nasıl belirlenir?</h2>
+<p>MTV tarifesindeki tutarlar her yıl yeniden değerleme oranında artar; Cumhurbaşkanı artışı farklı belirleyebilir. 2026 tutarları, 10783 sayılı Cumhurbaşkanı Kararı ile belirlenen %18,95 artışa göre Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58) ile ilan edildi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). 2026 yeniden değerleme oranı %27,83'tür; 2027 tutarları tebliğ yayımlanınca kesinleşir ve bu sayfada tahmini tutar gösterilmez.</p>
+<h2>2027'de ödeme günleri</h2>
+<p>Yıllık vergi Ocak ve Temmuz'da iki eşit taksitle ödenir. 31 Ocak 2027 Pazar'a denk geldiği için ilk taksitin son günü 1 Şubat 2027 Pazartesi, 31 Temmuz 2027 Cumartesi olduğu için ikinci taksitin son günü 2 Ağustos 2027 Pazartesi'dir (VUK md. 18). Diğer son günler <a href="/beyanname-takvimi">beyanname ve ödeme takviminde</a>.</p>
+<h2>Hesaplama araçları</h2>
+<ul>
+<li><a href="/araclar/mtv-hesaplama">MTV hesaplama</a>: taşıt türü, yaş, motor hacmi ve değerle yıllık vergi ve taksitler; tüm tarife satırları.</li>
+<li><a href="/araclar/otv-hesaplama">ÖTV hesaplama</a>: taşıt değerini oluşturan ÖTV matrahı ve tutarı.</li>
+<li><a href="/araclar/binek-oto-gider-kisitlamasi-hesaplama">Binek oto gider kısıtlaması</a>: şirket aracında MTV'nin gider yazılabilecek kısmı.</li>
+</ul>
+<h2>İlgili sayfalar</h2>
+<ul>
+<li><a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a>: asgari ücret, emekli zammı, dilimler ve harçlarla birlikte durum.</li>
+<li><a href="/oranlar/harc-tutarlari">Harç tutarları</a> ve <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a></li>
+</ul>
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=197&amp;MevzuatTur=1&amp;MevzuatTertip=5">197 sayılı Motorlu Taşıtlar Vergisi Kanunu</a>, (I), (I/A) ve (II) sayılı tarifeler, md. 10</li>
+<li>Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58), Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</li>
+<li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği</a>, Resmî Gazete 24.11.2026 (2026 yeniden değerleme oranı)</li>
+</ul>
+HTML, 78],
+
+    'harc-tutarlari' => ['Harç Tutarları Tablosu 2027: 2026 ile Karşılaştırma', <<<'HTML'
+<p>Ocak 2027'de pasaport ya da ehliyet başvurusu yapacak, yurt dışından telefon getirecek ya da dava açacaksanız ödenecek harç, Aralık sonunda yayımlanan Harçlar Kanunu Genel Tebliği'ndeki 2027 tutarıdır. Tebliğ yayımlanana kadar tabloda 2026 tutarları geçerlidir. Defter ve kart bedeli dahil toplam ödemeyi <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracı bulur.</p>
+<h2>Sık ödenen harçlar</h2>
+{{tablo:harc-2027}}
+<h2>2027 harçları nasıl belirlenir?</h2>
+<p>492 sayılı Harçlar Kanunu'na bağlı tarifelerdeki maktu tutarlar her yıl yeniden değerleme oranında artar; Cumhurbaşkanı farklı bir oran belirleyebilir. 2026 tutarları, 2025 tutarlarının 10783 sayılı Cumhurbaşkanı Kararı ile %18,95 artırılmasıyla bulundu ve Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edildi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). 2026 yeniden değerleme oranı %27,83'tür; 2027 tutarları tebliğle kesinleşir, burada tahmini tutar yazılmaz.</p>
+<h2>Harç olmayan bedeller</h2>
+<p>Pasaport defteri, sürücü belgesi kartı ve kimlik kartı bedelleri Hazine'nin değerli kâğıt bedelleridir; harç değildir ve ayrı ödenir. Sürücü belgesinde ayrıca vakıf hizmet bedeli alınır. Bu kalemler <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracında harçtan ayrı gösterilir.</p>
+<h2>Hesaplama araçları</h2>
+<ul>
+<li><a href="/araclar/harc-hesaplama">Harç hesaplama</a>: pasaport, sürücü belgesi, kimlik kartı ve IMEI kaydı için toplam ödeme.</li>
+<li><a href="/araclar/dava-harci-hesaplama">Dava harcı hesaplama</a>: başvurma, peşin karar ve ilam harcı ile gider avansı.</li>
+<li><a href="/araclar/tapu-harci-hesaplama">Tapu harcı hesaplama</a>: alım satımda alıcı ve satıcının ödeyeceği harç.</li>
+</ul>
+<h2>İlgili sayfalar</h2>
+<ul>
+<li><a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a>: hangi 2027 tutarının açıklandığı.</li>
+<li><a href="/oranlar/ticaret-sicili-harclari">Ticaret sicili harçları</a>, <a href="/oranlar/mtv-tutarlari">MTV tutarları</a>, <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a></li>
+</ul>
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a>, (1), (6) ve (8) sayılı tarifeler</li>
+<li>Harçlar Kanunu Genel Tebliği (Seri No: 98), Resmî Gazete 31.12.2025, 5. mükerrer</li>
+<li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği</a>, Resmî Gazete 24.11.2026 (2026 yeniden değerleme oranı)</li>
+</ul>
+HTML, 79],
 ];

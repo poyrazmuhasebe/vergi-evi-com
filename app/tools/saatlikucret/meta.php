@@ -5,12 +5,12 @@ return [
     'slug' => 'saatlik-ucret-hesaplama',
     'name' => 'Saatlik ve Günlük Ücret Hesaplama',
     'menu_label' => 'Saatlik Ücret',
-    'short_desc' => 'Aylık brüt ya da net maaştan saatlik, günlük ve haftalık ücreti, saat ücretinden aylık ücreti hesaplayın; neden 225 saate bölündüğünün yasal dayanağı.',
+    'short_desc' => 'Aylık brüt ya da net maaşı 225 saate bölerek saatlik, günlük ve haftalık ücreti bulur; saat ücretinden aylığa da çevirir.',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'clock',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Aylık ücretinizi ya da saat ücretinizi ve haftalık çalışma sürenizi girin; araç günlük, haftalık ve saatlik karşılığı hesaplar, brüt girişte bordro kesintilerinden sonraki net saatlik ücreti de gösterir.',
+    'intro' => 'Aylık ücret hafta tatili dahil bütün ayı karşıladığı için saatlik ücret, aylığın ayda düşen normal çalışma saatlerine bölünmesiyle bulunur; brüt girişte kesintilerden sonraki net saatlik ücret de görünür.',
     'content' => <<<'HTML'
 <h2>Saatlik ücret nasıl hesaplanır?</h2>
 <p>Aylık ücret, hafta tatili dahil ayın 30 gününü karşılar (4857 sayılı İş Kanunu md. 46, 49). Haftalık en çok 45 saatlik normal çalışma (md. 63) haftanın 6 iş gününe bölündüğünde günlük çalışma 7,5 saat olur. Aylık ücret bu yüzden <strong>30 × 7,5 = 225</strong> saate bölünerek saatlik ücrete çevrilir.</p>

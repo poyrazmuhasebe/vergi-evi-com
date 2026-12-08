@@ -65,7 +65,7 @@ foreach ($argv as $a) {
 }
 $dbSite = trim((string) Settings::get('site_name', ''));
 $site = $adArg ?? (($dbSite !== '' && !preg_match('/muhasebe\s+ara/iu', $dbSite)) ? $dbSite : 'Site Adı');
-// Tasarım yönü B "Gece Mavisi ve Kum" (docs/tasarim/yonler-2026-12.md): sabit marka paleti.
+// Tasarım yönü B "Gece Mavisi ve Kum": sabit marka paleti.
 $pal = [
     'bg' => '#F5F0E6', 'sand' => '#EEE5D5', 'primary' => '#1F3B61', 'ink' => '#1C2333', 'muted' => '#545C6B',
     'accent' => '#B0442A', 'coral' => '#E2704F',
@@ -124,6 +124,10 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
     $markTop = $H - 112;              // işaretin üst noktası (aşağıda çizilir)
     $limit = $markTop - 22;           // metin bloğunun en alt pikseli için sınır (≥ 12 px boşluk + pay)
     $descent = static fn (string $font, float $sz, string $t): int => (int) max(0, imagettfbbox($sz, 0, $font, $t)[1]);
+    // GD yazı boyutunu punto olarak alır ve 96 dpi'de çizer: 1 pt = 96/72 px. Satır adımları piksel cinsinden hesaplanır;
+    // punto değeriyle hesaplanırsa adım glif yüksekliğinden kısa kalır ve Ü/Ö/İ noktaları üst satırın alt uzantılarına değer.
+    $px = static fn (float $pt): float => $pt * 96 / 72;
+    $altAdim = (int) round($px(26) * 1.2);   // açıklama satır adımı (26 pt ≈ 34,7 px)
     $altSatirlar = $alt !== '' ? $wrap($alt, $reg, 26, $W - $x - 120) : [];
     $plan = null;
     for ($size = 62.0; $size >= 32 && $plan === null; $size -= 4) {
@@ -131,7 +135,8 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
         if (count($lines) > 3) {
             continue;
         }
-        $yEnd = 228 + (count($lines) - 1) * $size * 1.24;   // son başlık satırının tabanı
+        $adim = $px($size) * 1.2;                            // başlık satır adımı
+        $yEnd = 228 + (count($lines) - 1) * $adim;          // son başlık satırının tabanı
         $titleBottom = (int) $yEnd + $descent($bold, $size, end($lines));
         foreach ([2, 1, 0] as $n) {
             $d = array_slice($altSatirlar, 0, $n);
@@ -143,28 +148,32 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
                 $d[$n - 1] = $son;
             }
             $bottom = $titleBottom;
-            $yy = $yEnd + $size * 1.24 + 14;
+            $yy = $yEnd + $px($size) * 0.3 + 24 + $px(26);  // başlığın alt uzantısı + boşluk + açıklamanın üst payı
             foreach ($d as $l) {
                 $bottom = (int) $yy + $descent($reg, 26, $l);
-                $yy += 40;
+                $yy += $altAdim;
             }
             if ($bottom <= $limit && ($n > 0 || $altSatirlar === [] || $size <= 36)) {
-                $plan = [$size, $lines, $d, $bottom];
+                $plan = [$size, $lines, $d, $bottom, $adim, $yEnd];
                 break;
             }
         }
     }
-    [$size, $lines, $descLines, $bottom] = $plan ?? [32.0, array_slice($wrap($baslik, $bold, 32, $W - $x - 96), 0, 3), [], 0];
+    if ($plan === null) {
+        $lines = array_slice($wrap($baslik, $bold, 32, $W - $x - 96), 0, 3);
+        $plan = [32.0, $lines, [], 0, $px(32) * 1.2, 228 + (count($lines) - 1) * $px(32) * 1.2];
+    }
+    [$size, $lines, $descLines, $bottom, $adim, $yEnd] = $plan;
     $GLOBALS['ogAltSinir'][basename($file)] = $markTop - $bottom; // doğrulama: metin ile işaret arası boşluk
     $y = 228;
     foreach ($lines as $l) {
         imagettftext($im, $size, 0, $x, (int) $y, $ink, $bold, $l);
-        $y += $size * 1.24;
+        $y += $adim;
     }
-    $y += 14;
+    $y = $yEnd + $px($size) * 0.3 + 24 + $px(26);
     foreach ($descLines as $l) {
         imagettftext($im, 26, 0, $x, (int) $y, $muted, $reg, $l);
-        $y += 40;
+        $y += $altAdim;
     }
     // Logo: ev + % işareti ve kelime markası ("Vergi" mürekkep, "Evi" mercan — logo.svg ile aynı)
     $mark($im, $x, $markTop, $markSize, $pal['primary'], $pal['coral'], $pal['bg']);
@@ -187,7 +196,8 @@ $all = in_array('--hepsi', $argv, true);
 $items = [
     // route anahtarı => [üst etiket, başlık, alt metin]
     'og-default' => ['Ücretsiz hesaplama araçları', $site, 'Vergi, bordro, SGK ve e-Arşiv için güncel oranlarla hesaplama araçları'],
-    'home' => ['Ücretsiz hesaplama araçları', 'Muhasebe ve vergi hesaplamaları, tek yerde', 'KDV, maaş, kıdem, gecikme zammı, e-Arşiv fatura ve daha fazlası'],
+    // Ana sayfa görseli H1 ile aynı başlığı taşır (panelden H1 değişirse görsel yeniden üretilmeli)
+    'home' => ['Ücretsiz hesaplama araçları', Settings::get('home_h1', 'KDV, kıdem tazminatı ve maaş hesaplama, formülü ve dayanağıyla'), 'Tevkifat, stopaj, gecikme zammı, harç ve e-Arşiv fatura'],
     'hub' => ['Tüm araçlar', 'Muhasebe ve vergi hesaplama araçları', 'Kategorilere göre tüm araçlar'],
     'section:oranlar' => ['Oranlar', 'Güncel oranlar ve tutarlar', 'Asgari ücret, gelir vergisi dilimleri, SGK tavanı, kıdem tavanı'],
     'section:rehber' => ['Rehberler', 'e-Fatura, e-Arşiv ve mevzuat rehberleri', ''],

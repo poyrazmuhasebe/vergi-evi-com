@@ -8,7 +8,7 @@ return [
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Dövizli kasa, banka, alacak, borç ve kredi bakiyelerini kayıtlı TL değerleri ve değerleme kurlarıyla girin; hesap hesap kur farkını, 646 Kambiyo Kârları ve 656 Kambiyo Zararları toplamlarını ve önerilen yevmiye kayıtlarını görün.',
+    'intro' => 'Bilanço esasına göre defter tutanlar dönem sonunda yabancı paralarını ve dövizli alacak ve borçlarını değerler; kayıtlı TL değeri ile değerleme kuru arasındaki kur farkı 646 Kambiyo Kârları ya da 656 Kambiyo Zararları hesabına gider.',
     'content' => <<<'HTML'
 <h2>Dönem sonu döviz değerlemesi nasıl yapılır?</h2>
 <p>Bilanço esasına göre defter tutan işletmeler, dönem sonunda (ve geçici vergi dönemlerinin sonunda) elindeki yabancı paraları ve döviz cinsinden alacak ve borçlarını Vergi Usul Kanunu md. 280'e göre değerler. Yabancı paralar borsa rayiciyle değerlenir; borsada rayiç oluşmamışsa Hazine ve Maliye Bakanlığınca belirlenen kur esas alınır. Yabancı paralarla olan borçlar da aynı esasla değerlenir (VUK md. 285). Değerleme gününde TL karşılığı ile defterdeki kayıtlı değer arasındaki fark kambiyo kârı ya da zararıdır.</p>

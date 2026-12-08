@@ -11,7 +11,7 @@ use App\Core\Request;
 use App\Core\Tax;
 
 /**
- * Yönetim → Parametre dönemleri (Faz 2.1). Site Ayarları → Yıllık Parametreler "temel" (bugün geçerli) değerleri tutar;
+ * Yönetim → Parametre dönemleri. Site Ayarları → Yıllık Parametreler "temel" (bugün geçerli) değerleri tutar;
  * bu ekran ileri tarihli değerleri (ör. 1 Ocak 2027) taslak olarak girip tek tıkla yayına almayı sağlar.
  * Boş bırakılan alan dönemli değer oluşturmaz: o parametre temel değerinden devam eder.
  */

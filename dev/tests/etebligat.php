@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * e-Tebligat süre hesabı (app/tools/etebligat): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/e-tebligat-sure-hesaplama.md §4),
+ * e-Tebligat süre hesabı (app/tools/etebligat): mevzuat dosyasındaki çözülmüş örnekler,
  * kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 
@@ -32,7 +32,7 @@ $eq('et örnek 3 Kurban + 19 Mayıs', [$s['sonuc']['teblig_tarihi'], $etSon($s)[
 $s = $etS(['iletim' => '2027-07-02']);
 $eq('et örnek 4 (denetim E4): tebliğ mali tatilde', [$s['sonuc']['teblig_tarihi'], $etSon($s)], ['2027-07-07', ['vergi_dava' => '2027-09-07', 'ceza_indirim' => '2027-08-19', 'uzlasma' => '2027-08-19']]);
 $eq('et örnek 4 açıklama', $s['satirlar'][1]['aciklama'], 'mali tatil nedeniyle 06.08.2027 Cuma yerine (5604 s. K. md. 1)');
-// Denetim M1–M3, E7, E8 (5604 md. 1/2-c, 1/3, 1/5, 1/6; İYUK 8/3)
+// 5604 md. 1/2-c, 1/3, 1/5, 1/6; İYUK 8/3
 $eq('et denetim M2 (tebliğ 13.06.2026)', $etSon($etS(['iletim' => '2026-06-08'])), ['vergi_dava' => '2026-09-07', 'ceza_indirim' => '2026-07-27', 'uzlasma' => '2026-07-27']);
 $eq('et denetim M1 (tebliğ 15.06.2027)', $etSon($etS(['iletim' => '2027-06-10'])), ['vergi_dava' => '2027-09-07', 'ceza_indirim' => '2027-07-27', 'uzlasma' => '2027-07-27']);
 $eq('et denetim M3 (tebliğ 22.06.2027, md. 1/6)', $etSon($etS(['iletim' => '2027-06-17'])), ['vergi_dava' => '2027-09-07', 'ceza_indirim' => '2027-07-26', 'uzlasma' => '2027-07-26']);

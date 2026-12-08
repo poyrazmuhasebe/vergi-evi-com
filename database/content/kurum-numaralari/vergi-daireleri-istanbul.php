@@ -4,6 +4,8 @@ declare(strict_types=1);
 // Ayrıştırma tarihi: 23.11.2026 · Son kontrol: 23.11.2026
 // Not: PDF tablolarında telefon ve servis sütunları satır satır kaymış olabildiğinden eşleme sıra sırasıyla yapıldı ve
 // başlıktaki Santral/Müdür/Faks numaralarıyla çapraz denetlendi. Büyükçekmece dahilileri ve Nakil Vasıtaları hizmet noktası adları belirsizdir.
+// İki alan bu PDF'ten alınmadı: PDF'te Başakşehir başlığında kod yok (kod GİB Defterdarlık ve Vergi Daireleri Listesi'nden), Tuzla için
+// yazılan No:48/A aynı binadaki diğer dairelerle çelişiyor (adres GİB İstanbul Defterdarlığı adres listesindeki No:47/A B Blok).
 return [
     [
         'kurum'        => 'Adalar Vergi Dairesi',
@@ -254,7 +256,7 @@ return [
         'tur'          => 'vergi_dairesi',
         'il'           => 'İstanbul',
         'ilce'         => 'Başakşehir',
-        'kod'          => '',
+        'kod'          => '034299',
         'adres'        => 'Ziya Gökalp Mah. Turgut Özal Cad. İ.O.S.B. Dolapdere Sanayi Sitesi Maliye Kompleksi İkitelli, Başakşehir/İstanbul',
         'eposta'       => 'basaksehirvd@gelirler.gov.tr',
         'web'          => '',
@@ -2183,7 +2185,7 @@ return [
         'il'           => 'İstanbul',
         'ilce'         => 'Kartal',
         'kod'          => '034245',
-        'adres'        => 'Hürriyet Mah.Yakacık D-100 Kuzey Yanyol Cd.No:48/A Kartal/İstanbul',
+        'adres'        => 'Hürriyet Mah.Yakacık D-100 Kuzey Yanyol Cd.No:47/A B Blok Kartal/İstanbul',
         'eposta'       => 'tuzlavd@gelirler.gov.tr',
         'web'          => '',
         'not'          => '',

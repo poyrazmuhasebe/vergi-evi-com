@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Koyu tema logosu (Faz 5): media tablosuna 'logo_koyu' kaydı (assets/img/brand/logo-dark.svg). Header, açık logo
+ * Koyu tema logosu: media tablosuna 'logo_koyu' kaydı (assets/img/brand/logo-dark.svg). Header, açık logo
  * yönetimden değiştirilip koyu logo değiştirilmemişse koyu logoyu göstermez (özel logo korunur). Kayıt varsa dokunulmaz.
  */
 return [

@@ -5,7 +5,7 @@ return [
     'slug' => 'damga-vergisi-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Sözleşme, taahhütname, teminat, kira sözleşmesi, ihale kararı ve ücret ödemelerinde nispi damga vergisini kağıt başına üst sınırla birlikte hesaplayın.',
+    'intro' => 'Belli bir para içeren kâğıtta damga vergisi, yazılı tutarın belge türüne göre belirlenen binde oranla çarpılmasıyla bulunur ve kâğıt başına bir üst sınırı vardır; sözleşme, taahhütname, teminat, kira sözleşmesi, ihale kararı ve ücret ödemeleri bu hesaba girer.',
     'content' => <<<'HTML'
 <h2>Damga vergisi nasıl hesaplanır?</h2>
 <p>Damga vergisi, 488 sayılı Damga Vergisi Kanunu'na ekli (1) sayılı tabloda sayılan kâğıtlar üzerinden alınır. Belli bir parayı içeren kâğıtlarda vergi <strong>nispi</strong>dir: kâğıtta yazılı tutar, belge türüne göre belirlenen binde oranla çarpılır. Belli bir para içermeyen kâğıtlar (beyannameler, bazı tutanaklar gibi) ise <strong>maktu</strong> tutarla vergilendirilir; bu araç nispi vergiyi hesaplar.</p>

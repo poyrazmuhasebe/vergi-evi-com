@@ -7,8 +7,8 @@ return [
     'is_active' => 1,
     'name' => 'Sorumlu Sıfatıyla KDV (KDV-2) ve Yurt Dışı Hizmet Stopajı Hesaplama',
     'category' => 'vergi-hesaplamalari',
-    'short_desc' => 'Yurt dışından alınan hizmette KDV-2 tutarını ve dar mükellef stopajını hesaplayın; net ödeme sözleşmesinde bedeli brüte çevirin, anlaşma oranını kendiniz girin.',
-    'intro' => 'Yurt dışından yazılım lisansı, reklam, danışmanlık gibi hizmet alırken ödenecek vergi kesintisini ve sorumlu sıfatıyla beyan edilecek KDV\'yi (KDV-2) hesaplayın. Stopajı siz üstlendiyseniz net ödemeyi brüte çevirir. Stopaj oranı ödeme türüne göre önerilir; çifte vergilendirmeyi önleme anlaşması oranını kendiniz girebilirsiniz. Sonuç bilgilendirme amaçlıdır.',
+    'short_desc' => 'Yurt dışındaki bir firmadan hizmet aldığınızda sorumlu sıfatıyla ödenecek KDV-2 ve dar mükellef stopajı; net ödeme sözleşmesinde brüte çevirme.',
+    'intro' => 'Yurt dışındaki bir firmadan alınıp Türkiye\'de yararlanılan hizmetin KDV\'sini yabancı firma değil alıcı öder ve sorumlu sıfatıyla (KDV-2) beyan eder. Çifte vergilendirmeyi önleme anlaşmasındaki stopaj oranını kendiniz girebilirsiniz; sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>KDV-2 nedir?</h2>
 <p>Türkiye'de ikametgâhı, işyeri, kanuni merkezi ve iş merkezi bulunmayan bir yabancı firmadan hizmet aldığınızda ve hizmetten Türkiye'de yararlandığınızda, KDV'yi yabancı firma değil hizmeti alan siz ödersiniz (KDVK md. 9/1). Bu "sorumlu sıfatıyla" ödenen KDV, <strong>2 No.lu KDV beyannamesiyle</strong> beyan edilir; ödendikten sonra aynı tutar 1 No.lu beyannamede indirilecek KDV olarak dikkate alınır. Tevkifat tamdır: KDV'nin tamamı alıcıca beyan edilir.</p>
@@ -61,7 +61,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Ödemenin niteliği ve anlaşma hükümleri her işlemde ayrıca değerlendirilmelidir. Stopaj oranları son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Yurt dışı hizmet alımında öbür vergiler</h2>
 <ul>
 <li><a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplama</a> (yurt içi kısmi tevkifat)</li>
 <li><a href="/araclar/stopaj-hesaplama">Stopaj hesaplama</a></li>

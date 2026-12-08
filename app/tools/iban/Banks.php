@@ -63,7 +63,7 @@ final class Banks
     /**
      * Banka kodu → SWIFT/BIC (8 karakter, genel müdürlük; ISO 9362). Türkiye için kamuya açık resmî BIC listesi yoktur (TCMB katılımcı
      * listesi BIC vermez, SWIFT dizini ücretlidir); değerler üçüncü taraf dizinlerden derlenmiştir ve yalnız kaynaklarda tutarlı görünenler
-     * alınmıştır (docs/arastirma/yeni-araclar/kip-iban-swift.md §3, "ikincil"). Çelişkili ya da tek kaynaklı olanlar (Türk Ticaret Bankası,
+     * alınmıştır ("ikincil"). Çelişkili ya da tek kaynaklı olanlar (Türk Ticaret Bankası,
      * Destek, Misyon, Tera, Enpara, Colendi, Fups, Ziraat Dinamik, Aytemiz, Hayat Finans, T.O.M., Dünya Katılım) birincil teyide kadar
      * listede yoktur ("—" gösterilir). Şube BIC'i IBAN'dan çıkarılamaz; üretilmez.
      * @var array<string, string>

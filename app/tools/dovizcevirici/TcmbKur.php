@@ -23,7 +23,7 @@ use App\Controllers\ToolController;
  *  - 'ilan'    : D günü ilan edilen kurlar (D'nin dosyası; yoksa önceki iş günü).
  *  - 'gecerli' : D günü geçerli olan kurlar = D'den ÖNCEKİ son iş günü ilan edilen (Resmî Gazete'de D günü yayımlanan) kurlar.
  *                VUK 280 değerlemesinde kullanılan kurlar budur: 590 s. VUK GT'deki 31.12.2025 kurları (USD döviz alış 42,8623)
- *                TCMB'nin 30.12.2025 dosyasıyla aynıdır (docs/arastirma/yeni-araclar/doviz-cevirici.md §3).
+ *                TCMB'nin 30.12.2025 dosyasıyla aynıdır.
  *
  * Güvenlik: adres yalnız doğrulanmış tarihten kurulur (sabit https://www.tcmb.gov.tr, yönlendirme izlenmez, yalnız HTTPS), yanıt ≤256 KB,
  * yalnız IPv4 (OG istemcisi App\Core\Guncelleme\Istemci ile aynı), zaman aşımı istek başına 8 sn (bağlantı 5 sn; OG istemcisiyle aynı
@@ -685,7 +685,7 @@ final class TcmbKur
             }
         }
         if ($gercek !== []) {
-            // www.tcmb.gov.tr'de TLS el sıkışması sunucu tarafında ~3,1 sn (IPv4 ve IPv6; 2026-12-02 ölçümü) ve sunucu bağlantıyı
+            // www.tcmb.gov.tr'de TLS el sıkışması sunucu tarafında ~3,1 sn (IPv4 ve IPv6) ve sunucu bağlantıyı
             // 2 istekte bir kapatıyor: aynı turdaki günler paralel istenir, tur süresi ≈ tek istek süresi.
             $mh = curl_multi_init();
             $tut = [];

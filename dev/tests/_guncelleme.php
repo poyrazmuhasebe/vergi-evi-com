@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Otomatik güncelleme (App\Core\Guncelleme; iş "OG") testleri — AĞ YOK: sahte İstemci (gonder() ezilir) + fikstürler.
+ * Otomatik güncelleme (App\Core\Guncelleme) testleri — AĞ YOK: sahte İstemci (gonder() ezilir) + fikstürler.
  * dev/test-araclar.php tarafından yüklenir ($eq kullanılır). Kapsam: güvenli HTTP istemcisi (SSRF/yönlendirme/XXE/boyut),
  * tablo ekleme, doğrulama (biçim/aralık/süreklilik), otomatik/öneri ayrımı, uygulama + geri alma, öneri onay/ret,
  * kilit, saat mantığı (İstanbul ≥ 03:00, günde bir), ayar kapalıyken hiçbir şey, panel uçlarında CSRF ve yetki.
@@ -242,7 +242,7 @@ try {
     $db->update('settings', ['svalue' => $kira], 'skey = :k', ['k' => 'kira_artis_tablosu']);
     Depo::onbellekTemizle();
 
-    // İleri tarihli dönem kopyası (denetim MINOR-3): bugünkü tabloya eklenen ay ileri tarihli kopyaya da eklenir; geri al ikisini de döndürür
+    // İleri tarihli dönem kopyası: bugünkü tabloya eklenen ay ileri tarihli kopyaya da eklenir; geri al ikisini de döndürür
     $ileri = '{"2026-10": [31.23, "2026-11-03"], "2027-01": [1, "2027-02-03"]}';
     $db->insert('param_values', ['skey' => 'kira_artis_tablosu', 'valid_from' => '2027-01-01', 'svalue' => $ileri, 'status' => 'taslak', 'note' => '', 'updated_at' => Database::now()]);
     try {
@@ -291,7 +291,7 @@ try {
     $y->oneriReddet($r['gecmis_id'], 0);
     $y = new Yonetici($tuikIstemci($bulten('Kasım 2026', '2026-12-03', '350,00', '350,00')), [$tuik], null, $bugun);
     $r = $y->sorgula('tuik_kira_artis', true, 'panel', 0);
-    // OG v2: kaynak aralığı (−50–300) içinde ama profilin mutlak aralığı (0–150) dışında → KARANTİNA (uygulanmaz, onaya da sunulmaz)
+    // Kaynak aralığı (−50–300) içinde ama profilin mutlak aralığı (0–150) dışında → KARANTİNA (uygulanmaz, onaya da sunulmaz)
     $eq('og aralık: %350 → profil aralığı dışı, karantina (öneri değil)', [$r['durum'], $r['uygulandi'], $r['onay_bekliyor'], str_contains($r['degisiklikler'][0]['neden'], 'makul aralığın dışında'),
         $r['karantina']['kategori'] ?? null, $db->value('SELECT onay_durumu FROM guncelleme_gecmis WHERE id = ?', [$r['gecmis_id']]), $kiraSimdi()],
         ['karantina', false, false, true, 'D', 'yok', $kira]);
@@ -324,7 +324,7 @@ try {
     $k4 = $kaynak('t_ag', ['kira_artis_tablosu'], static fn (Istemci $h) => Istemci::json($h->get('https://127.0.0.1/x')) ? Sonuc::guncel() : Sonuc::guncel());
     $y = new Yonetici($sahte([]), [$k1, $k2, $k3, $k4], null, $bugun);
     $sonuclar = array_map(static fn ($k) => $y->sorgula($k, true, 'panel', 0), ['t_izinsiz', 't_bicim', 't_istisna', 't_ag']);
-    // OG v2: biçim bozuk / izinsiz parametre → karantina (kategori B); istisna ve ağ (SSRF) → hata
+    // Biçim bozuk / izinsiz parametre → karantina (kategori B); istisna ve ağ (SSRF) → hata
     $eq('og biçim: izinsiz parametre / bozuk satır → karantina; istisna / SSRF → hata; HİÇBİR şey yazılmaz', [array_column($sonuclar, 'durum'), array_column($sonuclar, 'uygulandi'),
         $kiraSimdi() === $once, $db->value("SELECT COUNT(*) FROM param_values WHERE skey = 'vergi_tecil_faizi' AND valid_from = '2027-01-01'"),
         $sonuclar[1]['karantina']['kategori'] ?? null],
@@ -402,7 +402,7 @@ try {
     $r = $y2->sorgula('tuik_kira_artis', true, 'panel', 0);
     $eq('og kilit: uygulama kilidi tutulurken yazılmaz (hata, değer aynı)', [$r['durum'], $r['uygulandi'], $kiraSimdi() === $kira, microtime(true) - $t0 < 8], ['hata', false, true, true]);
     $ku?->birak();
-    // Kilit dosyası açılamıyor (ör. root ile elle çalıştırılınca root'a kalmış): ayrı neden + panel uyarısı (denetim MAJOR-2)
+    // Kilit dosyası açılamıyor (ör. root ile elle çalıştırılınca root'a kalmış): ayrı neden + panel uyarısı
     $kilitYol = Kilit::yol('guncelleme-cron');
     @unlink($kilitYol);
     $kx = Kilit::al('guncelleme-cron');
@@ -497,7 +497,7 @@ App\Core\App::instance()->run();
         [$ka, $oa] = $istek('GET', $admin, [], $ids['admin']);
         [$kb, $ob] = $istek('GET', $admin . '/gecmis', [], $ids['admin']);
         $eq('og panel: tam yönetici sayfa + geçmiş sayfası 200, uyarısız', [$ka, $uyari($oa), $kb, $uyari($ob)], [200, false, 200, false]);
-        $hesapBek = Yetki::yolIzni('otomatik-guncelleme') === 'parametre' ? 200 : 302; // Yetki::YOLLAR satırı ortak istekte (altyapi/ortak-istekler.md)
+        $hesapBek = Yetki::yolIzni('otomatik-guncelleme') === 'parametre' ? 200 : 302; // Yetki::YOLLAR satırı ortak istekte
         [$kh] = $istek('GET', $admin, [], $ids['hesap']);
         $eq('og panel: hesap rolü sayfaya ' . ($hesapBek === 200 ? 'erişir' : 'henüz erişemez (Yetki::YOLLAR bekleniyor)'), $kh, $hesapBek);
         [$k, $o] = $istek('POST', $admin . '/sorgula', ['kod' => 'tuik_kira_artis', 'uygula' => '0'], $ids['admin'], $ajax);
@@ -532,7 +532,7 @@ App\Core\App::instance()->run();
             $og::phpYolu('/opt/x/bin/php8.9'), is_executable($og::phpYolu('/usr/sbin/php-fpm8.3', '')) || $og::phpYolu('/usr/sbin/php-fpm8.3', '') === 'php',
             $og::phpYolu('/yok/lsphp', '/yok') === 'php' || is_executable($og::phpYolu('/yok/lsphp', '/yok')),
         ], [true, true, true, true, true, true, '/opt/x/bin/php8.9', true, true]);
-        // Genel aç/kapat + EVDS anahtarı 'ayar' izni ister (denetim MINOR-8); kaynak satırı ayarı parametre izniyle sürer
+        // Genel aç/kapat + EVDS anahtarı 'ayar' izni ister; kaynak satırı ayarı parametre izniyle sürer
         Settings::set('otomatik_guncelleme_aktif', '1');
         [$k, $o] = $istek('POST', $admin . '/ayar', ['aktif' => '0'], $ids['hesap'], $ajax);
         [$k2, $o2] = $istek('POST', $admin . '/ayar', ['evds_api_anahtari' => 'AbC123xyZ9'], $ids['hesap'], $ajax);

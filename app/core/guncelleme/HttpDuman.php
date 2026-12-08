@@ -6,7 +6,7 @@ namespace App\Core\Guncelleme;
 use App\Core\Config;
 
 /**
- * Ön deneme HTTP dumanı (OG v2 §6.2 a; İP-4): geliştirme sitesini GERÇEK web yığını üzerinden (127.0.0.1, PHP sunucusu, dosya önbelleği)
+ * Ön deneme HTTP dumanı: geliştirme sitesini GERÇEK web yığını üzerinden (127.0.0.1, PHP sunucusu, dosya önbelleği)
  * çağırır. Canlının süreç içi gölgesi bunu yapamaz. Yalnız CLI ve yalnız döngü (loopback) adresi: adres config.php
  * `og_on_deneme_http` (varsayılan http://127.0.0.1:8020); başka bir ana makine reddedilir (SSRF yok).
  * Sayfa listesi sitemap.xml'den (yalnız yol kullanılır, ana makine atılır); kurum numarası sayfaları (parametreyle ilgisiz, ~110) hariç.

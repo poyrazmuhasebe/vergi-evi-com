@@ -62,7 +62,7 @@ $eq('iban yeni banka kodları', [Banks::name('00157'), Banks::name('00161'), Ban
 $m = require ROOT_PATH . '/app/tools/iban/meta.php';
 $eq('iban içerik tebliğ', [str_contains($m['content'], 'Sayı: 2008/6; 10.10.2008 tarihli ve 27020 sayılı'), str_contains($m['content'], '89 ülke'), str_contains($m['content'], 'Son kontrol: Kasım 2026')], [true, true, false]);
 
-// Kip (02.12.2026): SWIFT/BIC gösterimi — docs/arastirma/yeni-araclar/kip-iban-swift.md §4 test vakaları
+// Kip (02.12.2026): SWIFT/BIC gösterimi
 $ib = static fn (string $v): array => array_intersect_key(Iban::check($v), array_flip(['gecerli', 'banka', 'bic', 'bic11']));
 $eq('iban BIC Garanti', $ib('TR63 0006 2000 0000 0000 1234 56'), ['gecerli' => true, 'banka' => 'Türkiye Garanti Bankası', 'bic' => 'TGBATRIS', 'bic11' => 'TGBATRISXXX']);
 $eq('iban BIC QNB', $ib('TR350011100000000000123456'), ['gecerli' => true, 'banka' => 'QNB Bank', 'bic' => 'FNNBTRIS', 'bic11' => 'FNNBTRISXXX']);

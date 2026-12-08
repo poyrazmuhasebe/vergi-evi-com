@@ -5,7 +5,7 @@ return [
     'slug' => 'deger-artis-kazanci-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Konut veya arsa satışında 5 yıl kuralını, Yİ-ÜFE endekslemesini ve yıllık istisnayı uygulayarak değer artış kazancını ve gelir vergisini hesaplayın.',
+    'intro' => 'Konut ya da arsa alış tarihinden itibaren 5 yıl dolmadan satılırsa elde edilen kazanç değer artış kazancıdır ve beyan edilerek vergilenir. Hesapta Yİ-ÜFE endekslemesi ve yıllık istisna uygulanır.',
     'content' => <<<'HTML'
 <h2>Değer artış kazancı nasıl hesaplanır?</h2>
 <p>Satın alınan bir gayrimenkulün (konut, işyeri, arsa) alış tarihinden itibaren beş yıl dolmadan satılması hâlinde elde edilen kazanç, Gelir Vergisi Kanunu'na göre değer artış kazancıdır ve beyan edilerek vergilendirilir. Hesap şu adımlarla yapılır:</p>

@@ -7,7 +7,7 @@ use App\Core\Database;
 use App\Core\Tools;
 
 /**
- * Kaynak sağlayıcılarının (app/core/arama/kaynaklar/*) ortak yardımcıları — Arama Kaynakları departmanı.
+ * Kaynak sağlayıcılarının (app/core/arama/kaynaklar/*) ortak yardımcıları.
  * Sağlayıcı DEĞİLDİR (Kaynak arayüzünü uygulamaz; kaynaklar/ dizininde değildir).
  *  - tabloSayfasi(): {{tablo:ad}} yer tutucusunu taşıyan YAYINDAKİ sayfa (adres verinin bugünkü kaynağından, sabit yazılmaz)
  *  - aracAdresi(): modülün AKTİF araç kaydının adresi

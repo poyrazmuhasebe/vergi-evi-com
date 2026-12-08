@@ -8,7 +8,7 @@ return [
     'icon' => 'calc',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Binek otomobilin vergisiz fiyatından motor hacmi, elektrik motor gücü ve ÖTV matrah dilimine göre ÖTV, KDV ve anahtar teslim fiyatı hesaplayın; anahtar teslim fiyattan vergisiz fiyata da dönün. Motosiklet seçeneği 87.11 oranlarıyla (%8, %37, elektrikli %3) aynı hesabı yapar.',
+    'intro' => 'Otomobilde ÖTV oranını motor hacmi, elektrikli ve hibrit araçlarda motor gücü ve vergisiz fiyatın matrah dilimi belirler; KDV ise ÖTV dahil tutar üzerinden hesaplanır. Motosikletler 87.11 oranlarıyla (%8, %37, elektrikli %3) ayrı bir seçenektir.',
     'content' => <<<'HTML'
 <h2>Otomobilde ÖTV nasıl hesaplanır?</h2>
 <p>Binek otomobiller 4760 sayılı Özel Tüketim Vergisi Kanununa ekli (II) sayılı listenin 87.03 G.T.İ.P. numarasında yer alır. ÖTV, aracın ilk iktisabında <strong>vergisiz satış bedeli</strong> (ÖTV matrahı) üzerinden alınır; oran motor silindir hacmine, hibrit ve elektrikli araçlarda ayrıca motor gücüne ve matrahın hangi dilimde kaldığına göre belirlenir. KDV ise ÖTV dahil tutar üzerinden hesaplanır:</p>
@@ -93,7 +93,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>4760 sayılı Özel Tüketim Vergisi Kanunu md. 11, 12 ve ekli (II) sayılı liste (motosikletler için 87.11, 8711.60.10 ve 8711.60.90 satırları; oranlar Gelir İdaresi Başkanlığının yayımladığı güncel (II) sayılı listeden, 31.07.2026 sürümü, gib.gov.tr — mevzuat.gov.tr'deki konsolide kanun metni bu satırlarda güncellenmemiştir ve oranı 0 gösterir); 23/7/2025 tarihli ve 10115 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 24.07.2025, 32965); 7590 sayılı Kanun md. 14 (Resmî Gazete 31.07.2026, 33326; ÖTV Kanunu md. 12/1 ve 12/2-ç); 599 Sıra No. Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 24.11.2026, 33440); 3065 sayılı KDV Kanunu md. 24. Son kontrol tarihi: 02.12.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4760&amp;MevzuatTur=1&amp;MevzuatTertip=5">4760 sayılı Özel Tüketim Vergisi Kanunu</a> md. 11, 12 ve ekli (II) sayılı liste (motosikletler için 87.11, 8711.60.10 ve 8711.60.90 satırları; oranlar Gelir İdaresi Başkanlığının yayımladığı güncel (II) sayılı listeden, 31.07.2026 sürümü, gib.gov.tr — mevzuat.gov.tr'deki konsolide kanun metni bu satırlarda güncellenmemiştir ve oranı 0 gösterir); 23/7/2025 tarihli ve 10115 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/07/20250724.htm">Resmî Gazete 24.07.2025, 32965</a>); 7590 sayılı Kanun md. 14 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/07/20260731.htm">Resmî Gazete 31.07.2026, 33326</a>; ÖTV Kanunu md. 12/1 ve 12/2-ç); 599 Sıra No. Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">Resmî Gazete 24.11.2026, 33440</a>); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 24. Son kontrol tarihi: 02.12.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'ÖTV vergisiz fiyatın tamamına mı uygulanır?', 'a' => 'Evet. Gelir vergisinden farklı olarak oran matrahın tamamına uygulanır. Matrah dilim sınırını aştığında aracın bütün fiyatı daha yüksek oranla vergilenir.'],

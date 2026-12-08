@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * OG v2 İP-2 karantina hattı ve politika testleri — hata enjeksiyonu (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK):
+ * Karantina hattı ve politika testleri — hata enjeksiyonu (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK):
  *  - Profiller: mutlak aralık (D → karantina), birim/ölçek (B → karantina), sıçrama (D → onay), biçim (sayı yok → B), 6 aylık zam
  *  - Yonetici uçtan uca (sahte kaynak, panel uygula=true ve cron): bozuk değer / aralık dışı / 0,32 birim hatası → karantina, canlı aynı;
  *    sıçrama → onaya; profili olmayan parametre cron'da otomatik uygulanmaz; RG (otomatikUygunMu=false) değeri onaya

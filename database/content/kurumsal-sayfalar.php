@@ -66,8 +66,25 @@ HTML, 10],
 <p>Bir aracın kullandığı oran veya kuralın resmî kaynaktan tam olarak doğrulanamadığı durumlarda araç <strong>beta</strong> olarak işaretlenir. Beta etiketi, sonucun ek kontrol gerektirdiğini gösterir; doğrulama tamamlanınca etiket kaldırılır.</p>
 <h2>Yıllık güncelleme</h2>
 <p>Vergi dilimleri, asgari ücret, SGK prime esas kazanç sınırları, harç ve ceza tutarları gibi parametreler her yıl ya da her dönem başında yeniden kontrol edilir. Değerler yürürlük tarihleriyle tutulur; geçmiş bir tarih için hesap yapıldığında o tarihte geçerli değer kullanılır.</p>
+<h2 id="oranlar-nasil-guncellenir">Oranlar nasıl güncellenir</h2>
+<p>Oran ve tutarlar iki yoldan gelir. Hangisinden gelirse gelsin değer, hesaplama araçlarının ve oran sayfalarının okuduğu aynı kayda yürürlük tarihiyle yazılır; önceki dönemin değeri silinmez.</p>
+<ul>
+<li><strong>Yapılandırılmış veri yayımlayan kaynaklar her gün kontrol edilir.</strong> Her sabah saat 03.00'ten sonra TÜİK bültenleri (TÜFE ve Yİ-ÜFE endeksleri, kira artış oranı, emekli ve memur zammına esas altı aylık enflasyon), TCMB tabloları (reeskont ve avans faizi, kredi kartı azami faizleri), Resmî Gazete fihristi (gecikme zammı, tecil faizi, yeniden değerleme oranı) ve GİB vergi takvimi okunur.</li>
+<li><strong>Okunan değer önce denetlenir.</strong> Değer beklenen aralıkta mı, önceki dönemle tutarlı mı, ay atlanmış mı diye bakılır. Bu denetimden geçen ve doğrudan yayımlanan bir veriden okunan değer (ör. TÜİK endeksi, TCMB faizi) siteye işlenir. Resmî Gazete metninden okunan ya da başka verilerden türetilen değerler ise öneri olarak bekletilir ve resmî metinle karşılaştırılmadan yayına alınmaz. Kaynağa ulaşılamazsa ya da sayfa beklenen biçimde değilse hiçbir değer değişmez.</li>
+<li><strong>Diğer değerler resmî metin yayımlanınca girilir.</strong> Asgari ücret, gelir vergisi dilimleri, memur katsayıları, MTV ve harç tutarları gibi kararla ya da tebliğle belirlenen değerler; Resmî Gazete'de, Hazine ve Maliye Bakanlığı genelgesinde ya da kurumun duyurusunda yayımlandıktan sonra girilir. Haberlerdeki beklenti ve senaryo rakamları girilmez.</li>
+<li><strong>İkinci kontrol.</strong> Elle girilen değer önce taslak olarak kaydedilir ve sitede görünmez. Resmî metindeki tablo ya da örnekle yeniden karşılaştırıldıktan sonra yayına alınır; yayına alındığı anda bağlı araçlar ve sayfalar yeni değeri kullanır.</li>
+</ul>
+<p>Yeni yılın değerlerinden hangilerinin açıklandığı ve siteye ne zaman işlendiği <a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosunda</a> tarih ve saatiyle görünür.</p>
 <h2>Hata bildirimi ve düzeltme</h2>
 <p>Her araç sayfasında bir "Hata bildir" bağlantısı bulunur. Bildirilen hatalar incelenir; düzeltme yapıldığında aracın güncelleme tarihi değişir. Bildirim yaparken hangi değerleri girdiğinizi ve beklediğiniz sonucu yazmanız incelemeyi kolaylaştırır (bkz. <a href="/iletisim">İletişim</a>). Bildirime GİB kullanıcı kodu, şifre veya gerekmedikçe T.C. kimlik numarası gibi kişisel bilgiler eklemeyin. Bir hata birden fazla aracı etkiliyorsa, örneğin ortak kullanılan bir oran yanlış girilmişse, düzeltme o oranı kullanan bütün araçlara birlikte yansıtılır.</p>
+<h2 id="duzeltme-gunlugu">Düzeltme günlüğü</h2>
+<p>Sitedeki içerikte bulunan bilgi hataları ve yapılan düzeltmeler. Yazım, biçim ve tasarım değişiklikleri bu listeye girmez; oranların dönemsel güncellemesi düzeltme sayılmaz.</p>
+<ul>
+<li><strong>08.12.2026, <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplama</a>:</strong> KDV Genel Uygulama Tebliğinde değişiklik yapan Seri No: 41 tebliğin Resmî Gazete tarihi 01.04.2022 yazılmıştı; doğrusu 21.04.2022, sayı 31816. Bağlantı da bu sayıya yönlendirildi.</li>
+<li><strong>08.12.2026, <a href="/araclar/fazla-mesai-hesaplama">fazla mesai hesaplama</a>:</strong> Damga Vergisi Genel Tebliği (Seri No: 71) için verilen Resmî Gazete künyesi 31.12.2025 tarihli asıl sayıyı gösteriyordu; tebliğ aynı günün 5. mükerrer sayısında yayımlandı. Künye ve bağlantı düzeltildi.</li>
+<li><strong>07.12.2026, <a href="/kurum-numaralari">kurum numaraları</a>:</strong> Başakşehir Vergi Dairesinin kodu boş görünüyordu; GİB listesindeki 034299 kodu eklendi.</li>
+<li><strong>07.12.2026, kurum numaraları:</strong> Tuzla Vergi Dairesinin adresinde kapı numarası "No:48/A" yazılmıştı; GİB İstanbul Defterdarlığı adres listesine göre doğrusu "No:47/A B Blok".</li>
+</ul>
 <h2>Sınırlar</h2>
 <p>İçerikler genel bilgilendirme amacıyla hazırlanır ve kişiye özel danışmanlık yerine geçmez. Mevzuat yayımlandıktan sonra sitedeki güncellemeye kadar kısa bir süre geçebilir; bu nedenle sayfadaki son kontrol tarihine dikkat edin.</p>
 HTML, 20],

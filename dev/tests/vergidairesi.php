@@ -24,7 +24,9 @@ $eq('vd Eskişehir Defterdarlığı', array_map(static fn ($r) => [$r['kod'], $r
 $ad = static fn (string $k): string => Vd::ara($vl, $k)[0]['ad'];
 $eq('vd resmî adlar', [$ad('006269'), $ad('006270'), $ad('021282'), $ad('006261')], ['Yahya Galip Vergi Dairesi', 'Muhammet Karagüzel Vergi Dairesi', 'Cahit Sıtkı Tarancı Vergi Dairesi', 'Yıldırım Beyazıt Vergi Dairesi']);
 $eq('vd aynı ad notlu', [count(Vd::ara($vl, 'selcuk')), Vd::ara($vl, '042251')[0]['not'] !== '', Vd::ara($vl, '067261')[0]['not'] !== ''], [2, true, true]);
-$eq('vd resmî listede olan notsuz', [Vd::ara($vl, '034273')[0]['not'], Vd::ara($vl, '034299')[0]['not']], ['', '']);
+$eq('vd resmî listede olan notsuz', Vd::ara($vl, '034299')[0]['not'], '');
+// Kocamustafapaşa resmî listede müdürlük olarak duruyor ama tasfiye sürecinde; kodu arayan bunu satırda görmeli
+$eq('vd Kocamustafapaşa tasfiye notu', [Vd::ara($vl, '034273')[0]['ad'], str_contains(Vd::ara($vl, '034273')[0]['not'], '01.07.2016 itibarıyla tasfiye sürecine girdi')], ['Kocamustafapaşa Vergi Dairesi', true]);
 $eq('vd boş alan yok', array_values(array_filter($vl, static fn (array $r): bool => $r['ad'] === '' || $r['il'] === '')), []);
 // İl sırası Türkçe alfabeye göre (Çanakkale C'den sonra, İstanbul I/ı'dan sonra, Şanlıurfa S'den sonra)
 $iller = Vd::iller();
@@ -94,6 +96,7 @@ $eq('vd parça kaçış + boş', [str_contains($h, '<b>x</b>'), str_contains($h,
 $h = $parca('', 'İstanbul', '2', Vd::IL_HATA);
 $eq('vd parça il + hata', [str_contains($h, '?il=%C4%B0stanbul" data-vd-sayfa="1" rel="prev"'), str_contains($h, Vd::IL_HATA)], [true, true]);
 $eq('vd parça not', str_contains($parca('adalar', '', '1'), 'tasfiye hâlinde'), true);
+$eq('vd parça not Kocamustafapaşa', str_contains($parca('034273', '', '1'), 'tasfiye sürecine girdi'), true);
 
 // --- Akıllı arama (App\Core\TextMatch): eş anlamlılar, gürültü sözcükleri, yazım hatası, sıralama, vurgu, öneri
 $eq('vd akıllı: Türkçe/büyük harf/ek', [$kodlar(Vd::ara($vl, 'kadikoy')), $kodlar(Vd::ara($vl, 'KADIKÖY')), $kodlar(Vd::ara($vl, 'kadıköyde'))], [['034272'], ['034272'], ['034272']]);

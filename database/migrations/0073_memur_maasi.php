@@ -8,7 +8,7 @@ use App\Core\Formul\Hata;
 use App\Core\Formul\Tanim;
 
 /*
- * Dalga AA: memur maaşı hesaplama (yeni araç, memurmaasi). 0045/0052/0060 ile aynı kural (docs/panel/formul-sistemi.md §7), yalnız bu modül:
+ * Memur maaşı hesaplama (yeni araç, memurmaasi). 0045/0052/0060 ile aynı kural, yalnız bu modül:
  *  koddaki formül tanımı (app/tools/memurmaasi/formul.json) veritabanında yoksa sürüm 1 eklenir, testler geçerse yayına alınır; kayıt varsa
  *  YALNIZ son sürüm sistemin eklediği ve yayındaki sürümse tanım değiştiğinde yeni sürüm eklenir. Yöneticinin dokunduğu formüle dokunulmaz;
  *  tanım aynıysa hiçbir şey yapılmaz (idempotent). Bozuk tanım ya da kalan test: kayıt taslak kalır, koddaki hesap kullanılır.

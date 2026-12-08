@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Arama;
 
 /**
- * Site araması kaynak sağlayıcısı (docs/planlar/site-arama.md "Sözleşme"). Her sağlayıcı app/core/arama/kaynaklar/<Sinif>.php
+ * Site araması kaynak sağlayıcısı. Her sağlayıcı app/core/arama/kaynaklar/<Sinif>.php
  * dosyasında, ad alanı App\Core\Arama\Kaynaklar, dosya adı = sınıf adı; Dizin dizindeki tüm sağlayıcıları otomatik keşfeder
  * (kayıt gerekmez). Parametresiz kurucu.
  *

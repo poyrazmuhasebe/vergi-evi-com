@@ -4,7 +4,7 @@ declare(strict_types=1);
 use App\Core\Database;
 use App\Core\Migrator;
 
-// Dönemli (yürürlük tarihli) parametre değerleri: taslak girilip tek tıkla yayına alınır (Faz 2.1).
+// Dönemli (yürürlük tarihli) parametre değerleri: taslak girilip tek tıkla yayına alınır.
 return [
     'description' => 'Yürürlük tarihli parametre değerleri tablosu (param_values)',
     'up' => static function (Database $db): void {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 use App\Core\Database;
 
 /*
- * OG v2 (D4, 2026-12-05): TÜFE/Yİ-ÜFE endeksleri anahtarsız TÜİK kaynağına taşınır (kullanıcı kararları 3 ve 7).
+ * TÜFE/Yİ-ÜFE endeksleri anahtarsız TÜİK kaynağına taşınır.
  *  - guncelleme_kaynak 'tuik_endeks' (App\Core\Guncelleme\Kaynaklar\TuikEndeks): satır yoksa aktif=1, otomatik_uygula=1 —
- *    karar 7: TÜİK XLS endeksi TCMB aylık/yıllık %'siyle tutarsa otomatik, tutmazsa kaynak zaten guvenli=false (onaya) üretir.
+ *    TÜİK XLS endeksi TCMB aylık/yıllık %'siyle tutarsa otomatik, tutmazsa kaynak zaten guvenli=false (onaya) üretir.
  *    Satır varsa (yönetici ayarlamışsa) DOKUNULMAZ.
  *  - 'tcmb_evds_endeks' PASİF (aktif=0; kaynak ve evds_api_anahtari ayarı silinmez, geri dönüş seçeneği). otomatik_uygula değişmez.
  * guncelleme_kaynak tablosu yoksa (0059 uygulanmamış) hiçbir şey yapılmaz. İdempotent; SQLite ve MySQL uyumlu.

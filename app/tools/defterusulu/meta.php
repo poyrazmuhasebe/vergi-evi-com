@@ -5,12 +5,12 @@ return [
     'slug' => 'defter-tutma-usulu-tespiti',
     'name' => 'Defter Tutma Usulü ve Sınıf Tespiti',
     'menu_label' => 'Defter Tutma Usulü',
-    'short_desc' => 'Yıllık alış, satış ve hasılatınızı VUK 177 hadleriyle karşılaştırın; işletme hesabından bilanço esasına geçiş ya da bilançodan işletmeye dönüş zamanını görün.',
+    'short_desc' => 'Yıllık alış, satış ve hasılata göre VUK 177 hadleri aşıldı mı, bilanço esasına geçiş ya da işletme hesabına dönüş ne zaman?',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'book',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Mükellef türünü, şu an tuttuğunuz defteri, faaliyetinizi ve son yılların iş hacmini girin; araç Vergi Usul Kanunu\'ndaki hadlere göre izleyen yıl hangi esasta defter tutmanız gerektiğini ve gerekçesini gösterir.',
+    'intro' => 'Ticaret şirketleri iş hacminden bağımsız olarak bilanço esasına göre defter tutar; gerçek kişi tüccarlarda sınıfı yıllık iş hacmi ve Vergi Usul Kanunu\'ndaki hadler belirler. Sonuç, izleyen yıl hangi esasta defter tutulacağını gerekçesiyle söyler.',
     'content' => <<<'HTML'
 <h2>Defter tutma usulü nasıl belirlenir?</h2>
 <p>Vergi Usul Kanunu tüccarları iki sınıfa ayırır (VUK md. 176). <strong>Birinci sınıf tüccarlar</strong> bilanço esasına, <strong>ikinci sınıf tüccarlar</strong> işletme hesabı esasına göre defter tutar. Ticaret şirketleri (kollektif, komandit, limited, anonim) ve kurumlar vergisi mükellefleri iş hacminden bağımsız olarak birinci sınıftır (md. 177/4–5). Gerçek kişi tüccarlar ve adi ortaklıklar ise yıllık iş hacmine göre sınıflandırılır.</p>

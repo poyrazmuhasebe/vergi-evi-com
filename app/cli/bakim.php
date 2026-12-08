@@ -107,7 +107,7 @@ try {
     } catch (Throwable) {
         $out[] = 'arama kaydı: tablo yok, atlandı';
     }
-    // Otomatik güncelleme notları (OG v2 İP-3, migration 0081): okunmuş/kapatılmış BİLGİ notları 180 gün sonra silinir; uyarı ve alarm silinmez
+    // Otomatik güncelleme notları (migration 0081): okunmuş/kapatılmış BİLGİ notları 180 gün sonra silinir; uyarı ve alarm silinmez
     try {
         $n = App\Core\Guncelleme\NotDeposu::temizle(Database::instance());
         $out[] = "güncelleme notu: {$n} eski bilgi notu silindi (" . App\Core\Guncelleme\NotDeposu::SAKLAMA_GUN . ' günden eski, okunmuş)';
@@ -124,7 +124,7 @@ try {
     } catch (Throwable $e) {
         $out[] = 'ziyaretçi kaydı: aktarım yapılamadı (' . get_class($e) . ')';
     }
-    // Ziyaretçi v2 (migration 0082): geçmişin yeni ziyaret modeli ve bot sınıflamasıyla yeniden hesaplanması bekliyorsa bir kez yapılır
+    // Migration 0082: geçmişin yeni ziyaret modeli ve bot sınıflamasıyla yeniden hesaplanması bekliyorsa bir kez yapılır
     // (yayında elle app/cli/ziyaretci-yeniden.php çalıştırılmadıysa); bitene dek tam IP/UA maskelenmez.
     try {
         if (App\Core\Ziyaretci\Depo::yenidenBekliyor(Database::instance())) {
@@ -132,7 +132,7 @@ try {
             $out[] = "ziyaretçi yeniden hesaplama: {$y['gun']} gün, {$y['satir']} satır, {$y['ziyaret']} ziyaret ({$y['sure_ms']} ms)";
         }
     } catch (Throwable $e) {
-        // Günlüğe de yazılır (denetim M2): sürekli başarısızsa YENIDEN_EN_COK_SAAT sonra maskeleme beklemeden yapılır, panel uyarır
+        // Günlüğe de yazılır: sürekli başarısızsa YENIDEN_EN_COK_SAAT sonra maskeleme beklemeden yapılır, panel uyarır
         $out[] = 'ziyaretçi yeniden hesaplama: yapılamadı (' . App\Core\Ziyaretci\Depo::hataOzeti($e) . ')';
         Logger::error('Ziyaretçi geçmişi yeniden hesaplanamadı (' . App\Core\Ziyaretci\Depo::hataOzeti($e) . '); bakım her saat yeniden dener.');
     }

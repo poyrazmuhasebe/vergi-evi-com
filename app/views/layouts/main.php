@@ -134,7 +134,7 @@ $siteName = setting('site_name', 'Site Adı');
             <ul>
               <?php foreach ($item['_links'] as $l): ?><li><a href="<?= e(Menu::href($l)) ?>"<?= !empty($l['new_tab']) ? ' target="_blank" rel="noopener"' : '' ?><?= $l['_page'] ? ' aria-current="page"' : '' ?>><?= e($l['label']) ?></a></li><?php endforeach; ?>
             </ul>
-            <?php if ($item['_all'] !== ''): ?><a class="all" href="<?= e(Menu::href($item)) ?>"<?= $item['_hub'] ? ' aria-current="page"' : '' ?>><?= e($item['_all']) ?> →</a><?php endif; ?>
+            <?php if ($item['_all'] !== ''): ?><a class="all" href="<?= e(Menu::href($item)) ?>"<?= $item['_hub'] ? ' aria-current="page"' : '' ?>><?= e($item['_all']) ?></a><?php endif; ?>
           </div>
         </li>
         <?php else: ?>
@@ -146,7 +146,7 @@ $siteName = setting('site_name', 'Site Adı');
     <div class="hdr-actions">
       <a class="icon-btn" href="<?= e(path('/arama')) ?>" aria-label="Sitede ara" data-search-open<?= $cur === '/arama' ? ' aria-current="page"' : '' ?>><?= icon('search') ?></a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Açık ya da koyu temaya geç" title="Açık ya da koyu temaya geç"><svg class="theme-ico theme-ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg><svg class="theme-ico theme-ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
-      <?php foreach ($navButtons as $b): ?><a class="btn btn-primary btn-sm hdr-cta" href="<?= e(Menu::href($b)) ?>"<?= (int) $b['new_tab'] ? ' target="_blank" rel="noopener"' : '' ?><?= $b['_current'] ? ' aria-current="page"' : '' ?>><?= e($b['label']) ?></a><?php endforeach; ?>
+      <?php foreach ($navButtons as $b): ?><a class="btn btn-ghost btn-sm hdr-cta" href="<?= e(Menu::href($b)) ?>"<?= (int) $b['new_tab'] ? ' target="_blank" rel="noopener"' : '' ?><?= $b['_current'] ? ' aria-current="page"' : '' ?>><?= e($b['label']) ?></a><?php endforeach; ?>
       <button class="icon-btn m-only" type="button" data-mnav aria-expanded="false" aria-controls="mnav" aria-label="Menüyü aç"><?= icon('menu', 'ico ico-menu') ?><?= icon('close', 'ico ico-close') ?></button>
     </div>
   </div>

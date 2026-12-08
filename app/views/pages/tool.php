@@ -32,6 +32,9 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
     <?php $kontrol = tool_reviewer($tool); if ($kontrol !== ''): ?><span>İçerik kontrolü: <?= e($kontrol) ?></span><?php endif; ?>
     <?php if ($tool['status'] === 'beta'): ?><span class="badge badge-beta">Beta</span><?php endif; ?>
   </div>
+  <?php if (($seritMetni = \App\Core\DegerSeridi::metin((string) ($tool['module'] ?? ''))) !== null): ?>
+    <p class="deger-seridi"><?= e($seritMetni) ?></p>
+  <?php endif; ?>
 <?php else: ?>
   <h1 class="embed-h1"><?= e($tool['name']) ?></h1>
 <?php endif; ?>
@@ -69,13 +72,18 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
       <div>
         <p>Aşağıdaki kodu sitenizin HTML'ine yapıştırın; araç, sayfanızda çerçeve (iframe) içinde açılır. Hesaplar ziyaretçinin tarayıcısında ve bu sitede yapılır, girilen değerler saklanmaz.</p>
         <label class="fld"><span>Gömme kodu</span>
-          <textarea readonly rows="3" spellcheck="false" data-embed-code><?= e(Embed::code($tool)) ?></textarea>
+          <textarea readonly rows="4" spellcheck="false" data-embed-code><?= e(Embed::code($tool)) ?></textarea>
         </label>
         <button class="btn btn-ghost btn-sm" type="button" data-copy-embed>Kodu kopyala</button>
-        <p class="result-note">Yükseklik 760 piksel; aracınız uzunsa çerçevenin içi kaydırılabilir. <code>height</code> değerini sayfanıza göre değiştirebilirsiniz. Çerçevenin altında kaynak bağlantısı yer alır.</p>
+        <p class="result-note">Yükseklik 760 piksel; aracınız uzunsa çerçevenin içi kaydırılabilir. <code>height</code> değerini sayfanıza göre değiştirebilirsiniz. Kodun son satırındaki "Hesaplama: <?= e(setting('site_name', 'Site Adı')) ?>" bağlantısı kaynak gösterimidir; isterseniz silebilir ya da bağlantıya <code>rel="nofollow"</code> ekleyebilirsiniz, araç yine çalışır. Tüm gömülebilir araçlar: <a href="<?= e(path('/gom')) ?>">sitenize hesaplama aracı ekleyin</a>.</p>
       </div>
     </details>
   <?php endif; ?>
+
+  <?php /* Sık aranan tutarlar: aracın kendi hesabıyla üretilen tablolar (App\Core\TutarTablolari); biri üretilemezse yalnız o atlanır. */ ?>
+  <?php foreach (\App\Core\TutarTablolari::modulTablolari((string) ($tool['module'] ?? '')) as $tabloAdi): ?>
+    <?= \App\Core\TutarTablolari::bolumOnbellekli($tabloAdi) ?>
+  <?php endforeach; ?>
 
   <?php if (!empty($tool['content'])): ?>
     <article class="prose"><?= $this->insert('partials/prose', ['html' => safe_html(App\Core\LegalText::apply((string) $tool['content']))]) ?></article>
@@ -94,6 +102,13 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
     <section class="related-tools">
       <h2>İlgili araçlar</h2>
       <div class="grid"><?php foreach ($related as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t]) ?><?php endforeach; ?></div>
+    </section>
+  <?php endif; ?>
+
+  <?php if (!empty($ilgiliSayfalar)): ?>
+    <section class="related-pages">
+      <h2>İlgili oran ve rehber sayfaları</h2>
+      <ul><?php foreach ($ilgiliSayfalar as $ilgiliSayfa): ?><li><a href="<?= e(path($ilgiliSayfa['url'])) ?>"><?= e($ilgiliSayfa['title']) ?></a></li><?php endforeach; ?></ul>
     </section>
   <?php endif; ?>
 

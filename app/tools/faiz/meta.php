@@ -5,12 +5,12 @@ return [
     'slug' => 'faiz-hesaplama',
     'name' => 'Basit ve Bileşik Faiz Hesaplama',
     'menu_label' => 'Basit / Bileşik Faiz',
-    'short_desc' => 'Anapara, yıllık oran ve süreye göre basit faizi (365 veya 360 gün esası) ve aylık, üç aylık ya da yıllık kapitalizasyonlu bileşik faizi, isteğe bağlı stopajla hesaplayın.',
+    'short_desc' => 'Anapara, yıllık oran ve süreden basit faizi (365 veya 360 gün esası) ve aylık, üç aylık ya da yıllık kapitalizasyonlu bileşik faizi bulur, istenirse stopajı düşer.',
     'category' => 'faiz-ve-gecikme',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Anaparayı, yıllık faiz oranını ve süreyi girin; basit faizi veya kapitalizasyon sıklığına göre bileşik faizi, isterseniz mevduat stopajını düşerek net tutarla birlikte hesaplayın.',
+    'intro' => 'Basit faizde faiz yalnız başlangıçtaki anaparaya işler; bileşik faizde dönem sonunda tahakkuk eden faiz anaparaya eklenir ve sonraki dönemin faizi büyümüş tutar üzerinden hesaplanır.',
     'content' => <<<'HTML'
 <h2>Basit faiz ile bileşik faiz arasındaki fark</h2>
 <p>Basit faizde faiz yalnızca başlangıçtaki anaparaya işler; süre uzasa da her günün faizi aynı tutar üzerinden hesaplanır. Bileşik faizde ise belirli aralıklarla (ayda bir, üç ayda bir veya yılda bir) tahakkuk eden faiz anaparaya eklenir ve sonraki dönemin faizi bu büyümüş tutar üzerinden hesaplanır. Bu eklemeye <strong>kapitalizasyon</strong> denir. Aynı yıllık oranda kapitalizasyon sıklaştıkça vade sonunda elde edilen tutar artar.</p>

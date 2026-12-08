@@ -39,7 +39,7 @@ $tq2 = $tq;
 unset($tq2['dtutar']);
 $eq('sgktesvik form dtutar yok', Tesvik::formdan($tq2, 5, 2, 1269.90)['destek'], 1269.9);
 
-// Faz 2.6: asgari ücret desteğinin geçerlilik süresi (7573 s.K., SGK 2026/8 — yalnız Ocak–Aralık 2026).
+// Asgari ücret desteğinin geçerlilik süresi (7573 s.K., SGK 2026/8 — yalnız Ocak–Aralık 2026).
 // Hesap tarihi Tax::date() (seçili dönem); bitiş günü dahil geçerli.
 $eq('sgktesvik destek bitiş parametresi', App\Core\Tax::get('sgktesvik_destek_bitis'), '2026-12-31');
 $bitti = static function (string $tarih): bool {

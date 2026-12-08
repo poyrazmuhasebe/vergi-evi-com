@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Tax;
 
 /*
- * SGK tecil faizi 27.11.2026'dan itibaren yıllık %29 (denetim: docs/denetim/otomatik-guncelleme-denetimi.md MAJOR-3).
+ * SGK tecil faizi 27.11.2026'dan itibaren yıllık %29.
  * Dayanak: Tahsilat Genel Tebliği (Seri: C Sıra No: 10), RG 27.11.2026 sayı 33443 — "yıllık %39 olarak uygulanmakta olan tecil faizi
  * oranı bu Tebliğin yayımı tarihinden itibaren yıllık %29"; 5510 sayılı Kanun md. 88: SGK alacaklarında 6183 uygulanır, istisnalar
  * yalnız md. 51, 102 ve 106'dır (md. 48 tecil istisna DEĞİL). Önceki uygulamalar da aynı: Seri: C No: 9 (13.11.2025) ile SGK tecil
@@ -20,7 +20,7 @@ use App\Core\Tax;
  *  - param_values: sgk_tecil_faizi = 29 (valid_from 2026-11-27, yayında) — anahtarın 2026-11-27 veya sonrası bir dönem kaydı yoksa
  *    (0049'un vergi_tecil_faizi kalıbı). Temel değer (39) değişmez; 27.11.2026 öncesi tarihli hesaplar %39 ile kalır.
  *  - Dönem satırı: param_values'ta parametre_yili satırı olmayan her yürürlük tarihine (0049'un 2026-11-27 kayıtları dahil) dönem
- *    satırı eklenir; yoksa Parametre dönemleri ekranı o dönemi düzenleyemez ("Dönem bulunamadı"; denetim MINOR-1).
+ *    satırı eklenir; yoksa Parametre dönemleri ekranı o dönemi düzenleyemez ("Dönem bulunamadı").
  *  - settings.sgk_tecil_faizi etiketi: yalnız 0049'un yazdığı metinse yeni metin (dev/seed-data.php ile aynı).
  *  - tools (sgk-borcu-taksitlendirme-hesaplama) content / faq_json ve pages "gecikme-zammi-ve-tecil-faizi-orani": yalnız mevcut metin
  *    bir önceki varsayılanla (sha256, 0049 kalıbı) eşleşiyorsa koddaki yeni metinle; eşleşmeyen için audit_log notu.

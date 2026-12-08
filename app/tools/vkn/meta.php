@@ -5,7 +5,7 @@ return [
     'slug' => 'vkn-dogrulama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => '10 haneli vergi kimlik numarasının uzunluğunu ve kontrol basamağını denetleyin; isterseniz bir listeyi toplu olarak kontrol edin. Bu araç biçimsel doğrulama yapar, GİB mükellef sorgusu değildir.',
+    'intro' => '10 haneli vergi kimlik numarasının son hanesi ilk dokuz haneden türetilen kontrol basamağıdır; yanlış yazılmış bir hane çoğu zaman bu basamakla yakalanır. Doğrulama biçimseldir, GİB mükellef sorgusu değildir.',
     'content' => <<<'HTML'
 <h2>VKN doğrulama ne işe yarar?</h2>
 <p>Vergi kimlik numarası (VKN), Gelir İdaresi Başkanlığı tarafından tüzel kişilere, kurumlara ve TC kimlik numarası kullanmayan mükelleflere verilen 10 haneli numaradır. Son hane, ilk dokuz haneden belirli bir algoritmayla türetilen <strong>kontrol basamağıdır</strong>. Bu sayede fatura, cari kart veya e-Fatura alıcı tanımı girilirken yapılan tek hanelik yazım hatalarının tamamı ve yer değiştirmiş rakamların büyük kısmı daha kayıt aşamasında yakalanır.</p>

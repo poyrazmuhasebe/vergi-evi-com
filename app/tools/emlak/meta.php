@@ -8,7 +8,7 @@ return [
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Konut, işyeri, arsa ve arazinizin yıllık emlak vergisini vergi değeri ya da metrekare birim değeri üzerinden, büyükşehir artırımı, hisse oranı, 2026 artış sınırı ve tek konut muafiyetiyle birlikte hesaplayın; iki taksiti ayrı ayrı görün.',
+    'intro' => 'Emlak vergisinin matrahı taşınmazın emlak vergi değeridir ve vergi her yıl malik adına belediyece tahakkuk ettirilir. Büyükşehir artırımı, hisse oranı, 2026 artış sınırı ve tek konut muafiyeti uygulandıktan sonra vergi iki taksite bölünür.',
     'content' => <<<'HTML'
 <h2>Emlak vergisi nasıl hesaplanır?</h2>
 <p>Emlak vergisi, 1319 sayılı Emlak Vergisi Kanunu'na göre Türkiye sınırları içindeki bina, arsa ve araziler için her yıl malik adına belediyece tahakkuk ettirilir. Matrah, taşınmazın <strong>emlak vergi değeridir</strong>. Arsa ve arazide bu değer, takdir komisyonlarının belirlediği asgari metrekare birim değeri ile yüzölçümünün çarpımıdır; binada ise bina metrekare normal inşaat maliyeti ile arsa payı değerinin toplamıdır. Vergi değerinin hesabında bin liraya, verginin hesabında bir liraya kadar kesirler dikkate alınmaz (md. 29).</p>

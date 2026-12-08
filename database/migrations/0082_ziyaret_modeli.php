@@ -5,7 +5,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Ziyaretçi v2 — Z2 dalga 1 (docs/denetim/ziyaretci-v2-analiz.md "Uygulama (Z2 dalga 1)"; App\Core\Ziyaretci\*):
+ * App\Core\Ziyaretci\*:
  *  1) ziyaretci_kayitlari'na sütunlar: ziyaret_id, giris, kanal, ic_onceki (site içi Referer YOLU, sorgusuz), dil (birincil etiket),
  *     aile (UA-ailesi), baslik (Sec-Fetch var 1 / yok 0 / bilinmiyor NULL), ic (yönetici trafiği), sinif (i/s/b), bot_puan, maskeli
  *     (tam IP/UA 7 gün sonra maskelendi mi). İndeksler (ziyaret_id), (maskeli, zaman). Var olan bot adlı satırlar hemen 'b'/100 olur.

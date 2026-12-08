@@ -37,7 +37,7 @@ final class Calculator
     {
         $t = $tarife ?? Tax::tariff('ucret');
         if (!isset($t[1][0], $t[3][0])) {
-            throw new \InvalidArgumentException('Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin.');
+            throw new \InvalidArgumentException('Gelir vergisi tarifesinin dilim sınırları eksik olduğu için beyan sınırı kontrol edilemedi; Hata bildirin bağlantısından haber verin.');
         }
         return ['s2' => (float) $t[1][0], 's4' => (float) $t[3][0]];
     }

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Faz 3: başlık şablonu ({Yıl}, site adı eki), SEO içerik dosyası uzunlukları, hata bildirimi sayfa doğrulaması, ilgili araçlar.
+ * Başlık şablonu ({Yıl}, site adı eki), SEO içerik dosyası uzunlukları, hata bildirimi sayfa doğrulaması, ilgili araçlar.
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
 
@@ -18,12 +18,18 @@ $seoS->title = str_repeat('a', 50);
 $eq('başlık: 60 karakteri aşacaksa site adı eklenmez', $seoS->fullTitle(), str_repeat('a', 50));
 $eq('fill: yer tutucusuz metin aynı', Seo::fill('Asgari ücret'), 'Asgari ücret');
 
-// SEO içerik dosyası: her başlık ≤ 60, açıklama 140–160 karakter ({Yıl} 4 karakter)
+// SEO içerik dosyası: her başlık ≤ 60, açıklama 140–160 karakter ({Yıl} 4 karakter; {{ad:anahtar}} bugünkü değeriyle ölçülür,
+// çözülemeyen yer tutucu hata sayılır)
 $bad = [];
 foreach (require ROOT_PATH . '/database/content/seo.php' as $seoK => [$seoT, $seoD]) {
-    $seoT = str_replace('{Yıl}', '2026', $seoT);
+    if (App\Core\CardValue::fill($seoT) === null || App\Core\CardValue::fill($seoD) === null) {
+        $bad[] = $seoK . ' (çözülemeyen yer tutucu)';
+        continue;
+    }
+    $seoT = str_replace('{Yıl}', '2026', (string) App\Core\CardValue::fill($seoT));
+    $seoD = (string) App\Core\CardValue::fill($seoD);
     $seoD = str_replace('{Yıl}', '2026', $seoD);
-    // kurum:<slug> yalnız kısa başlık taşır (açıklama boş → KurumController üretir; dış denetim S4)
+    // kurum:<slug> yalnız kısa başlık taşır (açıklama boş → KurumController üretir)
     if (mb_strlen($seoT) > 60 || (!(str_starts_with($seoK, 'kurum:') && $seoD === '') && (mb_strlen($seoD) < 140 || mb_strlen($seoD) > 160))) {
         $bad[] = $seoK . ' (' . mb_strlen($seoT) . '/' . mb_strlen($seoD) . ')';
     }
@@ -45,3 +51,13 @@ foreach (Tools::active() as $seoTool) {
     }
 }
 $eq('ilgili araçlar: her araçta ≥ 3', $az, []);
+
+// Panel başlığındaki {{ad:anahtar}} parametreden çözülür (kira oranı ve ayı değişince başlık kendiliğinden güncellenir)
+$eq('seo yer tutucu: kira başlığı ay ve oranla çözülür',
+    (bool) preg_match('/^Kira Artış Oranı \p{Lu}\p{Ll}+ \d{4}: %\d+,\d{2}$/u', (string) App\Core\CardValue::fill('Kira Artış Oranı {{kira:uygulama-ay}}: %{{kira:oran}}')), true);
+$eq('seo yer tutucu: bilinmeyen anahtar null', App\Core\CardValue::fill('X {{yok:yok}}'), null);
+
+// Cümle içi küçük harf: kısaltma korunur, "İ" Türkçe kurala göre küçülür (mb_strtolower('İ') "i̇" üretir)
+$seoKc = new ReflectionMethod(App\Controllers\KurumController::class, 'cumleIci');
+$eq('kurum açıklaması: kısaltma korunur, birleşik nokta yok', [$seoKc->invoke(null, 'VİMER (Yurt İçi)'), $seoKc->invoke(null, 'İTO Çağrı Merkezi')],
+    ['VİMER (yurt içi)', 'İTO çağrı merkezi']);

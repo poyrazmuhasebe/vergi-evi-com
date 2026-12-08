@@ -5,12 +5,12 @@ return [
     'slug' => 'binek-oto-gider-kisitlamasi-hesaplama',
     'name' => 'Binek Oto Gider Kısıtlaması Hesaplama',
     'menu_label' => 'Binek Oto Gider Kısıtlaması',
-    'short_desc' => 'Binek otomobil kira, ÖTV-KDV, amortisman ve cari giderlerinde gider yazılabilir tutarı ve kanunen kabul edilmeyen gideri 2020–2026 sınırlarıyla hesaplayın.',
+    'short_desc' => 'Şirket aracı binek otomobilse kira, ÖTV-KDV, amortisman ve cari giderlerde gider yazılabilen tutar ve KKEG, 2020–2026 sınırlarıyla.',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'calc',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Kiralanan ya da satın alınan binek otomobil için kira bedelini, ÖTV ve KDV tutarlarını, maliyet bedelini ve yıllık cari giderleri girin; araç yıllık sınırlara ve %70 kuralına göre gider yazılabilecek tutarı, kanunen kabul edilmeyen gideri (KKEG) ve indirilemeyen KDV\'yi gösterir.',
+    'intro' => 'İşte kullanılan binek otomobilin giderleri kazançtan tamamen indirilemez: kira, ÖTV ve KDV, amortisman ve cari giderlerde yıllık sınırlar ve %70 kuralı uygulanır, aşan kısım kanunen kabul edilmeyen gider (KKEG) olur.',
     'content' => <<<'HTML'
 <h2>Binek otomobil gider kısıtlaması nedir?</h2>
 <p>Ticari kazanç ve serbest meslek kazancı sahipleri ile kurumlar, işte kullandıkları binek otomobillerin giderlerini kazançlarından tamamen indiremez. Gelir Vergisi Kanunu'nun 40. maddesinin birinci fıkrasının (1), (5) ve (7) numaralı bentleri ile 68. maddesinin birinci fıkrasının (4) ve (5) numaralı bentleri 1 Ocak 2020'den itibaren dört ayrı sınır getirir: kiralanan araçta aylık kira sınırı, satın almada ödenen ÖTV ve KDV için gider yazma sınırı, amortismana esas tutar sınırı ve cari giderlerde %70 kuralı. Kurumlar vergisi mükellefleri de aynı hükümlere tabidir.</p>

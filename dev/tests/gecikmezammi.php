@@ -85,7 +85,7 @@ $eq('gz içerik örnek 777,02', str_contains($gzM['content'], '777,02 TL') && st
 $eq('gz SSS %1,067', str_contains(json_encode($gzM['faq'], JSON_UNESCAPED_UNICODE), '%1,067 '), true);
 $eq('gz içerik 12028 örneği', str_contains($gzM['content'], '708,47 TL') && str_contains($gzM['content'], '12028 sayılı'), true);
 
-// Kip (02.12.2026): belediye ve diğer 6183 kapsamı alacaklar — docs/arastirma/yeni-araclar/kip-gecikmezammi-belediye.md §4
+// Kip (02.12.2026): belediye ve diğer 6183 kapsamı alacaklar
 $gzA = Gz::turAyarlari();
 $gzK = static fn (string $tur, float $t, string $v, string $o) => Gz::hesapla($t, $d($v), $d($o), $gzR, $gzA[$tur][0], $gzA[$tur][1]);
 $gz = $gzK('belediye', 10000, '2026-01-31', '2026-04-30');

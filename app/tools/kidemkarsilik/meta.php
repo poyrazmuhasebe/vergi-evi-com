@@ -8,10 +8,10 @@ return [
     'icon' => 'users',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Çalışanların işe giriş tarihlerini ve giydirilmiş ücretlerini girin; değerleme günündeki kıdem tavanıyla toplam kıdem tazminatı karşılığını, isteğe bağlı basit TMS 19 tahminini, önceki bakiyeye göre ayrılacak tutarı ve kaydını görün.',
+    'intro' => 'Dönem sonu kapanışında ayrılan kıdem tazminatı karşılığı, işletmenin çalışanlarına ileride ödeyebileceği kıdem tazminatının o günkü tutarıdır; değerleme günündeki tavan esas alınır, istenirse basit bir TMS 19 tahmini de yapılır.',
     'content' => <<<'HTML'
 <h2>Kıdem tazminatı karşılığı nedir?</h2>
-<p>Kıdem tazminatı karşılığı, işletmenin çalışanlarına ileride ödeyebileceği kıdem tazminatı yükümlülüğünün dönem sonundaki tutarıdır. 1475 sayılı İş Kanunu md. 14'e göre en az bir yıl çalışmış ve kanunda sayılan nedenlerle ayrılan işçiye her tam yıl için 30 günlük giydirilmiş brüt ücret tutarında tazminat ödenir; bir yıldan artan süreler oranlanır ve ücret, ayrılma tarihindeki kıdem tazminatı tavanını aşamaz. Karşılık, bu hesabın değerleme gününde bütün çalışanlar için yapılmasıyla bulunur.</p>
+<p>Kıdem tazminatı karşılığı, işletmenin çalışanlarına ileride ödeyebileceği kıdem tazminatı yükümlülüğünün dönem sonundaki tutarıdır. 1475 sayılı İş Kanunu md. 14'e göre en az bir yıl çalışmış ve kanunda sayılan nedenlerle ayrılan işçiye her tam yıl için 30 günlük giydirilmiş brüt ücret tutarında tazminat ödenir; bir yıldan artan süreler oranlanır ve ücret, ayrılma tarihindeki kıdem tazminatı tavanını aşamaz. Karşılık, bu hesabın değerleme gününde bütün çalışanlar için yapılmasıyla bulunur. Ayrılan tek bir işçiye ödenecek tutar için <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı hesaplama</a> sayfasını kullanın.</p>
 <p>Araç iki tutar hesaplar:</p>
 <ul>
 <li><strong>Kanuni tutar:</strong> Çalışanların tamamı değerleme gününde tazminat hakkı doğuracak şekilde ayrılsaydı ödenecek toplam tutar. Tek düzen hesap planında karşılık genellikle bu tutarla ayrılır.</li>

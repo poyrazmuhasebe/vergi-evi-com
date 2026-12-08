@@ -9,10 +9,10 @@ use App\Core\Logger;
 use App\Core\Settings;
 
 /**
- * Otomatik güncelleme yöneticisi (BRIEF "OG" API anlaşması): kaynak sorgusu → doğrulama → (güvenliyse) uygulama ya da öneri,
+ * Otomatik güncelleme yöneticisi (API anlaşması): kaynak sorgusu → doğrulama → (güvenliyse) uygulama ya da öneri,
  * geçmiş kaydı, öneri onay/ret, geri alma ve cron koşusu. Panel (OtomatikGuncellemeController) ve app/cli/guncelle.php kullanır.
  *
- * OG v2 hattı (docs/denetim/og-v2-mimari.md §2): değerlendir (çek, ayrıştır, Dogrulayici: biçim + süreklilik + Profiller) →
+ * Otomatik güncelleme hattı: değerlendir (çek, ayrıştır, Dogrulayici: biçim + süreklilik + Profiller) →
  * politika (karma uygulama) → GÖLGE (Golge: tek işlemde yaz, tüm araç sayfaları + formül taban testleri, ROLLBACK) → uygula / öneri /
  * KARANTİNA. Karantina (biçim bozuk B, makul aralık dışı ya da ölçek hatası B/D, gölge duman başarısız F) hiç uygulanmaz ve onaya da
  * sunulmaz; geçmişte durum 'karantina' + JSON 'karantina' (kategori, nedenler) ve 'golge' özeti, ayrıca Notlar::ekle. Gölge yapılamazsa
@@ -466,7 +466,7 @@ final class Yonetici
         if (in_array($durum, Sonuc::BASARISIZ, true)) {
             Logger::info('Otomatik güncelleme ' . $kod . ' (' . $tetik . '): ' . $mesaj);
         }
-        // Notlar (tek giriş noktası; dalga 2'de guncelleme_not tablosuna da yazılır)
+        // Notlar (tek giriş noktası; guncelleme_not tablosuna da yazılır)
         $ayrinti = ['durum' => $durum, 'mesaj' => $mesaj, 'tetik' => $tetik];
         if ($durum === Sonuc::KARANTINA) {
             $alarm = !empty($karantina['alarm']);
@@ -754,7 +754,7 @@ final class Yonetici
         $simdi ??= new \DateTimeImmutable('now', new \DateTimeZone(self::SAAT_DILIMI));
         $gunIci = null;
         if (!$zorla && !self::cronZamaniMi($simdi, Settings::get('otomatik_guncelleme_son_calisma'))) {
-            // Gün içi ek kontrol (OG v2 karar 6): yalnız GİB takvim kaynağı, son güne yakın kayıt varken 12:00/15:00/17:30
+            // Gün içi ek kontrol: yalnız GİB takvim kaynağı, son güne yakın kayıt varken 12:00/15:00/17:30
             $gunIci = $kod === null ? $this->gunIciDilim($simdi) : null;
             if ($gunIci === null) {
                 return ['calisti' => false, 'neden' => 'zamani_degil', 'sonuclar' => []];
@@ -770,7 +770,7 @@ final class Yonetici
         }
         try {
             if ($gunIci !== null) {
-                // Gün içi dilim KİLİT ALINDIKTAN SONRA işaretlenir (denetim m2): kilit meşgulse dilim tüketilmez, sonraki cron dener.
+                // Gün içi dilim KİLİT ALINDIKTAN SONRA işaretlenir: kilit meşgulse dilim tüketilmez, sonraki cron dener.
                 Settings::set(Kaynaklar\GibVergiTakvimi::GUN_ICI_AYARI, $gunIci);
             }
             if (!$zorla && $kod === null) {
@@ -831,7 +831,7 @@ final class Yonetici
                 }
             }
             if ($kod === null) {
-                // Notlar (İP-3): ardışık hata sayacı (3 koşuda ALARM) + gecenin tek özet notu
+                // Notlar: ardışık hata sayacı (3 koşuda ALARM) + gecenin tek özet notu
                 GeceNotlari::isle($sonuclar, $kosular, $simdi, array_map(static fn (Kaynak $x): string => $x->ad(), $this->kaynaklar()), $this->depo->db());
             }
             return ['calisti' => true, 'neden' => '', 'sonuclar' => $sonuclar, 'golge' => $kosular, 'on_deneme' => $onDeneme]
@@ -934,7 +934,7 @@ final class Yonetici
         return $dilim;
     }
 
-    /** Geçmiş kaydını görünüm/JSON biçimine çevirir (GORUNUM-VERILERI.md "Geçmiş satırı"). */
+    /** Geçmiş kaydını görünüm/JSON biçimine çevirir. */
     public function gecmisSatiri(array $r): array
     {
         $veri = self::jsonCoz($r['degisiklikler'] ?? null);

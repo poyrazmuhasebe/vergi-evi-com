@@ -8,7 +8,7 @@ return [
     'icon' => 'users',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Rapor türünü, son 12 ayın prime esas kazanç toplamını ve prim gününü, yatarak ve ayakta tedavi günlerini girin. SGK\'nın ödeyeceği geçici iş göremezlik ödeneğini (rapor parası) 2026 alt ve üst sınırlarıyla hesaplayın.',
+    'intro' => 'İstirahat raporlu günler için SGK doğrudan çalışana geçici iş göremezlik ödeneği, yani rapor parası öder. Tutar son 12 ayın prime esas kazancına, yatarak ya da ayakta tedaviye ve 2026 alt ve üst sınırlarına bağlıdır.',
     'content' => <<<'HTML'
 <h2>Rapor parası nedir?</h2>
 <p>Sigortalı çalışan hastalık, iş kazası, meslek hastalığı ya da doğum nedeniyle istirahat raporu aldığında çalışamadığı günler için SGK'dan <strong>geçici iş göremezlik ödeneği</strong> alır. Halk arasında bu ödemeye rapor parası denir. Ödenek 5510 sayılı Kanun'un 18. maddesine dayanır ve SGK tarafından doğrudan çalışanın hesabına yatırılır. İşveren rapor günleri için ücret ödemek zorunda değildir. Toplu iş sözleşmesi ya da iş sözleşmesiyle maaşın ödenmeye devam edeceği kararlaştırılabilir.</p>

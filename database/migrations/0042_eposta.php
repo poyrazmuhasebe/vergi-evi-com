@@ -5,7 +5,7 @@ use App\Core\Database;
 use App\Core\Settings;
 
 /*
- * E-posta altyapısı (App\Core\Mailer; Yönetim → E-posta, docs/panel/eposta-dns.md):
+ * E-posta altyapısı (App\Core\Mailer; Yönetim → E-posta):
  *  - settings (grup 'eposta'): mail_from (gönderici adresi, varsayılan noreply@alanadi.com) ve mail_from_name
  *    (gönderici adı, "Site Adı"). Etiketleri boştur: Site Ayarları ekranında görünmez, yalnız tam yöneticinin
  *    "E-posta ayarları ve test" ekranından değiştirilir. Yalnız eksikse eklenir (0032 deseni). İdempotent.

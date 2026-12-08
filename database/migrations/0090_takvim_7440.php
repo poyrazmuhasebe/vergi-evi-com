@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Takvim;
 
 /*
- * Beyanname takvimi kapsam ekleme (2026-12-06): 7440 sayılı Kanun yapılandırma taksitleri (md. 9/1-b: ilk taksit Haziran 2023, aylık en
+ * Beyanname takvimi kapsam ekleme: 7440 sayılı Kanun yapılandırma taksitleri (md. 9/1-b: ilk taksit Haziran 2023, aylık en
  * çok 48 taksit; 43.–48. taksit Aralık 2026 – Mayıs 2027). İçerik dosyalarından (Takvim::seedRows) YALNIZ "yapilandirma" türünün
  * kayıtları Takvim::importMissing ile eklenir: aynı başlık aynı tarihte ya da ±15 gün içinde varsa eklenmez; var olan, panelden
  * eklenmiş, düzenlenmiş ya da pasifleştirilmiş kayıtlara ve diğer türlere dokunulmaz. Tekrar çalışması zararsız.

@@ -61,7 +61,7 @@ $eq('kredi tahsis 530 BSMV dahil aşım', Kr::plan(100000.0, 3.5, 12, 15.0, 15.0
 $krP15 = ['bsmvTuketici' => 15.0, 'tahsisBsmv' => 5.0] + $krP;
 $eq('kredi tahsis BSMV oranı türe göre', [Kr::tahsisBsmvOrani('tuketici', $krP15), Kr::tahsisBsmvOrani('ticari', $krP15), Kr::tahsisBsmvOrani('konut', $krP15),
     Kr::tahsisBsmvOrani('ozel', $krP15)], [15.0, 5.0, 0.0, 5.0]);
-// Denetim Y2-A §8.4: konut kredisi — üzerine kayıtlı konut yoksa faiz ve tahsis BSMV'si istisna (6802 md. 29/1-y); varsa %15 (98/11591 md. 1/1-ğ)
+// Konut kredisi — üzerine kayıtlı konut yoksa faiz ve tahsis BSMV'si istisna (6802 md. 29/1-y); varsa %15 (98/11591 md. 1/1-ğ)
 $eq('kredi konut kayıtlı konut var: vergiler ve tahsis BSMV', [Kr::vergiler('konut', $krP15, true), Kr::tahsisBsmvOrani('konut', $krP15, true)], [[0.0, 15.0], 15.0]);
 $q = Kr::sorgu(['tutar' => '2.000.000', 'oran' => '2,79', 'vade' => '120', 'tur' => 'konut', 'tahsis' => '10.000', 'tahsis_bsmv' => 'haric'], $krP15);
 $eq('kredi konut ilk konut tahsis 10.000 → 10.000 (denetçi vakası)', [$q['in']['konut_var'], $q['sonuc']['tahsis'], $q['sonuc']['tahsisBsmvT'], $q['sonuc']['bsmv'], $q['sonuc']['bsmvT']],
@@ -78,7 +78,7 @@ $eq('kredi sorgu tahsis BSMV hariç 525 aşım (tüketici %15)', [$q['sonuc']['t
 $q = Kr::sorgu(['tutar' => '100.000', 'oran' => '3,5', 'vade' => '12', 'tur' => 'ticari', 'tahsis' => '525'], $krP15);
 $eq('kredi sorgu ticari tahsis BSMV %5', [$q['sonuc']['tahsisNet'], $q['sonuc']['tahsisBsmvT']], [500.0, 25.0]);
 
-// Kip (02.12.2026): eşit anaparalı ve balon ödemeli plan — docs/arastirma/yeni-araclar/kip-kredi-esitanapara-balon.md §4
+// Kip (02.12.2026): eşit anaparalı ve balon ödemeli plan
 $r = Kr::plan(100000.0, 3.0, 12, 15.0, 15.0, null, 'tuketici', 5.0, true, 5.0, 'esit_anapara');
 $near('kredi eşit anapara 1. ay', [$r['rows'][0]['faiz'], $r['rows'][0]['kkdf'], $r['rows'][0]['bsmv'], $r['rows'][0]['anapara'], $r['rows'][0]['taksit'], $r['rows'][0]['kalan']], [3000, 450, 450, 8333.33, 12233.33, 91666.67]);
 $near('kredi eşit anapara 2. ve 12. ay', [$r['rows'][1]['taksit'], $r['rows'][11]['anapara'], $r['rows'][11]['faiz'], $r['rows'][11]['taksit']], [11908.33, 8333.37, 250, 8658.37]);

@@ -5,12 +5,12 @@ return [
     'slug' => 'mazeret-izni-hesaplama',
     'name' => 'Mazeret İzni Hesaplama',
     'menu_label' => 'Mazeret İzni',
-    'short_desc' => 'Evlilik, ölüm, babalık ve engelli çocuk izinlerinin işçi (4857) ve memur (657) için kaç gün olduğunu, iznin son gününü ve işe dönüş tarihini hesaplayın.',
+    'short_desc' => 'Evlilik, ölüm, babalık ya da engelli çocuk izni işçide (4857) ve memurda (657) kaç gün, işe hangi gün dönülür?',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Statünüzü ve izne neden olan olayı seçin, izin başlangıç tarihini (babalık ve koruyucu aile izninde ayrıca doğum ya da teslim tarihini) girin. Araç kanuni izin süresini, iznin son gününü ve işe dönüş tarihini takvim günü ya da iş günü esasıyla hesaplar.',
+    'intro' => 'Mazeret izni; evlilik, yakın birinin ölümü ya da eşin doğumu gibi olaylarda verilen, yıllık izinden düşülmeyen izindir ve süresi işçi ile memurda farklıdır. Son gün ve işe dönüş tarihi takvim günü ya da iş günü esasıyla belirlenir.',
     'content' => <<<'HTML'
 <h2>Mazeret izni nedir?</h2>
 <p>Mazeret izni; evlenme, yakın bir kişinin ölümü, eşin doğum yapması gibi olaylarda çalışana verilen ve kural olarak <strong>ücretli</strong> olan izindir (işçinin koruyucu aile izni ücretsizdir) ve yıllık izinden düşülmez. İşçiler için 4857 sayılı İş Kanunu'nun ek 2. maddesi, devlet memurları için 657 sayılı Devlet Memurları Kanunu'nun 104. maddesi uygulanır. İki kanunda süreler farklıdır.</p>

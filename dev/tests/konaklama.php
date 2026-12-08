@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Konaklama Vergisi Hesaplama (app/tools/konaklama): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/konaklama-vergisi-hesaplama.md §4),
+ * Konaklama Vergisi Hesaplama (app/tools/konaklama): mevzuat dosyasındaki çözülmüş örnekler,
  * kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 
@@ -43,13 +43,12 @@ for ($i = 1; $i <= 2000; $i++) {
         || abs($r['konaklama_vergisi'] - round($r['matrah'] / 100 + 1e-9, 2)) > 1e-9 || abs(round($t, 2) - $r['toplam'] - $r['toplam_farki']) > 1e-6 || $r['toplam_farki'] < -1e-9 && abs($r['toplam_farki']) > 0.0100001 ? 1 : 0;
 }
 $eq('kn ters: 2.000 tutarda vergi = matrah × oran, toplam farkı ≤ 1 kuruş', $bozuk, 0);
-// Denetim M5 (C10, C10b)
 $s = $knS(['tarih' => '2026-12-01', 'tutar' => '1.000,05', 'tur' => 'dahil']);
 $near('kn denetim C10', [$s['sonuc']['matrah'], $s['sonuc']['konaklama_vergisi'], $s['sonuc']['kdv'], $s['sonuc']['toplam'], $s['sonuc']['toplam_farki']], [900.94, 9.01, 90.09, 1000.04, 0.01]);
 $eq('kn denetim C10 notları', count($s['notlar']), 2);
 $r = $knR(['tarih' => '2026-12-01', 'tutar' => '10.000,08', 'tur' => 'dahil', 'kdv' => '20']);
 $near('kn denetim C10b', [$r['matrah'], $r['konaklama_vergisi'], $r['kdv'], $r['toplam']], [8264.52, 82.65, 1652.90, 10000.07]);
-// Denetim m10: gönderilmiş boş tarih ve geçersiz kip hata verir
+// Gönderilmiş boş tarih ve geçersiz kip hata verir
 $eq('kn boş tarih gönderildi', [$knS(['tarih' => '', 'tutar' => '100'])['hata'], $knS(['kip' => 'gece', 'giris' => '2026-12-01', 'cikis' => '', 'tutar' => '100'])['hataAlan']], [Kn::HATA_TARIH, 'cikis']);
 $eq('kn geçersiz kip', $knS(['kip' => 'x', 'tarih' => '2026-12-01', 'tutar' => '100'])['hata'], 'Hesap türünü seçin (tek tarih ya da gece gece).');
 // Gece gece: 366 gece sınırı, %20 KDV

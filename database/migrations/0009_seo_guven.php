@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Faz 3 (SEO ve güven):
+ * SEO ve güven:
  *  - hata_bildirimleri tablosu (/hata-bildir)
  *  - seo_meta: database/content/seo.php başlık/açıklamaları — yalnız kaydı olmayan ya da başlığı ve açıklaması boş rotalara
  *  - varsayılan paylaşım görseli PNG (media og-default varsayılan yolu; yüklenmiş özel görsel varsa o kullanılmaya devam eder)

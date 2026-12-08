@@ -1,6 +1,6 @@
 <?php
 /**
- * Yönetim paneli: Güncelleme notları (OG v2 İP-7; K2: bildirim yalnız panelde, e-posta yok). Tek yerde: okunmamış uyarı/alarm özeti,
+ * Yönetim paneli: Güncelleme notları (K2: bildirim yalnız panelde, e-posta yok). Tek yerde: okunmamış uyarı/alarm özeti,
  * onay bekleyen öneriler (gölge kanıtıyla; onay/ret mevcut uçlara), karantina kuyruğu (son 30 gün, neden + gölge kanıtı) ve süzülebilir
  * not listesi (önem, kaynak, tür, okunmamış; tek / seçilen / süzgece uyan tümü okundu). JS kapalıyken her şey form ile çalışır;
  * assets/js/admin-guncelleme-notlar.js yalnız "tümünü seç" ve seçim sayısı ekler. Not başlığı kod kalıbıdır; ayrıntıdaki kaynak metni

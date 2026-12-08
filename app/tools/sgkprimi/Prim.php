@@ -110,7 +110,7 @@ final class Prim
         $gssIsciOran = $p['sgkIsci'] - $p['myoIsci'];
         $kvOran = $p['sgkIsveren'] - $p['myoIsveren'] - $p['gssIsveren'];
         if ($p['asgari'] <= 0 || $p['katsayi'] < 1 || $gssIsciOran < 0 || $kvOran < -1e-9 || $puan < 0 || $puan > $p['sgkIsveren']) {
-            throw new \InvalidArgumentException('Bu hesap için gerekli SGK oranları tanımlı değil; lütfen daha sonra tekrar deneyin.'); // oran ayarları tutarsız
+            throw new \InvalidArgumentException('SGK prim oranları eksik ya da birbiriyle uyumsuz; prim hesaplanamadı. Sorunu Hata bildirin bağlantısından iletin.'); // oran ayarları tutarsız
         }
         $taban = $p['asgari'] / 30 * $gun;
         $tavan = $taban * $p['katsayi'];

@@ -29,7 +29,7 @@ final class Ayristirici
         'mutlak' => [1, 1], 'isaret' => [1, 1], 'kok' => [1, 1], 'dilim' => [2, 2], 'dilim_marjinal' => [2, 2],
         'tablo_bul' => [2, 3], 'tablo_tarih' => [2, 3], 'gun_farki' => [2, 2], 'yili' => [1, 1], 'ayi' => [1, 1], 'gunu' => [1, 1],
         'kurus' => [1, 1], 'yuvarla_tam' => [1, 2],
-        // Dalga 3a ekleri (docs/panel/formul-dil-ekleri.md)
+        // Formül dili ekleri
         'ay_ekle' => [2, 2], 'ay_farki' => [2, 2], 'gun_ekle' => [2, 2], 'tarih' => [3, 3], 'ay_sonu' => [1, 1], 'haftanin_gunu' => [1, 1],
         'us' => [2, 2], 'bos' => [0, 0], 'bos_mu' => [1, 1], 'tablo_bul_alt' => [2, 3], 'tablo_tam' => [2, 4],
         'satir' => [0, 0], 'onceki' => [2, 2], 'hucre' => [3, 3], 'satir_sayisi' => [1, 1], 'topla' => [2, 2], 'son' => [2, 3],

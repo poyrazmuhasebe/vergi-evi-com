@@ -22,9 +22,9 @@ final class Controller
     public const LIMIT_IP = 10;
     /** Kullanıcı kodu başına 15 dk'da başarısız GİB girişi. */
     public const LIMIT_CODE = 5;
-    /** Kullanıcı kodu başına günde (24 saat) başarısız GİB girişi (güvenlik denetimi D4). */
+    /** Kullanıcı kodu başına günde (24 saat) başarısız GİB girişi. */
     public const LIMIT_CODE_DAY = 10;
-    /** Site geneli dakikada GİB giriş isteği (denetim O1: 120 → 30; çok IP'li parola püskürtmeye karşı). */
+    /** Site geneli dakikada GİB giriş isteği (120 → 30; çok IP'li parola püskürtmeye karşı). */
     public const LIMIT_ALL = 30;
 
     public function __construct(private readonly array $tool)
@@ -33,7 +33,7 @@ final class Controller
 
     /**
      * GİB giriş sınırı anahtarları: [IP (RateLimit::istemci → IPv6 /64), kod 15 dk, kod günlük]. Kullanıcı kodu anahtara açık yazılmaz:
-     * app_key ile HMAC'lenir (RateLimit dosya adını ayrıca HMAC'ler; kod hiçbir dosyaya, log'a düz girmez — CLAUDE.md güvenlik kuralları).
+     * app_key ile HMAC'lenir (RateLimit dosya adını ayrıca HMAC'ler; kod hiçbir dosyaya, log'a düz girmez; GİB kimlik bilgisi yalnız oturumda tutulur).
      * @return array{0: string, 1: string, 2: string}
      */
     public static function limitKeys(string $ip, string $code): array

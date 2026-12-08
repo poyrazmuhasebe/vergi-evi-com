@@ -8,7 +8,7 @@ return [
     'icon' => 'shield',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Vergi ziyaı cezasını (1 kat, kaçakçılıkta 3 kat), 2026 usulsüzlük ve özel usulsüzlük cezalarını tekerrür artırımı, 376. madde indirimi ve uzlaşma sınırıyla birlikte hesaplayın.',
+    'intro' => 'Vergi ziyaı cezası ziyaa uğratılan vergiye oranla (1 kat, kaçakçılıkta 3 kat) bulunur; usulsüzlük ve özel usulsüzlük cezaları ise cetveldeki maktu tutarlardır. Tekerrür artırımı, 376. madde indirimi ve uzlaşma sınırı 2026 tutarlarıyla uygulanır.',
     'content' => <<<'HTML'
 <h2>Vergi cezası nasıl hesaplanır?</h2>
 <p>213 sayılı Vergi Usul Kanunu (VUK) vergi cezalarını iki ana gruba ayırır. <strong>Vergi ziyaı cezası</strong>, verginin zamanında veya eksiksiz tahakkuk ettirilmemesi hâlinde ziyaa uğratılan vergi üzerinden oranla hesaplanır. <strong>Usulsüzlük</strong> ve <strong>özel usulsüzlük cezaları</strong> ise şekil ve usul kurallarına uyulmamasının karşılığıdır; tutarları kanuna bağlı cetvellerde maktu olarak yer alır ve her yıl yeniden değerleme oranında artırılır. 2026 tutarları, 2025 yeniden değerleme oranı %25,49 uygulanarak VUK Genel Tebliği (Sıra No: 588) ile belirlenmiştir.</p>

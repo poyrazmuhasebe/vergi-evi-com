@@ -167,7 +167,7 @@ final class TakvimUretici
     }
 
     /**
-     * Sektörel ve özel yükümlülükler (2026-12-02 kullanıcı kararı; kitle süzgeci Takvim::KITLELER). Süreler GİB "Beyanname Verme ve
+     * Sektörel ve özel yükümlülükler (kitle süzgeci Takvim::KITLELER). Süreler GİB "Beyanname Verme ve
      * Ödeme Süreleri" tablosu (15.01.2026) ile aynı (adres: 2027 içerik dosyasının başlığı); mali tatil ÖTV, BSMV, ÖİV, ŞOV ve KKDF'ye uygulanmaz (Maliye sirküleri), diğerlerinin
      * son günü 1–20 Temmuz'a düşmez.
      */

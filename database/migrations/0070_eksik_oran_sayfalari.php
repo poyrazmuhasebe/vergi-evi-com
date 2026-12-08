@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Eksik oran sayfaları (dalga AA, eleştiri 3; docs/planlar/dalga-aa.md). İdempotent; SQLite ve MySQL uyumlu.
+ * Eksik oran sayfaları (eleştiri 3). İdempotent; SQLite ve MySQL uyumlu.
  *  - pages (section oranlar): yasal-faiz-orani, reeskont-ve-avans-faiz-orani, kredi-karti-azami-faiz-oranlari, tcmb-doviz-kurlari,
  *    memur-ve-emekli-zam-oranlari — database/content/oranlar.php'den, YALNIZ sayfa yoksa (0057 kalıbı). Var olan (panelden açılmış ya da
  *    düzenlenmiş) sayfaya dokunulmaz.

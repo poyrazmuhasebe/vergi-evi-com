@@ -62,7 +62,7 @@ $sonucAd = ['gelir' => '646', 'gider' => '656', 'yok' => '—'];
       <small class="muted arac-not">Tutarı, kayıtlı değeri ve kuru boş satırlar dikkate alınmaz. 31 Aralık değerlemesinde tüm satırlara tebliğ listesindeki kuru (TCMB döviz alış) girin; diğer günlerde kasadaki efektifler için TCMB efektif alış, diğer dövizli hesaplar için döviz alış kurunu girin.</small>
     </fieldset>
     <?php /* Enter (örtük gönderim) formdaki İLK submit düğmesini tetikler: "Değerlemeyi hesapla" TCMB düğmesinden önce gelir, yoksa
-       Enter elle girilen kurların üzerine TCMB kurlarını yazardı (dış denetim F2b). TCMB düğmesi JS kapalıyken de çalışır (tcmb=1 POST). */ ?>
+       Enter elle girilen kurların üzerine TCMB kurlarını yazardı. TCMB düğmesi JS kapalıyken de çalışır (tcmb=1 POST). */ ?>
     <button class="btn btn-primary btn-block mt-4" type="submit" data-hesapla>Değerlemeyi hesapla</button>
     <div class="mt-2">
       <button class="btn btn-ghost btn-sm" type="submit" name="tcmb" value="1" data-tcmb formnovalidate>TCMB kurlarını değerleme gününe göre doldur</button>

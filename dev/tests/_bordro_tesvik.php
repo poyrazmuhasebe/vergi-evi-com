@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 /**
- * Dış denetim F4 (Aşama 3b): bordro araçlarında Hazine teşviki açık üç seçenek — İmalat / İmalat dışı (VARSAYILAN) / Teşviksiz.
+ * Bordro araçlarında Hazine teşviki açık üç seçenek — İmalat / İmalat dışı (VARSAYILAN) / Teşviksiz.
  * Ortak kural App\Tools\Maas\Tesvik (+ views/tesvik-secimi.php, window.Bordro.tesvik*). Araçlar: asgariucret, maas, nettenbrute,
  * isverenmaliyeti. Kontroller:
  *  1. Puanlar Parametre Merkezi'nden (sgk_tesvik_imalat / sgk_tesvik_diger), sabit değil; eski bağlantı eşlemesi.
- *  2. 33.030 TL brüt (D1.md, elle hesap): maliyet 5 puan 39.223,13 / 2 puan 40.214,03 / teşviksiz 40.874,63; net her üçünde 28.075,50.
+ *  2. 33.030 TL brüt (elle hesap): maliyet 5 puan 39.223,13 / 2 puan 40.214,03 / teşviksiz 40.874,63; net her üçünde 28.075,50.
  *  3. Dört aracın sayfası × üç seçenek: JS kapalı POST yolu (ve GET), varsayılan seçim, uygulanan teşvik cümlesi, eski ?puan= bağlantısı.
  *  4. Formül yolu = kod yolu (yayındaki formul.json, üç seçenek, dört araç).
  *  5. node varsa JS (calc-kit.js + maas-bordro.js) = PHP.
@@ -59,7 +59,7 @@ try {
     Tax::flush();
 }
 
-// --- 2. 33.030 TL brüt: dört aracın motoru, üç seçenek (D1.md örneği; elle: işveren SGK 33.030 × (21,75 − puan) % + işsizlik %2 660,60)
+// --- 2. 33.030 TL brüt: dört aracın motoru, üç seçenek (örneği; elle: işveren SGK 33.030 × (21,75 − puan) % + işsizlik %2 660,60)
 $btElle = static fn (float $puan): float => round(33030 + round(33030 * (21.75 - $puan) / 100, 2) + 660.60, 2);
 $eq('F4 elle hesap = D1.md', [$btElle(5), $btElle(2), $btElle(0)], array_values($btBeklenen));
 $btSatir = [];

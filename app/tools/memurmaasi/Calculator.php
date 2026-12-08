@@ -9,7 +9,7 @@ use App\Core\Num;
 use App\Core\Tax;
 
 /**
- * Memur maaşı (657 s.K. kadrolu memur, kullanıcı girdili; unvan cetveli yok) — docs/arastirma/yeni-araclar/memur-maasi-hesaplama.md.
+ * Memur maaşı (657 s.K. kadrolu memur, kullanıcı girdili; unvan cetveli yok)
  *
  *   Kalemler (her biri ayrı kuruşa): aylık = gösterge × AK; ek gösterge × AK; taban 1000 × TK; kıdem (yıl × 20, 25+ yılda 500) × AK;
  *   yan ödeme = toplam puan × YK; ÖHT, ek ödeme = EYDMA × oran (EYDMA = 9500 × AK, yuvarlanmamış); ilave ödeme 15965 × AK;
@@ -383,7 +383,7 @@ final class Calculator
             throw $h('BES kesintisini 0 ile 1.000.000 TL arasında girin.', 'bes_tutar');
         }
         if (!$ara($g['engelli_indirimi'], 0, 1000000)) {
-            throw $h('Bu engellilik derecesi için indirim tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.', 'engelli'); // ayar: engelli_indirim_tutarlari
+            throw $h('Seçilen engellilik derecesinin indirim tutarı eksik; maaş hesaplanamadı. Hata bildirin bağlantısından haber verin.', 'engelli'); // ayar: engelli_indirim_tutarlari
         }
         if (!$ara($g['kumulatif_matrah'], 0, 10000000000)) {
             throw $h('Kümülatif vergi matrahını 0 ile 10.000.000.000 TL arasında girin.', 'kumulatif');

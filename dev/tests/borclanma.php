@@ -34,7 +34,7 @@ $eq('borclanma form özel kazanç', Borc::formdan(['tur' => 'askerlik', 'gun' =>
 // Form hataları: geçersiz değer sessizce varsayılana dönmez
 $eq('borclanma form doğum sayısı', $err(fn () => Borc::formdan(['tur' => 'dogum', 'dogum' => '5', 'gun' => '720'], 32, 45, $bAlt)), 'Doğum sayısı 1 ile 3 arasında olmalıdır.');
 $eq('borclanma form doğum harf', $err(fn () => Borc::formdan(['tur' => 'dogum', 'dogum' => 'x', 'gun' => '720'], 32, 45, $bAlt)), 'Doğum sayısı 1 ile 3 arasında olmalıdır.');
-// Kip (2026-12-02): yurt dışı artık geçerli tür; geçersiz tür örneği 'xyz', mesaj tür listesine göre
+// Kip: yurt dışı artık geçerli tür; geçersiz tür örneği 'xyz', mesaj tür listesine göre
 $eq('borclanma form tür', $err(fn () => Borc::formdan(['tur' => 'xyz', 'gun' => '720'], 32, 45, $bAlt)), 'Borçlanma türünü listeden seçin.');
 $eq('borclanma form ktip', $err(fn () => Borc::formdan(['tur' => 'dogum', 'gun' => '720', 'ktip' => 'x'], 32, 45, $bAlt)), 'Günlük kazanç seçeneğini belirtin (alt sınır veya kendim belirleyeyim).');
 $eq('borclanma form gün', $err(fn () => Borc::formdan(['tur' => 'dogum', 'gun' => '7,5'], 32, 45, $bAlt)), 'Gün sayısını tam sayı olarak girin (ör. 720).');
@@ -42,7 +42,7 @@ $eq('borclanma form boş kazanç', $err(fn () => Borc::formdan(['tur' => 'dogum'
 $eq('borclanma form oran biçim', $err(fn () => Borc::formdan(['tur' => 'dogum', 'gun' => '720', 'oran' => '3a'], 32, 45, $bAlt)), 'Günlük kazanç ve oranı yalnızca rakam ve ondalık için virgülle girin (ör. 2.500,00).');
 
 // --- Kip: yurt dışı borçlanması (3201 s.K. md. 4; %45, tebliğden 3 ay) ve 5510 md. 41 diğer türler
-// Mevzuat dosyası docs/arastirma/yeni-araclar/kip-borclanma-yurtdisi.md §4 örnekleri (2026: alt 1.101,00, üst 9.909,00)
+// Mevzuat dosyası örnekleri (2026: alt 1.101,00, üst 9.909,00)
 $r = Borc::hesapla('yurtdisi', 1, 720, $bAlt, 45, $bAlt, $bUst);
 $eq('borclanma yurt dışı 720 alt', [$r['gunlukPrim'], $r['toplam'], $r['azamiToplam'], $r['odemeSuresiAy']], [495.45, 356724.0, 3210516.0, 3.0]);
 $eq('borclanma yurt dışı 720 üst', Borc::hesapla('yurtdisi', 1, 720, $bUst, 45, $bAlt, $bUst)['toplam'], 3210516.0);

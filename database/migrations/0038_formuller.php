@@ -9,7 +9,7 @@ use App\Core\Formul\Tanim;
 use App\Core\Migrator;
 
 /*
- * Hesaplama formülleri (docs/panel/formul-sistemi.md):
+ * Hesaplama formülleri:
  *  - formuller: araç başına bir kayıt (arac_slug = araç MODÜL adı, ör. "kirastopaji"; URL slug'ı değişse de sabit kalır),
  *    yayindaki_surum (NULL → araç koddaki hesabı kullanır).
  *  - formul_surumleri: her kayıt yeni sürüm (tanım JSON, değiştiren yönetici, not, test sonucu, yayında mı). Silinmez.

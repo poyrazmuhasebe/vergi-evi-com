@@ -8,8 +8,8 @@ return [
     'name' => 'Emlakçı Komisyonu Hesaplama (Satış ve Kira, KDV)',
     'menu_label' => 'Emlakçı Komisyonu',
     'category' => 'ticari-hesaplamalar',
-    'short_desc' => 'Satışta bedelin %4\'ü, kiralamada bir aylık kira sınırıyla emlakçı hizmet bedelini, KDV\'sini ve alıcı ile satıcıya düşen payı yönetmeliğe göre hesaplayın.',
-    'intro' => 'Satış bedelini ya da aylık kirayı girin; Taşınmaz Ticareti Hakkında Yönetmelik\'teki azami hizmet bedelini, KDV\'yi ve tarafların payını görün. Daha düşük bir oran ya da tutar anlaştıysanız onu girebilirsiniz; sınırı aşan tutar azamiye çekilir.',
+    'short_desc' => 'Emlakçı komisyonu: satışta bedelin %4\'ü, kiralamada bir aylık kira sınırıyla hizmet bedeli, KDV\'si ve taraflara düşen pay.',
+    'intro' => 'Emlakçının alabileceği hizmet bedeli Taşınmaz Ticareti Hakkında Yönetmelik\'le sınırlıdır; alıcı ve satıcı için ayrı sözleşme yapılsa da tek bedel alınır. Daha düşük bir oran anlaşıldıysa o girilir, sınırı aşan tutar azamiye çekilir.',
     'content' => <<<'HTML'
 <h2>Emlakçı komisyonu nasıl hesaplanır?</h2>
 <p>Emlakçının (yetki belgeli taşınmaz ticareti işletmesinin) alabileceği hizmet bedeli Taşınmaz Ticareti Hakkında Yönetmelik'in 20. maddesinde sınırlanmıştır. Alım satımda hizmet bedeli, satış bedelinin KDV hariç <strong>%4'ünü</strong>; kiralamada KDV hariç <strong>bir aylık kira</strong> bedelini geçemez. Bu tutarlar toplam sınırdır: alıcı ve satıcı (kiracı ve kiraya veren) için ayrı yetki sözleşmesi yapılsa da tek hizmet bedeli alınır ve aksi kararlaştırılmadıkça taraflarca eşit ödenir. Satışta yaygın olarak söylenen "alıcıdan %2, satıcıdan %2" bu eşit paylaşımın sonucudur.</p>
@@ -50,7 +50,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Yönetmelik yetki belgeli işletmelere uygulanır; güvenli ödeme sistemi kullanım bedeli ve emlakçının gelir vergisi hesaba katılmaz. Madde metni ve numarası mevzuat.gov.tr konsolide metninden yeniden doğrulanacaktır. Son kontrol: 02.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Alım satım ve kirada öbür masraflar</h2>
 <ul>
 <li><a href="/araclar/tapu-harci-hesaplama">Tapu harcı hesaplama</a></li>
 <li><a href="/araclar/kira-artis-orani-hesaplama">Kira artış oranı hesaplama</a></li>

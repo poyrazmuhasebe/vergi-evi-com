@@ -6,7 +6,7 @@ namespace App\Tools\Earsiv;
 /**
  * Deneme modu: GİB'e hiç istek atmadan, oturumda tutulan örnek verilerle GİB yanıtlarını taklit eder.
  * Yönetim panelinde "Deneme modu" açıkken ya da girişte "Deneme hesabı" seçildiğinde kullanılır.
- * Yanıt biçimleri docs/E_ARSIV_ANALIZ.md'deki gerçek yanıtlarla aynıdır.
+ * Yanıt biçimleri gerçek yanıtlarla aynıdır.
  */
 final class MockTransport
 {

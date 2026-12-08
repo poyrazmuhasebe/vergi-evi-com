@@ -10,7 +10,7 @@ namespace App\Core\Guncelleme;
  * Geri alma yalnız hedefteki değer hâlâ yazdığımız değerse yapılır (arada elle değiştirildiyse 409, hiçbir şey değişmez).
  * Tablo satırları bugün yürürlükteki kopyaya yazılır; aynı tablonun İLERİ TARİHLİ dönem kopyalarına da (taslak/yayında) yalnız orada
  * bulunmayan satırlar eklenir — yoksa o dönem başlayınca eklenen aylar kaybolurdu. Her kopya ayrı yazımdır (geri al hepsini döndürür).
- * Takvim değişikliği (tur takvim, OG v2 T3): takvim kaydının tarih/açıklama/kaynak alanları yazılır (Depo takvim hedefi); geri alma
+ * Takvim değişikliği (tur takvim): takvim kaydının tarih/açıklama/kaynak alanları yazılır (Depo takvim hedefi); geri alma
  * aynı kuralla (kayıt arada panelden değiştiyse 409). Önbellek temizliği takvim önbelleğini de siler (Cache::clear).
  */
 final class Uygulayici

@@ -5,7 +5,7 @@ return [
     'slug' => 'fazla-mesai-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Aylık brüt ücretten saatlik ücreti bulun; %50 zamlı fazla çalışma ve %25 zamlı fazla sürelerle çalışma ücretinin brüt ve yaklaşık net tutarını hesaplayın.',
+    'intro' => 'Yasal haftalık süreyi aşan her saat için normal saat ücretinin %50 fazlası, sözleşmedeki daha kısa haftayı aşıp yasal sınırı geçmeyen saatler için %25 fazlası ödenir; saat ücreti aylık brüt ücretten çıkar.',
     'content' => <<<'HTML'
 <h2>Fazla mesai nasıl hesaplanır?</h2>
 <p>4857 sayılı İş Kanunu'na göre haftalık çalışma süresi en çok 45 saattir. Bu sürenin üzerindeki çalışmalar <strong>fazla çalışma</strong> sayılır ve her saati için normal saat ücretinin <strong>%50</strong> fazlası ödenir. Sözleşmede haftalık süre 45 saatin altında belirlenmişse (örneğin 40 saat), sözleşme süresini aşan ama 45 saati geçmeyen çalışmalar <strong>fazla sürelerle çalışma</strong>dır ve saat ücretinin <strong>%25</strong> fazlasıyla ödenir.</p>
@@ -48,8 +48,8 @@ return [
 
 <p>Ulusal bayram ve genel tatil günlerindeki çalışma için <a href="/araclar/resmi-tatil-mesaisi-hesaplama">resmî tatil mesaisi hesaplama</a>, izin hakkı ve kullanılmayan izin ücreti için <a href="/araclar/yillik-izin-hesaplama">yıllık izin hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>4857 sayılı İş Kanunu md. 41 (fazla çalışma ve fazla sürelerle çalışma), md. 63 (çalışma süresi), İş Kanununa İlişkin Fazla Çalışma ve Fazla Sürelerle Çalışma Yönetmeliği; 5510 sayılı Kanun md. 80 ve 82; 193 sayılı Gelir Vergisi Kanunu md. 61 ve 103; 488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV-1-b.</p>
-<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): %50 ve %25 zam oranları, serbest zaman karşılıkları ve yıllık 270 saat sınırı için 4857 sayılı İş Kanunu md. 41 (mevzuat.gov.tr güncel metni); 225 saatlik bölen için Yargıtay'ın aylık ücretlilerde 30 gün × 7,5 saat kabulü; ücret damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği (Resmî Gazete 31.12.2025). Yer altı maden işlerinde haftalık 37,5 saati aşan çalışma için zam en az %100'dür (md. 41, 6552 sayılı Kanunla eklenen fıkra); araç bu durumu hesaplamaz.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 41 (fazla çalışma ve fazla sürelerle çalışma), md. 63 (çalışma süresi), İş Kanununa İlişkin Fazla Çalışma ve Fazla Sürelerle Çalışma Yönetmeliği; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 80 ve 82; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 61 ve 103; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> (1) sayılı tablo IV-1-b.</p>
+<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): %50 ve %25 zam oranları, serbest zaman karşılıkları ve yıllık 270 saat sınırı için 4857 sayılı İş Kanunu md. 41 (mevzuat.gov.tr güncel metni); 225 saatlik bölen için Yargıtay'ın aylık ücretlilerde 30 gün × 7,5 saat kabulü; ücret damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). Yer altı maden işlerinde haftalık 37,5 saati aşan çalışma için zam en az %100'dür (md. 41, 6552 sayılı Kanunla eklenen fıkra); araç bu durumu hesaplamaz.</p>
 HTML,
     'faq' => [
         ['q' => 'Saatlik ücret neden 225 saate bölünerek bulunuyor?', 'a' => 'Aylık ücret 30 günlük kabul edilir; haftalık 45 saatlik çalışma 6 güne bölündüğünde günlük ortalama 7,5 saat eder. 30 × 7,5 = 225 saat, uygulamada aylık ücretin saatlik karşılığını bulmak için kullanılır.'],

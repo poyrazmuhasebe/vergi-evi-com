@@ -108,7 +108,7 @@ return [
     'tckn-dogrulama' => 'tckn, tc kimlik, tc no, kimlik numarası, tc kimlik doğrulama',
     'iban-dogrulama' => 'iban, iban kontrol, iban sorgulama, banka hesap numarası, tr iban, swift kodu, bic kodu, swift kodu bulma, banka swift kodu, yurt dışı havale',
     'vergi-dairesi-kodlari' => 'vergi dairesi, vergi dairesi kodu, vd kodu, vergi dairesi listesi',
-    // Yeni araçlar Y1 (2026-12-02; kaynak docs/arastirma/yeni-araclar/arama-talebi.md)
+    // Yeni araçlar Y1
     'enflasyon-hesaplama' => 'enflasyon, tüfe, üfe, yi-üfe, paranın bugünkü değeri, geçmişteki paranın değeri, para değer kaybı, alım gücü, enflasyon farkı, reel getiri, reel maaş artışı, tüfe hesaplama, üfe nafaka, enflasyon tcmb',
     'kdv-beyannamesi-hesaplama' => 'kdv beyannamesi, kdv beyanname, 1 nolu kdv, ödenecek kdv, devreden kdv, indirilecek kdv, hesaplanan kdv, kdv mahsup, tahakkuk fişi devreden kdv, tevkifatlı satış beyanı, kdv iadesi',
     'defter-tutma-usulu-tespiti' => 'defter tutma usulü, işletme defteri, işletme hesabı, bilanço esası, birinci sınıf tüccar, ikinci sınıf tüccar, vuk 177, sınıf değiştirme, bilançoya geçiş, işletmeye dönüş, defter hadleri, defter sınırı',
@@ -123,7 +123,7 @@ return [
     'dava-harci-hesaplama' => 'dava harcı, mahkeme harcı, harç hesaplama, başvurma harcı, peşin harç, nispi harç, maktu harç, ıslah harcı, tamamlama harcı, karar harcı, karar ve ilam harcı, istinaf harcı, temyiz harcı, gider avansı, feragat harcı, karşı dava harcı',
     'vekalet-ucreti-hesaplama' => 'vekalet ücreti, vekâlet ücreti, avukatlık ücreti, avukat ücreti, aaüt, aaut, avukatlık asgari ücret tarifesi, nispi vekalet ücreti, maktu vekalet ücreti, karşı taraf vekalet ücreti, icra vekalet ücreti, tbb tarife',
     'icra-masrafi-hesaplama' => 'icra masrafı, icra takip masrafı, icra açılış masrafı, icra harcı, tahsil harcı, cezaevi harcı, haricen tahsil harcı, peşin harç icra, vekalet suret harcı, tebligat masrafı, icra dosya masrafı, haciz masrafı',
-    // Yeni araçlar Y2 (2026-12-02; kaynak docs/arastirma/yeni-araclar/arama-talebi.md)
+    // Yeni araçlar Y2
     'emlakci-komisyonu-hesaplama' => 'emlakçı komisyonu, emlak komisyonu, emlakçı ücreti, emlakçı hizmet bedeli, kira komisyonu, satış komisyonu, %4 emlak, bir kira bedeli, emlakçı kdv, tapu ve emlakçı masrafı, taşınmaz ticareti yönetmeliği',
     'menkul-kiymet-getiri-hesaplama' => 'repo, repo getirisi, ters repo, hazine bonosu, devlet tahvili, eurobond, fon getirisi, yatırım fonu stopajı, para piyasası fonu, stopaj oranı 0 olan fonlar, tahvil faizi, kira sertifikası, gvk geçici 67',
     'sahis-limited-karsilastirma' => 'şahıs mı limited mi, şahıs şirketi mi limited şirket mi, şirketleşme, limitede geçiş, şahıs şirketi vergisi, limited şirket vergisi, kâr payı stopajı, temettü vergisi, kurumlar vergisi mi gelir vergisi mi',

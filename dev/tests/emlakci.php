@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Emlakçı Komisyonu (app/tools/emlakci): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/emlakci-komisyonu-hesaplama.md §4),
+ * Emlakçı Komisyonu (app/tools/emlakci): mevzuat dosyasındaki çözülmüş örnekler,
  * kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 /*
  * Tek Düzen Hesap Planı — Muhasebe Sistemi Uygulama Genel Tebliği (MSUGT) Sıra No 1 (RG 26.12.1992/21447 mük.) ve
  * hesap planını değiştiren Sıra No 2, 4, 11, 12. Mevzuat verisidir (yıllık parametre değildir). Kaynak ve doğrulama:
- * docs/arastirma/yeni-araclar/oran-tek-duzen-hesap-plani.md §9 (kontrol 02.12.2026): 8 sınıf, 58 grup, 285 büyük defter hesabı.
+ * 8 sınıf, 58 grup, 285 büyük defter hesabı.
  * Satır: [kod, ad, seviye (sinif|grup|hesap), dayanak, not]. Notta "[DOĞRULA]" geçen satırlar sayfada işaretlenir.
  * Sayfa: /oranlar/tek-duzen-hesap-plani ({{tablo:hesap-plani}}, App\Core\OranTablolari::hesapPlani).
  */

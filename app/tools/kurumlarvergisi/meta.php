@@ -7,7 +7,7 @@ return [
     'category' => 'vergi-hesaplamalari',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Ticari bilanço kârından kurumlar vergisi matrahını, %25 ya da %30 oranla hesaplanan vergiyi, indirimli oranları, %10 asgari kurumlar vergisini ve mahsup sonrası ödenecek tutarı 2025, 2026 veya 2027 hesap dönemi için görün.',
+    'intro' => 'Kurumlar vergisi, ticari bilanço kârından başlayıp beyannamedeki sırayla bulunan matraha %25 ya da %30 oranla uygulanır; %10 asgari kurumlar vergisi ve mahsuplar da aynı sırada hesaba girer. 2025, 2026 ve 2027 hesap dönemleri seçilebilir.',
     'content' => <<<'HTML'
 <h2>Kurumlar vergisi nasıl hesaplanır?</h2>
 <p>Kurumlar vergisi, sermaye şirketleri, kooperatifler ve diğer kurumların bir hesap döneminde elde ettiği kurum kazancı üzerinden alınır (5520 sayılı Kurumlar Vergisi Kanunu, KVK). Hesap, ticari bilanço kâr ya da zararından başlar ve beyannamedeki sırayla matraha ulaşılır.</p>

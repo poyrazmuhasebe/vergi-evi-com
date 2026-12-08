@@ -9,7 +9,7 @@ return [
     'category' => 'ticari-hesaplamalar',
     'icon' => 'bank',
     'short_desc' => 'Tutarı TCMB gösterge kurlarıyla TL\'ye ya da başka bir dövize çevirin; geçmiş bir tarihi, döviz veya efektif alış-satış kurunu seçin.',
-    'intro' => 'Tutarı, kaynak ve hedef dövizi, kur tarihini ve kur türünü seçin; Türkiye Cumhuriyet Merkez Bankasının (TCMB) o güne ait gösterge kuruyla TL karşılığını ve çapraz çevirmeyi görün. Hafta sonu ya da tatilde önceki iş gününün kuru kullanılır. Sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'Döviz çevirisi Türkiye Cumhuriyet Merkez Bankasının (TCMB) seçilen güne ait gösterge kuruyla yapılır; iki yabancı para arasında TL üzerinden çapraz çevrilir, hafta sonu ya da tatilde önceki iş gününün kuru kullanılır. Sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>Döviz çevirici ne yapar?</h2>
 <p>Araç, TCMB'nin her iş günü ilan ettiği <strong>gösterge niteliğindeki kurları</strong> kullanır. Seçtiğiniz tarihin kur dosyası TCMB'nin sitesinden sunucumuzda alınır; tutar bu kurla TL'ye, iki yabancı para arasında ise TL üzerinden (çapraz) çevrilir. Kur alınamazsa hesap yapılmaz, tahmini kur gösterilmez.</p>
@@ -73,7 +73,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Resmî işlemde kurun tarihini ve türünü ilgili mevzuat ya da sözleşmeden kontrol edin. Son kontrol: 02.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Kurla yapılan diğer hesaplar</h2>
 <ul>
 <li><a href="/oranlar/tcmb-doviz-kurlari">Bugünkü TCMB döviz kurları tablosu</a></li>
 <li><a href="/araclar/doviz-degerleme-hesaplama">Döviz değerleme hesaplama (dönem sonu)</a></li>

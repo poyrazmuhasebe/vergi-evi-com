@@ -5,7 +5,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Panel güvenliği ve roller (2026-12-01; docs/panel/IS_PLANI.md İP-8, docs/panel/kilavuz-2fa-roller.md):
+ * Panel güvenliği ve roller:
  *  - Roller: admin | icerik | seo | hesap (App\Core\Yetki). Eski 'editor' → 'icerik'; admins.role varsayılanı 'icerik'.
  *  - İsteğe bağlı iki adımlı doğrulama (TOTP): admins.totp_secret (app_key'den türetilen anahtarla şifreli; App\Core\Totp),
  *    totp_enabled, totp_last_step (aynı kodun ikinci kez kullanılmasını engeller), totp_enabled_at.

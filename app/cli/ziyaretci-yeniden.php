@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Ziyaretçi geçmişini yeni ziyaret modeli ve bot sınıflamasıyla yeniden hesaplar (ziyaretçi v2, Z2 dalga 1; migration 0082;
- * kullanıcı kararı 4: yeni bot süzgeci geçmişe de uygulanır).
+ * Ziyaretçi geçmişini yeni ziyaret modeli ve bot sınıflamasıyla yeniden hesaplar (migration 0082;
+ * yeni bot süzgeci geçmişe de uygulanır).
  *   php app/cli/ziyaretci-yeniden.php            son 30 gün (bugün dahil); yalnız bekliyorsa (ayar ziyaretci_siniflama_surum)
  *   php app/cli/ziyaretci-yeniden.php --zorla    bekliyor olmasa da yeniden hesapla
  *   php app/cli/ziyaretci-yeniden.php --gun=7    gün sayısı (1–30)

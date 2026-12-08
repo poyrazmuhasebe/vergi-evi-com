@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /*
  * Parametre merkezi (/oranlar/parametre-merkezi) BEYAZ LİSTESİ ve dayanak eşlemesi.
- * Kaynak: docs/arastirma/yeni-araclar/oran-parametre-merkezi.md §4 (kontrol 02.12.2026). Yalnız bu dosyadaki anahtarlar sayfada gösterilir;
+ * Yalnız bu dosyadaki anahtarlar sayfada gösterilir;
  * site ayarları (e-posta, güvenlik, admin yolu vb.) ve iç anahtarlar (parametre_yili, *_kaynak, *_donem, fo_*, yapilandirma_* durum)
  * burada YOKTUR ve eklenmemelidir. Değer canlı okunur (Tax::getAt: yayındaki dönemli değer, yoksa Site Ayarları).
  * Satır: anahtar => [konu, görünen ad, birim (% | binde | TL | € | puan | gün | hafta | ay | yıl | saat | tarih | json | ''),
@@ -22,7 +22,7 @@ return [
     'sgk_isci_orani' => ['SGK prim', 'SGK işçi payı', '%', '5510 md. 81–82; 4447 md. 49', 'olay', 'sgk.gov.tr', '/oranlar/sgk-taban-tavan'],
     'issizlik_isci_orani' => ['SGK prim', 'İşsizlik sigortası işçi payı', '%', '4447 md. 49', 'olay', 'mevzuat.gov.tr', '/oranlar/sgk-taban-tavan'],
     'sgk_isveren_orani' => ['SGK prim', 'SGK işveren payı — teşviksiz', '%', '5510 md. 81–82; 4447 md. 49', 'olay', 'sgk.gov.tr', '/oranlar/sgk-taban-tavan'],
-    // sgk_isveren_tesvik_puani listeden çıkarıldı (dış denetim F4, 06.12.2026): hiçbir araç okumuyor; bordro araçları sgk_tesvik_* kullanır.
+    // sgk_isveren_tesvik_puani listeden çıkarıldı: hiçbir araç okumuyor; bordro araçları sgk_tesvik_* kullanır.
     'issizlik_isveren_orani' => ['SGK prim', 'İşsizlik sigortası işveren payı', '%', '4447 md. 49', 'olay', 'mevzuat.gov.tr', '/oranlar/sgk-taban-tavan'],
     'sgk_tavan_katsayi' => ['SGK prim', 'SGK tavanı = brüt asgari ücret × katsayı', 'kat', '5510 md. 81–82; 4447 md. 49', 'olay', 'sgk.gov.tr', '/oranlar/sgk-taban-tavan'],
     'sgkprimi_myo_isci' => ['SGK prim', 'SGK primi: malullük, yaşlılık ve ölüm sigortası işçi payı — 5510 md. 81/1-a', '%', '5510 md. 81; 7566 s.K.', 'olay', 'sgk.gov.tr', '/araclar/sgk-primi-hesaplama'],

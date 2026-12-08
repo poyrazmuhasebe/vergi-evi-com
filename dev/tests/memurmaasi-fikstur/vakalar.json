@@ -1,0 +1,734 @@
+{
+ "baslik": "Memur maaşı hesaplama — test vakaları",
+ "kontrol_tarihi": "2026-12-02",
+ "parametreler": {
+  "aylik_katsayi": {
+   "2026-01-01": 1.387871,
+   "2026-07-01": 1.575512
+  },
+  "taban_katsayi": {
+   "2026-01-01": 22.722793,
+   "2026-07-01": 25.794915
+  },
+  "yan_odeme_katsayi": {
+   "2026-01-01": 0.440141,
+   "2026-07-01": 0.499649
+  },
+  "eydma_gostergesi": 9500,
+  "taban_gostergesi": 1000,
+  "kidem_gosterge_yil": 20,
+  "kidem_gosterge_25yil": 500,
+  "es_gostergesi": 2273,
+  "cocuk_gostergesi": 250,
+  "cocuk_0_6_kat": 2,
+  "engelli_cocuk_artis_yuzde": 60,
+  "ts_ikramiyesi_gostergesi": 707,
+  "ilave_odeme_gostergesi": 15965,
+  "p5510": {
+   "myo_personel": 9,
+   "myo_isveren": 12,
+   "gss_personel": 5,
+   "gss_isveren": 7.5
+  },
+  "p5434": {
+   "kesenek": 16,
+   "kurum": 20,
+   "gss_kurum": 12,
+   "yansima": [
+    [
+     8400,
+     255
+    ],
+    [
+     7800,
+     215
+    ],
+    [
+     7000,
+     195
+    ],
+    [
+     5400,
+     165
+    ],
+    [
+     3600,
+     145
+    ],
+    [
+     2800,
+     85
+    ],
+    [
+     0,
+     55
+    ]
+   ]
+  },
+  "gv_tarife_ucret": [
+   [
+    190000,
+    15
+   ],
+   [
+    400000,
+    20
+   ],
+   [
+    1500000,
+    27
+   ],
+   [
+    5300000,
+    35
+   ],
+   [
+    null,
+    40
+   ]
+  ],
+  "asgari_ucret_brut": 33030,
+  "damga_binde": 7.59,
+  "engelli_indirim": {
+   "1": 12000,
+   "2": 7000,
+   "3": 3000
+  },
+  "asgari_gv_istisnasi_2026": [
+   4211.33,
+   4211.33,
+   4211.33,
+   4211.33,
+   4211.33,
+   4211.33,
+   4537.75,
+   5615.1,
+   5615.1,
+   5615.1,
+   5615.1,
+   5615.1
+  ],
+  "asgari_dv_istisnasi": 250.7
+ },
+ "yuvarlama": "Her kalem ayrı ayrı 2 ondalığa (yarım yukarı); GV kümülatif tarifeyle, ay farkı alınıp yuvarlanır. Asgari ücret GV istisnası Bordro::asgariIstisna ile aynı (4. ayda kayan nokta yüzünden 4.211,32 çıkabilir — ±0,01 tolerans).",
+ "kumulatif_varsayim": "KARAR (koordinatör 2026-12-02): kümülatif matrah isteğe bağlı alan; boşsa (ay−1) × bu ayın aylık GV matrahı ('her ay aynı maaş') ve sonuçta 'tahmini' etiketi (sonuc.kumulatif_tahmini=true). V1/V1b farkı bu varsayımın etkisini gösterir.",
+ "vakalar": [
+  {
+   "id": "V1",
+   "ad": "GİH memur 9/1, bekar, sendikasız, 5510 4/c, Temmuz 2026, kümülatif girilmedi → (ay−1) × aylık matrah (TAHMİNİ)",
+   "donem": "2026-2",
+   "ay": 7,
+   "girdi": {
+    "derece": 9,
+    "kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "oht_oran": 40,
+    "ek_odeme_oran": 85,
+    "sendika": false,
+    "sendika_aidati": 0.0,
+    "es_yardimi": false,
+    "cocuklar": [],
+    "rejim": "5510",
+    "engelli_derece": null,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 976.82,
+     "ek_gosterge": 0.0,
+     "taban": 25794.92,
+     "kidem": 31.51,
+     "yan_odeme": 399.72,
+     "oht": 5986.95,
+     "ek_odeme_375": 12722.26,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 0.0,
+     "aile_es": 0.0,
+     "aile_cocuk": 0.0
+    },
+    "gosterge": 620,
+    "kidem_gostergesi": 20,
+    "gv_tabi_brut": 33189.92,
+    "dv_tabi_brut": 71065.23,
+    "toplam_brut": 71065.23,
+    "sosyal_guvenlik": {
+     "prime_esas": 32790.2,
+     "emeklilik_personel_9": 2951.12,
+     "gss_personel_5": 1639.51,
+     "isveren_myo_12": 3934.82,
+     "isveren_gss_7_5": 2459.27
+    },
+    "sendika_aidati": 0.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 28599.29,
+    "onceki_kumulatif_matrah": 171595.74,
+    "yeni_kumulatif_matrah": 200195.03,
+    "gv_hesaplanan": 4799.65,
+    "asgari_gv_istisnasi": 4537.75,
+    "gv_odenecek": 261.9,
+    "dv_hesaplanan": 539.39,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 288.69,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 5141.22,
+    "net": 65924.01,
+    "kumulatif_tahmini": true
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 65924.01,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V1b",
+   "ad": "V1 ile aynı, kullanıcı bordrodaki kümülatif matrahı giriyor (151.158,96 TL: Ocak–Haziran 2026/1 katsayılarıyla 6 × 25.193,16)",
+   "donem": "2026-2",
+   "ay": 7,
+   "girdi": {
+    "derece": 9,
+    "kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "oht_oran": 40,
+    "ek_odeme_oran": 85,
+    "sendika": false,
+    "sendika_aidati": 0.0,
+    "es_yardimi": false,
+    "cocuklar": [],
+    "rejim": "5510",
+    "engelli_derece": null,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 976.82,
+     "ek_gosterge": 0.0,
+     "taban": 25794.92,
+     "kidem": 31.51,
+     "yan_odeme": 399.72,
+     "oht": 5986.95,
+     "ek_odeme_375": 12722.26,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 0.0,
+     "aile_es": 0.0,
+     "aile_cocuk": 0.0
+    },
+    "gosterge": 620,
+    "kidem_gostergesi": 20,
+    "gv_tabi_brut": 33189.92,
+    "dv_tabi_brut": 71065.23,
+    "toplam_brut": 71065.23,
+    "sosyal_guvenlik": {
+     "prime_esas": 32790.2,
+     "emeklilik_personel_9": 2951.12,
+     "gss_personel_5": 1639.51,
+     "isveren_myo_12": 3934.82,
+     "isveren_gss_7_5": 2459.27
+    },
+    "sendika_aidati": 0.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 28599.29,
+    "onceki_kumulatif_matrah": 151158.96,
+    "yeni_kumulatif_matrah": 179758.25,
+    "gv_hesaplanan": 4289.89,
+    "asgari_gv_istisnasi": 4289.89,
+    "gv_odenecek": 0.0,
+    "dv_hesaplanan": 539.39,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 288.69,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 4879.32,
+    "net": 66185.91,
+    "kumulatif_tahmini": false
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 66185.91,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V2",
+   "ad": "Aynı memur, Ocak 2026 (ilk ay, kümülatif 0, 2026/1 katsayıları)",
+   "donem": "2026-1",
+   "ay": 1,
+   "girdi": {
+    "derece": 9,
+    "kademe": 1,
+    "ek_gosterge": 0,
+    "hizmet_yili": 1,
+    "yan_odeme_puani": 800,
+    "oht_oran": 40,
+    "ek_odeme_oran": 85,
+    "sendika": false,
+    "sendika_aidati": 0.0,
+    "es_yardimi": false,
+    "cocuklar": [],
+    "rejim": "5510",
+    "engelli_derece": null,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 860.48,
+     "ek_gosterge": 0.0,
+     "taban": 22722.79,
+     "kidem": 27.76,
+     "yan_odeme": 352.11,
+     "oht": 5273.91,
+     "ek_odeme_375": 11207.06,
+     "ilave_odeme_15965": 22157.36,
+     "ts_ikramiyesi": 0.0,
+     "aile_es": 0.0,
+     "aile_cocuk": 0.0
+    },
+    "gosterge": 620,
+    "kidem_gostergesi": 20,
+    "gv_tabi_brut": 29237.05,
+    "dv_tabi_brut": 62601.47,
+    "toplam_brut": 62601.47,
+    "sosyal_guvenlik": {
+     "prime_esas": 28884.94,
+     "emeklilik_personel_9": 2599.64,
+     "gss_personel_5": 1444.25,
+     "isveren_myo_12": 3466.19,
+     "isveren_gss_7_5": 2166.37
+    },
+    "sendika_aidati": 0.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 25193.16,
+    "onceki_kumulatif_matrah": 0.0,
+    "yeni_kumulatif_matrah": 25193.16,
+    "gv_hesaplanan": 3778.97,
+    "asgari_gv_istisnasi": 3778.97,
+    "gv_odenecek": 0.0,
+    "dv_hesaplanan": 475.15,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 224.45,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 4268.34,
+    "net": 58333.13,
+    "kumulatif_tahmini": false
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 58333.13,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V3",
+   "ad": "GİH 5/3, evli eş çalışmıyor, 2 çocuk (4 ve 9 yaş), sendika üyesi (aidat 350 TL), 5510, Ağustos 2026",
+   "donem": "2026-2",
+   "ay": 8,
+   "girdi": {
+    "derece": 5,
+    "kademe": 3,
+    "ek_gosterge": 0,
+    "hizmet_yili": 12,
+    "yan_odeme_puani": 900,
+    "oht_oran": 50,
+    "ek_odeme_oran": 95,
+    "sendika": true,
+    "sendika_aidati": 350.0,
+    "es_yardimi": true,
+    "cocuklar": [
+     {
+      "yas": 4
+     },
+     {
+      "yas": 9
+     }
+    ],
+    "rejim": "5510",
+    "engelli_derece": null,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 1410.08,
+     "ek_gosterge": 0.0,
+     "taban": 25794.92,
+     "kidem": 378.12,
+     "yan_odeme": 449.68,
+     "oht": 7483.68,
+     "ek_odeme_375": 14219.0,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 1113.89,
+     "aile_es": 3581.14,
+     "aile_cocuk": 1181.64
+    },
+    "gosterge": 895,
+    "kidem_gostergesi": 240,
+    "gv_tabi_brut": 35516.48,
+    "dv_tabi_brut": 76002.42,
+    "toplam_brut": 80765.2,
+    "sosyal_guvenlik": {
+     "prime_esas": 35066.8,
+     "emeklilik_personel_9": 3156.01,
+     "gss_personel_5": 1753.34,
+     "isveren_myo_12": 4208.02,
+     "isveren_gss_7_5": 2630.01
+    },
+    "sendika_aidati": 350.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 30257.13,
+    "onceki_kumulatif_matrah": 211799.91,
+    "yeni_kumulatif_matrah": 242057.04,
+    "gv_hesaplanan": 6051.43,
+    "asgari_gv_istisnasi": 5615.1,
+    "gv_odenecek": 436.33,
+    "dv_hesaplanan": 576.86,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 326.16,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 6021.84,
+    "net": 74743.36,
+    "kumulatif_tahmini": true
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 74743.36,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V4",
+   "ad": "2008 öncesi (5434) 1/4, ek gösterge 3600, 26 yıl, evli eş çalışmıyor, sendika (aidat 450 TL), Aralık 2026",
+   "donem": "2026-2",
+   "ay": 12,
+   "girdi": {
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 26,
+    "yan_odeme_puani": 1000,
+    "oht_oran": 60,
+    "ek_odeme_oran": 120,
+    "sendika": true,
+    "sendika_aidati": 450.0,
+    "es_yardimi": true,
+    "cocuklar": [],
+    "rejim": "5434",
+    "engelli_derece": null,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 2363.27,
+     "ek_gosterge": 5671.84,
+     "taban": 25794.92,
+     "kidem": 787.76,
+     "yan_odeme": 499.65,
+     "oht": 8980.42,
+     "ek_odeme_375": 17960.84,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 1113.89,
+     "aile_es": 3581.14,
+     "aile_cocuk": 0.0
+    },
+    "gosterge": 1500,
+    "kidem_gostergesi": 500,
+    "gv_tabi_brut": 44097.86,
+    "dv_tabi_brut": 88325.64,
+    "toplam_brut": 91906.78,
+    "sosyal_guvenlik": {
+     "yansima_orani": 145,
+     "yansima": 21702.68,
+     "kesenege_esas": 56320.47,
+     "emekli_kesenegi_16": 9011.28,
+     "kurum_karsiligi_20": 11264.09,
+     "gss_kurum_12": 6758.46
+    },
+    "sendika_aidati": 450.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 34636.58,
+    "onceki_kumulatif_matrah": 381002.38,
+    "yeni_kumulatif_matrah": 415638.96,
+    "gv_hesaplanan": 8022.04,
+    "asgari_gv_istisnasi": 5615.1,
+    "gv_odenecek": 2406.94,
+    "dv_hesaplanan": 670.39,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 419.69,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 12287.91,
+    "net": 79618.87,
+    "kumulatif_tahmini": true
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 79618.87,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V5",
+   "ad": "Aynı kadro 2008 sonrası (5510) — V4 ile rejim farkı karşılaştırması, Aralık 2026",
+   "donem": "2026-2",
+   "ay": 12,
+   "girdi": {
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 26,
+    "yan_odeme_puani": 1000,
+    "oht_oran": 60,
+    "ek_odeme_oran": 120,
+    "sendika": true,
+    "sendika_aidati": 450.0,
+    "es_yardimi": true,
+    "cocuklar": [],
+    "rejim": "5510",
+    "engelli_derece": null,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 2363.27,
+     "ek_gosterge": 5671.84,
+     "taban": 25794.92,
+     "kidem": 787.76,
+     "yan_odeme": 499.65,
+     "oht": 8980.42,
+     "ek_odeme_375": 17960.84,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 1113.89,
+     "aile_es": 3581.14,
+     "aile_cocuk": 0.0
+    },
+    "gosterge": 1500,
+    "kidem_gostergesi": 500,
+    "gv_tabi_brut": 44097.86,
+    "dv_tabi_brut": 88325.64,
+    "toplam_brut": 91906.78,
+    "sosyal_guvenlik": {
+     "prime_esas": 43598.21,
+     "emeklilik_personel_9": 3923.84,
+     "gss_personel_5": 2179.91,
+     "isveren_myo_12": 5231.79,
+     "isveren_gss_7_5": 3269.87
+    },
+    "sendika_aidati": 450.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 37544.11,
+    "onceki_kumulatif_matrah": 412985.21,
+    "yeni_kumulatif_matrah": 450529.32,
+    "gv_hesaplanan": 10136.91,
+    "asgari_gv_istisnasi": 5615.1,
+    "gv_odenecek": 4521.81,
+    "dv_hesaplanan": 670.39,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 419.69,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 11495.25,
+    "net": 80411.53,
+    "kumulatif_tahmini": true
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 80411.53,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V6",
+   "ad": "Engelli (2. derece) memur 7/2, eş çalışıyor (eş yardımı yok), %40+ engelli çocuk 3 yaş (%60 artırımlı), sendikasız, 5510, Ekim 2026",
+   "donem": "2026-2",
+   "ay": 10,
+   "girdi": {
+    "derece": 7,
+    "kademe": 2,
+    "ek_gosterge": 0,
+    "hizmet_yili": 6,
+    "yan_odeme_puani": 700,
+    "oht_oran": 45,
+    "ek_odeme_oran": 90,
+    "sendika": false,
+    "sendika_aidati": 0.0,
+    "es_yardimi": false,
+    "cocuklar": [
+     {
+      "yas": 3,
+      "engelli": true
+     }
+    ],
+    "rejim": "5510",
+    "engelli_derece": 2,
+    "bes": false
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 1134.37,
+     "ek_gosterge": 0.0,
+     "taban": 25794.92,
+     "kidem": 189.06,
+     "yan_odeme": 349.75,
+     "oht": 6735.31,
+     "ek_odeme_375": 13470.63,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 0.0,
+     "aile_es": 0.0,
+     "aile_cocuk": 1260.41
+    },
+    "gosterge": 720,
+    "kidem_gostergesi": 120,
+    "gv_tabi_brut": 34203.41,
+    "dv_tabi_brut": 72827.09,
+    "toplam_brut": 74087.5,
+    "sosyal_guvenlik": {
+     "prime_esas": 33853.66,
+     "emeklilik_personel_9": 3046.83,
+     "gss_personel_5": 1692.68,
+     "isveren_myo_12": 4062.44,
+     "isveren_gss_7_5": 2539.02
+    },
+    "sendika_aidati": 0.0,
+    "engelli_indirimi": 7000,
+    "gv_matrahi": 22463.9,
+    "onceki_kumulatif_matrah": 202175.1,
+    "yeni_kumulatif_matrah": 224639.0,
+    "gv_hesaplanan": 4492.78,
+    "asgari_gv_istisnasi": 4492.78,
+    "gv_odenecek": 0.0,
+    "dv_hesaplanan": 552.76,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 302.06,
+    "bes_oks": 0.0,
+    "toplam_kesinti": 5041.57,
+    "net": 69045.93,
+    "kumulatif_tahmini": true
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 69045.93,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V7",
+   "ad": "Teknik hizmetler 1/4 ek gösterge 3600, ÖHT %168, 18 yıl, bekar, sendika (aidat 500 TL), BES OKS %3, 5510, Kasım 2026",
+   "donem": "2026-2",
+   "ay": 11,
+   "girdi": {
+    "derece": 1,
+    "kademe": 4,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 18,
+    "yan_odeme_puani": 1300,
+    "oht_oran": 168,
+    "ek_odeme_oran": 150,
+    "sendika": true,
+    "sendika_aidati": 500.0,
+    "es_yardimi": false,
+    "cocuklar": [],
+    "rejim": "5510",
+    "engelli_derece": null,
+    "bes": true
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 2363.27,
+     "ek_gosterge": 5671.84,
+     "taban": 25794.92,
+     "kidem": 567.18,
+     "yan_odeme": 649.54,
+     "oht": 25145.17,
+     "ek_odeme_375": 22451.05,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 1113.89,
+     "aile_es": 0.0,
+     "aile_cocuk": 0.0
+    },
+    "gosterge": 1500,
+    "kidem_gostergesi": 360,
+    "gv_tabi_brut": 60191.92,
+    "dv_tabi_brut": 108909.91,
+    "toplam_brut": 108909.91,
+    "sosyal_guvenlik": {
+     "prime_esas": 59542.38,
+     "emeklilik_personel_9": 5358.81,
+     "gss_personel_5": 2977.12,
+     "isveren_myo_12": 7145.09,
+     "isveren_gss_7_5": 4465.68
+    },
+    "sendika_aidati": 500.0,
+    "engelli_indirimi": 0,
+    "gv_matrahi": 51355.99,
+    "onceki_kumulatif_matrah": 513559.9,
+    "yeni_kumulatif_matrah": 564915.89,
+    "gv_hesaplanan": 13866.12,
+    "asgari_gv_istisnasi": 5615.1,
+    "gv_odenecek": 8251.02,
+    "dv_hesaplanan": 826.63,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 575.93,
+    "bes_oks": 1786.27,
+    "toplam_kesinti": 19449.15,
+    "net": 89460.76,
+    "kumulatif_tahmini": true
+   },
+   "kaynak_turu": "SENTETİK (resmî olmayan): girdiler varsayımsal; formüller ve parametreler resmî metinden (memur-maasi-hesaplama.md §2–4, §9). Resmî bordroyla karşılaştırılmadı.",
+   "beklenen_net": 89460.76,
+   "tolerans_tl": 0.05
+  },
+  {
+   "id": "V8",
+   "ad": "RESMÎ KARŞILAŞTIRMA: GİH şube müdürü 1/1 (Genel İdare Hizmetleri) — HMB 03.07.2026/4870801 genelge md. 3 net 102.085,23 TL",
+   "kaynak_turu": "Net resmî (genelge); girdiler birincil metinden (657 ek gösterge cetveli, 375 KHK (I) cetvel, BKK 2006/10344 RG 05.05.2006/26159 (I) ve (II) sayılı cetveller, Hakem K. 2025/1 md. 55). Genelgenin hesap varsayımları yazılı değil → varsayımlar tarafımızca seçildi.",
+   "donem": "2026-2",
+   "ay": 7,
+   "girdi": {
+    "derece": 1,
+    "kademe": 1,
+    "ek_gosterge": 3600,
+    "hizmet_yili": 25,
+    "yan_odeme_puani": 1100,
+    "oht_oran": 175,
+    "oht_pek_oran": 135,
+    "ek_odeme_oran": 170,
+    "sendika": false,
+    "sendika_aidati": 0.0,
+    "es_yardimi": true,
+    "cocuklar": [],
+    "rejim": "5434",
+    "engelli_derece": null,
+    "bes": false,
+    "varsayim": "25+ yıl kıdem; 2008 öncesi (5434); evli, eş çalışmıyor, çocuk yok; sendikasız; GV ilk dilimden (kümülatif 0) ve istisna 4.211,33 (ilk dilim tutarı)",
+    "dayanaklar": {
+     "ek_gosterge": "657 ekli (I) sayılı cetvel GİH (ı) 1. derece 3600",
+     "yan_odeme": "BKK 2006/10344 (I) sayılı cetvel GİH Bölümü 25(a) \"Şube Müdürü… kadro derecesi (1-4)\": iş güçlüğü 600 + temininde güçlük 500",
+     "oht": "BKK 2006/10344 (II) sayılı cetvel (A) GRUP-10 sıra 5 \"Şube Müdürü\" %135 + Hakem K. 2025/1 md. 55/1-a ilave 40 puan = %175",
+     "ek_odeme": "375 KHK ekli (I) sayılı cetvel A-1 (g) %170"
+    }
+   },
+   "sonuc": {
+    "kalemler": {
+     "aylik": 2079.68,
+     "ek_gosterge": 5671.84,
+     "taban": 25794.92,
+     "kidem": 787.76,
+     "yan_odeme": 549.61,
+     "oht": 26192.89,
+     "ek_odeme_375": 25444.52,
+     "ilave_odeme_15965": 25153.05,
+     "ts_ikramiyesi": 0.0,
+     "aile_es": 3581.14,
+     "aile_cocuk": 0.0
+    },
+    "gv_tabi_brut": 61076.7,
+    "dv_tabi_brut": 111674.27,
+    "toplam_brut": 115255.41,
+    "sosyal_guvenlik": {
+     "yansima_orani": 145,
+     "yansima": 21702.68,
+     "kesenege_esas": 56036.88,
+     "emekli_kesenegi_16": 8965.9
+    },
+    "gv_matrahi": 52110.8,
+    "gv_hesaplanan": 7816.62,
+    "asgari_gv_istisnasi": 4211.33,
+    "gv_odenecek": 3605.29,
+    "dv_hesaplanan": 847.61,
+    "asgari_dv_istisnasi": 250.7,
+    "dv_odenecek": 596.91,
+    "toplam_kesinti": 13168.1,
+    "net": 102087.31
+   },
+   "beklenen_net": 102085.23,
+   "fark_tl": 2.08,
+   "tolerans_tl": null,
+   "durum": "Fark 2,08 TL (%0,002). Nedeni belirlenemedi (HMB varsayımları yayımlanmıyor; 2006/10344 cetvellerinde 2006 sonrası değişiklikler bu çalışmada taranmadı). Aynı girdilerle 5510 rejiminde net 103.218,05 → genelge 5434 varsayımıyla uyumlu görünüyor."
+  }
+ ]
+}

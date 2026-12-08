@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Mazeret izni (app/tools/mazeretizni). Örnekler: docs/arastirma/yeni-araclar/mazeret-izni-hesaplama.md §4 (4857 ek md. 2;
+ * Mazeret izni (app/tools/mazeretizni). (4857 ek md. 2;
  * 7578 s.K. babalık 10 gün; 657 md. 104). Dinî bayramlar İş Günü aracının varsayılan tablosundan.
  */
 

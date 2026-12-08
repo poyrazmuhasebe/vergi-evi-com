@@ -8,9 +8,9 @@ use App\Core\Formul\Hata;
 use App\Core\Formul\Tanim;
 
 /*
- * Formül sistemi dalga 2 denetim düzeltmeleri; 0045 ile aynı kural (docs/panel/formul-sistemi.md §7):
+ * Formül sistemi denetim düzeltmeleri; 0045 ile aynı kural:
  *  (a) koddaki formül tanımı (app/tools/<modul>/formul.json) olup veritabanında kaydı OLMAYAN araçlar: sürüm 1, testler geçerse yayında.
- *  (b) kaydı OLAN araçlarda koddaki tanım değiştiyse (dalga 1 denetim düzeltmeleri: okunur adlar, ölü tablolar): YALNIZ son sürüm
+ *  (b) kaydı OLAN araçlarda koddaki tanım değiştiyse (denetim düzeltmeleri: okunur adlar, ölü tablolar): YALNIZ son sürüm
  *      sistemin eklediği ve yayındaki sürümse (yönetici panelde sürüm eklemediyse / kapatmadıysa) yeni sürüm eklenir; testler geçerse yayına alınır.
  *      Yöneticinin dokunduğu formüle ASLA dokunulmaz. Tanım aynıysa hiçbir şey yapılmaz (idempotent).
  * Bozuk tanım ya da kalan test: kayıt taslak kalır / hiç eklenmez; yayındaki sürüm ya da koddaki hesap kullanılmaya devam eder.

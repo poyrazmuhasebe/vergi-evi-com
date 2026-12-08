@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Gümrük Vergisi Hesaplama (app/tools/gumruk): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/gumruk-vergisi-hesaplama.md §4),
+ * Gümrük Vergisi Hesaplama (app/tools/gumruk): mevzuat dosyasındaki çözülmüş örnekler,
  * kenar durumlar ve hatalar. Parametreler sabitlenerek (2026 değerleri) koddaki hesap doğrudan da denenir. dev/test-araclar.php yükler.
  */
 
@@ -67,7 +67,7 @@ $eq('gm not posta (emsal navlun notu dahil)', count(Gm::sorgu(['kip' => 'posta',
 // Koddaki yedek hesap = sabitlenmiş parametrelerle doğrudan
 $near('gm kod() örnek 1', Gm::kod($gmQ(['bedel' => '10.000', 'navlun' => '800', 'sigorta' => '50', 'kur' => '40', 'gv' => '10', 'igv' => '20', 'odeme' => 'vadeli_akreditif']), $gmP)['toplam_vergi'], 276214.96);
 
-// Denetim A vakaları (elle2/sonuc.md) ve m5: posta emsal navlun (3 €), kitap %0
+// Denetim vakaları ve m5: posta emsal navlun (3 €), kitap %0
 $r = Gm::hesapla($gmQ(['kip' => 'posta', 'bedel' => '120', 'kur' => '49,5', 'gv' => '20', 'igv' => '30', 'damga' => 'liste']));
 $near('gm denetim posta 120 € + 3 € emsal navlun', [$r['kiymet'], $r['gv'], $r['igv'], $r['kdv'], $r['toplam_vergi']], [6088.5, 1217.7, 1826.55, 1828.21, 4880.76]);
 $r = Gm::hesapla($gmQ(['kip' => 'posta', 'bedel' => '120', 'navlun' => '0', 'kur' => '49,5', 'gv' => '20', 'igv' => '30', 'damga' => 'liste']));

@@ -5,12 +5,12 @@ return [
     'slug' => 'gecici-vergi-hesaplama',
     'name' => 'Geçici Vergi Hesaplama',
     'menu_label' => 'Geçici Vergi',
-    'short_desc' => 'Kümülatif dönem kârından gerçek kişi (%15) ve kurumlar (%25/%30) için geçici vergiyi, asgari kurumlar vergisi kontrolüyle ve son ödeme günleriyle hesaplayın.',
+    'short_desc' => 'Kümülatif dönem kârından gerçek kişi (%15) ve kurumlar (%25/%30) için geçici vergiyi bulur; asgari kurumlar vergisi kontrolünü ve son ödeme günlerini ekler.',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Yıl başından itibaren kümülatif ticari kâr, KKEG, istisna, geçmiş yıl zararı ve stopaj tutarlarını dönem dönem girin; araç her dönemin geçici vergi matrahını, hesaplanan vergiyi, önceki dönemlerde ödenen tutarı ve ödenecek geçici vergiyi 2025 veya 2026 yılı için hesaplar.',
+    'intro' => 'Yıl içinde dönem dönem yıl başından biriken kâr üzerinden ödenen geçici vergi, yıllık vergiye mahsup edilmek üzere peşin ödenir; her dönemde önceki dönemlerde ödenen tutar düşülür. 2025 ve 2026 yılları seçilebilir.',
     'content' => <<<'HTML'
 <h2>Geçici vergi nedir?</h2>
 <p>Geçici vergi, ticari kazanç veya serbest meslek kazancı elde eden gelir vergisi mükelleflerinin ve kurumlar vergisi mükelleflerinin, yıllık vergiye mahsup edilmek üzere yıl içinde peşin ödediği vergidir. Gelir vergisi yönünden dayanağı 193 sayılı Gelir Vergisi Kanunu'nun (GVK) mükerrer 120. maddesi, kurumlar vergisi yönünden 5520 sayılı Kurumlar Vergisi Kanunu'nun (KVK) 32. maddesidir. Basit usulde vergilendirilenler, zirai kazanç sahipleri ve yalnızca ücret, kira veya menkul sermaye iradı elde edenler geçici vergi ödemez.</p>

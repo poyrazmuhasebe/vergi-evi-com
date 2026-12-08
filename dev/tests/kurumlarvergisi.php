@@ -21,7 +21,7 @@ $near('kv 2026 oranlar', $kvPick($kvP, ['genel', 'finans', 'asgari', 'ihracat', 
 $eq('kv beyan son günü', [Kv::params(2025)['sonGun'], $kvP['sonGun']], ['30.04.2026', '30.04.2027']);
 $eq('kv dönemler', Kv::yillar(), [2025, 2026, 2027]);
 // 2027 (mevzuat.gov.tr 5520 güncel metin, 05.12.2026): md. 32/1, 32/6, 32/7, 32/C değişmedi; md. 32/8 (7582 s.K. md. 8) üretim kazancı
-// %12,5 = 26 Seri No. KVGT (RG 04.07.2026/33300) 12,5 puan indirim. Ayrıntı: docs/arastirma/kurumlar-vergisi-2027-uretim.md
+// %12,5 = 26 Seri No. KVGT (RG 04.07.2026/33300) 12,5 puan indirim.
 $kvP27 = Kv::params(2027);
 $near('kv 2027 oranlar (üretim 12,5 puan)', $kvPick($kvP27, ['genel', 'finans', 'asgari', 'ihracat', 'uretim', 'halkaArz']), [25, 30, 10, 5, 12.5, 2]);
 $eq('kv 2027 rejim bayrağı', [$kvP27['uretim7582'], $kvP['uretim7582'], Kv::params(2025)['uretim7582']], [true, false, false]);
@@ -81,7 +81,7 @@ $eq('kv27 S7 sıra notu', str_contains(implode(' ', $r['notlar']), 'Önce indiri
 $r = Kv::hesapla($kvG(['ticari' => 1000000.0, 'uretim' => 600000.0, 'ihracat' => 800000.0]), $kvP);
 $near('kv26 sıra ihracat önce (değişmedi): 800.000 × 5 + 200.000 × 1 puan', $r['vazgecilen'], 42000);
 $eq('kv26 sıra notu', str_contains(implode(' ', $r['notlar']), 'Önce indirimi yüksek olan ihracat payına'), true);
-// Denetim m1: not, uygulanan sıradan okunur — eski formül (ihracat önce) 2027 puanlarıyla yayında kalırsa "yüksek olan" denmez, sayıyla çelişmez
+// Not, uygulanan sıradan okunur — eski formül (ihracat önce) 2027 puanlarıyla yayında kalırsa "yüksek olan" denmez, sayıyla çelişmez
 $eq('kv27 sıra notu (m1): fiilî sıra ihracat önce iken metin ihracat önce, "yüksek olan" yok; varsayılan ve uyumlu sıra eskisiyle aynı', [
     Kv::siraNotu($kvP27, false), Kv::siraNotu($kvP27) === Kv::siraNotu($kvP27, true), Kv::siraNotu($kvP, false) === Kv::siraNotu($kvP)],
     ['Önce ihracat payına, kalan matraha üretim payına indirim uygulandı; bu sıra mevzuatta açıkça düzenlenmemiştir, payların toplamı normalde matrahı aşmaz.', true, true]);

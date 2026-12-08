@@ -296,6 +296,37 @@ final class Takvim
         return null;
     }
 
+    /**
+     * Bugün ve sonrasının ilk $adet kaydı, yalnız genel kitlenin türleri (ana sayfa "Yaklaşan son günler"): sektörel yükümlülükler
+     * (ÖTV, BSMV, konaklama…) aynı günlere yığıldığı için genel ziyaretçiye KDV/muhtasar/SGK gibi kayıtları itip öne geçmesin.
+     * @return array<int, array>
+     */
+    public static function yaklasan(array $rows, string $bugun, int $adet = 3): array
+    {
+        $genel = self::KITLELER['genel'][1];
+        $out = [];
+        foreach (self::sirala($rows) as $r) {
+            if ((string) $r['tarih'] >= $bugun && in_array((string) $r['tur'], $genel, true)) {
+                $out[] = $r;
+                if (count($out) >= $adet) {
+                    break;
+                }
+            }
+        }
+        return $out;
+    }
+
+    /** Son güne kalan süre: "Bugün son gün", "Yarın", "12 gün kaldı". */
+    public static function kalanMetni(string $tarih, string $bugun): string
+    {
+        $gun = (int) (new \DateTimeImmutable($bugun))->diff(new \DateTimeImmutable($tarih))->format('%r%a');
+        return match (true) {
+            $gun <= 0 => 'Bugün son gün',
+            $gun === 1 => 'Yarın',
+            default => $gun . ' gün kaldı',
+        };
+    }
+
     // ---------------------------------------------------------------- .ics (RFC 5545)
 
     /** TEXT değeri kaçışlama (RFC 5545 3.3.11): \ ; , ve satır sonu. */
@@ -336,7 +367,9 @@ final class Takvim
     {
         $host = preg_replace('/[^a-z0-9.-]/i', '', $host) ?: 'localhost';
         $l = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' . $host . '//Beyanname Takvimi//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-            'X-WR-CALNAME:' . self::icsEscape($calName)];
+            'X-WR-CALNAME:' . self::icsEscape($calName),
+            // Abone olunan takvimin yenilenme sıklığı önerisi (Apple REFRESH-INTERVAL, Outlook X-PUBLISHED-TTL; Google kendi aralığını kullanır).
+            'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H'];
         $utc = new \DateTimeZone('UTC');
         // DTSTAMP: dosyanın üretildiği an (RFC 5545 3.8.7.2, METHOD'lu takvimde nesnenin oluşturulma zamanı)
         $now = ($now ?? new \DateTimeImmutable('now'))->setTimezone($utc);

@@ -5,12 +5,12 @@ return [
     'slug' => 'bes-devlet-katkisi-hesaplama',
     'name' => 'BES Devlet Katkısı Hesaplama',
     'menu_label' => 'BES Devlet Katkısı',
-    'short_desc' => 'Bireysel emeklilikte ödediğiniz katkı payından yıllık devlet katkısını, asgari ücrete bağlı üst sınırı, devreden tutarı ve ay ay dökümü hesaplayın.',
+    'short_desc' => 'Bireysel emeklilikte ödenen katkı payından yıllık devlet katkısını bulur; asgari ücrete bağlı üst sınırı ve devreden tutarı ay ay gösterir.',
     'keywords' => 'bes, bireysel emeklilik, devlet katkısı, devlet desteği, %20 devlet katkısı, bes hak ediş, bes üst sınır, emeklilik katkısı',
     'category' => 'bordro-sgk-tazminat',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Bireysel emeklilik sözleşmenize ödediğiniz aylık katkı payından yıllık devlet katkısını, asgari ücrete bağlı yıllık üst sınırla ve ay ay dökümle hesaplayın.',
+    'intro' => 'BES\'e ödediğiniz katkı payının belli bir oranı devlet katkısı olarak hesaba yatar; bir yılda yatabilecek toplam ise asgari ücrete bağlı bir üst sınırla sınırlıdır ve ay ay izlenir.',
     'content' => <<<'HTML'
 <h2>BES devlet katkısı nasıl hesaplanır?</h2>
 <p>Bireysel emeklilik sistemine (BES) kendi adına katkı payı ödeyen katılımcının hesabına, ödediği tutarın belirli bir oranında <strong>devlet katkısı</strong> yatırılır. 1 Ocak 2026'dan itibaren ödenen katkı payları için oran <strong>%20</strong>'dir; 2025 yılında oran %30 idi. Devlet katkısı her ödeme için ayrı hesaplanır, ancak bir takvim yılında yatırılabilecek toplam tutar, o yıl uygulanan brüt asgari ücretin yıllık toplamının aynı oranıyla sınırlıdır.</p>

@@ -6,10 +6,10 @@ namespace App\Core\Guncelleme;
 use App\Core\Logger;
 
 /**
- * Güncelleme notları — TEK giriş noktası (OG v2 §4; K2: bildirim yalnız panelde). Hat (Yonetici) insanın okuması gereken her şeyi
+ * Güncelleme notları — TEK giriş noktası (K2: bildirim yalnız panelde). Hat (Yonetici) insanın okuması gereken her şeyi
  * buradan geçirir: karantina, onaya düşen otomatik aday, gölge başarısızlığı/alarmı, otomatik uygulama, metin tutarlılığı.
  *
- * Not süreç belleğinde de toplanır (Notlar::bellek(); app/cli/guncelle.php günlüğe basar). Dalga 2 (İP-3): kalıcı hedef varsayılan
+ * Not süreç belleğinde de toplanır (Notlar::bellek(); app/cli/guncelle.php günlüğe basar). Kalıcı hedef varsayılan
  * olarak NotDeposu'dur (guncelleme_not tablosu, migration 0081 + storage/logs/guncelleme-notlari.log); Notlar::hedef() başka hedef
  * takar, Notlar::hedef(null) kalıcı yazımı kapatır. Başlık kodun kalıbıdır; kontrol karakterleri temizlenir ve kısaltılır (günlük
  * enjeksiyonu yok).

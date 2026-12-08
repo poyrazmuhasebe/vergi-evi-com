@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Ziyaretçi paneli (docs/planlar/dalga-aa.md "Ek: Ziyaretçi paneli"; App\Core\Ziyaretci\*):
+ * Ziyaretçi paneli (App\Core\Ziyaretci\*):
  *  - ziyaretci_kayitlari: istek ayrıntısı (tam IP, UA, yol, durum, cihaz, konum, kaynak alan adı, günlük özet). 30 gün sonra
  *    app/cli/bakim.php siler (Depo::temizle; önce o günün toplamları üretilir).
  *  - ziyaretci_saatlik, ziyaretci_gunluk: anonim toplamlar (IP/özet/UA yok), kalıcı.

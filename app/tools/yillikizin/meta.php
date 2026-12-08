@@ -8,7 +8,7 @@ return [
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'İşe giriş tarihinize ve yaşınıza göre hak ettiğiniz yıllık ücretli izni hizmet yılı bazında bulun, izin başlangıcından bitiş ve işe dönüş tarihini resmî tatilleri atlayarak hesaplayın ya da iş sözleşmesi sona erdiğinde ödenecek kullanılmayan izin ücretinin brüt ve net tutarını görün.',
+    'intro' => 'Aynı işverende deneme süresi dahil en az bir yıl çalışan işçi yıllık ücretli izne hak kazanır; süre hizmet yılına ve yaşa göre iş günü olarak belirlenir. İşe dönüş tarihinde resmî tatiller atlanır, sözleşme bitince kullanılmayan izin ücrete çevrilir.',
     'content' => <<<'HTML'
 <h2>Yıllık izin nasıl hesaplanır?</h2>
 <p>4857 sayılı İş Kanunu'na göre işyerinde deneme süresi dahil en az bir yıl çalışan işçi yıllık ücretli izne hak kazanır ve bu haktan vazgeçemez. Süre <strong>iş günü</strong> olarak, aynı işverendeki hizmet süresine göre belirlenir. Aynı işverenin farklı işyerlerinde geçen süreler birleştirilir; giriş tarihi olarak o işverendeki ilk girişi kullanın.</p>
@@ -51,9 +51,9 @@ return [
 <li>Gazetecilere 5953 sayılı Kanun md. 21 uyarınca 4 hafta, meslekte 10 yılı aşanlara 6 hafta izin verilir; gemiadamlarının süreleri 854 sayılı Deniz İş Kanunu md. 40'ta ayrıca düzenlenmiştir. Bu araç yalnızca 4857 sayılı İş Kanunu sürelerini hesaplar.</li>
 </ul>
 
-<p>Sözleşme sona erdiğinde ödenecek izin ücretini kıdem ve ihbar tazminatı ile son ay maaşıyla birlikte görmek için <a href="/araclar/isten-cikis-hesaplama">işten çıkış hesaplama</a> aracını kullanabilirsiniz. İki tarih arasındaki iş günü sayısını ayrıca <a href="/araclar/is-gunu-hesaplama">iş günü hesaplama</a> aracıyla görebilirsiniz.</p>
+<p>Sözleşme sona erdiğinde ödenecek izin ücretini <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı</a>, <a href="/araclar/ihbar-tazminati-hesaplama">ihbar tazminatı</a> ve son ay maaşıyla birlikte görmek için <a href="/araclar/isten-cikis-hesaplama">işten çıkış hesaplama</a> aracını kullanabilirsiniz. İki tarih arasındaki iş günü sayısını ayrıca <a href="/araclar/is-gunu-hesaplama">iş günü hesaplama</a> aracıyla görebilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
-<p>4857 sayılı İş Kanunu md. 53 (izin hakkı ve süreleri, yaş ve yer altı kuralı), md. 54 (hizmet sürelerinin birleştirilmesi), md. 56 (bölme, yol izni, tatillerin izinden sayılmaması), md. 57 (izin ücreti), md. 59 (sözleşme sona erdiğinde izin ücreti), Ek md. 3 (zamanaşımı); Yıllık Ücretli İzin Yönetmeliği (Resmî Gazete 03.03.2004, sayı 25391); Sosyal Sigorta İşlemleri Yönetmeliği md. 97 (izin ücretinin bildirileceği ay); 2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun. Kanun metni kaynağı: mevzuat.gov.tr 4857 sayılı Kanun güncel metni. Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 53 (izin hakkı ve süreleri, yaş ve yer altı kuralı), md. 54 (hizmet sürelerinin birleştirilmesi), md. 56 (bölme, yol izni, tatillerin izinden sayılmaması), md. 57 (izin ücreti), md. 59 (sözleşme sona erdiğinde izin ücreti), Ek md. 3 (zamanaşımı); Yıllık Ücretli İzin Yönetmeliği (<a href="https://www.resmigazete.gov.tr/eskiler/2004/03/20040303.htm">Resmî Gazete 03.03.2004, sayı 25391</a>); Sosyal Sigorta İşlemleri Yönetmeliği md. 97 (izin ücretinin bildirileceği ay); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</a>. Kanun metni kaynağı: mevzuat.gov.tr 4857 sayılı Kanun güncel metni. Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => '5 yılı dolduran işçi kaç gün izin kullanır?', 'a' => '1. yıldan 5. yıla kadar (5. yıl dahil) her hizmet yılı için 14 gün izin hakkı doğar. 5 yılı bir gün bile geçen işçinin işlemekte olan 6. hizmet yılı için süre 20 gündür; 6. yıl dolduğunda 20 günlük hak doğar. 15 yıl ve üstünde süre 26 gündür.'],

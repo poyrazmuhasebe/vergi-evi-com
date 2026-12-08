@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Anonim PDF rapor verisi (D2; docs/planlar/pdf-rapor/D2.md): Donem (hazır dönemler, özel aralık doğrulaması, Türkçe etiketler, yıl
+ * Anonim PDF rapor verisi (D2): Donem (hazır dönemler, özel aralık doğrulaması, Türkçe etiketler, yıl
  * geçişi, ham veri kapsamı), Gizlilik (küçük sayı, oran, sorgu süzgeci, yol süzgeci, alan adı, "Diğer" birleştirme), ZiyaretciRaporu ve
  * AramaRaporu (sahte veriyle: IP, şehir, UA, kimlik, yönetim yolu, kişisel veri biçimli aramalar, 1 ziyaretli ülke — hiçbiri çıktıda yok;
  * küçük sayılar '<5'; toplamlar panelle aynı). Fikstür IP'leri belgelenmiş örnek adresler (203.0.113.x). dev/test-araclar.php yükler.
@@ -30,7 +30,7 @@ $rvHata = static function (array $g) use ($rvD): string {
     }
 };
 
-// ---------- 1) Donem: hazır dönemler (bugün 20 Kasım 2026; HİÇBİR dönem bugünü içermez — kullanıcı kararı 5) ----------
+// ---------- 1) Donem: hazır dönemler (bugün 20 Kasım 2026; HİÇBİR dönem bugünü içermez) ----------
 $rvOzet = static fn (Donem $d): array => [$d->bas, $d->bit, $d->etiket, $d->gunSayisi()];
 $eq('rapor dönem: son7/son30/son90 ve bu ay dün biter, geçen ay tam ay', [
     $rvOzet($rvD(['donem' => 'son7'])), $rvOzet($rvD(['donem' => 'son30'])), $rvOzet($rvD(['donem' => 'son90'])),
@@ -70,7 +70,7 @@ $eq('rapor dönem: doğrulama hataları Türkçe', [
     'Başlangıç tarihi geçersiz (YYYY-AA-GG biçiminde bir tarih girin).', 'Başlangıç tarihi geçersiz (YYYY-AA-GG biçiminde bir tarih girin).',
     'Başlangıç tarihi bitiş tarihinden sonra olamaz.', 'Bitiş tarihi en geç dün olabilir (rapor bugünü içermez).',
     'Dönem en çok 366 gün olabilir (seçilen: 367 gün).', 'Başlangıç tarihi 2000 yılından önce olamaz.']);
-// Kullanıcı kararı 5: bugün yok (bit = bugün ret), özel aralık en az 7 gün, ayın 1'inde "bu ay" yok; QA m7: boşluk/satır sonu kırpılır
+// Bugün yok (bit = bugün ret), özel aralık en az 7 gün, ayın 1'inde "bu ay" yok: boşluk/satır sonu kırpılır
 $eq('rapor dönem (karar 5): bit=bugün ret, 6 gün ret / 7 gün kabul, ayın 1\'inde bu ay ret (geçen ay kabul), tarih kırpma', [
     $rvHata(['donem' => 'ozel', 'bas' => '2026-11-14', 'bit' => '2026-11-20']), $rvHata(['donem' => 'ozel', 'bas' => '2026-11-14', 'bit' => '2026-11-19']),
     $rvHata(['donem' => 'ozel', 'bas' => '2026-11-13', 'bit' => '2026-11-19']),
@@ -95,7 +95,7 @@ $eq('rapor dönem: ham veri (ayrıntı 30 gün) — dönemin tamamı saklama sü
     [true, false, false, true, false]);
 
 // ---------- 2) Gizlilik (saf) ----------
-// Kullanıcı kararı 5: 0 → 0, 1–4 → '<5', ≥ 5 → en yakın 5'in katı; oranlar yalnız yuvarlanmış sayılardan
+// 0 → 0, 1–4 → '<5', ≥ 5 → en yakın 5'in katı; oranlar yalnız yuvarlanmış sayılardan
 $eq('rapor gizlilik: yuvarlama tablosu (0,1,4,5,7,8,12,13,2213) ve sayi() = yuvarla()', [
     array_map([Gizlilik::class, 'yuvarla'], [0, 1, 4, 5, 7, 8, 12, 13, 2213, -3]), array_map([Gizlilik::class, 'sayi'], [4, 7, 1234])],
     [[0, '<5', '<5', 5, 5, 10, 10, 15, 2215, 0], ['<5', 5, 1235]]);
@@ -103,7 +103,7 @@ $eq('rapor gizlilik: yüzde/oran/süre yuvarlanmış sayılardan (pay "<5" ya da
     Gizlilik::oran(3, 100), Gizlilik::oran(4, 4), Gizlilik::oran(5, 10), Gizlilik::oran(0, 10), Gizlilik::oran(1, 3), Gizlilik::oran(7, 12),
     Gizlilik::oran(12, 13), Gizlilik::oran(13, 100), Gizlilik::genelOran(8, 8), Gizlilik::bolum(164, 36), Gizlilik::bolum(9, 4), Gizlilik::sure(73), Gizlilik::sure(75)],
     [null, null, 50.0, 0.0, null, 50.0, 66.7, 15.0, 100.0, 4.7, null, 70, 80]);
-// MAJOR-2 (tek PDF, tamamlayıcı satır): QA'nın örneği — toplam 90, Türkiye 83, Almanya 6, gizli satır 1..4. Yuvarlamadan önce
+// MAJOR-2 (tek PDF, tamamlayıcı satır): örneği — toplam 90, Türkiye 83, Almanya 6, gizli satır 1..4. Yuvarlamadan önce
 // 90 − 83 − 6 = gizli değerdi; şimdi yayımlanan dizi gizli değerin 1, 2 ve 3 olduğu durumlarda AYNI → toplamdan geri hesaplanamaz.
 $rvYayin = static function (int $gizli): string {
     $b = Gizlilik::birlestir([['etiket' => 'Türkiye', 'n' => 83], ['etiket' => 'Almanya', 'n' => 6], ['etiket' => 'Fransa', 'n' => $gizli]], 'n', ['n'], 10);
@@ -132,7 +132,7 @@ for ($g = 1; $g <= 12; $g++) {
 $eq('rapor gizlilik (MAJOR-2): örtüşen aralık farkı tek kişiyi göstermez (6 vs 5 → 0; fark 1 → {0,5}; yayımlanan 5 ← gerçek 1..9)', [
     Gizlilik::yuvarla(6) - Gizlilik::yuvarla(5), $rvFark(1), $rvBesVeren], [0, [0, 5], [1, 2, 3, 4, 5, 6, 7, 8, 9]]);
 
-// Sorgu süzgeci: QA.md MAJOR-1'deki TÜM sızan örnekler (uydurma) + yeni sınıflar; ad/soyad sonuçlu sorguda da düşer
+// Sorgu süzgeci: TÜM sızan örnekler (uydurma) + yeni sınıflar; ad/soyad sonuçlu sorguda da düşer
 $rvSorgu = [
     // [sorgu, sonuç var mı, beklenen neden]
     ['kdv hesaplama', true, null], ['kdv', false, null], ['bsmv', false, null], ['mtv 2026', false, null], ['gelir vergisi dilimleri 2026', true, null],
@@ -140,7 +140,6 @@ $rvSorgu = [
     ['kasım beyannamesi', false, null], ['yurt dışı hizmet kdv', false, null], ['bayram ikramiyesi', false, null], ['ada parsel sorgulama', false, null],
     ['altın gümüş kdv', false, null], ['sinema bileti kdv', false, null], ['saat 10:30:45', false, null], ['kdv oranı %20', false, null], ['e-mail adresi', false, null],
     ['açık rıza metni', false, null], ['kıdem tazminatı hakkı', false, null], ['ｋｄｖ', false, null],
-    // QA MAJOR-1 tablosu
     ['tc 123/456/789/01', false, 'kisisel'], ['vkn 123_456_7890', false, 'kisisel'], ['tc 123,456,789,01', false, 'kisisel'], ['tel 0532/123/45/67', false, 'kisisel'],
     ['tckn １２３４５６７８９０１', false, 'kisisel'], ['2001:db8::1', false, 'ip'], ['ahmet[at]gmail[dot]com', false, 'eposta'],
     ['ahmet.yilmaz at gmail com', false, 'eposta'], ['ayse yilmaz', false, 'ad'], ['sahin kaya', false, 'ad'], ['tuncer can aydın', false, 'ad'],
@@ -160,7 +159,7 @@ $rvSorgu = [
     ['kdv.gov.tr', false, 'url'], ['sdfghjk', false, 'anlamsiz'], ['a', false, 'anlamsiz'], ['!!', false, 'anlamsiz'], ['aaaa vergi', false, 'anlamsiz'],
     ['2026', false, 'anlamsiz'], [str_repeat('vergi ', 11), false, 'uzun'], ['atatürk mah. 12. sokak no 5', false, 'adres'], ['34 abc 123', false, 'plaka'],
 ];
-$eq('rapor gizlilik: sorgu süzgeci (QA MAJOR-1 örneklerinin tümü düşer; NFKC, ayırıcılı rakam, IP, e-posta kaçamakları, ad/soyad, Latin dışı, 5+ sözcük)',
+$eq('rapor gizlilik: sorgu süzgeci (görünmez karakter ve düzen dışı örneklerin tümü düşer; NFKC, ayırıcılı rakam, IP, e-posta kaçamakları, ad/soyad, Latin dışı, 5+ sözcük)',
     array_map(static fn (array $r): string => $r[0] . ' => ' . var_export(Gizlilik::sorguNedeni($r[0], $r[1]), true), $rvSorgu),
     array_map(static fn (array $r): string => $r[0] . ' => ' . var_export($r[2], true), $rvSorgu));
 $eq('rapor gizlilik: sorgu metni NFKC + ASCII rakam (PDF\'te tam genişlik/Arapça rakam yok)', [Gizlilik::sorguMetni('ＫＤＶ  Oranı'), Gizlilik::sorguMetni('mtv ٢٠٢٦')],
@@ -206,12 +205,12 @@ $eq('rapor gizlilik: birleştirme (eşik ham sayıyla; aynı ad toplanır; eşik
      ['etiket' => 'Diğer', 'diger' => true, 'n' => 105, 'g' => 151]],
     [['A', 10, 30, 8.0], ['C', 5, 5, 4.0], ['Diğer', 105, 150, 84.0]], []]);
 
-// ---------- Bakım turu B1 (2026-12-06; D2.md "Bakım turu"): n3 biçim tanıma (kayıt anı), n1 ad süzgeci, n7 kalıntıları ----------
+// ---------- n3 biçim tanıma (kayıt anı), n1 ad süzgeci, n7 kalıntıları ----------
 // Tüm numaralar UYDURMADIR (sağlaması tutacak biçimde üretildi; gerçek kişiye ait değil): TCKN 12345678950 / 10000000146,
 // VKN 1234567890 / 9876543217, kart test numaraları (4111…, 5555…4444, 3782 822463 10005, Troy 9792…0011), örnek IBAN TR33 0006 1005 1978 6457 8413 26.
 $rvB1Tur = static fn (string $q): ?string => App\Core\Arama\KisiselBicim::tur($q);
 $rvB1Olumlu = [
-    // TCKN: aralıksız, öbekli (3-3-3-2, 4-4-3), her ayırıcı, tam genişlik / Arap-Hint rakam, harfle bölünmüş (n7)
+    // TCKN: aralıksız, öbekli (3-3-3-2, 4-4-3), her ayırıcı, tam genişlik / Arap-Hint rakam, harfle bölünmüş
     ['12345678950', 'tckn'], ['123 456 789 50', 'tckn'], ['1234 5678 950', 'tckn'], ['kdv 123|456|789|50', 'tckn'], ['123;456;789;50', 'tckn'],
     ["123'456'789'50", 'tckn'], ['123\\456\\789\\50', 'tckn'], ['(123) 456-789-50', 'tckn'], ['123+456+789+50', 'tckn'],
     ["\u{FF11}\u{FF12}\u{FF13} \u{FF14}\u{FF15}\u{FF16} \u{FF17}\u{FF18}\u{FF19} \u{FF15}\u{FF10}", 'tckn'], ['١٢٣ ٤٥٦ ٧٨٩ ٥٠', 'tckn'],
@@ -241,7 +240,7 @@ $eq('B1 n3: kişisel veri biçimleri kayıt anında tanınır (sağlamalı TCKN/
 $rvB1Olumsuz = [
     // sağlama tutmayan / biçime uymayan etiketsiz numaralar (kayıt anında kişisel veri sayılmaz; rapor 7+ haneyi yine gizler)
     '123 456 789 01', '123 456 7891', '4111 1111 1111 1112', '1234567', '12345 678', '0532 123 45', '2026 0532', '532 12 34 567 8',
-    // olağan sayılı sorgular: yıl + tutar, binlik ayraç, tarih, oran, saat (QA n3 listesi aşağıda ayrıca)
+    // olağan sayılı sorgular: yıl + tutar, binlik ayraç, tarih, oran, saat (listesi aşağıda ayrıca)
     'asgari ücret 2026 22.104', 'kdv 1.000.000', 'yemek kartı 2026 300 tl', '2026 mtv 1600 cc', 'mtv 2026 1600 cc', 'kira geliri 2026 33.000',
     'kıdem tazminatı 2026 64.948,77', '2025 2026 asgari ücret', '01.01.2026 kira artışı', 'gecikme faizi 01.01.2025 31.12.2025', 'tevkifat 2/10 5/10 7/10',
     'damga vergisi binde 9,48 2026', 'kdv 1 8 10 20', '0,5 1 1,5 2', 'saat 10:30:45', 'kdv 87.446.125,50 2015', '2016 2.345.678', 'mtv 2026 50 1600',
@@ -251,7 +250,7 @@ $rvB1Olumsuz = [
 $eq('B1 n3: olağan sayılı sorgular (ayrık yıl + tutar, tarih, oran) ve biçime uymayan numaralar KAYDEDİLİR',
     array_map(static fn (string $q): string => $q . ' => ' . var_export($rvB1Tur($q), true), $rvB1Olumsuz),
     array_map(static fn (string $q): string => $q . ' => NULL', $rvB1Olumsuz));
-// QA yeniden denetim n3 listesi (49 sayılı olağan sorgu): kayıt anında hiçbiri düşmez (eski: 24/49); rapor yine 7+ haneyi gizler
+// Listesi (49 sayılı olağan sorgu): kayıt anında hiçbiri düşmez (eski: 24/49); rapor yine 7+ haneyi gizler
 $rvB1Qa = ['asgari ücret 2026 22.104', 'kdv 1.000.000', '2026 mtv 1600 cc', 'mtv 2026 1600 cc', 'asgari ücret 2026', 'kdv 20', 'kdv %20 1000 tl', '100.000 tl kdv dahil',
     '1.000.000 tl kdv', '1.500.000 tl konut tapu harcı', '2.500.000 değerli konut', '15.000.000 tl değerli konut vergisi', 'kira geliri 2026 33.000',
     'gelir vergisi 2026 158.000', 'kıdem tazminatı 2026 64.948,77', 'brüt 50.000 net', 'net 40.000 brüt', 'emekli maaşı 16.881', 'asgari ücret 2025 2026',
@@ -260,7 +259,7 @@ $rvB1Qa = ['asgari ücret 2026 22.104', 'kdv 1.000.000', '2026 mtv 1600 cc', 'mt
     'damga vergisi binde 9,48 2026', 'harç 2026 pasaport 10 yıllık', '2026 yılı 1. dönem geçici vergi', '2026/1 kdv beyannamesi', '14.05.2026 tatil', '29 ekim 2026',
     'kira artışı 15.000 tl', 'e fatura 3.000.000 sınırı', 'e arşiv 30.000 tl', 'fatura sınırı 2026 12.000', 'yemek kartı 2026 300 tl', 'yol yardımı 2026 158 tl',
     '2026 kıdem tavanı', '125.000 tl emlak vergisi', '300.000 tl araç ötv', '1.250.000 tl ev kira', 'tapu harcı 4.000.000', 'veraset 2.000.000 istisna'];
-$eq('B1 n3: QA\'nın 49 sayılı olağan sorgusunun hiçbiri kayıt anında düşmez; rapor süzgeci 7+ haneliyi yine gizler', [
+$eq('rapor gizlilik: 49 sayılı olağan sorgunun hiçbiri kayıt anında düşmez; rapor süzgeci 7+ haneliyi yine gizler', [
     array_values(array_filter($rvB1Qa, [Gunluk::class, 'hassas'])),
     array_map(static fn (string $q): ?string => Gizlilik::sorguNedeni($q), ['asgari ücret 2026 22.104', 'kdv 1.000.000', 'kira geliri 2026 33.000', 'asgari ücret 2026', '2026 mtv 1600 cc'])],
     [[], ['rakam', 'rakam', 'rakam', null, null]]);
@@ -310,7 +309,7 @@ $rvB1Not = Gizlilik::notlar(Donem::coz(['donem' => 'son7'], $rvAn));
 $eq('B1 n5: ortak gizlilik maddelerinde örtüşen rapor uyarısı', [count($rvB1Not), str_contains(implode(' ', $rvB1Not), 'aynı alıcıya aynı dönemi kapsayan çok sayıda rapor verilmemelidir')],
     [5, true]);
 
-// ---------- Bakım turu QA düzeltmeleri (QA.md "Bakım turu denetimi" MAJOR-1, m4, m5) ----------
+// ---------- düzeltmeleri (m4, m5) ----------
 // Uydurma, sağlaması üretilmiş numaralar: TCKN 12345678950 / 19850000160 / 20261111116 / 19325555522, VKN 9876543217 / 1234567890,
 // kart 4111 1111 1111 1111 / 4707 0000 0000 0008, IBAN gövdesi 0006 1005 1978 6457 8413 26 (TR33 ile).
 $rvQ4Olumlu = [
@@ -334,10 +333,10 @@ $rvQ4Olumlu = [
     // m5: onaltılık IPv4
     ['0xc0a8010a', 'ip'], ['ip 0xC0A8010A', 'ip'],
 ];
-$eq('QA bakım MAJOR-1/m4: görünmez karakterli, düzen dışı, yıl başlangıçlı numaralar ve gizlenmiş e-posta / IBAN gövdesi kayıt anında tanınır',
+$eq('görünmez karakterli, düzen dışı, yıl başlangıçlı numaralar ve gizlenmiş e-posta / IBAN gövdesi kayıt anında tanınır',
     array_map(static fn (array $r): string => $r[0] . ' => ' . var_export($rvB1Tur($r[0]), true), $rvQ4Olumlu),
     array_map(static fn (array $r): string => $r[0] . ' => ' . var_export($r[1], true), $rvQ4Olumlu));
-$eq('QA bakım MAJOR-1: Gunluk::hassas görünmez karakterli numarada true (kayda girmez)', [Gunluk::hassas(Gunluk::normal("12345\u{200B}678950")),
+$eq('Gunluk::hassas görünmez karakterli numarada true (kayda girmez)', [Gunluk::hassas(Gunluk::normal("12345\u{200B}678950")),
     Gunluk::hassas(Gunluk::normal('22 355 718 744')), Gunluk::hassas(Gunluk::normal('0532 12 34 567'))], [true, Gunluk::hassas('22355718744'), true]);
 $rvQ4Olumsuz = [
     // yıl ve tutar öbekleri: düzen dışı VKN/kart/IBAN denenmez; tutar ve tarih bölünmez ("harç 59.432.095 2025" → 432 0952025 telefon değil)
@@ -346,19 +345,19 @@ $rvQ4Olumsuz = [
     // (a) / sağlayıcı adı olağan kullanımda
     'gvk 94(a) bendi', 'madde 5 (a) fıkrası', 'excel outlook', 'outlook', 'hotmail giriş', 'gmail hesabı açma', 'saat 10:30',
 ];
-$eq('QA bakım: olağan sayılı sorgular ve sağlayıcı adı geçen sorgular kaydedilir (yanlış pozitif yok)',
+$eq('olağan sayılı sorgular ve sağlayıcı adı geçen sorgular kaydedilir (yanlış pozitif yok)',
     array_map(static fn (string $q): string => $q . ' => ' . var_export($rvB1Tur($q), true), $rvQ4Olumsuz),
     array_map(static fn (string $q): string => $q . ' => NULL', $rvQ4Olumsuz));
 // Kabul edilen kalıntı (karar: VKN sağlaması rastgele %10 tutar; yıl öbekli zincirde düzen dışı VKN denenmez, yoksa "vergi 2026 158 000"
 // gibi yıl + tutar sorgularının %10'u düşerdi): yıl öbeğiyle başlayan VKN 4-3-3 yazımı kaydedilir; rapor süzgeci 7+ rakam olarak gizler.
-$eq('QA bakım: yıl öbekli düzen dışı VKN (kabul edilen kalıntı) kayıt anında tanınmaz, raporda gizlenir',
+$eq('yıl öbekli düzen dışı VKN (kabul edilen kalıntı) kayıt anında tanınmaz, raporda gizlenir',
     [$rvB1Tur('vergi 1985 123 456'), Gizlilik::sorguNedeni('vergi 1985 123 456'), App\Core\Search::kisiselTur('vergi 1985 123 456')], [null, 'rakam', null]);
 // Yalnız numaradan oluşan girdi tek numara sayılır: Search 'vkn' → sorgu aranmaz, KAYDA GİRMEZ (Search::ara kişisel türde kaydetmez)
 $eq('Search: yalnız numara girdisi "1985 123 456" VKN sayılır (kalıntının saf sayı biçimi kapandı)',
     [App\Core\Search::kisiselTur('1985 123 456'), Gizlilik::sorguNedeni('1985 123 456')], ['vkn', 'kisisel']);
-// QA'nın 124 olağan sayılı sorgusu: KisiselBicim yalnız karar gereği aralıksız 10+ haneyi düşürür (GTİP, iki fatura no)
+// 124 olağan sayılı sorgusu: KisiselBicim yalnız karar gereği aralıksız 10+ haneyi düşürür (GTİP, iki fatura no)
 $rvQ4Liste = ['asgari ücret 2026 22.104','asgari ücret 2026 22104','kdv 1.000.000','kdv 1000000','mtv 2026 1600 cc','yemek kartı 2026 300 tl','gelir vergisi 2026 158.000','gelir vergisi 2026 158000','kira 2026 1.200.000','kira geliri 2026 33.000','06.12.2026','2026-12-06','06/12/2026','6 aralık 2026','01.01.2026 kira artışı','2025 2026 asgari ücret','e fatura 3.000.000 sınırı','saat 10:30','10:30:45','14.30 mesai','5510 sayılı kanun md. 81','5510 sayılı kanun 81. madde','193 sayılı gvk 94/1','gvk 94/1-a','vuk 359','kdvk 29/1','4857 sayılı iş kanunu 41','213 sayılı vuk 352','6183 sayılı kanun 48','34 abc 123','06 ab 1234','gtip 8471.30.00.00.00','gtip 847130000000','gtip 8703.23','posta kodu 34710','34710 kadıköy','fatura no ABC2026000000123','fatura no gib2026000000001','e arşiv fatura 2026 000 000 001','%20 kdv','%1 %10 %20','kdv %20 2026','tevkifat 2/10 5/10 7/10','damga vergisi binde 9,48 2026','kıdem tazminatı tavanı 2026 64.948,77','kıdem tazminatı 2026 64948,77','asgari ücret 2026 brüt 33.030 net 28.075,50','bağkur 2026 7.500 tl','sgk prim 2026 %14','2026 yılı 1. dönem geçici vergi','2026 1. geçici vergi','ötv 2026 1600 cc 1.500.000','ötv 2026 1.650.000 tl','2026 mtv 1600 cc','2026 2027 2028','enflasyon 2026 30,89','yiufe 2026 11','tüfe 2026 ekim 2,55','kdv 2026 20 1.000','emlak vergisi 2026 binde 2','harç 2026 2.000 tl','değerli konut 2026 12.000.000','değerli konut 2026 12000000','konut kira 2026 25 000','2026 asgari ücret 22104 tl','2026 22.104 tl asgari','vergi dilimi 2026 158.000 330.000 1.200.000','gelir vergisi dilimleri 2026 158000 330000','2026 01 15 ödeme','15 01 2026 ödeme','sgk 2026 4a 4b','ba bs 2026 5.000','5.000 tl üzeri','10.000 tl üstü fatura','1.000.000 üzeri','2026 2025 2024 asgari ücret','bordro 2026 22104 30 gün','2026 ocak 22104','hesap 2026 0001','1 ocak 2026','31.12.2025 kapanış','2025 yılı 12 ay','12345 sayılı','yüzde 20','1/1/2026','2026/1 tebliğ','2026/12 genelge','kdv genel uygulama tebliği 2026/1','gib 2026 12 34','2026 0 532 sonuç','istanbul 0212 vergi dairesi','444 hattı','alo 170','gib 189','0850 222 33 44','çağrı merkezi 444 0 486','hesap no 2026','sözleşme 2026 1.500.000','teminat 2026 150.000 250.000','damga 2026 0,00948','1.500.000 x 0,00948','2026 4.000 x 12','3.000.000 2026 e defter','kurumlar vergisi 2026 %25','yurt dışı 2026 5.000 euro','2026 1600 50 1000','asgari geçim 2026 1.234,56','2026 12 06 1200','2026 11 30 1900','2026 3 4 5 6','1985 doğumlu emeklilik','1985 2026 emeklilik yaşı','1999 öncesi sigortalı 5975','5975 gün 2026','7200 gün emeklilik','4500 gün 15 yıl','2026 22.104 + 1.500','ötv matrahı 2026 1.200.000 1.650.000','mtv 2026 1301 1600','vergi 2026 158 000','vergi 2026 158 000 330 000','kira 12 500 tl 2026','12 500 000 tl konut','2026 12 500 000'];
-$eq('QA bakım: 124 olağan sayılı sorgudan KisiselBicim yalnız aralıksız 10+ haneli 3 sorguyu düşürür',
+$eq('124 olağan sayılı sorgudan KisiselBicim yalnız aralıksız 10+ haneli 3 sorguyu düşürür',
     array_values(array_filter($rvQ4Liste, static fn (string $q): bool => $rvB1Tur($q) !== null)),
     ['gtip 847130000000', 'fatura no ABC2026000000123', 'fatura no gib2026000000001']);
 // Sentetik yanlış pozitif sınırı (sabit tohum; 5 desen × 2.000): her desende ≤ %3
@@ -382,17 +381,17 @@ foreach ([
         $rvQ4Oran[] = $rvQ4Ad . ' %' . round($rvQ4Say / 20, 2);
     }
 }
-$eq('QA bakım: sentetik olağan sorgularda kayıt anı yanlış pozitif her desende ≤ %3', $rvQ4Oran, []);
+$eq('sentetik olağan sorgularda kayıt anı yanlış pozitif her desende ≤ %3', $rvQ4Oran, []);
 // m5: rapor süzgeci — ASCII ad + ek, bitişik e-posta, onaltılık IP; "yaşın/eşin" (Türkçe harf) ad değil; arife/tarhana olağan sözcük
 $rvQ4Rapor = [['yasinin maaşı', 'ad'], ['yasine', 'ad'], ['yasini', 'ad'], ['esinin geliri', 'ad'], ['arifin borcu', 'ad'], ['tarhanın evi', 'ad'],
     ['ahmetgmailcom', 'eposta'], ['ahmetyilmazhotmail', 'eposta'], ['c0a8:010a', 'ip'], ['0xc0a8010a', 'ip'], ['3232235786', 'kisisel'],
     ['yaşını', null], ['eşinin emekliliği', null], ['arife', null], ['tarhana', null], ['saat 10:30', null], ['cafe:babe', null]];
-$eq('QA bakım m5: rapor süzgeci kalıntıları düşer; Türkçe yazımlı olağan sözcükler görünür',
+$eq('rapor süzgeci kalıntıları düşer; Türkçe yazımlı olağan sözcükler görünür',
     array_map(static fn (array $r): string => $r[0] . ' => ' . var_export(Gizlilik::sorguNedeni($r[0]), true), $rvQ4Rapor),
     array_map(static fn (array $r): string => $r[0] . ' => ' . var_export($r[1], true), $rvQ4Rapor));
 $rvQ4Alan = ['ahmet-yilmaz.blogspot.com', 'ayse.kaya.wordpress.com', 'ahmetyilmaz.github.io', 'mehmet.blogspot.com.tr', 'yasin-yilmaz.medium.com',
     'muhasebe-notlari.blogspot.com', 'blog.firma.com.tr', 'yilmaz.com.tr', 'tr.linkedin.com', 'mail.google.com', 'deniz.blogspot.com'];
-$eq('QA bakım m5: yönlendirende kişi adı içeren alt alan düşer (kayıtlı alan adı ve olağan alt alanlar kalır)', array_map([Gizlilik::class, 'alanAdi'], $rvQ4Alan),
+$eq('yönlendirende kişi adı içeren alt alan düşer (kayıtlı alan adı ve olağan alt alanlar kalır)', array_map([Gizlilik::class, 'alanAdi'], $rvQ4Alan),
     [null, null, null, null, null, 'muhasebe-notlari.blogspot.com', 'blog.firma.com.tr', 'yilmaz.com.tr', 'tr.linkedin.com', 'mail.google.com', 'deniz.blogspot.com']);
 
 
@@ -484,7 +483,7 @@ try {
         ['2026-11-17', 'oneri', 'ebys', 0, 2], ['2026-11-18', 'oneri', 'ebys', 0, 1], ['2026-08-01', 'sayfa', 'eski sorgu', 0, 9]] as $r) {
         $rvAra(...$r);
     }
-    // QA MAJOR-1: eşikleri geçen (dönemde 3 arama, bir günde 2 istemci) kişisel veri biçimli sorgular — hiçbiri rapora girmemeli
+    // Eşikleri geçen (dönemde 3 arama, bir günde 2 istemci) kişisel veri biçimli sorgular — hiçbiri rapora girmemeli
     $rvQa = ['tc 123/456/789/01', 'vkn 123_456_7890', 'tc 123,456,789,01', 'tel 0532/123/45/67', 'tckn １２３４５６７８９０１', '2001:db8::1',
         'ahmet[at]gmail[dot]com', 'ahmet.yilmaz at gmail com', 'ayse yilmaz', 'sahin kaya', 'tuncer can aydın', 'mehmet yılmaz vergi borcu sorgulama',
         'zeynep kaya\'nın vergi borcu', 'mehmet yılmaz 1985', 'mehmet yılmaz kdv', 'ayşe kaya vergi borcu', 'вергі', 'كدف', '增值税', 'kdv 😀'];
@@ -547,13 +546,13 @@ try {
         [['Doğrudan', 25, 30, 71.4], ['Arama motoru', 5, 20, 14.3], ['Yönlendiren site', 5, 10, 14.3], ['Diğer', '<5', '<5', null]]);
     $eq('rapor ziyaretçi giriş sayfaları: yalnız herkese açık ve adı çözülen; yönetim, uzantılı, kimlikli, eşik altı → Diğer', $rvSat('giris'),
         (static function () use ($rvKdv, $rvSayfa): array {
-            // QA n6: aynı yuvarlanmış değerde (5) sıra etikete göre (Türkçe olmayan bayt sırası: usort <=>)
+            // Aynı yuvarlanmış değerde (5) sıra etikete göre (Türkçe olmayan bayt sırası: usort <=>)
             $s = [['Ana sayfa', 5, 14.3, 100.0], [$rvKdv, 5, 14.3, 0.0], [$rvSayfa['title'], 5, 14.3, 0.0]];
             usort($s, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
             return array_merge($s, [['Diğer', 20, 57.1, 75.0]]);
         })());
     // Not: 20 Kasım özetlenmemiş (ayrıntıdan okunan) gün — araç ve dağılım tabloları panel gibi yalnız günlük özetlerden okur; üretimde
-    // RaporController rapordan önce Depo::aktar → ozetle çağırdığı için kapalı gün özetlenmiş olur (D2.md "Faz D düzeltmeleri").
+    // RaporController rapordan önce Depo::aktar → ozetle çağırdığı için kapalı gün özetlenmiş olur.
     $eq('rapor ziyaretçi araçlar: etkin araç adıyla, bilinmeyen araç Diğer; gömülü ayrı sütun', [$rvKdv !== '', $rvSat('araclar')],
         [true, [[$rvKdv, 80, 5, 88.9], ['Diğer', 10, 0, 11.1]]]);
     $eq('rapor ziyaretçi dağılımlar: ülke (1 ziyaretçili Almanya/Fransa Diğer), cihaz, OS ailesi, motor, alan adı (IP yönlendiren gizli)', [
@@ -615,7 +614,7 @@ try {
     $rvSil();
 }
 
-// --- Ana oturum (2026-12-06): "bu ay" en az 7 tam gün; kayıt anı süzgeci (Gunluk::hassas) her ayırıcıyla bölünmüş / tam genişlik rakam
+// --- "bu ay" en az 7 tam gün; kayıt anı süzgeci (Gunluk::hassas) her ayırıcıyla bölünmüş / tam genişlik rakam
 $rvBuay = static function (string $bugun): string {
     try {
         $d = App\Core\Rapor\Donem::coz(['donem' => 'buay'], new DateTimeImmutable($bugun, new DateTimeZone('Europe/Istanbul')));
@@ -626,7 +625,7 @@ $rvBuay = static function (string $bugun): string {
 };
 $eq('Dönem: "bu ay" ayın 1–7\'sinde reddedilir, 8\'inde 1–7 gün', [$rvBuay('2026-12-01'), $rvBuay('2026-12-02'), $rvBuay('2026-12-07'), $rvBuay('2026-12-08')],
     ['HATA', 'HATA', 'HATA', '2026-12-01..2026-12-07']);
-// (Bakım turu n3, 2026-12-06: kayıt anında yalnız kişisel veri BİÇİMİ düşer — etiketsiz 8 haneli tam genişlik sayı artık kaydedilir;
+// (kayıt anında yalnız kişisel veri BİÇİMİ düşer — etiketsiz 8 haneli tam genişlik sayı artık kaydedilir;
 // etiketli numara "tc / vkn / tel / abone …" sağlamasız da düşer. Rapor süzgeci 7+ haneyi yine gizler.)
 $eq('Arama kaydı: /, _, virgül ile bölünmüş etiketli numaralar ve tam genişlik TCKN kayda girmez; olağan sorgular girer', array_map(
     static fn (string $q): bool => App\Core\Arama\Gunluk::hassas($q),
@@ -634,7 +633,7 @@ $eq('Arama kaydı: /, _, virgül ile bölünmüş etiketli numaralar ve tam geni
      "\u{FF11}\u{FF12}\u{FF13}\u{FF14}\u{FF15}\u{FF16}\u{FF17}\u{FF18}", '2026 asgari ücret', 'kdv %20', 'kıdem tazminatı tavanı']),
     [true, true, true, true, true, false, false, false, false]);
 
-// --- QA yeniden denetim n6: aynı yuvarlanmış değerdeki satırlar ham sayıya göre değil etikete göre sıralanır; n2: kayıt anı her ayırıcı
+// --- aynı yuvarlanmış değerdeki satırlar ham sayıya göre değil etikete göre sıralanır; n2: kayıt anı her ayırıcı
 $rvSira = array_column(App\Core\Rapor\Gizlilik::birlestir([
     ['etiket' => 'Zeta', 'ziyaret' => 12], ['etiket' => 'Alfa', 'ziyaret' => 11], ['etiket' => 'Beta', 'ziyaret' => 10], ['etiket' => 'Gama', 'ziyaret' => 30],
 ], 'ziyaret', ['ziyaret'], 10), 'etiket');
@@ -645,8 +644,8 @@ $eq('Arama kaydı n2: | ; : * # = % ! ? ile bölünmüş kişisel biçimler kayd
      'a 1=2=3=4=5=6=7', 'kdv %20', 'asgari ücret nedir?']),
     [true, true, true, true, true, true, false, true, false, false, false]); // 'x 12#34#56#78': aynı ayırıcılı 4 öbek, 8 hane → IP biçimi
 
-// --- Bakım turu B1 (n1 bakım koruması): sitenin herkese açık içeriğindeki (araç adı/açıklama/içerik/SSS, sayfa, kurum) hiçbir sözcük
-// tek başına "ad" sayılmaz — sayılırsa app/data/rapor/adlar.php 'belirsiz' / 'ekliSozcuk' / 'ifadeler' güncellenir (QA ölçümü: geliştirme
+// --- n1 bakım koruması: sitenin herkese açık içeriğindeki (araç adı/açıklama/içerik/SSS, sayfa, kurum) hiçbir sözcük
+// tek başına "ad" sayılmaz — sayılırsa app/data/rapor/adlar.php 'belirsiz' / 'ekliSozcuk' / 'ifadeler' güncellenir (ölçümü: geliştirme
 // DB'sinde 12.975 sözcükten 26'sı; bu turdan sonra 0). Gerçek kişi adı içeriğe girerse burada görünür: bilinçli karar verilir.
 $rvB1Db = Database::instance();
 $rvB1Metin = '';

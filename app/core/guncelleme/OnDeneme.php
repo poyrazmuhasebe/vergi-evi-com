@@ -8,7 +8,7 @@ use App\Core\Database;
 use App\Core\Settings;
 
 /**
- * Ön deneme (canary, OG v2 §6, İP-4). İki taraf:
+ * Ön deneme (canary). İki taraf:
  *
  *  GELİŞTİRME (02:30, vgdev, `php app/cli/guncelle.php --on-deneme`): calistir() — kaynakları cron kuralıyla sorgular, gölgede dener
  *  ve geliştirme DB'sine GERÇEKTEN uygular (Yonetici::onDenemeKos), ardından 127.0.0.1 üzerinden HTTP duman (HttpDuman; önce/sonra,
@@ -46,8 +46,8 @@ final class OnDeneme
     public const KARARLAR = ['gecti', 'karantina', 'onay'];
 
     /**
-     * Ön deneme test alt kümesi (TEST_DOSYA; dev/test-araclar.php virgüllü desen kabul eder). Gerekçe: docs/denetim/og-v2-mimari.md
-     * "Uygulama durumu (dalga 2 — ön deneme)". Testler test DB'sinde koşar: YENİ DEĞERİ test etmez, "geliştirme kodu sağlam mı" sinyalidir.
+     * Ön deneme test alt kümesi (TEST_DOSYA; dev/test-araclar.php virgüllü desen kabul eder).
+     * "Uygulama durumu (ön deneme)". Testler test DB'sinde koşar: YENİ DEĞERİ test etmez, "geliştirme kodu sağlam mı" sinyalidir.
      * _guncelleme.php, _guncelleme_kaynaklar_a/b.php alt kümede YOK: fikstürleri özel geliştirme paketinde, ön deneme kullanıcısı okuyamaz.
      */
     public const TEST_ALT_KUMESI = ['_guncelleme_golge', '_guncelleme_karantina', '_guncelleme_notlar', '_guncelleme_on_deneme', '_guncelleme_tuik_endeks',
@@ -275,7 +275,7 @@ final class OnDeneme
 
     /**
      * Canlı A8: cron listesindeki otomatik adayları karar dosyasıyla karşılaştırır. 'kapali' kipinde hiçbir şey yapmaz.
-     * $gunIci (denetim m3, 2026-12-05): gün içi ek koşu (12:00/15:00/17:30). O gün 02:30'da yazılmış dosya yaş sınırı (AZAMI_YAS_SN)
+     * $gunIci: gün içi ek koşu (12:00/15:00/17:30). O gün 02:30'da yazılmış dosya yaş sınırı (AZAMI_YAS_SN)
      * olmadan kabul edilir — koşu günü yine aynı olmalı ve aday yine kimlik + son durumla eşleşmeli (yeni/sapmış aday zorunlu kipte onaya
      * düşer; fail-closed korunur). Aday yokken "dosya kullanılamadı" uyarısı yalnız günlük koşuda düşer (gün içinde rozet şişmez).
      * @param array<int, array<string, mixed>> $liste Yonetici::degerlendir kayıtları (paketGolge sonrası; golge.son_durum dolu)

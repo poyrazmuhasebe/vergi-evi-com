@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Yıl devri koruması (App\Core\YilDevri; denetim docs/denetim/otomatik-guncelleme-denetimi.md MAJOR-1) ve otomatik güncellemenin
+ * Yıl devri koruması (App\Core\YilDevri) ve otomatik güncellemenin
  * yazım yeri: 2026 → 2027 benzetiminde 2026'da yürürlüğe giren dönemli değerler (0049/0062 kayıtları, OG'nin yazdıkları) kaybolmaz,
  * geçmiş tarihli hesaplar değişmez; yıla bağlı anahtarlar (…_YYYY_1) Site Ayarları'na yazılır. AĞ YOK.
  * Uygulayici kendi veritabanı işlemini açtığı için bölümler değiştirdikleri satırları sonunda elle geri yükler (gerçek controller

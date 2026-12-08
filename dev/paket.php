@@ -114,7 +114,8 @@ foreach (['index.php', '.htaccess', 'app/bootstrap.php', 'app/config/config.samp
     }
 }
 foreach ($files as $f) {
-    if (preg_match('#^(dev|docs|dist|\.claude|\.git)/|^app/config/config\.php$|^storage/.*\.(sqlite|log|cache\.php|json)$|\.md$#i', $f)) {
+    // Noktalı kök klasörler (sürüm denetimi, editör ve geliştirme aracı ayarları) pakete girmez
+    if (preg_match('#^(dev|docs|dist|\.[^/]+)/|^app/config/config\.php$|^storage/.*\.(sqlite|log|cache\.php|json)$|\.md$#i', $f)) {
         $fail("pakete girmemesi gereken dosya: {$f}");
     }
     if (preg_match('/[^\x20-\x7E]/', $f) && !mb_check_encoding($f, 'UTF-8')) {

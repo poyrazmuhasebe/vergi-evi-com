@@ -16,7 +16,7 @@ use App\Core\Tools;
 
 /**
  * Yönetim → Hesaplama formülleri (izin 'formul': tam yönetici ve Hesaplama sorumlusu rolü). Araçların hesap tanımları (girdiler, doğrulamalar, adımlar,
- * çıktılar, tablolar, test vakaları) güvenli formül dilinde düzenlenir (docs/panel/formul-sistemi.md).
+ * çıktılar, tablolar, test vakaları) güvenli formül dilinde düzenlenir.
  * Akış: düzenle → "Dene" (testler + yayındaki sürümle karşılaştırma) → "Kaydet" = yeni taslak sürüm (sonuç değişiyorsa
  * ya da test başarısızsa açık onay gerekir) → "Yayına al" (yalnız tüm testler geçerse) → geçmişten tek tıkla geri al.
  * Her işlem audit_log'a yazılır. Formül sunucuda kod çalıştıramaz: yorumlayıcı yalnız beyaz listedeki işlemleri bilir.
@@ -304,7 +304,7 @@ final class FormulController extends AdminController
 
     /**
      * Tanımdaki her işlevin (ada göre) başka formüllerdeki kopyaları: yayındaki tanım, yoksa koddaki formul.json. Ortak işlev tanımı
-     * mekanizması yoktur (docs/panel/formul-sistemi.md §5); yönetici bir kopyayı değiştirince diğerlerini ayrıca güncellemelidir.
+     * mekanizması yoktur; yönetici bir kopyayı değiştirince diğerlerini ayrıca güncellemelidir.
      * @return array<string, array<int, array{modul:string, ayni:bool}>> işlev adı => kopyalar
      */
     public static function islevKopyalari(string $modul, array $kaynak): array

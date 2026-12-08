@@ -18,7 +18,7 @@ use App\Core\Ziyaretci\Rapor;
 
 /**
  * Yönetim → Ziyaretçiler: Google Analytics'ten bağımsız, çerezsiz ziyaretçi paneli (App\Core\Ziyaretci\*).
- * Görünümler: bugünün özeti (açılış; Z3 — dün ve geçen haftanın aynı saatiyle karşılaştırma, kurallı öngörüler), şu an sitede (canlı; JSON
+ * Görünümler: bugünün özeti (açılış; dün ve geçen haftanın aynı saatiyle karşılaştırma, kurallı öngörüler), şu an sitede (canlı; JSON
  * ucu birkaç saniyede bir, istekler üst üste binmez — assets/js/admin-ziyaretci.js), dönem raporu + SVG grafik (tarih aralığı; giriş/çıkış
  * sayfaları, kanallar), ziyaretçi ayrıntısı (oturum yolu), IP ayrıntısı, bot ve güvenlik; kayıt aç/kapa. Özet, canlı ve dönem ekranlarında
  * süzgeç (varsayılan yalnız insan; ?supheli=1, ?ic=1). Tam IP yalnız canlı/ayrıntı/IP/güvenlik ekranlarında ve IP_TAM_GUN günden eskiyse

@@ -8,8 +8,8 @@ use App\Core\Database;
 use App\Core\Logger;
 
 /**
- * Güncelleme notlarının kalıcı hedefi (OG v2 İP-3; migration 0081): guncelleme_not tablosu + storage/logs/guncelleme-notlari.log.
- * Notlar::ekle varsayılan olarak bu hedefe yazar (Notlar::hedef(null) kapatır). Panel (İP-7) okuma/okundu işlemlerini buradan yapar.
+ * Güncelleme notlarının kalıcı hedefi (migration 0081): guncelleme_not tablosu + storage/logs/guncelleme-notlari.log.
+ * Notlar::ekle varsayılan olarak bu hedefe yazar (Notlar::hedef(null) kapatır). Panel okuma/okundu işlemlerini buradan yapar.
  *
  * Kurallar (§4): başlık kodun kalıbıdır (Notlar::temizle); kaynaktan gelen metin yalnız ayrinti JSON'unda durur ve görünümde e() ile
  * basılır. Not dosyasında kişisel veri yok (yönetici adı/IP yazılmaz; yalnız zaman, önem, kaynak kodu, başlık). Gölge kipinde (Golge
@@ -19,7 +19,7 @@ use App\Core\Logger;
 final class NotDeposu implements NotHedefi
 {
     public const DURUMLAR = ['acik', 'okundu', 'kapatildi'];
-    /** Okunmuş (ya da sistemce kapatılmış) BİLGİ notlarının saklama süresi (kullanıcı kararı S9: 180 gün). Uyarı/alarm silinmez. */
+    /** Okunmuş (ya da sistemce kapatılmış) BİLGİ notlarının saklama süresi (180 gün). Uyarı/alarm silinmez. */
     public const SAKLAMA_GUN = 180;
     public const SAYFA_BOYU = 50;
     public const DOSYA = '/logs/guncelleme-notlari.log';

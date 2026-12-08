@@ -11,7 +11,7 @@ use App\Core\Settings;
 use App\Core\Tax;
 
 /**
- * Gölge uygulama (OG v2 §2.2, aşama A7): değişiklik paketi TEK veritabanı işleminde gerçek yazma yoluyla (Uygulayici → Depo) yazılır,
+ * Gölge uygulama (aşama A7): değişiklik paketi TEK veritabanı işleminde gerçek yazma yoluyla (Uygulayici → Depo) yazılır,
  * tüm araç sayfaları ve formül taban testleri AYNI süreçte bu kaydedilmemiş değerlerle çalıştırılır, sonra ROLLBACK yapılır ve her
  * hedef geri okunarak "hiçbir şey kalmadı" doğrulanır. Ek süreç / exec / ikinci veritabanı gerekmez (cPanel uyumlu); InnoDB +
  * REPEATABLE-READ'de kaydedilmemiş değeri ziyaretçi bağlantıları görmez.
@@ -27,7 +27,7 @@ use App\Core\Tax;
  *
  * Sonuç ('durum'): 'gecti' | 'basarisiz' (kategori F ya da uygulama/biçim hatası; karantina) | 'yapilamadi' (koruma eksik, süre aşımı,
  * kilit; onaya düşer). 'alarm' true ise (örtük commit, geri okuma farkı) kullanıcı mutlaka görmeli. 'son_durum' hedef başına
- * uygulama SONRASI ham değerin sha256'sı: ön deneme (İP-4) kapsama kuralı için.
+ * uygulama SONRASI ham değerin sha256'sı: ön deneme kapsama kuralı için.
  */
 final class Golge
 {

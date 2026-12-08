@@ -5,13 +5,13 @@ return [
     'slug' => 'stok-maliyeti-hesaplama',
     'name' => 'Stok Maliyeti Hesaplama (Ortalama Maliyet / FIFO)',
     'menu_label' => 'Stok Maliyeti (FIFO)',
-    'short_desc' => 'Stok hareketlerinden hareketli ortalama, dönem sonu ortalama ve FIFO yöntemleriyle satılan malın maliyetini ve dönem sonu stok değerini hesaplayın.',
+    'short_desc' => 'Stok hareketlerinden FIFO, hareketli ortalama ve dönem sonu ortalama yöntemleriyle satılan malın maliyetini ve dönem sonu stok değerini çıkarır.',
     'keywords' => 'stok maliyeti, fifo, ilk giren ilk çıkar, ortalama maliyet, ağırlıklı ortalama, satılan malın maliyeti, smm, envanter değerleme, stok değerleme',
     'category' => 'donem-sonu-ve-degerleme',
     'icon' => 'layers',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Stok giriş ve çıkış hareketlerini girin; hareketli ağırlıklı ortalama, dönem sonu ağırlıklı ortalama ve FIFO yöntemleriyle her çıkışın maliyetini, satılan malın maliyetini (SMM) ve dönem sonu stok değerini hesaplayın, üç yöntemi yan yana karşılaştırın.',
+    'intro' => 'Aynı mal farklı fiyatlarla alındıysa satılan birimlere hangi alış fiyatının yükleneceğini seçilen yöntem belirler: toplam giriş değişmez, yalnız satılan malın maliyeti ile kalan stok arasındaki bölüşüm değişir. FIFO ve iki ağırlıklı ortalama yöntemi yan yana durur.',
     'content' => <<<'HTML'
 <h2>Stok maliyeti neden önemlidir?</h2>
 <p>Ticari işletmede dönem kârı, satış hasılatından <strong>satılan malın maliyetinin (SMM)</strong> düşülmesiyle bulunur. Aynı mal dönem içinde farklı fiyatlarla alınmışsa, satılan birimlere hangi alış fiyatının yükleneceği bir yöntem seçimi gerektirir. Seçilen yöntem hem SMM'yi hem de bilançodaki dönem sonu stok değerini belirler. Toplam giriş tutarı değişmez; yöntem yalnızca bu tutarın SMM ile kalan stok arasında nasıl bölüneceğini belirler: <code>SMM + dönem sonu stok = dönem başı stok + dönem içi alışlar</code>.</p>

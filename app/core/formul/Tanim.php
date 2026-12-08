@@ -5,7 +5,7 @@ namespace App\Core\Formul;
 
 /**
  * Araç hesap tanımı: girdiler, tablolar, doğrulamalar, adlandırılmış adımlar (ara sonuçlar), çıktılar ve test vakaları.
- * JSON biçimi (docs/panel/formul-sistemi.md):
+ * JSON biçimi:
  *   {"bicim":1, "girdiler":[{"ad":"tutar","tur":"sayi","etiket":"…"}], "tablolar":{"ad":[[…]]},
  *    "dogrulamalar":[{"kosul":"tutar > 0","mesaj":"…"}], "adimlar":[{"ad":"x","formul":"…","aciklama":"…"}],
  *    "ciktilar":[{"ad":"brut","formul":"x / 100","etiket":"…"}], "testler":[{"ad":"…","girdi":{…},"param":{…},"beklenen":{…}|"hata":"…"}]}

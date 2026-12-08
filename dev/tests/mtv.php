@@ -71,7 +71,7 @@ $eq('mtv ilk yarı tescil vade', $oto(1598, 2026, '2026-03-15', 450000)['vadeOca
 $eq('mtv değer eksik', $err(fn () => $oto(1598, 2024, '2024-05-10')), 'Taşıt değerini girin (KDV hariç ilk iktisap bedeli); 2018 ve sonrası tescilli otomobillerde zorunludur.');
 $eq('mtv tescil vergi yılından sonra', $err(fn () => $oto(1598, 2026, '2027-01-05', 450000)), 'İlk tescil tarihi seçilen vergi yılından (2026) sonra olamaz.');
 $eq('mtv model yılı', $err(fn () => $oto(1598, 2028, '2026-01-05', 450000)), 'Model yılı 1900 ile 2027 arasında olmalıdır.');
-$eq('mtv sınırı tanımsız yıl', $err(fn () => Mtv::hesapla(['tur' => 'otomobil', 'cc' => 1598, 'model' => 2027, 'tescil' => $d('2027-02-01'), 'deger' => 1], $mp, 2027)), '2027 yılı için taşıt değeri dilim sınırları henüz tanımlı değil; lütfen daha sonra tekrar deneyin.');
+$eq('mtv sınırı tanımsız yıl', $err(fn () => Mtv::hesapla(['tur' => 'otomobil', 'cc' => 1598, 'model' => 2027, 'tescil' => $d('2027-02-01'), 'deger' => 1], $mp, 2027)), '2027 yılında tescil edilen otomobillerin taşıt değeri dilim sınırları henüz sitede yok; bu taşıtın vergisi hesaplanamıyor.');
 $eq('mtv form: geçersiz cc', $err(fn () => Mtv::formdan(['tur' => 'otomobil', 'cc' => '1,5,9', 'model' => '2024', 'tescil' => '2024-05-10'], $mp, 2026)), 'Motor silindir hacmini cm³ olarak girin (ör. 1.598).');
 $eq('mtv form: geçersiz tarih', $err(fn () => Mtv::formdan(['tur' => 'otomobil', 'cc' => '1598', 'model' => '2024', 'tescil' => '2024-02-30'], $mp, 2026)), 'İlk tescil tarihi geçerli bir tarih olmalıdır.');
 $eq('mtv form: tür', $err(fn () => Mtv::formdan(['tur' => 'traktor', 'model' => '2024'], $mp, 2026)), 'Taşıt türünü listeden seçin.');

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** YMM tasdik ücreti testleri — dev/test-araclar.php içinden yüklenir ($eq, $near, $err kullanılır). Kaynak: docs/arastirma/yeni-araclar/p1-smmm-tarife-2026.md */
+/** YMM tasdik ücreti testleri — dev/test-araclar.php içinden yüklenir ($eq, $near, $err kullanılır). */
 
 use App\Tools\Ymmtasdik\Calculator as Ymm;
 

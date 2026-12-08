@@ -80,8 +80,17 @@ $eq('takvim verisi: KDV Ocak 2027 (28 Şubat Pazar) ve Temmuz 2027', [$tkFind('k
 $eq('takvim verisi: yıllık beyanlar', [$tkFind('gelir', 'beyannamesi'), $tkFind('kurumlar', 'kurumlar'), $tkFind('gelir', '2. taksit')], [['2027-03-31'], ['2027-04-30'], ['2027-08-02']]);
 $eq('takvim verisi: Ba-Bs kaydı yok (565 Sıra No.lu VUK GT ile kaldırıldı)', $tkFind('babs', ''), []);
 $eq('takvim: sıradaki kayıt', TK::siradaki([['tarih' => '2027-01-01', 'baslik' => 'a'], ['tarih' => '2026-12-01', 'baslik' => 'b'], ['tarih' => '2027-02-01', 'baslik' => 'c']], '2026-12-02')['baslik'] ?? null, 'a');
+// Ana sayfa "Yaklaşan son günler": bugün dahil, tarih sırası, yalnız genel kitle türleri, en çok 3
+$tkY = TK::yaklasan([
+    ['tarih' => '2026-12-01', 'tur' => 'kdv', 'baslik' => 'gecti'], ['tarih' => '2026-12-10', 'tur' => 'otv', 'baslik' => 'sektorel'],
+    ['tarih' => '2026-12-28', 'tur' => 'muhtasar', 'baslik' => 'c'], ['tarih' => '2026-12-08', 'tur' => 'edefter', 'baslik' => 'a'],
+    ['tarih' => '2026-12-26', 'tur' => 'kdv', 'baslik' => 'b'], ['tarih' => '2026-12-31', 'tur' => 'sgk', 'baslik' => 'd'],
+], '2026-12-08');
+$eq('takvim: yaklaşan son günler (bugün dahil, sektörel hariç, 3 kayıt)', array_column($tkY, 'baslik'), ['a', 'b', 'c']);
+$eq('takvim: kalan gün metni', [TK::kalanMetni('2026-12-08', '2026-12-08'), TK::kalanMetni('2026-12-09', '2026-12-08'), TK::kalanMetni('2027-01-04', '2026-12-08')],
+    ['Bugün son gün', 'Yarın', '27 gün kaldı']);
 
-// --- Dinî bayramlar: tek kaynak (isgunu_dini_bayramlar ayarı + Takvim::BAYRAMLAR yedeği), 2024–2030 (OG v2 T0, migration 0079)
+// --- Dinî bayramlar: tek kaynak (isgunu_dini_bayramlar ayarı + Takvim::BAYRAMLAR yedeği), 2024–2030 (migration 0079)
 // Diyanet Dinî Günler (vakithesaplama.diyanet.gov.tr icerik=185/186/187, kontrol 05.12.2026): arifeler 25.02/04.05.2028,
 // 13.02/23.04.2029, 03.02/12.04.2030.
 $tkJson = static fn (string $j): array => json_decode($j, true);

@@ -5,13 +5,13 @@ return [
     'slug' => 'pesin-gider-dagitimi-hesaplama',
     'name' => 'Peşin Gider Dağıtımı Hesaplama',
     'menu_label' => 'Peşin Gider Dağıtımı',
-    'short_desc' => 'Peşin ödenen giderleri ve peşin tahsil edilen gelirleri aylara dağıtın; 180/280 (380/480) ayrımını ve yevmiye kayıtlarını görün.',
+    'short_desc' => 'Peşin ödenen giderlerin ve peşin tahsil edilen gelirlerin aylara dağılımı; 180/280 (380/480) ayrımı ve yevmiye kayıtları.',
     'keywords' => 'peşin gider, gelecek aylara ait giderler, 180 hesap, 280 hesap, 380 hesap, 480 hesap, gelecek aylara ait gelirler, peşin ödenen sigorta, peşin kira, dönemsellik',
     'category' => 'donem-sonu-ve-degerleme',
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Peşin ödenen sigorta, kira, abonelik gibi giderleri ya da peşin tahsil edilen gelirleri hizmet süresine göre aylara dağıtın; bilanço günündeki 180/280 (gelirde 380/480) bakiyelerini ve önerilen yevmiye kayıtlarını görün.',
+    'intro' => 'Peşin ödenen bir yıllık sigorta ya da kira, ödendiği ay tek seferde gider yazılmaz; dönemsellik gereği hizmetten yararlanılan aylara dağıtılır, kalanı bilanço gününde 180/280 (gelirde 380/480) hesaplarında durur.',
     'content' => <<<'HTML'
 <h2>Peşin ödenen gider nasıl dağıtılır?</h2>
 <p>Bir yıllık sigorta poliçesi, iki yıllık kira ya da yıllık yazılım aboneliği gibi bedeli peşin ödenen hizmetlerin tamamı ödendiği ay gider yazılmaz. Dönemsellik kavramı gereği gider, hizmetten yararlanılan dönemlere dağıtılır. Tek Düzen Hesap Planında henüz döneme ait olmayan kısım bilanço gününden itibaren 12 ay içinde gidere dönüşecekse <strong>180 Gelecek Aylara Ait Giderler</strong>, daha sonraki yıllara ait kısım <strong>280 Gelecek Yıllara Ait Giderler</strong> hesabında izlenir. Peşin tahsil edilen gelirlerde aynı ayrım <strong>380 Gelecek Aylara Ait Gelirler</strong> ve <strong>480 Gelecek Yıllara Ait Gelirler</strong> hesaplarıyla yapılır.</p>

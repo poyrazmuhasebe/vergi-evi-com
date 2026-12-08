@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Desi hesaplama (app/tools/desi). Örnekler: docs/arastirma/yeni-araclar/desi-hesaplama.md §4 (resmî standart yok; bölen ve
+ * Desi hesaplama (app/tools/desi). (resmî standart yok; bölen ve
  * yuvarlama kullanıcı seçimi).
  */
 
@@ -53,7 +53,7 @@ $s = Ds::sorgu(['en' => '40', 'boy' => '30', 'yukseklik' => '20', 'bolen' => 'oz
 $eq('desi: boş özel bölen', [$s['hata'], $s['hataAlan']], ['Desi bölenini girin (0\'dan büyük, en fazla 100.000; ör. 3000).', ['ozel_bolen']]);
 $eq('desi: negatif ağırlık', $err(fn () => $ds(10, 10, 10, -1.0)), 'Koli ağırlığı 0 ile 100.000 kg arasında olmalıdır (boş bırakılabilir).');
 $eq('desi: 10.000 cm üstü', $err(fn () => $ds(10001, 10, 10)), 'Koli enini girin (0\'dan büyük, en fazla 10.000 cm).');
-// IATA (TACT Rules 3.9.4; denetim M1): "Hava kargo (IATA)" seçeneğinde ölçü tam cm, 3 ondalık, bir üst 0,5 kg; kullanıcının yuvarlama seçimi kullanılmaz
+// IATA (TACT Rules 3.9.4): "Hava kargo (IATA)" seçeneğinde ölçü tam cm, 3 ondalık, bir üst 0,5 kg; kullanıcının yuvarlama seçimi kullanılmaz
 $eq('desi: seçenek türleri (varsayılan)', array_column($sec, 2), ['desi', 'kg', 'iata']);
 $eq('desi: eski biçim [ad, bölen] → tür desi', Ds::secenekler('[["A",3000],["B",6000,"yok-tur"]]'), [['A', 3000.0, 'desi'], ['B', 6000.0, 'desi']]);
 $r = $ds(40, 30, 21, null, 1, 6000, 'iata');

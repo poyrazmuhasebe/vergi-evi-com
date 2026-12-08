@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Site araması çekirdeği (docs/planlar/site-arama.md): Search::ara sözleşmesi, gruplama ve sınırlar, kod/kanun atfı türü,
+ * Site araması çekirdeği: Search::ara sözleşmesi, gruplama ve sınırlar, kod/kanun atfı türü,
  * kişisel veri yönlendirme + günlüğe yazılmama, anonim arama günlüğü, gizli/taslak veri sızmaması, parçalı dizin ve
  * geçersizleşme, XSS (vurgu, URL), uzun sorgu. dev/test-araclar.php yükler ($eq). Test veritabanında koşar (yazar).
  */
@@ -25,7 +25,7 @@ Dizin::sil();
 Search::flush();
 $acP = Dizin::parcalar();
 
-// --- Keşif: kendi sağlayıcılar + Kaynak departmanının sağlayıcıları otomatik; grup kodları sözleşmede
+// --- Keşif: kendi sağlayıcılar + kaynak sağlayıcıları otomatik; grup kodları sözleşmede
 $eq('arama çekirdek: temel kaynaklar keşfedildi', array_values(array_intersect(['arac', 'kategori', 'sayfa', 'takvim'], array_keys($acP))),
     ['arac', 'kategori', 'sayfa', 'takvim']);
 $eq('arama çekirdek: tüm parçaların grubu sözleşmede', array_values(array_filter($acP, static fn ($p) => !in_array($p['grup'], Dizin::GRUPLAR, true))), []);
@@ -152,7 +152,7 @@ Search::ara('qqxzzv sonuçsuz', 'oneri', true);
 $eq('arama çekirdek: kişisel/e-posta/telefon sorguları günlükte yok', (int) $ac->value('SELECT COUNT(*) FROM arama_kayitlari WHERE sorgu <> ?', ['qqxzzv sonuçsuz']), 0);
 $eq('arama çekirdek: Gunluk::hassas', array_map([Gunluk::class, 'hassas'], ['10000000146', 'a@b.co', '05321234567', '(0212) 453 00 00', 'kdv 2026', 'vuk 232', '001201']),
     [true, true, true, true, false, false, false]);
-// Bakım turu n3 (2026-12-06; biçim tanıma): uçtan uca kayıt — ayrık yıl + tutar kaydedilir; Search::kisiselTur'a takılmayan öbekli kart,
+// Biçim tanıma: uçtan uca kayıt — ayrık yıl + tutar kaydedilir; Search::kisiselTur'a takılmayan öbekli kart,
 // gizlenmiş e-posta, etiketli numara ve yazıyla IP kaydedilmez (Gunluk::hassas = KisiselBicim::tur). Numaralar uydurmadır (test kartı).
 foreach (['asgari ücret 2026 22.104', 'kdv 1.000.000', '4111 1111 1111 1111', 'ahmet (at) firma (dot) com', 'tc 123|456|789|01', '192nokta168nokta1nokta10'] as $acQ) {
     Search::ara($acQ, 'sayfa', true);
@@ -161,13 +161,13 @@ $eq('arama çekirdek: n3 — yıl + tutar kaydedilir, kart/e-posta/etiketli numa
     array_column($ac->fetchAll('SELECT sorgu FROM arama_kayitlari WHERE sorgu <> ? ORDER BY sorgu', ['qqxzzv sonuçsuz']), 'sorgu'),
     ['asgari ücret 2026 22.104', 'kdv 1.000.000']);
 $ac->delete('arama_kayitlari', 'sorgu <> ?', ['qqxzzv sonuçsuz']);
-// QA bakım turu MAJOR-1 / m4 (gerçek kaydet yolu): görünmez karakterli, düzen dışı ve yıl öbeğiyle başlayan sağlamalı TCKN, önekli telefon,
+// Gerçek kaydet yolu: görünmez karakterli, düzen dışı ve yıl öbeğiyle başlayan sağlamalı TCKN, önekli telefon,
 // gizlenmiş e-posta ve TR'siz IBAN gövdesi kaydedilmez; yıl + tutar kaydedilir. Numaralar uydurmadır (sağlaması üretildi).
 foreach (["12345\u{200B}678950", "98765\u{00AD}43217", '12 345 678 950', '1 2 3 4 5 6 7 8 9 5 0', '1985 000 0160', '2026 111 111 6', '0532 12 34 567',
     'ahmet.yilmaz gmail.com', 'ahmet(a)gmail.com', '0006 1005 1978 6457 8413 26', 'vergi 2026 158 000', 'kira 2026 1.200.000'] as $acQ) {
     Search::ara($acQ, 'sayfa', true);
 }
-$eq('arama çekirdek: QA bakım — görünmez karakter / düzen dışı / yıllı kimlik, telefon, gizlenmiş e-posta, IBAN gövdesi kaydedilmez',
+$eq('arama çekirdek: görünmez karakter / düzen dışı / yıllı kimlik, telefon, gizlenmiş e-posta, IBAN gövdesi kaydedilmez',
     array_column($ac->fetchAll('SELECT sorgu FROM arama_kayitlari WHERE sorgu <> ? ORDER BY sorgu', ['qqxzzv sonuçsuz']), 'sorgu'),
     ['kira 2026 1.200.000', 'vergi 2026 158 000']);
 $ac->delete('arama_kayitlari', 'sorgu <> ?', ['qqxzzv sonuçsuz']);
@@ -318,7 +318,7 @@ Search::ara('kdv', 'oneri');
 $eq('arama çekirdek: Cache::clear sonrası ilk sorgu < 500 ms (yeniden üretim yok)', (hrtime(true) - $acT0) / 1e6 < 500, true);
 $eq('arama çekirdek: yazım önerisi', Search::ara('beyanname takvmi')['oneri'] ?? Search::ara('kıdm tazminatı')['oneri'], 'beyanname takvimi');
 
-// ================================================================ denetim düzeltmeleri (docs/denetim/site-arama-denetimi.md)
+// ================================================================ denetim düzeltmeleri
 
 // --- MAJOR 1: dizin klasörü yazılamazsa hızlı başarısızlık; sonuç yine döner; günlüğe saatte bir uyarı
 $acLog = static fn (): int => substr_count((string) @file_get_contents(App\Core\Logger::dir() . '/app-' . date('Y-m') . '.log'), 'Arama dizini');
@@ -352,7 +352,7 @@ Dizin::sifirla();
 $acT0 = hrtime(true);
 Search::ara('sgk taksit', 'oneri');
 $eq('denetim M1: yedek klasörde ılık istek hızlı', (hrtime(true) - $acT0) / 1e6 < 500, true);
-// Denetim N1: yedek klasör 0700 ve parçalar yalnız serialize (include edilmez); başkasına açık klasör kabul edilmez
+// Yedek klasör 0700 ve parçalar yalnız serialize (include edilmez); başkasına açık klasör kabul edilmez
 $eq('denetim N1: yedek klasör izni 0700, PHP parçası yok', [(fileperms($acYedek) & 0777) === 0700, array_values(array_filter(glob($acYedek . '/*.php') ?: [], static fn ($f) => basename($f) !== 'arama_dizin.cache.php'))], [true, []]); // manifest serialize, include edilmez
 $acBosalt($acYedek);
 mkdir($acYedek, 0777);

@@ -5,7 +5,7 @@ return [
     'slug' => 'sgk-tesvik-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Hazine prim indirimi ve asgari ücret desteğiyle işveren SGK priminizin aylık ne kadar azaldığını çalışan sayısına göre hesaplayın.',
+    'intro' => 'İşverenin her çalışan için ödediği SGK payının bir kısmını teşvikle devlet ya da İşsizlik Sigortası Fonu üstlenir; Hazine prim indirimi ve asgari ücret desteğinin aylık etkisi çalışan sayısıyla birlikte verilir.',
     'content' => <<<'HTML'
 <h2>SGK teşviki nasıl hesaplanır?</h2>
 <p>İşveren, her çalışan için prime esas kazanç (PEK) üzerinden işveren SGK payı ve işsizlik sigortası işveren payı öder. Teşvikler bu yükün bir kısmını devletin ya da İşsizlik Sigortası Fonu'nun üstlenmesi demektir. Bu araç, kuralı açık olan iki desteği hesaplar: 5510 sayılı Kanun md. 81/1-ı kapsamındaki hazine prim indirimi ve 5510 geçici md. 112 kapsamındaki asgari ücret desteği. Diğer teşvikler, şartları çalışana ve işyerine göre değiştiği için aşağıda bilgi olarak listelenmiştir.</p>

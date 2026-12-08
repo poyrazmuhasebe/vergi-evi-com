@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Yasal sayfalar ve veri sorumlusu ayarları (Faz 1.4–1.5).
+ * Yasal sayfalar ve veri sorumlusu ayarları.
  * Sayfa içeriği yalnızca hâlâ ilk kurulumdaki varsayılan metinse güncellenir; panelden düzenlenmiş sayfalara dokunulmaz.
  */
 return [

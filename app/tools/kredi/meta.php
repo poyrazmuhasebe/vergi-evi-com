@@ -10,7 +10,7 @@ return [
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Kredi türünü, tutarı, bankanın aylık faiz oranını ve vadeyi girin; KKDF ve BSMV faize eklenerek eşit taksit hesaplanır, her taksitteki faiz, vergi ve anapara payını gösteren ödeme planı çıkarılır.',
+    'intro' => 'Eşit taksitli kredide her ay aynı tutar ödenir; ilk taksitlerde faiz payı yüksek, anapara payı düşüktür. KKDF ve BSMV faize eklenir, ödeme planında her taksitin faiz, vergi ve anapara payı ayrı görünür.',
     'content' => <<<'HTML'
 <h2>Kredi taksiti nasıl hesaplanır?</h2>
 <p>Bankaların ihtiyaç, taşıt, konut ve çoğu ticari kredide kullandığı yöntem eşit taksitli (anüite) ödeme planıdır. Her ay aynı tutar ödenir; ilk taksitlerde faiz payı yüksek, anapara payı düşüktür, vade ilerledikçe bu oran tersine döner.</p>

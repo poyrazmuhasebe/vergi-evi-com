@@ -177,3 +177,14 @@ $eq('kurum hız < 50 ms', $en < 50, true);
 $eq('kurum doğal: "kadıköy vd telefon"', $ilk($ara('kadıköy vd telefon')), 'Kadıköy Vergi Dairesi');
 $eq('kurum doğal: "bakırköy vergi dairesi iletişim"', $ilk($ara('bakırköy vergi dairesi iletişim')), 'Bakırköy Vergi Dairesi');
 $eq('kurum öneri: süzgeç tüm kurumları eliyorsa yok', KC::oneri($gAll, ['q' => 'bşktaş', 'ilce' => 'yokboyleilce'] + $fa), null);
+
+// --- Resmî kaynakla düzeltilmiş kayıtlar: içerik dosyası ve veritabanı aynı değeri taşımalı (yeni kurulum dosyadan, mevcut kurulum
+// migration'la gelir). Başakşehir kodu GİB Defterdarlık ve Vergi Daireleri Listesi'nden; Tuzla kapı numarası GİB İstanbul adres listesinden.
+$vdDuzeltme = ['Başakşehir Vergi Dairesi' => ['kod', '034299'], 'Tuzla Vergi Dairesi' => ['adres', 'Hürriyet Mah.Yakacık D-100 Kuzey Yanyol Cd.No:47/A B Blok Kartal/İstanbul']];
+$vdDosya = array_column($gb['kurumlar'], null, 'ad');
+$vdDb = App\Core\Database::instance();
+foreach ($vdDuzeltme as $vdAd => [$vdAlan, $vdDeger]) {
+    $eq("kurum düzeltme dosya: {$vdAd} {$vdAlan}", $vdDosya[$vdAd][$vdAlan] ?? null, $vdDeger);
+    $eq("kurum düzeltme veritabanı: {$vdAd} {$vdAlan}", $vdDb->value("SELECT {$vdAlan} FROM kurumlar WHERE ad = ? AND tur = ?", [$vdAd, 'vergi_dairesi']), $vdDeger);
+}
+$eq('kurum kod aramasında Başakşehir', $ilk($ara('034299')), 'Başakşehir Vergi Dairesi');

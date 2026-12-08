@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Sermaye Artırımı Masrafı (app/tools/sermayeartirimi): mevzuat dosyasındaki çözülmüş örnekler
- * (docs/arastirma/yeni-araclar/sermaye-artirimi-hesaplama.md §4), kenar durumlar ve hatalar. dev/test-araclar.php yükler.
+ * Kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 
 use App\Tools\Sermayeartirimi\Calculator as Sa;
@@ -33,7 +33,7 @@ $s = Sa::sorgu(['sirket' => 'limited', 'mevcut' => '10.000', 'yeni' => '30.000']
 $eq('sermaye asgari altı', [$s['sonuc']['asgari_alti'], str_contains($s['notlar'][0], '50.000,00 TL')], [1.0, true]);
 $s = Sa::sorgu(['sirket' => 'anonim', 'mevcut' => '50.000', 'yeni' => '200.000']);
 $eq('sermaye AŞ asgari altı', [$s['sonuc']['asgari_alti'], $s['sonuc']['asgari_sermaye']], [1.0, 250000.0]);
-// Denetim m7: kayıtlı sermayeli AŞ başlangıç sermayesi 500.000; ön ödeme %25
+// Kayıtlı sermayeli AŞ başlangıç sermayesi 500.000; ön ödeme %25
 $s = Sa::sorgu(['sirket' => 'anonim_kayitli', 'mevcut' => '250.000', 'yeni' => '400.000']);
 $eq('sermaye kayıtlı AŞ (m7)', [$s['sonuc']['asgari_sermaye'], $s['sonuc']['asgari_alti'], $s['sonuc']['on_odeme'], str_contains($s['notlar'][0], 'kayıtlı sermaye sistemindeki')],
     [500000.0, 1.0, 37500.0, true]);

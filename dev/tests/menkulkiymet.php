@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Menkul Kıymet Getirisi ve Stopaj (app/tools/menkulkiymet): mevzuat dosyasındaki çözülmüş örnekler
- * (docs/arastirma/yeni-araclar/menkul-kiymet-getiri-hesaplama.md §4), oran ön doldurma kuralı, kenar durumlar ve hatalar.
+ * Oran ön doldurma kuralı, kenar durumlar ve hatalar.
  */
 
 use App\Tools\Menkulkiymet\Calculator as Mk;
@@ -25,11 +25,11 @@ $eq('menkul örnek 2 DİBS uyarısı', str_contains($s['notlar'][0], '22.12.2021
 // Örnek 3: iktisap 05.01.2027 → %10
 $s = $mkS(['tur' => 'dibs', 'iktisap' => '2027-01-05', 'alis' => '900.000', 'satis' => '1.000.000']);
 $near('menkul örnek 3', [$s['varsayilan'], $s['sonuc']['stopaj']], [10, 10000]);
-// Denetim M2: 22.12.2021 öncesi iktisap edilen DİBS → %10 (4936 s. CK); sınır günü %0
+// 22.12.2021 öncesi iktisap edilen DİBS → %10 (4936 s. CK); sınır günü %0
 $s = $mkS(['tur' => 'dibs', 'iktisap' => '2021-12-21', 'alis' => '900.000', 'satis' => '1.000.000']);
 $near('menkul DİBS 21.12.2021 (M2)', [$s['varsayilan'], $s['sonuc']['stopaj']], [10, 10000]);
 $near('menkul DİBS 22.12.2021', $mkS(['tur' => 'dibs', 'iktisap' => '2021-12-22', 'alis' => '900.000', 'satis' => '1.000.000'])['sonuc']['stopaj'], 0);
-// Denetim m1: finansman bonosu 24.05.2020 öncesi %10, sonrası %15
+// Finansman bonosu 24.05.2020 öncesi %10, sonrası %15
 $eq('menkul finansman bonosu tarihçesi (m1)', [Mk::varsayilanOran('finansman_bonosu', '2020-05-23', $mkP), Mk::varsayilanOran('finansman_bonosu', '2020-05-24', $mkP)], [10.0, 15.0]);
 // Örnek 4: para piyasası fonu, iktisap 10.10.2025 → %17,5
 $s = $mkS(['tur' => 'fon', 'iktisap' => '2025-10-10', 'alis' => '200.000', 'satis' => '220.000']);

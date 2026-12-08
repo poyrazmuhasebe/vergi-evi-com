@@ -17,7 +17,7 @@ use App\Core\Session;
 use App\Core\Ziyaretci\Depo;
 
 /**
- * Yönetim → anonim PDF rapor indirme (docs/planlar/pdf-rapor/D3.md). Üç uç, hepsi GET (yan etkisi yalnız işlem kaydı ve — ziyaretçi
+ * Yönetim → anonim PDF rapor indirme. Üç uç, hepsi GET (yan etkisi yalnız işlem kaydı ve — ziyaretçi
  * verisinde — panelle aynı kuyruk aktarımı), uzantısız (canlı nginx .json/.md… uzantılı adresleri keser):
  *  - ziyaretciler/rapor-pdf          → ziyaretçi raporu  (izin 'ayar'; Yetki::YOLLAR 'ziyaretciler')
  *  - arama-kayitlari/rapor-pdf       → arama raporu      (izin 'seo';  Yetki::YOLLAR 'arama-kayitlari')
@@ -26,12 +26,12 @@ use App\Core\Ziyaretci\Depo;
  * (girilen değerler formda korunur). Yönetici başına dakikada SINIR indirme (aşımda Türkçe 429 sayfası). Başarılı her indirme
  * audit_log 'rapor_pdf' (yalnız rapor türü + dönem; kişisel veri yok). CSRF yok: GET, durum değiştirmez.
  *
- * Veri tamlığı (QA m5, Faz D): dönem hiçbir zaman bugünü içermez (Donem), bu yüzden aktarım ZORLANMAZ (bu dakikanın dosyası bugüne
+ * Veri tamlığı: dönem hiçbir zaman bugünü içermez (Donem), bu yüzden aktarım ZORLANMAZ (bu dakikanın dosyası bugüne
  * aittir). Ziyaretçi verisi gereken raporda önce bekleyen kuyruk aktarılır (aktarım kilidi için en çok KILIT_BEKLE sn beklenir; kilit
  * başkasındaysa — cron, panel, yeniden hesaplama — beklemeden geçilir), sonra ziyaretciBekliyor(): dönemin son gününe ait
  * aktarılmamış kuyruk dosyası varsa ya da o gün henüz özetlenmediyse PDF ÜRETİLMEZ, panelde "özetleniyor, birkaç dakika sonra deneyin"
  * denir. Böylece PDF'teki sayılar her zaman tamamlanmış günlerin kesin özetidir; "rapor anına kadar" gibi yanıltıcı ibare gerekmez.
- * Bakım turu (QA n4): bekleme nedeni sınıflandırılır (ziyaretciBekleme: aktarım sürüyor / kuyruk dosyası takılı ya da taşınamıyor /
+ * Bekleme nedeni sınıflandırılır (ziyaretciBekleme: aktarım sürüyor / kuyruk dosyası takılı ya da taşınamıyor /
  * gün henüz özetlenmedi / zaman damgası tutarsız). Kısa geçici durumda (< ESIK_DK) ileti yine "birkaç dakika"; kalıcı durumda neden,
  * gün ve "o güne kadar rapor" önerisi yazılır, panel Kurulum kontrolleri / Hata günlüğü bağlantısı gösterir. Neden kişisel veri
  * içermeden günlüğe yazılır (aynı neden + gün için SEYRELTME sn'de bir; kalıcı → ERROR, geçici → INFO).

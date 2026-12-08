@@ -5,13 +5,13 @@ return [
     'slug' => 'adat-hesaplama',
     'name' => 'Adat Hesaplama',
     'menu_label' => 'Adat (Cari Hesap Faizi)',
-    'short_desc' => 'Cari hesap hareketlerini yapıştırın; borç ve alacak adatlarını, net faizi, adat cetvelini ve KDV\'li faiz faturası tutarlarını hesaplayın.',
+    'short_desc' => 'Cari hesaba faiz yürütülecekse yapıştırılan hareketlerden borç ve alacak adatları, net faiz, adat cetveli ve KDV\'li faiz faturası.',
     'keywords' => 'adat, cari hesap faizi, faiz faturası, adat cetveli, vade farkı faizi, gecikme faizi faturası, borç alacak faizi',
     'category' => 'faiz-ve-gecikme',
     'icon' => 'clock',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Cari hesap hareketlerini Excel\'den yapıştırın; her bakiyenin kaç gün kaldığına göre borç ve alacak adatlarını, yıllık oranla net faizi ve faiz faturası özetini bulun.',
+    'intro' => 'Cari hesaba faiz işletirken faiz doğrudan tutardan değil adattan hesaplanır: adat, cari hesaptaki bakiyenin hesapta kaldığı gün sayısıyla çarpımıdır. Hareketler Excel\'den yapıştırılabilir.',
     'content' => <<<'HTML'
 <h2>Adat nedir, nasıl hesaplanır?</h2>
 <p>Adat, bir cari hesapta bakiyenin tutarı ile o bakiyenin hesapta kaldığı gün sayısının çarpımıdır. Ortaklarla, grup şirketleriyle ya da vadesi belirlenmemiş ticari ilişkilerde cari hesap bakiyesine faiz yürütülecekse faiz doğrudan tutar üzerinden değil, adat üzerinden hesaplanır. Böylece her gün değişen bakiye, kaldığı süre kadar faize katılmış olur. Uygulamada bu işleme <strong>adatlandırma</strong>, hesap dökümüne de <strong>adat cetveli</strong> denir.</p>

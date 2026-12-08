@@ -52,11 +52,24 @@ final class Embed
         return '/gom/' . $tool['slug'];
     }
 
-    /** Hazır iframe kodu (kaçışlanmamış HTML; görünümde e() ile basılır). */
+    /**
+     * Hazır gömme kodu (kaçışlanmamış HTML; görünümde e() ile basılır): iframe + altında isteğe bağlı atıf satırı (atif()).
+     * Atıf iframe'in DIŞINDADIR: gömen sayfanın kendi HTML'inde yer alır. Kullanıcı silebilir; araç çalışmaya devam eder.
+     */
     public static function code(array $tool): string
     {
         return '<iframe src="' . e(url(self::path($tool))) . '" width="100%" height="760" loading="lazy" title="'
-            . e((string) $tool['name']) . '" style="border:1px solid #d5dae1;border-radius:6px;max-width:100%"></iframe>';
+            . e((string) $tool['name']) . '" style="border:1px solid #d5dae1;border-radius:6px;max-width:100%"></iframe>' . "\n" . self::atif($tool);
+    }
+
+    /**
+     * Atıf satırı: bağlantı metni yalnız marka adı (anahtar kelimeli çapa yok), hedef aracın kanonik sayfası. Gizlenmez, zorunlu değildir;
+     * arama motorlarının widget bağlantısı kuralı anahtar kelimeli, gizli ya da kaldırılamayan bağlantıları hedefler, bu satır o tanıma girmez.
+     */
+    public static function atif(array $tool): string
+    {
+        return '<p style="font-size:13px;margin:4px 0 0">Hesaplama: <a href="' . e(url('/araclar/' . $tool['slug'])) . '">'
+            . e(Settings::get('site_name', 'Site Adı')) . '</a></p>';
     }
 
     /**

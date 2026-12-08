@@ -1,6 +1,12 @@
-<?php /** @var array $t */ ?>
+<?php
+/**
+ * @var array $t
+ * @var bool $ikon Simge kutusu yalnız ana sayfanın öne çıkan kartlarında; uzun listelerde aynı simgeler tekrar edip ayırt etmiyor.
+ */
+$ikon = !empty($ikon);
+?>
 <a class="tcard" href="<?= e(path('/araclar/' . $t['slug'])) ?>">
-  <span class="ico-box"><?= icon($t['icon'] ?: 'calc') ?></span>
+  <?php if ($ikon): ?><span class="ico-box"><?= icon($t['icon'] ?: 'calc') ?></span><?php endif; ?>
   <span>
     <h3><?= e($t['name']) ?></h3>
     <p><?= e($t['short_desc']) ?></p>

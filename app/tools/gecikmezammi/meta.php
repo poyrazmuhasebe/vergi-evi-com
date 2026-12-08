@@ -5,7 +5,7 @@ return [
     'slug' => 'gecikme-zammi-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Vadesinde ödenmeyen vergi, emlak vergisi gibi belediye alacakları ve diğer amme alacakları için gecikme zammını, oran değişikliklerini dönem dönem ayırarak ve alacak türüne göre hesaplayın.',
+    'intro' => 'Amme alacağı vadesinde ödenmezse vadenin bittiği günden itibaren fer\'i alacak olarak gecikme zammı işler; oran dönem içinde değiştiyse her dönem kendi oranıyla ayrı hesaplanır.',
     'content' => <<<'HTML'
 <h2>Gecikme zammı nedir?</h2>
 <p>Gecikme zammı, 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun'un 51. maddesine göre, amme alacağının ödeme süresi içinde ödenmemesi halinde vadenin bittiği tarihten itibaren uygulanan bir fer'i alacaktır. Vergi dairesince takip edilen vergi ve harçlarda, belediyelerin vergi, harç ve katılma paylarında bu oran kullanılır; ceza nitelikli alacaklarda kural farklıdır (aşağıda). SGK prim alacaklarında ise 5510 sayılı Kanun md. 88, 6183'ün 51. maddesini uygulama dışında bırakır; gecikme cezası ve gecikme zammı 5510 md. 89'a göre hesaplanır. Oranı Cumhurbaşkanı belirler ve zaman içinde değişir; bu nedenle eski bir borcun zammı tek bir oranla değil, her dönemde geçerli olan oranla ayrı ayrı hesaplanır.</p>

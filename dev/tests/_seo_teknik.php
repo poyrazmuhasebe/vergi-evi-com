@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Teknik SEO (2026-12, docs/seo/SEO_PLANI.md Departman A): tek @graph JSON-LD, araç WebPage/WebApplication bağları, Article alanları,
+ * Teknik SEO: tek @graph JSON-LD, araç WebPage/WebApplication bağları, Article alanları,
  * vergi dairesi sayfalaması (index + kendi canonical'ı), parametreli araç adresleri noindex, robots.txt, sitemap lastmod
  * (content_updated_at; changefreq/priority yok), içerik tarihi kuralları, yılsız oran adresleri, favicon/logo/IndexNow dosyaları,
  * açıklama üst sınırı. dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
@@ -196,7 +196,7 @@ $eq('favicon.ico, logo PNG, IndexNow anahtarı', [
 
 $_GET = $stKeepGet;
 
-// Denetim C10: kesmede "…" önünde nokta/virgül/tire kalmaz; çok baytlı harf (ğ, ş, ı) bozulmaz
+// Kesmede "…" önünde nokta/virgül/tire kalmaz; çok baytlı harf (ğ, ş, ı) bozulmaz
 $stNokta = str_repeat('Kelime ', 18) . 'sonu geldi. ' . str_repeat('Devam ', 30);
 $stCik = Seo::clip($stNokta);
 $eq('açıklama kesmesi: "…" önünde nokta yok, UTF-8 geçerli', [str_contains($stCik, '.…'), str_contains($stCik, ',…'), mb_check_encoding(Seo::clip(str_repeat('ağış ', 60)), 'UTF-8'),

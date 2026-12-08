@@ -13,14 +13,14 @@ use App\Core\Tax;
 use App\Core\Tools;
 
 /**
- * Gölge duman denetimleri (OG v2 §2.2, kategori F): Golge kaydedilmemiş değerleri yazdıktan sonra AYNI süreçte çalışır — ek süreç,
+ * Gölge duman denetimleri (kategori F): Golge kaydedilmemiş değerleri yazdıktan sonra AYNI süreçte çalışır — ek süreç,
  * exec/proc_open, HTTP ya da ikinci veritabanı gerekmez (cPanel paylaşımlı hostingde de çalışır).
  *
  *  1. sayfalar(): modülü olan her aktif aracın sayfası girdisiz GET olarak ToolController::show ile çizilir (dev/tests/_render.php
  *     mantığı): istisna, PHP uyarısı/bildirimi, <h1 yok, HTML < 2000 bayt ya da görünür NaN/INF → sorun. Her sayfanın okuduğu
  *     parametreler Tax::izle ile kaydedilir (etki eşlemesi). Web isteğinde (panel) çağrılırsa başlıklar ve yanıt kodu geri yüklenir.
  *  2. tabanTestleri(): app/tools/<modul>/formul.json'daki değiştirilemez taban test vakaları, vaka vaka, okunan parametreler kaydedilerek.
- *  3. ekDenetimler: kurucuya verilen ek denetimler (callable(): string[] sorunlar). Dalga 2 ortak sayfalar / testler buradan takılır.
+ *  3. ekDenetimler: kurucuya verilen ek denetimler (callable(): string[] sorunlar). ortak sayfalar / testler buradan takılır.
  *
  * Karşılaştırma (karsilastir): sayfa ve vakalar uygulama ÖNCESİ (taban) ve SONRASI çalıştırılır; yalnız YENİ sorunlar sayılır (canlıda
  * zaten bozuk bir sayfa her güncellemeyi sonsuza dek karantinaya düşürmesin; taban sorunları bilgi olarak raporlanır):

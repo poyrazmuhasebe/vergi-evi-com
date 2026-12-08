@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tarife = '(I) sayılı tarife — 1.1.2018 ve sonrası tescilli otomobiller';
         const gr = p.t1.gruplar, i = grup(gr, g, kk);
         const s = (p.sinir[String(tYil)] || [])[i];
-        if (!Array.isArray(s) || s.length !== gr[i].satirlar.length - 1) fail(tYil + ' yılı için taşıt değeri dilim sınırları henüz tanımlı değil; lütfen daha sonra tekrar deneyin.');
+        if (!Array.isArray(s) || s.length !== gr[i].satirlar.length - 1) fail(tYil + ' yılında tescil edilen otomobillerin taşıt değeri dilim sınırları henüz sitede yok; bu taşıtın vergisi hesaplanamıyor.');
         const deger = olcu('deger', 'Taşıt değerini girin (KDV hariç ilk iktisap bedeli); 2018 ve sonrası tescilli otomobillerde zorunludur.');
         let d = 0; s.forEach((lim) => { if (deger > lim) d++; });
         tutar = gr[i].satirlar[d][col]; satir = d + 1;

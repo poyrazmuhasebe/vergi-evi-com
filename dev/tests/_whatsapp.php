@@ -111,7 +111,7 @@ $waDb->query("DELETE FROM settings WHERE skey IN ('whatsapp_numara', 'whatsapp_m
 $waDb->query('UPDATE settings SET svalue = ? WHERE skey = ?', ['0', 'whatsapp_aktif']);
 $waGiz = (string) $waDb->value('SELECT content FROM pages WHERE slug = ?', ['gizlilik-politikasi']);
 $waYeni = (require ROOT_PATH . '/database/content/yasal-metinler.php')['gizlilik-politikasi'][1];
-// 0083 (ziyaretçi v2 düzeltmesi) "Sunucu kayıtları" bölümünü ve KVKK "Siteyi ziyaret" satırını da değiştirdi: önceki metin kurulurken
+// 0083 "Sunucu kayıtları" bölümünü ve KVKK "Siteyi ziyaret" satırını da değiştirdi: önceki metin kurulurken
 // bu parçalar 0083'ün bildiği eski hâline geri çevrilir (parçalar migration dosyasındaki sabit diziden okunur)
 $wa83 = preg_match('/\$metinler = (\[.*?\n        \]);/s', (string) file_get_contents(ROOT_PATH . '/database/migrations/0083_ziyaretci_kvkk_metinleri.php'), $waM83)
     ? (array) eval('return ' . $waM83[1] . ';') : [];

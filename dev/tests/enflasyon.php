@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Enflasyon Hesaplama (app/tools/enflasyon). Resmî kontrol noktaları: docs/arastirma/yeni-araclar/enflasyon-hesaplama.md §3–4
+ * Enflasyon Hesaplama (app/tools/enflasyon).
  * (TÜİK / TCMB: Aralık 2025 → Ekim 2026 %27,52; Ekim 2025 → Ekim 2026 %29,77; Yİ-ÜFE yıllık %27,41).
  */
 
@@ -73,7 +73,7 @@ $eq('enflasyon: geçersiz ay', $err(fn () => Enf::hesapla(1000.0, Enf::ayKodu('2
 $eq('enflasyon: getiri −100', $err(fn () => $enfH(1000.0, '2025-10', '2026-10', -100.0)), 'Zam ya da getiri oranı -100 ile 10.000 arasında olmalıdır (%-100 hariç).');
 // Bozuk TÜFE ayarı → kod varsayılanı
 $eq('enflasyon: bozuk ayar', count(Enf::tufe('bozuk')), count($enfT));
-// JS kapalı elle POST: ay/yıl eksikse varsayılan aya dönülmez, JS ile aynı hata (denetim A m1)
+// JS kapalı elle POST: ay/yıl eksikse varsayılan aya dönülmez, JS ile aynı hata
 $s = Enf::sorgu(['tutar' => '1.000', 'bit_ay' => '10', 'bit_yil' => '2026'], ['tufe' => $enfT, 'yiufe' => $enfY]);
 $eq('enflasyon: eksik başlangıç ayı', [$s['hata'], $s['hataAlan'], $s['in']['bas_yil']], ['Başlangıç ayının endeksi tabloda yok; yayımlanmış bir ay seçin.', ['bas_ay'], '2025']);
 $s = Enf::sorgu(['tutar' => '1.000', 'bas_ay' => '10', 'bas_yil' => '2025', 'bit_ay' => '10'], ['tufe' => $enfT, 'yiufe' => $enfY]);

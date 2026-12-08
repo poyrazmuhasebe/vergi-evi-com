@@ -5,12 +5,12 @@ return [
     'slug' => 'yuzde-hesaplama',
     'name' => 'Yüzde Hesaplama',
     'menu_label' => 'Yüzde',
-    'short_desc' => 'Bir sayının yüzdesini, iki sayının oranını, yüzde artış ve azalışı, yüzde ekleme ve çıkarmayı ve indirim öncesi asıl değeri hesaplayın.',
+    'short_desc' => 'Bir sayının yüzdesi, iki sayının oranı, yüzde artış ve azalış, yüzde ekleme ve çıkarma, indirim öncesi asıl değer.',
     'category' => 'ticari-hesaplamalar',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Beş yaygın yüzde sorusunu tek araçta çözün: bir sayının yüzdesi, bir sayının diğerinin yüzde kaçı olduğu, iki değer arasındaki yüzde değişim, bir sayıya yüzde ekleme veya çıkarma ve yüzde değişimden sonraki değerden asıl değeri bulma.',
+    'intro' => 'Günlük işlerdeki yüzde soruları beş kalıba iner: bir sayının yüzdesi, bir sayının diğerinin yüzde kaçı olduğu, iki değer arasındaki yüzde değişim, yüzde ekleme veya çıkarma ve sonraki değerden asıl değeri bulma. Her kalıp ayrı bir modda, iki sayıyla çözülür.',
     'content' => <<<'HTML'
 <h2>Yüzde nasıl hesaplanır?</h2>
 <p>Yüzde, bir miktarın 100 birim üzerinden ifadesidir: %18, her 100 birimin 18 birimi demektir. Günlük işlerde yüzde soruları birkaç kalıba indirgenir. Aracın her modu bu kalıplardan birini çözer; iki sayıyı girmeniz yeterlidir. Eksi sayılar ve ondalıklı değerler (virgülle) girilebilir.</p>

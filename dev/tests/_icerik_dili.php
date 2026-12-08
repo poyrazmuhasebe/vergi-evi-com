@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Dış denetim D4 (C1, C1-ek, C2, C3, C4): kamuya açık araç metinlerinin dili.
+ * Kamuya açık araç metinlerinin dili.
  *  - C1: araç sayfalarında iç sistem jargonu yok ("yönetim paneli", "panelden", "Yıllık Parametreler", "Parametre dönemleri" …).
  *    Hem kaynak (meta.php intro/content/faq → DB'ye "Kod ile eşitle" ile gider) hem işlenmiş sayfa (views + DB içeriği) denetlenir.
  *    Yönetim görünümleri (app/views/admin), JS'teki yapılandırma hata metinleri ve oran sayfaları (C1-B, onay bekliyor) kapsam dışı.
@@ -382,9 +382,19 @@ $idGeri = [
         'TÜİK yeni veriyi açıkladığında tablo ve bu sayfadaki cümleler kendiliğinden güncellenir.' => 'TÜİK yeni veriyi açıkladığında otomatik güncellemeyle tablo ve bu sayfadaki cümleler kendiliğinden değişir.'],
 ];
 $idOranIcerik = require ROOT_PATH . '/database/content/oranlar.php';
+// 0092'nin yazdığı metin: içerik dosyası sonraki migration'ların eklemeleri geri alınarak bulunur (0097: kıdem tavanı sayfasına
+// dönem tablosu bölümü ve "Kaynaklar" listesinde resmî kaynak bağlantıları).
+$id92Metin = static function (string $slug) use ($idOranIcerik): string {
+    $m = (string) $idOranIcerik[$slug][1];
+    if ($slug === 'kidem-tazminati-tavani') {
+        $m = (string) preg_replace("#<h2>Çıkış tarihine göre tavan[^<]*</h2>\n<p>[^<]*</p>\n\{\{tablo:kidem-tavan-donem\}\}\n#u", '', $m);
+        $m = (string) preg_replace('#<a href="https://www\.(?:mevzuat|resmigazete)\.gov\.tr/[^"]*">([^<]*)</a>#u', '$1', $m);
+    }
+    return $m;
+};
 $idOzetHata = [];
 foreach ($idGeri as $slug => $ciftler) {
-    $eski = strtr((string) $idOranIcerik[$slug][1], $ciftler);
+    $eski = strtr($id92Metin($slug), $ciftler);
     if (!str_contains($id92Src, "'" . $slug . "' => '" . $idSha($eski) . "'")) {
         $idOzetHata[] = $slug;
     }
@@ -395,8 +405,19 @@ $idKatGeri = [
         => 'Bazı araçlarda formdaki "Parametre dönemi" alanından başka bir dönem seçilebilir.'],
     'bordro-sgk-tazminat' => ['hangi yılın tutarlarını kullanır?' => 'hangi yılın parametrelerini kullanır?'],
 ];
+// 0101 kategori açılışını (ilk başlık + ilk paragraf) değiştirdi: yeni açılış → önceki açılış, 0101 kaynağındaki çiftten
+$id101Src = (string) file_get_contents(ROOT_PATH . '/database/migrations/0101_arac_kisa_aciklama_giris_metni_ve_kategori_acilislari.php');
+$id101Geri = static function (string $slug) use ($id101Src): array {
+    $lit = "'((?:[^'\\\\]|\\\\.)*)'";
+    if (!preg_match("/'" . preg_quote($slug, '/') . "' => \\[\\n\\s*{$lit},\\n\\s*{$lit},/u", $id101Src, $m)) {
+        return [];
+    }
+    $coz = static fn (string $s): string => strtr($s, ["\\'" => "'", '\\\\' => '\\']);
+    return [$coz($m[2]) => $coz($m[1])];
+};
 foreach ($idKatGeri as $slug => $ciftler) {
-    if (!str_contains($id92Src, "'" . $slug . "' => '" . $idSha(strtr((string) $idKatIcerik[$slug], $ciftler)) . "'")) {
+    $ciftler += $id101Geri($slug);
+    if (count($ciftler) < 2 || !str_contains($id92Src, "'" . $slug . "' => '" . $idSha(strtr((string) $idKatIcerik[$slug], $ciftler)) . "'")) {
         $idOzetHata[] = 'kategori ' . $slug;
     }
 }
@@ -410,10 +431,9 @@ $eq('0092: test veritabanında yeni metinler yazılmış', [
 ], [[], []]);
 
 // Koruma: eski varsayılan → güncellenir; panelden değişmiş → dokunulmaz + not; seo_meta alan alan; idempotent
-$idKidemYeni = (string) $idOranIcerik['kidem-tazminati-tavani'][1];
 $idSgkYeni = (string) $idOranIcerik['sgk-taban-tavan'][1];
 $idSeoEski = $idDb->fetch('SELECT title, description FROM seo_meta WHERE route_key = ?', ['page:kurum-numaralari']);
-$idDb->query('UPDATE pages SET content = ? WHERE slug = ? AND section = ?', [strtr($idKidemYeni, $idGeri['kidem-tazminati-tavani']), 'kidem-tazminati-tavani', 'oranlar']);
+$idDb->query('UPDATE pages SET content = ? WHERE slug = ? AND section = ?', [strtr($id92Metin('kidem-tazminati-tavani'), $idGeri['kidem-tazminati-tavani']), 'kidem-tazminati-tavani', 'oranlar']);
 $idDb->query('UPDATE pages SET content = ? WHERE slug = ? AND section = ?', [$idSgkYeni . "\n<p>Panel notu</p>", 'sgk-taban-tavan', 'oranlar']);
 $idDb->query('UPDATE seo_meta SET title = ?, description = ? WHERE route_key = ?', ['Panelden Başlık',
     'İstanbul vergi daireleri, SGK il ve sosyal güvenlik merkezleri ile diğer resmî kurumların santral, servis ve dahili numaraları; kuruma ve ilçeye göre arama.',
@@ -438,7 +458,9 @@ $eq('0092: eski varsayılan güncellenir, panel değişikliği korunur (not), se
     (int) $idDb->value("SELECT COUNT(*) FROM audit_log WHERE detail LIKE '0092:%'"), (int) $idDb->value('SELECT COUNT(*) FROM formul_surumleri') - $idSurum0,
 ], [true, true, ['title' => 'Panelden Başlık', 'description' => $idKD], 2, 0, 0, 0]);
 
-// Formüller: yayındaki sürüm koddaki (yeni metinli) tanım; eski metinli sistem sürümü yayındaysa yeni sürüm eklenip yayına alınır
+// Formül hata metinleri (0095): yayındaki sürüm koddaki tanım; eski metinlerden birini taşıyan sistem sürümü yayındaysa yeni sürüm
+// eklenip yayına alınır; yönetici sürümü son sürümse dokunulmaz (not)
+$id95 = require ROOT_PATH . '/database/migrations/0095_formul_hata_metinleri.php';
 $idFormul = static function (string $modul): ?array {
     $k = App\Core\Formul\Depo::formul($modul);
     $y = $k ? App\Core\Formul\Depo::yayindakiSurum((int) $k['id']) : null;
@@ -446,28 +468,232 @@ $idFormul = static function (string $modul): ?array {
 };
 $idKod = static fn (string $modul): array => App\Core\Formul\Tanim::derle(App\Core\Formul\Arac::kodTanimi($modul), App\Core\Formul\Arac::izinliParametreler())['kaynak'];
 $idModuller = ['smmmucret', 'memurmaasi', 'sgkprimi', 'ucretbeyan', 'sgktesvik'];
-$eq('0092: yayındaki formüller yeni hata metinli koddaki tanım', array_map(static fn (string $m): bool => $idFormul($m) == $idKod($m), $idModuller),
+$eq('0095: yayındaki formüller yeni hata metinli koddaki tanım', array_map(static fn (string $m): bool => $idFormul($m) == $idKod($m), $idModuller),
     array_fill(0, count($idModuller), true));
-$idEskiSgk = json_decode(strtr((string) json_encode($idKod('sgkprimi'), JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION),
-    ['Bu hesap için gerekli SGK oranları tanımlı değil; lütfen daha sonra tekrar deneyin.' => 'SGK oran parametreleri tutarsız; Yıllık Parametreler ekranını kontrol edin.']), true);
-$idTest = App\Core\Formul\Tanim::testler(App\Core\Formul\Tanim::derle($idEskiSgk, App\Core\Formul\Arac::izinliParametreler()), [App\Core\Formul\Arac::class, 'paramOku']);
-$idNo = App\Core\Formul\Depo::yeniSurum('sgkprimi', 'SGK Primi', $idEskiSgk, 'test: eski metin', $idTest, 'Sistem', 0);
-App\Core\Formul\Depo::yayinla((int) App\Core\Formul\Depo::formul('sgkprimi')['id'], $idNo);
-$idEskiYayinda = $idFormul('sgkprimi') == $idEskiSgk;
+$idEskiTanim = static fn (string $modul, string $yeni, string $eski): array => json_decode(strtr((string) json_encode($idKod($modul),
+    JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION), [$yeni => $eski]), true);
+$idSistemSurumu = static function (string $modul, string $ad, array $tanim): void {
+    $test = App\Core\Formul\Tanim::testler(App\Core\Formul\Tanim::derle($tanim, App\Core\Formul\Arac::izinliParametreler()), [App\Core\Formul\Arac::class, 'paramOku']);
+    $no = App\Core\Formul\Depo::yeniSurum($modul, $ad, $tanim, 'test: eski metin', $test, 'Sistem', 0);
+    App\Core\Formul\Depo::yayinla((int) App\Core\Formul\Depo::formul($modul)['id'], $no);
+};
+// sgkprimi: bir önceki metin ("…tanımlı değil; lütfen…"); ucretbeyan: ondan önceki yönetici dilli metin
+$idEskiSgk = $idEskiTanim('sgkprimi', 'SGK prim oranları eksik ya da birbiriyle uyumsuz; prim hesaplanamadı. Sorunu Hata bildirin bağlantısından iletin.',
+    'Bu hesap için gerekli SGK oranları tanımlı değil; lütfen daha sonra tekrar deneyin.');
+$idEskiUb = $idEskiTanim('ucretbeyan', 'Gelir vergisi tarifesinin dilim sınırları eksik olduğu için beyan sınırı kontrol edilemedi; Hata bildirin bağlantısından haber verin.',
+    'Ücret tarifesinde en az dört sınırlı gelir dilimi olmalı; parametreleri kontrol edin.');
+$idSistemSurumu('sgkprimi', 'SGK Primi', $idEskiSgk);
+$idSistemSurumu('ucretbeyan', 'Ücret Beyan', $idEskiUb);
+$idEskiYayinda = [$idFormul('sgkprimi') == $idEskiSgk, $idFormul('ucretbeyan') == $idEskiUb, $idEskiSgk != $idKod('sgkprimi'), $idEskiUb != $idKod('ucretbeyan')];
 // Yönetici sürümü (admin_id ≠ 0) son sürümse dokunulmaz
-$idEskiMemur = json_decode(strtr((string) json_encode($idKod('memurmaasi'), JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION),
-    ['Bu engellilik derecesi için indirim tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.' => 'Engellilik indirimi tutarı geçersiz (Yıllık Parametreler: engelli_indirim_tutarlari).']), true);
+$idEskiMemur = $idEskiTanim('memurmaasi', 'Seçilen engellilik derecesinin indirim tutarı eksik; maaş hesaplanamadı. Hata bildirin bağlantısından haber verin.',
+    'Bu engellilik derecesi için indirim tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.');
 $idAdminNo = App\Core\Formul\Depo::yeniSurum('memurmaasi', 'Memur Maaşı', $idEskiMemur, 'test: yönetici', [], 'Yönetici', 1);
 $idMemurOnce = (int) $idDb->value('SELECT COUNT(*) FROM formul_surumleri s JOIN formuller f ON f.id = s.formul_id WHERE f.arac_slug = ?', ['memurmaasi']);
+$idDb->query("DELETE FROM audit_log WHERE detail LIKE '0095:%'");
 ob_start();
-$id92['up']($idDb);
+$id95['up']($idDb);
 ob_end_clean();
-$eq('0092: eski metinli sistem sürümü güncellenir; yönetici sürümü son sürümse dokunulmaz', [
-    $idEskiYayinda, $idFormul('sgkprimi') == $idKod('sgkprimi'),
+$idSurum95 = (int) $idDb->value('SELECT COUNT(*) FROM formul_surumleri');
+ob_start();
+$id95['up']($idDb); // ikinci koşu: değişiklik yok
+ob_end_clean();
+$eq('0095: eski metinli sistem sürümleri güncellenir; yönetici sürümü son sürümse dokunulmaz; idempotent', [
+    $idEskiYayinda, $idFormul('sgkprimi') == $idKod('sgkprimi'), $idFormul('ucretbeyan') == $idKod('ucretbeyan'),
     (int) $idDb->value('SELECT COUNT(*) FROM formul_surumleri s JOIN formuller f ON f.id = s.formul_id WHERE f.arac_slug = ?', ['memurmaasi']) - $idMemurOnce,
-    (int) $idDb->value("SELECT COUNT(*) FROM audit_log WHERE detail LIKE '0092: memurmaasi formülü%'"), $idFormul('memurmaasi') == $idKod('memurmaasi'),
-], [true, true, 0, 1, true]);
+    (int) $idDb->value("SELECT COUNT(*) FROM audit_log WHERE detail LIKE '0095: memurmaasi formülü%'"),
+    (int) $idDb->value('SELECT COUNT(*) FROM formul_surumleri') - $idSurum95,
+], [[true, true, true, true], true, true, 0, 2, 0]);
 $idDb->query('DELETE FROM formul_surumleri WHERE formul_id = ? AND surum_no = ?', [(int) App\Core\Formul\Depo::formul('memurmaasi')['id'], $idAdminNo]);
-$idDb->query("DELETE FROM audit_log WHERE detail LIKE '0092:%'");
+$idDb->query("DELETE FROM audit_log WHERE detail LIKE '0095:%'");
 App\Core\Formul\Arac::flush();
 App\Core\Cache::clear();
+
+// ---------------------------------------------------------------- Görünür metinde şablon ve tanıtım kalıpları (YASAK: sıfır)
+// Hazır metin izlenimi veren klişeler, özet bağlaçları, emoji/onay işareti, ünlem, kalıcı eksikte "daha sonra deneyin", işletene unvan
+// ve art arda aynı sözcükle başlayan cümleler. Kaynak metinler taranır: araç meta.php, database/content, dev/seed-data.php, ön yüz
+// görünümleri; hata metinleri için araç kodu, formul.json ve araç betikleri.
+$idKurallar = [
+    'klişe' => '/\b(kolayca|kolaylıkla|zahmetsiz|kullanıcı dostu|tek tıkla|saniyeler içinde|hızlı ve güvenli|sizin için|tek yerde|tek adres'
+        . '|kapsamlı (bir )?(rehber|araç|platform|kaynak)|en güncel|güncel ve doğru|göz at(ın|abilirsiniz)|unutmayın|endişelenmeyin'
+        . '|merak etmeyin|öğreneceksiniz|çevrimiçi platform|bir platformdur)\b/iu',
+    'özet bağlacı' => '/(?:^|[.!?]\s+|>\s*)(Kısacası|Özetle|Sonuç olarak|Özetlemek gerekirse)\b/u',
+    'emoji' => '/[\x{2705}\x{2714}\x{2713}\x{274C}\x{2600}-\x{27BF}\x{1F300}-\x{1FAFF}]/u',
+    'ünlem' => '/\p{L}!(?=\s|$|<)/u',
+    'unvan' => '/(Ayşe Örnek)[^.\n]{0,60}(SMMM|mali müşavir|müşavir)|(SMMM|mali müşavir)[^.\n]{0,30}(Ayşe Örnek)/iu',
+];
+$idTekrarDene = '/tanımlı değil;\s*lütfen daha sonra (tekrar|yeniden) deneyin/iu';
+$idIkiz = '/(?:^|[.!?]\s+)(\p{Lu}\p{Ll}{3,})\b[^.!?]{3,}[.!?]\s+\1\b/u';
+$idDuzle = static function ($v) use (&$idDuzle): array {
+    if (is_string($v)) {
+        return [$v];
+    }
+    $o = [];
+    foreach (is_array($v) ? $v : [] as $x) {
+        array_push($o, ...$idDuzle($x));
+    }
+    return $o;
+};
+// Görünüm kaynağından görünür metin: PHP blokları çıkar, blok öğeleri satıra ayrılır (ayrı öğelerin metni tek cümle sayılmasın)
+$idGorunum = static fn (string $src): string => html_entity_decode(strip_tags((string) preg_replace('#</?(p|li|h[1-6]|div|td|th|dt|dd|label|button|ul|ol|section|figure|summary|option)\b[^>]*>#i',
+    "\n", (string) preg_replace('/<\?(?:php|=).*?\?>/s', ' ', $src))), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$idDerlem = [];
+foreach (glob(APP_PATH . '/tools/*/meta.php') ?: [] as $f) {
+    $m = require $f;
+    foreach (['name', 'menu_label', 'short_desc', 'intro', 'content', 'faq', 'seo_title', 'seo_description'] as $k) {
+        foreach ($idDuzle($m[$k] ?? null) as $s) {
+            $idDerlem[] = [basename(dirname($f)) . '/meta.php ' . $k, $s];
+        }
+    }
+}
+foreach (glob(ROOT_PATH . '/database/content/*.php') ?: [] as $f) {
+    foreach ($idDuzle(require $f) as $s) {
+        $idDerlem[] = ['database/content/' . basename($f), $s];
+    }
+}
+$idSeed = require ROOT_PATH . '/dev/seed-data.php';
+foreach ($idSeed as $grup => $satirlar) {
+    foreach ((array) $satirlar as $satir) {
+        foreach ($idDuzle($satir) as $s) {
+            $idDerlem[] = ['dev/seed-data.php ' . $grup, $s];
+        }
+    }
+}
+$idGorunumler = array_merge(glob(APP_PATH . '/views/pages/*.php') ?: [], glob(APP_PATH . '/views/partials/*.php') ?: [],
+    glob(APP_PATH . '/views/layouts/*.php') ?: [], glob(APP_PATH . '/tools/*/views/*.php') ?: []);
+foreach ($idGorunumler as $f) {
+    $idDerlem[] = [substr($f, strlen(APP_PATH) + 1), $idGorunum((string) file_get_contents($f))];
+}
+$idIhlal = [];
+foreach ($idKurallar as $ad => $re) {
+    foreach ($idDerlem as [$yer, $metin]) {
+        if (preg_match_all($re, $metin, $m)) {
+            foreach ($m[0] as $t) {
+                $idIhlal[] = "{$ad}: {$yer}: " . trim($t);
+            }
+        }
+    }
+}
+$eq('yasak kalıplar: klişe, özet bağlacı, emoji, ünlem, unvan (meta, içerik, seed, görünümler)', $idIhlal, []);
+
+$idIkizler = [];
+foreach (array_merge(glob(APP_PATH . '/views/pages/*.php') ?: [], glob(APP_PATH . '/views/partials/*.php') ?: []) as $f) {
+    foreach (explode("\n", $idGorunum((string) file_get_contents($f))) as $satir) {
+        if (preg_match($idIkiz, trim((string) preg_replace('/\s+/u', ' ', $satir)), $m)) {
+            $idIkizler[] = basename($f) . ': ' . $m[0];
+        }
+    }
+}
+$eq('yasak kalıplar: aynı sözcükle başlayan art arda cümleler (ön yüz sayfaları ve parçaları)', $idIkizler, []);
+
+$idTekrar = [];
+foreach (array_merge(glob(APP_PATH . '/tools/*/*.php') ?: [], glob(APP_PATH . '/tools/*/formul.json') ?: [], glob(ROOT_PATH . '/assets/js/tools/*.js') ?: [],
+    glob(ROOT_PATH . '/assets/js/*.js') ?: [], $idGorunumler) as $f) {
+    if (preg_match($idTekrarDene, (string) file_get_contents($f))) {
+        $idTekrar[] = substr($f, strlen(ROOT_PATH) + 1);
+    }
+}
+$eq('yasak kalıplar: kalıcı eksikte "lütfen daha sonra tekrar deneyin" yok (araç kodu, formul.json, betikler)', $idTekrar, []);
+$eq('yasak kalıplar: denetim düzenekleri bilinen örnekleri yakalar', [
+    (bool) preg_match($idKurallar['klişe'], 'Tüm hesaplar tek yerde.'), (bool) preg_match($idKurallar['klişe'], 'Kategorilere göz atın'),
+    (bool) preg_match($idKurallar['klişe'], 'özel kapsamlı TÜFE'), (bool) preg_match($idKurallar['ünlem'], 'Hemen deneyin! '),
+    (bool) preg_match($idKurallar['ünlem'], 'if (!$x)'), (bool) preg_match($idKurallar['unvan'], 'Ayşe Örnek, mali müşavir'),
+    (bool) preg_match($idTekrarDene, 'X tanımlı değil; lütfen daha sonra tekrar deneyin.'),
+    (bool) preg_match($idIkiz, 'Aradığınız sayfa yok. Aradığınız araç burada.'), (bool) preg_match($idIkiz, 'Bu adreste sayfa yok. Hesabın adını yazın.'),
+    count($idDerlem) > 400,
+], [true, true, false, true, false, true, true, true, false, true]);
+
+// ---------------------------------------------------------------- Görünür metinde tekrar eden kalıplar (TAVAN: oran sınırı)
+// Kısa açıklama (araç kartı, arama sonucu) ve giriş metni (araç sayfasının ilk paragrafı) yan yana okunur; aynı kalıpla biten ya da
+// başlayan metinler listede birbirinden ayırt edilmez. Sınırlar bugünkü dağılımın biraz üstündedir: tek tek cümle serbest, yalnız
+// kalıbın yeniden yayılması yakalanır. Kaynak: meta.php (yoksa dev/seed-data.php araç satırı).
+$idKisa = [];
+foreach ($idSeed['tools'] ?? [] as $satir) {
+    $idKisa[(string) $satir[1]] = (string) $satir[5];
+}
+$idGiris = [];
+foreach (glob(APP_PATH . '/tools/*/meta.php') ?: [] as $f) {
+    $m = require $f;
+    if (isset($m['slug'])) {
+        if (isset($m['short_desc'])) {
+            $idKisa[(string) $m['slug']] = (string) $m['short_desc'];
+        }
+        if (trim((string) ($m['intro'] ?? '')) !== '') {
+            $idGiris[(string) $m['slug']] = (string) $m['intro'];
+        }
+    }
+}
+$idKisa = array_filter($idKisa, static fn (string $s): bool => trim($s) !== '');
+$idSozcuk = static function (string $metin, bool $son): string {
+    preg_match_all('/\p{L}[\p{L}\'’-]*/u', $metin, $m);
+    $w = $m[0] ? ($son ? end($m[0]) : $m[0][0]) : '';
+    return mb_strtolower(str_replace(['İ', 'I'], ['i', 'ı'], $w));
+};
+// Metin listesinin kalıp ölçüleri: [kalıp => adet], en sık ilk ve son sözcüğün payı, soru payı, uzunluk p90 ve en büyük
+$idOlc = static function (array $metinler, array $kaliplar) use ($idSozcuk): array {
+    $n = max(1, count($metinler));
+    $say = array_map(static fn (string $re): int => count(array_filter($metinler, static fn (string $s): bool => (bool) preg_match($re, $s))), $kaliplar);
+    $ilk = array_count_values(array_map(static fn (string $s): string => $idSozcuk($s, false), $metinler));
+    $son = array_count_values(array_map(static fn (string $s): string => $idSozcuk($s, true), $metinler));
+    $uz = array_map('mb_strlen', $metinler);
+    sort($uz);
+    return ['adet' => $say, 'ilk' => max($ilk ?: [0]) / $n, 'son' => max($son ?: [0]) / $n,
+        'soru' => count(array_filter($metinler, static fn (string $s): bool => str_ends_with(rtrim($s), '?'))) / $n,
+        'medyan' => $uz ? $uz[intdiv(count($uz), 2)] : 0, 'p90' => $uz ? $uz[(int) floor(0.9 * (count($uz) - 1))] : 0, 'max' => $uz ? end($uz) : 0];
+};
+$idKisaKalip = ['hesaplayın' => '/hesaplayın\.?\s*$/u'];
+$idGirisKalip = [
+    'girin…görün' => '/\bgirin\b.*\b(görün|hesaplayın|bulun)\.?\s*$/u',
+    'görün.' => '/\bgörün\.?\s*$/u',
+    'araç cümlesi' => '/(?:^|[.!?;:]\s+)(?:Bu )?[Aa]raç\b/u',
+    'hesaplanır/bulunur sonu' => '/\b(hesaplanır|bulunur)\.\s*$/u',
+    // yanıt cümlesi + girdilerden çıktıların edilgen listesi: iki cümle, ikincisi liste fiiliyle biter
+    'yanıt + liste' => '/^[^.!?]+[.!?]\s+[^.!?]+\b(hesaplanır|bulunur|gösterilir|çıkar|verilir|listelenir|dökülür|yer alır|belli olur|toplanır|çıkarılır)\.\s*$/u',
+    // ansiklopedik tanım açılışı ("Adat, …", "Gecikme zammı, …"): en çok dört sözcüklük terim ve virgül. Bilerek geniş tutuldu; kısa yan
+    // cümleyle açılan metni de sayar, bu yüzden tavan gerçek tanım sayısının üstünde bir pay bırakır. İlk cümle okurun durumuyla başlamalı.
+    'tanım açılışı' => '/^[^\s,.;:?]+(?:\s[^\s,.;:?]+){0,3},\s/u',
+];
+// Tavan denetimi: ihlal listesi (boşsa uygun)
+$idTavan = static function (array $o, int $n, array $sinir): array {
+    $ihlal = [];
+    foreach ($sinir['adet'] ?? [] as $k => $pay) {
+        if ($o['adet'][$k] > $pay * $n) {
+            $ihlal[] = "{$k}: {$o['adet'][$k]}/{$n}";
+        }
+    }
+    foreach (['ilk', 'son', 'soru'] as $k) {
+        if (isset($sinir[$k]) && $o[$k] > $sinir[$k]) {
+            $ihlal[] = $k . ' sözcük/soru payı %' . round(100 * $o[$k]);
+        }
+    }
+    foreach (['medyan', 'p90', 'max'] as $k) {
+        if (isset($sinir[$k]) && $o[$k] > $sinir[$k]) {
+            $ihlal[] = "uzunluk {$k} {$o[$k]}";
+        }
+    }
+    return $ihlal;
+};
+$idKisaSinir = ['adet' => ['hesaplayın' => 0.20], 'ilk' => 0.08, 'son' => 0.20, 'soru' => 0.12, 'p90' => 160, 'max' => 180];
+$idGirisSinir = ['adet' => ['girin…görün' => 0.05, 'görün.' => 0.10, 'araç cümlesi' => 0.0, 'hesaplanır/bulunur sonu' => 0.30, 'yanıt + liste' => 0.45,
+    'tanım açılışı' => 0.20],
+    'ilk' => 0.08, 'son' => 0.25, 'medyan' => 250, 'max' => 380];
+$eq('tavanlı kalıplar: araç kısa açıklamaları ("…hesaplayın." ≤ %20, aynı son sözcük ≤ %20, aynı ilk sözcük ≤ %8, soru ≤ %12, uzunluk p90 ≤ 160, en çok 180)',
+    [count($idKisa) >= 100, $idTavan($idOlc(array_values($idKisa), $idKisaKalip), count($idKisa), $idKisaSinir)], [true, []]);
+$eq('tavanlı kalıplar: araç giriş metinleri ("girin…görün" ≤ %5, "görün." sonu ≤ %10, "Araç …" cümlesi yok, "…hesaplanır/bulunur." sonu ≤ %30, yanıt + liste yapısı ≤ %45, "Terim, …" tanım açılışı ≤ %20, aynı son sözcük ≤ %25, aynı ilk sözcük ≤ %8, uzunluk medyan ≤ 250, en çok 380)',
+    [count($idGiris) >= 100, $idTavan($idOlc(array_values($idGiris), $idGirisKalip), count($idGiris), $idGirisSinir)], [true, []]);
+// Düzenek: eski kalıplı listeyi yakalar, karışık listeyi geçirir
+$idEskiKisa = array_merge(array_fill(0, 8, 'Brüt ücreti girin ve net tutarı hesaplayın.'), ['Kıdem tazminatı kimlere ödenir?', 'Matrahtan KDV ayrıştırır.']);
+$idKarisik = ['Brüt ücretten net maaş, ay ay.', 'Kaç gün yıllık izin hakkınız var?', 'Matrahı ayırır, KDV ekler.', 'Tevkifatlı faturada alıcının payı.', 'Faizi dönem dönem bulur.'];
+$eq('tavanlı kalıplar: denetim düzeneği eski kalıbı yakalar, karışık listeyi geçirir', [
+    $idTavan($idOlc($idEskiKisa, $idKisaKalip), count($idEskiKisa), $idKisaSinir) !== [],
+    $idTavan($idOlc($idKarisik, $idKisaKalip), count($idKarisik), ['adet' => ['hesaplayın' => 0.20], 'son' => 0.25, 'soru' => 0.25]),
+    $idTavan($idOlc(['Tutarı girin; sonucu görün.', 'Araç oranı seçer.'], $idGirisKalip), 2, ['adet' => ['girin…görün' => 0.05, 'araç cümlesi' => 0.0]]),
+    (bool) preg_match($idGirisKalip['araç cümlesi'], 'Hesap yapılır; araç sonucu gösterir.'), (bool) preg_match($idGirisKalip['araç cümlesi'], 'Binek araç giderleri.'),
+    (bool) preg_match($idGirisKalip['yanıt + liste'], 'Kıdem tazminatı her tam yıl için ödenir. Giriş tarihinden brüt ve net tutar hesaplanır.'),
+    (bool) preg_match($idGirisKalip['yanıt + liste'], 'Kıdem tazminatı her tam yıl için ödenir; brüt ve net tutar hesaplanır.'),
+    (bool) preg_match($idGirisKalip['hesaplanır/bulunur sonu'], 'Kıdem tazminatı her tam yıl için ödenir; brüt ve net tutar hesaplanır.'),
+    (bool) preg_match($idGirisKalip['tanım açılışı'], 'Adat, cari hesaptaki bakiyenin gün sayısıyla çarpımıdır.'),
+    (bool) preg_match($idGirisKalip['tanım açılışı'], 'Kıdem tazminatı karşılığı, işletmenin ileride ödeyebileceği tutardır.'),
+    (bool) preg_match($idGirisKalip['tanım açılışı'], 'Cari hesaba faiz işletirken faiz adattan hesaplanır: adat, bakiye çarpı gündür.'),
+    (bool) preg_match($idGirisKalip['tanım açılışı'], 'Amme alacağı vadesinde ödenmezse gecikme zammı işler; oran değişirse ayrı hesaplanır.'),
+], [true, [], ['girin…görün: 1/2', 'araç cümlesi: 1/2'], true, false, true, false, true, true, true, false, false]);

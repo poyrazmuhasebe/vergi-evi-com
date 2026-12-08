@@ -13,6 +13,6 @@ return static function (\App\Core\Router $r): void {
     $r->get('/arama-kayitlari', [AramaKayitlariController::class, 'index']);
     $r->get('/arama-kayitlari/disa-aktar', [AramaKayitlariController::class, 'export']);
     $r->post('/arama-kayitlari/sil', [AramaKayitlariController::class, 'delete']);
-    // Anonim PDF rapor (docs/planlar/pdf-rapor/D3.md; uzantısız)
+    // Anonim PDF rapor (uzantısız)
     $r->get('/arama-kayitlari/rapor-pdf', [RaporController::class, 'arama']);
 };

@@ -4,11 +4,11 @@ declare(strict_types=1);
 use App\Core\Database;
 
 /*
- * OG v2 dalga 2 (D3/D4, 2026-12-05): GİB vergi takvimi karşılaştırma kaynağı (App\Core\Guncelleme\Kaynaklar\GibVergiTakvimi).
- *  - guncelleme_kaynak 'gib_takvim': satır yoksa aktif=1, otomatik_uygula=0 (kullanıcı kararı 6: süre uzatımı panelde öneri, tek tıkla
+ * D3/D4: GİB vergi takvimi karşılaştırma kaynağı (App\Core\Guncelleme\Kaynaklar\GibVergiTakvimi).
+ *  - guncelleme_kaynak 'gib_takvim': satır yoksa aktif=1, otomatik_uygula=0 (süre uzatımı panelde öneri, tek tıkla
  *    onay; kaynak otomatikUygunMu() false olduğu için 1 yapılsa da otomatik uygulanmaz). Satır varsa (yönetici ayarlamışsa) DOKUNULMAZ.
  *  - 'gib_takvim_teyit' (GibTakvimTeyit): aktif=1, otomatik_uygula=1 — tarihi GİB'le birebir tutan kayıtlardan yalnız "teyit edilmeli"
- *    ibaresini kaldırır (karar 2026-12-05; tarih değiştiren her şey gib_takvim'de onaya düşer). Satır varsa dokunulmaz.
+ *    ibaresini kaldırır (tarih değiştiren her şey gib_takvim'de onaya düşer). Satır varsa dokunulmaz.
  * guncelleme_kaynak tablosu yoksa (0059 uygulanmamış) hiçbir şey yapılmaz. İdempotent; SQLite ve MySQL uyumlu.
  */
 return [

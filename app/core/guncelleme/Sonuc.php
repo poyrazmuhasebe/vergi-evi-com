@@ -14,7 +14,7 @@ final class Sonuc
     public const GUNCEL = 'guncel';
     public const GUNCELLEME_VAR = 'guncelleme_var';
     public const HATA = 'hata';
-    /** Kaynak yeni dönemin yayımlandığını gösteriyor ama değer alınamadı (OG v2 kategori H). Asla "güncel" sayılmaz. */
+    /** Kaynak yeni dönemin yayımlandığını gösteriyor ama değer alınamadı. Asla "güncel" sayılmaz. */
     public const EKSIK = 'eksik';
     /** Ağ/HTTP hatası ya da kaynak sayfa yapısı değişmiş (kategori A); hatanın beklenen alt türü. */
     public const OKUNAMADI = 'okunamadi';
@@ -117,7 +117,7 @@ final class Sonuc
     }
 
     /**
-     * Beyanname takvimi kaydı değişikliği (yalnız TakvimKaynagi; OG v2 T3): takvim.id = $id kaydının son günü $yeniTarih olur,
+     * Beyanname takvimi kaydı değişikliği (yalnız TakvimKaynagi): takvim.id = $id kaydının son günü $yeniTarih olur,
      * açıklaması $yeniAciklama, kaynak (dayanak) metni $yeniKaynak (null → değişmez). 'eski' Dogrulayici'da kayıttan okunur.
      * Takvim değişikliği her zaman onaya düşer (TakvimKaynagi::otomatikUygunMu false); $guvenli yalnız bilgi amaçlı daraltılır.
      */

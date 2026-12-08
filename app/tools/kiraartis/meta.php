@@ -7,7 +7,7 @@ return [
     'category' => 'ticari-hesaplamalar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Mevcut kirayı ve kira yılının yenilendiği ayı seçin; TÜFE 12 aylık ortalamasına göre yasal artış sınırını, artış tutarını ve yeni kira bedelini görün.',
+    'intro' => 'Konut ve çatılı işyeri kirasında yenilenen yılın artışı, TÜFE\'nin 12 aylık ortalamalara göre değişim oranını geçemez; sınır, kira yılının yenilendiği aya göre değişir.',
     'content' => <<<'HTML'
 <h2>Kira artış oranı nasıl belirlenir?</h2>
 <p>Konut ve çatılı işyeri kiralarında yenilenen kira yılında yapılacak artış, 6098 sayılı Türk Borçlar Kanunu'nun 344. maddesine göre bir önceki kira yılında tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranını geçemez. Bu oran her ay TÜİK'in Tüketici Fiyat Endeksi bülteninde "12 aylık ortalamalara göre değişim" başlığıyla açıklanır ve halk arasında "kira artış oranı" olarak bilinir.</p>
@@ -66,7 +66,7 @@ return [
 <p>Kira dışındaki fiyat artışlarının oranı için <a href="/araclar/zam-hesaplama">zam hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>6098 sayılı Türk Borçlar Kanunu md. 339 (kapsam: konut ve çatılı işyeri kiraları) ve md. 344 (kira bedelinin belirlenmesi)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&amp;MevzuatTur=1&amp;MevzuatTertip=5">6098 sayılı Türk Borçlar Kanunu</a> md. 339 (kapsam: konut ve çatılı işyeri kiraları) ve md. 344 (kira bedelinin belirlenmesi)</li>
 <li>TÜİK Tüketici Fiyat Endeksi aylık bültenleri (12 aylık ortalamalara göre değişim)</li>
 <li>7409 ve 7456 sayılı Kanunlarla eklenen geçici %25 sınırı (11.06.2022–01.07.2024; sona erdi)</li>
 </ul>

@@ -8,7 +8,7 @@ use App\Core\Database;
 use App\Core\Request;
 
 /**
- * Yönetici (iç) trafiği işareti — imzalı VE_IC çerezi (kullanıcı kararı 1, 2026-12-05; denetim m8 ile v2).
+ * Yönetici (iç) trafiği işareti — imzalı VE_IC çerezi.
  *
  * Yönetim oturum çerezi panel yoluyla sınırlı olduğu için ön yüz isteğinde görünmez; bu yüzden panel girişinde yolu "/" olan ayrı
  * bir çerez verilir: "v2.<yönetici id>.<son geçerlilik unix>.<iz>.<imza>", iz = HMAC(app_key, yönetici id | parola özeti) ilk 8 hane,

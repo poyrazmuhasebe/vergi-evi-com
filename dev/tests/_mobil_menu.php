@@ -143,7 +143,7 @@ $css = (string) file_get_contents(ROOT_PATH . '/assets/css/main.css');
 $eq('mobil menü CSS: prefers-reduced-motion altında .mnav geçişleri kapalı', (bool) preg_match('/prefers-reduced-motion:\s*reduce\)\s*\{[^}]*\.mnav[^{]*\{[^}]*transition:\s*none/s', $css), true);
 $eq('mobil menü CSS: summary odak halkası', (bool) preg_match('/\.mnav summary:focus-visible\s*\{[^}]*outline/', $css), true);
 
-// Denetim C7: menü düğmesinde iki simge (☰ / X; CSS aria-expanded'e göre gösterir); açıkken arka plan inert + kaydırma kilidi (site.js)
+// Menü düğmesinde iki simge (☰ / X; CSS aria-expanded'e göre gösterir); açıkken arka plan inert + kaydırma kilidi (site.js)
 $xp = $mmXp($mmRender('/rehber', static fn () => (new App\Controllers\PageController())->hub(new Request())));
 $mmBtn = $xp->query('//button[@data-mnav]')->item(0);
 $mmUse = $mmBtn ? array_map(static fn ($u) => (string) $u->getAttribute('href'), iterator_to_array($xp->query('.//use', $mmBtn))) : [];

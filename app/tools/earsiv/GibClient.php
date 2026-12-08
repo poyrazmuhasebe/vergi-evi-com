@@ -7,7 +7,7 @@ use App\Core\Logger;
 
 /**
  * GİB e-Arşiv Portal istemcisi (assos-login + dispatch). Protokol ayrıntıları:
- * docs/E_ARSIV_ANALIZ.md §2. Mobil uygulamanın gibApi.ts dosyasıyla birebir davranır.
+ * Mobil uygulamanın gibApi.ts dosyasıyla birebir davranır.
  *
  * Güvenlik: kullanıcı kodu/şifre/token hiçbir koşulda loglanmaz; yalnızca cmd, pageName,
  * HTTP kodu ve süre günlüğe yazılabilir. Yazma işlemlerinde otomatik yeniden deneme yoktur.

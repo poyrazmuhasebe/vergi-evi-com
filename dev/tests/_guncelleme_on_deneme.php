@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * OG v2 İP-4 ön deneme (canary) testleri (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK, alt süreç YOK):
+ * Ön deneme (canary) testleri (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK, alt süreç YOK):
  *  - kimlik / son durum özeti; karar dosyası yaz (atomik, 0640) / oku: yok, bozuk JSON, bilinmeyen sürüm, geçersiz özet, sembolik bağ,
  *    bayat (dün / 6 saatten eski), geçerli; kapsama: kapsandı, kimlik yok, son durum farklı, karantina/başarısız → veto
  *  - HttpDuman: yalnız döngü adresi; önce/sonra karşılaştırma (yalnız yeni sorun); PHP uyarı izi

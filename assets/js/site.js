@@ -212,12 +212,13 @@
   });
   window.addEventListener('afterprint', () => { document.documentElement.classList.remove('print-has-summary'); });
 
-  // Gömme kodu (araç sayfası, "Bu aracı sitenize ekleyin")
+  // Gömme kodu (araç sayfası, "Bu aracı sitenize ekleyin") ve aynı kutuyu kullanan takvim abonelik adresi.
+  // Başarı metni düğmede (data-copy-ok) verilebilir; düğme kod yerine adres kopyalıyorsa "Kod kopyalandı" yanlış olur.
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy-embed]');
     if (!b) return;
     const ta = b.closest('details')?.querySelector('[data-embed-code]');
-    if (ta) flash(b, (await copyText(ta.value)) ? 'Kod kopyalandı' : 'Kopyalanamadı');
+    if (ta) flash(b, (await copyText(ta.value)) ? (b.dataset.copyOk || 'Kod kopyalandı') : 'Kopyalanamadı');
   });
 
   // Hesap girdileri varsayılan olarak adres satırına yazılmaz (gizlilik). Kullanıcı isterse "Bağlantıyı paylaş"

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Otomatik güncelleme — adaptör-b kaynakları (iş "OG"): Resmî Gazete fihristinden B sınıfı (YALNIZ ÖNERİ) gecikme zammı, tecil faizi,
+ * Otomatik güncelleme — adaptör-b kaynakları: Resmî Gazete fihristinden B sınıfı (YALNIZ ÖNERİ) gecikme zammı, tecil faizi,
  * yeniden değerleme ve C sınıfı değişiklik izleme (rg_izleme) + EVDS gizli ayarı. AĞ YOK: sahte İstemci + gerçek RG fikstürleri
  * (dev/tests/og-rg-fikstur/, windows-1254). dev/test-araclar.php yükler ($eq kullanılır). Test veritabanında değiştirilen değerler geri yüklenir.
  */
@@ -294,7 +294,7 @@ try {
         }
         array_push($kuralParam, ...array_map(static fn ($p) => 'çift: ' . $p, array_keys(array_filter(array_count_values($ps), static fn ($n) => $n > 1))));
     }
-    // 253 C sınıfı parametre + takvim izleme kuralının 2 ayarı (isgunu_dini_bayramlar, etebligat_mali_tatil; OG v2 T4)
+    // 253 C sınıfı parametre + takvim izleme kuralının 2 ayarı (isgunu_dini_bayramlar, etebligat_mali_tatil)
     $eq('og-b izleme kuralları: geçerli desenler, 255 parametre kapsanır, kural içinde yineleme yok', [$kuralParam,
         count(array_unique(array_merge(...array_map(static fn ($k) => $k[2], RgIzleme::kurallar()))))], [[], 255]);
     $eq('og-b izleme kuralları: tatil / idari izin (T4)', [

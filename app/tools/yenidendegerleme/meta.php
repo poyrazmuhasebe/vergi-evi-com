@@ -10,7 +10,7 @@ return [
     'icon' => 'layers',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Bilançonuzdaki amortismana tabi kıymetlerin brüt değerini ve birikmiş amortismanını girin; yıl sonu ya da geçici dönem yeniden değerleme oranıyla yeni değerleri, 522 hesaba alınacak değer artışını, yevmiye kaydını ve yeni değer üzerinden amortismanı görün. Aynı yıl önceki geçici dönemde değerleme yaptıysanız yalnız kaydedilecek fark hesaplanır.',
+    'intro' => 'Enflasyon düzeltmesi yapılmayan dönemlerde amortismana tabi kıymetler ve birikmiş amortismanları ilan edilen oranla güncellenebilir; yeniden değerleme isteğe bağlıdır ve değer artışı 522 hesaba alınır. Aynı yıl önceki geçici dönemde değerleme yaptıysanız yalnız kaydedilecek fark çıkar.',
     'content' => <<<'HTML'
 <h2>Yeniden değerleme nedir, kimler yapabilir?</h2>
 <p>Vergi Usul Kanunu'nun mükerrer 298. maddesinin (Ç) fıkrası, enflasyon düzeltmesi şartlarının oluşmadığı dönemlerde, amortismana tabi iktisadi kıymetlerin ve bunlara ait birikmiş amortismanların ilan edilen yeniden değerleme oranıyla güncellenmesine imkân verir. Düzenleme 7338 sayılı Kanunla getirilmiş, uygulama esasları 537 Sıra No.lu VUK Genel Tebliği ile belirlenmiştir (Resmî Gazete 14.05.2022). Değerleme isteğe bağlıdır ve vergi ödemesi doğurmaz; asıl etkisi, kıymetin yeni değeri üzerinden daha yüksek amortisman ayrılması ve satışta kazancın daha gerçekçi hesaplanmasıdır.</p>

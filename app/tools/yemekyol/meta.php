@@ -8,7 +8,7 @@ return [
     'icon' => 'wallet',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Çalışana kartla, nakit ya da işyerinde sağlanan yemek ve yol yardımının gelir vergisi ve SGK açısından istisna kısmını, ücrete eklenecek tutarı ve aşan kısmın damga vergisini 2026 günlük tutarlarıyla aylık olarak hesaplayın.',
+    'intro' => 'Yemek ve yol yardımı kural olarak ücrettir; yalnız belli bir günlük tutara kadar olan kısmı istisnadır, aşan kısım brüt ücrete eklenir. Kartla, nakit ya da işyerinde sağlanan yardımın gelir vergisi ve SGK istisnası 2026 günlük tutarlarıyla ayrı ayrı izlenir.',
     'content' => <<<'HTML'
 <h2>Yemek ve yol istisnası nedir?</h2>
 <p>İşverenin çalışana sağladığı yemek ve işe gidiş-geliş (yol) menfaatleri kural olarak ücrettir. Gelir Vergisi Kanunu'nun 23. maddesi bu menfaatlerin belirli bir günlük tutara kadar olan kısmını gelir vergisinden, 5510 sayılı Kanunun 80. maddesi de yemek bedelini belirli tutara kadar SGK priminden istisna tutar. İstisnayı aşan kısım bordroda brüt ücrete eklenir; gelir vergisi, damga vergisi ve (SGK sınırını aşıyorsa) prim hesaplanır.</p>

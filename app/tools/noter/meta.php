@@ -5,12 +5,12 @@ return [
     'slug' => 'noter-ucreti-hesaplama',
     'name' => 'Noter Ücreti Hesaplama',
     'menu_label' => 'Noter Ücreti',
-    'short_desc' => 'Satış vaadi, araç satışı, vekâletname ve onaylarda 2026 noterlik ücret tarifesine göre noter masrafını hesaplayın.',
+    'short_desc' => 'Satış vaadi, araç satışı, vekâletname ya da onay için noterde ödenecek ücret, 2026 ücret tarifesiyle.',
     'category' => 'ticari-hesaplamalar',
     'icon' => 'book',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'İşlem türünü seçip bedeli, imza ve sayfa sayısını girin; Harçlar Kanunu\'na göre harç, 2026 Noterlik Ücret Tarifesine göre noter ücreti, yazı ücreti ve KDV kalem kalem hesaplanır. Bedelli sözleşmelerde damga vergisi de eklenir.',
+    'intro' => 'Noterde ödenen tutar tek bir ücret değildir; makbuzda harç, noter ücreti, yazı ücreti ve KDV ayrı kalemlerdir. Ücretler 2026 Noterlik Ücret Tarifesine, harç Harçlar Kanunu\'na dayanır; bedelli sözleşmelerde damga vergisi de eklenir.',
     'content' => <<<'HTML'
 <h2>Noter masrafı hangi kalemlerden oluşur?</h2>
 <p>Noterde ödenen tutar tek bir "noter ücreti" değildir. Makbuzda genellikle şu kalemler yer alır:</p>

@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Panel güvenliği ve roller testi (App\Core\Totp, QrKod, Yetki, Auth; Yönetim → Profilim / İşlem kaydı / Yöneticiler).
  *  - TOTP: RFC 6238 Ek B test vektörleri (SHA1/SHA256/SHA512, 8 hane), RFC 4648 Base32, ±1 adım penceresi, tekrar oynatma,
  *    sırrın şifrelenmesi (bozulmuş veri → null), kurtarma kodlarının tek kullanımı.
- *  - QR: sürüm seçimi ve matris boyutu (ayrıca geliştirmede zxing-cpp ile çözülerek doğrulandı; docs/panel/kilavuz-2fa-roller.md).
+ *  - QR: sürüm seçimi ve matris boyutu (ayrıca geliştirmede zxing-cpp ile çözülerek doğrulandı).
  *  - Rol → izin eşlemesi, eski 'editor' → 'icerik', yol → izin, menü gizleme, parola politikası (en az 12).
  *  - Alt süreçte index.php (dev/tests/yonetim.php kalıbı): rollere göre 200 / 302 (yetkisiz) / AJAX 403, menüde gizlenen
  *    bağlantılar, 2FA'lı giriş akışı (parola → kod; hatalı kod sayımı; aynı kodun tekrarı; kurtarma koduyla giriş; 5 hatada
@@ -314,7 +314,7 @@ try {
         [$w, $p] = App\Controllers\Admin\AuditController::where($f + ['yonetici' => 0, 'islem' => '', 'bas' => '', 'bit' => '', 'ara' => '']);
         return (int) $db->value('SELECT COUNT(*) FROM audit_log l' . $w, $p);
     };
-    // Ayrıntı araması (dalga AA): where() akıllı aramanın SQL ön süzgecini (parametreli LIKE, katlanmış [a-z0-9] desen) ekler;
+    // Ayrıntı araması: where() akıllı aramanın SQL ön süzgecini (parametreli LIKE, katlanmış [a-z0-9] desen) ekler;
     // yalnız noktalamadan oluşan sorgu ("_") aranacak sözcük içermez → metin koşulu yok (55).
     $eq('işlem kaydı süzgeci: işlem / yönetici / tarih / ayrıntı (LIKE parametreli)', [
         $sorgu(['islem' => 'guv_test']), $sorgu(['islem' => 'guv_test', 'yonetici' => $ids['seo']]), $sorgu(['islem' => 'guv_test', 'yonetici' => $ids['icerik']]),
@@ -373,7 +373,7 @@ require ' . var_export($root . '/app/bootstrap.php', true) . '; App\Core\Session
     $eq('normal yol: büyük harfle yönetici eklenemez', [$k, (int) $db->value('SELECT COUNT(*) FROM admins WHERE username = ?', ['tg_buyuk' . $pid])], [302, 0]);
     $eq('Yetki::altYol normalleştirme', [Yetki::altYol('/YONETIM/Seo/'), Yetki::altYol($admin . '//a//b/'), Yetki::altYol($admin . '/./seo'), Yetki::altYol($admin . '/seo/../ayarlar'), Yetki::altYol($admin . 'x/seo'), Yetki::altYol('/')],
         ['seo', 'a/b', 'seo', null, null, null]);
-    // --- Denetim D3: yönetim oturumunun mutlak üst süresi (12 saat, admin_sessions.created_at; etkinlikten bağımsız) ---
+    // --- yönetim oturumunun mutlak üst süresi (12 saat, admin_sessions.created_at; etkinlikten bağımsız) ---
     [, , , $sidM] = $istek('GET', $admin . '/giris');
     [$k, , $du, $sidM] = $istek('POST', $admin . '/giris', ['username' => 'tg_seo' . $pid, 'password' => $parola], 0, $sidM);
     $mId = (int) $db->value('SELECT id FROM admin_sessions WHERE admin_id = ? AND revoked_at IS NULL ORDER BY id DESC LIMIT 1', [$ids['seo']]);

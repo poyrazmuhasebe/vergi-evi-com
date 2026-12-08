@@ -137,7 +137,7 @@ final class Calculator
         if ($g['ihracat'] > $ihr || $g['uretim'] > $ur) {
             $notlar[] = 'İndirimli orana tabi kazançlar matrahı aştığı için indirimli oran en fazla matrah kadar uygulandı.';
             if ($g['ihracat'] > 0 && $g['uretim'] > 0) {
-                // Sıra, uygulanan hesaptan okunur (denetim m1): yayındaki formül eski sürümdeyse not sayıyla çelişmesin
+                // Sıra, uygulanan hesaptan okunur: yayındaki formül eski sürümdeyse not sayıyla çelişmesin
                 $notlar[] = self::siraNotu($p, abs($ur - min($g['uretim'], (float) $s['matrah'])) < 0.005);
             }
         }

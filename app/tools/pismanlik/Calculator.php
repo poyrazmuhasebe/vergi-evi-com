@@ -24,7 +24,7 @@ use App\Tools\Gecikmezammi\Calculator as Gz;
  * - Gecikme faizi: süre vadeden tahakkuk / yargı kararının tebliği / vazgeçme dilekçesi tarihine kadar; ay kesirleri dikkate alınmaz.
  * - Zam/faiz = vergi × toplam oran / 100, kuruşa yuvarlanır. Dönem tutarları ayrı ayrı kuruşa yuvarlanır; yuvarlama farkı son döneme eklenir.
  * Aynı hesap görünüm betiğinde birebir tekrarlanır (app/tools/pismanlik/views/index.php).
- * Formül sistemi (dalga 3b): yayındaki formül (app/tools/pismanlik/formul.json — oran tarihçesi ve tatil listesi liste girdisi; dönemler,
+ * Formül sistemi: yayındaki formül (app/tools/pismanlik/formul.json — oran tarihçesi ve tatil listesi liste girdisi; dönemler,
  * her dönemin oranı, son ödeme günü kaydırması ve toplamlar formülde) varsa onunla; yoksa / bozuksa / sınır dışıysa aşağıdaki kod (yedek).
  */
 final class Calculator

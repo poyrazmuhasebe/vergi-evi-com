@@ -6,7 +6,7 @@ return [
     'name' => 'Brütten Nete Maaş Hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Brüt ücretten SGK, işsizlik sigortası, gelir vergisi ve damga vergisi kesintilerini düşerek net maaşı 12 ay için kümülatif olarak hesaplayın; işveren maliyetini teşvikli ve teşviksiz görün.',
+    'intro' => 'Aynı brüt ücretle net maaş yılın ikinci yarısında genellikle azalır, çünkü gelir vergisi yıl başından biriken matraha göre hesaplanır. Bu yüzden SGK ve vergi kesintileri tek ay için değil 12 ay için izlenir; işveren maliyeti teşvikli ve teşviksiz ayrıca verilir.',
     'content' => <<<'HTML'
 <h2>Brütten nete maaş nasıl hesaplanır?</h2>
 <p>Net ücret, iş sözleşmesindeki brüt ücretten yasal kesintiler düşülerek bulunur. Kesintilerin bir kısmı her ay aynı kalırken gelir vergisi yıl başından itibaren biriken (kümülatif) matraha göre hesaplandığı için aynı brüt ücrete rağmen net maaş yılın ikinci yarısında genellikle azalır. Bu nedenle araç tek bir ay yerine Ocak–Aralık arasındaki 12 ayın bordrosunu birlikte gösterir.</p>
@@ -65,8 +65,8 @@ return [
 
 <p>Hedeflenen net ücretin brütü için <a href="/araclar/netten-brute-maas-hesaplama">netten brüte maaş hesaplama</a>, engellilik indiriminden yararlanan çalışanlar için <a href="/araclar/engellilik-indirimi-hesaplama">engelli vergi indirimi hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu md. 81 ve 82 (prim oranları, teşvik, taban ve tavan), 4447 sayılı İşsizlik Sigortası Kanunu md. 49, 193 sayılı Gelir Vergisi Kanunu md. 23/18 (asgari ücret istisnası), md. 61 ve md. 103 (ücret ve tarife), 488 sayılı Damga Vergisi Kanunu md. 9 ve (2) sayılı tablo. 2026 tarifesi 332 Seri No.lu GV Genel Tebliği ile ilan edilmiştir.</p>
-<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): işveren prim oranları için 7566 sayılı Kanun (Resmî Gazete 19.12.2025) ve KPMG Türkiye SGK prim oranları tablosu; hazine indirimi puanları için SGK 2026/1 sayılı Genelge; ücret damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği; asgari ücret istisnasının ödeme ayına göre uygulanması için 319 Seri No.lu GV Genel Tebliği ve GİB Ücret Gelirleri Rehberi.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a> md. 81 ve 82 (prim oranları, teşvik, taban ve tavan), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 49, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 23/18 (asgari ücret istisnası), md. 61 ve md. 103 (ücret ve tarife), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> md. 9 ve (2) sayılı tablo. 2026 tarifesi 332 Seri No.lu GV Genel Tebliği ile ilan edilmiştir.</p>
+<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): işveren prim oranları için 7566 sayılı Kanun (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">Resmî Gazete 19.12.2025</a>) ve KPMG Türkiye SGK prim oranları tablosu; hazine indirimi puanları için SGK 2026/1 sayılı Genelge; ücret damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği; asgari ücret istisnasının ödeme ayına göre uygulanması için 319 Seri No.lu GV Genel Tebliği ve GİB Ücret Gelirleri Rehberi.</p>
 HTML,
     'faq' => [
         ['q' => 'Aynı brüt maaşı aldığım hâlde net maaşım neden yılın ortasında düşüyor?', 'a' => 'Gelir vergisi yıl başından itibaren biriken matraha uygulanır. Kümülatif matrah 190.000 TL, 400.000 TL gibi dilim sınırlarını aştığında o aydan sonraki kazanç daha yüksek oranla vergilenir; net ücret bu yüzden azalır.'],

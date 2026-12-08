@@ -8,7 +8,7 @@ return [
     'icon' => 'search',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'İşin, hizmetin ya da malın adını yazın; e-faturada kullanılacak KDV tevkifat kodunu, tevkifat oranını ve KDV Genel Uygulama Tebliği\'ndeki bölümünü bulun, tek tıkla tevkifat hesabına geçin.',
+    'intro' => 'Tevkifatlı satışta e-faturaya işlemin tevkifat kapsamını gösteren üç haneli bir kod yazılır ve oranı bu kod belirler; işin, hizmetin ya da malın adıyla aranınca kod, oran ve KDV Genel Uygulama Tebliği\'ndeki bölüm listelenir.',
     'content' => <<<'HTML'
 <h2>Tevkifat kodu nedir, nerede kullanılır?</h2>
 <p>Tevkifatlı bir satışta e-fatura ya da e-arşiv fatura düzenlenirken fatura tipi "TEVKİFAT" seçilir ve faturaya işlemin hangi tevkifat kapsamına girdiğini gösteren üç haneli bir kod yazılır. Kodlar Gelir İdaresi Başkanlığı'nın UBL-TR kod listesinde yer alır ve her biri KDV Genel Uygulama Tebliği'nin (KDV GUT) bir bölümüne karşılık gelir. Kod, tevkifat oranını da belirler: örneğin <strong>612 Temizlik Hizmeti</strong> seçildiğinde hesaplanan KDV'nin 9/10'u alıcı tarafından tevkif edilir.</p>

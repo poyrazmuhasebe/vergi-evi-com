@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Dış denetim Departman 2 (SEO) düzeltmeleri — veri kısmı (docs/denetim/dis-denetim/D2.md). İdempotent.
+ * SEO düzeltmeleri — veri kısmı. İdempotent.
  *  - S2b pages (oranlar: kira-artis-orani, tufe-endeksi-tablosu): elle yazılmış bayat "Son kontrol: …" cümlesi kaldırıldı; yerine
  *    tablodaki son veri ayı yer tutucuyla ({{kira:veri-ay}} / {{tufe:son-ay}}) basılır (Yİ-ÜFE sayfasındaki kalıp). TÜFE'de Ekim 2026
  *    karşılaştırmasının tarihi kapsamıyla birlikte kalır. Sayfanın "Son güncelleme" tarihi artık veri tarihini de içerir

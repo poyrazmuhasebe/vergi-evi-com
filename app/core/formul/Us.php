@@ -11,7 +11,6 @@ namespace App\Core\Formul;
  * ≈%10 girdide farklıdır. Burada yalnız IEEE 754 temel işlemleri (+ − × ÷) kullanılır: çift-çift (≈106 bit) ln (atanh serisi) ve
  * exp (ln2 indirgemesi, 1/1024 ölçekleme, Taylor, 10 kare alma), sonda tek yuvarlama. Sonuç pratikte doğru yuvarlanmıştır ve
  * assets/js/formul.js us() ile her platformda BİT DÜZEYİNDE aynıdır (dev/tests/formul.php: 1 milyon+ rastgele girdi).
- * docs/panel/formul-dil-ekleri.md §5.
  */
 final class Us
 {

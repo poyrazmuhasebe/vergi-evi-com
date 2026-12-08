@@ -8,8 +8,8 @@ return [
     'name' => 'Şahıs mı Limited mi? Vergi Yükü Karşılaştırma',
     'menu_label' => 'Şahıs mı Limited mi',
     'category' => 'vergi-hesaplamalari',
-    'short_desc' => 'Aynı yıllık kârda şahıs işletmesinin gelir vergisini limited şirketin kurumlar vergisi, kâr payı stopajı ve ortak beyanıyla karşılaştırın; Bağ-Kur dahil.',
-    'intro' => 'Yıllık vergi öncesi kârı, ortak sayısını ve dağıtmayı düşündüğünüz kâr oranını girin; şahıs işletmesi ile limited şirketin toplam vergi yükünü, efektif oranları ve ortakların eline geçen neti yan yana görün.',
+    'short_desc' => 'Aynı yıllık kârda şahıs işletmesinin gelir vergisi ile limited şirketin kurumlar vergisi, kâr payı stopajı ve ortak beyanı yan yana; Bağ-Kur dahil.',
+    'intro' => 'Şahıs işletmesinde kazanç sahibinin gelir vergisine girer; limited şirkette önce kurumlar vergisi ödenir, kâr dağıtılırsa kâr payı stopajı ve ortağın beyanı eklenir. Karşılaştırma, ortakların eline geçen net tutar üzerinden yapılır.',
     'content' => <<<'HTML'
 <h2>Şahıs mı limited mi: vergi yükü nasıl karşılaştırılır?</h2>
 <p>Şahıs işletmesinde ticari kazanç, sahibinin gelir vergisi beyannamesinde Gelir Vergisi Kanunu'nun 103. maddesindeki artan oranlı tarifeyle (%15–%40) vergilendirilir. Limited şirkette ise kazanç önce %25 kurumlar vergisine tabidir; vergi sonrası kâr ortaklara dağıtıldığında şirket %15 kâr payı stopajı keser. Gerçek kişi ortak, aldığı kâr payının yarısını istisna olarak düşer (GVK md. 22/3); kalan tutar tarifenin ikinci dilim tutarını (2026'da 400.000 TL) aşarsa beyan eder ve kesilen stopajın tamamını beyannamede hesaplanan vergiden mahsup eder.</p>

@@ -6,10 +6,10 @@ namespace App\Core\Rapor;
 use App\Core\Ziyaretci\Depo;
 
 /**
- * Anonim PDF raporunun dönemi (docs/planlar/pdf-rapor/D2.md). Değişmez değer nesnesi; yalnız Donem::coz ile kurulur.
+ * Anonim PDF raporunun dönemi. Değişmez değer nesnesi; yalnız Donem::coz ile kurulur.
  *
- * HİÇBİR DÖNEM BUGÜNÜ İÇERMEZ (kullanıcı kararı 5): dışarıya verilen raporda yarım gün olmasın; aynı gün farklı saatlerde indirilen iki
- * raporun farkı dakikalık bir ziyaretçiyi ortaya çıkarmasın (QA MAJOR-2). Hazır dönemler (bugün = Europe/Istanbul takvim günü):
+ * HİÇBİR DÖNEM BUGÜNÜ İÇERMEZ: dışarıya verilen raporda yarım gün olmasın; aynı gün farklı saatlerde indirilen iki
+ * raporun farkı dakikalık bir ziyaretçiyi ortaya çıkarmasın. Hazır dönemler (bugün = Europe/Istanbul takvim günü):
  *  - son7 / son30 / son90: dün biten tam günler (ör. son7 = bugün−7 … bugün−1). (Panelin "Son 7 gün"ü bugünü içerir: bilinçli fark.)
  *  - buay: ayın 1'i … dün; en az EN_KISA_OZEL (7) tam gün dolmadıysa (ayın 1–7'si) Türkçe hata ("Geçen ay"ı seçin).
  *  - gecenay: önceki takvim ayının tamamı.
@@ -66,7 +66,7 @@ final class Donem
             'ozel' => [self::tarih($girdi['bas'] ?? null, 'Başlangıç', $tz), self::tarih($girdi['bit'] ?? null, 'Bitiş', $tz)],
         };
         if ($tur === 'buay' && ($bas > $bit || (int) $bas->diff($bit)->days + 1 < self::EN_KISA_OZEL)) {
-            // Ana oturum kararı (2026-12-06): "bu ay" da en az EN_KISA_OZEL tam gün (ayın 2'sinde tek günlük rapor = fark saldırısı yüzeyi)
+            // "bu ay" da en az EN_KISA_OZEL tam gün (ayın 2'sinde tek günlük rapor = fark saldırısı yüzeyi)
             throw new \InvalidArgumentException('Bu ay henüz ' . self::EN_KISA_OZEL . ' tam gün dolmadı; Geçen ay\'ı seçin.');
         }
         if ($bas > $bit) {
@@ -89,7 +89,7 @@ final class Donem
 
     /**
      * Katı YYYY-AA-GG (geçerli takvim günü; 2000 öncesi kabul edilmez); değilse Türkçe hata. Baştaki/sondaki boşluk ve satır sonu
-     * (kopyala-yapıştır, elle yazılmış adres) atılır, sonra kesin desen (\z: sonda satır sonu kabul eden $ değil — QA m7).
+     * (kopyala-yapıştır, elle yazılmış adres) atılır, sonra kesin desen (\z: sonda satır sonu kabul eden $ değil).
      */
     private static function tarih(mixed $s, string $ad, \DateTimeZone $tz): \DateTimeImmutable
     {
@@ -133,7 +133,7 @@ final class Donem
         return $out;
     }
 
-    /** Dönem bugünü içeriyor mu. coz() artık bugünü içeren dönem kurmaz (kullanıcı kararı 5): her zaman false; geri uyum için duruyor. */
+    /** Dönem bugünü içeriyor mu. coz() artık bugünü içeren dönem kurmaz: her zaman false; geri uyum için duruyor. */
     public function bugunuIcerir(): bool
     {
         return $this->bit >= $this->bugun;
@@ -142,7 +142,7 @@ final class Donem
     /**
      * Dönemin TÜM günleri için ham ayrıntı (ziyaretci_kayitlari) hâlâ saklanıyor mu? Ayrıntı zamana göre Depo::SAKLAMA_GUN × 24 saat
      * tutulur (saatlik bakım): bugün−SAKLAMA_GUN günü şu an kısmen silinmiş olabilir, bu yüzden ilk gün en erken bugün−(SAKLAMA_GUN−1).
-     * Not: rapor sayıları bundan bağımsızdır (tamamlanmış günler günlük özetlerden gelir; D2.md "Kaynaklar").
+     * Not: rapor sayıları bundan bağımsızdır (tamamlanmış günler günlük özetlerden gelir).
      */
     public function hamVeriVar(): bool
     {

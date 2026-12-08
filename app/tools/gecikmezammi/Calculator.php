@@ -21,7 +21,7 @@ use App\Core\Takvim;
  *   (31.01 → 28/29.02).
  * - Her dönemin zammı 2 haneye yuvarlanır, toplam bu yuvarlanmış tutarların toplamıdır (döküm tablosu toplamla tutarlı olsun diye).
  * Aynı formül görünüm betiğinde birebir tekrarlanır (app/tools/gecikmezammi/views/index.php).
- * Alacak türü ön ayarı (kip, 02.12.2026; docs/arastirma/yeni-araclar/kip-gecikmezammi-belediye.md): oran ve tarihçe AYNI (belediye
+ * Alacak türü ön ayarı (kip): oran ve tarihçe AYNI (belediye
  * alacaklarında 2464 s.K. md. 98 ile 6183 uygulanır); türe göre aylık orana katsayı: vergi / belediye / vergi ziyaı cezası / ecrimisil 1,
  * mahkemelerce verilen ceza nitelikli alacaklar oranın yarısı (md. 51/3; parametre gecikmezammi_mahkeme_ceza_katsayi), diğer para cezaları 0
  * (gecikme zammı uygulanmaz; döküm yok, zam 0). Köylerde tahsildarca toplanan alacaklar (md. 53) süreye bağlı değil, tek seferlik
@@ -31,7 +31,7 @@ use App\Core\Takvim;
  * hesaplanmasında VUK uygulanır; belediye alacaklarında 2464 md. 98). Zam kaydırılmış vadenin ertesi gününden işler. Tatil takvimi sitenin
  * ortak App\Core\Takvim'i (beyanname takvimi: kaydir, kaymaNotu; arife yarım günleri süreyi uzatmaz); dinî bayram tarihleri tanımlı
  * olmayan yıllarda yalnız hafta sonu ve sabit tatiller dikkate alınır (notta belirtilir).
- * Formül sistemi (dalga 3b): yayındaki formül (app/tools/gecikmezammi/formul.json — oran tarihçesi liste girdisi, dönem seçimi formülde)
+ * Formül sistemi: yayındaki formül (app/tools/gecikmezammi/formul.json — oran tarihçesi liste girdisi, dönem seçimi formülde)
  * varsa doğrulamalar, dönemler ve toplamlar onunla; yoksa / bozuksa / sınır dışıysa aşağıdaki kod (yedek) çalışır.
  */
 final class Calculator
@@ -211,7 +211,7 @@ final class Calculator
         return $r;
     }
 
-    /** $a tarihine $n takvim ayı ekler; gün, hedef ayın gün sayısına kırpılır. YALNIZ $n ≥ 0 ("+-N months" PHP'de +N olur; kodda negatif çağrı yok — dalga 3a denetimi m4). */
+    /** $a tarihine $n takvim ayı ekler; gün, hedef ayın gün sayısına kırpılır. YALNIZ $n ≥ 0 ("+-N months" PHP'de +N olur; kodda negatif çağrı yok). */
     public static function addMonths(\DateTimeImmutable $a, int $n): \DateTimeImmutable
     {
         $base = $a->modify('first day of this month')->modify("+{$n} months");

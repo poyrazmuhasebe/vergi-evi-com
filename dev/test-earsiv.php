@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * e-Arşiv hesaplama/payload testleri (mobil uygulamanın test vakalarıyla, docs/E_ARSIV_ANALIZ.md §4.4 ve §3.3).
+ * e-Arşiv hesaplama/payload testleri (mobil uygulamanın test vakalarıyla).
  * Çalıştır: php -c dev/php-dev.ini dev/test-earsiv.php
  */
 if (PHP_SAPI !== 'cli') {

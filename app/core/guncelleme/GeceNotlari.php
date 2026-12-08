@@ -7,7 +7,7 @@ use App\Core\Database;
 use App\Core\Logger;
 
 /**
- * Cron koşusu sonu notları (OG v2 §4.2; Yonetici::cron çağırır, yalnız tüm kaynakların koşusunda — --kaynak= tek kaynak sayılmaz):
+ * Cron koşusu sonu notları (Yonetici::cron çağırır, yalnız tüm kaynakların koşusunda — --kaynak= tek kaynak sayılmaz):
  *  - Ardışık hata sayacı (guncelleme_kaynak.ardisik_hata, migration 0081): hata / eksik / okunamadı → +1; güncel / güncelleme var → 0
  *    (+ son_basari). Karantina ve izleme sayacı değiştirmez (kaynak okundu, ama değer denetimden geçmedi: ayrı uyarı notu var).
  *    Sayaç ESIK'e (3) ULAŞTIĞI koşuda bir kez ALARM notu; kaynak düzelince "düzeldi" bilgi notu ve açık alarm sistemce kapatılır.

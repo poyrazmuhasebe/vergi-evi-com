@@ -6,7 +6,7 @@ use App\Core\Migrator;
 use App\Core\Settings;
 
 /*
- * Hesap kurtarma ve ayrıntılı işlem kaydı (2026-12-01; docs/panel/IS_PLANI.md 3. tur, docs/panel/kilavuz-2fa-roller.md):
+ * Hesap kurtarma ve ayrıntılı işlem kaydı (3. tur):
  *  - admin_password_resets: "Parolamı unuttum" belirteçleri. Belirtecin kendisi DEĞİL, yalnız SHA-256 özeti saklanır;
  *    30 dk geçerli, tek kullanımlık (used_at), yeni istek eskisini geçersiz kılar (App\Core\HesapKurtarma).
  *  - admin_email_changes: e-posta değişikliği istekleri. Mevcut adrese ve yeni adrese giden iki ayrı belirtecin özetleri;

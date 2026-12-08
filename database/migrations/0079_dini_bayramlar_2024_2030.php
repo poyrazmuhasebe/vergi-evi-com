@@ -7,7 +7,7 @@ use App\Core\Settings;
 use App\Core\Takvim;
 
 /*
- * Dinî bayramlar tek kaynakta (2026-12-05, OG v2 D3 T0; docs/arastirma/otomatik-guncelleme/takvim-analizi.md H1/H2).
+ * Dinî bayramlar tek kaynakta (H1/H2).
  * `isgunu_dini_bayramlar` ayarı artık tüm araçların (takvim, gecikme zammı, pişmanlık, fatura iptal, iş günü, yıllık izin,
  * e-tebligat, mazeret izni) tek okuma noktasıdır (Takvim::bayramlar()). Mevcut kurulumlarda ayar yalnız 2026–2027'yi
  * içeriyordu; 2024–2025 (kodda vardı) ve 2028–2030 (Diyanet Dinî Günler, icerik=185/186/187) eklenir.

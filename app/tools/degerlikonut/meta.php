@@ -8,7 +8,7 @@ return [
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Bina vergi değeri 2026 için 17.711.000 TL\'yi aşan konutlarınızın değerli konut vergisini binde 3, 6 ve 10 dilimleriyle hesaplayın; hisseli mülkiyeti, tek konut ve en düşük değerli konut muafiyetini ve Şubat–Ağustos taksitlerini görün.',
+    'intro' => 'Değerli konut vergisi, bina vergi değeri 2026 için 17.711.000 TL\'yi aşan konutlardan alınır ve belediye değil vergi dairesi tarafından tarh edilir. Vergi binde 3, 6 ve 10 dilimleriyle işler; tek konut ve en düşük değerli konut muafiyetleri ayrıca değerlendirilir.',
     'content' => <<<'HTML'
 <h2>Değerli konut vergisi nedir?</h2>
 <p>Değerli konut vergisi, 1319 sayılı Emlak Vergisi Kanununa 7194 sayılı Kanunla eklenen Dördüncü Kısımda (md. 42–49) düzenlenmiştir. Türkiye'de bulunan mesken nitelikli taşınmazlardan, Kanunun 29. maddesine göre belirlenen <strong>bina vergi değeri</strong> eşiği aşanlar bu vergiye tabidir. Eşik 2026 yılı için <strong>17.711.000 TL</strong>'dir. Vergi belediye yerine Gelir İdaresine bağlı vergi dairesince tarh edilir ve genel bütçeye gelir kaydedilir. Emlak vergisinin ödenmiş olması bu vergiyi ortadan kaldırmaz; iki vergi ayrı ayrı ödenir.</p>

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Kambiyo Vergisi Hesaplama (app/tools/kambiyo): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/kambiyo-vergisi-hesaplama.md §4),
+ * Kambiyo Vergisi Hesaplama (app/tools/kambiyo): mevzuat dosyasındaki çözülmüş örnekler,
  * kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 

@@ -5,7 +5,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * OG v2 İP-3 (dalga 2, docs/denetim/og-v2-mimari.md §4): güncelleme notları — K2 bildirim yalnız panelde (e-posta YOK).
+ * Güncelleme notları — K2 bildirim yalnız panelde (e-posta YOK).
  *  - guncelleme_not: insanın okuması gereken her şey (App\Core\Guncelleme\NotDeposu; Notlar::ekle tek giriş noktası).
  *      onem   bilgi | uyari | alarm (rozet = açık uyarı + alarm)
  *      tur    uygulandi | onay_bekliyor | karantina | hata | eksik | okunamadi | golge_yapilamadi | golge_alarm | oneri_eskidi

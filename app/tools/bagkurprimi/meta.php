@@ -7,7 +7,7 @@ return [
     'category' => 'bordro-sgk-tazminat',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Prime esas kazancınızı ve ay sayısını seçin; zorunlu Bağ-Kur (4/b) ya da isteğe bağlı sigorta priminizi kalem kalem, 5 puanlık Hazine indirimiyle birlikte görün.',
+    'intro' => 'Bağ-Kur primi, sigortalının alt ve üst sınır arasında kendi seçtiği prime esas kazanç üzerinden hesaplanır; zorunlu Bağ-Kur (4/b) ya da isteğe bağlı sigorta primi kalem kalem, 5 puanlık Hazine indirimiyle birlikte dökülür.',
     'content' => <<<'HTML'
 <h2>Bağ-Kur primi nasıl hesaplanır?</h2>
 <p>Kendi adına ve hesabına bağımsız çalışanlar (şahıs işletmesi sahipleri, şirket ortakları, serbest meslek erbabı, esnaf ve sanatkârlar) 5510 sayılı Kanun'un 4/1-b maddesi kapsamında sigortalıdır ve halk arasında bu sigortalılık Bağ-Kur olarak bilinir. Bağ-Kur primi, sigortalının kendi belirlediği aylık prime esas kazanç üzerinden hesaplanır. Kazanç, kanundaki alt ve üst sınırlar arasında serbestçe seçilir; seçilen kazanç arttıkça ödenen prim ve ileride bağlanacak aylık da artar.</p>
@@ -66,7 +66,7 @@ return [
 
 <p>Faaliyetinizin vergiden muaf esnaf kapsamında olup olmadığını <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti kontrolü</a> aracıyla inceleyebilirsiniz. Bağ-Kur primindeki %12'lik GSS payından ayrı olarak, yalnız genel sağlık sigortalısı olanların ödediği primi <a href="/araclar/gss-primi-hesaplama">GSS primi hesaplama</a> aracıyla bulabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu md. 4/1-b (sigortalılık), md. 52 (isteğe bağlı sigorta primi %33: %21 MYÖ, %12 GSS), md. 80 ve 82 (prime esas kazanç, alt sınır asgari ücret, üst sınır alt sınırın 9 katı), md. 81/1-a (MYÖ %21), 81/1-c (kısa vadeli sigorta %2,25), 81/1-f (GSS %12,5), 81/1-g (4/b sigortalıların bu oranların toplamı üzerinden prim ödemesi), 81/1-j (MYÖ priminin 5 puanının Hazinece karşılanması). MYÖ ve isteğe bağlı sigorta oranlarındaki 1 puanlık artış 7566 sayılı Kanun ile 1 Ocak 2026'dan itibaren uygulanmaktadır. Oranlar mevzuat.gov.tr'deki güncel kanun metninden, sınırlar 2026 asgari ücretinden alınmıştır. Son kontrol tarihi: 22.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a> md. 4/1-b (sigortalılık), md. 52 (isteğe bağlı sigorta primi %33: %21 MYÖ, %12 GSS), md. 80 ve 82 (prime esas kazanç, alt sınır asgari ücret, üst sınır alt sınırın 9 katı), md. 81/1-a (MYÖ %21), 81/1-c (kısa vadeli sigorta %2,25), 81/1-f (GSS %12,5), 81/1-g (4/b sigortalıların bu oranların toplamı üzerinden prim ödemesi), 81/1-j (MYÖ priminin 5 puanının Hazinece karşılanması). MYÖ ve isteğe bağlı sigorta oranlarındaki 1 puanlık artış 7566 sayılı Kanun ile 1 Ocak 2026'dan itibaren uygulanmaktadır. Oranlar mevzuat.gov.tr'deki güncel kanun metninden, sınırlar 2026 asgari ücretinden alınmıştır. Son kontrol tarihi: 22.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => '2026\'da en düşük Bağ-Kur primi ne kadar?', 'a' => 'Taban kazanç 33.030 TL üzerinden toplam prim 11.808,23 TL\'dir (%35,75). Prim borcu yoksa 5 puanlık indirimle aylık 10.156,73 TL ödenir.'],

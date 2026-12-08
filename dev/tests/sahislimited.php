@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Şahıs mı Limited mi (app/tools/sahislimited): mevzuat dosyasındaki çözülmüş örnekler
- * (docs/arastirma/yeni-araclar/sahis-limited-karsilastirma.md §4), Bağ-Kur ön doldurma, kenar durumlar ve hatalar.
+ * Bağ-Kur ön doldurma, kenar durumlar ve hatalar.
  */
 
 use App\Tools\Sahislimited\Calculator as Sl;

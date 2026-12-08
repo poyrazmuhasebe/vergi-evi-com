@@ -8,7 +8,7 @@ return [
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Aylık brüt ücretinizi girin, 2026 yılında çalıştığınız resmî tatil ve bayram günlerini işaretleyin; her gün için ödenecek ilave bir günlük ücretin brüt tutarını ve bordrodaki kesintilerden sonra kalan yaklaşık net tutarı görün.',
+    'intro' => 'Resmî tatil ya da bayram gününde çalışan işçiye, aylık ücretine ek olarak çalıştığı her gün için bir günlük ücret daha ödenir; 2026\'da çalışılan günler işaretlenince bu ilave ücretin brüt ve yaklaşık net tutarı ortaya çıkar.',
     'content' => <<<'HTML'
 <h2>Resmî tatilde çalışınca ne ödenir?</h2>
 <p>Ulusal bayram ve genel tatil günleri 2429 sayılı Kanun'da sayılır: 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos, 29 Ekim (28 Ekim öğleden sonra), Ramazan Bayramı ile Kurban Bayramı ve bunların arifeleri (öğleden sonra). İş Kanunu'nun 47. maddesine göre işçi bu günlerde çalışmazsa o günün ücreti hiçbir iş karşılığı olmadan ödenir. Tatil yapmayıp çalışırsa, aylık ücretine ek olarak <strong>çalıştığı her gün için bir günlük ücret daha</strong> alır. Uygulamada bu ödemeye "bayram mesaisi" ya da "genel tatil ücreti" denir.</p>

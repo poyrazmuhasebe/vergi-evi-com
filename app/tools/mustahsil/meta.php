@@ -8,7 +8,7 @@ return [
     'icon' => 'receipt',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Çiftçiden yapılan ürün ve hizmet alımlarında müstahsil makbuzunun brüt tutarını, GVK 94/11 stopajını, prim borcu olan çiftçiden yapılan %2 SGK kesintisini ve borsa tescil ücretini; brütten nete ya da netten brüte hesaplayın.',
+    'intro' => 'Müstahsil makbuzunu, vergiden muaf çiftçiden zirai ürün ya da hizmet alan tüccar, kooperatif ya da kamu idaresi düzenler; ödemeden GVK 94/11 stopajı, prim borcu olan çiftçide %2 SGK kesintisi ve borsa tescil ücreti düşülür.',
     'content' => <<<'HTML'
 <h2>Müstahsil makbuzu hangi kesintileri içerir?</h2>
 <p>Müstahsil makbuzu, Vergi Usul Kanunu'nun 235. maddesine göre birinci sınıf tüccarlar, kooperatifler, defter tutan çiftçiler ve kamu idareleri gibi alıcıların, <strong>vergiden muaf çiftçilerden</strong> satın aldıkları zirai ürünler ve aldıkları zirai hizmetler için düzenlediği belgedir. Makbuz iki nüsha düzenlenir, bir nüshası çiftçiye verilir; bugün büyük ölçüde e-Müstahsil Makbuzu olarak elektronik ortamda düzenlenmektedir. Çiftçi KDV mükellefi olmadığından makbuzda KDV gösterilmez.</p>

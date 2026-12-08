@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * /oranlar gösterge paneli kart değeri (pages.card_value; docs/planlar/hub-tasarimlari.md, migration 0071).
+ * /oranlar gösterge paneli kart değeri (pages.card_value, migration 0071).
  *
  * Alan panelden düzenlenen kısa bir metindir; içinde RateWidgets metin yer tutucuları ({{kira:oran}} vb.) ve bu sınıfın
  * ek ad alanları kullanılabilir. Biçim (dikey çizgiyle en çok üç parça):
@@ -18,7 +18,7 @@ namespace App\Core;
  * Ek metin ad alanları (RateWidgets::metin bilinmeyen ad alanında buraya düşer; içerikte de kullanılabilir):
  *  - asgari:brut|net|maliyet          aylık asgari ücret (bekâr, teşviksiz; Bordro) — "33.030,00"
  *  - sgk:taban|tavan                  SGK prime esas kazanç alt/üst sınırı (aylık)
- *  - kidem:tavan                      bugün yürürlükteki kıdem tazminatı tavanı
+ *  - kidem:tavan|baslangic            bugün yürürlükteki kıdem tazminatı tavanı ve o tavanın başladığı gün ("1 Temmuz 2026")
  *  - ydo:oran|yil                     ilan edilmiş son yeniden değerleme oranı ve yılı (yeniden_degerleme_oranlari)
  *  - gv:en-dusuk|en-yuksek            ücret gelirleri tarifesinin en düşük / en yüksek dilim oranı
  *  - memur:aylik|taban|yan-odeme|baslangic   bugün yürürlükteki memur maaş katsayıları (memur_katsayi_tarihcesi)
@@ -37,23 +37,8 @@ final class CardValue
     public static function resolve(?string $tpl): ?array
     {
         $tpl = trim((string) $tpl);
-        if ($tpl === '' || preg_match('/\{\{\s*tablo:/', $tpl)) {
-            return null;
-        }
-        $ok = true;
-        $text = (string) preg_replace_callback('/\{\{\s*([a-z_]+):([a-z0-9_-]+)\s*\}\}/', static function ($m) use (&$ok): string {
-            try {
-                $v = RateWidgets::metin($m[1], $m[2]);
-            } catch (\Throwable) {
-                $v = null;
-            }
-            if ($v === null || $v === '') {
-                $ok = false;
-                return '';
-            }
-            return $v;
-        }, $tpl);
-        if (!$ok || str_contains($text, '{{')) {
+        $text = $tpl === '' ? null : self::fill($tpl);
+        if ($text === null) {
             return null;
         }
         $parts = array_map('trim', explode('|', $text));
@@ -77,6 +62,50 @@ final class CardValue
         return (string) preg_replace_callback('/^((?:19|20)\d{2})(?=\s)/u', static fn ($m): string => (int) $m[1] > $yil ? (string) $yil : $m[1], $title);
     }
 
+    /**
+     * Metindeki {{ad:anahtar}} yer tutucularını çözer (başlık ve açıklama gibi düz metinler için; kaçış yapılmaz).
+     * Biri bile çözülemezse ya da tablo yer tutucusu varsa null: çağıran varsayılan metne düşer, yarım ya da çiğ metin görünmez.
+     */
+    public static function fill(string $tpl): ?string
+    {
+        if (!str_contains($tpl, '{{')) {
+            return $tpl;
+        }
+        if (preg_match('/\{\{\s*tablo:/', $tpl)) {
+            return null;
+        }
+        $ok = true;
+        $text = (string) preg_replace_callback('/\{\{\s*([a-z_]+):([a-z0-9_-]+)\s*\}\}/', static function ($m) use (&$ok): string {
+            try {
+                $v = RateWidgets::metin($m[1], $m[2]);
+            } catch (\Throwable) {
+                $v = null;
+            }
+            if ($v === null || $v === '') {
+                $ok = false;
+                return '';
+            }
+            return $v;
+        }, $tpl);
+        return $ok && !str_contains($text, '{{') ? $text : null;
+    }
+
+    /** Bugün yürürlükteki kıdem tavanının başlangıç günü ("1 Temmuz 2026"); kayıtlı dönem yoksa (yalnız temel yıl değeri) null. */
+    private static function kidemBaslangic(\DateTimeImmutable $today): ?string
+    {
+        $bas = null;
+        foreach (Tax::severanceTable() as [$from]) {
+            if ($from !== '1900-01-01' && $from <= $today->format('Y-m-d')) {
+                $bas = $from;
+            }
+        }
+        if ($bas === null) {
+            return null;
+        }
+        $d = new \DateTimeImmutable($bas);
+        return $d->format('j') . ' ' . Takvim::AYLAR[(int) $d->format('n')] . ' ' . $d->format('Y');
+    }
+
     /** Tek bir ek ad alanı değeri; bilinmiyorsa null (RateWidgets::metin'in yedeği). */
     public static function metin(string $ns, string $key): ?string
     {
@@ -98,7 +127,11 @@ final class CardValue
                     default => null,
                 };
             case 'kidem':
-                return $key === 'tavan' ? Num::tl(Tax::severanceCeiling($today)) : null;
+                return match ($key) {
+                    'tavan' => Num::tl(Tax::severanceCeiling($today)),
+                    'baslangic' => self::kidemBaslangic($today),
+                    default => null,
+                };
             case 'ydo':
                 $o = array_filter(\App\Tools\Yenidendegerleme\Calculator::oranlar(Tax::get(\App\Tools\Yenidendegerleme\Calculator::KEY, '') ?: null),
                     static fn (array $r): bool => $r['yil'] !== null);

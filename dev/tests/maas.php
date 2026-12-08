@@ -46,7 +46,7 @@ $eq('maas taban altı matrah', Bordro::ay(20000, 1, 0, $bp)['sgkMatrah'], 20000.
 $eq('maas sıfır brüt', $err(fn () => Bordro::yil([0.0], $bp)), 'Brüt ücreti girin (0\'dan büyük olmalı).');
 $eq('maas 13 ay', $err(fn () => Bordro::yil(array_fill(0, 13, 1000.0), $bp)), '1 ile 12 ay arasında brüt ücret girilmelidir.');
 
-// --- Kip: maaş zammı karşılaştırması (App\Tools\Maas\Zam; docs/arastirma/yeni-araclar/kip-maas-zam.md §4, teşviksiz)
+// --- Kip: maaş zammı karşılaştırması (App\Tools\Maas\Zam, teşviksiz)
 $zp = ['sgkIsveren' => 21.75, 'issizlikIsveren' => 2.0] + $bp;
 $z = App\Tools\Maas\Zam::hesapla(50000, 1, 'oran', 10, 0, $zp);
 $eq('maas zam %10 Ocak', [$z['ozet']['yeniBrut'], $z['ozet']['eskiNet'], $z['ozet']['yeniNet'], $z['ozet']['netFark'], $z['ozet']['netZamOrani'], $z['ozet']['maliyetFark'],

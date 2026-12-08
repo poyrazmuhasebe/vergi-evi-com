@@ -11,7 +11,7 @@ return [
     'icon' => 'briefcase',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Başlangıç yatırımını, dönem nakit akışlarını ve iskonto oranını girin; net bugünkü değeri (NBD), iç verim oranını (İVO), geri ödeme sürelerini ve kârlılık endeksini dönem tablosuyla görün.',
+    'intro' => 'Bir yatırımın gelecekteki nakit akışları iskonto oranıyla bugüne indirilip başlangıç yatırımı düşülünce net bugünkü değer (NBD) çıkar; sonuç pozitifse yatırım beklenen getirinin üzerinde değer yaratır. İç verim oranı (İVO) ve geri ödeme süresi de aynı tabloda.',
     'content' => <<<'HTML'
 <h2>Net bugünkü değer ve iç verim oranı nedir?</h2>
 <p>Bir yatırımın getirisi, bugün harcanan paraya karşılık ileride elde edilecek nakit akışlarından oluşur. Bugünkü 1 TL ile beş yıl sonraki 1 TL aynı değerde değildir; aradaki fark, paranın başka bir yerde değerlendirilseydi kazanacağı getiridir. <strong>Net bugünkü değer (NBD)</strong>, gelecekteki nakit akışlarını bu getiri oranıyla (iskonto oranı) bugüne indirger ve başlangıç yatırımını düşer. Sonuç pozitifse yatırım, beklenen getirinin üzerinde değer yaratır.</p>

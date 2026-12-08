@@ -279,9 +279,11 @@ final class App
         // Hesap formları POST ile gönderilir (girdiler adres satırına ve erişim günlüğüne düşmesin). Yan etkisi yoktur, CSRF gerekmez.
         $r->post('/araclar/{slug}', [ToolController::class, 'showBySlug']);
         // Gömülebilir araç (iframe). POST hesap aynı gerekçeyle CSRF'siz: durumsuz, yan etkisiz, oturum açmaz (App\Core\Embed).
+        // Gömülebilir araçların dizinlenen tanıtım sayfası (liste, koşullar, kodlar); gömme sayfalarının kendisi noindex kalır.
+        $r->get('/gom', [ToolController::class, 'embedHub']);
         $r->get('/gom/{slug}', [ToolController::class, 'embed']);
         $r->post('/gom/{slug}', [ToolController::class, 'embed']);
-        // İçerik bölümleri (Faz 2.2–2.3): sayfalar yönetimden; oran tabloları {{tablo:...}} ile parametrelerden
+        // İçerik bölümleri: sayfalar yönetimden; oran tabloları {{tablo:...}} ile parametrelerden
         foreach (array_keys(PageController::SECTIONS) as $sec) {
             $r->get('/' . $sec, [PageController::class, 'hub']);
             $r->get('/' . $sec . '/{slug}', [PageController::class, 'inSection']);

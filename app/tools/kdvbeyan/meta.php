@@ -5,12 +5,12 @@ return [
     'slug' => 'kdv-beyannamesi-hesaplama',
     'name' => 'KDV Beyannamesi Hesaplama (Ödenecek ve Devreden KDV)',
     'menu_label' => 'KDV Beyannamesi',
-    'short_desc' => 'Satış matrahları, tevkifatlı satışlar ve indirilecek KDV ile 1 No.lu KDV beyannamesinde ödenecek ya da sonraki döneme devreden KDV tutarını hesaplayın.',
+    'short_desc' => 'Satış matrahları, tevkifatlı satışlar ve indirilecek KDV\'ye göre 1 No.lu KDV beyannamesinde ödenecek mi, devreden KDV mi çıkıyor?',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Dönemin KDV hariç satışlarını oran oran, varsa kısmi tevkifatlı satışları ve indirim tutarlarını girin; araç beyannamedeki sırayla hesaplanan KDV\'yi, indirimleri ve ödenecek ya da devreden KDV\'yi gösterir.',
+    'intro' => 'Ödenecek KDV, dönemin satışları üzerinden hesaplanan KDV\'den indirilecek KDV düşülerek bulunur; fark eksiye düşerse ödeme çıkmaz, tutar sonraki döneme devreder. Kısmi tevkifatlı satışlar da beyannamedeki sırayla hesaba katılır.',
     'content' => <<<'HTML'
 <h2>Ödenecek KDV nasıl hesaplanır?</h2>
 <p>1 No.lu KDV beyannamesinde önce dönemin satışları üzerinden hesaplanan KDV bulunur, ardından aynı dönemde indirilebilecek KDV toplamı düşülür (3065 sayılı KDV Kanunu md. 29). Fark pozitifse o ay ödenir; negatifse ödeme çıkmaz ve fark <strong>sonraki döneme devreden KDV</strong> olarak bir sonraki beyannameye taşınır.</p>

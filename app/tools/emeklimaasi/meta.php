@@ -5,7 +5,7 @@ return [
     'slug' => 'emekli-maasi-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Prim gününüz ve güncellenmiş ortalama kazancınıza göre 2008 sonrası formülle tahmini emekli aylığınızı hesaplayın.',
+    'intro' => '2008 sonrası hizmetlerde emekli aylığı, güncellenmiş ortalama aylık kazancın prim gününe bağlı aylık bağlama oranıyla çarpılmasıyla bulunur; sonuç bu formüle dayanan tahmini bir aylıktır.',
     'content' => <<<'HTML'
 <h2>Emekli maaşı nasıl hesaplanır?</h2>
 <p>Yaşlılık aylığı iki bileşenle hesaplanır: sigortalının çalışma hayatı boyunca elde ettiği kazançların ortalaması ve prim gün sayısına bağlı bir yüzde olan aylık bağlama oranı. 5510 sayılı Kanun'un 29. maddesine göre 2008 sonrası hizmetler için aylık, ortalama aylık kazancın aylık bağlama oranıyla çarpılmasıyla bulunur. Bu araç, yalnızca bu formülü uygular ve sonucu kanunla belirlenen en düşük emekli aylığıyla karşılaştırır.</p>
@@ -80,7 +80,7 @@ return [
 </ul>
 <p>Bireysel emeklilik sistemindeki devlet katkısı SGK aylığından ayrıdır; tutarı için <a href="/araclar/bes-devlet-katkisi-hesaplama">BES devlet katkısı hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu md. 3 (güncelleme katsayısı tanımları), md. 29 (yaşlılık aylığının hesaplanması, aylık bağlama oranı ve %90 sınırı) ve md. 55 (aylıkların artırılması). En düşük aylık tutarı 5510 ek md. 19 ile belirlenir; 7590 sayılı Kanunun 16. maddesiyle (Resmî Gazete 31.07.2026, sayı 33326) 20.000 TL'den 23.552 TL'ye çıkarılmış ve Temmuz 2026 ödeme döneminden itibaren uygulanmıştır. Geçici md. 2, 2008 öncesi sigortalılığı olanların aylığının dönemlere bölünerek hesaplanmasını düzenler. 4/b için gün şartı ve borçsuzluk şartı md. 28'dedir (kontrol tarihi 02.12.2026). Kaynak: mevzuat.gov.tr 5510 sayılı Kanun güncel metni (md. 29: her 360 gün için %2, en çok %90) ve 7590 sayılı Kanun; kaynak ve kontrol tarihi 22.11.2026. Kesin tutar için SGK'nın tahsis yazısı esas alınmalıdır.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a> md. 3 (güncelleme katsayısı tanımları), md. 29 (yaşlılık aylığının hesaplanması, aylık bağlama oranı ve %90 sınırı) ve md. 55 (aylıkların artırılması). En düşük aylık tutarı 5510 ek md. 19 ile belirlenir; 7590 sayılı Kanunun 16. maddesiyle (<a href="https://www.resmigazete.gov.tr/eskiler/2026/07/20260731.htm">Resmî Gazete 31.07.2026, sayı 33326</a>) 20.000 TL'den 23.552 TL'ye çıkarılmış ve Temmuz 2026 ödeme döneminden itibaren uygulanmıştır. Geçici md. 2, 2008 öncesi sigortalılığı olanların aylığının dönemlere bölünerek hesaplanmasını düzenler. 4/b için gün şartı ve borçsuzluk şartı md. 28'dedir (kontrol tarihi 02.12.2026). Kaynak: mevzuat.gov.tr 5510 sayılı Kanun güncel metni (md. 29: her 360 gün için %2, en çok %90) ve 7590 sayılı Kanun; kaynak ve kontrol tarihi 22.11.2026. Kesin tutar için SGK'nın tahsis yazısı esas alınmalıdır.</p>
 HTML,
     'faq' => [
         ['q' => '7200 günle emekli maaşı ne kadar olur?', 'a' => '7.200 gün için aylık bağlama oranı %40\'tır. Aylık, güncellenmiş ortalama kazancınızın %40\'ı kadardır; bu tutar en düşük aylığın altında kalırsa aradaki fark tamamlanır.'],

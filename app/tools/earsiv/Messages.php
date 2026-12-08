@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Tools\Earsiv;
 
 /**
- * GİB mesajlarının kullanıcıya anlaşılır karşılıkları (docs/E_ARSIV_ANALIZ.md §6).
+ * GİB mesajlarının kullanıcıya anlaşılır karşılıkları.
  * Yalnızca gerçekten gözlenmiş metinler çevrilir; eşleşmeyen metin olduğu gibi gösterilir.
  */
 final class Messages

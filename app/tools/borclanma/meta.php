@@ -5,7 +5,7 @@ return [
     'slug' => 'borclanma-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Doğum veya askerlik süresini borçlanmak için ödeyeceğiniz tutarı gün sayısı, seçtiğiniz günlük kazanç ve prim oranına göre hesaplayın.',
+    'intro' => 'Borçlanma, çalışılmayan doğum ya da askerlik süresinin primini sonradan ödeyip bu süreyi hizmete ekletmektir. Ödenecek tutar üç bilgiye dayanır: borçlanılan gün sayısı, seçtiğiniz günlük kazanç ve prim oranı.',
     'content' => <<<'HTML'
 <h2>Doğum ve askerlik borçlanması nasıl hesaplanır?</h2>
 <p>Borçlanma, çalışmadığınız bazı sürelerin primini sonradan ödeyerek bu süreleri hizmet sürenize ekletmenizi sağlar. 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu'nun 41. maddesi, doğum ve askerlik dahil borçlanılabilecek süreleri sayar. Ödenecek tutar üç bilgiye dayanır: borçlanılan gün sayısı, bu günler için sizin seçtiğiniz günlük kazanç ve kanundaki prim oranı.</p>

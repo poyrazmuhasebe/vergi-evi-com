@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Site araması — arayüz tarafı (Arama Arayüzü departmanı). Sıralama ve dizin App\Core\Search (çekirdek) işidir;
- * bu sınıf yalnız sözleşmedeki sonucu (docs/planlar/site-arama.md "Sözleşme") görünüme hazırlar:
+ * Site araması — arayüz tarafı. Sıralama ve dizin App\Core\Search (çekirdek) işidir;
+ * bu sınıf yalnız sözleşmedeki sonucu görünüme hazırlar:
  *  - sonuc(): Search::ara($q, $yuzey) varsa onu, yoksa (geçiş) Search::run() çıktısını sözleşme biçimine uyarlar; tipleri savunmacı süzer,
  *    en iyi eşleşmeyi gruplardan çıkarır (aynı adres iki kez görünmez).
  *  - kisisel(): TCKN/VKN/IBAN biçimli sorgu → aranmaz, ilgili doğrulama aracına yönlendirme (assets/js/search.js aynı kuralı uygular).

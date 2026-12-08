@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /*
- * Bölüm dizini varsayılanları (docs/planlar/hub-tasarimlari.md, Tasarım A): /oranlar kart değerleri (pages.card_value), öne çıkan
+ * Bölüm dizini varsayılanları (Tasarım A): /oranlar kart değerleri (pages.card_value), öne çıkan
  * sayfalar (pages.is_featured) ve /rehber konuları (page_categories, section = rehber).
  * İlk kurulum: dev/setup.php (seed); mevcut kurulum: migration 0071 (kart değeri yalnız boşsa; öne çıkan yalnız sütun yeni eklendiyse;
  * rehber konuları yalnız bölümde hiç kategori yoksa ve sayfa yalnız category_id'si boşsa).
@@ -33,11 +33,16 @@ return [
         'yasal-faiz-orani' => '%{{yasalfaiz:oran}} | yıllık kanuni faiz',
         'memur-ve-emekli-zam-oranlari' => '%{{zam:ssk-oran}} | SSK ve Bağ-Kur emekli zammı, {{zam:son-donem}}',
         'tcmb-doviz-kurlari' => 'Günlük gösterge kurlar | TCMB döviz ve efektif alış-satış',
+        // Yeni yıl sayfaları: açıklanan kalem sayısı yayındaki değerlerden sayılır
+        'zam-ve-oran-tablosu' => '2027 zam ve oran tablosu | {{yeniyil:aciklanan-2027}}/{{yeniyil:toplam-2027}} | kalem açıklandı',
+        'mtv-tutarlari' => 'Otomobil MTV tarifesi | 2027 tarifesi {{yeniyil:durum-mtv-2027}}',
+        'harc-tutarlari' => 'Pasaport, ehliyet, IMEI, dava harcı | 2027 tutarları {{yeniyil:durum-harc-2027}}',
     ],
     'one_cikan' => ['asgari-ucret', 'sgk-taban-tavan', 'kira-artis-orani', 'gecikme-zammi-ve-tecil-faizi-orani', 'yeniden-degerleme-orani', 'tufe-endeksi-tablosu'],
     // Biçim: [slug, ad, sıra, [sayfa slug'ları]]
     'rehber_konulari' => [
         ['e-fatura-e-arsiv', 'e-Fatura ve e-Arşiv', 10, ['kagit-fatura-kalkiyor-2027', 'e-fatura-e-arsiv-zorunlulugu', 'e-arsiv-portal-basvurusu']],
         ['sirket-kurulusu', 'Şirket kuruluşu', 20, ['sahis-sirketi-nasil-kurulur', 'limited-sirket-nasil-kurulur']],
+        ['takvim-ve-tatiller', 'Takvim ve tatiller', 30, ['resmi-tatiller-2027']],
     ],
 ];

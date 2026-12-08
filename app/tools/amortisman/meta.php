@@ -5,7 +5,7 @@ return [
     'slug' => 'amortisman-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Maliyet bedeli ve faydalı ömrü girin ya da süreyi bilmiyorsanız amortisman türünü VUK listesinden arayıp seçin; normal veya azalan bakiyeler yöntemiyle yıllık amortisman, birikmiş amortisman ve net değer tablosunu görün. Binek otomobiller için kıst amortisman seçeneği vardır.',
+    'intro' => 'Bir yıldan uzun kullanılan iktisadi kıymetin maliyeti tek seferde değil, amortismanla faydalı ömrü boyunca gidere dönüşür; süre VUK amortisman listesinden gelir, normal ya da azalan bakiyeler yöntemi seçilebilir. Binek otomobiller için kıst amortisman seçeneği vardır.',
     'content' => <<<'HTML'
 <h2>Amortisman nasıl hesaplanır?</h2>
 <p>Amortisman, işletmede bir yıldan fazla kullanılan ve yıpranmaya, aşınmaya ya da değer kaybına uğrayan iktisadi kıymetlerin maliyetinin, faydalı ömrü boyunca gidere dönüştürülmesidir. Vergi Usul Kanunu'na göre amortisman süresi kıymetin aktife girdiği yıldan başlar ve her yıl için ayrılacak tutar, Hazine ve Maliye Bakanlığınca ilan edilen amortisman listesindeki faydalı ömre göre belirlenir. Hesaplama için üç bilgi yeterlidir: <strong>maliyet bedeli</strong>, <strong>faydalı ömür</strong> ve <strong>yöntem</strong>.</p>

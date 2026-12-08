@@ -8,7 +8,7 @@ return [
     'icon' => 'invoice',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Satıcı ve alıcı bilgilerini, kalemleri, iskonto ve KDV oranlarını girin; ara toplamı, oran bazında KDV dökümünü, genel toplamı ve tutarın yazıyla karşılığını içeren proforma faturayı yazdırın ya da PDF olarak kaydedin. Firma ve kişi bilgileri sunucuya gönderilmez.',
+    'intro' => 'Satıştan önce alıcıya teklif olarak verilen proforma fatura malın cinsini, miktarını, fiyatını, iskontosunu ve vergisini gösterir. Belge yazdırılabilir ya da PDF olarak kaydedilebilir; firma ve kişi bilgileri sunucuya gönderilmez.',
     'content' => <<<'HTML'
 <h2>Proforma fatura nedir, ne işe yarar?</h2>
 <p>Proforma fatura, satış gerçekleşmeden önce alıcıya verilen ve malın veya hizmetin cinsini, miktarını, birim fiyatını, iskontosunu, vergisini ve teklifin geçerlilik süresini gösteren bir <strong>teklif belgesidir</strong>. Alıcı bu belgeyle bütçe onayı alır, ön ödeme ya da avans gönderir, ithalatta akreditif açtırır veya kredi başvurusuna ekler. Satıcı açısından ise fiyatın ve koşulların yazılı hâle gelmesini sağlar.</p>

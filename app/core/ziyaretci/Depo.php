@@ -7,7 +7,7 @@ use App\Core\Config;
 use App\Core\Database;
 
 /**
- * Ziyaretçi kayıtlarının veritabanı tarafı (migration 0074; ziyaretçi v2 / Z2 dalga 1: migration 0082):
+ * Ziyaretçi kayıtlarının veritabanı tarafı (migration 0074; migration 0082):
  *  - ziyaretci_kayitlari: istek ayrıntısı (IP, UA, yol, durum, cihaz, konum, kaynak alan adı, site içi önceki yol, dil, UA-ailesi,
  *    ziyaret kimliği, kanal, bot puanı/sınıfı, iç trafik bayrağı). Tam IP ve tam UA IP_TAM_GUN (7) gün sonra maskelenir (IPv4 son
  *    oktet 0, IPv6 /48; UA → UA-ailesi özeti; Depo::maskele, idempotent); satırlar SAKLAMA_GUN (30) gün sonra silinir.
@@ -28,9 +28,9 @@ use App\Core\Database;
  * Günlük üst sınır GUNLUK_TAVAN satırı aşan istekler ayrıntıya yazılmaz. Tek IP bu tavanı dolduramasın diye IP başına sınır da
  * vardır (IP_DAKIKA_SINIR / IP_GUNLUK_SINIR): aşan istekler yalnız ziyaretci_asim sayacında toplanır (tam IP 7 gün sonra maskelenir,
  * sayaç 30 gün sonra silinir; IP'siz gün toplamı ziyaretci_gunluk'ta boyut 'asim' olarak kalır).
- * Saklama sınırları ZAMANA göre hesaplanır (gün başına yuvarlanmaz; denetim M3.3/m11): saatlik bakımla tam IP en çok 7 gün + 1 saat,
+ * Saklama sınırları ZAMANA göre hesaplanır (gün başına yuvarlanmaz): saatlik bakımla tam IP en çok 7 gün + 1 saat,
  * ayrıntı en çok 30 gün + 1 saat tutulur. Aktarım idempotenttir: işlenen kuyruk dosyasının özeti satırlarla aynı işlemde
- * ziyaretci_aktarilan'a yazılır, yarıda kalan aktarım aynı dosyayı ikinci kez yazmaz (denetim m5).
+ * ziyaretci_aktarilan'a yazılır, yarıda kalan aktarım aynı dosyayı ikinci kez yazmaz.
  * Eşzamanlılık: aktarım, geçmişi yeniden hesaplama ve maskeleme aynı süreç kilidini (storage/ziyaretci/.aktarim.kilit) kullanır.
  */
 final class Depo
@@ -46,7 +46,7 @@ final class Depo
     public const SAATLIK = 'ziyaretci_saatlik';
     public const GUNLUK = 'ziyaretci_gunluk';
     public const SAKLAMA_GUN = 30;
-    /** Tam IP ve tam UA bu kadar gün tutulur, sonra maskelenir (kullanıcı kararı 2, 2026-12-05). */
+    /** Tam IP ve tam UA bu kadar gün tutulur, sonra maskelenir. */
     public const IP_TAM_GUN = 7;
     public const ZIYARET_SAKLAMA_GUN = 400;
     public const GUNLUK_TAVAN = 400000;
@@ -58,7 +58,7 @@ final class Depo
     public const YENIDEN_GUN = 30;
     /**
      * Yeniden hesaplama bu kadar saattir bekliyorsa (ayarın updated_at'i) maskeleme yine yapılır, günlüğe ve panele uyarı düşer
-     * (denetim M2: hesaplama hep başarısız olursa tam IP süresiz kalmasın).
+     * (hesaplama hep başarısız olursa tam IP süresiz kalmasın).
      */
     public const YENIDEN_EN_COK_SAAT = 48;
     /** Aktarılmış kuyruk dosyası özetleri (idempotent aktarım; migration 0087). */
@@ -205,7 +205,7 @@ final class Depo
         $dizin = Kayit::dizin();
         $toplam = 0;
         $gunler = [];
-        // Aynı aktarım koşusundaki dosyalar arasında paylaşılan sayaçlar (m4): gün satır sayısı ve gün × IP satır sayısı; kilit tutulduğu
+        // Aynı aktarım koşusundaki dosyalar arasında paylaşılan sayaçlar: gün satır sayısı ve gün × IP satır sayısı; kilit tutulduğu
         // için yalnız bu koşunun eklemeleriyle değişirler.
         $sayac = ['gun' => [], 'ip' => []];
         $dosyalar = array_merge(glob($dizin . '/kuyruk-*.jsonl') ?: [], glob($dizin . '/kuyruk-*.jsonl.isleniyor') ?: []);
@@ -240,7 +240,7 @@ final class Depo
             }
             try {
                 [$n, $dokunulan] = self::dosyaAktar($db, $is, $gunler, $sayac);
-                // Satırlar commit edildi: dosya HEMEN silinir, puanlama ondan sonra (m5). Süreç bu arada ölse de AKTARILAN kaydı
+                // Satırlar commit edildi: dosya HEMEN silinir, puanlama ondan sonra. Süreç bu arada ölse de AKTARILAN kaydı
                 // aynı içeriğin ikinci kez yazılmasını önler.
                 @unlink($is);
                 $toplam += $n;
@@ -280,7 +280,7 @@ final class Depo
     }
 
     /**
-     * Günlüğe yazılacak hata özeti: yalnız sınıf adı ve SQLSTATE/kod (m10). İstisna metni yazılmaz: MariaDB "Duplicate entry '…'" /
+     * Günlüğe yazılacak hata özeti: yalnız sınıf adı ve SQLSTATE/kod. İstisna metni yazılmaz: MariaDB "Duplicate entry '…'" /
      * "Incorrect string value" iletileri değerin kendisini (IP, UA) içerebilir; uygulama günlüğü 12 ay tutulur.
      */
     public static function hataOzeti(\Throwable $e): string
@@ -319,7 +319,7 @@ final class Depo
 
     /**
      * Bir kuyruk dosyasını tek işlemde aktarır. Dosyanın özeti (ad + içerik) aynı işlemde AKTARILAN'a yazılır; özet zaten varsa
-     * (önceki aktarım commit'ten sonra öldü) hiçbir satır yazılmaz (m5). Bot puanı burada YAPILMAZ: çağıran dosyayı sildikten sonra
+     * (önceki aktarım commit'ten sonra öldü) hiçbir satır yazılmaz. Bot puanı burada YAPILMAZ: çağıran dosyayı sildikten sonra
      * döndürülen kimlik-günlerle puanlaVeAyir çağırır.
      * @param array<string, bool> $gunler dokunulan günler (çıktı)
      * @param array{gun: array<string, int>, ip: array<string, array<string, int>>} $sayac koşu içi sayaçlar (girdi/çıktı)
@@ -446,7 +446,7 @@ final class Depo
 
     /**
      * Bot puanı (dokunulan kimlik-günler, o günün bütün satırlarıyla; geç gelen belirti geriye dönük sınıfı değiştirir) ve ardından
-     * kova ayrımı (M1): dokunulan kimliklerin ziyaretlerinde kovası ziyaretin sahibinden farklı olan satırlar ayrı ziyarete alınır.
+     * kova ayrımı: dokunulan kimliklerin ziyaretlerinde kovası ziyaretin sahibinden farklı olan satırlar ayrı ziyarete alınır.
      * Gün başına tek işlem (kimlik başına otomatik commit'li UPDATE yerine; m4).
      * @param array<string, array<string, bool>> $dokunulan gün => kimlik => true
      */
@@ -475,7 +475,7 @@ final class Depo
     }
 
     /**
-     * Kova ayrımı (denetim M1): bir ziyarette, sahibinin (ziyaretler.kimlik) kovasından farklı kovadaki başka kimliğin satırları
+     * Kova ayrımı: bir ziyarette, sahibinin (ziyaretler.kimlik) kovasından farklı kovadaki başka kimliğin satırları
      * (iç Referer bağlamasıyla gelmiş, sonradan şüpheli/bot/iç sınıflanmış) o kimliğe ait YENİ bir ziyarete taşınır. Böylece bir
      * ziyaretin bütün satırları aynı kovadadır ve ziyaret tablosundan gelen sayılar (görüntüleme, süre) ayrıntıdan gelenlerle tutar.
      * Ayrılan ziyaretin kanalı kendi ilk satırından hesaplanır. Çağıranın işlemi içinde çalışır. @param list<int> $ids
@@ -1055,7 +1055,7 @@ final class Depo
     }
 
     /**
-     * SAKLAMA_GUN'den eski ziyaret özetleri (Z5 riski 3, denetim m2; idempotent): kimlik özeti boşaltılır, başlangıç ve bitiş saate
+     * SAKLAMA_GUN'den eski ziyaret özetleri (idempotent): kimlik özeti boşaltılır, başlangıç ve bitiş saate
      * yuvarlanır (süre 'sure' sütununda kalır), görüntülemesi olmayan ziyaretler (yalnız 404/POST; giriş yolu ziyaretçinin yazdığı
      * rastgele yol olabilir, hiçbir raporda kullanılmaz) silinir. Ölçüt ziyaretin son isteği (son < sınır).
      * @return array{kimlik: int, yuvarlanan: int, silinen: int}
@@ -1075,13 +1075,13 @@ final class Depo
     }
 
     /**
-     * Tam IP ve tam UA IP_TAM_GUN × 24 saatten sonra maskelenir (kullanıcı kararı 2; sınır zamana göre, saatlik bakımla en çok 7 gün
+     * Tam IP ve tam UA IP_TAM_GUN × 24 saatten sonra maskelenir (sınır zamana göre, saatlik bakımla en çok 7 gün
      * + 1 saat): IP → Kimlik::maskeIp (IPv4 /24, IPv6 /48), UA → UA-ailesi özeti (ör. "Chrome 131|Windows|masaustu"); ülke/şehir, yol,
      * sınıf ve ziyaret bilgisi kalır. ziyaretci_asim sayacının IP'si de maskelenir (son isteği sınırdan eski gün sayaçları; aynı gün
      * aynı maskeye düşen sayaçlar birleşir). İdempotent (maskeli = 1 satırlara dokunulmaz).
      * Geçmiş yeniden hesaplama bekliyorsa (yenidenBekliyor) beklenir: sınıflama tam UA/IP ile bir kez yapılabilsin. AMA bekleme
      * YENIDEN_EN_COK_SAAT'i aştıysa (hesaplama hep başarısız: istisna, bellek, yetki…) maskeleme yine yapılır ve günlüğe hata yazılır
-     * (denetim M2); panel de yenidenGecikti ile uyarı gösterir.
+     * Panel de yenidenGecikti ile uyarı gösterir.
      * @return int maskelenen ayrıntı satırı
      */
     public static function maskele(Database $db, ?int $simdi = null): int
@@ -1144,7 +1144,7 @@ final class Depo
     }
 
     /**
-     * Panel uyarısı (gösterge paneli sağlık listesi ve ziyaretçi paneli başlığı; denetim M2): geçmiş yeniden hesaplama
+     * Panel uyarısı (gösterge paneli sağlık listesi ve ziyaretçi paneli başlığı): geçmiş yeniden hesaplama
      * YENIDEN_EN_COK_SAAT saati aştıysa metin, yoksa null. Veritabanı okunamazsa null (başka uyarılar bunu zaten söyler).
      */
     public static function uyari(?Database $db = null): ?string
@@ -1191,9 +1191,9 @@ final class Depo
     }
 
     /**
-     * Geçmişi yeni modelle yeniden hesaplar (kullanıcı kararı 4): son $gunSayisi günün (bugün dahil) her günü için ziyaretler yeniden
+     * Geçmişi yeni modelle yeniden hesaplar: son $gunSayisi günün (bugün dahil) her günü için ziyaretler yeniden
      * kurulur, kimlik-gün puanları yeniden hesaplanır ve tamamlanmış günlerin günlük/saatlik toplamları yeniden üretilir. İdempotent
-     * (aynı veriyle ikinci koşu aynı toplamları verir). Süreç kilidi GÜN BAŞINA alınır ve günler arasında bırakılır (m6): her gün
+     * (aynı veriyle ikinci koşu aynı toplamları verir). Süreç kilidi GÜN BAŞINA alınır ve günler arasında bırakılır: her gün
      * ayrı işlemdir; iki gün arasında AKTARIM_ARA saniyeden uzun süre geçtiyse bekleyen kuyruk aktarılır (panel bugünü dakikalarca
      * eski veriyle göstermesin; bugün en son yeniden kurulur). Yarıda kesilirse kalan günler eski hâliyle tutarlı kalır, yeniden
      * çalıştırmak güvenlidir. Bitince settings.ziyaretci_siniflama_surum = SINIFLAMA_SURUM yazılır (maskeleme bundan sonra başlar).

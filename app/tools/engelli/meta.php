@@ -5,13 +5,13 @@ return [
     'slug' => 'engellilik-indirimi-hesaplama',
     'name' => 'Engellilik İndirimi Hesaplama',
     'menu_label' => 'Engellilik İndirimi',
-    'short_desc' => 'Engellilik derecenize göre (1/2/3) GVK 31 indiriminin aylık ve yıllık gelir vergisi avantajını asgari ücret istisnası ve kümülatif dilimlerle birlikte hesaplayın.',
+    'short_desc' => 'Engellilik indiriminin (GVK 31) 1., 2. ya da 3. derecede maaşın gelir vergisini ayda ve yılda azalttığı tutar.',
     'keywords' => 'engelli indirimi, engellilik indirimi, özürlü indirimi, sakatlık indirimi, engelli maaş vergisi, engelli vergi indirimi, 1. derece, 2. derece, 3. derece, gvk 31',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Brüt ücretinizi ve engellilik derecenizi girin; GVK md. 31 engellilik indiriminin gelir vergisi matrahınızı ne kadar azalttığını, asgari ücret istisnası ve kümülatif vergi dilimleriyle birlikte ay ay ve yıllık olarak görün.',
+    'intro' => 'Engellilik indirimi vergiden değil matrahtan düşülür; bu yüzden sağladığı avantaj ücretin bulunduğu dilime göre değişir. GVK md. 31 indiriminin etkisi asgari ücret istisnası ve kümülatif dilimlerle birlikte ay ay izlenir.',
     'content' => <<<'HTML'
 <h2>Engellilik indirimi nedir?</h2>
 <p>Gelir Vergisi Kanunu'nun 31. maddesine göre çalışma gücünün en az %40'ını kaybetmiş ücretliler, engellilik derecelerine göre belirlenen aylık bir tutarı gelir vergisi matrahından indirir. İndirim vergiden değil <strong>matrahtan</strong> düşülür; bu yüzden sağladığı vergi avantajı, ücretin bulunduğu vergi dilimine göre değişir. Tutarlar her yıl yeniden değerleme oranında güncellenir; 2026 tutarları 332 Seri No.lu Gelir Vergisi Genel Tebliği ile ilan edilmiştir.</p>

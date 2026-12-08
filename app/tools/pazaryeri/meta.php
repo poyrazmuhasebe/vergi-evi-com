@@ -7,8 +7,8 @@ return [
     'is_active' => 1,
     'name' => 'Pazaryeri Komisyon ve E-ticaret Kâr Hesaplama',
     'category' => 'ticari-hesaplamalar',
-    'short_desc' => 'Pazaryeri satışında komisyon, kargo, KDV ve %1 e-ticaret stopajından sonra birim kârı ve hesaba geçen tutarı bulun; hedef kârdan satış fiyatını hesaplayın.',
-    'intro' => 'Satış fiyatı, alış maliyeti, komisyon oranı ve kargo bedelinden birim kârı, kâr marjını, ödenecek KDV payını ve e-ticaret stopajını görün ya da hedeflediğiniz kâra göre satış fiyatını bulun. Komisyon oranlarını platformun güncel tarifesinden kendiniz girersiniz.',
+    'short_desc' => 'Pazaryerinde satarken komisyon, kargo, KDV ve %1 e-ticaret stopajından sonra kalan birim kâr ve hesaba geçen tutar; hedef kârdan satış fiyatı.',
+    'intro' => 'Pazaryeri kârı KDV hariç tutarlarla hesaplanır: KDV işletmenin geliri değildir, satışta tahsil edilen KDV\'den alış, komisyon ve kargo KDV\'si indirilip kalanı ödenir. Komisyon oranlarını platformun güncel tarifesinden kendiniz girersiniz.',
     'content' => <<<'HTML'
 <h2>Pazaryeri kârı nasıl hesaplanır?</h2>
 <p>Pazaryerinde satılan bir ürünün kârı, KDV hariç satış tutarından alış maliyeti, komisyon, kargo, platform hizmet bedeli ve diğer giderler düşülerek bulunur. KDV işletmenin geliri değildir: satışta tahsil edilen KDV'den alış, komisyon ve kargo faturalarındaki KDV indirilir, kalan fark devlete ödenir. Bu yüzden kâr KDV hariç tutarlarla hesaplanır. Komisyon oranları platforma, kategoriye ve sözleşmeye göre değiştiği için araç bir oran önermez; oranı satıcı panelinizdeki tarifeden girersiniz.</p>
@@ -63,7 +63,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Gelir veya kurumlar vergisi, iade ve kampanya indirimleri hesaba katılmaz; platform adları yalnız arama terimi olarak geçer. Son kontrol: 01.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Fiyat, vergi ve maliyet tarafı</h2>
 <ul>
 <li><a href="/araclar/kar-marji-hesaplama">Kâr marjı hesaplama</a></li>
 <li><a href="/araclar/kdv-hesaplama">KDV hesaplama</a></li>

@@ -59,7 +59,7 @@ $fpPost = static function (string $html): array {
 };
 $fpFark = [];
 $fpSayi = 0;
-// Koddaki tüm formul.json'lar + dalga 3a dil örnekleri (plan adımı, işlevler, liste girdisi, doğrulamada "sonra")
+// Koddaki tüm formul.json'lar + dil örnekleri (plan adımı, işlevler, liste girdisi, doğrulamada "sonra")
 $fpTanimlar = [];
 foreach (glob(dirname(__DIR__, 2) . '/app/tools/*/formul.json') ?: [] as $fpDosya) {
     $fpTanimlar[basename(dirname($fpDosya))] = [basename(dirname($fpDosya)), Arac::kodTanimi(basename(dirname($fpDosya)))];
@@ -117,7 +117,7 @@ $fpDongu = $fpCoz->invoke(null, ['adim' => ['anahtar' => ['k1'], 'ad' => ['p'], 
 $eq('formül panel: eski biçim ve döngü koruması', [$fpEski['adimlar'][0]['plan']['satir'] ?? null, $fpEski['islevler'][0]['ad'] ?? null,
     array_column($fpDongu['adimlar'][0]['plan']['adimlar'] ?? [], 'ad')], ['3', 'f', ['a']]);
 
-// Bordro işlevi kopyaları (ortak tanım yok — docs/panel/formul-sistemi.md §5): dört araçta birebir aynı olmalı; panel diğerlerini uyarır
+// Bordro işlevi kopyaları (ortak tanım yok): dört araçta birebir aynı olmalı; panel diğerlerini uyarır
 $fpBordro = array_map(static function (string $m): ?string {
     foreach (Arac::kodTanimi($m)['islevler'] ?? [] as $f) {
         if (($f['ad'] ?? '') === 'bordro') {

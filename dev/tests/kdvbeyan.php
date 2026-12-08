@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * KDV Beyannamesi Hesaplama (app/tools/kdvbeyan). Çözülmüş örnekler: docs/arastirma/yeni-araclar/kdv-beyannamesi-hesaplama.md §4
+ * KDV Beyannamesi Hesaplama (app/tools/kdvbeyan).
  * (KDVK md. 29 ve beyanname yapısı; kendi hesap).
  */
 

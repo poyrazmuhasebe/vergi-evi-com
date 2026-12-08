@@ -10,7 +10,7 @@ return [
     'icon' => 'scale',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Karar tarihini, mahkemeyi ve kabul ya da reddedilen tutarı girin; Avukatlık Asgari Ücret Tarifesi\'ne göre nispi ücret, mahkemenin maktu ücreti ve uygulanan sınırlar adım adım gösterilir. 03.11.2026\'da yürürlüğe giren yeni tarife ile önceki tarife karar tarihine göre seçilir.',
+    'intro' => 'Karşı tarafa yükletilecek vekalet ücreti, hükmün verildiği tarihte yürürlükte olan Avukatlık Asgari Ücret Tarifesi\'ne göre belirlenir; 03.11.2026\'da yürürlüğe giren yeni tarife ile önceki tarife bu tarihe göre seçilir.',
     'content' => <<<'HTML'
 <h2>Vekalet ücreti nasıl hesaplanır?</h2>
 <p>Avukatlık Asgari Ücret Tarifesi (AAÜT), Türkiye Barolar Birliği tarafından her yıl hazırlanır ve Resmî Gazete'de yayımlandığı gün yürürlüğe girer. Tarife iki tür ücret içerir: konusu para olan işlerde <strong>nispi ücret</strong> (Üçüncü Kısım), konusu para olmayan işlerde ve mahkemelere göre <strong>maktu ücret</strong> (İkinci Kısım). Karşı tarafa yükletilecek vekalet ücreti, hükmün verildiği tarihte yürürlükte olan tarifeye göre belirlenir (md. 21/1); davanın açıldığı tarih esas alınmaz.</p>

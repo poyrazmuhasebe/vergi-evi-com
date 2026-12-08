@@ -33,8 +33,8 @@ final class Backup
 
     /**
      * Verisi yedeğe GİRMEYEN tablolar (yalnız şeması alınır): ziyaretçi ayrıntısı ve sınır aşımı sayacı tam IP/UA içerir; KVKK metnindeki
-     * saklama süresi (tam IP 7 gün, ayrıntı 30 gün) yedekler yüzünden aşılmasın (ziyaretçi v2, kullanıcı kararı 3). Ziyaret özetleri
-     * (ziyaretler: 30 gün günlük kimlik özeti, saniyelik zaman; 400 gün) da girmez (denetim M3.3; sunucu yedeği yedek-al.sh de
+     * saklama süresi (tam IP 7 gün, ayrıntı 30 gün) yedekler yüzünden aşılmasın. Ziyaret özetleri
+     * (ziyaretler: 30 gün günlük kimlik özeti, saniyelik zaman; 400 gün) da girmez (sunucu yedeği yedek-al.sh de
      * --ignore-table-data ile aynı üç tabloyu dışarıda bırakır). Kimliği doğrudan belirlemeyen toplamlar (ziyaretci_gunluk/saatlik) yedeğe
      * girer. Kuyruk ve günlük tuz dosyaları (storage/ziyaretci) dosya yedeğine girmez (tuz "gün bitince imha" edilir).
      */

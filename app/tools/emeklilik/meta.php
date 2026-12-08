@@ -6,7 +6,7 @@ return [
     'name' => 'Emeklilik Hesaplama: Ne Zaman Emekli Olurum?',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'İlk sigortalılık tarihiniz, doğum tarihiniz ve prim gününüze göre hangi şartlarla ve hangi tarihte emekli olabileceğinizi tahmin edin.',
+    'intro' => 'Emeklilik için yaş, sigortalılık süresi ve prim günü birlikte aranır; hangisinin ne kadar olduğunu ilk sigortalılık tarihi belirler. Sonuç bir tahmindir.',
     'content' => <<<'HTML'
 <h2>Emeklilik tarihi nasıl hesaplanır?</h2>
 <p>Yaşlılık aylığı için üç şart birlikte aranır: yaş, sigortalılık süresi ve prim ödeme gün sayısı. Hangi şartın ne kadar olduğunu belirleyen bilgi, ilk kez sigortalı olduğunuz tarihtir. Türkiye'de bu tarih üç döneme ayrılır: 08.09.1999 ve öncesi, 09.09.1999 ile 30.04.2008 arası ve 01.05.2008 sonrası. Sınırlar 5510 sayılı Kanun geçici md. 9'da 4/a (SSK), 4/b (Bağ-Kur) ve 4/c (Emekli Sandığı) için aynı tarihlerle yazılıdır. Araç, girdiğiniz başlangıç tarihine göre dönemi bulur, her emeklilik seçeneği için şartların hangi tarihte tamamlanacağını hesaplar ve en erken tarihi gösterir.</p>
@@ -68,7 +68,7 @@ return [
 </ul>
 <p>Sigorta başlangıcından bugüne geçen takvim süresini gün olarak görmek için <a href="/araclar/gun-hesaplama">gün hesaplama</a> aracından yararlanabilirsiniz. 4/c kapsamındaki memurların emeklilikte alacağı ikramiye için <a href="/araclar/emekli-ikramiyesi-hesaplama">memur emekli ikramiyesi hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>506 sayılı Kanun geçici md. 81/B ve 81/C (4759 sayılı Kanunla 23.05.2002'de yeniden düzenlenmiş hâli), 5510 sayılı Kanun md. 28, geçici md. 6 ve geçici md. 9, 1479 sayılı Kanun geçici md. 10, 5434 sayılı Kanun geçici md. 205, 7438 sayılı Kanun (RG 03.03.2023/32121, yaşa takılanlar düzenlemesi), Kamu Görevlilerinin Tahsis Yardımlarına İlişkin Tebliğ (RG 09.10.2008/27019) md. 8. Kaynak: mevzuat.gov.tr'deki 506, 1479, 5434 ve 5510 sayılı Kanun metinleri ile SGK 4/a, 4/b ve 4/c bilgi sayfaları; son kontrol tarihi 22.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=506&amp;MevzuatTur=1&amp;MevzuatTertip=5">506 sayılı Kanun</a> geçici md. 81/B ve 81/C (4759 sayılı Kanunla 23.05.2002'de yeniden düzenlenmiş hâli), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 28, geçici md. 6 ve geçici md. 9, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1479&amp;MevzuatTur=1&amp;MevzuatTertip=5">1479 sayılı Kanun</a> geçici md. 10, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&amp;MevzuatTur=1&amp;MevzuatTertip=3">5434 sayılı Kanun</a> geçici md. 205, 7438 sayılı Kanun (<a href="https://www.resmigazete.gov.tr/eskiler/2023/03/20230303.htm">RG 03.03.2023/32121</a>, yaşa takılanlar düzenlemesi), Kamu Görevlilerinin Tahsis Yardımlarına İlişkin Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2008/10/20081009.htm">RG 09.10.2008/27019</a>) md. 8. Kaynak: mevzuat.gov.tr'deki 506, 1479, 5434 ve 5510 sayılı Kanun metinleri ile SGK 4/a, 4/b ve 4/c bilgi sayfaları; son kontrol tarihi 22.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'EYT kapsamında yaş şartı tamamen kalktı mı?', 'a' => '08.09.1999 ve öncesinde ilk kez sigortalı olanlar için tam emeklilikte yaş şartı 7438 sayılı Kanunla kaldırıldı. Sigortalılık süresi (kadın 20, erkek 25 yıl) ve 23.05.2002\'deki sigortalılık sürenize göre 5000–5975 gün prim şartı devam eder. Yaştan (kısmi) emeklilikte yaş şartı sürer.'],

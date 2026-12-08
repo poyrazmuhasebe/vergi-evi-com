@@ -4,7 +4,7 @@ declare(strict_types=1);
 use App\Core\Database;
 
 /*
- * Arama denetimi (docs/denetim/site-arama-denetimi.md, bağımsız ıska): "maaşımdan ne kadar vergi kesilir" maaş aracını bulsun.
+ * Arama denetimi (bağımsız ıska): "maaşımdan ne kadar vergi kesilir" maaş aracını bulsun.
  * maas-hesaplama anahtar kelimelerine vergi kesintisi ifadeleri EKLENİR (mevcut, panelden düzenlenmiş kelimeler korunur). İdempotent.
  */
 return [

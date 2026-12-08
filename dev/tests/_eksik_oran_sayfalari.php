@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Eksik oran sayfaları (dalga AA eleştiri 3; migration 0070): yasal faiz, reeskont/avans, kredi kartı azami faiz, TCMB döviz kurları,
+ * Eksik oran sayfaları (migration 0070): yasal faiz, reeskont/avans, kredi kartı azami faiz, TCMB döviz kurları,
  * memur ve emekli zam oranları.
  *  - beş sayfa render olur, kategorisi doğru, çiğ yer tutucu kalmaz, güncel değerler parametreyle aynı, SSS 3–5 soru, "Son güncelleme"
  *  - sahte OG güncellemesi (TcmbReeskont, ağ yok) reeskont ve yasal faiz sayfalarının metnini değiştirir; geri alınınca eski hâline döner
@@ -86,7 +86,7 @@ foreach ($eoSlug as $s => $k) {
     $eoKat[$s] = (string) $eoDb->value('SELECT c.slug FROM pages p JOIN page_categories c ON c.id = p.category_id WHERE p.slug = ? AND p.section = ?', [$s, 'oranlar']);
 }
 $eq('eksik oranlar: beş sayfa aktif ve doğru kategoride', $eoKat, $eoSlug);
-$eq('eksik oranlar: oranlar bölümünde 22 aktif sayfa (17 + 5)', (int) $eoDb->value("SELECT COUNT(*) FROM pages WHERE section = 'oranlar' AND is_active = 1"), 22);
+$eq('eksik oranlar: oranlar bölümünde 25 aktif sayfa (17 + 5 + zam tablosu, MTV ve harç)', (int) $eoDb->value("SELECT COUNT(*) FROM pages WHERE section = 'oranlar' AND is_active = 1"), 25);
 
 // ---------------------------------------------------------------- 2) Render: hata yok, çiğ yer tutucu yok, SSS, kaynak, güncelleme tarihi
 $eoSayfa = [];
@@ -234,7 +234,7 @@ $eq('eksik oranlar döviz: bugünkü tablo (fikstür 02.12.2026), normal önbell
     str_contains($eoDv, 'ulaşılamadı'), RateWidgets::$onbellekSiniri,
 ], [true, true, true, true, false, null]);
 
-// Dış denetim F1: ilk çizim kalıcı yedeği (son kontrol anıyla) yazdı; sonraki çizimler TCMB'ye ÇIKMAZ, yalnız yedekten okur
+// İlk çizim kalıcı yedeği (son kontrol anıyla) yazdı; sonraki çizimler TCMB'ye ÇIKMAZ, yalnız yedekten okur
 $eoYedek = TcmbKur::yedek();
 $eq('eksik oranlar döviz F1: ilk başarılı çizim kalıcı yedeği önbellek klasörü dışında yazar (tarih, son kontrol)', [
     is_array($eoYedek), $eoYedek['tablo']['tarih'] ?? null, ($eoYedek['kontrol'] ?? 0) === TcmbKur::simdi(), str_contains(TcmbKur::yedekDosyasi(), '/kur/tcmb-son.json'),

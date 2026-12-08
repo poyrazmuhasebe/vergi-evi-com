@@ -24,23 +24,24 @@ return [
         '{yil} Beyanname ve Ödeme Takvimi: KDV, Muhtasar, SGK', // {yil}: gösterilen yıllar (TakvimController), ör. "2026–2027"
         '{yil} vergi beyanname ve ödeme son günleri: KDV, muhtasar ve prim hizmet, damga, geçici vergi, gelir ve kurumlar vergisi, SGK ve e-Defter; takvime ekleyin.',
     ],
-    // Kapsam (dış denetim C4; mevcut kurulumlara migration 0092): kurumların ~%94'ü ve numaraların %99'u İstanbul; Ankara'da yalnız
+    // Kapsam (mevcut kurulumlara migration 0092): kurumların ~%94'ü ve numaraların %99'u İstanbul; Ankara'da yalnız
     // bakanlık/başkanlık santralleri, ülke geneli iki hat. Başlık arama niyetini (vergi dairesi / SGK telefonu) ve kapsamı birlikte
     // söyler; H1 ("Resmî Kurum Numaraları") ve sayfa alt başlığı (kurumlar.php, veriden) ayrı. Başka il eklenirse bu ikisi güncellenmeli.
     'page:kurum-numaralari' => [
         'İstanbul Vergi Dairesi ve SGK Telefon Numaraları',
         "İstanbul vergi daireleri ve SGK merkezleri ile Ankara'daki bakanlık ve başkanlık santrallerinin numaraları; VİMER 189 ve ALO 170 dahil, ilçeye göre arama.",
     ],
-    // Oran sayfası açıklaması (dış denetim S3; migration 0091): ilk paragraftan otomatik açıklama (PageController::describe) bu sayfada
+    // Oran sayfası açıklaması (migration 0091): ilk paragraftan otomatik açıklama (PageController::describe) bu sayfada
     // tam cümleye sığmıyor. Oran/tutar İÇERMEZ (kurlar her gün değişir; sabit sayı bayatlar). Başlık boş: sayfa başlığı kullanılır.
     // Oran içeren diğer 0070 sayfalarına (yasal faiz, reeskont, kredi kartı, memur/emekli zammı) açıklama yazılmaz: describe() güncel metinden üretir.
     'page:tcmb-doviz-kurlari' => ['', "TCMB'nin her iş günü ilan ettiği gösterge döviz kurları: ABD doları, euro, sterlin ve diğer para birimlerinde döviz alış-satış ve efektif alış-satış kurları."],
-    // Kurum sayfaları (kurum:<slug>): resmî ad + " Telefon Numaraları" 60 karakteri aşan kurumlara kısa başlık (dış denetim S4;
-    // mevcut kurulumlara migration 0091). Açıklama BOŞ: KurumController'ın kurumdan ürettiği açıklama kullanılır (Seo::for boşu
-    // varsayılana bırakır). H1, açıklama ve içerikte resmî tam ad kalır.
+    // Kurum sayfaları (kurum:<slug>): resmî ad + " Telefon Numaraları" 60 karakteri aşan kurumlara kısa başlık; SGK ve e-Belge
+    // sayfalarında aranan biçim ("SGK", "e-Fatura destek hattı") başa alınır. Açıklama BOŞ: KurumController'ın kurumdan ürettiği
+    // açıklama kullanılır (Seo::for boşu varsayılana bırakır). H1, açıklama ve içerikte resmî tam ad kalır.
     'kurum:istanbul-i-no-lu-mali-hizmetler-sosyal-guvenlik-merkezi-anadolu-yakasi' => ["İstanbul I No'lu Mali Hizmetler SGM Telefonları (Anadolu)", ''],
     'kurum:istanbul-ii-no-lu-mali-hizmetler-sosyal-guvenlik-merkezi-avrupa-yakasi' => ["İstanbul II No'lu Mali Hizmetler SGM Telefonları (Avrupa)", ''],
-    'kurum:gelir-idaresi-baskanligi-e-belge-uygulamalari' => ['Gelir İdaresi e-Belge Uygulamaları Telefon Numaraları', ''],
+    'kurum:gelir-idaresi-baskanligi-e-belge-uygulamalari' => ['e-Fatura ve e-Arşiv Destek Hattı: GİB e-Belge Telefonları', ''],
+    'kurum:sosyal-guvenlik-kurumu-baskanligi' => ['SGK Başkanlığı (Sosyal Güvenlik Kurumu) Telefon Numaraları', ''],
     'kurum:sureyyapasa-saglik-sosyal-guvenlik-merkezi' => ['Süreyyapaşa Sağlık Sosyal Güvenlik Merkezi Telefonları', ''],
 
     // Kategoriler
@@ -49,7 +50,7 @@ return [
         'KDV ve tevkifat, gelir ve kurumlar vergisi, stopaj, damga, MTV, emlak vergisi, tapu harcı ve değer artış kazancı hesapları; {Yıl} oran ve tarifeleriyle.',
     ],
     'category:bordro-sgk-tazminat' => [
-        'Maaş, SGK ve Tazminat Hesaplama Araçları {Yıl}',
+        'Maaş, SGK ve Tazminat Araçları {Yıl}: Bordro Hesapları',
         'Brütten nete maaş, asgari ücret, kıdem ve ihbar tazminatı, işsizlik maaşı, SGK ve Bağ-Kur primi, emeklilik ve emekli maaşı hesapları bir arada.',
     ],
     'category:faiz-ve-gecikme' => [
@@ -129,7 +130,7 @@ return [
 
     // Bordro, SGK ve tazminat
     'tool:maas-hesaplama' => [
-        'Brütten Nete Maaş ve Maaş Zammı Hesaplama {Yıl}',
+        'Brütten Nete Maaş Hesaplama {Yıl}: Net Maaş ve Kesintiler',
         'Brüt maaştan SGK, işsizlik, gelir ve damga vergisini düşerek 12 ay net maaşı ve brüt zammın nete yansımasını hesaplayın; asgari ücret istisnası dahil.',
     ],
     'tool:netten-brute-maas-hesaplama' => [
@@ -149,7 +150,7 @@ return [
         'Hizmet sürenize göre ihbar süresini (2–8 hafta) bulun, giydirilmiş brüt ücretle ihbar tazminatını ve gelir ile damga vergisi sonrası neti hesaplayın.',
     ],
     'tool:fazla-mesai-hesaplama' => [
-        'Fazla Mesai Hesaplama {Yıl}: Saatlik Ücret',
+        'Fazla Mesai Ücreti Hesaplama {Yıl}: %50 Zamlı Saat',
         'Brüt maaşınızdan saatlik ücreti bulun; %50 zamlı fazla mesai ve %25 zamlı fazla sürelerle çalışma ücretini brüt ve net olarak örnekle hesaplayın.',
     ],
     'tool:borclanma-hesaplama' => [
@@ -300,9 +301,11 @@ return [
         '2027 SGK Taban ve Tavan: Prime Esas Kazanç Sınırları',
         '2027 SGK prime esas kazanç tabanı ve tavanı, işçi ve işveren prim oranları; 2026 değerleri, asgari ücrete bağlı hesaplama yöntemi ve Bağ-Kur sınırlarına etkisi.',
     ],
+    // Oran sayfalarında başlık ve açıklama {{ad:anahtar}} yer tutucusu taşıyabilir (PageController::show çözer; içerikteki
+    // RateWidgets/CardValue metinleriyle aynı): tutar ve ay parametreden gelir, elle güncellenmez. Çözülemezse varsayılana düşer.
     'page:kidem-tazminati-tavani' => [
         '2027 Kıdem Tazminatı Tavanı: Ocak ve Temmuz Tutarı',
-        '2027 kıdem tazminatı tavanı, memur katsayısına bağlı hesaplanışı ve dönemleri; 2026 Ocak ve Temmuz tavanları, geçmiş yıllar tablosu ve çıkış tarihi kuralı.',
+        '{{kidem:baslangic}} itibarıyla kıdem tazminatı tavanı {{kidem:tavan}} TL. Ocak ve Temmuz tutarları, geçmiş yıllar, yeni tavanın belirlenişi ve çıkış tarihi kuralı.',
     ],
     'page:yeniden-degerleme-orani' => [
         'Yeniden Değerleme Oranı 2026: 2027 Harç ve Ceza Tutarları',
@@ -317,7 +320,7 @@ return [
         'Yİ-ÜFE (2003=100) aylık endeks tablosu, 2006\'dan bugüne yıl ve ay bazında; değer artış kazancı endekslemesi, yeniden değerleme oranı ve son veri ayı.',
     ],
     'page:kira-artis-orani' => [
-        'TÜFE 12 Aylık Ortalama {Yıl}: Kira Artış Oranı Tablosu',
+        'Kira Artış Oranı {{kira:uygulama-ay}}: %{{kira:oran}} (TÜFE Ortalaması)',
         'Ay ay TÜFE 12 aylık ortalama değişimi tablosu: her kira ayında uygulanabilecek yasal artış sınırı, TÜİK bülten tarihi, örnek hesap ve beş yıl kuralı.',
     ],
 
@@ -359,6 +362,19 @@ return [
         'Memur aylık, taban aylık ve yan ödeme katsayıları: Temmuz 2026 aylık katsayı 1,575512. 2024’ten bu yana tüm dönemler, genelge künyeleri ve hesap örnekleri.',
     ],
 
+    'page:zam-ve-oran-tablosu' => [
+        '2027 Zam ve Oran Tablosu: Açıklananlar ve Bekleyenler',
+        'Asgari ücret, emekli ve memur zammı, SGK tavanı, gelir vergisi dilimleri, MTV ve harçlarda 2027 değerleri: açıklananlar, bekleyenler, kaynak ve tarih.',
+    ],
+    'page:mtv-tutarlari' => [
+        'MTV Tarifesi 2027: Motor Hacmine Göre Tutar Tablosu',
+        '2026 ve 2027 otomobil MTV tarifesi yan yana: motor hacmine göre tutar tablosu, yaş ve değer dilimi kuralları, elektrikli araç oranı ve taksit son günleri.',
+    ],
+    'page:harc-tutarlari' => [
+        'Harç Tutarları Tablosu 2027: 2026 ile Karşılaştırma',
+        'Pasaport, sürücü belgesi, IMEI kayıt ve yargı harçlarının 2026 tutarları ile 2027 tutarları yan yana; artışın dayanağı ve harç sayılmayan bedeller.',
+    ],
+
     // Rehber bölümü
     'page:kagit-fatura-kalkiyor-2027' => [
         'Kâğıt Fatura Kalkıyor mu? 2027 e-Arşiv Zorunluluğu',
@@ -372,6 +388,10 @@ return [
         'e-Arşiv Portal Başvurusu ve İlk Faturanın Kesilmesi',
         'GİB e-Belge Portalı başvurusunu kimlerin hangi bilgilerle yapabileceği, kullanıcı kodu ve şifrenin alınması ve ilk e-Arşiv faturanın onaylanması adım adım.',
     ],
+    'page:resmi-tatiller-2027' => [
+        '2027 Resmî Tatiller: Bayramlar, Arife ve Hafta Sonları',
+        '2027 resmî tatil günleri: Ramazan Bayramı 9–11 Mart, Kurban Bayramı 16–19 Mayıs, arife yarım günleri, hafta sonuna denk gelenler ve tatil mesaisi ücreti.',
+    ],
     // Şirket kuruluşu rehberleri (2026-12; mevcut kurulumlara migration 0046)
     'page:sahis-sirketi-nasil-kurulur' => [
         'Şahıs Şirketi Nasıl Kurulur? Adımlar, Belgeler ve Bağ-Kur',
@@ -381,7 +401,6 @@ return [
         'Limited Şirket Nasıl Kurulur? Sermaye, Masraf ve Vergiler',
         'Limited şirket kuruluşu: 50.000 TL sermaye ve 24 ay ödeme süresi, MERSİS ve sicil adımları, harç istisnası, ortakların Bağ-Kur\'u ve kurumlar vergisi.',
     ],
-    // Faz 5
     'tool:yillik-izin-hesaplama' => [
         'Yıllık İzin Hesaplama {Yıl}: Gün ve İzin Ücreti',
         'Kıdeminize ve yaşınıza göre yıllık ücretli izin gününüzü, iş günü sayımını ve işten ayrılışta kullanılmayan izin ücretini örnekle hesaplayın.',
@@ -414,7 +433,7 @@ return [
         'Yasal Faiz Hesaplama {Yıl}: Ticari ve Temerrüt',
         'Alacağınıza dönemsel oranlarla yasal faiz ve ticari temerrüt (avans) faizini gün gün hesaplayın; oran değiştikçe dönemler ayrı satırda gösterilir.',
     ],
-    // İçerik SEO 2026-12 (docs/seo/oneriler.json; mevcut kurulumlara migration 0036): önceden kaydı olmayan araçlar
+    // İçerik SEO 2026-12 (mevcut kurulumlara migration 0036): önceden kaydı olmayan araçlar
     // Vergi Hesaplamaları
     'tool:toplu-kdv-hesaplama' => [
         'Toplu KDV Hesaplama: Fiyat Listesi KDV',
@@ -560,7 +579,7 @@ return [
         'Dövizli faturada tahsilat ya da ödeme tarihindeki kur farkını, kur farkı faturasının KDV\'sini ve toplamını hesaplayın; lehte ve aleyhte fark ayrımıyla.',
     ],
     'tool:pesin-gider-dagitimi-hesaplama' => [
-        'Peşin Gider Dağıtımı: 180 ve 280 Hesap',
+        'Gelecek Aylara Ait Giderler (180/280): Peşin Gider Dağıtımı',
         'Peşin ödenen sigorta, kira ve benzeri giderleri aylara dağıtın; 180-280 (gelirde 380-480) ayrımı, ay ay gider tablosu ve yevmiye kayıt önerisiyle birlikte.',
     ],
     'tool:reeskont-hesaplama' => [
@@ -593,7 +612,7 @@ return [
         'Bir sayının yüzdesini, bir sayının diğerinin yüzde kaçı olduğunu ve iki değer arasındaki yüzde artış ya da azalışı formülleriyle hesaplayın.',
     ],
     'tool:net-bugunku-deger-hesaplama' => [
-        'NBD ve İç Verim Oranı Hesaplama (NPV, IRR)',
+        'Net Bugünkü Değer (NPV) ve İç Verim Oranı (IRR) Hesaplama',
         'Nakit akışları ve iskonto oranıyla net bugünkü değeri, iç verim oranını ve geri ödeme süresini dönem tablosuyla hesaplayın; yatırım kararları için.',
     ],
     'tool:vade-farki-hesaplama' => [
@@ -656,7 +675,7 @@ return [
         'İthalatta CIF kıymet, gümrük vergisi, İGV, KKDF, ÖTV ve KDV matrahını kalem kalem hesaplayın; posta, hızlı kargo ve reçeteli ilaç gönderileri dahil.',
     ],
     'tool:isten-cikis-hesaplama' => [
-        'İşten Çıkış Hesaplama {Yıl}: Kıdem, İhbar, İzin ve Maaş',
+        'Tazminat Hesaplama {Yıl}: Kıdem, İhbar, İzin ve Son Maaş',
         'İşten çıkışta kıdem ve ihbar tazminatı, kullanılmamış izin ücreti ve son ay maaşını tek hesapta brüt ve net bulun; SGK, gelir ve damga vergisi kesintisi.',
     ],
     'tool:dogum-izni-hesaplama' => [
@@ -676,14 +695,14 @@ return [
         'Dava değerinden başvurma ve peşin harcı, gider avansını, ıslah harcını, karar sonrası bakiye harcı ve istinaf, temyiz harçlarını {Yıl} tarifesiyle bulun.',
     ],
     'tool:vekalet-ucreti-hesaplama' => [
-        'Vekalet Ücreti Hesaplama: AAÜT Avukatlık Ücreti {Yıl}',
+        'Vekalet Ücreti Hesaplama: AAÜT 2027 Avukatlık Ücreti',
         'Avukatlık Asgari Ücret Tarifesiyle dava, kira, tahliye ve icra takibinde nispi ve maktu vekalet ücretini karar tarihindeki tarifeye göre hesaplayın.',
     ],
     'tool:icra-masrafi-hesaplama' => [
         'İcra Masrafı Hesaplama {Yıl}: Takip Harcı ve Tahsil Harcı',
         'İcra takibinde başvurma ve peşin harç, vekalet suret harcı, tebligat gideri, tahsil ve cezaevi harcı ile icra vekalet ücretini {Yıl} tarifesiyle bulun.',
     ],
-    // Yeni araçlar Y2 (2026-12-02)
+    // Yeni araçlar Y2
     'tool:emlakci-komisyonu-hesaplama' => [
         'Emlakçı Komisyonu Hesaplama {Yıl}: Satış ve Kira',
         'Satışta bedelin %4\'ü, kirada bir aylık kira sınırıyla emlakçı hizmet bedelini, KDV\'sini ve alıcı ile satıcı payını yönetmeliğe göre hesaplayın.',
@@ -744,7 +763,7 @@ return [
         'YMM Tasdik Ücreti Hesaplama {Yıl}: Tam Tasdik ve KDV İadesi',
         'YMM asgari ücret tarifesiyle tam tasdik ve KDV iade tasdik ücretini dilim dilim hesaplayın; asgari tutar, il grubu indirimi, KDV ve stopaj dahil.',
     ],
-    // P2: şirket kuruluş masrafı (2026-12-02; kaynak docs/arastirma/yeni-araclar/p2-ito-harc.md §F)
+    // P2: şirket kuruluş masrafı
     'tool:sirket-kurulus-masrafi-hesaplama' => [
         'Şirket Kuruluş Masrafı Hesaplama {Yıl}: Harç ve TTSG İlanı',
         'Limited, anonim ve şahıs şirketi kuruluşunda, adres değişikliği, şube ve kapanışta ticaret sicili harcını, TTSG ilanını ve İTO oda ücretlerini hesaplayın.',

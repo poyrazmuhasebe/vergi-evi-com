@@ -1,7 +1,7 @@
 <?php
 /**
  * Otomatik güncelleme: geçmiş tablosu (index ve gecmis görünümleri ortak). Değişkenler: $rows (Geçmiş satırı listesi),
- * $kaynakAdi (kod => ad), $geriAlTaban (…/gecmis; satır yolu {taban}/{id}/geri-al). Sözleşme: otomatik-guncelleme/altyapi/GORUNUM-VERILERI.md
+ * $kaynakAdi (kod => ad), $geriAlTaban (…/gecmis; satır yolu {taban}/{id}/geri-al).
  *
  * @var App\Core\View $this
  */

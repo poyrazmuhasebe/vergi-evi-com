@@ -6,7 +6,7 @@ namespace App\Tools\Earsiv;
 /**
  * e-Arşiv Portal sabitleri. Mobil uygulamanın faturaConstants.ts dosyasından birebir aktarıldı
  * (değerler GİB'in kendi <select> listeleridir; ülke adlarının 20 karakterde kesilmesi gibi
- * tuhaflıklar kasıtlıdır, düzeltmeyin). Ayrıntı: docs/E_ARSIV_ANALIZ.md §5.
+ * tuhaflıklar kasıtlıdır, düzeltmeyin).
  */
 final class Constants
 {

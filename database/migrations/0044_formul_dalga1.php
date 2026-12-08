@@ -8,7 +8,7 @@ use App\Core\Formul\Hata;
 use App\Core\Formul\Tanim;
 
 /*
- * Formül sistemi dalga 1 (docs/panel/formul-sistemi.md §7): koddaki formül tanımı (app/tools/<modul>/formul.json) bulunup
+ * Formül sistemi: koddaki formül tanımı (app/tools/<modul>/formul.json) bulunup
  * veritabanında henüz formül kaydı OLMAYAN araçlar için sürüm 1 eklenir; derlenir ve TÜM test vakaları geçerse yayına alınır.
  * Panelde zaten kaydı olan araçlara (pilotlar ya da yöneticinin içe aktardıkları) DOKUNULMAZ — idempotent; tekrar çalışması zararsızdır.
  * Bozuk tanım ya da kalan test: kayıt taslak kalır / hiç eklenmez, araç koddaki (yedek) hesabı kullanmaya devam eder.

@@ -7,7 +7,7 @@ return [
     'category' => 'bordro-sgk-tazminat',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Emeklilik statünüzü, mevcut aylığınızı ve 6 aylık TÜFE oranını girin; Ocak ya da Temmuz artışından sonraki aylığınızı ve en düşük aylık tamamlamasını görün.',
+    'intro' => 'SSK ve Bağ-Kur emeklilerinin aylığı Ocak ve Temmuz\'da önceki 6 aylık TÜFE değişimi kadar artar; artış, en düşük aylık tamamlaması dışında kalan bağlanmış aylığa uygulanır.',
     'content' => <<<'HTML'
 <h2>Emekli zammı nasıl hesaplanır?</h2>
 <p>SSK (4/a) ve Bağ-Kur (4/b) emeklilerinin aylıkları her yıl Ocak ve Temmuz ödeme dönemlerinde, bir önceki altı aylık dönemde TÜİK'in açıkladığı tüketici fiyatları endeksindeki (TÜFE) değişim oranı kadar artırılır. Ocak artışında Temmuz–Aralık, Temmuz artışında Ocak–Haziran dönemindeki 6 aylık enflasyon esas alınır. Artış, kişinin bağlanmış aylığına uygulanır; en düşük aylık uygulaması nedeniyle yapılan tamamlama ödemesi bu tutara dahil değildir.</p>

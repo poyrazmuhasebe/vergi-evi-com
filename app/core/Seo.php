@@ -61,6 +61,22 @@ final class Seo
         return url('/') . '#organization';
     }
 
+    /** Siteyi hazırlayan kişinin kalıcı kimliği: Hakkımızda sayfasının "Hazırlayan" bölümü. */
+    public static function personId(): string
+    {
+        return url('/hakkimizda') . '#hazirlayan';
+    }
+
+    /**
+     * Hazırlayan kişi (Organization founder, araç sayfası reviewedBy): yalnız @id ve ad. jobTitle, hasCredential ya da unvan
+     * konmaz; işleten mali müşavir değildir ve vs_unvan bu yüzden şemada kullanılmaz. Ad ayarı (vs_ad_soyad) boşsa null.
+     */
+    public static function personRef(): ?array
+    {
+        $ad = trim(Settings::get('vs_ad_soyad', ''));
+        return $ad === '' ? null : ['@type' => 'Person', '@id' => self::personId(), 'name' => $ad];
+    }
+
     /** Organization'a başvuru (@id + ad; Seo::graph her sayfada aynı @id'li Organization düğümünü de ekler). */
     public static function orgRef(): array
     {
@@ -98,7 +114,7 @@ final class Seo
         return array_values(array_unique($out));
     }
 
-    /** Organization JSON-LD (ana sayfa ve Hakkımızda). sameAs yalnız org_same_as ayarı doluysa. */
+    /** Organization JSON-LD (ana sayfa ve Hakkımızda). sameAs yalnız org_same_as ayarı doluysa; founder yalnız hazırlayanın adı girilmişse. */
     public static function organizationSchema(bool $withContext = true): array
     {
         $site = Settings::get('site_name', 'Site Adı');
@@ -114,6 +130,7 @@ final class Seo
             'knowsAbout' => self::KNOWS_ABOUT,
             'email' => Settings::get('contact_email'),
             'sameAs' => self::sameAs() ?: null,
+            'founder' => self::personRef(),
         ], static fn ($v) => $v !== '' && $v !== null);
     }
 
@@ -472,7 +489,7 @@ final class Seo
     public const DESCRIPTION_MAX = 160;
 
     /**
-     * En fazla $max karakter (dış denetim S3: cümle ortasından kesme yok). Aşan metinde sırayla:
+     * En fazla $max karakter (cümle ortasından kesme yok). Aşan metinde sırayla:
      *  1. Baştan tam cümleler (". ", "! ", "? " + büyük harf) sığdığı kadar alınır; sığmayan ilk cümle önce rakam içeren parantez
      *     açıklamaları ("(31.07.2026 tarihinden beri)") atılarak, olmazsa son "; " yan cümlesinde "." ile bitirilerek denenir.
      *     Sonuç en az $max'ın %45'i ise "…" KONMAZ (metin kesilmedi, tam cümleyle bitti).

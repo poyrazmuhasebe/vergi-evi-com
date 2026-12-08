@@ -26,6 +26,6 @@ $megaColsMd = (int) ceil($nCols / (int) ceil($nCols / 4));
               </ul>
             </div>
             <?php endforeach; ?>
-            <a class="all" href="<?= e($all['href']) ?>"<?= $all['current'] ? ' aria-current="page"' : '' ?>><?= e($all['label']) ?> →</a>
+            <a class="all" href="<?= e($all['href']) ?>"<?= $all['current'] ? ' aria-current="page"' : '' ?>><?= e($all['label']) ?></a>
           </div>
         </li>

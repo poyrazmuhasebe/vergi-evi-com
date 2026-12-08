@@ -264,7 +264,7 @@ final class Arac
     }
 
     /**
-     * Plan / liste çıktısını araç sayfasına basmak için ORTAK görünüm yardımcısı (dalga 3b araçları bunu kullanır):
+     * Plan / liste çıktısını araç sayfasına basmak için ORTAK görünüm yardımcısı (plan/liste çıktılı araçlar bunu kullanır):
      * her hücre ve başlık e() ile kaçışlanır (liste girdisindeki metinler ziyaretçiden gelebilir).
      * @param array<string, string> $sutunlar planın sütun adı => tablo başlığı (sırayla)
      * @param callable(mixed, string):string|null $bicim hücreyi KAÇIŞSIZ metne çevirir (ör. Num::tl); yoksa sayı/metin olduğu gibi

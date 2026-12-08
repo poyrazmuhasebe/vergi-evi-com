@@ -30,7 +30,7 @@ use App\Tools\Sgktecil\Calculator as SgkCalculator;
  *     faiz = ana taksit × (vade günündeki oran × gün) / 36.000
  * Oran yazılırsa tüm sürede o sabit oran kullanılır (seçenek etkisiz).
  * Aynı hesap ve doğrulama sırası araç betiğinde birebir tekrarlanır (assets/js/tools/vergitecil.js).
- * Formül sistemi (dalga 3b): yayındaki formül (app/tools/vergitecil/formul.json — oran çizelgesi liste girdisi; gün bölüşümü, A/11-a karar
+ * Formül sistemi: yayındaki formül (app/tools/vergitecil/formul.json — oran çizelgesi liste girdisi; gün bölüşümü, A/11-a karar
  * seçeneği ve taksit vadesindeki oranın seçimi formülde) varsa onunla; yoksa / bozuksa / sınır dışıysa aşağıdaki kod (yedek) çalışır.
  */
 final class Plan

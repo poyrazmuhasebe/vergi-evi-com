@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Takvim;
 
 /*
- * Beyanname takvimi kapsam ekleme (2026-12-06): haberleşme vergisi (2464 s.K. md. 33; aylık, izleyen ayın sonu) ve yerel asgari
+ * Beyanname takvimi kapsam ekleme: haberleşme vergisi (2464 s.K. md. 33; aylık, izleyen ayın sonu) ve yerel asgari
  * tamamlayıcı kurumlar vergisi (KVK ek md. 10/3; hesap dönemini izleyen 12. ay). İçerik dosyalarından (Takvim::seedRows) YALNIZ bu iki
  * türün kayıtları Takvim::importMissing ile eklenir: aynı başlık aynı tarihte ya da ±15 gün içinde varsa eklenmez; var olan, panelden
  * eklenmiş, düzenlenmiş ya da pasifleştirilmiş kayıtlara ve diğer türlere dokunulmaz. Tekrar çalışması zararsız.

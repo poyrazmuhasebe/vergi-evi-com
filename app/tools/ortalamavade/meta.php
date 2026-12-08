@@ -5,7 +5,7 @@ return [
     'slug' => 'ortalama-vade-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Farklı tutar ve vadelerdeki çek ve senetleri listeye girin; tutarlara göre ağırlıklı ortalama vade tarihini ve baz tarihe göre ortalama gün sayısını bulun.',
+    'intro' => 'Ortalama vade, birden çok çek ya da senedin tek bir tarihte ödenmiş sayılması hâlinde eşdeğer olan tarihtir ve basit bir tarih ortalaması değildir: büyük tutarlı evrakın vadesi sonucu daha çok etkiler.',
     'content' => <<<'HTML'
 <h2>Ortalama vade nasıl hesaplanır?</h2>
 <p>Ortalama vade, farklı tarihlerde ödenecek birden fazla çek, senet ya da fatura alacağının tek bir tarihte ödenmiş sayılması halinde hangi tarihin eşdeğer olacağını gösterir. Basit bir tarih ortalaması değildir; her evrakın vadesi <strong>tutarıyla ağırlıklandırılır</strong>. Büyük tutarlı bir çekin vadesi, küçük tutarlı bir senedin vadesine göre sonucu daha çok etkiler.</p>

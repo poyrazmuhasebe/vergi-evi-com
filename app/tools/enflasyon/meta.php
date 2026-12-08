@@ -10,7 +10,7 @@ return [
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Tutarı, başlangıç ve bitiş ayını girin; araç TÜİK fiyat endeksinin iki aydaki düzeyini oranlayarak tutarın güncel karşılığını, dönem enflasyonunu ve paranın kaybettiği alım gücünü hesaplar.',
+    'intro' => 'Bir tutarın başka bir tarihteki karşılığı, aynı fiyat endeksinin iki aydaki düzeyi oranlanarak bulunur; endeks TÜİK\'in yayımladığı endekstir ve iki ay arasındaki değişim dönem enflasyonudur.',
     'content' => <<<'HTML'
 <h2>Enflasyon hesaplama nasıl yapılır?</h2>
 <p>Bir tutarın başka bir tarihteki karşılığı, aynı fiyat endeksinin iki aydaki düzeyi oranlanarak bulunur. Türkiye Cumhuriyet Merkez Bankası'nın (TCMB) enflasyon hesaplayıcısı da bu yöntemi kullanır. Araç, TÜİK'in tüketici fiyat endeksini (TÜFE, 2025=100) ve yurt içi üretici fiyat endeksini (Yİ-ÜFE, 2003=100) aylık düzey olarak saklar.</p>

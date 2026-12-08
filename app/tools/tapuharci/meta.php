@@ -10,7 +10,7 @@ return [
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Gayrimenkulün satış bedelini ve emlak vergisi değerini girin; alıcı ve satıcı için ayrı ayrı binde 20 tapu harcını, tapu müdürlüğünün yöresel katsayısıyla döner sermaye ücretini ve toplam tapu masrafını görün.',
+    'intro' => 'Satışta tapu harcı alıcı ve satıcı için ayrı ayrı binde 20 oranında alınır; harca tapu müdürlüğünün yöresel katsayısıyla belirlenen döner sermaye ücreti eklenince toplam tapu masrafı ortaya çıkar.',
     'content' => <<<'HTML'
 <h2>Tapu harcı nasıl hesaplanır?</h2>
 <p>Gayrimenkul satışında tapu harcı, 492 sayılı Harçlar Kanunu'na bağlı (4) sayılı tarifenin "I-Tapu işlemleri" bölümünün 20/a maddesine göre alınır. Satışta hem devreden (satıcı) hem devralan (alıcı) için ayrı ayrı <strong>binde 20</strong> oranında harç hesaplanır; toplam yük satış bedelinin yüzde 4'üdür. Her taraf kendi payından sorumludur; taraflar harcın tamamını birinin ödemesini aralarında kararlaştırabilir.</p>
@@ -48,7 +48,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>492 sayılı Harçlar Kanunu md. 57, 63 ve (4) sayılı tarife I-20/a (7566 sayılı Kanun md. 6 ve 8 ile değişik, RG 19.12.2025/33112); 1319 sayılı Emlak Vergisi Kanunu geçici 23. madde; Tapu ve Kadastro Genel Müdürlüğü Döner Sermaye İşletmesi 2026 yılı (I) sayılı tarife cetveli. Son kontrol: 23.11.2026. Kesin tutar, tapu müdürlüğünün işlem sırasında düzenlediği tahakkukla belirlenir.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 57, 63 ve (4) sayılı tarife I-20/a (7566 sayılı Kanun md. 6 ve 8 ile değişik, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">RG 19.12.2025/33112</a>); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1319&amp;MevzuatTur=1&amp;MevzuatTertip=5">1319 sayılı Emlak Vergisi Kanunu</a> geçici 23. madde; Tapu ve Kadastro Genel Müdürlüğü Döner Sermaye İşletmesi 2026 yılı (I) sayılı tarife cetveli. Son kontrol: 23.11.2026. Kesin tutar, tapu müdürlüğünün işlem sırasında düzenlediği tahakkukla belirlenir.</p>
 HTML,
     'faq' => [
         ['q' => 'Tapu harcı 2026\'da yüzde kaç?', 'a' => 'Alım-satımda alıcı ve satıcı için ayrı ayrı binde 20, toplamda yüzde 4\'tür. 3.000.000 TL\'lik satışta her taraf 60.000 TL, toplam 120.000 TL harç öder.'],

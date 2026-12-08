@@ -71,6 +71,8 @@ final class TakvimController extends Controller
             'seo' => $seo, 'f' => $f, 'gruplar' => $gruplar, 'gecmis' => $gecmis, 'gecmisSay' => $gecmisSay, 'toplam' => count($all), 'say' => count($rows),
             'siradaki' => $siradaki, 'bugun' => $bugun, 'araclar' => $araclar, 'yil' => $yilMetni,
             'icsUrl' => path('/beyanname-takvimi.ics') . self::query($f),
+            // Abonelik adresi ay süzgecini taşımaz (tek aya abonelik anlamsız); kitle ve tür süzgeci korunur.
+            'aboneUrl' => url('/beyanname-takvimi.ics') . self::query(['ay' => 0] + $f),
         ]);
     }
 
@@ -109,7 +111,7 @@ final class TakvimController extends Controller
         header('Content-Type: text/calendar; charset=utf-8');
         header('Content-Disposition: attachment; filename="' . $file . '"');
         header('X-Content-Type-Options: nosniff');
-        // Takvim dosyası arama sonucunda yer almaz (dış denetim S5). robots.txt ile engellenmez: engellenirse bu başlık okunamaz.
+        // Takvim dosyası arama sonucunda yer almaz. robots.txt ile engellenmez: engellenirse bu başlık okunamaz.
         header('X-Robots-Tag: noindex');
         header('Cache-Control: ' . (Request::hostTrusted() ? 'public, max-age=3600' : 'private, no-store'));
         header('Content-Length: ' . strlen($body));

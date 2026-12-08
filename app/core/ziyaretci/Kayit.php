@@ -9,7 +9,7 @@ use App\Core\Request;
 use App\Core\Settings;
 
 /**
- * Ziyaretçi kaydının istek tarafı (dalga AA "Ziyaretçi paneli"; tablo ziyaretci_kayitlari, migration 0074).
+ * Ziyaretçi kaydının istek tarafı ("Ziyaretçi paneli"; tablo ziyaretci_kayitlari, migration 0074).
  *
  * Kapsam: yalnız HTML sayfa yanıtları (View::display çağırır) — GET ve POST (hesap formu, hata bildirimi), her durum kodu
  * (404 avcıları ve 429 hız sınırı da görülür). Statik dosyalar PHP'ye hiç gelmez; JSON uçları (/arama/oneri, kurum numaraları),

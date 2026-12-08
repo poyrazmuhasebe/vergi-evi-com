@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Panel listeleri ortak akıllı arama testi (dalga AA, 2026-12; App\Core\AdminListe::suz / sqlSuz / vurgu, assets/js/admin-liste.js).
+ * Panel listeleri ortak akıllı arama testi (App\Core\AdminListe::suz / sqlSuz / vurgu, assets/js/admin-liste.js).
  * Her liste: "kdv" / "KDV" / "kdv hesaplma" (yazım hatası) / "katma değer" (eş anlamlı, ortak sözlük) / "odeme" → "Ödeme"
  * (Türkçe karaktersiz); çok kelimede VE; işlem kaydı ve hata bildirimlerinde sayfalama doğruluğu; SQL ön süzgeç parametreli,
  * vurgu XSS'siz, sorgu uzunluk sınırı; JS eşleşmesi PHP ile aynı (node varsa). dev/test-araclar.php yükler; $eq kullanılabilir.

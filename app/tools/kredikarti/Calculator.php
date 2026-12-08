@@ -24,7 +24,7 @@ use App\Core\Num;
  *     tutar = matrah × aylık oran × gün / 30; her kalem kuruşa yuvarlanır. Dönem borcunun tamamı ödenirse faiz yoktur.
  * - KKDF ve BSMV faiz tutarı üzerinden (tüketici kredisi oranları, Tax::kreditVergileri('tuketici')).
  * Aynı hesap assets/js/tools/kredikarti.js'te birebir tekrarlanır.
- * Formül sistemi (dalga 3b): yayındaki formül (app/tools/kredikarti/formul.json — oran ve asgari tabloları liste girdisi; yürürlükteki satır,
+ * Formül sistemi: yayındaki formül (app/tools/kredikarti/formul.json — oran ve asgari tabloları liste girdisi; yürürlükteki satır,
  * dilim ve tutarlar formülde) varsa onunla; yoksa / bozuksa / sınır dışıysa aşağıdaki kod (yedek) çalışır.
  */
 final class Calculator

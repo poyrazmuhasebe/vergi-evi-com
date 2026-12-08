@@ -15,7 +15,7 @@ $tkSinir = (new DateTimeImmutable('today'))->modify('+75 days')->format('Y-m-d')
 if ($tkSon < $tkSinir): $tkYil = (int) substr($tkSon !== '' ? $tkSon : date('Y-m-d'), 0, 4) + 1; ?>
 <div class="alert alert-warning" role="status"><strong>Takvim <?= e($tkSon !== '' ? T::tarihKisa(new DateTimeImmutable($tkSon)) : '—') ?> tarihinde bitiyor.</strong>
   <?= e((string) $tkYil) ?> kayıtlarını üretin: sunucuda <code>php app/cli/takvim-uret.php --yil=<?= e((string) $tkYil) ?></code> (önizleme) → GİB vergi takvimiyle
-  karşılaştırın → <code>--yaz</code> ile içerik dosyası → migration (Takvim::importMissing). Ayrıntı: .claude/skills/yillik-parametre-guncelle (adım 4a).
+  karşılaştırın → <code>--yaz</code> ile içerik dosyası → migration (Takvim::importMissing). Ayrıntı: <code>docs/PARAMETRELER.md</code> (“Takvim dışı ama yıllık işler”).
   Acil durumda kayıtlar “Yeni kayıt” ile elle de eklenebilir.</div>
 <?php endif; ?>
 <form method="get" class="liste-suzgec" role="search" aria-label="Takvim kayıtlarını süz" data-liste>

@@ -8,7 +8,7 @@ return [
     'icon' => 'layers',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Bilanço ayını seçin, parasal olmayan kalemlerin tutarını ve kayıt ayını girin; Yİ-ÜFE endekslerine göre düzeltme katsayısını, düzeltilmiş tutarı ve 698 hesaba aktarılacak düzeltme farkını kalem kalem görün.',
+    'intro' => 'Enflasyon düzeltmesinde parasal olmayan her kalemin tutarı, bilanço ayı Yİ-ÜFE endeksinin kayıt ayı endeksine bölünmesiyle bulunan katsayıyla çarpılır; düzeltme farkı 698 hesaba aktarılır.',
     'content' => <<<'HTML'
 <h2>Enflasyon düzeltmesi katsayısı nedir?</h2>
 <p>Enflasyon düzeltmesi, Vergi Usul Kanunu'nun mükerrer 298. maddesinin (A) fıkrasına göre parasal olmayan kıymetlerin (stoklar, maddi ve maddi olmayan duran varlıklar, sermaye, yedekler, verilen sipariş avansları gibi) kayıtlı değerlerinin, mali tablonun ait olduğu tarihteki satın alma gücüne getirilmesidir. Bunun için her kalemin düzeltmeye esas tutarı bir <strong>düzeltme katsayısı</strong> ile çarpılır. Katsayı, Türkiye İstatistik Kurumu'nun açıkladığı Yurt İçi Üretici Fiyat Endeksi'ne (Yİ-ÜFE) göre bulunur.</p>

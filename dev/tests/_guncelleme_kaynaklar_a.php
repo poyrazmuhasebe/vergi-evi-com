@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Otomatik güncelleme — A sınıfı kaynak adaptörleri (iş "OG", adaptor-a): TuikZamOrani, TcmbReeskont, TcmbKrediKarti,
+ * Otomatik güncelleme — A sınıfı kaynak adaptörleri (adaptor-a): TuikZamOrani, TcmbReeskont, TcmbKrediKarti,
  * TcmbEvdsEndeks (+ TuikBulten yardımcısı). AĞ YOK: sahte İstemci + fikstürler (devir paketi arastirma/fikstur).
  * Her kaynak için: güncel, yeni dönem var, bozuk yanıt, süreklilik ihlali → öneri; EVDS için anahtar yok ve anahtarın
  * hiçbir mesaja/geçmişe yazılmaması. Test veritabanında değiştirilen her şey sonunda geri yüklenir.
@@ -158,7 +158,7 @@ try {
     ]);
     $y = new Yonetici($h, [new TuikZamOrani()], null, '2027-11-04');
     $r = $y->sorgula('tuik_emekli_memur_zam', true, 'panel', 0);
-    // Yıla bağlı anahtar (…_YYYY_1): Site Ayarları temel değerine yazılır (dönemli kayıt değil; yıl devrinde görünmez olmasın — denetim MAJOR-1)
+    // Yıla bağlı anahtar (…_YYYY_1): Site Ayarları temel değerine yazılır (dönemli kayıt değil; yıl devrinde görünmez olmasın)
     $eq('og-a zam uçtan uca: Haziran bülteni bulunur, boş anahtarlara temel değer olarak yazılır (X-Requested-With başlığıyla)', [
         $r['durum'], $r['uygulandi'], array_column($r['degisiklikler'], 'param'), array_column($r['degisiklikler'], 'yeni'),
         $db->value("SELECT svalue FROM settings WHERE skey = 'emeklizam_tufe_2027_1'"),

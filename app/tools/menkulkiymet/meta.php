@@ -8,8 +8,8 @@ return [
     'name' => 'Repo, Bono, Fon Getirisi ve Stopaj Hesaplama',
     'menu_label' => 'Menkul Kıymet Getirisi',
     'category' => 'faiz-ve-gecikme',
-    'short_desc' => 'Repo, hazine bonosu, tahvil, yatırım fonu ve eurobond getirisinden kesilecek stopajı ve net getiriyi iktisap tarihine göre önerilen oranla hesaplayın.',
-    'intro' => 'Menkul kıymet türünü ve alış tarihini seçin; araç GVK geçici 67. madde kapsamındaki stopaj oranını önerir, brüt getiriyi, stopajı ve net getiriyi hesaplar. Aracı kurumunuzun uyguladığı oran farklıysa oranı kendiniz değiştirebilirsiniz.',
+    'short_desc' => 'Repo, hazine bonosu, tahvil, yatırım fonu ve eurobond getirisinde iktisap tarihine göre stopaj oranı, kesinti ve net getiri.',
+    'intro' => 'Repo, bono, tahvil ve fon getirisinden banka ya da aracı kurum GVK geçici 67. madde kapsamında stopaj keser; kesilen vergi nihaidir, ayrıca beyan gerekmez. Oran türe ve alış tarihine göre önerilir; aracı kurumunuz farklı uyguluyorsa onu girebilirsiniz.',
     'content' => <<<'HTML'
 <h2>Menkul kıymet getirisi ve stopajı nasıl hesaplanır?</h2>
 <p>Gerçek kişilerin repo, hazine bonosu, devlet tahvili, özel sektör tahvili, yatırım fonu gibi menkul kıymetlerden elde ettiği getiri, Gelir Vergisi Kanunu'nun geçici 67. maddesine göre banka ya da aracı kurum tarafından kaynakta vergilendirilir (stopaj). Kesilen vergi nihai vergidir; bu gelirler için ayrıca yıllık beyanname verilmez. Oran, menkul kıymetin türüne ve <strong>iktisap (alış) tarihine</strong> göre Cumhurbaşkanı kararlarıyla belirlenir ve son yıllarda sık değişmiştir.</p>
@@ -66,7 +66,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar yürürlükteki stopaj oranlarıdır; aracı kurumun uyguladığı oran esastır. 11107 ve 11444 sayılı kararların Resmî Gazete metinleri yeniden doğrulanacaktır. Son kontrol: 02.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>Faiz getirisi ve kâr payında vergi</h2>
 <ul>
 <li><a href="/araclar/mevduat-faizi-hesaplama">Mevduat faizi hesaplama</a> (mevduat stopajı)</li>
 <li><a href="/araclar/faiz-hesaplama">Basit ve bileşik faiz hesaplama</a></li>

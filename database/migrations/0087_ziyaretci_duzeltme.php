@@ -6,12 +6,11 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Ziyaretçi v2 — bağımsız denetim düzeltmeleri (docs/denetim/ziyaretci-v2-denetim.md "Düzeltmeler"):
- *  1) ziyaretler.sure (sn; son − bas): 30 günden eski ziyaretlerin bas/son zamanı saate yuvarlanır (Depo::ziyaretleriKisalt; Z5
- *     riski 3, denetim m2), süre raporları bu sütundan okur. Var olan satırlar doldurulur.
+ * Bağımsız denetim düzeltmeleri:
+ *  1) ziyaretler.sure (sn; son − bas): 30 günden eski ziyaretlerin bas/son zamanı saate yuvarlanır (Depo::ziyaretleriKisalt), süre raporları bu sütundan okur. Var olan satırlar doldurulur.
  *  2) ziyaretci_aktarilan: aktarılan kuyruk dosyalarının özeti (sha1(ad + içerik)), satırlarla aynı işlemde yazılır; yarıda kalan
- *     aktarımın dosyası yeniden işlenince satırlar yinelenmez (denetim m5). IP/UA içermez; 8 gün sonra silinir.
- *  3) KVKK / Gizlilik / Çerez metinleri: 0083'ün ilk sürümünün yazdığı metin düzeltilmiş metne çevrilir (denetim M3).
+ *     aktarımın dosyası yeniden işlenince satırlar yinelenmez. IP/UA içermez; 8 gün sonra silinir.
+ *  3) KVKK / Gizlilik / Çerez metinleri: 0083'ün ilk sürümünün yazdığı metin düzeltilmiş metne çevrilir.
  * İdempotent; MySQL/MariaDB ve SQLite.
  */
 return [
@@ -44,7 +43,7 @@ return [
                 throw $e;
             }
         }
-        // 3) Yasal metinler (denetim M3): 0083'ün ilk sürümünün yazdığı metin (geliştirme veritabanı, database.sql, yeni kurulumlar)
+        // 3) Yasal metinler: 0083'ün ilk sürümünün yazdığı metin (geliştirme veritabanı, database.sql, yeni kurulumlar)
         //    düzeltilmiş metne çevrilir. Canlıda 0083 düzeltilmiş hâliyle çalışacağı için orada bu adım bir şey yapmaz. Kural 0083 ile
         //    aynı: önceki varsayılanla birebir aynıysa yeni metin; değilse eski parça tam bir kez geçiyorsa değiştirilir; yeni parça
         //    zaten varsa atlanır; bulunamayan parça varsa audit_log'a tek not (elle güncelleme). İdempotent.

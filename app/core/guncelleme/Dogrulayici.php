@@ -6,7 +6,7 @@ namespace App\Core\Guncelleme;
 use App\Core\Tax;
 
 /**
- * Kaynağın bildirdiği değerleri veritabanıyla karşılaştırır ve OTOMATİK uygulanabilirliği belirler (BRIEF "OG" karar 1).
+ * Kaynağın bildirdiği değerleri veritabanıyla karşılaştırır ve OTOMATİK uygulanabilirliği belirler.
  *
  *  - Biçim (hata → değişiklik ATILIR, Yonetici hata olarak raporlar): parametre kaynağın parametreler() listesinde ve
  *    Parametreler grubunda olmalı; değer ParamsController::validate'ten geçmeli; tarih/anahtar biçimi doğru olmalı.
@@ -15,10 +15,10 @@ use App\Core\Tax;
  *  - Süreklilik: eski değer değişiyorsa (tablo satırı / aynı yürürlük tarihli dönem değeri) → güvenli değil; tabloda yeni satır
  *    son satırdan sonra gelmeli ve "YYYY-AA" anahtarlarında ay atlanmamalı → değilse güvenli değil; bir yıldan eski yürürlük → güvenli değil.
  *  - Kaynak otomatikUygunMu() false ya da değişikliği guvenli=false bildirdiyse → güvenli değil.
- *  - Parametre profili (Profiller, OG v2): mutlak aralık dışı (D) ya da birim/ölçek hatası (B) → 'karantina' = true (hiç uygulanmaz,
+ *  - Parametre profili (Profiller): mutlak aralık dışı (D) ya da birim/ölçek hatası (B) → 'karantina' = true (hiç uygulanmaz,
  *    onaya da sunulmaz); sıçrama eşiği aşımı (D) → güvenli değil (onay). Profil varsa eski genel ±%50 kuralı yerine profil eşiği geçer.
  *  - Önceki yıla ait dönemli değer (yürürlük < temel yıl başı; Y5) → güvenli değil (C).
- *  - Takvim kaydı (tur takvim, OG v2 T3; yalnız TakvimKaynagi): kayıt var ve yayında olmalı, değer biçimi geçerli (aksi biçim hatası).
+ *  - Takvim kaydı (tur takvim; yalnız TakvimKaynagi): kayıt var ve yayında olmalı, değer biçimi geçerli (aksi biçim hatası).
  *    Yön ve pencere: yeni son gün mevcut son günden ÖNCE olamaz (geçmişe kaydırma yok), bugünden önce olamaz ve mevcut tarihten en çok
  *    TAKVIM_AZAMI_ILERI gün ileride olabilir → aksi 'karantina' (D). Tarih değişen her kayıt güvenli değil (C, onay); yeni gün iş günü
  *    değilse ayrıca not edilir. Değişmeyen kayıt atılır. Tek istisna: tarih ve dayanak aynı, açıklamadan yalnız "GİB takvimi
@@ -144,7 +144,7 @@ final class Dogrulayici
         $d['yeni'] = $yeniTarih;
         $d['eski'] = $r['tarih'];
         $d['param_adi'] = $r['baslik'];
-        // Öneri kartı (denetim m4): onayla yazılacak tam metin eskisiyle birlikte görünsün
+        // Öneri kartı: onayla yazılacak tam metin eskisiyle birlikte görünsün
         $d['takvim_metin'] = ['eski_aciklama' => (string) $r['aciklama'], 'yeni_aciklama' => (string) ($v['aciklama'] ?? ''),
             'eski_kaynak' => (string) $r['kaynak'], 'yeni_kaynak' => (string) ($v['kaynak'] ?? '')];
         if ($yeniTarih !== $r['tarih']) {
@@ -164,7 +164,7 @@ final class Dogrulayici
                 $this->guvensiz($d, 'Önerilen son gün iş günü değil.', 'C');
             }
         }
-        // Tek otomatik istisna (karar 2026-12-05): tarih ve dayanak aynı, açıklamadan YALNIZ "teyit edilmeli" ibaresi kalkıyor
+        // Tek otomatik istisna: tarih ve dayanak aynı, açıklamadan YALNIZ "teyit edilmeli" ibaresi kalkıyor
         $yalnizTeyit = $yeniTarih === $r['tarih'] && $v['kaynak'] === $r['kaynak']
             && str_contains($r['aciklama'], Kaynaklar\GibVergiTakvimi::TEYIT_IBARESI)
             && $v['aciklama'] === Kaynaklar\GibVergiTakvimi::ibareKaldir($r['aciklama']);

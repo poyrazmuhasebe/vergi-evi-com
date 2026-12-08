@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Doğum izni testleri — dev/test-araclar.php yükler. Örnekler: docs/arastirma/yeni-araclar/dogum-izni-hesaplama.md §4. */
+/** Doğum izni testleri — dev/test-araclar.php yükler. */
 
 use App\Tools\Dogumizni\Calculator as Di;
 

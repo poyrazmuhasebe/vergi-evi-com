@@ -5,12 +5,12 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Ziyaretçi v2 — Z5 KVKK (docs/denetim/ziyaretci-v2-analiz.md "Uygulama (Z5 KVKK)"): yasal metinler yeni ziyaretçi sistemine göre.
+ * Yasal metinler yeni ziyaretçi sistemine göre.
  *  - KVKK Aydınlatma Metni, "Ziyaret istatistiği ve site güvenliği (çerezsiz)" satırı: birincil dil, site içi önceki sayfa YOLU, 30 dk
  *    ziyaret, bot puanı (yalnız istatistik), tam IP/UA 7 gün sonra kısaltma, ayrıntı 30 gün, ziyaret özetleri 400 gün, yedek hariç
  *    tutma ve Aralık 2026 öncesi şifreli yedekler, IP değişiminde site içi sayfayla ziyaret bağlama, yönetici ayrımı (çerez + o gün açık
  *    panel oturumunun IP ve tarayıcı türü), 30 günden sonra ziyaret özetlerinin saate yuvarlanması; "Siteyi ziyaret (sunucu kayıtları)"
- *    satırı: kendi sunucudaki web sunucusu erişim/hata kayıtları, en geç 8 gün (denetim M3, m1; 2026-12-05 düzeltme).
+ *    satırı: kendi sunucudaki web sunucusu erişim/hata kayıtları, en geç 8 gün (2026-12-05 düzeltme).
  *  - Gizlilik Politikası, "Ziyaret istatistiği (çerezsiz)" bölümü: aynı bilgiler sade dille (iki paragraf); "Sunucu kayıtları" bölümü.
  *  - Çerez Politikası: zorunlu çerezlerin yalnız formlarda / e-Arşiv'de / panelde açıldığı; "Ziyaret istatistiği" (çerez yok) ve
  *    "Yalnızca site yöneticisinin tarayıcısında" (VE_IC) bölümleri.

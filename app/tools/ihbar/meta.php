@@ -5,7 +5,7 @@ return [
     'slug' => 'ihbar-tazminati-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Hizmet süresine göre yasal bildirim süresini bulun; giydirilmiş ücret, kümülatif gelir vergisi matrahı ve damga vergisiyle brüt ve net ihbar tazminatını hesaplayın.',
+    'intro' => 'Belirsiz süreli iş sözleşmesini bildirim süresine uymadan bitiren taraf, bu sürenin ücreti kadar ihbar tazminatı öder; süre hizmet süresine göre belirlenir ve tazminattan gelir vergisi ile damga vergisi kesilir.',
     'content' => <<<'HTML'
 <h2>İhbar tazminatı nedir, nasıl hesaplanır?</h2>
 <p>Belirsiz süreli iş sözleşmesini feshetmek isteyen taraf, karşı tarafa önceden bildirimde bulunmak zorundadır. Bildirim süresine uymadan sözleşmeyi sona erdiren taraf, bu sürenin ücreti tutarında <strong>ihbar tazminatı</strong> öder. Uygulamada en sık karşılaşılan durum, işverenin işçiyi bildirim süresi tanımadan ya da bu sürenin ücretini peşin ödemeden işten çıkarmasıdır.</p>
@@ -45,12 +45,12 @@ return [
 <li>Kümülatif matraha çıkış ayının normal ücretini de ekleyin. Asgari ücret gelir ve damga vergisi istisnasının o ayın normal ücretinde tamamen kullanıldığı varsayılır. GİB özelgesine göre o ayın istisnasından artan kısım ihbar tazminatına uygulanabilir; artan istisna varsa gerçek vergi daha düşük olur.</li>
 <li>Hizmet süresi tam 6 ay olan işçide 4 hafta, tam 3 yıl olanda 6 hafta, 3 yılı bir gün bile aşanda 8 hafta uygulanır. Kanun metni 1,5 yıl sınırında hem 4 hem 6 haftalık okumaya elverişlidir; araç tam 1,5 yılda 6 hafta uygular, 4 hafta da savunulabilir. Sınırı çözen bir Yargıtay kararı ya da resmî açıklama bulunmadığından bu durumda sözleşmenizi de kontrol edin.</li>
 <li>Deneme süresi içinde (İş Kanunu md. 15) taraflar sözleşmeyi bildirim süresine gerek olmadan feshedebilir; bu nedenle deneme süresinde ihbar tazminatı doğmaz.</li>
-<li>Kıdem tazminatı ve kullanılmamış izin ücretini birlikte görmek için kıdem tazminatı hesaplama aracını kullanabilirsiniz.</li>
+<li>Kıdem tazminatına da hak kazanıldıysa ihbar ve kullanılmamış izin ücretiyle birlikte <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı hesaplama</a> sayfasında tek sonuçta görünür; tavan yalnız kıdem tutarına uygulanır.</li>
 </ul>
 
 <p>Fesih türünün hangi kodla bildirildiğini <a href="/araclar/sgk-isten-cikis-kodlari">SGK işten çıkış kodları</a> listesinde görebilirsiniz. Kıdem ve ihbar tazminatını, kullanılmamış izin ücretini ve son ay maaşını tek hesapta görmek için <a href="/araclar/isten-cikis-hesaplama">işten çıkış hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>4857 sayılı İş Kanunu md. 17 (süreli fesih ve bildirim süreleri), md. 24 ve 25 (haklı nedenle fesih), Gelir Vergisi Kanunu md. 61 ve 103 (ücret ve tarife), 488 sayılı Damga Vergisi Kanunu'na ekli (1) sayılı tablo. 2026 gelir vergisi tarifesi, 31.12.2025 tarihli ve 33124 (5. Mükerrer) sayılı Resmî Gazete'de yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği ile belirlenmiştir. Ücret makbuzlarında damga vergisi oranı binde 7,59'dur (488 sayılı Kanun'a ekli (1) sayılı tablo, IV/1-b). Kaynak ve kontrol tarihi 22.11.2026: KPMG Türkiye 2026 gelir vergisi dilimleri bülteni ve damga vergisi oranları tablosu, mevzuat.gov.tr'deki 4857 sayılı Kanun metni.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 17 (süreli fesih ve bildirim süreleri), md. 24 ve 25 (haklı nedenle fesih), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">Gelir Vergisi Kanunu</a> md. 61 ve 103 (ücret ve tarife), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a>'na ekli (1) sayılı tablo. 2026 gelir vergisi tarifesi, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">31.12.2025 tarihli ve 33124 (5. Mükerrer) sayılı Resmî Gazete</a>'de yayımlanan 332 Seri No.lu Gelir Vergisi Genel Tebliği ile belirlenmiştir. Ücret makbuzlarında damga vergisi oranı binde 7,59'dur (488 sayılı Kanun'a ekli (1) sayılı tablo, IV/1-b). Kaynak ve kontrol tarihi 22.11.2026: KPMG Türkiye 2026 gelir vergisi dilimleri bülteni ve damga vergisi oranları tablosu, mevzuat.gov.tr'deki 4857 sayılı Kanun metni.</p>
 HTML,
     'faq' => [
         ['q' => 'İhbar tazminatından hangi kesintiler yapılır?', 'a' => 'Gelir vergisi (kümülatif matraha göre ücret tarifesinden) ve binde 7,59 damga vergisi kesilir. İhbar tazminatı SGK primine ve işsizlik sigortası primine tabi değildir.'],

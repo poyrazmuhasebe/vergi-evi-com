@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * /oranlar gösterge paneli ve /rehber okuma listesi (docs/planlar/hub-tasarimlari.md, Tasarım A):
+ * /oranlar gösterge paneli ve /rehber okuma listesi (Tasarım A):
  *  - pages.card_value VARCHAR(255) NULL: sayfanın /oranlar kartında gösterilecek değer (RateWidgets yer tutucuları;
  *    biçim "[etiket |] değer [| açıklama]", App\Core\CardValue). Boşsa kartta sayfa özeti görünür.
  *  - pages.is_featured TINYINT: bölüm dizininde öne çıkan büyük kart (oranlar: üstteki canlı değer kartları, sort_order sırasıyla;

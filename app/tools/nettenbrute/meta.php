@@ -5,7 +5,7 @@ return [
     'slug' => 'netten-brute-maas-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Çalışanın eline geçmesini istediğiniz net ücretin her ay için brüt karşılığını ve işveren maliyetini 12 aylık kümülatif bordroyla bulun.',
+    'intro' => 'Net ücretten brüte giden kapalı bir formül yoktur; gelir vergisi dilimli ve kümülatif olduğu için istenen netin brüt karşılığı ve işveren maliyeti 12 aylık kümülatif bordroda her ay ayrı bulunur.',
     'content' => <<<'HTML'
 <h2>Netten brüte maaş nasıl hesaplanır?</h2>
 <p>İş ilanlarında ve pazarlıklarda çoğu zaman net ücret konuşulur; ancak bordro, SGK bildirgesi ve iş sözleşmesi brüt ücret üzerinden düzenlenir. Brüt ücretten net ücrete giden yol tek yönlü bir formüldür; tersine çevirmek için kapalı bir denklem yoktur, çünkü gelir vergisi dilimli ve kümülatiftir, SGK primi tavanla sınırlıdır, asgari ücret istisnası da ayın sırasına göre değişir. Bu araç her ay için brüt ücreti deneme yoluyla, kuruş hassasiyetinde bulur.</p>
@@ -48,8 +48,8 @@ return [
 
 <p>Bilinen bir brüt ücretin netini bulmak için <a href="/araclar/maas-hesaplama">brütten nete maaş hesaplama</a> aracını kullanın.</p>
 <h2>Yasal dayanak</h2>
-<p>5510 sayılı Kanun md. 81 ve 82, 4447 sayılı İşsizlik Sigortası Kanunu md. 49, 193 sayılı Gelir Vergisi Kanunu md. 23/18, 61 ve 103, 488 sayılı Damga Vergisi Kanunu md. 9 ve (2) sayılı tablo. 2026 ücret tarifesi 332 Seri No.lu GV Genel Tebliği ile belirlenmiştir.</p>
-<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): işveren prim oranları için 7566 sayılı Kanun md. 23 (Resmî Gazete 19.12.2025, sayı 33112); hazine indirimi puanları için SGK 2026/1 sayılı Genelge; ücret damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği; asgari ücret istisnası için 319 Seri No.lu GV Genel Tebliği ve GİB Ücret Gelirleri Rehberi.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 81 ve 82, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 49, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 23/18, 61 ve 103, <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> md. 9 ve (2) sayılı tablo. 2026 ücret tarifesi 332 Seri No.lu GV Genel Tebliği ile belirlenmiştir.</p>
+<p>Parametre kaynakları (kaynak ve kontrol tarihi 22.11.2026): işveren prim oranları için 7566 sayılı Kanun md. 23 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">Resmî Gazete 19.12.2025, sayı 33112</a>); hazine indirimi puanları için SGK 2026/1 sayılı Genelge; ücret damga vergisi binde 7,59 için 71 Seri No.lu Damga Vergisi Kanunu Genel Tebliği; asgari ücret istisnası için 319 Seri No.lu GV Genel Tebliği ve GİB Ücret Gelirleri Rehberi.</p>
 HTML,
     'faq' => [
         ['q' => 'Aynı net maaş için neden her ay farklı brüt çıkıyor?', 'a' => 'Gelir vergisi yıl başından itibaren biriken matraha uygulanır. Matrah 190.000 TL, 400.000 TL gibi sınırları aştıkça oran yükselir; aynı neti korumak için brüt ücretin artırılması gerekir.'],

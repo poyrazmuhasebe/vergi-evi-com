@@ -92,7 +92,7 @@ final class Menu
     }
 
     /**
-     * Bölümün kategorili sütunları (Oranlar mega menüsü ve /oranlar gruplu liste; sözleşme docs/planlar/oranlar-mega-menu.md):
+     * Bölümün kategorili sütunları (Oranlar mega menüsü ve /oranlar gruplu liste):
      * [['slug' => 'ucret-sgk', 'name' => 'Ücret ve SGK', 'pages' => [['slug', 'title', 'label', 'url'], …]], …]
      * Sıra: kategori sort_order (eşitse ad, id), sayfa sort_order + başlık. Yalnız aktif sayfalar; sayfası olmayan kategori atlanır.
      * Kategorisiz (veya bölüme ait olmayan kategoriye bağlı) aktif sayfalar en sonda 'diger' / "Diğer" sütununda (boşsa yok).

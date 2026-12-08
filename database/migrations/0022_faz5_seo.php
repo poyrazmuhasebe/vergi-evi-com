@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Faz 5 araçlarının SEO başlık/açıklamaları (database/content/seo.php). Yalnız kaydı olmayan ya da boş olan rotalara yazılır.
+ * Araçlarının SEO başlık/açıklamaları (database/content/seo.php). Yalnız kaydı olmayan ya da boş olan rotalara yazılır.
  * Araç kayıtları Yönetim → Kod ile eşitle ekranından eklenir (her aracın meta.php'si).
  */
 return [

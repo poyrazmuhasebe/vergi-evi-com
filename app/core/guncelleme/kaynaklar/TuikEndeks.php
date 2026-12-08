@@ -12,7 +12,7 @@ use App\Core\Tax;
 
 /**
  * TÜFE (2025=100) ve Yİ-ÜFE (2003=100) aylık endeks düzeyleri, ANAHTARSIZ → enflasyon_tufe_tablosu, yiufe_tablosu {"YYYY-AA": endeks}.
- * EVDS anahtarı gerektirmez (kullanıcı kararı 3; tcmb_evds_endeks pasif kalır). Ayrıntı: docs/arastirma/otomatik-guncelleme/kaynaklar.md.
+ * EVDS anahtarı gerektirmez (tcmb_evds_endeks pasif kalır).
  *
  * Yol (her seri için):
  *  1) TÜİK Veri Portalı bülten listesi (GET /api/tr/press, X-Requested-With) → BAŞLIĞA göre son bülten (id tahmini yok) → bülten
@@ -162,7 +162,7 @@ final class TuikEndeks implements Kaynak
     }
 
     /**
-     * "Yeni dönem yayımlandı ama değer alınamadı" sonucu (Y1). Sonuc'ta 'eksik' durumu (og-v2 İP-2) VAR VE Yonetici onu tanıyorsa
+     * "Yeni dönem yayımlandı ama değer alınamadı" sonucu (Y1). Sonuc'ta 'eksik' durumu VAR VE Yonetici onu tanıyorsa
      * (Yonetici::DURUMLAR) 'eksik', yoksa hata: Yonetici 'eksik'i henüz işlemiyorsa onu "değişiklik yok → güncel"e çevirebilir.
      * Hiçbir durumda yeşil "güncel" dönmez.
      */
@@ -205,7 +205,7 @@ final class TuikEndeks implements Kaynak
         $xlsHata = '';
         try {
             $xls = self::xlsSeri(Biff8Okuyucu::oku($http->get(self::xlsAdres($bulten, $s['xls']))->govde), $s['baz']);
-        } catch (\RuntimeException | \ValueError $e) { // IstemciHatasi da RuntimeException'dır; ValueError: bozuk XLS'te unpack (denetim M3)
+        } catch (\RuntimeException | \ValueError $e) { // IstemciHatasi da RuntimeException'dır; ValueError: bozuk XLS'te unpack
             $xlsHata = $e->getMessage();
         }
         $tcmb = null;

@@ -1,5 +1,6 @@
 <?php
 /** @var App\Core\View $this */
+use App\Core\Takvim;
 use App\Core\Theme;
 
 $this->layout('layouts/main', ['seo' => $seo]);
@@ -8,24 +9,36 @@ $toolCount = count(App\Core\Tools::active());
 // Hızlı erişim: öne çıkan ilk 4 aracın kısa adı (menü etiketi) — arama kutusunun hemen altında.
 $quick = array_slice($featured ?? [], 0, 4);
 ?>
-<section class="container hero">
+<section class="container hero<?= !empty($yaklasan) ? ' hero-yan' : '' ?>">
   <div>
-    <p class="hero-kicker">Ücretsiz · güncel oranlarla · üyelik gerektirmez</p>
-    <h1><?= e(setting('home_h1', 'Muhasebe ve vergi hesaplamaları, tek yerde')) ?></h1>
-    <p class="lead"><?= e(setting('home_lead', 'KDV, tevkifat, maaş, kıdem tazminatı ve gecikme zammı gibi günlük hesapları güncel oranlarla yapın. e-Arşiv faturanızı da GİB portalına girmeden buradan kesin.')) ?></p>
+    <h1><?= e(setting('home_h1', 'KDV, kıdem tazminatı ve maaş hesaplama, formülü ve dayanağıyla')) ?></h1>
+    <p class="lead"><?= e(setting('home_lead', 'Tevkifat, stopaj, gecikme zammı, amortisman ve harç hesapları da var; üyelik gerekmez.')) ?></p>
     <?php if (setting('home_tanim') !== ''): ?><p class="home-tanim"><?= e(setting('home_tanim')) ?></p><?php endif; ?>
     <?= $this->insert('partials/arama-kutusu', ['sinif' => 'hero-search', 'ornek' => 'Araç veya konu ara', 'simgeli' => true]) ?>
     <?php if ($quick): ?>
     <p class="hero-quick"><span class="hero-quick-h">Sık kullanılanlar:</span>
-      <?php foreach ($quick as $t): ?><a href="<?= e(path('/araclar/' . $t['slug'])) ?>"><?= e($t['menu_label'] ?: $t['name']) ?></a><?php endforeach; ?>
+      <?php foreach ($quick as $i => $t): ?><?= $i ? ', ' : '' ?><a href="<?= e(path('/araclar/' . $t['slug'])) ?>"><?= e($t['menu_label'] ?: $t['name']) ?></a><?php endforeach; ?>
     </p>
     <?php endif; ?>
     <div class="hero-cta">
       <?php if ($earsiv && (int) $earsiv['is_active'] === 1): ?><a class="btn btn-ghost" href="<?= e(path('/araclar/' . $earsiv['slug'])) ?>"><?= icon('invoice') ?> e-Arşiv fatura kes</a><?php endif; ?>
-      <a class="more" href="<?= e(path('/araclar')) ?>">Tüm araçlar (<?= $toolCount ?>) →</a>
+      <a class="more" href="<?= e(path('/araclar')) ?>">Tüm araçlar (<?= $toolCount ?>)</a>
     </div>
   </div>
-  <div class="hero-art"><?= Theme::img('hero-home', ['loading' => 'eager', 'fetchpriority' => 'high']) ?></div>
+  <?php if (!empty($yaklasan)): ?>
+  <aside class="yaklasan" aria-labelledby="yaklasan-h">
+    <h2 id="yaklasan-h">Yaklaşan son günler</h2>
+    <ol>
+      <?php foreach ($yaklasan as $r): $d = new DateTimeImmutable((string) $r['tarih']); ?>
+      <li><a href="<?= e(path('/beyanname-takvimi') . '#t-' . (int) $r['id']) ?>">
+        <time class="yk-tarih" datetime="<?= e($d->format('Y-m-d')) ?>"><b><?= (int) $d->format('j') ?> <?= e(Takvim::AYLAR[(int) $d->format('n')]) ?></b><span><?= e(Takvim::gunAdi($d)) ?></span></time>
+        <span><span class="yk-ad"><?= e($r['baslik']) ?></span><span class="yk-kalan"><?= e(Takvim::kalanMetni((string) $r['tarih'], $bugun)) ?></span></span>
+      </a></li>
+      <?php endforeach; ?>
+    </ol>
+    <p class="yaklasan-tum"><a href="<?= e(path('/beyanname-takvimi')) ?>">Beyanname takviminin tamamı</a></p>
+  </aside>
+  <?php endif; ?>
 </section>
 
 <section class="container" aria-labelledby="facts-h">
@@ -42,8 +55,8 @@ $quick = array_slice($featured ?? [], 0, 4);
 
 <?php if ($featured): ?>
 <section class="container section">
-  <div class="section-h"><h2>Sık kullanılan araçlar</h2><a href="<?= e(path('/araclar')) ?>">Tüm araçlar →</a></div>
-  <div class="grid grid-feat"><?php foreach (array_slice($featured, 0, 9) as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t]) ?><?php endforeach; ?></div>
+  <div class="section-h"><h2>Sık kullanılan araçlar</h2><a href="<?= e(path('/araclar')) ?>">Tüm araçlar</a></div>
+  <div class="grid grid-feat"><?php foreach (array_slice($featured, 0, 9) as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t, 'ikon' => true]) ?><?php endforeach; ?></div>
 </section>
 <?php endif; ?>
 

@@ -37,7 +37,7 @@
  "dogrulamalar": [
   {
    "kosul": "satır_sayısı(param.gv_tarife_ucret) >= 4 ve değil boş_mu(hücre(param.gv_tarife_ucret; 2; 1)) ve değil boş_mu(hücre(param.gv_tarife_ucret; 4; 1))",
-   "mesaj": "Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin."
+   "mesaj": "Gelir vergisi tarifesinin dilim sınırları eksik olduğu için beyan sınırı kontrol edilemedi; Hata bildirin bağlantısından haber verin."
   },
   {
    "kosul": "birinci_secili <> 1 veya secilen_satir > 0",
@@ -787,7 +787,7 @@
      ]
     ]
    },
-   "hata": "Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin."
+   "hata": "Gelir vergisi tarifesinin dilim sınırları eksik olduğu için beyan sınırı kontrol edilemedi; Hata bildirin bağlantısından haber verin."
   }
  ]
 }

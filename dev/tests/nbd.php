@@ -7,7 +7,7 @@ declare(strict_types=1);
  * Beklenen değerlerin kaynağı: Microsoft Excel NPV ve IRR işlev yardım sayfalarındaki örnekler
  * (support.microsoft.com → "NPV function" örnek 2: 1.922,06 / −3.749,47; "IRR function": %8,66, −%2,12, −%44,35).
  * Ayrıca hepsi bağımsız olarak Python'da kesirli (fractions.Fraction) aritmetikle ve 80 adımlı ikiye bölmeyle
- * yeniden hesaplandı (2026-12-01): NPV örnek 2 = 1922.0615549, kayıplı = −3749.4650870, IRR ex2 = 0.0963454180,
+ * yeniden hesaplandı: NPV örnek 2 = 1922.0615549, kayıplı = −3749.4650870, IRR ex2 = 0.0963454180,
  * IRR (−70.000; 12.000; 15.000; 18.000; 21.000; 26.000) = 0.0866309480, 4 yıl = −0.0212448483, 2 yıl = −0.4435069413.
  */
 

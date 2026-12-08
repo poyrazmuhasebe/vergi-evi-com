@@ -91,7 +91,13 @@ ksort($testDosyalari);
 foreach (array_keys($testDosyalari) as $tf) {
     $t0 = hrtime(true);
     memory_reset_peak_usage();
-    $runTestFile($tf);
+    try {
+        $runTestFile($tf);
+    } catch (Throwable $e) {
+        // Bir dosyadaki yakalanmamış hata koşuyu sessizce kesmesin: hata sayılır, sonraki dosyalar çalışmaya devam eder
+        $fail++;
+        echo 'HATA: ' . basename($tf) . ' yarıda kaldı: ' . get_class($e) . ': ' . $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ")\n";
+    }
     gc_collect_cycles();
     if ($bellekRapor) {
         fprintf($bellekRapor, "%-36s %6.1f s  tepe %6.1f MB  kalan %6.1f MB\n", basename($tf), (hrtime(true) - $t0) / 1e9, memory_get_peak_usage() / 1048576, memory_get_usage() / 1048576);

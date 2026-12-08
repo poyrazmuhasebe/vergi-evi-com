@@ -427,7 +427,7 @@ return [
     ['034270', 'Göztepe Vergi Dairesi', 'İstanbul', ''],
     ['034271', 'Hocapaşa Vergi Dairesi', 'İstanbul', ''],
     ['034272', 'Kadıköy Vergi Dairesi', 'İstanbul', ''],
-    ['034273', 'Kocamustafapaşa Vergi Dairesi', 'İstanbul', ''],
+    ['034273', 'Kocamustafapaşa Vergi Dairesi', 'İstanbul', 'GİB Defterdarlık ve Vergi Daireleri Listesi\'nde müdürlük olarak yer alıyor; GİB İstanbul Defterdarlığı adres listesine göre 01.07.2016 itibarıyla tasfiye sürecine girdi.'],
     ['034274', 'Mecidiyeköy Vergi Dairesi', 'İstanbul', ''],
     ['034276', 'Şişli Vergi Dairesi', 'İstanbul', ''],
     ['034277', 'Üsküdar Vergi Dairesi', 'İstanbul', ''],

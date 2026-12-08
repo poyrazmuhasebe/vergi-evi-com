@@ -8,7 +8,7 @@ return [
     'icon' => 'layers',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Geçmiş yıl zararlarını yıl yıl girin; beş yıllık süre içindeki zararların cari dönem kazancından en eski yıldan başlayarak mahsubunu, süresi dolan ve sonraki yıllara devreden tutarları tablo hâlinde görün.',
+    'intro' => 'Beyan edilen zarar, geçmiş yıl zararı olarak izleyen beş yılın kazancından indirilebilir; mahsup en eski yıldan başlar, süresinde kullanılamayan zarar kaybolur.',
     'content' => <<<'HTML'
 <h2>Geçmiş yıl zararı nasıl mahsup edilir?</h2>
 <p>Kurumlar vergisi mükellefleri, bir hesap döneminde oluşan beyan edilmiş zararı izleyen beş hesap döneminin kazancından indirebilir (5520 sayılı Kurumlar Vergisi Kanunu md. 9/1-a). Gelir vergisinde ticari, zirai ve serbest meslek kazancı zararları için de aynı beş yıllık süre geçerlidir (193 sayılı Gelir Vergisi Kanunu md. 88). Süre içinde kullanılamayan zarar kaybolur; beş yıldan fazla nakledilemez.</p>

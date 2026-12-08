@@ -521,7 +521,7 @@ final class Degerlendirici
         }
     }
 
-    // ------------------------------------------------------------------ Dalga 3a ekleri (docs/panel/formul-dil-ekleri.md)
+    // ------------------------------------------------------------------ Formül dili ekleri
 
     /** Ayın gün sayısı. */
     private static function ayGun(int $y, int $m): int

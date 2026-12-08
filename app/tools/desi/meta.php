@@ -5,12 +5,12 @@ return [
     'slug' => 'desi-hesaplama',
     'name' => 'Desi Hesaplama (Kargo Hacim Ağırlığı)',
     'menu_label' => 'Desi Hesaplama',
-    'short_desc' => 'Koli ölçülerinden desi ve hacimsel ağırlığı hesaplayın; gerçek ağırlıkla karşılaştırıp kargo ücretine esas değeri ve çok kolide toplam desiyi görün.',
+    'short_desc' => 'Koli ölçülerinden desi ve hacimsel ağırlığı çıkarır, gerçek ağırlıkla karşılaştırıp kargo ücretine esas değeri gösterir.',
     'category' => 'ticari-hesaplamalar',
     'icon' => 'calc',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Kolinin en, boy ve yüksekliğini santimetre olarak girin, kargo firmanızın kullandığı böleni seçin. Araç koli başı ve toplam desiyi, gerçek ağırlıkla karşılaştırarak ücrete esas değeri gösterir. Desi için resmî bir standart yoktur; faturanızdaki değer esastır.',
+    'intro' => 'Kolinin kargo ücreti desi ile gerçek ağırlıktan hangisi büyükse onun üzerinden hesaplanır; desi, kolinin kapladığı hacmi ağırlığa çeviren ticari bir ölçüdür. Desi için resmî bir standart yoktur, faturanızdaki değer esastır.',
     'content' => <<<'HTML'
 <h2>Desi nedir?</h2>
 <p>Desi, bir gönderinin kapladığı hacmi ağırlık birimine çeviren ticari bir ölçüdür. Hafif ama büyük bir koli araçta ağır ama küçük bir paket kadar yer kapladığı için kargo şirketleri ücreti yalnız teraziye göre değil, hacme göre de hesaplar. Uluslararası taşımada aynı kavram <strong>hacimsel ağırlık</strong> (boyutsal ağırlık) adıyla kilogram cinsinden kullanılır.</p>

@@ -151,3 +151,18 @@ $eq('.ics: Aralık 2026 olayları (25, 28, 31 Aralık) dahil', [str_contains($t6
     str_contains($t6Ics, 'DTSTART;VALUE=DATE:20261231')], [true, true, true]);
 $t6Db->delete('takvim', 'id = ?', [$t6GId]);
 TK::flush();
+
+// Abonelik kutusu: https adresi + webcal bağlantısı; ay süzgeci abonelik adresine girmez, kitle/tür girer; ics yenileme aralığı önerir
+$t6Ab = static function (string $html): array {
+    preg_match('#<input type="text" readonly spellcheck="false" value="([^"]*)" data-embed-code>#', $html, $a);
+    preg_match('#href="(webcal://[^"]*)"#', $html, $w);
+    return [html_entity_decode($a[1] ?? ''), html_entity_decode($w[1] ?? '')];
+};
+$t6AbTum = $t6Ab($t6Html);
+$t6AbSuz = $t6Ab($t6Sayfa(['ay' => '3', 'tur' => 'kdv']));
+$t6Ics = TK::ics([], 'ornek.test', 'Takvim');
+$eq('takvim aboneliği: adres, webcal, süzgeç, yenileme aralığı', [
+    $t6AbTum[0], $t6AbTum[1] === preg_replace('#^https?://#', 'webcal://', $t6AbTum[0]),
+    $t6AbSuz[0], str_contains($t6Html, 'Google Takvim') && str_contains($t6Html, 'Outlook') && str_contains($t6Html, 'iPhone'),
+    str_contains($t6Ics, "\r\nREFRESH-INTERVAL;VALUE=DURATION:PT12H\r\n"), str_contains($t6Ics, "\r\nX-PUBLISHED-TTL:PT12H\r\n"),
+], [url('/beyanname-takvimi.ics'), true, url('/beyanname-takvimi.ics') . '?tur=kdv', true, true, true]);

@@ -192,7 +192,7 @@ final class Dizin
             if (!is_dir($k)) {
                 @mkdir($k, $i > 0 ? 0700 : 0775, true);
             }
-            // Yedek klasör paylaşılan geçici dizinde ve adı tahmin edilebilir (denetim N1): yalnız bu sürecin kullanıcısına ait,
+            // Yedek klasör paylaşılan geçici dizinde ve adı tahmin edilebilir: yalnız bu sürecin kullanıcısına ait,
             // bağlantı (symlink) olmayan ve grup/diğerlerine izin vermeyen klasör kabul edilir; parçalar orada yalnız serialize
             // biçiminde tutulur (PHP olarak include edilmez).
             if ($i > 0 && !self::guvenliYedek($k)) {

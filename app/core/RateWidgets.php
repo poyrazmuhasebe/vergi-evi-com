@@ -15,7 +15,17 @@ final class RateWidgets
 {
     public const NAMES = ['asgari-ucret', 'gv-ucret', 'gv-diger', 'sgk-sinirlar', 'kidem-tavani', 'gecikme-zammi', 'damga-stopaj', 'kira-artis', 'yiufe',
         'amortisman', 'hesap-plani', 'tufe', 'defter-hadleri', 'fatura-siniri', 'damga-1', 'parametreler',
-        'ts-harclar', 'ts-belge', 'ts-ttsg', 'ts-oda', 'kredikarti', 'doviz-kurlari'];
+        'ts-harclar', 'ts-belge', 'ts-ttsg', 'ts-oda', 'kredikarti', 'doviz-kurlari', 'kidem-tavan-donem',
+        'zam-tablosu-2027', 'zam-gunlugu-2027', 'mtv-2027', 'harc-2027', 'resmi-tatiller-2027'];
+
+    /**
+     * Yıllı tablolar (ad-YYYY; yıl adın içinde, sayfa o yılı konu edinir): yeni yılın zam ve oran tablosu, değişiklik günlüğü, MTV ve
+     * harç tutarları (App\Core\YeniYil), resmî tatiller (App\Core\ResmiTatiller). NAMES'teki yıl örnektir; her yıl yazılabilir.
+     */
+    private const YILLI = '/^(zam-tablosu|zam-gunlugu|mtv|harc|resmi-tatiller)-(20\d\d)$/';
+
+    /** Yıllık tablonun üstünde yeni yıl durumunu gösteren kalem (YeniYil::durumHtml): açıklanmadıysa ne zaman ve nasıl işleneceği. */
+    private const YIL_DURUMU = ['asgari-ucret' => 'asgari-ucret', 'sgk-sinirlar' => 'sgk', 'gv-ucret' => 'gelir-vergisi'];
 
     /**
      * Sayfanın HTTP önbellek üst sınırı (sn; null = varsayılan). {{tablo:doviz-kurlari}} TCMB'ye ulaşamayıp önbellekteki son kuru
@@ -54,9 +64,10 @@ final class RateWidgets
      *  - yasalfaiz:oran|baslangic|onceki-oran|ticari|sonraki-gun               (kanuni faiz dönemleri ve ticari temerrüt faizi; OranTablolari)
      *  - zam:son-donem|ssk-oran|memur-oran|memur-fark|memur-tsz|sonraki-donem|sonraki-veri-ay|sonraki-tarih|sonraki-tsz|sonraki-esik|
      *        en-dusuk|en-dusuk-donem                                           (OranTablolari::zamDonemleri; emeklizam_en_dusuk_*)
+     *  - yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY                 yılın zam ve oran kalemlerinden açıklananlar (YeniYil::metin)
      * Bilinmeyen ad alanı/anahtar ya da çözülemeyen değer: boş metin + hata günlüğü (yer tutucu sayfada çiğ görünmez).
      */
-    public const METIN = ['deger', 'tufe', 'yiufe', 'kira', 'reeskont', 'kredikarti', 'gecikme', 'yasalfaiz', 'zam'];
+    public const METIN = ['deger', 'tufe', 'yiufe', 'kira', 'reeskont', 'kredikarti', 'gecikme', 'yasalfaiz', 'zam', 'yeniyil'];
 
     public static function apply(string $html): string
     {
@@ -94,7 +105,7 @@ final class RateWidgets
     /**
      * Tablo hücrelerinden kısa sayı/tarih olanlara "n" sınıfı ekler (CSS: .tbl-oran td.n bölünmez; metin hücreleri sarılır).
      * Ölçüt: tek satır (br yok), etiketsiz metin en çok 24 karakter ve 3 sözcük, en az bir rakam, ";" ve 6+ harfli sözcük yok ("%27,83", "30.000,00 TL", "binde 9,48",
-     * "01.12.2026", "Sıra No 1"). Böylece dar ekranda oran tabloları metin sütunlarını sararak makul genişlikte kalır (denetim C1).
+     * "01.12.2026", "Sıra No 1"). Böylece dar ekranda oran tabloları metin sütunlarını sararak makul genişlikte kalır.
      */
     public static function sayiHucreleri(string $html): string
     {
@@ -277,6 +288,9 @@ final class RateWidgets
                 }
                 return str_ends_with($key, 'oran') ? Num::format($sec[1]) : $tarih($sec[0]);
         }
+        if ($ns === 'yeniyil') {
+            return YeniYil::metin($key);
+        }
         // /oranlar kart değeri ek ad alanları (asgari, sgk, kidem, ydo, gv, memur, defter; CardValue)
         return in_array($ns, CardValue::METIN, true) ? CardValue::metin($ns, $key) : null;
     }
@@ -290,7 +304,7 @@ final class RateWidgets
     private static ?array $gruplar = null;
 
     /**
-     * {{deger:x}} yalnız Yıllık Parametreler'i okur (denetim S6): settings satırı sgroup = 'parametreler' olan anahtar, satırı henüz
+     * {{deger:x}} yalnız Yıllık Parametreler'i okur: settings satırı sgroup = 'parametreler' olan anahtar, satırı henüz
      * eklenmemiş kod parametresi (Tax::DEFAULTS / araç meta.php 'settings') ya da DEGER_IZINLI. Diğer gruplar (genel, gizli, iletişim,
      * e-posta, güvenlik, analitik, e-Arşiv…) içerik yazarı tarafından sayfaya basılamaz (ör. WhatsApp numarası, saklama süreleri).
      */
@@ -328,7 +342,7 @@ final class RateWidgets
 
     /**
      * İçeriğin yer tutucularla ({{kira:oran}}, {{tablo:yiufe}} …) çektiği verinin en yeni yazım tarihi; yer tutucu yoksa null
-     * (dış denetim S2b). Otomatik güncelleme (OG) ve yönetim paneli parametreyi değiştirince settings.updated_at ya da yayındaki
+     * Otomatik güncelleme (OG) ve yönetim paneli parametreyi değiştirince settings.updated_at ya da yayındaki
      * param_values.updated_at ilerler; sayfa metni (pages.updated_at) değişmez. Oran sayfasının görünür "Son güncelleme" tarihi,
      * JSON-LD dateModified ve sitemap lastmod bu tarihle metin tarihinin en yenisidir (PageController::modified).
      * Yalnız sayfanın gerçekten okuduğu anahtarlar sayılır (dataKeys; sahte tazelik yok). Panel ayarı yalnız değer değişince yazılır.
@@ -508,6 +522,28 @@ final class RateWidgets
 
     public static function render(string $name): string
     {
+        if (preg_match(self::YILLI, $name, $m)) {
+            $yil = (int) $m[2];
+            return match ($m[1]) {
+                'zam-tablosu' => YeniYil::tabloHtml($yil),
+                'zam-gunlugu' => YeniYil::gunlukHtml($yil),
+                'mtv' => YeniYil::mtvHtml($yil),
+                'harc' => YeniYil::harcHtml($yil),
+                default => ResmiTatiller::tabloHtml($yil),
+            };
+        }
+        if (isset(self::YIL_DURUMU[$name])) {
+            return YeniYil::durumHtml(self::YIL_DURUMU[$name]) . self::yillik($name);
+        }
+        return self::yillik($name);
+    }
+
+    private static function yillik(string $name): string
+    {
+        if ($name === 'kidem-tavan-donem') {
+            // Dönem dönem tavan (2024'ten bugüne + sonraki yarıyıl "Bekleniyor"): kıdem aracının sayfasındaki tabloyla aynı kaynak
+            return TutarTablolari::tabloHtml($name);
+        }
         if ($name === 'kira-artis') {
             // Aylık tablo (yıllık sütun düzeni değil): app/tools/kiraartis, aynı veri kaynağı (kira_artis_tablosu); son 24 ay, en yeni üstte
             return \App\Tools\Kiraartis\Calculator::widget(24);

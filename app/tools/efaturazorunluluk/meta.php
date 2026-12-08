@@ -7,7 +7,7 @@ return [
     'category' => 'fatura-ve-belge',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Defter türünüzü, yıllık brüt satış hasılatınızı ve faaliyetinizi girin; e-Fatura, e-Arşiv fatura ve e-Serbest Meslek Makbuzu için zorunluluğun olup olmadığını, hangi tarihten itibaren başladığını ve dayanağını görün.',
+    'intro' => 'e-Fatura, e-Arşiv fatura ve e-Serbest Meslek Makbuzu zorunluluğu hasılata, defter türüne ve faaliyete göre farklı tarihlerde başlar; sonuç başlangıç tarihini dayanağıyla birlikte söyler.',
     'content' => <<<'HTML'
 <h2>Kâğıt fatura ne zaman kalkıyor?</h2>
 <p>e-Arşiv fatura uygulamasına dahil olmayan mükellefler için kâğıt fatura kullanımı 509 Sıra No.lu VUK Genel Tebliğinin IV.2.4.3 bölümüyle aşamalı olarak sona erdirildi. 573 Sıra No.lu Tebliğ ile 1.1.2025–31.12.2025 arasında vergiler dahil toplam tutarı <strong>3.000 TL'yi aşan</strong> faturaların e-Arşiv olarak düzenlenmesi, 1.1.2026'dan itibaren ise tutarına bakılmaksızın tüm faturaların e-Arşiv olması öngörüldü. 31.12.2025 tarihli Resmî Gazete'de yayımlanan 589 Sıra No.lu Tebliğ bu takvimi işletme hesabı esasına göre defter tutanlar ile basit usul mükellefleri için bir yıl uzattı.</p>

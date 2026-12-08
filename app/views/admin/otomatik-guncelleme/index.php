@@ -1,6 +1,6 @@
 <?php
 /**
- * Yönetim paneli: Otomatik güncelleme (iş "OG"). Kaynak listesi, ayar, cron yardımı, onay bekleyen öneriler, geçmiş.
+ * Yönetim paneli: Otomatik güncelleme. Kaynak listesi, ayar, cron yardımı, onay bekleyen öneriler, geçmiş.
  * Sorgulama istemci güdümlüdür: assets/js/admin-guncelleme.js seçili kaynakları tek tek POST eder (…/sorgula).
  * JS kapalıyken: sayfa, ayar formları, öneri onay/ret ve geri al çalışır; sorgu düğmeleri gizlidir ("JS gerekir" notu).
  * Süzme (q/kategori/siklik/durum/mod) burada yapılır (params.php kalıbı); JS açıkken admin-liste.js tarayıcıda süzer.
@@ -11,7 +11,6 @@ use App\Core\AdminListe as L;
 
 $this->layout('layouts/admin', ['title' => 'Otomatik güncelleme', 'active' => 'otomatik-guncelleme']);
 
-// Sözleşme: ozel-gelistirme-paketi/otomatik-guncelleme/altyapi/GORUNUM-VERILERI.md
 $ayar = isset($ayar) && is_array($ayar) ? $ayar : [];
 $aktif = !empty($ayar['aktif']);
 $tablolarHazir = !array_key_exists('tablolar_hazir', $ayar) || !empty($ayar['tablolar_hazir']);
@@ -42,7 +41,7 @@ if ($sonCron !== null) {
         if (($__g['tetik'] ?? '') !== 'cron' || substr((string) ($__g['zaman'] ?? ''), 0, 10) !== $__gun) { continue; }
         if (($__g['durum'] ?? '') === 'izleme') { continue; }
         $__n++;
-        // M8 (dalga 1 denetimi): karantina / eksik / okunamadı "güncel" sayılmaz
+        // M8: karantina / eksik / okunamadı "güncel" sayılmaz
         $__d = (string) ($__g['durum'] ?? '');
         $__t = $__d === 'hata' ? 'hata' : ($__d === 'karantina' ? 'karantina' : (in_array($__d, ['eksik', 'okunamadi'], true) ? 'eksik'
             : (!empty($__g['uygulandi']) ? 'guncellendi' : (($__g['onay_durumu'] ?? '') === 'bekliyor' ? 'bekliyor' : ($__d === 'guncel' || $__d === 'guncelleme_var' ? 'guncel' : 'hata')))));

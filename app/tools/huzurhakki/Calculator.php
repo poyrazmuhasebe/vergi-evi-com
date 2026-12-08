@@ -34,7 +34,7 @@ final class Calculator
     public static function tesvikSecimi(?string $v, bool $gonderildi): string
     {
         if (!$gonderildi) {
-            return 'yok'; // ilk açılış: teşvik uygulanmaz (kullanıcı kararı 2026-12-02); teşvik şartları işverene göre değişir
+            return 'yok'; // ilk açılış: teşvik uygulanmaz; teşvik şartları işverene göre değişir
         }
         return $v === '1' ? 'imalat' : (isset(self::TESVIK[(string) $v]) ? (string) $v : 'yok');
     }

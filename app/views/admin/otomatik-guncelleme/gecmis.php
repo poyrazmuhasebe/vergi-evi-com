@@ -1,6 +1,6 @@
 <?php
 /**
- * Otomatik güncelleme: tüm geçmiş (sayfalı). Değişkenler (GORUNUM-VERILERI.md): $kayitlar, $sayfa, $sayfaSayisi, $toplam, $f (kod/durum/onay),
+ * Otomatik güncelleme: tüm geçmiş (sayfalı). Değişkenler: $kayitlar, $sayfa, $sayfaSayisi, $toplam, $f (kod/durum/onay),
  * $kaynaklar, $yollar. Süzgeç GET ile (JS kapalıyken de çalışır).
  *
  * @var App\Core\View $this

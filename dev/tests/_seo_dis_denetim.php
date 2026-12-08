@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Dış denetim Departman 2 (SEO) düzeltmeleri (docs/denetim/dis-denetim/D2.md, Aşama 3):
+ * SEO düzeltmeleri (Aşama 3):
  *  S1  /gom: <link rel="canonical"> yok, meta noindex kalır; og:url ve JSON-LD @id tabanı ($seo->canonical) korunur.
  *  S2a Araç sayfasındaki görünür "Son güncelleme" = JSON-LD dateModified = sitemap lastmod (Seo::contentDate).
  *  S2b Oran sayfası tarihi = metin tarihi ile yer tutucu verisinin (settings / yayındaki param_values) tarihinin en yenisi;

@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * P2 — Ticaret sicili harçları (02.12.2026; kaynak docs/arastirma/yeni-araclar/p2-ito-harc.md). İdempotent.
+ * P2 — Ticaret sicili harçları. İdempotent.
  *  - pages (section oranlar) ticaret-sicili-harclari: database/content/oranlar.php'den, YALNIZ sayfa yoksa (0054 kalıbı). Tablolar
  *    {{tablo:ts-harclar|ts-belge|ts-ttsg|ts-oda}} ile App\Core\OranTablolari'dan, şirket kuruluş masrafı aracının parametrelerinden canlı üretilir.
  *  - seo_meta page:ticaret-sicili-harclari ve tool:sirket-kurulus-masrafi-hesaplama: kayıt yoksa ya da başlık ve açıklaması boşsa database/content/seo.php'den.

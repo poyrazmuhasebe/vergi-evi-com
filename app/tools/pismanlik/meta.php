@@ -4,11 +4,12 @@ declare(strict_types=1);
 return [
     'slug' => 'pismanlik-zammi-hesaplama',
     'name' => 'Pişmanlık Zammı ve Gecikme Faizi Hesaplama',
+    'short_desc' => 'Pişmanlıkla verilen beyannamede pişmanlık zammı (VUK md. 371), ikmalen ya da re\'sen tarhiyatta gecikme faizi (VUK md. 112); her ay kendi oranıyla.',
     'category' => 'faiz-ve-gecikme',
     'icon' => 'clock',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Pişmanlıkla verilen beyannamede ödenecek pişmanlık zammını (VUK md. 371) ya da ikmalen veya re\'sen tarhiyatta gecikme faizini (VUK md. 112) aylık dönem dönem, her dönemin oranıyla hesaplayın.',
+    'intro' => 'Vergi ziyaını kendiliğinden bildiren mükellefe vergi ziyaı cezası kesilmez; karşılığında geç ödenen vergiye pişmanlık zammı (VUK md. 371) eklenir. İkmalen ya da re\'sen tarhiyatta ise gecikme faizi (VUK md. 112) uygulanır.',
     'content' => <<<'HTML'
 <h2>Pişmanlık zammı nedir?</h2>
 <p>Vergi Usul Kanunu'nun 371. maddesi, beyana dayanan vergilerde vergi ziyaına yol açan mükellefin bu durumu kendiliğinden vergi dairesine bildirmesi halinde vergi ziyaı cezası kesilmemesini düzenler. Buna "pişmanlık ve ıslah" denir. Cezanın kesilmemesinin karşılığında, geç ödenen vergiye <strong>pişmanlık zammı</strong> eklenir. Zammın oranı 6183 sayılı Kanun'un 51. maddesindeki gecikme zammı oranıdır: 27.11.2026'dan itibaren aylık <strong>%3,2</strong> (12028 sayılı Cumhurbaşkanı Kararı), 13.11.2025–26.11.2026 arasında aylık %3,7, 21.05.2024–12.11.2025 arasında aylık %4,5.</p>

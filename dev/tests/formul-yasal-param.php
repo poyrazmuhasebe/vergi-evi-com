@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Formüle gömülü yasal oranların Yıllık Parametreler'e taşınması (2026-12-02 temizlik turu; dalga 3b denetimi M1 / bulgu 2)
+ * Formüle gömülü yasal oranların Yıllık Parametreler'e taşınması
  * ve aynı turun kod düzeltmeleri (dev/test-araclar.php yükler: $eq, $near, $err, $d, $tz).
  *  1. Taşınan her anahtar formül beyaz listesinde, settings satırı yokken meta.php varsayılanını verir ve koddaki formul.json'larda kullanılır.
  *  2. Parametre değişince koddaki formül (yayına alınmış) ile koddaki yedek hesap AYNI yeni sonucu verir; taban testleri param
@@ -174,7 +174,7 @@ $eq('girdi kesilmesi: dizi sınırı', App\Controllers\ToolController::girdiKesi
 $eq('girdi kesilmesi: max_input_vars', App\Controllers\ToolController::girdiKesildi(['a' => array_fill(0, 250, '1'), 'b' => array_fill(0, 250, '1'), 'c' => array_fill(0, 250, '1'),
     'd' => array_fill(0, 250, '1')]), (int) ini_get('max_input_vars') <= 1000);
 
-// --- Y1 denetimi B (M2): binekoto amortOran çıktısı da parametreden (param 40, ömür 4, azalan → %40; formül = kod)
+// --- binekoto amortOran çıktısı da parametreden (param 40, ömür 4, azalan → %40; formül = kod)
 $ypBo = static function (): array {
     $in = ['yil' => '2026', 'muaf' => '', 'kiraya' => '', 'kira_tur' => 'aylik', 'ay_sayisi' => '12', 'gun' => '', 'kira_ay' => '1', 'kdv_orani' => '20',
         'kdv_istisna' => '', 'edinim' => '2026-01-10', 'vergi' => 'gider', 'ikinci_el' => '', 'omur' => '4', 'yontem' => 'azalan', 'kira' => '',

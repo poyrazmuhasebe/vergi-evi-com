@@ -5,7 +5,7 @@ return [
     'slug' => 'tutari-yaziya-cevirme',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Fatura, çek, senet ve makbuz için para tutarını Türkçe yazıya çevirin: "Yalnız bin iki yüz otuz dört Türk lirası elli kuruş". Ayrık veya birleşik yazım, büyük harf ve kopyalama seçenekleriyle.',
+    'intro' => 'Tutarı yazıya çevirirken rakamlar sağdan üçerli gruplara ayrılır, her grup basamak adıyla okunur ve sonradan ekleme yapılmasın diye başa "Yalnız" yazılır: "Yalnız bin iki yüz otuz dört Türk lirası elli kuruş".',
     'content' => <<<'HTML'
 <h2>Tutar yazıya nasıl çevrilir?</h2>
 <p>Rakamla yazılan bir tutar, sağdan sola üçerli gruplara ayrılır ve her grup kendi basamak adıyla okunur: birler, bin, milyon, milyar, trilyon. Her üçlü grup önce yüzler, sonra onlar, en son birler basamağıyla yazılır. Lira kısmının ardından "Türk lirası", kuruş kısmının ardından "kuruş" eklenir ve metnin başına, sonradan ekleme yapılmasını önlemek için "Yalnız" yazılır.</p>

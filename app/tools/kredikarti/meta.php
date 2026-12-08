@@ -10,7 +10,7 @@ return [
     'icon' => 'clock',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Ekstredeki dönem borcunu, kart limitini ve son ödeme tarihine kadar ödediğiniz tutarı girin; asgari ödeme tutarı, ödenmeyen kısma işleyecek akdi ve gecikme faizi, KKDF ve BSMV ile sonraki ekstreye devreden borç TCMB azami oranlarıyla hesaplanır.',
+    'intro' => 'Dönem borcunun tamamı son ödeme tarihine kadar ödenirse faiz işlemez; bir kısmı ödenmezse akdi faiz, asgari ödemenin altında kalınırsa gecikme faizi de işler. Oranlar TCMB\'nin belirlediği azami oranlardır, KKDF ve BSMV faize eklenir.',
     'content' => <<<'HTML'
 <h2>Kredi kartında faiz ne zaman işler?</h2>
 <p>Ekstredeki dönem borcunun tamamı son ödeme tarihine kadar ödenirse faiz işlemez. Borcun bir kısmı ödenmezse iki tür faiz söz konusudur:</p>

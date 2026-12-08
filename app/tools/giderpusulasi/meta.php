@@ -8,7 +8,7 @@ return [
     'icon' => 'receipt',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Esnaf muaflığındaki kişilerden, mükellef olmayanlardan ve çiftçilerden yaptığınız mal ve hizmet alımlarında gider pusulası veya müstahsil makbuzu tutarını, alım türüne göre GVK 94 stopajını ve satıcıya ödenecek neti brütten nete ya da netten brüte hesaplayın.',
+    'intro' => 'Esnaf muafından ya da mükellef olmayandan mal veya hizmet alındığında belgeyi satıcı değil alıcı düzenler: gider pusulası. Alıcı ödemeden alım türüne göre GVK 94 stopajını keser.',
     'content' => <<<'HTML'
 <h2>Gider pusulası nedir, ne zaman düzenlenir?</h2>
 <p>Gider pusulası, Vergi Usul Kanunu'nun 234. maddesine göre birinci ve ikinci sınıf tüccarlar, serbest meslek erbabı ve defter tutan çiftçiler tarafından, <strong>vergiden muaf esnafa</strong> yaptırılan işler ve onlardan satın alınan mallar ile vergi mükellefi olmayanlardan alınan mal ve hizmetler için düzenlenir. Belge iki nüsha düzenlenir, işi yapan veya malı satan tarafından imzalanır ve bir nüshası ona verilir. Satıcı fatura düzenleyemeyen biri olduğu için gider pusulası, alıcının fatura yerine geçen gider belgesidir.</p>

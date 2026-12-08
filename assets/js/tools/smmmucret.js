@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = tarife(), kdv = oran('kdv_genel', 20), so = oran('stopaj_smm', 20), grup = V.iller[il];
     const satirT = t && t[satir] ? t[satir][grup - 1] : undefined;
     const taban = basit ? satirT : (Array.isArray(satirT) ? satirT[isci] : undefined);
-    if (typeof taban !== 'number') throw new Error('Bu hesap için gerekli tarife tutarı tanımlı değil; lütfen daha sonra tekrar deneyin.');
+    if (typeof taban !== 'number') throw new Error('Seçilen hizmet ve il grubu için tarifede tutar yok; ücret hesaplanamadı. Bu eksiği Hata bildirin bağlantısından iletin.');
     const ilv = []; let ilaveOran = 0;
     Object.entries(V.ilaveler).forEach(([k, [o, l]]) => { if (ilaveler.includes(k)) { ilaveOran += o; ilv.push([l, r2(taban * o / 100)]); } });
     if (sube > 0) { const o = Math.min(sube * V.subeOrani, V.subeTavan); ilaveOran += o; ilv.push([subeEt(sube), r2(taban * o / 100)]); }

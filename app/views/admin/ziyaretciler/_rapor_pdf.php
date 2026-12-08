@@ -1,14 +1,14 @@
 <?php
 /**
- * Anonim PDF rapor formu (docs/planlar/pdf-rapor/D3.md). Ziyaretçiler → Bugünün özeti ve Arama kayıtları sayfalarında.
+ * Anonim PDF rapor formu. Ziyaretçiler → Bugünün özeti ve Arama kayıtları sayfalarında.
  * Değişken: $tur ('ziyaretci' | 'arama'): formun ana raporu ve bulunduğu sayfa. Genel rapor düğmesi yalnız iki izni de ('ayar' + 'seo')
  * olan yöneticiye görünür (formaction ile ayrı uç; JS gerekmez). GET formu: dönem seçimi + özel aralık (JS kapalıyken tarih alanları
  * hep görünür, sunucu doğrular; JS açıkken yalnız "Özel aralık" seçiliyken — assets/js/admin-rapor-pdf.js).
  * Geçersiz dönemde controller buraya (#rapor-pdf) döner: uyarı ve girilen değerler RaporController::GIRDI tek seferlik iletisinden.
- * Kalıcı ziyaretçi verisi beklemesinde (iletide 'neden' dolu; QA n4) uyarının altında Kurulum kontrolleri (Özet; yalnız tam yönetici
+ * Kalıcı ziyaretçi verisi beklemesinde (iletide 'neden' dolu) uyarının altında Kurulum kontrolleri (Özet; yalnız tam yönetici
  * görür) ve Hata günlüğü ('sistem' izni) bağlantıları — yönetim yolu iletiye yazılmaz, admin_path ile üretilir.
- * QA n5 (kabul edilen risk, kullanıcı kararı): örtüşen çok sayıda raporun aynı kişiye verilmemesi için kısa not.
- * Faz D: hiçbir dönem bugünü içermez — tarih alanlarının en büyüğü dün; özel aralık en az Donem::EN_KISA_OZEL gün (başlangıcın en büyüğü
+ * Kabul edilen risk: örtüşen çok sayıda raporun aynı kişiye verilmemesi için kısa not.
+ * Hiçbir dönem bugünü içermez — tarih alanlarının en büyüğü dün; özel aralık en az Donem::EN_KISA_OZEL gün (başlangıcın en büyüğü
  * dün − 6); "Bu ay" henüz yeterli tam gün yokken (ayın 1–7'si) devre dışı ve nedeni yazılı (Donem::coz ile aynı kural; sunucu yine doğrular).
  * @var App\Core\View $this
  */

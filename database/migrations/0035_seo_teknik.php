@@ -7,7 +7,7 @@ use App\Core\Seo;
 use App\Core\Tools;
 
 /*
- * Teknik SEO (2026-12, docs/seo/SEO_PLANI.md Departman A):
+ * Teknik SEO:
  *  - tools.content_updated_at: yalnız içerik/SSS/açıklama değişince güncellenen tarih (sitemap lastmod, JSON-LD dateModified);
  *    tools.updated_at her satır güncellemesinde (sıra, menü etiketi, toplu içe aktarma) değiştiği için güvenilir değildi.
  *  - pages.published_at: Article datePublished.

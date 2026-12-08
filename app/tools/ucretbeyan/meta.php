@@ -5,13 +5,13 @@ return [
     'slug' => 'ucret-geliri-beyan-kontrolu',
     'name' => 'Ücret Geliri Beyan Kontrolü',
     'menu_label' => 'Ücret Beyan Kontrolü',
-    'short_desc' => 'Birden fazla işverenden ücret alanlar için yıllık beyanname gerekip gerekmediğini GVK 86/1-b sınırlarıyla kontrol edin, tahmini ödenecek veya iade edilecek vergiyi görün.',
+    'short_desc' => 'Birden fazla işverenden ücret aldıysanız GVK 86/1-b sınırlarına göre yıllık beyanname vermeniz gerekir mi?',
     'keywords' => 'ücret beyannamesi, iki işveren, birden fazla işveren, ikinci işveren, maaş beyanı, yıllık gelir vergisi beyannamesi, beyan sınırı, gvk 86',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'briefcase',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Yıl içinde çalıştığınız her işverenden aldığınız yıllık gelir vergisi matrahını ve bordroda hesaplanan vergiyi girin. Araç, ücret gelirinizi yıllık beyannameyle bildirmeniz gerekip gerekmediğini gerekçesiyle gösterir ve toplam matrah üzerinden tahmini ek vergiyi hesaplar.',
+    'intro' => 'Ücret kural olarak işverenin her ay kestiği vergiyle vergilenir ve ayrıca beyan edilmez; birden fazla işverenden ücret alınınca bu kuralın sınırları devreye girer. Beyan gerekiyorsa ödenecek tahmini ek vergi de aynı ekranda.',
     'content' => <<<'HTML'
 <h2>Ücret geliri ne zaman beyan edilir?</h2>
 <p>Ücretler kural olarak işveren tarafından her ay kesinti (tevkifat) yoluyla vergilendirilir ve ücretli ayrıca beyanname vermez. 193 sayılı Gelir Vergisi Kanunu'nun (GVK) 86. maddesinin birinci fıkrasının (b) bendi bu kuralın sınırlarını çizer. Tamamı kesinti yoluyla vergilendirilmiş ücretlerde yıllık beyanname şu durumlarda gerekir:</p>

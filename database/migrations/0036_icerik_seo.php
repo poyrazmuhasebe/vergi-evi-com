@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * İçerik SEO (Departman B, 2026-12-01; docs/seo/SEO_PLANI.md). Panelden değiştirilmiş değerlere dokunulmaz: her alan yalnız
+ * İçerik SEO. Panelden değiştirilmiş değerlere dokunulmaz: her alan yalnız
  * önceki varsayılanla BİREBİR aynıysa (ya da kayıt/alan hiç yoksa/boşsa) güncellenir (0009/0029/0030 deseni). İdempotent.
  *  - seo_meta tool:*, category:* ve page:kira-artis-orani (database/content/seo.php; kira artış aracı ile oran sayfası ayrıştırıldı):
  *    kaydı olmayan araç/kategori rotası eklenir; başlık ve açıklama ayrı ayrı, yalnız aşağıdaki eski varsayılanlardan birine

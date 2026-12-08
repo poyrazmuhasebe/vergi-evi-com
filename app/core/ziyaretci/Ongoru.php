@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Ziyaretci;
 
 /**
- * "Bugünün özeti" ekranının karşılaştırma metinleri ve kurallı öngörü satırları (Z3; saf PHP, veritabanına dokunmaz, test edilebilir).
+ * "Bugünün özeti" ekranının karşılaştırma metinleri ve kurallı öngörü satırları (saf PHP, veritabanına dokunmaz, test edilebilir).
  * Kurallar bilinçli olarak basittir; "yapay zekâ" yorumu yoktur. Düşük trafikte (AZ_VERI'den az ziyaret) yüzde verilmez: küçük sayılarda
  * %50 gibi oranlar yanıltıcıdır (2 → 3 ziyaret "%50 artış" olur). O durumda sayı farkı ve "az veri" notu yazılır.
  * Bugün yarım gündür: karşılaştırmalar dünün ve geçen haftanın AYNI SAATİNE KADAR başlamış ziyaretlerle yapılır (Rapor::ziyaretOzeti $basKadar).

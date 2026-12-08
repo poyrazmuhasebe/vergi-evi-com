@@ -101,7 +101,7 @@ function dev_mysql_schema_snapshot(PDO $pdo): array
 }
 
 /**
- * Şema koruması (denetim K1, 2026-12-05): database.sql'den YENİ kurulmuş veritabanında, seed'in "uygulandı" saydığı (schema_migrations'ta
+ * Şema koruması: database.sql'den YENİ kurulmuş veritabanında, seed'in "uygulandı" saydığı (schema_migrations'ta
  * kayıtlı) migration'ları sırayla yeniden koşar. Kayıtlı olmayanlar (yeni eklenmiş, database.sql henüz yeniden üretilmemiş) zaten bekleyen
  * migration olarak koşacağı için denetlenmez.
  * Migration'lar idempotenttir; schema.sql en güncel şemayı içeriyorsa hiçbiri tablo/sütun/indeks eklemez ya da değiştirmez.

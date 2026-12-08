@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * OG v2 İP-1 gölge altyapısı testleri (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK):
+ * Gölge altyapısı testleri (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK):
  *  - Database iç içe işlem (SAVEPOINT), açık işlemde begin reddi
  *  - Cache gölge kipi: dosya okunmaz/yazılmaz/silinmez; Arama\Dizin ve RateLimit gölgede dosyaya dokunmaz
  *  - Tax::izle (çalışma anı izi; clientParams ortak paketi "taşıma" sayılır)

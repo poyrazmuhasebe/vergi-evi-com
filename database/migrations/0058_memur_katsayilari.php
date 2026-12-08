@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Memur maaş katsayıları oran sayfası (02.12.2026; kaynak docs/arastirma/yeni-araclar/oran-memur-maas-katsayilari.md). İdempotent.
+ * Memur maaş katsayıları oran sayfası. İdempotent.
  * İçerik database/content/oranlar.php ('memur-maas-katsayilari', sıra 76) ve database/content/seo.php'den; tablo
  * {{tablo:memur-katsayi}} → App\Core\OranTablolari::memurKatsayi().
  *  - settings memur_katsayi_tarihcesi (sgroup parametreler): HMB "Mali ve Sosyal Haklar" genelgeleriyle doğrulanmış 2024/1–2026/2

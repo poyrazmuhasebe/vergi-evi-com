@@ -61,7 +61,7 @@ return [
 
 <p>Bir fiyat listesinin tamamı için <a href="/araclar/toplu-kdv-hesaplama">toplu KDV hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı Katma Değer Vergisi Kanunu md. 20 (matrah), md. 24 (matraha dahil olan unsurlar), md. 25 (matraha dahil olmayan unsurlar, iskontolar), md. 28 (oranlar), md. 29 (indirim) ve md. 41 (beyan süresi).</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 20 (matrah), md. 24 (matraha dahil olan unsurlar), md. 25 (matraha dahil olmayan unsurlar, iskontolar), md. 28 (oranlar), md. 29 (indirim) ve md. 41 (beyan süresi).</p>
 HTML,
     'faq' => [
         ['q' => 'KDV dahil tutardan KDV nasıl ayrılır?', 'a' => 'KDV dahil tutar (1 + oran/100) değerine bölünerek matrah bulunur. %20 için 1,20\'ye bölün; aradaki fark KDV tutarıdır.'],

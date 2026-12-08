@@ -8,7 +8,7 @@ return [
     'icon' => 'bank',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Kredi tutarını, aylık faizi, vadeyi ve ödediğiniz taksit sayısını girin; kalan anaparayı, erken kapama tutarını, varsa erken ödeme tazminatını ve kalan taksitlere göre faiz indiriminden ne kadar kazandığınızı görün.',
+    'intro' => 'Krediyi erken kapatan tüketici gelecek taksitlerin içindeki faizi ödemez; erken kapama tutarı esas olarak kalan anapara ile varsa erken ödeme tazminatıdır.',
     'content' => <<<'HTML'
 <h2>Krediyi erken kapatınca ne ödenir?</h2>
 <p>6502 sayılı Tüketicinin Korunması Hakkında Kanun, tüketiciye kredisini vadesinden önce kısmen ya da tamamen ödeme hakkı tanır. Tüketici kredilerinde 27. madde, konut kredilerinde 37. madde uyarınca kredi veren, erken ödenen tutara göre <strong>tüm faiz ve diğer maliyet unsurlarından indirim yapmak</strong> zorundadır. Yani erken kapamada gelecek taksitlerin içindeki faiz ödenmez; esas olarak kalan anapara ödenir.</p>

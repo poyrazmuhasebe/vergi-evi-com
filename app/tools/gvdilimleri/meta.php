@@ -3,9 +3,10 @@ declare(strict_types=1);
 
 return [
     'slug' => 'gelir-vergisi-dilimleri',
+    'name' => 'Vergi Dilimi Hesaplama: Hangi Dilimdeyim?',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => '2026 gelir vergisi dilimleri, oranları ve dilim başı birikimli vergi tutarları. Matrahınızı girerek hangi dilimde olduğunuzu görün.',
+    'intro' => 'Hangi dilimde olduğunuzu yıllık matrahınızın (ücrette yıl başından beri biriken matrahın) düştüğü tutar aralığı belirler; tabloda 2026 dilimleri, oranları ve dilim başı birikimli vergi tutarları yer alır.',
     'content' => <<<'HTML'
 <h2>Gelir vergisi dilimleri nasıl okunur?</h2>
 <p>Gelir vergisi tarifesi, yıllık matrahı belirli tutar aralıklarına (dilimlere) ayırır ve her aralığa farklı bir oran uygular. Tablodaki "dilim başı birikimli vergi" sütunu, matrahın o dilimin başlangıç tutarına kadar olan kısmı için ödenecek toplam vergiyi gösterir. Böylece vergi, her dilimi ayrı ayrı toplamadan tek adımda bulunabilir:</p>

@@ -6,7 +6,7 @@ namespace App\Core\Ziyaretci;
 use App\Core\RateLimit;
 
 /**
- * Çerezsiz günlük ziyaretçi kimliği (ziyaretçi v2, Z2 dalga 1; docs/denetim/ziyaretci-v2-analiz.md §2.2, §4):
+ * Çerezsiz günlük ziyaretçi kimliği:
  *   özet = HMAC-SHA256(günlük tuz, IP-anahtarı | UA-ailesi | birincil dil) ilk 16 onaltılık hane.
  *  - IP-anahtarı: IPv4 tam adres, IPv6 /64 önek (RateLimit::istemci ile aynı; gizlilik uzantılı IPv6 gün içinde değişince kişi bölünmez).
  *  - UA-ailesi: tarayıcı + ANA sürüm | işletim sistemi | cihaz türü (küçük sürüm farkı kimliği bölmez); bilinen bot → "bot:<ad>".

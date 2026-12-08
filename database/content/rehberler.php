@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Rehber sayfaları (/rehber/{slug}).
- * Kaynak: docs/ARASTIRMA_FAZ2.md bölüm B (589 ve 509 Sıra No.lu VUK Genel Tebliğleri, VUK md. 353, 588 Sıra No.lu tebliğ tutarları).
+ * Bölüm B (589 ve 509 Sıra No.lu VUK Genel Tebliğleri, VUK md. 353, 588 Sıra No.lu tebliğ tutarları).
  * Son kontrol: 22.11.2026 (şirket kuruluşu rehberleri: 01.12.2026). Araştırma notunda [DOĞRULA] etiketli maddeler kesin bilgi olarak yazılmamıştır.
  * Dönüş: slug => [başlık, içerik, sıra]
  */
@@ -194,9 +194,9 @@ HTML, 20],
 <p>Son kontrol: 22.11.2026</p>
 HTML, 30],
 
-    // Şirket kuruluşu (2026-12, migration 0046). Kaynak: docs/arastirma/rehber-sahis-isletmesi.md ve rehber-limited-sirket.md
+    // Şirket kuruluşu (2026-12, migration 0046).
     // (D tabloları). [DOĞRULA] maddeleri (oda aidatı, KDV-muhtasar-geçici vergi uygulama günleri, yoklama süresi vb.) kesin yazılmadı. Ticaret sicili harçları
-    // HKGT Seri No 98 ekiyle resmî olarak doğrulandı (02.12.2026, docs/arastirma/yeni-araclar/p2-ito-harc.md); TTSG ve oda tutarları "İstanbul Ticaret Odası 2026 tablosuna göre" kaydıyla.
+    // HKGT Seri No 98 ekiyle resmî olarak doğrulandı; TTSG ve oda tutarları "İstanbul Ticaret Odası 2026 tablosuna göre" kaydıyla.
     'sahis-sirketi-nasil-kurulur' => ['Şahıs Şirketi (Şahıs İşletmesi) Nasıl Kurulur?', <<<'HTML'
 <p>Şahıs şirketi (şahıs işletmesi) kurmak için işe başladığınız tarihten itibaren 10 gün içinde vergi dairesine işe başlama bildiriminde bulunursunuz. Bildirimi Dijital Vergi Dairesi, e-Devlet ya da vergi dairesi üzerinden kendiniz veya bir mali müşavir aracılığıyla yapabilirsiniz. Ardından faaliyetinize göre esnaf siciline ya da ticaret siciline kaydolur, gerekiyorsa belediyeden işyeri ruhsatı alırsınız. Bağ-Kur sigortalılığı vergi mükellefiyetiyle birlikte kendiliğinden başlar.</p>
 <h2>Kısa cevap</h2>
@@ -588,4 +588,52 @@ HTML, 40],
 </ul>
 <p>Son kontrol: 01.12.2026. Tutarlar 2026 yılına aittir; 2027 tutarları resmî olarak yayımlandığında güncellenecektir.</p>
 HTML, 50],
+
+    'resmi-tatiller-2027' => ['2027 Resmî Tatiller: Bayramlar, Arife ve Hafta Sonları', <<<'HTML'
+<p>2027'de izin planı, vardiya çizelgesi ya da bordrodaki tatil mesaisi için hangi günlerin resmî tatil olduğunu aşağıdaki tablo gösterir. Sabit günler 2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun'dan, Ramazan ve Kurban Bayramı tarihleri Diyanet İşleri Başkanlığının 2027 takviminden alındı.</p>
+<h2>2027 resmî tatil günleri</h2>
+{{tablo:resmi-tatiller-2027}}
+<h2>Ramazan ve Kurban Bayramı 2027</h2>
+<ul>
+<li><strong>Ramazan Bayramı:</strong> 9, 10 ve 11 Mart 2027 (Salı, Çarşamba, Perşembe). Arife 8 Mart 2027 Pazartesi; tatil saat 13.00'te başlar.</li>
+<li><strong>Kurban Bayramı:</strong> 16, 17, 18 ve 19 Mayıs 2027 (Pazar–Çarşamba). Arife 15 Mayıs 2027 Cumartesi; tatil saat 13.00'te başlar.</li>
+</ul>
+<p>Tarihler Diyanet İşleri Başkanlığının <a href="https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154">2027 Yılı Dini Günler</a> ve <a href="https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=159">2027 Yılı Resmi Tatiller</a> listeleriyle karşılaştırıldı (08.12.2026).</p>
+<h2>Hafta sonuna denk gelen tatiller</h2>
+<ul>
+<li>1 Mayıs Emek ve Dayanışma Günü Cumartesi'ye denk geliyor.</li>
+<li>Kurban Bayramı arifesi Cumartesi, bayramın ilk günü Pazar'a denk geliyor; hafta içine düşen bayram günleri 17, 18 ve 19 Mayıs.</li>
+<li>19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı, Kurban Bayramı'nın 4. günüyle aynı gün. Aynı gün iki kez tatil sayılmaz; tabloda tek satırdır.</li>
+</ul>
+<p>Hafta sonuna denk gelen resmî tatil başka bir güne kaydırılmaz.</p>
+<h2>Köprü gün (idari izin)</h2>
+<p>2027 için idari izin kararı henüz yayımlanmadı. Bayramla hafta sonu arasında kalan günlerin izinli sayılması kamu kurumlarında Cumhurbaşkanlığı genelgesiyle belirlenir ve yalnız kamu personelini bağlar; bu günler resmî tatil sayılmaz. Özel sektörde işverenin kararına bağlıdır. Karar yayımlanırsa bu bölüme eklenir.</p>
+<h2>Resmî tatilde çalışma ve ücret</h2>
+<p>4857 sayılı İş Kanunu'nun 47. maddesine göre resmî tatilde çalışmayan işçiye o günün ücreti tam ödenir; çalışan işçiye ayrıca çalıştığı her gün için bir günlük ücret daha ödenir. Tatil günlerinde çalışılıp çalışılmayacağı toplu ya da bireysel iş sözleşmesiyle kararlaştırılır (md. 44). Arife günlerinde tatil 13.00'te başladığından öğleden sonraki çalışma yarım gün olarak değerlendirilir.</p>
+<ul>
+<li><a href="/araclar/resmi-tatil-mesaisi-hesaplama">Resmî tatil mesaisi hesaplama</a>: bayramda ve genel tatilde çalışılan günün ek ücreti.</li>
+<li><a href="/araclar/fazla-mesai-hesaplama">Fazla mesai hesaplama</a>: haftalık 45 saati aşan çalışmanın ücreti.</li>
+<li><a href="/araclar/is-gunu-hesaplama">İş günü hesaplama</a>: iki tarih arasındaki iş günü; resmî tatiller ve arifeler düşülür.</li>
+<li><a href="/araclar/yillik-izin-hesaplama">Yıllık izin hesaplama</a>: izin süresine denk gelen resmî tatiller izinden sayılmaz.</li>
+</ul>
+<h2>Vergi ve SGK son günlerine etkisi</h2>
+<p>Bir beyanname ya da ödemenin son günü resmî tatile ya da hafta sonuna denk gelirse süre izleyen ilk iş gününe uzar (VUK md. 18). Yarım gün tatil olan arife günü süreyi uzatmaz. 2027'deki kaymış son günler <a href="/beyanname-takvimi">beyanname ve ödeme takviminde</a> görülür. Asgari ücret, emekli zammı ve diğer yeni yıl tutarları için <a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a>.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>2027'de kaç gün resmî tatil var?</h3>
+<p>13 tam gün ve 3 yarım gün (Ramazan Bayramı arifesi, Kurban Bayramı arifesi ve 28 Ekim). 19 Mayıs, Kurban Bayramı'nın 4. günüyle çakıştığı için tam gün sayısı 14 değil 13'tür. Tam günlerden 11'i, yarım günlerden 2'si hafta içine denk geliyor.</p>
+<h3>2027 Ramazan Bayramı ne zaman?</h3>
+<p>9–11 Mart 2027, Salı'dan Perşembe'ye. Arife 8 Mart Pazartesi, saat 13.00'ten itibaren tatildir.</p>
+<h3>2027 Kurban Bayramı ne zaman?</h3>
+<p>16–19 Mayıs 2027, Pazar'dan Çarşamba'ya. Arife 15 Mayıs Cumartesi, saat 13.00'ten itibaren tatildir.</p>
+<h3>Arife günü tam gün tatil mi?</h3>
+<p>Hayır. Ramazan ve Kurban Bayramı arifesi ile 28 Ekim'de tatil saat 13.00'te başlar; sabah iş günüdür.</p>
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</a>, md. 1 ve 2</li>
+<li>Diyanet İşleri Başkanlığı, 2027 Yılı Dini Günler ve 2027 Yılı Resmi Tatiller listeleri (vakithesaplama.diyanet.gov.tr)</li>
+<li>4857 sayılı İş Kanunu, md. 44 ve 47</li>
+<li>213 sayılı Vergi Usul Kanunu, md. 18</li>
+</ul>
+<p>Son kontrol: 08.12.2026</p>
+HTML, 60],
 ];

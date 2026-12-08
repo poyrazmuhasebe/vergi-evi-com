@@ -10,7 +10,7 @@ return [
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Liste fiyatına %10+%5+%2 gibi zincir iskonto uygulayarak net fiyatı ve toplam etkin iskonto oranını bulun ya da ulaşmak istediğiniz net fiyat için gereken iskonto oranını hesaplayın. İsterseniz KDV iskonto sonrası tutar üzerinden eklenir.',
+    'intro' => 'Zincir iskontoda oranlar toplanmaz; her iskonto bir öncekinden kalan tutara uygulanır, bu yüzden %10+%5+%2 gibi bir zincirin etkin oranı oranların toplamından düşüktür. KDV iskonto sonrası tutar üzerinden eklenir.',
     'content' => <<<'HTML'
 <h2>İskonto nasıl hesaplanır?</h2>
 <p>İskonto, satıcının liste fiyatından yaptığı indirimdir. Toptan ticarette aynı ürün için birden fazla iskonto üst üste verilebilir: bayi iskontosu, peşin ödeme iskontosu, kampanya iskontosu gibi. Bu durumda oranlar <strong>toplanmaz</strong>; her iskonto, bir önceki iskontodan sonra kalan tutara uygulanır. Fiyat listelerinde "%10+%5+%2" biçiminde yazılan bu uygulamaya zincir (kademeli) iskonto denir.</p>

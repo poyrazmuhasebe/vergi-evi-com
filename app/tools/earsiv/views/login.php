@@ -28,12 +28,8 @@ $this->start('tool');
   </div>
   <div class="tool-result">
     <?= App\Core\Theme::img('earsiv-hero', ['loading' => 'eager']) ?>
-    <ul class="check-list">
-      <li><?= icon('check') ?> VKN/TCKN ile alıcı bilgileri GİB'den otomatik gelir</li>
-      <li><?= icon('check') ?> KDV, iskonto ve tevkifat anında hesaplanır</li>
-      <li><?= icon('check') ?> Taslakları SMS ile onaylayın, PDF olarak kaydedin</li>
-      <li><?= icon('check') ?> İptal taleplerini oluşturun ve gelen talepleri yanıtlayın</li>
-    </ul>
+    <p class="mt-3">Girişten sonra faturayı bu ekranda hazırlarsınız. Alıcı bilgileri VKN/TCKN ile GİB'den gelir; KDV, iskonto ve tevkifat siz yazdıkça
+      hesaplanır. Taslağı SMS koduyla onaylar, PDF olarak kaydedersiniz. İptal talebi açmak ve gelen talepleri yanıtlamak da buradan yapılır.</p>
   </div>
 </div>
 <figure class="steps-figure"><?= App\Core\Theme::img('earsiv-steps') ?></figure>

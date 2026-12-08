@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Dava harcı (app/tools/davaharci): mevzuat dosyasındaki çözülmüş örnekler (docs/arastirma/yeni-araclar/dava-harci-hesaplama.md §4), kenarlar, hatalar. */
+/** Dava harcı (app/tools/davaharci): mevzuat dosyasındaki çözülmüş örnekler, kenarlar, hatalar. */
 
 use App\Tools\Davaharci\Calculator as Dh;
 

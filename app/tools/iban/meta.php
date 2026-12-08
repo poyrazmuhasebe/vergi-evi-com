@@ -5,7 +5,7 @@ return [
     'slug' => 'iban-dogrulama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'TR IBAN\'ın 26 karakter uzunluğunu ve mod-97 kontrol basamaklarını denetleyin, IBAN\'ı 4\'lü gruplar hâlinde biçimlendirin ve banka kodundan bankayı görün. Yabancı IBAN\'lar da ülke uzunluğuna göre kontrol edilir.',
+    'intro' => 'IBAN\'da ülke kodundan sonraki iki hane kontrol basamağıdır; tek karakterlik bir hata para gönderilmeden yakalanır. TR IBAN 26 karakterdir ve mod-97 ile denetlenir, numara 4\'lü gruplara ayrılır, banka kodundan banka adı çıkar; yabancı IBAN\'lar ülke uzunluğuna göre kontrol edilir.',
     'content' => <<<'HTML'
 <h2>IBAN doğrulama ne işe yarar?</h2>
 <p>IBAN (Uluslararası Banka Hesap Numarası), hesabın ülkesini, bankasını ve hesap numarasını tek bir dizide toplayan standart numaradır. Ülke kodundan sonra gelen iki hane <strong>kontrol basamaklarıdır</strong> ve IBAN'ın geri kalanından hesaplanır. Bu sayede ödeme talimatı, fatura veya sözleşmeye yazılan IBAN'daki tek karakterlik hataların tamamı ve yer değiştiren rakamların neredeyse tamamı, para gönderilmeden önce fark edilir.</p>

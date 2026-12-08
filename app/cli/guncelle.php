@@ -12,10 +12,10 @@ declare(strict_types=1);
  * çalışmadıysa (ayar otomatik_guncelleme_son_calisma) aktif kaynakları sorgular (03:00'te ilk tik; sunucu kapalıysa sonraki saatte telafi).
  * Ayar (otomatik_guncelleme_aktif) kapalıysa HİÇBİR ŞEY yapmaz. Dosya kilidi çift çalışmayı engeller.
  * Seçenekler (elle/test): --zorla (saat ve "bugün çalıştı" denetimini atlar), --kaynak=KOD (yalnız o kaynak).
- * Ön deneme (OG v2 İP-4; yalnız bu sunucunun GELİŞTİRME kopyası, env != production): --on-deneme [--testsiz] — 02:30'da vgdev
+ * Ön deneme (yalnız bu sunucunun GELİŞTİRME kopyası, env != production): --on-deneme [--testsiz] — 02:30'da vgdev
  *   kaynakları sorgular, gölgede dener, geliştirme DB'sine uygular, HTTP duman + test alt kümesi, karar dosyası (config og_on_deneme_dosyasi,
  *   varsayılan /var/lib/vergievi-og/on-deneme.json). Canlı 03:00 koşusu dosyayı ayar og_on_deneme kipine göre okur:
- *   --on-deneme-kipi=kapali|izle|zorunlu (cPanel varsayılanı kapali: yalnız gölge). Bkz. docs/denetim/og-v2-mimari.md §6.
+ *   --on-deneme-kipi=kapali|izle|zorunlu (cPanel varsayılanı kapali: yalnız gölge).
  * Günlük: storage/logs/guncelleme.log. Yalnızca komut satırından çalışır (web'de 404; app/ klasörü zaten kapalı).
  */
 
@@ -88,7 +88,7 @@ if ($kip !== null) {
 }
 
 if ($onDeneme) {
-    // Ön deneme (OG v2 İP-4): YALNIZ geliştirme kopyasında çalıştırın (değerleri bu veritabanına gerçekten uygular).
+    // Ön deneme: YALNIZ geliştirme kopyasında çalıştırın (değerleri bu veritabanına gerçekten uygular).
     if ((string) App\Core\Config::get('env', 'production') === 'production') {
         fwrite(STDERR, "--on-deneme üretim ortamında (config env=production) çalışmaz; geliştirme kopyasında çalıştırın.\n");
         exit(2);

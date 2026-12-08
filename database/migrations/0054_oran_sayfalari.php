@@ -5,7 +5,7 @@ use App\Core\Cache;
 use App\Core\Database;
 
 /*
- * Başvuru tablosu oran sayfaları (02.12.2026; kaynak docs/arastirma/yeni-araclar/oran-*.md). İdempotent.
+ * Başvuru tablosu oran sayfaları. İdempotent.
  *  - pages (section oranlar): amortisman-oranlari-faydali-omur, tek-duzen-hesap-plani, tufe-endeksi-tablosu, defter-tutma-hadleri,
  *    fatura-duzenleme-siniri, damga-vergisi-oranlari, parametre-merkezi — database/content/oranlar.php'den, YALNIZ sayfa yoksa
  *    (0006 kalıbı; var olan sayfaya dokunulmaz). Tablolar içerikteki {{tablo:…}} ile App\Core\OranTablolari'dan canlı üretilir.

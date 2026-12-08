@@ -4,7 +4,7 @@ declare(strict_types=1);
 /*
  * 488 sayılı Damga Vergisi Kanunu'na ekli (1) sayılı tablo — 2026 oran ve tutarları.
  * Kaynak: Damga Vergisi Kanunu Genel Tebliği (Seri No: 71), RG 31.12.2025/33124 (5. Mük.), yürürlük 01.01.2026;
- * docs/arastirma/yeni-araclar/oran-damga-vergisi-oranlari.md §3 (RG ekinden satır satır, kontrol 02.12.2026).
+ * (RG ekinden satır satır, kontrol 02.12.2026).
  * Satır: ['b', bölüm başlığı] | [sıra, kâğıt, 'binde'|'TL', 2026 değeri, canlı parametre anahtarı ('' = yok)].
  * Parametre anahtarı olan satırın değeri sayfada Tax::get ile canlı okunur (damga aracı ve bordro ile aynı kaynak);
  * diğer satırlar bu dosyadan. Yeni yıl tutarları DV genel tebliği yayımlanınca 'yil' ile birlikte güncellenir.

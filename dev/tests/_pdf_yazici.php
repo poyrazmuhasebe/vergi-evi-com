@@ -218,7 +218,7 @@ foreach ($pyAk as [$sozluk, $veri]) {
 }
 $eq('pdf: metin başlangıç noktaları kenar boşlukları içinde', $pyTasma, 0);
 
-// --- 5b. Faz D: sütun grafik değer etiketleri (seyrek/çok noktalı seri), 5'in katı ekseni, '<5' yüksekliği, KPI satır kaydırma.
+// --- 5b. Sütun grafik değer etiketleri (seyrek/çok noktalı seri), 5'in katı ekseni, '<5' yüksekliği, KPI satır kaydırma.
 // İçerik akışı (alt bilgi hariç) — değer etiketi 6 pt (punto 6,5 − 0,5), eksen etiketleri 6,5 pt, '<5' açıklaması 7 pt.
 $pyIcerik = static function (Belge $b) use ($pyAkislar): string {
     $ic = '';
@@ -383,7 +383,7 @@ if ($pyArac('pdfinfo') && $pyArac('pdftotext') && $pyArac('pdffonts') && $pyArac
         }
     }
     $eq('pdftotext -bbox: taşan sözcük yok', [count($wm) > 1000, array_slice($pyTasan, 0, 5)], [true, []]);
-    // Faz D: 5'in katı veride Y ekseni etiketleri 5'in katı; yalnız 0/'<5' seride 0–5. Y etiketleri grafiğin solundaki sütunda (x < 70 pt).
+    // 5'in katı veride Y ekseni etiketleri 5'in katı; yalnız 0/'<5' seride 0–5. Y etiketleri grafiğin solundaki sütunda (x < 70 pt).
     $pyYEksen = static function (array $veri) use ($pyTarih, $pyKos): array {
         $f = tempnam(sys_get_temp_dir(), 'pdfd1y');
         file_put_contents($f, (new Belge('Y', $pyTarih))->sutunGrafik($veri)->cikti());

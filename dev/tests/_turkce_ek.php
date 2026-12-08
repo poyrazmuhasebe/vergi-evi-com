@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Dış denetim D4 C2-risk (Aşama 3b): sayıdan sonra gelen Türkçe ek yardımcısı.
+ * C2-risk: sayıdan sonra gelen Türkçe ek yardımcısı.
  *  - app/helpers.php sayi_son_sozcuk() / ek() / ekli(): okunuşun son sözcüğü (tamsayı, ondalık, yüzde, tarih yılı, kesir, büyük sayı, 0)
  *    ve ek türleri (de, den, e, i, si, sini, sinin, in, le, ler, dir) — ünlü uyumu, ünsüz sertleşmesi, kaynaştırma ünsüzü.
  *  - assets/js/calc-kit.js Calc.sonSozcuk / Calc.ek / Calc.ekli aynı vakalarda birebir aynı (node varsa).

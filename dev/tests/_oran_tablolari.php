@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 /**
  * Başvuru tabloları (App\Core\OranTablolari; /oranlar sayfaları, 02.12.2026) — dev/test-araclar.php tarafından yüklenir.
- * Referans: docs/arastirma/yeni-araclar/oran-*.md (§5 örnekleri).
  */
 
 use App\Core\Database;

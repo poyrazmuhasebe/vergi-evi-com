@@ -5,12 +5,12 @@ return [
     'slug' => 'mevduat-faizi-hesaplama',
     'name' => 'Mevduat Faizi Hesaplama',
     'menu_label' => 'Mevduat Faizi',
-    'short_desc' => 'Vadeli mevduatın brüt faizini, vadeye göre otomatik belirlenen stopaj kesintisini, net faizini, vade sonu tutarını ve yıllık net getirisini hesaplayın.',
+    'short_desc' => 'Vadeli mevduatın brüt faizinden vadeye göre stopajı keser; net faizi, vade sonu tutarını ve yıllık net getiriyi verir.',
     'category' => 'faiz-ve-gecikme',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Mevduat tutarını, bankanın ilan ettiği yıllık brüt faiz oranını ve vadeyi gün olarak girin; stopaj oranı hesap türüne ve vadeye göre otomatik seçilir, net faiz ve vade sonunda hesaba geçecek tutar hesaplanır.',
+    'intro' => 'Bankalar vadeli mevduat faizini basit faizle, ilan ettikleri yıllık brüt oran üzerinden hesaplar; vade sonunda bu faizden hesap türüne ve vadeye göre stopaj kesilir.',
     'content' => <<<'HTML'
 <h2>Mevduat faizi nasıl hesaplanır?</h2>
 <p>Bankalar vadeli mevduatın faizini basit faizle ve 365 gün esasıyla hesaplar. İlan edilen oran yıllık brüt orandır; vade sonunda bu faizden gelir vergisi tevkifatı (stopaj) kesilir ve kalan net faiz anaparaya eklenir.</p>

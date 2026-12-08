@@ -12,10 +12,10 @@ namespace App\Core;
  *    yeni istek aynı hesabın kullanılmamış eski belirteçlerini geçersiz kılar.
  *  - Hız sınırı (dosya tabanlı RateLimit, oturumdan bağımsız): IP başına (IPv6'da /64 önek) 15 dk'da 5 istek (aşılınca "çok fazla
  *    istek"); yazılan kimlik başına 15 dk'da 3 istek ve hesap başına 15 dk'da 3 e-posta — bu ikisi aşılınca e-posta SESSİZCE
- *    gönderilmez, yanıt normal "gönderildi" yanıtıyla aynı kalır (güvenlik denetimi D2: kimlik sınırı yanıttan okunamasın).
+ *    gönderilmez, yanıt normal "gönderildi" yanıtıyla aynı kalır (kimlik sınırı yanıttan okunamasın).
  *  - Numaralandırma: e-postayla yapılan istekte ekranda her durumda YAZILAN adresin maskeli hali gösterilir (hesap olsun
- *    olmasın aynı yanıt). Kullanıcı adıyla yapılan istekte maske gösterilmez, genel mesaj verilir (denetim D2: kayıtlı adresin
- *    maskesi kullanıcı adının var olup olmadığını belli ediyordu).
+ *    olmasın aynı yanıt). Kullanıcı adıyla yapılan istekte maske gösterilmez, genel mesaj verilir (kayıtlı adresin
+ * maskesi kullanıcı adının var olup olmadığını belli ediyordu).
  *  - Yenileme sonrası: o yöneticinin tüm oturumları kapatılır, 2FA DEĞİŞMEZ (girişte yine kod istenir), "parolanız
  *    değiştirildi" bildirimi gönderilir, işlem kaydına yazılır.
  *

@@ -5,7 +5,6 @@ namespace App\Core\Pdf;
 
 /**
  * Küçük A4 PDF yazıcı (harici kütüphane yok). Birim mm, sol üst köşe başlangıç, kenar 18 mm, otomatik sayfa sonu.
- * Ayrıntı ve tasarım kararları: docs/planlar/pdf-rapor/D1.md.
  *
  * Yazı tipi: Onest Regular/Bold (OFL), app/data/fonts/onest/ — TrueType CIDFontType2 + Identity-H olarak, kullanılan
  * gliflerle sınırlı alt küme biçiminde gömülür; ToUnicode CMap sayesinde metin kopyalanabilir/aranabilir.
@@ -419,7 +418,7 @@ final class Belge
      * Seçenekler: baslik, yukseklik (mm, 55), renk, punto (6.5), kucukAciklama (dizgi), bos, etiketler:
      *   'otomatik' (varsayılan): ≤ ETIKET_SINIRI (31) noktada yalnız > 0 sayısal sütunların üstüne değer (0, null, '<5' etiketsiz;
      *     '<5' rengi + açıklama satırıyla anlatılır); daha çok noktada ya da etiketler sütuna sığmıyorsa yalnız en yüksek sütun etiketlenir.
-     *   'hepsi': sığıyorsa (≤ 62 nokta) her sütun (0 ve '<5' dahil; Faz A davranışı). 'yok': hiç değer etiketi yok.
+     *   'hepsi': sığıyorsa (≤ 62 nokta) her sütun (0 ve '<5' dahil). 'yok': hiç değer etiketi yok.
      * @param list<array{0:mixed,1:mixed}> $veri
      * @param array<string, mixed> $o
      */

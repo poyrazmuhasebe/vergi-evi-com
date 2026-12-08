@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Request::clientIp (yönetici giriş kilidi, hız sınırları, denetim kaydı): trust_proxy kapalıyken yalnız REMOTE_ADDR;
  * açıkken başlıklar (CF-Connecting-IP, yoksa X-Forwarded-For'un güvenilir vekiller atlanarak sağdan ilk adresi) YALNIZ REMOTE_ADDR
- * güvenilir vekil listesindeyse (trusted_proxies; tanımsız/boşsa Cloudflare aralıkları) okunur — güvenlik denetimi O2.
+ * güvenilir vekil listesindeyse (trusted_proxies; tanımsız/boşsa Cloudflare aralıkları) okunur.
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
 

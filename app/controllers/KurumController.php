@@ -8,6 +8,7 @@ use App\Core\KurumRehberi;
 use App\Core\KurumTalep;
 use App\Core\Request;
 use App\Core\Seo;
+use App\Core\TextMatch;
 use App\Core\Session;
 use App\Core\Settings;
 
@@ -329,6 +330,16 @@ final class KurumController extends Controller
         \App\Core\App::notFound();
     }
 
+    /**
+     * Birim adını cümle içine alır: Türkçe küçük harf (mb_strtolower 'İ'yi i + birleşik nokta U+0307 yapar), kısaltmalar
+     * (VİMER, İTO, SGK gibi tamamı büyük harfli sözcükler) olduğu gibi kalır.
+     */
+    private static function cumleIci(string $s): string
+    {
+        return (string) preg_replace_callback('/\p{L}+/u', static fn (array $m): string => mb_strlen($m[0]) > 1 && $m[0] === mb_strtoupper($m[0])
+            ? $m[0] : TextMatch::lower($m[0]), $s);
+    }
+
     private function kurumSayfasi(array $k, array $all): void
     {
         $yol = KurumRehberi::sayfaYolu($k);
@@ -340,16 +351,16 @@ final class KurumController extends Controller
         foreach ($k['numaralar'] as $x) {
             $b = trim((string) $x['birim']);
             if ($b !== '' && !in_array('santral', $x['servis'] ?? [], true) && !in_array('faks', $x['servis'] ?? [], true)) {
-                $servisler[mb_strtolower(preg_replace('/\s*\d+\s*/u', ' ', $b) ?? $b)] = preg_replace('/\s+\d+(\s|$)/u', '$1', $b) ?? $b;
+                $servisler[TextMatch::lower(preg_replace('/\s*\d+\s*/u', ' ', $b) ?? $b)] = preg_replace('/\s+\d+(\s|$)/u', '$1', $b) ?? $b;
             }
         }
         $ilkBirim = $santral ? trim($santral[0]['birim']) : '';
-        unset($servisler[mb_strtolower($ilkBirim)]);
+        unset($servisler[TextMatch::lower($ilkBirim)]);
         $servisMetni = implode(', ', array_slice(array_values($servisler), 0, 3));
         $dahiliVar = (bool) array_filter($k['numaralar'], static fn ($x) => trim((string) $x['dahili']) !== '');
         // Benzersiz açıklama (≤ 158): ad + ilk numara + servisler + yer; sığmayan isteğe bağlı parça atılır (yarım cümle yok)
         $ilk = $santral ? (($ilkBirim === '' || in_array(KurumRehberi::norm($ilkBirim), ['telefon', 'birim belirtilmemiş'], true) || str_contains(preg_replace('/\D/', '', $ilkBirim) ?? '', preg_replace('/\D/', '', $santral[0]['telefon']) ?? 'x')
-            ? '' : mb_strtolower($ilkBirim) . ' ') . $santral[0]['telefon']) : 'dahili numaralar';
+            ? '' : self::cumleIci($ilkBirim) . ' ') . $santral[0]['telefon']) : 'dahili numaralar';
         $desc = $k['ad'] . ' telefon numaraları: ' . $ilk;
         foreach ([$servisMetni !== '' ? ', ' . $servisMetni . ($dahiliVar ? ' ve diğer servislerin dahili numaraları' : ' numaraları') : '',
             $k['adres'] !== '' ? '; adres ve hizmet binası (' . $yer . ')' : ($yer !== '' ? ' (' . $yer . ')' : '')] as $ek) {

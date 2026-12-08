@@ -69,7 +69,7 @@ $eq('ub hata matrah', str_starts_with($err(fn () => Ub::satirlar(['abc'], ['']))
 $eq('ub hata vergi > matrah', $err(fn () => Ub::satirlar(['100.000'], ['200.000'])), '1. işveren: vergi matrahtan büyük olamaz.');
 $eq('ub hata birinci', $err(fn () => Ub::hesapla(Ub::satirlar(['100.000', '', '50.000'], ['', '', '']), 2, $t26)), 'Birinci işveren olarak matrahı girilmiş bir satır seçin.');
 $eq('ub hata azami', $err(fn () => Ub::satirlar(array_fill(0, 11, '1'), [])), 'En fazla 10 işveren girilebilir.');
-$eq('ub hata tarife', $err(fn () => Ub::sinirlar([[190000.0, 15.0], [null, 20.0]])), 'Bu hesap için gerekli gelir vergisi tarifesi tanımlı değil; lütfen daha sonra tekrar deneyin.');
+$eq('ub hata tarife', $err(fn () => Ub::sinirlar([[190000.0, 15.0], [null, 20.0]])), 'Gelir vergisi tarifesinin dilim sınırları eksik olduğu için beyan sınırı kontrol edilemedi; Hata bildirin bağlantısından haber verin.');
 
 // Sorgu (JS kapalı POST / paylaşılan bağlantı)
 $s = Ub::sorgu(['matrah' => ['900.000', '250.000', '160.000'], 'vergi' => ['205.500', '40.500', '24.000'], 'birinci' => '']);

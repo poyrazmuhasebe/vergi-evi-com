@@ -6,7 +6,7 @@ use App\Core\Database;
 
 /*
  * Beta kaldırma: desi-hesaplama ve huzur-hakki-hesaplama bağımsız yeniden doğrulamadan geçti
- * (docs/denetim/beta-araclar-denetimi.md §5). Yalnız hâlâ 'beta' olan satırlar 'live' olur; idempotent.
+ * Yalnız hâlâ 'beta' olan satırlar 'live' olur; idempotent.
  */
 return [
     'description' => 'Desi ve huzur hakkı araçlarında beta etiketini kaldır (denetim yeniden doğrulaması)',

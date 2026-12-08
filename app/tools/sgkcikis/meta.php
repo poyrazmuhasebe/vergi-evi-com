@@ -8,7 +8,7 @@ return [
     'icon' => 'search',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Kod numarasını, ayrılış nedenini ya da kanun maddesini yazın; SGK işten ayrılış kodunun anlamını ve kıdem tazminatı, ihbar tazminatı ve işsizlik ödeneğine genel etkisini görün.',
+    'intro' => 'SGK\'ya verilen işten ayrılış bildirgesinde ayrılış nedeni iki haneli bir kodla gösterilir; her kodun kıdem tazminatı, ihbar tazminatı ve işsizlik ödeneğine genel etkisi farklıdır.',
     'content' => <<<'HTML'
 <h2>İşten çıkış kodu nedir?</h2>
 <p>İş sözleşmesi sona eren her sigortalı için işveren, ayrılış tarihinden itibaren 10 gün içinde SGK'ya <strong>Sigortalı İşten Ayrılış Bildirgesi</strong> verir (e-Bildirge üzerinden). Bildirgede ayrılışın nedeni iki haneli bir kodla gösterilir. Kod listesi SGK'nın 2013/11 sayılı Genelgesi ekindeki tabloya dayanır; 01.04.2021 tarihli 2021/9 sayılı Genelge ile eski 29 kodu ("işçinin ahlak ve iyi niyet kurallarına aykırı davranışı") kaldırılmış, yerine İş Kanunu'nun 25/II maddesinin her bendi için ayrı kod (42–50) getirilmiştir. Listede 06 ve 07 numaralı kod yoktur.</p>
@@ -42,7 +42,7 @@ return [
 
 <p>Kodun kıdem tazminatı hakkı verdiği durumlarda tutarı <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı hesaplama</a> aracıyla bulabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynak</h2>
-<p>SGK 2013/11 sayılı Genelge (İşten Ayrılış Nedenleri tablosu) ve 2021/9 sayılı Genelge (01.04.2021); 1475 sayılı İş Kanunu md. 14; 4857 sayılı İş Kanunu md. 15, 17, 24, 25, 29; 4447 sayılı İşsizlik Sigortası Kanunu md. 51; 5510 sayılı Kanun md. 9. Son kontrol tarihi: 01.12.2026.</p>
+<p>SGK 2013/11 sayılı Genelge (İşten Ayrılış Nedenleri tablosu) ve 2021/9 sayılı Genelge (01.04.2021); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1475&amp;MevzuatTur=1&amp;MevzuatTertip=5">1475 sayılı İş Kanunu</a> md. 14; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 15, 17, 24, 25, 29; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 51; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 9. Son kontrol tarihi: 01.12.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'İstifa eden işçinin çıkış kodu nedir?', 'a' => 'Haklı bir neden göstermeden kendi isteğiyle ayrılan işçi için kod 03\'tür. Bu kodla kıdem tazminatı, ihbar tazminatı ve işsizlik ödeneği genel kuralda doğmaz. Ayrılış ücretin ödenmemesi gibi haklı bir nedene dayanıyorsa 25 kodu kullanılır.'],

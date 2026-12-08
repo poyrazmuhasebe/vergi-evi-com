@@ -9,7 +9,7 @@ use App\Core\TextMatch;
  * Kişisel veri BİÇİMİ tanıyıcısı (tek yer): arama günlüğünün kayıt anı süzgeci (Gunluk::hassas) ve dışarı verilen raporun sorgu
  * süzgeci (App\Core\Rapor\Gizlilik, ek katman olarak) bunu kullanır. Saf işlevler; veritabanı yok.
  *
- * Kullanıcı kararı (PDF rapor bakım turu n3, 2026-12-06): kayıt anında yalnız kişisel veri biçimleri düşer —
+ * Kayıt anında yalnız kişisel veri biçimleri düşer —
  *  - e-posta: "@" (tam genişlik ＠ / küçük ﹫ dahil, NFKC) ve gizlenmiş yazımlar ([at] (at), "x at gmail", "x at firma dot com");
  *  - IBAN: "tr" + en az 22 hane (her ayırıcıyla), ya da 24 haneli öbek dizisi TR IBAN sağlamasını (mod 97) tutuyorsa;
  *  - TCKN (11 hane, iki sağlama hanesi), VKN (10 hane, GİB sağlama algoritması);
@@ -20,7 +20,7 @@ use App\Core\TextMatch;
  * Rakam öbekleri harf OLMAYAN ayırıcılarla (boşluk . - / _ , + ( ) | ; : * # …) bölünmüşse ardışık öbeklerin HER penceresi
  * (her başlangıç–bitiş) bu biçimlere karşı denenir: yıl öbeğinden sonra yazılmış cep telefonu yakalanır, "asgari ücret 2026 22.104" ise hiçbir
  * biçime uymadığından kaydedilir. Harf + rakam karışık sözcükte ("123x456x789x01", "1a2b3c…") rakamlar ayrıca birleştirilir ve yalnız
- * sağlamalı biçimler (TCKN, VKN) denenir (QA n7). Girdi NFKC'ye çevrilir, her Unicode ondalık rakam (Arap-Hint, Devanagari …) ASCII'ye.
+ * sağlamalı biçimler (TCKN, VKN) denenir. Girdi NFKC'ye çevrilir, her Unicode ondalık rakam (Arap-Hint, Devanagari …) ASCII'ye.
  *
  * Rapor süzgeci bundan SIKIDIR (7+ haneli her sayı, geniş IP/IPv6 yazımları, sağlayıcı adı geçen sorgu … raporda yine gizlenir).
  */
@@ -40,7 +40,7 @@ final class KisiselBicim
 
     /**
      * Çözümleme biçimi: görünmez biçim karakterleri ve birleştirici işaretler (\p{Cf} \p{Mn}: U+200B sıfır genişlikli boşluk, U+00AD yumuşak
-     * tire, U+FEFF, U+200C/D, U+2060, LRM/RLM, U+034F …) silinir (QA bakım turu MAJOR-1: "12345\u{200B}678950" bitişik numaradır), NFKC
+     * tire, U+FEFF, U+200C/D, U+2060, LRM/RLM, U+034F …) silinir ("12345\u{200B}678950" bitişik numaradır), NFKC
      * (intl yoksa tam genişlik karakterler ve Unicode boşluklar elle), her Unicode ondalık rakam ASCII'ye. Büyük/küçük harf korunur.
      * $bicimSil = false: görünmez karakterler kalır (rapor süzgeci onları ayrıca 'yazi' diye gizler).
      */
@@ -280,7 +280,7 @@ final class KisiselBicim
     }
 
     /**
-     * Düzenden bağımsız pencereler (QA bakım turu MAJOR-1: "22 355 718 744", "0532 12 34 567", "2 2 3 5 5 7 1 8 7 4 4", yıl öbeğiyle başlayan
+     * Düzenden bağımsız pencereler ("22 355 718 744", "0532 12 34 567", "2 2 3 5 5 7 1 8 7 4 4", yıl öbeğiyle başlayan
      * "1932 355 7184"): TCKN (iki sağlama hanesi; rastgele ~%1) ve telefon (dar kalıp) HER ZAMAN; VKN (sağlama ~%10), kart (Luhn ~%10) ve
      * 22 haneli IBAN gövdesi yalnız $serbest zincirde.
      * @param list<string> $gruplar
@@ -375,7 +375,7 @@ final class KisiselBicim
                     return 'vkn';
                 }
                 if ($yalnizSaglama) {
-                    // Harfle bölünmüş "0532x123x45x67", "4707x3178x1202x6157": önekli telefon ve olağan öbekli kart (QA bakım turu MAJOR-1)
+                    // Harfle bölünmüş "0532x123x45x67", "4707x3178x1202x6157": önekli telefon ve olağan öbekli kart
                     if ($boy >= 11 && $boy <= 14 && $d[0] === '0' && self::telefon($d)) {
                         return 'telefon';
                     }
@@ -520,7 +520,7 @@ final class KisiselBicim
                 }
             }
         }
-        // Onaltılık IPv4 yazımı "0xc0a8010a" (QA bakım turu m5)
+        // Onaltılık IPv4 yazımı "0xc0a8010a"
         if (preg_match('/(?<![\p{L}0-9])0x[0-9a-f]{8}(?![\p{L}0-9])/u', $q)) {
             return true;
         }
@@ -554,7 +554,7 @@ final class KisiselBicim
 
     /**
      * Gizlenmiş e-posta (küçük harf girdi). Dar (kayıt anı): [at] (at) {at} <at> [dot] (dot) [nokta], "x(a)firma.com", "x at|et sağlayıcı",
-     * "x at firma dot com", "sağlayıcı dot|nokta com", "x sağlayıcı.com" / "x sağlayıcı com" (QA bakım turu m4), sözcükten sonra sorgu sonunda
+     * "x at firma dot com", "sağlayıcı dot|nokta com", "x sağlayıcı.com" / "x sağlayıcı com", sözcükten sonra sorgu sonunda
      * yalın sağlayıcı "ahmet gmail" (outlook hariç: program adı). Geniş (rapor): ek olarak sözcükler arasında yalın " at " / " dot ",
      * sorguda herhangi bir e-posta sağlayıcısı adı ve bitişik yazım "ahmetgmailcom".
      */

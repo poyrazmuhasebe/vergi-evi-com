@@ -129,6 +129,33 @@ final class Tools
         return array_filter($out, static fn ($g) => $g['tools'] !== []);
     }
 
+    /**
+     * Aracın ilgili oran ve rehber sayfaları (database/content/ilgili-sayfalar.php): [['url' => '/oranlar/x', 'title' => …], …].
+     * Yalnız etkin sayfalar; veritabanı okunamazsa liste boş döner (araç sayfası bu bölüm olmadan da çalışır).
+     * @return array<int, array{url:string, title:string}>
+     */
+    public static function ilgiliSayfalar(array $tool): array
+    {
+        static $map = null;
+        if ($map === null) {
+            $file = ROOT_PATH . '/database/content/ilgili-sayfalar.php';
+            $map = is_file($file) ? (array) require $file : [];
+        }
+        $out = [];
+        foreach ((array) ($map[$tool['slug'] ?? ''] ?? []) as $yol) {
+            [$bolum, $slug] = explode('/', (string) $yol, 2) + [1 => ''];
+            try {
+                $title = Database::instance()->value('SELECT title FROM pages WHERE slug = ? AND section = ? AND is_active = 1', [$slug, $bolum]);
+            } catch (\Throwable) {
+                return [];
+            }
+            if (is_string($title) && $title !== '') {
+                $out[] = ['url' => '/' . $bolum . '/' . $slug, 'title' => $title];
+            }
+        }
+        return $out;
+    }
+
     public static function related(array $tool, int $limit = 4): array
     {
         $all = array_values(array_filter(self::active(), static fn ($t) => $t['id'] !== $tool['id'] && ($t['status'] ?? '') !== 'planned'));

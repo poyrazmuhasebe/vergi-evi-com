@@ -4,11 +4,12 @@ declare(strict_types=1);
 return [
     'slug' => 'kar-dagitimi-hesaplama',
     'name' => 'Kâr Dağıtımı ve Temettü Stopajı Hesaplama',
+    'short_desc' => 'Temettü dağıtımında dağıtılabilir kâr, birinci ve ikinci tertip yedek akçe, %15 kâr payı stopajı ve gerçek kişi ortağın yıllık beyanı.',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'chart',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Şirketin ticari kârından kurumlar vergisi, yedek akçeler ve dağıtılabilir kârı; ortak türüne göre kâr payı stopajını ve gerçek kişi ortağın yıllık beyanda ödeyeceği ya da geri alacağı vergiyi hesaplayın.',
+    'intro' => 'Ortaklara kâr payı dağıtılabilmesi için önce dönem kârından vergiler ve kanuni yedek akçeler ayrılır, ardından ortak türüne göre kâr payı stopajı kesilir; gerçek kişi ortak yıllık beyanda vergi öder ya da geri alır.',
     'content' => <<<'HTML'
 <h2>Kâr dağıtımı nasıl hesaplanır?</h2>
 <p>Bir sermaye şirketinin ortaklarına kâr payı (temettü) dağıtabilmesi için önce dönem kârından vergiler ve kanuni yedek akçeler ayrılır. Araç bu sırayı izler ve iki bölümden oluşur: şirket tarafında dağıtılabilir kâr ile ortak başına stopaj, gerçek kişi ortak tarafında ise yıllık gelir vergisi beyanı.</p>

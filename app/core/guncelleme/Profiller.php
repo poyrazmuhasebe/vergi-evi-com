@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Guncelleme;
 
 /**
- * Parametre profilleri: otomatik güncellemenin "makul değer" eşikleri parametre başına TEK yerde (OG v2 mimari §3.2). Kod içindedir,
+ * Parametre profilleri: otomatik güncellemenin "makul değer" eşikleri parametre başına TEK yerde. Kod içindedir,
  * panelden değişmez — eşik değişikliği kod incelemesinden geçsin. Kaynağın Sonuc::deger/tabloSatiri ile verdiği 'aralik' ayrıca
  * uygulanır (kaynak daha dar aralık verebilir; profil her zaman geçerlidir, yani kaynak daha geniş aralık veremez).
  *
@@ -17,7 +17,7 @@ namespace App\Core\Guncelleme;
  * Kararlar (Yapıyı bozan bilgi, kategori kodları mimari §3.1):
  *  - B (biçim/ölçek): beklenen konumda sayı yok ya da önceki değerle oran ≥ 50 ya da ≤ 1/50 (ör. %32 yerine 0,32) → KARANTİNA.
  *  - D (mutlak aralık dışı) → KARANTİNA. D (sıçrama eşiği aşıldı, aralık içinde) → ONAY (makul olabilir: ör. TÜİK baz yılı değişimi;
- *    insan görmeli). Tasarım tablosunda D'nin tamamı karantinaydı; dalga 1'de sıçrama onaya düşürüldü (bkz. og-v2-mimari "Uygulama durumu").
+ *    insan görmeli). Tasarım tablosunda D'nin tamamı karantinaydı; sıçrama onaya düşürüldü.
  *  - Profili OLMAYAN parametre otomatik uygulanmaz (onaya düşer); sayısal değerde eski genel kural (±%50 → onay) sürer.
  */
 final class Profiller
@@ -75,8 +75,8 @@ final class Profiller
     public static function otomatikIzinli(string $param): bool
     {
         if ($param === 'takvim') {
-            // Takvim kaydı (OG v2 T3): sayısal profil yok. Dogrulayici yalnız TARİHİ DEĞİŞMEYEN "teyit edilmeli" ibaresi kaldırma
-            // değişikliğini güvenli bırakır (karar 2026-12-05); tarih değişen her takvim değişikliği güvenli değildir → onay.
+            // Takvim kaydı: sayısal profil yok. Dogrulayici yalnız TARİHİ DEĞİŞMEYEN "teyit edilmeli" ibaresi kaldırma
+            // değişikliğini güvenli bırakır; tarih değişen her takvim değişikliği güvenli değildir → onay.
             return true;
         }
         $p = self::bul($param);

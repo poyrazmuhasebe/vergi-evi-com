@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * OG v2 D4 — anahtarsız TÜFE/Yİ-ÜFE kaynağı (TuikEndeks) + BIFF8 okuyucu (Biff8Okuyucu). AĞ YOK: sahte İstemci + depodaki
+ * Anahtarsız TÜFE/Yİ-ÜFE kaynağı (TuikEndeks) + BIFF8 okuyucu (Biff8Okuyucu). AĞ YOK: sahte İstemci + depodaki
  * fikstürler (dev/tests/tuik-endeks-fikstur: Kasım 2026 TÜİK bülten JSON'u (kırpılmış), TÜİK XLS'leri (yazar alanı boşaltılmış),
  * TCMB enflasyon tabloları (kırpılmış)). Hata enjeksiyonu: bozuk/kesik/döngülü XLS, başlık değişmiş, eksik ay, sıçrama, TCMB tutmaz.
  * Test veritabanında değiştirilen parametreler sonunda geri yüklenir.

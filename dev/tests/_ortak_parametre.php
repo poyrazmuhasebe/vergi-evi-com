@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Ortak altyapı (Faz 8): kredi vergileri (Tax::kreditVergileri + eski anahtar eşlemesi), KDV oranları listesi,
+ * Ortak altyapı: kredi vergileri (Tax::kreditVergileri + eski anahtar eşlemesi), KDV oranları listesi,
  * TCMB reeskont/avans tarihçesi (App\Core\Tcmb) ve eski Yasalfaiz::avansTarihce sarmalayıcısının birebir aynılığı.
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */

@@ -9,7 +9,7 @@ return [
     // Kodların tamamı GİB "Defterdarlık ve Vergi Daireleri Listesi" (18.06.2026) ile karşılaştırıldı.
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Vergi dairesinin adını, ilini ya da kodun bir kısmını yazın; altı haneli vergi dairesi kodunu bulun. Sonuçlar ile göre süzülür ve sayfa sayfa gösterilir.',
+    'intro' => 'Vergi dairesi kodu altı hanelidir ve ilk üç hanesi ilin plaka numarasıdır; daire adı, il ya da kodun bir kısmıyla aranabilir, sonuçlar ile göre süzülür.',
     'content' => <<<'HTML'
 <h2>Vergi dairesi kodu nedir?</h2>
 <p>Gelir İdaresi Başkanlığı (GİB) her vergi dairesine altı haneli bir kod verir. Kodun ilk üç hanesi dairenin bulunduğu ilin plaka numarasıdır: Adana'daki daireler <code>001</code>, Ankara'dakiler <code>006</code>, İstanbul'dakiler <code>034</code> ile başlar. Son üç hane aynı ildeki daireleri birbirinden ayırır. Örneğin Kadıköy Vergi Dairesinin kodu <strong>034272</strong>, Çankaya Vergi Dairesininki <strong>006257</strong>'dir.</p>
@@ -26,7 +26,7 @@ return [
 <h2>Liste neyi kapsar?</h2>
 <p>Listede GİB'in 859 vergi dairesi müdürlüğü (ihtisas, kurumlar, veraset ve harçlar, nakil vasıtaları gibi özel görevli daireler dahil) ile vergi dairesi ve tahsil dairesi sıfatı bulunan Eskişehir Defterdarlığı yer alır; 81 ilin tamamı listededir. Adlar kısaltılarak "… Vergi Dairesi" biçiminde yazılmıştır (resmî adı "… Vergi Dairesi Müdürlüğü"). Bazı ilçelerdeki işlemler vergi dairesi müdürlüğüne ya da Eskişehir'de defterdarlığa bağlı şubelerce yürütülür. Şubeler ayrı kod taşımaz, bağlı oldukları müdürlüğün koduyla işlem görür; bu yüzden listede ayrıca yer almazlar.</p>
 <ul>
-<li><strong>Kapanmış ya da birleşmiş daireler:</strong> Kapatılan bir dairenin mükellefleri başka bir daireye devredilir ve yeni beyanlar devralan dairenin koduyla verilir. Adalar Vergi Dairesi GİB listesinde müdürlük olarak yer alırken İstanbul Vergi Dairesi Başkanlığının servis telefonları listesinde "tasfiye hâlinde" gösterilmektedir; tabloda bu satırda not vardır.</li>
+<li><strong>Kapanmış ya da birleşmiş daireler:</strong> Kapatılan bir dairenin mükellefleri başka bir daireye devredilir ve yeni beyanlar devralan dairenin koduyla verilir. Adalar ve Kocamustafapaşa vergi daireleri GİB listesinde müdürlük olarak yer alır, ama İstanbul'daki resmî listelerde tasfiye sürecinde görünür; tabloda bu iki satırda not vardır.</li>
 <li><strong>Aynı adlı daireler:</strong> Selçuk (İzmir ve Konya) ile Ereğli (Konya ve Zonguldak) gibi aynı adı taşıyan dairelerde il sütununa ve satırdaki nota bakın.</li>
 </ul>
 

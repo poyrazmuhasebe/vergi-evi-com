@@ -10,7 +10,7 @@ return [
     'icon' => 'calendar',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'İki tarih seçerek aradaki takvim günü sayısını, hafta ve ay karşılığını ve yıl-ay-gün dökümünü görün; ya da bir tarihe belirli sayıda gün, hafta, ay veya yıl ekleyerek vade ve süre sonunu bulun.',
+    'intro' => 'Gün farkı bitiş tarihinden başlangıç tarihi çıkarılarak bulunur: başlangıç günü sayılmaz, bitiş günü sayılır. Bir tarihe gün, hafta, ay ya da yıl eklenerek vade ve süre sonu da bulunabilir.',
     'content' => <<<'HTML'
 <h2>İki tarih arasındaki gün nasıl hesaplanır?</h2>
 <p>Gün farkı, bitiş tarihinden başlangıç tarihinin çıkarılmasıyla bulunur. Bu yöntemde başlangıç günü sayılmaz, bitiş günü sayılır; 1 Mart ile 2 Mart arası 1 gündür. Faiz, vade farkı ve gecikme hesaplarında kullanılan gün sayısı genellikle budur. Bazı sürelerde ise iki uç günün de sayılması gerekir: bir izin veya görevlendirme 1 Mart'ta başlayıp 2 Mart'ta bitiyorsa kişi 2 gün izin kullanmış olur. Araçtaki "başlangıç ve bitiş günü dahil" seçeneği bu durumda sonuca 1 gün ekler.</p>

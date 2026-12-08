@@ -7,7 +7,7 @@ return [
     'category' => 'bordro-sgk-tazminat',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Brüt ya da net ücretten yola çıkarak bir çalışanın aylık toplam işveren maliyetini; SGK ve işsizlik işveren paylarını, işyeri türüne göre Hazine teşvikini, çalışanın kesintilerini ve net ücretini görün.',
+    'intro' => 'Bir çalışanın işverene maliyeti brüt ücretten fazladır: üstüne SGK ve işsizlik sigortası işveren payları eklenir, işyeri türüne göre Hazine teşviki düşülür; çalışanın kesintileri ise brütün içinden çıkar.',
     'content' => <<<'HTML'
 <h2>İşveren maliyeti nasıl hesaplanır?</h2>
 <p>Bir çalışanın işverene aylık maliyeti, bordrodaki brüt ücretten fazladır. Brüt ücretin üzerine işveren, prime esas kazanç üzerinden SGK işveren payını ve işsizlik sigortası işveren payını öder. Çalışanın SGK ve işsizlik işçi payları, gelir vergisi ve damga vergisi ise brütten kesilir; işverene ek yük oluşturmaz, yalnızca net ücreti belirler. Bu nedenle toplam işveren maliyeti şu şekilde bulunur:</p>

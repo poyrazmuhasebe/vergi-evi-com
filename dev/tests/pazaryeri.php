@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Pazaryeri Kâr Hesaplama (app/tools/pazaryeri): mevzuat dosyasındaki örnekler (docs/arastirma/yeni-araclar/pazaryeri-kar-hesaplama.md §4:
- * GV GT Seri 330 resmî örnekleri 1–2 ve kendi hesap örnekleri 4–6), kenar durumlar ve hatalar. dev/test-araclar.php yükler.
+ * Pazaryeri Kâr Hesaplama (app/tools/pazaryeri): mevzuat dosyasındaki örnekler:
+ * GV GT Seri 330 resmî örnekleri 1–2 ve kendi hesap örnekleri 4–6, kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 
 use App\Tools\Pazaryeri\Calculator as Py;

@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 return [
     'slug' => 'harc-hesaplama',
-    'name' => 'Harç Hesaplama (Pasaport, Ehliyet, Kimlik)',
+    'name' => 'Pasaport, Ehliyet, Kimlik ve IMEI Harcı Hesaplama',
     'menu_label' => 'Harç Hesaplama',
-    'short_desc' => 'Pasaport, ehliyet ve kimlik kartı bedelleri, yurt dışından getirilen telefonun IMEI kayıt harcı ve yurt dışı çıkış harcını 2026 tutarlarıyla hesaplayın.',
+    'short_desc' => 'Pasaport, ehliyet ve kimlik kartı bedelleri, yurt dışından getirilen telefonun IMEI kayıt harcı ve yurt dışı çıkış harcı; 2026 tutarları.',
     'category' => 'vergi-hesaplamalari',
     'icon' => 'receipt',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Pasaport, sürücü belgesi ve kimlik kartı başvurusunda, yurt dışından getirilen cep telefonunun IMEI kaydında ve yurt dışına çıkışta ödenecek 2026 tutarlarını hesaplayın. Harç ile harç olmayan defter, kart ve hizmet bedelleri ayrı ayrı gösterilir.',
+    'intro' => 'Pasaport, sürücü belgesi ya da kimlik kartı için ödenen paranın tamamı harç değildir; defter, kart ve hizmet bedelleri ayrı kalemlerdir. Yurt dışından getirilen telefonun IMEI kaydı ve yurt dışı çıkış harcı da 2026 tutarlarıyla aynı listede.',
     'content' => <<<'HTML'
 <h2>Harç ve değerli kâğıt bedeli farkı</h2>
 <p>Pasaport, sürücü belgesi ve kimlik kartı başvurusunda ödenen tutarın tamamı harç değildir. <strong>Harç</strong>, 492 sayılı Harçlar Kanunu'na bağlı tarifelerde gösterilen ve her yıl yeniden değerlemeyle güncellenen kamu alacağıdır. Pasaport defteri, sürücü belgesi kartı ve kimlik kartı ise Hazine'nin bastırdığı <strong>değerli kâğıtlardır</strong>; bunların bedeli harç sayılmaz, ayrı kalem olarak ödenir. Sürücü belgesinde ayrıca vakıf hizmet bedeli alınır. Araç, ödemenin bu üç parçasını ayrı gösterir.</p>
@@ -78,7 +78,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>492 sayılı Harçlar Kanunu md. 83–94 ve (6) sayılı tarife I (pasaport harçları), md. 85 (istisnalar), (8) sayılı tarife II ve IV (sürücü belgesi ve vize harçları), VIII/1 (yolcu beraberinde getirilen cep telefonu kullanım izni harcı; 6322 sayılı Kanun md. 20); 5597 sayılı Yurt Dışına Çıkış Harcı Hakkında Kanun md. 1 (7524 sayılı Kanun md. 51 ile değişik, RG 02.08.2024) ve Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik Yapılmasına Dair Tebliğ (Seri No: 1, RG 31.12.2025, 5. mükerrer); 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98, RG 31.12.2025, 5. mükerrer) ile %18,95 artırılmıştır. Değerli kâğıt ve hizmet bedelleri Nüfus ve Vatandaşlık İşleri Genel Müdürlüğünün 01.01.2026 tarihli bedel tablosundan alınmıştır. Son kontrol tarihi 02.12.2026. 2027 tutarları yayımlandığında güncellenecektir.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 83–94 ve (6) sayılı tarife I (pasaport harçları), md. 85 (istisnalar), (8) sayılı tarife II ve IV (sürücü belgesi ve vize harçları), VIII/1 (yolcu beraberinde getirilen cep telefonu kullanım izni harcı; 6322 sayılı Kanun md. 20); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5597&amp;MevzuatTur=1&amp;MevzuatTertip=5">5597 sayılı Yurt Dışına Çıkış Harcı Hakkında Kanun</a> md. 1 (7524 sayılı Kanun md. 51 ile değişik, <a href="https://www.resmigazete.gov.tr/eskiler/2024/08/20240802.htm">RG 02.08.2024</a>) ve Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik Yapılmasına Dair Tebliğ (Seri No: 1, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">RG 31.12.2025, 5. mükerrer</a>); 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98, RG 31.12.2025, 5. mükerrer) ile %18,95 artırılmıştır. Değerli kâğıt ve hizmet bedelleri Nüfus ve Vatandaşlık İşleri Genel Müdürlüğünün 01.01.2026 tarihli bedel tablosundan alınmıştır. Son kontrol tarihi 02.12.2026. 2027 tutarları yayımlandığında güncellenecektir.</p>
 HTML,
     'faq' => [
         ['q' => '2026\'da 10 yıllık pasaport ne kadar?', 'a' => 'Harç 13.410,40 TL, defter bedeli 1.351,00 TL olmak üzere toplam 14.761,40 TL\'dir. 3 yıldan uzun süreli tüm pasaportlarda harç aynıdır.'],

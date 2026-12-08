@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Site araması arayüzü (Arama Arayüzü departmanı): ortak arama kutusu (partials/arama-kutusu.php), /arama gruplu sonuç sayfası
+ * Site araması arayüzü: ortak arama kutusu (partials/arama-kutusu.php), /arama gruplu sonuç sayfası
  * (App\Core\AramaSunum + pages/search.php), assets/js/search.js gruplu öneri bileşeni. dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  * Kapsam: kişisel veri algılama (PHP ↔ JS aynı kural), adres güvenliği, sözleşme süzgeci, render (ARIA, noindex, CSP, XSS kaçışı).
  */
@@ -188,7 +188,7 @@ $eq('arama-arayuz: kişisel sayfa', [$aaP, str_contains($aaH, '12345678901'), st
 
 // /arama — sonuçsuz: ipucu, sık kullanılan araçlar, kategoriler
 [$aaH, $aaP] = $aaSearch(['q' => 'qxzwvbn plrkt']);
-$eq('arama-arayuz: sonuçsuz', [$aaP, str_contains($aaH, 'için sonuç bulunamadı'), str_contains($aaH, 'Sık kullanılan araçlar'), str_contains($aaH, 'Kategorilere göz atın')], [[], true, true, true]);
+$eq('arama-arayuz: sonuçsuz', [$aaP, str_contains($aaH, 'için sonuç bulunamadı'), str_contains($aaH, 'Sık kullanılan araçlar'), str_contains($aaH, '<h2 class="search-empty-h">Kategoriler</h2>')], [[], true, true, true]);
 // /arama — boş ve tek harf
 [$aaH, $aaP] = $aaSearch([]);
 $eq('arama-arayuz: boş sorgu', [$aaP, str_contains($aaH, 'Sık kullanılan araçlar')], [[], true]);
@@ -201,11 +201,18 @@ $eq('arama-arayuz: tek harf', [$aaP, str_contains($aaH, 'en az 2 harf')], [[], t
     (new App\Controllers\HomeController())->index(new Request());
 });
 $eq('arama-arayuz: ana sayfa kutuları', [$aaP, $aaKutu($aaH), preg_match_all('#data-kisisel=#', $aaH), str_contains($aaH, 'hero-search'), $aaCsp($aaH)], [[], [true, 0, true], 3, true, [0, 0]]);
+// Ana sayfa üst bölümü: çizim ve üst etiket yok; sağ sütunda takvimden yaklaşan kayıtlar (takvim sayfasındaki kayda çapa)
+$aaYk = App\Core\Takvim::yaklasan(App\Core\Takvim::active(), (new DateTimeImmutable('today'))->format('Y-m-d'));
+$eq('ana sayfa: yaklaşan son günler, çizimsiz üst bölüm, simge yalnız öne çıkan kartlarda', [
+    preg_match_all('#<li><a href="[^"]*/beyanname-takvimi\#t-\d+">#', $aaH), str_contains($aaH, 'hero-art'), str_contains($aaH, 'hero-kicker'), str_contains($aaH, 'tek yerde'),
+    preg_match_all('#<a class="tcard"[^>]*>\s*<span class="ico-box">#', $aaH) === preg_match_all('#<a class="tcard"#', $aaH),
+], [count($aaYk), false, false, false, true]);
 [$aaH, $aaP] = $aaRender(static function (): void {
     $_SERVER['REQUEST_URI'] = '/araclar';
     (new App\Controllers\ToolController())->hub(new Request());
 });
 $eq('arama-arayuz: /araclar kutusu öneri bağlı', [$aaP, $aaKutu($aaH), preg_match_all('#data-kisisel=#', $aaH)], [[], [true, 0, true], 3]);
+$eq('/araclar: kartlarda ve kategori başlıklarında simge kutusu yok', [preg_match_all('#<a class="tcard"#', $aaH) > 100, str_contains($aaH, 'ico-box'), str_contains($aaH, 'cat-ico')], [true, false, false]);
 [$aaH, $aaP] = $aaRender(static function (): void {
     $_SERVER['REQUEST_URI'] = '/yok-boyle-sayfa';
     $seo = Seo::for('404', ['title' => 'Sayfa bulunamadı']);

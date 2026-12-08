@@ -43,7 +43,7 @@ $etiket = static function (string $b, string $d): string {
 </form>
 <?= $this->insert('admin/ziyaretciler/_suzgec', ['suzgec' => $suzgec, 'gizli' => ['aralik' => $aralik] + ($aralik === 'ozel' ? ['bas' => $bas, 'bit' => $bit] : []),
     'sayilar' => $ziyaret ? [2 => $ziyaret['kova'][2], 3 => $ziyaret['kova'][3]] : []]) ?>
-<p class="muted"><?= e($tr($bas)) ?><?= $bas !== $bit ? ' – ' . e($tr($bit)) : '' ?> · Gösterilen: <?= e(mb_strtolower($suzgec['etiket'])) ?>.
+<p class="muted"><?= e($tr($bas)) ?><?= $bas !== $bit ? ' – ' . e($tr($bit)) : '' ?> · Gösterilen: <?= e(\App\Core\TextMatch::lower($suzgec['etiket'])) ?>.
   Tekil = günlük tekil ziyaretçilerin toplamı (çerezsiz, yaklaşık; aynı kişi farklı günlerde ayrı sayılır). Sayfa görüntüleme yalnız başarılı (durum &lt; 400) GET isteğidir; form gönderimi ve hatalı istekler ayrı sayılır.</p>
 <?php if ($hata): ?><div class="alert alert-warning" role="alert"><?= e($hata) ?></div><?php endif; ?>
 <?php if ($veri):

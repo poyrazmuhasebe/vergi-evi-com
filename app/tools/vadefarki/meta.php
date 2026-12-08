@@ -10,7 +10,7 @@ return [
     'icon' => 'clock',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Tutar, aylık veya yıllık vade farkı oranı ve gün sayısıyla (ya da vade ve ödeme tarihiyle) vade farkını basit faiz yöntemiyle hesaplayın. Vade farkının KDV\'si ve kesilecek vade farkı faturasının KDV hariç ve KDV dahil tutarları birlikte gösterilir.',
+    'intro' => 'Vade farkı ekonomik olarak bir faizdir, ama bir satışa bağlı doğduğu için vergide satış bedelinin parçası sayılır; bu yüzden KDV\'si hesaplanır ve fatura kesilir.',
     'content' => <<<'HTML'
 <h2>Vade farkı nedir?</h2>
 <p>Vade farkı, bir alacağın kararlaştırılan tarihten sonra ödenmesi veya satışın baştan vadeli yapılması nedeniyle satıcının talep ettiği ek bedeldir. Ekonomik olarak bir faizdir; ancak bir mal veya hizmet satışına bağlı olarak ortaya çıktığı için vergi mevzuatında satış bedelinin parçası sayılır. Oran, taraflar arasındaki sözleşme, sipariş formu ya da fatura üzerindeki "vadesinde ödenmeyen tutarlara aylık %… vade farkı uygulanır" gibi kayıtlarla belirlenir.</p>

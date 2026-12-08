@@ -5,12 +5,12 @@ return [
     'slug' => 'yasal-faiz-hesaplama',
     'name' => 'Yasal Faiz ve Ticari Temerrüt Faizi Hesaplama',
     'menu_label' => 'Yasal ve Ticari Faiz',
-    'short_desc' => 'Kanuni faiz, ticari temerrüt (avans) faizi ve TTK 1530 geç ödeme faizini değişen oranlarla, dönem dönem hesaplayın.',
+    'short_desc' => 'Yasal (kanuni) faiz, ticari temerrüt (avans) faizi ve TTK 1530 geç ödeme faizi; oran değiştikçe dönem dönem.',
     'category' => 'faiz-ve-gecikme',
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Anaparayı, faizin başladığı ve bittiği tarihi girin; kanuni faiz, ticari temerrüt faizi, TTK 1530 geç ödeme faizi veya sözleşmedeki sabit oranla işlemiş faizi, oranın değiştiği her dönemi ayrı satırda gösterecek biçimde hesaplayın.',
+    'intro' => 'Faiz oranı sözleşmede kararlaştırılmamışsa kanuni faiz ya da temerrüt faizi uygulanır ve bu oranlar dönem içinde değişebilir. Ticari temerrüt faizi, TTK 1530 geç ödeme faizi ve sözleşmedeki sabit oran da seçilebilir; her oran dönemi ayrı satırdadır.',
     'content' => <<<'HTML'
 <h2>Yasal faiz ve temerrüt faizi nedir?</h2>
 <p>Bir para borcunda faiz oranı sözleşmede kararlaştırılmamışsa uygulanacak oran, 3095 sayılı Kanuni Faiz ve Temerrüt Faizine İlişkin Kanun ile belirlenir. Kanunun 1. maddesindeki <strong>kanuni faiz</strong> (halk arasında yasal faiz), Türk Borçlar Kanunu ve Türk Ticaret Kanunu'na göre faiz ödenmesi gereken hallerde, taraflar oran belirlememişse uygulanır. 2. madde ise <strong>temerrüt faizini</strong> düzenler: vadesi gelen para borcunu ödemeyen ve temerrüde düşen borçlu, sözleşmede aksi kararlaştırılmadıkça geçmiş günler için kanuni faiz oranında temerrüt faizi öder.</p>

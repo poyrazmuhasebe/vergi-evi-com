@@ -2,10 +2,10 @@
 declare(strict_types=1);
 
 /**
- * Formül dili maliyet regresyonu (dalga 3a denetimi, docs/panel/formul-dil-ekleri-denetimi.md) — dev/test-araclar.php yükler ($eq).
+ * Formül dili maliyet regresyonu — dev/test-araclar.php yükler ($eq).
  * Kötü niyetli/hatalı tanımlar (büyük liste üzerinde tekrarlı arama, kapsam kopyası, üs/tarih yoğun, iç içe işlev, sıralama, kayıt belleği)
  * işlem bütçesine, hücre sınırına ya da süre bekçisine takılmalı; PHP ve JS'te en kötü süre gevşek üst sınırın (1,5 s; hedef ≤ 0,5 s) altında
- * kalmalı. Ayrıca dalga 3 araçlarının gerçek ihtiyacı (480 aylık plan + kök arama, 7 400 günlük iş günü planı) bütçe içinde tamamlanmalı.
+ * kalmalı. Ayrıca formül araçlarının gerçek ihtiyacı (480 aylık plan + kök arama, 7 400 günlük iş günü planı) bütçe içinde tamamlanmalı.
  */
 
 use App\Core\Formul\Degerlendirici;
@@ -67,7 +67,7 @@ $fmSet['K_kok_bul_plan'] = [['islevler' => [['ad' => 'g', 'parametreler' => ['m'
     'adimlar' => [['ad' => 'r', 'formul' => 'kök_bul(0; 1; 200; g)']], 'ciktilar' => [['ad' => 'r']]] + $fmA, ['a' => 5000.0]];
 $fmSet['M_kayit_bellek'] = [['islevler' => [['ad' => 'f', 'parametreler' => ['u', 'v', 'w', 'x', 'y', 'z', 'q', 'r', 's', 'o'], 'adimlar' => array_map(static fn ($k) => ['ad' => 'a' . $k, 'formul' => 'u'], range(1, 30))]],
     'adimlar' => [['ad' => 'p'] + $fmP('10000', $fmCok(30, 'f(1;2;3;4;5;6;7;8;9;0)'))]] + $fmA, ['a' => 1.0]];
-// Dalga 3 gerçek ihtiyacı: bütçe İÇİNDE tamamlanmalı
+// Araçların gerçek ihtiyacı: bütçe İÇİNDE tamamlanmalı
 $fmOrnek = json_decode((string) file_get_contents(__DIR__ . '/formul-dil-ornekler.json'), true);
 $fmSet['ihtiyac_annuite_480'] = [$fmOrnek[0]['tanim'], ['tutar' => 2000000.0, 'oran' => 2.5, 'vade' => 480.0, 'masraf' => 15000.0]];
 $fmTatil = array_map(static fn (int $i): array => [sprintf('2026-%02d-%02d', 1 + $i % 12, 1 + $i % 27), 1], range(0, 39));
@@ -84,7 +84,7 @@ foreach ($fmSet as $ad => [$t, $g]) {
 $fmKotu = array_filter($fmPhp, static fn ($r, $ad) => !str_starts_with((string) $ad, 'ihtiyac_'), ARRAY_FILTER_USE_BOTH);
 $eq('formül maliyet: kötü durum tanımları sınıra takılır (PHP)', array_keys(array_filter($fmKotu, static fn ($r) => !$fmSinir($r['sonuc']))), []);
 $eq('formül maliyet: PHP en kötü süre < 1,5 s (hedef ≤ 0,5 s)', array_keys(array_filter($fmPhp, static fn ($r) => $r['sure_ms'] > 1500)), []);
-$eq('formül maliyet: dalga 3 ihtiyacı bütçe içinde (PHP)', [str_starts_with($fmPhp['ihtiyac_annuite_480']['sonuc'], 'tamam:'), str_starts_with($fmPhp['ihtiyac_isgunu_7400']['sonuc'], 'tamam:'),
+$eq('formül maliyet: annüite ve iş günü ihtiyacı bütçe içinde (PHP)', [str_starts_with($fmPhp['ihtiyac_annuite_480']['sonuc'], 'tamam:'), str_starts_with($fmPhp['ihtiyac_isgunu_7400']['sonuc'], 'tamam:'),
     (int) substr($fmPhp['ihtiyac_isgunu_7400']['sonuc'], 6) < Degerlendirici::MAKS_ISLEM_DONGU / 2], [true, true, true]);
 $fmEnKotu = max(array_column($fmPhp, 'sure_ms'));
 $pr = @proc_open(['node', dirname(__DIR__) . '/formul-maliyet-js.js'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pp);

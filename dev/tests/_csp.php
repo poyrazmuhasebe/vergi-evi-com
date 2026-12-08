@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Faz 5 teknik backlog: CSP (satır içi betik yok), yönetim rotalarının yöntemleri, Yİ-ÜFE son veri yer tutucuları, kurum sayfalama.
+ * CSP (satır içi betik yok), yönetim rotalarının yöntemleri, Yİ-ÜFE son veri yer tutucuları, kurum sayfalama.
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
 

@@ -5,7 +5,7 @@ return [
     'slug' => 'tckn-dogrulama',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => '11 haneli TC kimlik numarasının 10. ve 11. hane kurallarına uyup uymadığını kontrol edin. Numara yalnızca tarayıcınızda işlenir; sunucuya gönderilmez ve kaydedilmez.',
+    'intro' => 'TC kimlik numarasının son iki hanesi ilk dokuz haneden türetilir; 11 haneli numara 10. ve 11. hane kurallarına uymuyorsa geçerli değildir. Numara yalnızca tarayıcınızda denetlenir, sunucuya gönderilmez.',
     'content' => <<<'HTML'
 <h2>TCKN doğrulama ne işe yarar?</h2>
 <p>TC kimlik numarası (TCKN), Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü tarafından her Türk vatandaşına verilen 11 haneli numaradır. Numaranın son iki hanesi, ilk dokuz haneden türetilen kontrol haneleridir. Bu yapı sayesinde bordro, fatura, sözleşme veya e-Arşiv faturası düzenlerken yazılan numaradaki tek hanelik hatalar ve yer değiştiren rakamlar büyük ölçüde yakalanır.</p>

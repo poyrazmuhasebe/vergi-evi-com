@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Ziyaretci;
 
 /**
- * Ziyaret (oturum) atama motoru — ziyaretçi v2, Z2 dalga 1. Saf PHP; veritabanına doğrudan dokunmaz (yeni ziyaret satırını çağıranın
+ * Ziyaret (oturum) atama motoru. Saf PHP; veritabanına doğrudan dokunmaz (yeni ziyaret satırını çağıranın
  * verdiği $yeni geri çağrısı yazar). Hem canlı aktarım (Depo::dosyaAktar; son 30 dakikanın satırlarıyla önceden beslenir) hem geçmiş
  * yeniden hesaplama (Depo::gunuYenidenKur; günün bütün satırları sırayla) AYNI kuralları bu sınıftan kullanır.
  *
@@ -15,7 +15,7 @@ namespace App\Core\Ziyaretci;
  *  2) Devam edilemiyorsa ve istek site içi Referer taşıyorsa (IP değişimi: Wi-Fi ↔ mobil ağ), son 30 dk içinde Referer'daki YOLU
  *     görmüş, aynı UA-ailesi, aynı birincil dil ve AYNI iç trafik (ic) değerindeki BAŞKA kimliğin ziyaretine bağlanır (en yeni aday).
  *     Bağlanan kimliğin o gün DAHA ÖNCE HİÇ satırı olmamalıdır (IP değişiminin imzası budur; sekmeyi önceden açmış başka bir kişi
- *     ya da Referer'ı sahteleyen bir kazıyıcı zaten satırı olan bir kimliktir — denetim M1). Canlı aktarımda "o gün görülen kimlikler"
+ * ya da Referer'ı sahteleyen bir kazıyıcı zaten satırı olan bir kimliktir). Canlı aktarımda "o gün görülen kimlikler"
  *     çağırandan ($gorulen) gelir; yeniden hesaplamada motor günün başından beslendiği için kendisi bilir. Puanlamadan sonra kovası
  *     sahibinden farklı çıkan bağlı satırlar Depo::kovaAyir ile ayrı ziyarete ayrılır.
  *  3) Aksi hâlde yeni ziyaret; kanal Cozumleyici::kanal (ilk isteğin kaynağı, motoru, iç Referer'ı ve yolu).

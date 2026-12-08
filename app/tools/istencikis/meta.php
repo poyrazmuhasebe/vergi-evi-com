@@ -5,11 +5,11 @@ return [
     'slug' => 'isten-cikis-hesaplama',
     'status' => 'live',
     'is_active' => 1,
-    'name' => 'İşten Çıkış Hesaplama (Kıdem, İhbar, İzin, Son Maaş)',
+    'name' => 'Tazminat Hesaplama: Kıdem, İhbar, İzin ve Son Maaş',
     'category' => 'bordro-sgk-tazminat',
     'icon' => 'users',
-    'short_desc' => 'İşten çıkışta kıdem, ihbar tazminatı, kullanılmamış izin ücreti ve son ay maaşını tek hesapta brüt ve net bulun; SGK, gelir ve damga vergisi kesintileri.',
-    'intro' => 'Giriş ve çıkış tarihi, çıkış nedeni ve ücretinizi girin; kıdem tazminatı, ihbar tazminatı, kullanılmamış yıllık izin ücreti ve çıkış ayının kıst maaşını kesintileriyle birlikte tek tabloda görün.',
+    'short_desc' => 'İşten ayrılırken ödenecek kıdem ve ihbar tazminatı, kullanılmamış izin ücreti ve son ay maaşı tek hesapta; brüt, net ve SGK ile vergi kesintileriyle.',
+    'intro' => 'İş sözleşmesi bittiğinde çıkış nedenine göre dört kalem ödenebilir: kıdem tazminatı, ihbar tazminatı, kullanılmamış yıllık izin ücreti ve çıkış ayının kıst maaşı; dördü kesintileriyle birlikte tek tabloda toplanır.',
     'content' => <<<'HTML'
 <h2>İşten çıkışta hangi ödemeler yapılır?</h2>
 <p>İş sözleşmesi sona erdiğinde işçiye çıkış nedenine göre dört kalem ödenebilir: <strong>kıdem tazminatı</strong> (1475 sayılı Kanun md. 14), <strong>ihbar tazminatı</strong> (4857 md. 17), <strong>kullanılmamış yıllık izin ücreti</strong> (4857 md. 59) ve çıkış ayında çalışılan günlerin <strong>kıst ücreti</strong>. Bu araç dördünü aynı anda hesaplar. Kıdem tazminatından yalnız damga vergisi kesilir; diğer üç kalem ücret sayılır ve çıkış ayının bordrosunda birlikte vergilendirilir.</p>
@@ -60,14 +60,14 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>1475 sayılı İş Kanunu md. 14 (kıdem tazminatı; 4857 geçici md. 6 ile yürürlükte).</li>
-<li>4857 sayılı İş Kanunu md. 17 (bildirim süreleri), md. 59 (kullanılmamış izin ücreti).</li>
-<li>5510 sayılı Kanun md. 80 (prime esas kazanç), md. 82 (alt ve üst sınır; 7566 s.K. ile üst sınır 9 kat).</li>
-<li>193 sayılı GVK md. 23/18 (asgari ücret istisnası), md. 25/7 (kıdem tazminatı istisnası), md. 61 ve 103; 319 Seri No.lu GVK Genel Tebliği (RG 27.01.2022).</li>
-<li>488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV/1-b.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1475&amp;MevzuatTur=1&amp;MevzuatTertip=5">1475 sayılı İş Kanunu</a> md. 14 (kıdem tazminatı; 4857 geçici md. 6 ile yürürlükte).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 17 (bildirim süreleri), md. 59 (kullanılmamış izin ücreti).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 80 (prime esas kazanç), md. 82 (alt ve üst sınır; 7566 s.K. ile üst sınır 9 kat).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı GVK</a> md. 23/18 (asgari ücret istisnası), md. 25/7 (kıdem tazminatı istisnası), md. 61 ve 103; 319 Seri No.lu GVK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2022/01/20220127.htm">RG 27.01.2022</a>).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> (1) sayılı tablo IV/1-b.</li>
 </ul>
 <p>Hesaplama bilgilendirme amaçlıdır; kesin tutar bordro ve iş sözleşmesine göre işverence belirlenir. Fazla mesai, hafta tatili ve bayram alacakları, iş arama izni ücreti, kötü niyet ve işe iade tazminatı, engelli indirimi, teşvikler ve emekli çalışanların SGDP kesintisi hesaba girmez. İşçinin bildirim süresine uymadan istifasında işçinin işverene ihbar tazminatı borcu doğabilir; araç bunu hesaplamaz. Son kontrol: 01.12.2026.</p>
-<p>İlgili araçlar: <a href="/araclar/kidem-tazminati-hesaplama">Kıdem Tazminatı Hesaplama</a>, <a href="/araclar/ihbar-tazminati-hesaplama">İhbar Tazminatı Hesaplama</a>, <a href="/araclar/yillik-izin-hesaplama">Yıllık İzin Hesaplama</a>, <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a>, <a href="/araclar/sgk-isten-cikis-kodlari">SGK İşten Çıkış Kodları</a>, <a href="/araclar/asgari-ucret-hesaplama">Asgari Ücret Hesaplama</a>.</p>
+<p>İlgili araçlar: <a href="/araclar/kidem-tazminati-hesaplama">Kıdem Tazminatı Hesaplama</a>, <a href="/araclar/ihbar-tazminati-hesaplama">İhbar Tazminatı Hesaplama</a>, <a href="/araclar/yillik-izin-hesaplama">Yıllık İzin Hesaplama</a>, <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a>, <a href="/araclar/sgk-isten-cikis-kodlari">SGK İşten Çıkış Kodları</a>, <a href="/araclar/issizlik-maasi-hesaplama">İşsizlik Maaşı Hesaplama</a> (işveren feshinde ödenek hakkı), <a href="/araclar/asgari-ucret-hesaplama">Asgari Ücret Hesaplama</a>.</p>
 HTML,
     'faq' => [
         ['q' => 'İstifa eden işçi hangi hakları alır?', 'a' => 'Haklı bir neden olmadan istifa eden işçi kıdem ve ihbar tazminatı alamaz; çalıştığı günlerin ücretini ve kullanmadığı yıllık izinlerin ücretini alır. Emeklilik, askerlik, evlilik (kadın işçi, 1 yıl içinde) ve haklı nedenle fesihte kıdem tazminatı da ödenir.'],

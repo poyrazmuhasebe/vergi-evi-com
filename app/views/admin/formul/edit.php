@@ -353,9 +353,9 @@ $ciktiSatir = static function (array $r = []): string {
       <code>son(p; "sütun"; boşsa)</code>, <code>bugünkü_değer(oran; p; "sütun")</code>, <code>sırala(p; "sütun"; azalan)</code>, <code>grupla(p; "anahtar"; "toplanan"; "son:sütun")</code>,
       <code>en_büyük_satır</code>, <code>en_küçük_satır</code>, <code>ilk_satır</code>. En çok 10 000 satır.</p>
     <p><strong>Çözüm:</strong> <code>ikili_ara(alt; üst; işlev; …)</code> (koşulu sağlayan en küçük tam sayı), <code>kök_bul(alt; üst; n; işlev; …)</code> (n adım ikiye bölme).
-      Doğrulamanın <strong>Sonra</strong> alanı: o adım hesaplandıktan sonra denetlenir. Ayrıntı: <code>docs/panel/formul-dil-ekleri.md</code>.</p>
+      Doğrulamanın <strong>Sonra</strong> alanı: o adım hesaplandıktan sonra denetlenir.</p>
     <p><strong>Adlar:</strong> girdiler, önceki adımlar, <code>param.anahtar</code> (Yıllık Parametreler / Parametre dönemleri; seçili dönemin değeri), <code>tablo.ad</code>.</p>
-    <p>Ayrıntı: <code>docs/panel/formul-sistemi.md</code>.</p>
+    <p>Ayrıntı: <code>docs/ARAC_GELISTIRME.md</code> (“Formül sistemi” bölümü).</p>
   </div>
 </details>
 

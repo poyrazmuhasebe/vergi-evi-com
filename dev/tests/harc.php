@@ -30,7 +30,6 @@ $eq('harc sorgu adet hatası', Hc::sorgu(['belge' => 'kimlik', 'adet' => 'abc'],
 $eq('harc parametre', Hc::parametreler(static fn (string $k, string $d): string => ['harc_pasaport_defter' => '1.351', 'harc_surucu' => 'bozuk'][$k] ?? $d)['defter'], 1351.0);
 
 // Kip (02.12.2026): cep telefonu IMEI kayıt harcı (492 s. HK (8) s. tarife VIII/1) ve yurt dışı çıkış harcı (5597 s.K. md. 1)
-// docs/arastirma/yeni-araclar/kip-harc-imei-yurtdisicikis.md §4 çözülmüş örnekleri
 $near('harc IMEI 1 cihaz', $hcV(Hc::hesapla(['belge' => 'imei', 'adet' => 1], $hcP)), [54258.00, 0, 0, 54258.00]);
 $near('harc IMEI 2 cihaz', Hc::hesapla(['belge' => 'imei', 'adet' => 2], $hcP)['toplam'], 108516.00);
 $near('harc yurt dışı 4 kişi', $hcV(Hc::hesapla(['belge' => 'yurtdisi', 'adet' => 4], $hcP)), [5000.00, 0, 0, 5000.00]);

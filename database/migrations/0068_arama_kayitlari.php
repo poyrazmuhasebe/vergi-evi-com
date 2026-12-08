@@ -6,7 +6,7 @@ use App\Core\Database;
 use App\Core\Migrator;
 
 /*
- * Site araması (docs/planlar/site-arama.md, kararlar 2026-12-02):
+ * Site araması:
  *  - arama_kayitlari: anonim arama günlüğü (App\Core\Arama\Gunluk). Yalnız gün, yüzey ('sayfa'|'oneri'), normalleştirilmiş sorgu
  *    (≤ 80 karakter), sonuç sayısı ve sayaç; IP/çerez/oturum/saat YOK. UNIQUE(gun, yuzey, sorgu): aynı gün aynı sorgu sayaç artırır.
  *    90 günden eskiler app/cli/bakim.php ile silinir.

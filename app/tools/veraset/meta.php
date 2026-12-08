@@ -8,7 +8,7 @@ return [
     'icon' => 'users',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Miras veya bağış yoluyla size geçen malların veraset ve intikal vergisini 2026 istisnaları (eş ve çocuklara 2.907.136 TL, bağışta 66.935 TL) ve artan oranlı tarifeyle hesaplayın; dilim dökümünü ve 6 taksit tutarını görün.',
+    'intro' => 'Veraset ve intikal vergisini mirası ya da bağışı alan kişi öder ve her mirasçı kendi hissesi için ayrı hesap yapar. 2026\'da eş ve çocuklara 2.907.136 TL, bağışta 66.935 TL istisna düşüldükten sonra artan oranlı tarife uygulanır; vergi 6 taksitte ödenebilir.',
     'content' => <<<'HTML'
 <h2>Veraset ve intikal vergisi nasıl hesaplanır?</h2>
 <p>Veraset ve intikal vergisi, 7338 sayılı Kanuna göre ölüm yoluyla (veraset) ya da bağış gibi karşılıksız bir şekilde (ivazsız intikal) mal edinen kişiden alınır. Mükellef mirası veya bağışı alan kişidir; her mirasçı kendi hissesi için ayrı hesap yapar. Hesap dört adımda ilerler:</p>

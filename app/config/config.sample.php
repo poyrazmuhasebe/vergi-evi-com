@@ -65,7 +65,7 @@ return [
         'ca_bundle' => '',
     ],
 
-    // İşlem e-postaları (App\Core\Mailer; Yönetim → E-posta; docs/panel/eposta-dns.md). Tüm anahtarlar isteğe bağlı:
+    // İşlem e-postaları (App\Core\Mailer; Yönetim → E-posta). Tüm anahtarlar isteğe bağlı:
     // yazılmayan anahtar varsayılanı kullanır. Gönderici adı/adresi panelden değiştirilebilir (ayar önceliklidir).
     'mail' => [
         // 'smtp' = yerel posta sunucusuna gönder (üretim) | 'file' = gönderme, storage/mail-out/ altına .eml yaz (geliştirme)
@@ -85,7 +85,7 @@ return [
     // Yönetim paneli adresi (tahmin edilmesi zor bir yol seçebilirsiniz).
     'admin_path' => 'yonetim',
 
-    // Otomatik güncelleme ön denemesi (OG v2 İP-4; yalnız geliştirme kopyası olan VPS kurulumu, cPanel'de GEREKMEZ — orada ayar
+    // Otomatik güncelleme ön denemesi (yalnız geliştirme kopyası olan VPS kurulumu, cPanel'de GEREKMEZ — orada ayar
     // og_on_deneme varsayılanı 'kapali' ve yalnız gölge denetimi çalışır). Karar dosyası: geliştirme yazar, canlı okur.
     // 'og_on_deneme_dosyasi' => '/var/lib/vergievi-og/on-deneme.json',
     // Geliştirme sitesinin yerel adresi (yalnız döngü adresi kabul edilir; HTTP duman denetimi):

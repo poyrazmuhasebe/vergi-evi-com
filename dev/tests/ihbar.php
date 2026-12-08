@@ -46,7 +46,7 @@ $eq('ihbar hafta 53', $err(fn () => Ihbar::hesapla($d('2025-01-01'), $d('2026-01
 $eq('ihbar sınır tam 3 yıl ve 1 gün fazlası', [$h('2023-03-01', '2026-02-28'), $h('2023-03-01', '2026-03-01')], [6, 8]);
 $eq('ihbar sınır tam 6 ay', [$h('2026-01-15', '2026-07-13'), $h('2026-01-15', '2026-07-14')], [2, 4]);
 
-// Faz 2.6: dört sınır tek kontrolde — tam 6 ay = 4, tam 1,5 yıl = 6 (araç kabulü; 4 de savunulabilir), tam 3 yıl = 6, 3 yıl + 1 gün = 8
+// Dört sınır tek kontrolde — tam 6 ay = 4, tam 1,5 yıl = 6 (araç kabulü; 4 de savunulabilir), tam 3 yıl = 6, 3 yıl + 1 gün = 8
 $eq('ihbar sınırlar 6 ay / 1,5 yıl / 3 yıl / 3 yıl+1 gün', [
     $h('2026-01-01', '2026-06-30'),
     $h('2025-01-01', '2026-06-30'),

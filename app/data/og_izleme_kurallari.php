@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /*
  * Otomatik güncelleme — Resmî Gazete DEĞİŞİKLİK İZLEME kuralları (kaynak rg_izleme; App\Core\Guncelleme\Kaynaklar\RgIzleme).
- * Kaynak: docs/arastirma/otomatik-guncelleme/kaynaklar.json → parametreler[*].izleme (253 C sınıfı parametre), adaptor-b gözden geçirmesi (02.12.2026):
+ * → parametreler[*].izleme (253 C sınıfı parametre), adaptor-b gözden geçirmesi (02.12.2026):
  *  - "Cumhurbaşkanı Kararı" tek başına DARALTILDI (her CK başlığıyla eşleşiyordu: andlaşma, kamulaştırma, atama…): stopaj/tevkifat,
  *    KDV, konaklama vergisi ayrı ve konuya özgü kurallar oldu; "Gümrük" yalnız posta/hızlı kargo/Gümrük Yönetmeliği (AB-Türkiye Gümrük
  *    İşbirliği gibi başlıklar düşmez); "5510/SGK" Sağlık Uygulama Tebliği (SUT) gibi sık ve ilgisiz değişikliklere eşleşmez.
@@ -94,7 +94,7 @@ return [
     ['Finansman gider kısıtlaması', 'Finansman Gider',
         ['fgk_oran'],
         ['finansman-gider-kisitlamasi-hesaplama']],
-    // OG v2 T4 (takvim-analizi §3c): resmî tatil, mali tatil, idari izin — YALNIZ not. Tatil kuralları kodda (Takvim::tatiller ve JS
+    // Resmî tatil, mali tatil, idari izin — YALNIZ not. Tatil kuralları kodda (Takvim::tatiller ve JS
     // kopyaları); idari izin VUK md. 18 kaydırması doğurmaz, GİB gerekirse sirkülerle uzatır (gib_takvim kaynağı yakalar). İdari izin
     // genelgesinin RG başlığı çoğu zaman yalnız "… sayılı Cumhurbaşkanlığı Genelgesi"dir; bu yüzden genelge başlığı da eşlenir (gürültü kabul).
     ['Resmî tatil, mali tatil ve idari izin (beyanname takvimi)', '2429 Sayılı|Ulusal Bayram ve Genel Tatil|Mali Tatil|5604 Sayılı|İdari İzin|Cumhurbaşkanlığı Genelgesi',

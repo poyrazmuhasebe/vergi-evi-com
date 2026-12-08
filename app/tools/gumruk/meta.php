@@ -7,8 +7,8 @@ return [
     'is_active' => 1,
     'name' => 'Gümrük Vergisi ve İthalat Maliyeti Hesaplama',
     'category' => 'vergi-hesaplamalari',
-    'short_desc' => 'İthalatta CIF kıymet, gümrük vergisi, İGV, KKDF, ÖTV ve KDV matrahını kalem kalem hesaplayın; posta, hızlı kargo ve reçeteli ilaç gönderileri dahil.',
-    'intro' => 'Fatura bedeli, navlun, sigorta ve kurdan gümrük kıymetini bulun; GTİP oranlarını girerek gümrük vergisi, ilave gümrük vergisi, KKDF, damga vergisi, ÖTV ve ithalat KDV\'sini ve gümrüklenmiş maliyeti görün. Sonuç bilgilendirme amaçlıdır.',
+    'short_desc' => 'İthalatta CIF kıymetten başlayarak gümrük vergisi, İGV, KKDF, ÖTV ve KDV matrahı kalem kalem; posta, hızlı kargo ve reçeteli ilaç gönderileri dahil.',
+    'intro' => 'İthalatta vergiler zincir hâlinde hesaplanır ve ilk halka gümrük kıymetidir: fatura bedeline navlun ve sigorta eklenir, döviz tutar kurla TL\'ye çevrilir. Sonraki halkalar gümrük vergisi, ilave gümrük vergisi, KKDF, damga vergisi, ÖTV ve ithalat KDV\'sidir; sonuç bilgilendirme amaçlıdır.',
     'content' => <<<'HTML'
 <h2>Gümrük vergisi nasıl hesaplanır?</h2>
 <p>İthalatta vergiler zincir hâlinde hesaplanır. Önce eşyanın gümrük kıymeti bulunur: fatura bedeline giriş yerine kadar olan navlun, sigorta ve yükleme giderleri ile alıcının üstlendiği komisyon, ambalaj, royalti gibi unsurlar eklenir (Gümrük Kanunu md. 24 ve 27). Döviz tutar, beyannamenin tescil edildiği gündeki TCMB döviz satış kuruyla Türk lirasına çevrilir (md. 30). Gümrük vergisi (GV) ve ilave gümrük vergisi (İGV) bu kıymet üzerinden alınır. Vadeli ödemelerde KKDF eklenir. ÖTV ve KDV ise önceki vergileri de içeren matrah üzerinden hesaplanır.</p>
@@ -64,7 +64,7 @@ return [
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Ödenecek tutar gümrük beyannamesindeki tahakkuktur. Gözetim kıymeti, damping, ek mali yükümlülük, dahilde işleme ve teşvik belgesi gibi özel durumlar kapsam dışıdır. Son kontrol: 01.12.2026.</p>
 
-<h2>İlgili araçlar</h2>
+<h2>İthal malın vergisi ve satış kârı</h2>
 <ul>
 <li><a href="/araclar/otv-hesaplama">ÖTV hesaplama (binek araç)</a></li>
 <li><a href="/araclar/kdv-hesaplama">KDV hesaplama</a></li>

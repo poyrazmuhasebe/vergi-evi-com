@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * OG v2 İP-3 güncelleme notları (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK):
+ * Güncelleme notları (dev/test-araclar.php yükler; $eq kullanılır, AĞ YOK):
  *  - migration 0081 (guncelleme_not, guncelleme_kaynak.ardisik_hata/son_basari), Notlar → NotDeposu varsayılan hedef
  *  - yineleme önleme, başlık/dosya enjeksiyonu (satır sonu, ANSI, HTML), gölge kipinde yazım yok, not dosyası test klasöründe
  *  - rozet (açık uyarı + alarm), okundu (tek / seçilen / süzgeç), sistem kapatması, bakım temizliği (180 gün, yalnız okunmuş bilgi)
@@ -184,7 +184,7 @@ if ($gnO['onay_bekliyor']) {
 // Örtük commit / geri okuma alarmı: Yonetici karantina F + alarm → golge_alarm (ALARM) — sahte gölge sonucuyla
 $gnSecili = array_values(array_filter(App\Core\Tools::active(), static fn (array $t): bool => ($t['module'] ?? '') === 'kiraartis'));
 $gnGolgeAlarm = new App\Core\Guncelleme\Golge(new Depo(), null, new App\Core\Guncelleme\Duman([static function () use ($gnDb): array {
-    $gnDb->pdo()->commit(); // örtük commit benzetimi (dalga 1 _guncelleme_golge kalıbı)
+    $gnDb->pdo()->commit(); // örtük commit benzetimi (_guncelleme_golge kalıbı)
     return [];
 }], $gnSecili));
 $gnOto = $gnKaynak('t_n_oto', ['kira_artis_tablosu'], static fn () => Sonuc::veriler([Sonuc::tabloSatiri('kira_artis_tablosu', '2026-11', [30.95, '2026-12-03'])]), true);

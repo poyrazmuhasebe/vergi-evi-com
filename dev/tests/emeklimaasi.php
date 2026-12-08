@@ -32,7 +32,7 @@ $eq('emeklimaasi girdi taban 23.552', EmMaas::girdi('7200', '30.000', '2', '23.5
 // 5510 md. 29: %2 / 360 gün, en çok %90 (16.200 gün); 7590 s.K. en düşük aylık 23.552 TL
 $eq('emeklimaasi 5400 gün kısmi', EmMaas::hesapla(5400, 40000, 2, 90, 23552)['abo'], 30.0);
 
-// --- Kip: 4/b (Bağ-Kur) emekli aylığı, yalnız 2008 sonrası hizmet (docs/arastirma/yeni-araclar/kip-emeklimaasi-4b.md §4)
+// --- Kip: 4/b (Bağ-Kur) emekli aylığı, yalnız 2008 sonrası hizmet
 // 2008 sonrası formül 4/a ile aynı; fark gün şartı (4/b 9.000 gün, 5510 md. 28/2-a) uyarısı
 $r = EmMaas::hesapla(9000, 40000, 2, 90, 23552, '4b');
 $eq('emeklimaasi 4b 9000 gün taban', [$r['abo'], $r['aylik'], $r['odenecek'], $r['tamamlama'], $r['gunSarti'], $r['gunSartUyari']], [50.0, 20000.0, 23552.0, 3552.0, 9000.0, 0.0]);
@@ -48,7 +48,7 @@ $eq('emeklimaasi statü 4c', $err(fn () => EmMaas::hesapla(7200, 65000, 2, 90, 2
 $eq('emeklimaasi form statü', [EmMaas::statu(''), EmMaas::statu('4a'), EmMaas::statu(' 4b ')], ['4a', '4a', '4b']);
 $eq('emeklimaasi form statü geçersiz', $err(fn () => EmMaas::statu('4c')), 'Sigortalılık statüsünü seçin (4/a veya 4/b).');
 
-// Denetim Y2-B m5: geçersiz statü (JS kapalı) → hataAlan = 'statu', seçim grubu aria-invalid
+// Geçersiz statü (JS kapalı) → hataAlan = 'statu', seçim grubu aria-invalid
 $emRender = static function (array $get): string {
     $keep = $_GET;
     $_GET = $get;

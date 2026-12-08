@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core\Guncelleme;
 
 /**
- * Otomatik güncellemenin TEK ağ çıkışı — güvenli HTTP istemcisi (BRIEF "OG" tasarım kararı 5):
+ * Otomatik güncellemenin TEK ağ çıkışı — güvenli HTTP istemcisi:
  *  - yalnız https, yalnız 443; kullanıcı:parola içeren adres yok; IP adresine doğrudan istek yok;
  *  - yalnız IZINLI alan adları (ve alt alanları); yönlendirme en çok 3 kez ve yalnız AYNI izinli kök alana;
  *  - DNS çözümü özel/ayrılmış ağa (127/8, 10/8, 172.16/12, 192.168/16, 169.254/16, 100.64/10, ::1 …) çıkıyorsa ret; bağlantı

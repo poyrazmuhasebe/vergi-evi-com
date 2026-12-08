@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Oranlar kategorili mega menüsü ve /oranlar gruplu dizini (docs/planlar/oranlar-mega-menu.md, arayüz):
+ * Oranlar kategorili mega menüsü ve /oranlar gruplu dizini (arayüz):
  * masaüstü mega menü + mobil akordeon sütunları Menu::sectionColumns ile aynı, kategori başlıkları /oranlar#<slug> çapasına gider
  * ve çapalar /oranlar'daki h2 id'leriyle eşleşir; menüden gizli sayfa (parametre merkezi) yalnız alt "Tüm oranlar…" sayısında;
  * kategorisiz bölüm (rehber) düz açılır listede kalır; araç mega menüsü aynı ortak şablonla (partials/mega-menu) çıkar.
@@ -80,7 +80,7 @@ if ($panel) {
     $all = $xp->query('./a[@class="all"]', $panel)->item(0);
     $eq('oran menü: alt bağlantı → /oranlar, tüm aktif sayfa sayısı, aria-current (/oranlar)',
         [$all ? $omPath($all->getAttribute('href')) : '', $all ? trim($all->textContent) : '', $all ? $all->getAttribute('aria-current') : ''],
-        ['/oranlar', 'Tüm oranlar ve parametreler (' . $omActive . ') →', 'page']);
+        ['/oranlar', 'Tüm oranlar ve parametreler (' . $omActive . ')', 'page']);
     $li = $panel->parentNode;
     $eq('oran menü: data-dd + tetikleyici aria-controls + is-current', [$li->hasAttribute('data-dd'), $xp->query('./a[@data-dd-trigger]', $li)->item(0)?->getAttribute('aria-controls') === $panel->getAttribute('id'),
         str_contains($li->getAttribute('class'), 'is-current')], [true, true, true]);
@@ -141,10 +141,10 @@ if ($mob) {
 $xp2 = $omXp($omRender('/oranlar/asgari-ucret', static fn () => (new App\Controllers\PageController())->inSection(new Request(), 'asgari-ucret')));
 $eq('oran menü: geçerli sayfa aria-current (masaüstü + mobil)', $xp2->query('//a[@aria-current="page"][@href="' . path('/oranlar/asgari-ucret') . '"]')->length, 2);
 
-// Araç mega menüsü aynı ortak şablonla: kategori "Tümü (N)" + "Tüm araçlar (N) →"
+// Araç mega menüsü aynı ortak şablonla: kategori "Tümü (N)" + "Tüm araçlar (N)"
 $tp = $xp->query('//li[contains(@class,"dd-mega")][a[@href="' . path('/araclar') . '"]]/div[contains(@class,"mega")]')->item(0);
 $eq('araç menü: ortak şablon (mega-more her sütunda, alt bağlantı)', $tp ? [$xp->query('.//div[@class="mega-col"]', $tp)->length === $xp->query('.//li[@class="mega-more"]', $tp)->length,
-    (bool) preg_match('/^Tüm araçlar \(\d+\) →$/u', trim((string) $xp->query('./a[@class="all"]', $tp)->item(0)?->textContent))] : null, [true, true]);
+    (bool) preg_match('/^Tüm araçlar \(\d+\)$/u', trim((string) $xp->query('./a[@class="all"]', $tp)->item(0)?->textContent))] : null, [true, true]);
 
 // 3'ten az sütunlu bölüm (rehber: 0071 ile 2 konu) → düz açılır liste (dd-list), mega yok (main.php; 2 sütunlu mega boş görünür)
 Menu::forgetSections();
@@ -155,7 +155,7 @@ Cache::forget('menu');
 $xp3 = $omXp($omHub());
 $rli = $xp3->query('//nav[@class="nav"]//li[a[@aria-controls="dd-' . $rid . '"]]')->item(0);
 $eq('rehber: düz liste (dd-list), tüm sayfalar + "Tümü: …" bağlantısı', $rli ? [$rli->getAttribute('class'), $xp3->query('.//div[contains(@class,"dd-list")]//li/a', $rli)->length, trim((string) $xp3->query('.//a[@class="all"]', $rli)->item(0)?->textContent)] : null,
-    ['dd', count(Menu::sectionLinks('rehber')), 'Tümü: Rehber bölümü →']);
+    ['dd', count(Menu::sectionLinks('rehber')), 'Tümü: Rehber bölümü']);
 $omDb->query('DELETE FROM menu_items WHERE id = ?', [$rid]);
 Cache::forget('menu');
 // Rehber dizini okuma listesi (kategori grubu yok; ayrıntı dev/tests/_hub_tasarim.php)

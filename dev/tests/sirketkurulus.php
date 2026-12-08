@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Şirket Kuruluş ve Ticaret Sicili Masrafı (app/tools/sirketkurulus): docs/arastirma/yeni-araclar/p2-ito-harc.md §E'deki 13 test vakası
+ * Şirket Kuruluş ve Ticaret Sicili Masrafı (app/tools/sirketkurulus): 'deki 13 test vakası
  * (İTO 2026 tutarları; toplamlar analiz betiğiyle hesaplanmıştı), kenar durumlar ve hatalar. dev/test-araclar.php yükler.
  */
 
@@ -77,10 +77,10 @@ $eq('sirketkurulus hata: anonim pay devri', [($s = Sk::sorgu(['tur' => 'anonim',
     ['Pay devri tescili limited şirket içindir; anonim şirkette pay devri ticaret siciline tescil edilmez.', 'islem']);
 $eq('sirketkurulus hata: kollektif sermaye artırımı', [($s = Sk::sorgu(['tur' => 'kollektif', 'islem' => 'sermaye_artirimi', 'sermaye' => '10']))['hataAlan'], $s['hata']],
     ['islem', 'Sermaye artırımı hesabı limited, anonim şirket ve kooperatif içindir; kollektif, komandit şirket ve şahıs işletmesinde "Değişiklik" işlemini seçin.']);
-// Denetim Y2-A m8: kooperatif sermaye artırımı harçtan müstesna (HK 123/2), Rekabet payı yok, sermaye girilmesi gerekmez
+// Kooperatif sermaye artırımı harçtan müstesna (HK 123/2), Rekabet payı yok, sermaye girilmesi gerekmez
 $r = $skQ(['tur' => 'kooperatif', 'islem' => 'sermaye_artirimi', 'kelime' => '300']);
 $near('sirketkurulus kooperatif sermaye artırımı', [$r['harc_toplam'], $r['rekabet_payi'], $r['ttsg_ilan'], $r['oda_islem_ucreti'], $r['genel_toplam']], [0, 0, 855, 3440, 4545]);
-// Denetim Y2-A M6: damga istisnası (DVK (2) s. tablo IV-16) yalnız anonim/limited kuruluş, sermaye artırımı, pay devri
+// Damga istisnası (DVK (2) s. tablo IV-16) yalnız anonim/limited kuruluş, sermaye artırımı, pay devri
 $skD = static fn (string $t, string $i): float => $skQ(['tur' => $t, 'islem' => $i, 'sermaye' => '50.000', 'kelime' => '100'])['damga_istisna'];
 $eq('sirketkurulus damga istisnası kapsamı', [$skD('limited', 'kurulus'), $skD('anonim', 'sermaye_artirimi'), $skD('limited', 'pay_devri'), $skD('limited', 'degisiklik'),
     $skD('kollektif', 'kurulus'), $skD('komandit', 'kurulus'), $skD('kooperatif', 'kurulus'), $skD('gercek', 'kurulus'), $skD('kooperatif', 'sermaye_artirimi')],

@@ -87,7 +87,7 @@ final class TextMatch
     /**
      * Kişisel veri biçimli girdi mi: 11 hane (TCKN), 10 hane (VKN), TR + 24 hane (IBAN; boşluklu yazım dahil).
      * Böyle bir değer adres parametresinden (?ara=, ?q=) arama kutusuna doldurulmaz, aranmaz ve kaydedilmez
-     * (docs/planlar/site-arama.md, Kararlar 2). JS karşılığı: assets/js/tablo-suzgec.js kisisel().
+     * JS karşılığı: assets/js/tablo-suzgec.js kisisel().
      * @return 'tckn'|'vkn'|'iban'|null
      */
     public static function kisiselVeri(string $s): ?string

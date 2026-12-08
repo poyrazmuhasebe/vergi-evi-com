@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Saatlik ve Günlük Ücret Hesaplama (app/tools/saatlikucret). Örnekler: docs/arastirma/yeni-araclar/saatlik-ucret-hesaplama.md §4
+ * Saatlik ve Günlük Ücret Hesaplama (app/tools/saatlikucret).
  * (4857 md. 49, 63; Yargıtay 9. HD: aylık ücret / 225). Bordro parametreleri 2026 dönemine sabitlenir.
  */
 

@@ -148,7 +148,7 @@ foreach ($fPilot as $m) {
         }, $fGirdiler[$m]),
     ];
 }
-// Tanım fuzz'ı (denetim 2026-12-01): PHP ve JS derleme sonucu aynı olmalı
+// Tanım fuzz'ı: PHP ve JS derleme sonucu aynı olmalı
 $fTb = ['bicim' => 1, 'girdiler' => [['ad' => 'a', 'tur' => 'sayi']], 'ciktilar' => [['ad' => 'x', 'formul' => 'a * 2']]];
 $fIz = Arac::izinliParametreler();
 $fDerlemeler = [
@@ -163,7 +163,7 @@ $fDerlemeler = [
     ['tanim' => ['aciklama' => str_repeat('a', 1000), 'testler' => array_fill(0, 100, ['ad' => str_repeat('t', 100), 'girdi' => ['a' => str_repeat('ğ', 200)], 'hata' => str_repeat('h', 500)])] + $fTb],
     ['tanim' => ['adimlar' => [['ad' => 'y', 'formul' => str_repeat('1+', 5000) . '1']]] + $fTb],
 ];
-// Dalga 2 denetimi: girdi kaynağı ve doğrulama alanı (PHP = JS derleme)
+// Girdi kaynağı ve doğrulama alanı (PHP = JS derleme)
 $fTk = $fTb;
 $fTk['girdiler'] = [['ad' => 'a', 'tur' => 'sayi', 'kaynak' => 'kod', 'aciklama' => 'kodda hesaplanır'], ['ad' => 'b', 'tur' => 'sayi', 'kaynak' => 'parametre']];
 $fTk['dogrulamalar'] = [['kosul' => 'a > 0', 'mesaj' => 'A pozitif', 'alan' => 'giris,cikis']];
@@ -328,7 +328,7 @@ $eq('formül güvenlik: JS yorumlayıcıda eval/Function/innerHTML yok', array_v
     ['eval(', 'new Function', 'Function(', 'setInterval(', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write'],
     static fn (string $s): bool => str_contains($fJsKaynak, $s)
 )), []);
-// setTimeout yalnız işlevle (dalga 3a: döngülü tanımda giriş gecikmesi); metin bağımsız değişkeni (= eval) yasak
+// setTimeout yalnız işlevle (döngülü tanımda giriş gecikmesi); metin bağımsız değişkeni (= eval) yasak
 // "setTimeout" sözcüğü geçen HER yer doğrudan ok işleviyle çağrı olmalı (setTimeout.call(…, "…"), window['setTimeout'], takma ad yakalanır)
 $eq('formül güvenlik: JS setTimeout yalnız işlev bağımsız değişkeniyle', [preg_match_all('/setTimeout\(\(\) => \{/', $fJsKaynak), substr_count($fJsKaynak, 'setTimeout'),
     substr_count(strtolower($fJsKaynak), 'settimeout'), preg_match('/[\'"`]set[\'"`]?\s*\+|\[\s*[\'"`]set/i', $fJsKaynak)], [1, 1, 1, 0]);
@@ -339,7 +339,7 @@ $eq('formül yetki: yol eşlemesi ve roller', [App\Core\Yetki::yolIzni('formulle
     App\Core\Yetki::rolIzinli('admin', 'formul'), App\Core\Yetki::rolIzinli('hesap', 'formul'), App\Core\Yetki::rolIzinli('icerik', 'formul'), App\Core\Yetki::rolIzinli('seo', 'formul')],
     ['formul', 'formul', true, true, false, false]);
 
-// --- Denetim düzeltmeleri (2026-12-01)
+// --- Denetim düzeltmeleri
 // ORTA-1: param.* yalnız vergi/hesap parametreleri; diğer Site Ayarları okunamaz ve sayfaya basılmaz
 $eq('formül denetim: beyaz liste', [in_array('kdv_genel', $fIz, true), in_array('gv_tarife_ucret', $fIz, true), in_array('contact_email', $fIz, true),
     in_array('app_key', $fIz, true), in_array('mail_from', $fIz, true), in_array('head_code', $fIz, true), in_array('vs_ad_soyad', $fIz, true)],
@@ -427,7 +427,6 @@ if (is_resource($fRoundProc)) {
 $eq('formül kurus: Num::round2 ile aynı', array_map(static fn (float $x) => (new Degerlendirici(['x' => $x], [], static fn () => null))->deger(Ayristirici::ayristir('kuruş(x)')),
     [0.285, 1.005, 2.675, -1.005, 1234.565, 0.0049999]), array_map([App\Core\Num::class, 'round2'], [0.285, 1.005, 2.675, -1.005, 1234.565, 0.0049999]));
 
-// --- Dalga 1 denetimi (2026-12-01)
 // Taban testleri: hata vakasında mesaj metni değil hatanın varlığı (yönetici mesajı panelden değiştirebilir); sayısal sonuçlar birebir
 $fTm = json_decode((string) $fDb->value('SELECT tanim FROM formul_surumleri WHERE formul_id = ? AND yayinda = 1', [$fKiraId]), true);
 $fTm['dogrulamalar'][3]['mesaj'] = 'Ay sayısı en fazla 12 olabilir.';
@@ -443,7 +442,6 @@ if (PHP_VERSION_ID >= 80400) {
     echo "UYARI: PHP " . PHP_VERSION . " — round() 8.4'te değişti; formul.js phpRound PHP 8.3 kopyasıdır (docs/panel/formul-sistemi.md §4). Sürümü 8.3'e sabitleyin ya da round taramasını yeniden koşturun.\n";
 }
 
-// --- Dalga 2 denetimi (2026-12-01)
 // Girdi kaynağı (panel rozeti) ve doğrulama alanı: kaynağa yazılır, DogrulamaHatasi alanı taşır
 $fDk = Tanim::derle($fTk);
 $eq('formül: girdi kaynağı ve açıklaması korunur', [$fDk['kaynak']['girdiler'][0]['kaynak'], $fDk['kaynak']['girdiler'][0]['aciklama'], $fDk['kaynak']['girdiler'][1]['kaynak'],

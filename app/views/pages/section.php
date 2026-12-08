@@ -1,5 +1,5 @@
 <?php /** @var App\Core\View $this */ $this->layout('layouts/main', ['seo' => $seo]); $groups ??= []; $featured ??= []; $board ??= [];
-/* /oranlar gösterge paneli (docs/planlar/hub-tasarimlari.md): üstte öne çıkan canlı değer kartları (pages.is_featured + card_value),
+/* /oranlar gösterge paneli: üstte öne çıkan canlı değer kartları (pages.is_featured + card_value),
    Parametre Merkezi girişi, kategori çipleri, kategoriler (h2 id = menü çapası) ve her sayfa için kompakt kart (h3 başlık, kart değeri
    ya da özet, güncellenme tarihi). Kartın tamamı tıklanır (başlık bağlantısı ::after ile kartı kaplar; tek bağlantı, tek sekme durağı). */
 $dt = static fn (?string $d): string => $d ? '<time datetime="' . e(date('Y-m-d', (int) strtotime($d))) . '">' . e(tr_date($d)) . '</time>' : '';
@@ -30,10 +30,8 @@ $dt = static fn (?string $d): string => $d ? '<time datetime="' . e(date('Y-m-d'
   <?php endif; ?>
   <?php foreach ($featured as $f): /* menüde gizli giriş sayfası (ör. parametre merkezi): kategorilerin üstünde belirgin kart */ ?>
   <a class="ccard sec-feature" href="<?= e(path($f['path'])) ?>">
-    <span class="ico-box" aria-hidden="true"><?= icon('layers') ?></span>
     <span class="ccard-body"><strong class="sec-feature-h"><?= e($f['label']) ?></strong><?php if ($f['tail'] !== ''): ?><span class="sec-feature-t">: <?= e($f['tail']) ?></span><?php endif; ?>
       <span class="sec-feature-d"><?= e($f['summary']) ?></span></span>
-    <span class="sec-feature-go" aria-hidden="true">→</span>
   </a>
   <?php endforeach; ?>
   <?php $list = $groups ?: [['slug' => '', 'name' => '', 'pages' => $pages]]; ?>

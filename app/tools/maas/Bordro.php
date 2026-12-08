@@ -30,7 +30,7 @@ final class Bordro
     /**
      * Bordro parametreleri (Site Ayarları → Yıllık Parametreler).
      * Hazine teşviki puanları: puanImalat (sgk_tesvik_imalat), puanDiger (sgk_tesvik_diger); seçim kuralı Tesvik sınıfında.
-     * tesvikPuani = varsayılan seçimin (imalat dışı) puanı — Aralık 2026'dan beri sgk_isveren_tesvik_puani okunmaz (dış denetim F4).
+     * tesvikPuani = varsayılan seçimin (imalat dışı) puanı — Aralık 2026'dan beri sgk_isveren_tesvik_puani okunmaz.
      */
     public static function params(): array
     {

@@ -20,7 +20,7 @@ use App\Core\Logger;
  *   (31.01 → 28/29.02 → 31.03).
  * - Teminat: borç teminatsız tecil sınırını aşarsa, aşan kısım × teminat oranı.
  * Aynı formül assets/js içinde değil, sayfa betiğinde birebir tekrarlanır (tools/sgktecil/views/index.php).
- * Formül sistemi (dalga 3b): yayındaki formül (app/tools/sgktecil/formul.json) varsa doğrulamalar, ödeme planı ve toplamlar onunla;
+ * Formül sistemi: yayındaki formül (app/tools/sgktecil/formul.json) varsa doğrulamalar, ödeme planı ve toplamlar onunla;
  * yoksa / bozuksa / sınır dışıysa aşağıdaki kod (yedek) çalışır.
  */
 final class Calculator

@@ -7,7 +7,7 @@ return [
     'category' => 'bordro-sgk-tazminat',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Mevcut maaşınızı, zam dönemini ve önceki 6 aylık enflasyonu girin; toplu sözleşme artışı ve enflasyon farkıyla zamlı maaşınızı yaklaşık olarak görün.',
+    'intro' => 'Memur aylıkları Ocak ve Temmuz\'da iki parçalı artar: toplu sözleşmedeki oran ve önceki 6 aylık enflasyonun bu oranı aşan kısmı için enflasyon farkı. Sonuç yaklaşık bir tutardır.',
     'content' => <<<'HTML'
 <h2>Memur maaş zammı nasıl hesaplanır?</h2>
 <p>Devlet memurlarının aylıkları yılda iki kez, Ocak ve Temmuz aylarında artırılır. Artış iki parçadan oluşur: toplu sözleşmede o yarı yıl için belirlenen artış oranı ve bir önceki yarı yılda enflasyonun toplu sözleşme artışını aşan kısmı için ödenen enflasyon farkı. 2026–2027 yıllarını kapsayan 8. Dönem Toplu Sözleşme, Kamu Görevlileri Hakem Kurulu kararıyla belirlenmiştir; artış oranları 2026'nın ilk yarısı için %11, ikinci yarısı için %7, 2027'nin ilk yarısı için %5, ikinci yarısı için %4'tür.</p>

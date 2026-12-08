@@ -20,7 +20,7 @@ $kapsam = static function () use ($f): string {
     }
     return $h . '<input type="hidden" name="boyut" value="' . (int) $f['boyut'] . '">';
 };
-// Boş durum ipucu (denetim C10): aralık (varsayılan 30 gün dışı), tarih, yüzey, sonuçsuz ya da arama etkinse "süzgeci temizleyin" gösterilir
+// Boş durum ipucu: aralık (varsayılan 30 gün dışı), tarih, yüzey, sonuçsuz ya da arama etkinse "süzgeci temizleyin" gösterilir
 $bosSuzgec = ['q' => $f['q'], 'sonucsuz' => $f['sonucsuz'], 'yuzey' => $f['yuzey'], 'bas' => $f['bas'], 'bit' => $f['bit'],
     'aralik' => in_array((string) $f['aralik'], ['', '30'], true) ? '' : (string) $f['aralik']];
 ?>

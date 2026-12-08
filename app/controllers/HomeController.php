@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Core\Request;
 use App\Core\Seo;
 use App\Core\Settings;
+use App\Core\Takvim;
 use App\Core\Tools;
 
 final class HomeController extends Controller
@@ -21,8 +22,11 @@ final class HomeController extends Controller
         $seo->addSchema(Seo::websiteSchema());
         $seo->addSchema(Seo::organizationSchema());
 
+        $bugun = (new \DateTimeImmutable('today'))->format('Y-m-d');
         $this->view('pages/home', [
             'seo' => $seo,
+            'bugun' => $bugun,
+            'yaklasan' => Takvim::yaklasan(Takvim::active(), $bugun),
             'groups' => Tools::grouped(),
             'featured' => array_values(array_filter(Tools::active(), static fn ($t) => (int) $t['is_featured'] === 1)),
         ]);

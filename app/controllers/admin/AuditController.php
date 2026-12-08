@@ -22,7 +22,7 @@ final class AuditController extends AdminController
 {
     public const PER_PAGE = 50;
     public const CSV_MAX = 50000;
-    /** Metin aramasında taranan en çok aday (en yeni kayıtlar; ölçüm: docs/planlar/dalga-aa.md §E). */
+    /** Metin aramasında taranan en çok aday (en yeni kayıtlar). */
     public const ARAMA_SINIRI = 20000;
     /** Metin aramasının SQL ön süzgeç ifadesi (ayrıntı + hedef). */
     private const METIN = "CONCAT_WS(' ', l.detail, l.target)";
