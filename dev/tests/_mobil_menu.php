@@ -148,10 +148,38 @@ $xp = $mmXp($mmRender('/rehber', static fn () => (new App\Controllers\PageContro
 $mmBtn = $xp->query('//button[@data-mnav]')->item(0);
 $mmUse = $mmBtn ? array_map(static fn ($u) => (string) $u->getAttribute('href'), iterator_to_array($xp->query('.//use', $mmBtn))) : [];
 $js = (string) file_get_contents(ROOT_PATH . '/assets/js/site.js');
-$eq('mobil menü (C7): düğmede menü + kapat simgesi, CSS X geçişi, JS inert/kilit/Esc odak', [
+$eq('mobil menü: düğmede menü + kapat simgesi, CSS X geçişi, JS inert/kilit/Esc odak', [
     count(array_filter($mmUse, static fn ($h) => str_ends_with($h, '#menu'))), count(array_filter($mmUse, static fn ($h) => str_ends_with($h, '#close'))),
     (bool) preg_match('/\[data-mnav\]\[aria-expanded="true"\] \.ico-close\{display:inline-block\}/', $css),
-    str_contains($css, 'html.mnav-acik{overflow:hidden}'),
+    (bool) preg_match('/html\.mnav-acik\{[^}]*overflow:hidden/', $css),
     str_contains($js, "el.inert = open") && str_contains($js, "getElementById('icerik')") && str_contains($js, ".site-footer"),
     (bool) preg_match("/e\.key === 'Escape' && mbtn && mnav\?\.classList\.contains\('is-open'\)\) \{ setMnav\(false\); mbtn\.focus\(\); \}/", $js),
 ], [1, 1, true, true, true, true]);
+
+// Kaydırma kilidi yalnız html'de. html'in overflow'u görünür değilken body'ye verilen overflow pencereye aktarılmaz; body kendi
+// kaydırma kutusu olur ve yapışkan üst bilgi (.site-header, body'nin çocuğu) body'nin 0'daki kaydırmasına göre konumlanır: aşağı
+// kaydırılmış sayfada menü ve X düğmesi ekranın üstünde, görünmeyen yerde açılır, arka plan inert olduğu için sayfa kilitlenir.
+// Ön yüz CSS'inde body'yi seçen (son bileşiği body olan) hiçbir kural overflow vermemeli. Tarayıcıda: dev/tarayici/mobil-menu.py.
+$mmBodyOverflow = [];
+foreach (glob(ROOT_PATH . '/assets/css/*.css') ?: [] as $mmCssFile) {
+    if (in_array(basename($mmCssFile), ['admin.css', 'kurulum.css'], true)) {
+        continue;
+    }
+    $mmSrc = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents($mmCssFile));
+    preg_match_all('/([^{}]+)\{([^{}]*)\}/', $mmSrc, $mmRules, PREG_SET_ORDER);
+    foreach ($mmRules as [, $mmSel, $mmDecl]) {
+        if (!preg_match('/(^|;)\s*overflow(-[xy])?\s*:\s*(?!visible)/', trim($mmDecl))) {
+            continue;
+        }
+        foreach (explode(',', $mmSel) as $mmOne) {
+            if (preg_match('/(^|[\s>+~])body(?![\w-])[^\s>+~]*$/', trim($mmOne))) {
+                $mmBodyOverflow[] = basename($mmCssFile) . ': ' . trim($mmOne);
+            }
+        }
+    }
+}
+$eq('mobil menü CSS: body\'ye overflow verilmez (yapışkan üst bilgi body kaydırmasına bağlanmasın)', $mmBodyOverflow, []);
+$eq('mobil menü CSS: yüksekliği üst bilgi kenarlığını ve çerez bandını düşer (sayfa sonunda üst bilgi yukarı itilmez, son öğe bandın altında kalmaz)', [
+    (bool) preg_match('/\.mnav\{[^}]*max-height:calc\(100dvh - var\(--header-h\) - 1px - var\(--mnav-alt\)\)/', $css),
+    (bool) preg_match('/html\.has-cookie-bar \.mnav\{--mnav-alt:var\(--cookie-h/', $css),
+], [true, true]);

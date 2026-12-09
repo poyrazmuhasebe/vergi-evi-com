@@ -17,7 +17,7 @@ return [
 <li>Fatura toplamından tevkif edilen KDV düşülerek alıcının satıcıya ödeyeceği tutar bulunur.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>Satıcıya ödenecek tutar formülü</h2>
 <ul>
 <li><code>Hesaplanan KDV = Matrah × KDV oranı</code></li>
 <li><code>Tevkif edilen KDV = Hesaplanan KDV × Tevkifat oranı (ör. 9/10)</code></li>
@@ -27,7 +27,7 @@ return [
 </ul>
 <p>KDV dahil girişte matrah <code>Tutar / (1 + KDV oranı)</code> ile bulunur. Araç her tutarı kuruşa yuvarlar; toplamlar yuvarlanmış tutarlardan oluşur.</p>
 
-<h2>Örnek hesaplama</h2>
+<h2>Tevkifatlı fatura örneği: 9/10 temizlik ve 2/10 yük taşımacılığı</h2>
 <p>Bir şirket, aylık temizlik hizmeti için 50.000 TL + KDV tutarında fatura alıyor. Temizlik hizmetinde tevkifat oranı 9/10, KDV oranı %20'dir (kod 612).</p>
 <table>
 <thead><tr><th>Kalem</th><th>Tutar</th></tr></thead>
@@ -46,15 +46,15 @@ return [
 <h2>2026 KDV tevkifat oranları</h2>
 <p>Sık karşılaşılan iş türleri ve oranları şöyledir: yapım işleri 4/10; etüt, plan-proje, danışmanlık ve denetim 9/10; makine ve teçhizat bakım-onarımı 7/10; yemek servisi ve organizasyon 5/10; işgücü temini, özel güvenlik, temizlik, çevre ve bahçe bakımı 9/10; servis taşımacılığı 5/10; baskı ve basım 7/10; ticari reklam 3/10; yük taşımacılığı ve diğer teslimler 2/10; demir-çelik ürünleri teslimi 5/10. Tam tevkifatta (10/10) KDV'nin tamamını alıcı öder. Araçtaki liste, e-Arşiv fatura modülünde kullanılan tevkifat kodlarıyla aynıdır.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Tevkifatı kim uygular?</h2>
 <ul>
 <li>Kısmi tevkifat yalnızca tebliğde sayılan alıcılar (KDV mükellefleri, kamu idareleri ve benzeri belirlenmiş alıcılar) tarafından uygulanır. Nihai tüketiciye yapılan işlemlerde tevkifat yoktur.</li>
-<li>Kısmi tevkifata tabi işlemlerde KDV dahil bedel, VUK 232. maddedeki fatura düzenleme sınırını aşmıyorsa tevkifat uygulanmaz. Bu sınır yıllık güncellenir; araçta parametre olarak tutulur ve isterseniz kontrolü kapatabilirsiniz. Bedelin sınırın altına düşürülmesi için işlemler kısımlara bölünemez.</li>
+<li>Kısmi tevkifata tabi işlemlerde KDV dahil bedel, VUK 232. maddedeki fatura düzenleme sınırını aşmıyorsa tevkifat uygulanmaz. Bu sınır yıllık güncellenir; araçta parametre olarak tutulur, kontrol formda kapatılabilir. Bedelin sınırın altına düşürülmesi için işlemler kısımlara bölünemez.</li>
 <li>Tevkifat oranı işin türüne göre belirlenir; faturadaki açıklama ile seçilen kod uyumlu olmalıdır.</li>
 <li>Satıcı, tevkif edilen KDV nedeniyle yüklendiği ve indiremediği KDV'yi iade olarak talep edebilir.</li>
 </ul>
 
-<p>Faturada kullanılacak tevkifat kodunu <a href="/araclar/tevkifat-kodu-bul">tevkifat kodu bulma</a> aracıyla bulabilirsiniz. Gelir vergisi kesintisi olan stopaj KDV tevkifatından farklıdır; onun için <a href="/araclar/stopaj-hesaplama">stopaj hesaplama</a> aracını kullanın. Yurt dışından alınan hizmetlerde KDV'yi alıcı sorumlu sıfatıyla tam olarak öder; bu durum için <a href="/araclar/kdv2-sorumlu-sifatiyla-hesaplama">KDV-2 sorumlu sıfatıyla KDV hesaplama</a> aracına bakın.</p>
+<p>Faturaya yazılacak tevkifat kodu <a href="/araclar/tevkifat-kodu-bul">tevkifat kodu bulma</a> listesinde. Gelir vergisi kesintisi olan stopaj KDV tevkifatından farklıdır; onun için <a href="/araclar/stopaj-hesaplama">stopaj hesaplama</a> aracını kullanın. Yurt dışından alınan hizmetlerde KDV'yi alıcı sorumlu sıfatıyla tam olarak öder; bu durum için <a href="/araclar/kdv2-sorumlu-sifatiyla-hesaplama">KDV-2 sorumlu sıfatıyla KDV hesaplama</a> aracına bakın.</p>
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 9 (vergi sorumluluğu), KDV Genel Uygulama Tebliği I/C-2.1.2 (tam tevkifat) ve I/C-2.1.3 (kısmi tevkifat), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı VUK</a> md. 232 (fatura düzenleme sınırı). Alt sınır kuralı KDV Genel Uygulama Tebliği I/C-2.1.3.4.1 bölümündedir ve yalnızca kısmi tevkifata uygulanır (Seri No: 50 Tebliğ, <a href="https://www.resmigazete.gov.tr/eskiler/2024/02/20240210.htm">RG 10.02.2024/32456</a>). Listedeki 801–825 kodlu "Tam Tevkifat" işlemleri I/C-2.1.2.5 isteğe bağlı tam tevkifat uygulamasıdır; bu uygulamada alıcı, tevkifat sorumluluğu bulunup bulunmadığına bakılmaksızın KDV'nin tamamını beyan eder (Seri No: 41 Tebliğ, <a href="https://www.resmigazete.gov.tr/eskiler/2022/04/20220421.htm">RG 21.04.2022/31816</a>), bu nedenle alt sınır uygulanmaz. 2026 alt sınır tutarı (12.000 TL), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">31.12.2025 tarihli ve 33124 (5. mükerrer) sayılı Resmî Gazete</a>'de yayımlanan 588 Sıra No.lu VUK Genel Tebliği ile belirlenen fatura düzenleme sınırıdır. Kaynak ve kontrol tarihi: 22.11.2026.</p>
 HTML,

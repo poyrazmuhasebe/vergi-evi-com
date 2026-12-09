@@ -19,7 +19,7 @@ return [
 <li>Sözleşmede daha düşük bir oran kararlaştırılmışsa o oran uygulanır.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>Kira zammı hesaplama formülü</h2>
 <ul>
 <li>Artış tutarı = Mevcut kira × Oran ÷ 100</li>
 <li>Yeni kira = Mevcut kira + Artış tutarı</li>
@@ -27,7 +27,7 @@ return [
 </ul>
 <p>Araç tutarları kuruşa yuvarlar. Sözleşmede artış oranı yazmıyorsa yasal sınır, istenebilecek en yüksek artışı gösterir; taraflar daha düşük bir oranda anlaşabilir.</p>
 
-<h2>Örnek hesaplama</h2>
+<h2>Örnek: 20.000 TL kiranın Kasım 2026 yenilemesi</h2>
 <p>Kasım 2026 yenilemesi örneği (Ekim 2026 verisiyle hazırlanmış sabit örnektir; güncel oranla hesap için yukarıdaki aracı kullanın): Aylık kirası 20.000 TL olan bir konutun kira yılı Kasım 2026'da yenilenmiş olsun. O ayda açıklanmış en son oran Ekim 2026 verisi olan %31,23'tür.</p>
 <table>
 <thead><tr><th>Kalem</th><th>Tutar</th></tr></thead>
@@ -40,22 +40,22 @@ return [
 </table>
 <p>Sözleşmede yıllık %40 artış yazılı olsaydı kira 28.000 TL'ye çıkardı; ancak bu oran yasal sınırı aştığı için aşan kısım geçersizdir ve istenebilecek en yüksek kira 26.246,00 TL'dir. Sözleşmede %25 yazılıysa daha düşük olan bu oran uygulanır ve yeni kira 25.000,00 TL olur.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Kira artışında hangi TÜFE oranı geçerli?</h2>
 <ul>
-<li><strong>Doğru gösterge:</strong> Kira artışında yalnız genel TÜFE'nin 12 aylık ortalamalara göre değişimi kullanılır. Haberlerde zaman zaman yer alan özel kapsamlı TÜFE göstergeleri (ör. Ekim 2026 için %30,45) kira artışı için kullanılmaz. Yıllık enflasyon (bir önceki yılın aynı ayına göre değişim) de kira artış oranı değildir.</li>
-<li><strong>%25 sınırı sona erdi:</strong> Konut kiralarında 11.06.2022 ile 01.07.2024 arasında uygulanan %25 sınırı uzatılmamıştır; bugün konutta ve çatılı işyerinde aynı TÜFE sınırı geçerlidir.</li>
-<li><strong>Beş yılı dolduran sözleşmeler:</strong> Beş yıldan uzun süreli veya beş yıldan sonra yenilenen sözleşmelerde, yeni kira yılının bedeli dava açılırsa hâkim tarafından TÜFE değişimi, kiralananın durumu ve emsal kiralar dikkate alınarak hakkaniyete göre belirlenir (TBK md. 344/3). Bu tutar bir formülle hesaplanamaz; araç yalnızca bilgi notu verir.</li>
-<li><strong>Yabancı para ile kira:</strong> Kira bedeli yabancı para olarak kararlaştırılmışsa TBK md. 344'teki ayrı kural uygulanır; bu araç Türk lirası kiralar içindir.</li>
-<li><strong>Açıklanmamış ay:</strong> Yenileme ayının oranı henüz açıklanmadıysa araç beklenen açıklanma tarihini gösterir. TÜİK veriyi genellikle ayın 3'ünde yayımlar; hafta sonuna veya resmî tatile denk gelirse tarih kayabilir.</li>
+<li>Kira artışında yalnız genel TÜFE'nin 12 aylık ortalamalara göre değişimi kullanılır. Haberlerde zaman zaman yer alan özel kapsamlı TÜFE göstergeleri kira artışında kullanılmaz. Yıllık enflasyon (bir önceki yılın aynı ayına göre değişim) de kira artış oranı değildir.</li>
+<li>Konut kiralarında 11.06.2022 ile 01.07.2024 arasında uygulanan %25 sınırı uzatılmamıştır; bugün konutta ve çatılı işyerinde aynı TÜFE sınırı geçerlidir.</li>
+<li>Beş yıldan uzun süreli veya beş yıldan sonra yenilenen sözleşmelerde, yeni kira yılının bedeli dava açılırsa hâkim tarafından TÜFE değişimi, kiralananın durumu ve emsal kiralar dikkate alınarak hakkaniyete göre belirlenir (TBK md. 344/3). Bu tutar bir formülle hesaplanamaz; araç yalnızca bilgi notu verir.</li>
+<li>Kira bedeli yabancı para olarak kararlaştırılmışsa TBK md. 344'teki ayrı kural uygulanır; bu araç Türk lirası kiralar içindir.</li>
+<li>Yenileme ayının oranı henüz açıklanmadıysa araç beklenen açıklanma tarihini gösterir. TÜİK veriyi genellikle ayın 3'ünde yayımlar; hafta sonuna veya resmî tatile denk gelirse tarih kayabilir.</li>
 </ul>
 
-<h2>Sık yapılan hatalar</h2>
+<h2>Yeni kira bedeli hesabında yanlış oran ve yanlış ay</h2>
 <ul>
-<li><strong>Yıllık enflasyonu kullanmak:</strong> Bülten başlığında öne çıkan yıllık değişim (bir önceki yılın aynı ayına göre) kira artış oranı değildir. Kullanılacak oran, aynı bültendeki "12 aylık ortalamalara göre değişim" satırıdır.</li>
-<li><strong>Yenileme ayından sonra açıklanan veriyi almak:</strong> Kasım yenilemesinde Kasım verisi henüz açıklanmamıştır; Kasım ayında açıklanmış Ekim verisi kullanılır.</li>
-<li><strong>Atlanan yılların artışını birleştirmek:</strong> Sınır her yenilenen kira yılı için ayrı ayrı geçerlidir ve bir önceki kira yılının bedeline uygulanır. Önceki yıllarda artış yapılmadıysa o yılların oranları toplanarak tek seferde istenemez.</li>
-<li><strong>Yanlış tutara uygulamak:</strong> Oran, sözleşmede kararlaştırılan aylık kira bedeline uygulanır. İşyeri kiralarında bedel brüt mü net mi yazıldıysa artış da o tutar üzerinden hesaplanır; stopaj için <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a> aracını ayrıca kullanabilirsiniz.</li>
-<li><strong>Beş yıl sonrasını da TÜFE ile sınırlı sanmak:</strong> Beşinci yılın sonunda bedel, taraflar anlaşamazsa kira tespit davasıyla hakkaniyete göre belirlenebilir; hâkim bu belirlemede TÜFE sınırıyla bağlı değildir.</li>
+<li>Bülten başlığında öne çıkan yıllık değişim (bir önceki yılın aynı ayına göre) kira artış oranı değildir. Kullanılacak oran, aynı bültendeki "12 aylık ortalamalara göre değişim" satırıdır.</li>
+<li>Yenileme ayından sonra açıklanan veri alınmaz: Kasım yenilemesinde Kasım verisi henüz açıklanmamıştır; Kasım ayında açıklanmış Ekim verisi kullanılır.</li>
+<li>Atlanan yılların artışı birleştirilemez. Sınır her yenilenen kira yılı için ayrı ayrı geçerlidir ve bir önceki kira yılının bedeline uygulanır. Önceki yıllarda artış yapılmadıysa o yılların oranları toplanarak tek seferde istenemez.</li>
+<li>Oran, sözleşmede kararlaştırılan aylık kira bedeline uygulanır. İşyeri kiralarında bedel brüt mü net mi yazıldıysa artış da o tutar üzerinden hesaplanır. Stopaj ayrı bir kesintidir: <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a>.</li>
+<li>Beş yıl sonrası TÜFE ile sınırlı değildir. Beşinci yılın sonunda bedel, taraflar anlaşamazsa kira tespit davasıyla hakkaniyete göre belirlenebilir; hâkim bu belirlemede TÜFE sınırıyla bağlı değildir.</li>
 </ul>
 
 <h2>Beş yıllık süreden sonra örnek (TBK md. 344/3)</h2>
@@ -63,7 +63,7 @@ return [
 
 <p>Kira artışının uygulanması ve uyuşmazlıklar için sözleşme hükümleri ile güncel yargı kararları ayrıca değerlendirilmelidir. Aylık oranların tamamı <a href="/oranlar/kira-artis-orani">kira artış oranı</a> sayfasında listelenir.</p>
 
-<p>Kira dışındaki fiyat artışlarının oranı için <a href="/araclar/zam-hesaplama">zam hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Kira dışındaki fiyat artışlarının oranı <a href="/araclar/zam-hesaplama">zam hesaplama</a> sayfasında bulunur.</p>
 <h2>Yasal dayanak</h2>
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&amp;MevzuatTur=1&amp;MevzuatTertip=5">6098 sayılı Türk Borçlar Kanunu</a> md. 339 (kapsam: konut ve çatılı işyeri kiraları) ve md. 344 (kira bedelinin belirlenmesi)</li>

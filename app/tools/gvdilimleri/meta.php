@@ -17,11 +17,11 @@ return [
 <li>İki tutarı toplayın.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>Dilim başı birikimli vergiyle tek adımda hesap</h2>
 <p><code>Gelir vergisi = Dilim başı birikimli vergi + (Matrah − Dilim alt sınırı) × Dilim oranı</code></p>
 <p>Birikimli vergi tutarları tarifeden türetilir. Örneğin ücret tarifesinde 3. dilimin başındaki 70.500 TL, ilk iki dilimin vergisinin toplamıdır: 190.000 × %15 = 28.500 TL ve 210.000 × %20 = 42.000 TL.</p>
 
-<h2>Örnek hesaplama</h2>
+<h2>Hangi vergi dilimindeyim? 450.000 TL matrah örneği</h2>
 <p>Yıllık ücret matrahı 450.000 TL olan bir çalışan için:</p>
 <table>
 <thead><tr><th>Adım</th><th>Tutar</th></tr></thead>
@@ -40,7 +40,7 @@ return [
 <p>Farkı bir örnekle görmek için 1.200.000 TL matrahı ele alalım. Ücret tarifesinde matrah 3. dilimde kalır: 70.500 + 800.000 × %27 = 286.500 TL. Ücret dışı tarifede ise 4. dilime geçer: 232.500 + 200.000 × %35 = 302.500 TL. Aynı matrah için aradaki fark 16.000 TL'dir.</p>
 <p>Ücret tarifesi yalnızca ücret gelirinin tek başına vergilendirildiği durumlar için geçerlidir. Ücret, kira veya serbest meslek kazancı gibi başka gelirlerle birlikte yıllık beyannameye girerse GVK md. 103'teki düzenleme gereği toplam matraha ücret dışı tarife uygulanır. Bu durumda tablonun ücret dışı sütununu esas alın ve kaynakta kesilen vergiyi hesaplanan vergiden mahsup edin.</p>
 
-<h2>En üst dilimde hesap</h2>
+<h2>En üst dilim: 5.300.000 TL'yi aşan matrah</h2>
 <p>5.300.000 TL'yi aşan matrahlarda tablonun son satırı kullanılır. Yıllık matrahı 6.000.000 TL olan iki mükellefte aşan kısım 700.000 TL'dir ve her iki tarifede %40 ile 280.000 TL vergi doğurur:</p>
 <table>
 <thead><tr><th>Kalem</th><th>Ücret tarifesi</th><th>Ücret dışı tarife</th></tr></thead>
@@ -54,10 +54,10 @@ return [
 <p>Matrah ne kadar yükselirse yükselsin efektif oran %40'a ulaşmaz; çünkü alt dilimlerdeki tutarlar her zaman düşük oranlarla vergilenmeye devam eder. İki tarife arasındaki 40.000 TL fark da sabit kalır: bu fark, ücret dışı tarifede 1.000.000 – 1.500.000 TL arasındaki 500.000 TL'nin %27 yerine %35 ile vergilenmesinden doğar (500.000 × %8).</p>
 
 <h2>Tarife her yıl nasıl güncellenir?</h2>
-<p>GVK md. 104'e göre dilim tutarları her yıl, önceki yıl için Vergi Usul Kanunu uyarınca ilan edilen yeniden değerleme oranında artırılır; oranlar ise kanunla değiştirilmedikçe aynı kalır. Güncel tutarlar her yıl sonunda yayımlanan Gelir Vergisi Genel Tebliği ile ilan edilir. Bir yılın gelirleri için her zaman o yılın tarifesi kullanılır: 2026 yılında elde edilen gelirler 2027 Mart ayında beyan edilse de 2026 tarifesiyle vergilenir. Yeniden değerleme oranının seyri için <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a>, sonraki yılın tarifesi için <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri oran sayfasına</a> bakabilirsiniz.</p>
-<p>Dilim dilim döküm, efektif ve marjinal oran için <a href="/araclar/gelir-vergisi-hesaplama">Gelir Vergisi Hesaplama</a> aracını, aylık bordrodaki kümülatif matrah ve asgari ücret istisnasıyla birlikte hesap için <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>GVK md. 104'e göre dilim tutarları her yıl, önceki yıl için Vergi Usul Kanunu uyarınca ilan edilen yeniden değerleme oranında artırılır; oranlar ise kanunla değiştirilmedikçe aynı kalır. Güncel tutarlar her yıl sonunda yayımlanan Gelir Vergisi Genel Tebliği ile ilan edilir. Bir yılın gelirleri için her zaman o yılın tarifesi kullanılır: 2026 yılında elde edilen gelirler 2027 Mart ayında beyan edilse de 2026 tarifesiyle vergilenir. Yeniden değerleme oranının seyri için <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a>, sonraki yılın tarifesi için <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri oran sayfasına</a> gidin.</p>
+<p>Dilim dilim döküm, efektif ve marjinal oran <a href="/araclar/gelir-vergisi-hesaplama">Gelir Vergisi Hesaplama</a> aracında; aylık bordrodaki kümülatif matrah ve asgari ücret istisnasıyla birlikte hesap <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a> aracında.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Kümülatif matrahla üst dilime geçiş</h2>
 <ul>
 <li>Dilimler yıllık matraha uygulanır. Aylık bordroda yıl başından itibaren kümülatif matrah izlenir; çalışan yıl içinde üst dilime geçtikçe kesinti artar.</li>
 <li>Bir üst dilime geçmek tüm gelirin yüksek oranla vergilenmesi demek değildir; yalnızca sınırı aşan kısım yüksek oranla vergilenir.</li>

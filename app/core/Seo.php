@@ -27,6 +27,8 @@ final class Seo
     public array $schemas = [];
     public array $breadcrumbs = [];
     public string $customSchema = '';
+    /** Seo::for'a verilen rota anahtarı (tool:slug, page:slug…): {Yıl} yer tutucusunun yılı rotaya göre seçilir (BaslikYili). */
+    public string $routeKey = '';
     /** og:type=article sayfalarında article:published_time / article:modified_time (ISO 8601). */
     public string $publishedTime = '';
     public string $modifiedTime = '';
@@ -278,6 +280,7 @@ final class Seo
     public static function for(string $routeKey, array $defaults = []): self
     {
         $s = new self();
+        $s->routeKey = $routeKey;
         $s->title = (string) ($defaults['title'] ?? '');
         $s->description = (string) ($defaults['description'] ?? '');
         $s->canonical = (string) ($defaults['canonical'] ?? '');
@@ -355,17 +358,20 @@ final class Seo
         return $this->addSchema(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $items]);
     }
 
-    /** Başlık/açıklamadaki {Yıl} yer tutucusu: parametre yılı (seçili dönem). */
-    public static function fill(string $s): string
+    /**
+     * Başlık/açıklamadaki {Yıl} yer tutucusu. Rota verilirse yıl BaslikYili'ndan: değeri yeni yıl için henüz yayında olmayan araç
+     * önceki yılı gösterir. Rotasız ya da eşlemesiz rotada parametre yılı (seçili dönem).
+     */
+    public static function fill(string $s, ?string $routeKey = null): string
     {
-        return str_contains($s, '{Yıl}') ? str_replace('{Yıl}', (string) Tax::period(), $s) : $s;
+        return str_contains($s, '{Yıl}') ? str_replace('{Yıl}', (string) BaslikYili::yil($routeKey), $s) : $s;
     }
 
     /** Başlık + " | Site adı"; toplam 60 karakteri aşacaksa site adı eklenmez (arama sonucunda kesilmesin). */
     public function fullTitle(): string
     {
         $site = Settings::get('site_name', 'Site Adı');
-        $title = self::fill($this->title);
+        $title = self::fill($this->title, $this->routeKey);
         if ($title === '') {
             return $site;
         }
@@ -382,9 +388,9 @@ final class Seo
         $canonical = $this->canonical !== '' ? url($this->canonical) : '';
         $h = [];
         $h[] = '<title>' . e($title) . '</title>';
-        $this->description = self::clip(self::fill($this->description));
-        $this->ogTitle = self::fill($this->ogTitle);
-        $this->ogDescription = self::fill($this->ogDescription);
+        $this->description = self::clip(self::fill($this->description, $this->routeKey));
+        $this->ogTitle = self::fill($this->ogTitle, $this->routeKey);
+        $this->ogDescription = self::fill($this->ogDescription, $this->routeKey);
         if ($this->description !== '') {
             $h[] = '<meta name="description" content="' . e($this->description) . '">';
         }

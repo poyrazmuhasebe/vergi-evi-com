@@ -12,6 +12,7 @@ $toolCount = count(Tools::active());
 // Üst menü: vurgulu düğmeler sağda ayrı; açılır menü bağlantıları (alt öğeler veya bölüm sayfaları) ve aktif sayfa işaretleri hazırlanır.
 // Kategorili mega menü (_mega) ortak biçimde: partials/mega-menu.php (masaüstü) ve partials/mnav-cats.php (mobil akordeon).
 $cur = (new App\Core\Request())->path();
+$arkaPlan = App\Core\Hava\ArkaPlan::sayfa($cur); // hava durumuna göre arka plan; kapalıysa null
 $link = static fn (string $u, string $label): array => ['href' => path($u), 'label' => $label, 'current' => $cur === $u];
 $toolMega = [
     'cols' => array_map(static fn (array $c): array => [
@@ -75,7 +76,7 @@ foreach ($navItems as &$item) {
 unset($item);
 $siteName = setting('site_name', 'Site Adı');
 ?><!doctype html>
-<html lang="tr">
+<html lang="tr"<?= $arkaPlan ? ' data-hava="' . e($arkaPlan['hava']) . '" data-vakit="' . e($arkaPlan['vakit']) . '"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -203,6 +204,7 @@ $siteName = setting('site_name', 'Site Adı');
     </div>
   </div>
 </footer>
+<?= $this->insert('partials/arka-plan', ['arkaPlan' => $arkaPlan]) ?>
 <script src="<?= e(asset('js/site.js')) ?>" defer></script>
 <script src="<?= e(asset('js/search.js')) ?>" defer></script>
 <?= $this->section('scripts') ?>

@@ -22,17 +22,17 @@ return [
 </tbody>
 </table>
 
-<h2>Nasıl hesaplanır?</h2>
+<h2>Tazminat hesaplama adım adım: kıdem, ihbar, izin ve son maaş</h2>
 <ol>
-<li><strong>Hizmet süresi:</strong> giriş ve çıkış günü dahil yıl, ay, gün olarak bulunur.</li>
-<li><strong>Kıdem tazminatı:</strong> min(giydirilmiş ücret, çıkış tarihindeki tavan) × (yıl + ay/12 + gün/365). Brüt tutardan binde 7,59 damga vergisi düşülür.</li>
-<li><strong>İhbar tazminatı:</strong> giydirilmiş ücret / 30 × bildirim süresi (hizmet 6 aydan az 2 hafta, 1,5 yıla kadar 4, 3 yıla kadar 6, daha fazlası 8 hafta) × 7.</li>
-<li><strong>İzin ücreti:</strong> çıplak brüt ücret / 30 × kullanılmamış izin günü.</li>
-<li><strong>Çıkış ayı ücreti:</strong> çıplak brüt ücret / 30 × çalışılan gün (ay 30 gün kabul edilir).</li>
-<li><strong>Çıkış ayı bordrosu:</strong> son maaş, izin ücreti ve ihbar tek bordroda toplanır. SGK primi yalnız son maaş ve izin ücretinden kesilir; prime esas kazanç üst sınırı <strong>günlük üst sınır × çalışılan gün</strong> olarak uygulanır (5510 md. 82; 2026'da 9.909 TL × gün). Gelir vergisi kümülatif matrahla ücret tarifesinden bulunur; çıkış ayının asgari ücret gelir ve damga vergisi istisnası bir kez düşülür.</li>
+<li>Hizmet süresi giriş ve çıkış günü dahil yıl, ay, gün olarak bulunur.</li>
+<li>Kıdem tazminatı min(giydirilmiş ücret, çıkış tarihindeki tavan) × (yıl + ay/12 + gün/365) olarak hesaplanır; brüt tutardan binde 7,59 damga vergisi düşülür.</li>
+<li>İhbar tazminatında giydirilmiş ücretin 30'da biri bildirim süresinin gün sayısıyla çarpılır: giydirilmiş ücret / 30 × bildirim süresi (hizmet 6 aydan az 2 hafta, 1,5 yıla kadar 4, 3 yıla kadar 6, daha fazlası 8 hafta) × 7.</li>
+<li>Kullanılmamış izin ücreti giydirilmiş değil çıplak ücretle bulunur: çıplak brüt ücret / 30 × kullanılmamış izin günü.</li>
+<li>Çıkış ayında çalışılan günlerin ücreti de aynı günlük ücretle hesaplanır: çıplak brüt ücret / 30 × çalışılan gün (ay 30 gün kabul edilir).</li>
+<li>Son maaş, izin ücreti ve ihbar çıkış ayının tek bordrosunda toplanır. SGK primi yalnız son maaş ve izin ücretinden kesilir; prime esas kazanç üst sınırı <strong>günlük üst sınır × çalışılan gün</strong> olarak uygulanır (5510 md. 82; 2026'da 9.909 TL × gün). Gelir vergisi kümülatif matrahla ücret tarifesinden bulunur; çıkış ayının asgari ücret gelir ve damga vergisi istisnası bir kez düşülür.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>Hangi kalemden hangi kesinti yapılır?</h2>
 <table>
 <thead><tr><th>Kalem</th><th>Hesap</th><th>Kesinti</th></tr></thead>
 <tbody>
@@ -44,19 +44,22 @@ return [
 </tbody>
 </table>
 
-<h2>Örnek hesaplamalar</h2>
-<p><strong>Örnek 1 (işveren bildirimsiz feshetti):</strong> Giriş 15.03.2018, çıkış 20.09.2026, brüt 45.000 TL, düzenli ek 3.000 TL, Eylül'de 20 gün çalışma, 12 gün kullanılmamış izin, önceki kümülatif matrah 306.000 TL. Hizmet 8 yıl 6 ay 6 gün; kıdem 408.789,04 TL (net 405.686,33 TL). Son maaş 30.000 TL, izin 18.000 TL, ihbar 89.600 TL. SGK matrahı 48.000 TL (sınır 9.909 × 20 = 198.180 TL); SGK ve işsizlik 7.200 TL. Gelir vergisi 28.628,00 − 5.615,10 istisna = 23.012,90 TL; damga 1.044,38 − 250,70 = 793,68 TL. Ücret kalemlerinin neti 106.593,42 TL; <strong>toplam net 512.279,75 TL</strong>.</p>
-<p><strong>Örnek 2 (istifa, asgari ücret):</strong> Çıkış 15.04.2026, 15 gün, 10 gün izin. Kıdem ve ihbar yoktur. Son maaş 16.515 TL, izin 11.010 TL; kesintiler sonrası gelir ve damga vergisi istisnayla sıfırlanır, <strong>net 23.396,25 TL</strong>.</p>
-<p><strong>Örnek 3 (yüksek ücret, kısmi ay):</strong> Giriş 01.07.2023, çıkış 10.07.2026, brüt 250.000 TL, 20 gün izin. Kıdem tavanla 223.209,61 TL; SGK matrahı 99.090 TL ile sınırlanır (9.909 × 10 gün). Aylık tavan (297.270 TL) kullanılsaydı SGK ve işsizlik kesintisi 2.413,65 TL fazla çıkardı. <strong>Toplam net 695.036,46 TL</strong>.</p>
+<h2>Üç çıkış örneği: bildirimsiz fesih, istifa, yüksek ücret</h2>
+<p>Birinci örnekte işveren sözleşmeyi bildirimsiz feshediyor. Giriş 15.03.2018, çıkış 20.09.2026, brüt 45.000 TL, düzenli ek 3.000 TL, Eylül'de 20 gün çalışma, 12 gün kullanılmamış izin, önceki kümülatif matrah 306.000 TL. Hizmet 8 yıl 6 ay 6 gün; kıdem 408.789,04 TL (net 405.686,33 TL). Son maaş 30.000 TL, izin 18.000 TL, ihbar 89.600 TL. SGK matrahı 48.000 TL (sınır 9.909 × 20 = 198.180 TL); SGK ve işsizlik 7.200 TL. Gelir vergisi 28.628,00 − 5.615,10 istisna = 23.012,90 TL; damga 1.044,38 − 250,70 = 793,68 TL. Ücret kalemlerinin neti 106.593,42 TL; <strong>toplam net 512.279,75 TL</strong>.</p>
+<p>İkinci örnek, asgari ücretle çalışan işçinin istifası: çıkış 15.04.2026, 15 gün, 10 gün izin. Kıdem ve ihbar yoktur. Son maaş 16.515 TL, izin 11.010 TL; kesintiler sonrası gelir ve damga vergisi istisnayla sıfırlanır, <strong>net 23.396,25 TL</strong>.</p>
+<p>Üçüncü örnekte ücret yüksek ve çıkış ayın başında, ay kısmi: giriş 01.07.2023, çıkış 10.07.2026, brüt 250.000 TL, 20 gün izin. Kıdem tavanla 223.209,61 TL; SGK matrahı 99.090 TL ile sınırlanır (9.909 × 10 gün). Aylık tavan (297.270 TL) kullanılsaydı SGK ve işsizlik kesintisi 2.413,65 TL fazla çıkardı. <strong>Toplam net 695.036,46 TL</strong>.</p>
 
-<h2>Sık yapılan hatalar</h2>
-<ul>
-<li><strong>İhbar tazminatından SGK primi kesmek:</strong> İhbar tazminatı prime esas kazanca girmez (5510 md. 80); yalnız gelir ve damga vergisi kesilir.</li>
-<li><strong>İzin ücretini giydirilmiş ücretle hesaplamak:</strong> Kullanılmamış izin ücreti çıplak ücretle hesaplanır.</li>
-<li><strong>Kısmi ayda aylık SGK tavanını kullanmak:</strong> Üst sınır günlüktür; ayın bir kısmında çalışılmışsa sınır gün sayısıyla orantılı düşer.</li>
-<li><strong>Asgari ücret istisnasını her kaleme ayrı uygulamak:</strong> İstisna aynı ayda ödenen tüm ücretlerin toplamına bir kez uygulanır (319 Seri No.lu GVK Genel Tebliği md. 4/5).</li>
-<li><strong>Kümülatif matrahı unutmak:</strong> Yıl içinde yüksek dilime geçildiyse vergi artar; boş bırakırsanız önceki ayların aynı ücretle geçtiği varsayılır.</li>
-</ul>
+<h2>İşten çıkış tazminatında sık yapılan beş hata</h2>
+<table>
+<thead><tr><th>Yanlış uygulama</th><th>Doğrusu</th></tr></thead>
+<tbody>
+<tr><td>İhbar tazminatından SGK primi kesmek</td><td>İhbar tazminatı prime esas kazanca girmez (5510 md. 80); yalnız gelir ve damga vergisi kesilir.</td></tr>
+<tr><td>İzin ücretini giydirilmiş ücretle hesaplamak</td><td>Kullanılmamış izin ücreti çıplak ücretle hesaplanır.</td></tr>
+<tr><td>Kısmi ayda aylık SGK tavanını kullanmak</td><td>Üst sınır günlüktür; ayın bir kısmında çalışılmışsa sınır gün sayısıyla orantılı düşer.</td></tr>
+<tr><td>Asgari ücret istisnasını her kaleme ayrı uygulamak</td><td>İstisna aynı ayda ödenen tüm ücretlerin toplamına bir kez uygulanır (319 Seri No.lu GVK Genel Tebliği md. 4/5).</td></tr>
+<tr><td>Kümülatif matrahı unutmak</td><td>Yıl içinde yüksek dilime geçildiyse vergi artar; boş bırakırsanız önceki ayların aynı ücretle geçtiği varsayılır.</td></tr>
+</tbody>
+</table>
 
 <h2>Yasal dayanak</h2>
 <ul>

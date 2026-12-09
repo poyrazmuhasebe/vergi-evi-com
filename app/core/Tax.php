@@ -277,10 +277,13 @@ final class Tax
         return $years;
     }
 
-    /** Bugüne göre varsayılan dönem: bugünün yılı listedeyse o, değilse listedeki en yakın geçmiş yıl. */
-    public static function defaultPeriod(): int
+    /**
+     * Bugüne göre varsayılan dönem: bugünün yılı listedeyse o, değilse listedeki en yakın geçmiş yıl. $buYil verilirse bugünün yılı
+     * yerine o kullanılır (başlık yılının yıl dönümü davranışı sistem saatine dokunmadan sınanabilsin).
+     */
+    public static function defaultPeriod(?int $buYil = null): int
     {
-        $now = (int) date('Y');
+        $now = $buYil ?? (int) date('Y');
         $pick = self::periods()[0];
         foreach (self::periods() as $y) {
             if ($y <= $now) {
@@ -288,6 +291,12 @@ final class Tax
             }
         }
         return $pick;
+    }
+
+    /** Açıkça seçilmiş dönem yılı (?donem= ya da setDate); seçim yoksa null. */
+    public static function selectedPeriod(): ?int
+    {
+        return self::$selected;
     }
 
     /** Seçili dönem yılı (seçim yoksa varsayılan dönem). */

@@ -11,12 +11,12 @@ return [
 <h2>Kıdem tazminatı nasıl hesaplanır?</h2>
 <p>Kıdem tazminatı, aynı işverene bağlı olarak en az bir yıl çalışmış işçiye, iş sözleşmesi kanunda sayılan nedenlerden biriyle sona erdiğinde her tam hizmet yılı için ödenen <strong>30 günlük ücret</strong> tutarıdır. Bir yıldan artan aylar ve günler için de oranlı ödeme yapılır. Hesap üç adımdan oluşur: hizmet süresinin bulunması, hesaba esas ücretin belirlenmesi ve damga vergisinin düşülmesi.</p>
 <ol>
-<li><strong>Hizmet süresi:</strong> İşe giriş gününden işten çıkış gününe kadar (iki gün de dahil) geçen süre yıl, ay ve gün olarak bulunur.</li>
-<li><strong>Giydirilmiş ücret:</strong> Son aylık brüt ücrete; yemek, yol, düzenli prim, ikramiyenin aylık karşılığı gibi sürekli ve düzenli ödenen para veya para ile ölçülebilen menfaatler eklenir. Fazla mesai gibi arızi ödemeler eklenmez. Yalnız net maaşınızı biliyorsanız brütü <a href="/araclar/netten-brute-maas-hesaplama">netten brüte maaş hesaplama</a> ile bulun.</li>
-<li><strong>Tavan kontrolü:</strong> Giydirilmiş ücret, çıkış tarihinde geçerli kıdem tazminatı tavanını aşıyorsa hesapta tavan kullanılır.</li>
+<li>Hizmet süresi, işe giriş gününden işten çıkış gününe kadar (iki gün de dahil) geçen süre olarak yıl, ay ve gün cinsinden bulunur.</li>
+<li>Giydirilmiş ücret için son aylık brüt ücrete; yemek, yol, düzenli prim, ikramiyenin aylık karşılığı gibi sürekli ve düzenli ödenen para veya para ile ölçülebilen menfaatler eklenir. Fazla mesai gibi arızi ödemeler eklenmez. Yalnız net maaşınızı biliyorsanız brütü <a href="/araclar/netten-brute-maas-hesaplama">netten brüte maaş hesaplama</a> ile bulun.</li>
+<li>Giydirilmiş ücret, çıkış tarihinde geçerli kıdem tazminatı tavanını aşıyorsa hesapta tavan kullanılır.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>Kıdem tazminatı formülü ve 2026 tavanı</h2>
 <p><code>Brüt kıdem tazminatı = min(giydirilmiş ücret, tavan) × (yıl + ay / 12 + gün / 365)</code></p>
 <p><code>Net kıdem tazminatı = brüt − brüt × binde 7,59 (damga vergisi)</code></p>
 <p>Kıdem tazminatı gelir vergisinden istisnadır ve SGK primine tabi değildir; bu nedenle yalnızca damga vergisi kesilir. 2026 yılında tavan 01.01–30.06.2026 arasındaki çıkışlarda <strong>64.948,77 TL</strong>, 01.07–31.12.2026 arasındaki çıkışlarda <strong>73.729,87 TL</strong>'dir. Tavan, çıkış tarihine göre seçilir; işe giriş tarihi önemli değildir. 2024'ten bu yana bütün dönemlerin tutarı <a href="/oranlar/kidem-tazminati-tavani">kıdem tazminatı tavanı tarihçesi</a> sayfasındadır. İstisna: Yargıtay'a göre işveren bildirim süresi vermeden feshetmişse (ihbar tazminatı ödenmemiş olsa da) işçi, bildirim süresi içinde yürürlüğe giren tavandan ve ücret artışından yararlanır (Yargıtay 9. HD 1998/4280 E., 1998/6443 K.; 9. HD 2025/1599 E., 2025/5178 K.); bu durumda tavanı gelişmiş ayarlardan elle girin.</p>
@@ -31,7 +31,7 @@ return [
 </ul>
 <p>Haklı bir neden olmadan istifa eden ya da 25/II kapsamında işten çıkarılan işçi kıdem tazminatı alamaz. Hesaplayıcı, seçtiğiniz çıkış nedenine ve bir yıl şartına göre hak kazanılıp kazanılmadığını ayrıca gösterir. Çıkış nedeninin SGK bildirgesindeki karşılığı <a href="/araclar/sgk-isten-cikis-kodlari">SGK işten çıkış kodları</a> listesindedir.</p>
 
-<h2>Örnek hesaplama</h2>
+<h2>Örnek: 48.000 TL giydirilmiş ücret, 8 yıl 6 ay hizmet</h2>
 <p>15.03.2018'de işe başlayan, 20.09.2026'da işveren tarafından çıkarılan bir çalışanın son brüt ücreti 45.000 TL, düzenli ek ödemeleri aylık 3.000 TL olsun. Hizmet süresi 8 yıl 6 ay 6 gündür; giydirilmiş ücret 48.000 TL, tavanın (73.729,87 TL) altında kaldığı için doğrudan kullanılır.</p>
 <table>
 <tr><th>Kalem</th><th>Hesap</th><th>Tutar</th></tr>
@@ -41,9 +41,9 @@ return [
 <tr><td>Net kıdem tazminatı</td><td>408.789,04 − 3.102,71</td><td>405.686,33 TL</td></tr>
 </table>
 <p>Aynı çalışana 12 gün kullanılmamış izin ücreti ödendiğini ve yıl içi kümülatif gelir vergisi matrahının 344.250 TL olduğunu varsayalım. Sekiz haftalık <a href="/araclar/ihbar-tazminati-hesaplama">ihbar tazminatı</a> 48.000 / 30 × 56 = 89.600 TL brüt; gelir vergisi 20.289,50 TL, damga vergisi 680,06 TL kesilerek net 68.630,44 TL olur. İzin ücreti 45.000 / 30 × 12 = 18.000 TL brüttür; 2.700 TL SGK işçi ve işsizlik payı, 4.131 TL gelir vergisi ve 136,62 TL damga vergisi düşülünce net 11.032,38 TL kalır. Üç kalemin toplam neti 485.349,15 TL'dir.</p>
-<p>Bu üç kaleme çıkış ayının kıst maaşını da ekleyip işçinin tüm alacaklarını kesintileriyle tek tabloda görmek için <a href="/araclar/isten-cikis-hesaplama">işten çıkış hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Çıkış ayının kıst maaşı da eklenince işçinin bütün alacakları kesintileriyle birlikte <a href="/araclar/isten-cikis-hesaplama">işten çıkış hesaplama</a> sayfasında tek tabloda toplanır.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Sonucu değiştiren ayrıntılar: izin ücreti, ihbar, eski tavan</h2>
 <ul>
 <li>Kullanılmamış <a href="/araclar/yillik-izin-hesaplama">yıllık izin</a> ücreti giydirilmiş değil çıplak brüt ücretle hesaplanır ve SGK primine tabidir; ihbar tazminatından SGK primi kesilmez.</li>
 <li>İzin ücreti fesih ayının kazancı sayılır ve SGK kesintisi o ayın prime esas kazanç üst sınırını aşamaz. Üst sınır günlüktür (5510 sayılı Kanun md. 82): çıkış ayının prim günü × günlük üst sınır (asgari ücretin 30'da birinin 9 katı; güncel tutar formdaki prim günü alanının altında gösterilir). Ayın 10'unda ayrılan işçide sınır 10 günlüktür, aylık tavan değil. Prim günü alanı boşsa çıkış tarihindeki ayın günü (ay sonunda 30) alınır. Çıkış ayında izin ücreti dışında bildirilen prime esas kazancı (ör. son ayın kıst ücreti) ilgili alana girerseniz hesaplayıcı izin ücretinin SGK matrahını bu sınırın kalan kısmıyla sınırlar.</li>

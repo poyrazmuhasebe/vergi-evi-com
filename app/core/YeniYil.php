@@ -128,6 +128,39 @@ final class YeniYil
         return $out;
     }
 
+    /**
+     * Kalem yıl için açıklandı mı (kalem()'deki durum ACIKLANDI ile aynı kural). Yalnız evet/hayır gereken yerler (başlık yılı) için:
+     * parametre kalemlerinde değer metni ve zamanlar üretilmez, her anahtar için yilDegeri bakılır.
+     */
+    public static function aciklandiMi(string $kod, int $yil): bool
+    {
+        $t = self::tanimlar($yil)[$kod] ?? throw new \InvalidArgumentException('Bilinmeyen kalem: ' . $kod);
+        if ($t['anahtarlar'] === []) {
+            return self::kalem($kod, $yil)['durum'] === self::ACIKLANDI;
+        }
+        foreach ($t['anahtarlar'] as $k) {
+            if (self::yilDegeri($k, $yil) === null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Kalemin durumunu belirleyen parametre anahtarları (memur ve emekli kaleminde boş: durum zam verisinden çıkar).
+     * @return list<string>
+     */
+    public static function anahtarlar(string $kod): array
+    {
+        return (self::tanimlar(0)[$kod] ?? throw new \InvalidArgumentException('Bilinmeyen kalem: ' . $kod))['anahtarlar'];
+    }
+
+    /** Parametrenin yıl değeri yayında mı (yilDegeri kuralı: 1 Ocak'ta başlayan yayındaki kayıt, önceki yılın değerinden farklı). */
+    public static function yilDegeriVar(string $key, int $yil): bool
+    {
+        return self::yilDegeri($key, $yil) !== null;
+    }
+
     /** @return array<string, array> tüm kalemler (KALEMLER sırasıyla) */
     public static function kalemler(int $yil): array
     {
@@ -176,7 +209,7 @@ final class YeniYil
     }
 
     /** İki parametre değeri aynı mı: sayıda biçim farkı ("1000" / "1000.00"), JSON'da boşluk ve anahtar sırası farkı yok sayılır. */
-    private static function ayniDeger(string $a, string $b): bool
+    public static function ayniDeger(string $a, string $b): bool
     {
         $a = trim($a);
         $b = trim($b);

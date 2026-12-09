@@ -14,7 +14,7 @@ return [
 <li>Araç matrahı, KDV tutarını ve genel toplamı kuruşa yuvarlanmış olarak gösterir.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>KDV dahil ve KDV hariç tutarda formül</h2>
 <table>
 <thead><tr><th>Girdiğiniz tutar</th><th>Matrah</th><th>KDV</th></tr></thead>
 <tbody>
@@ -24,9 +24,9 @@ return [
 </table>
 <p>Genel toplam her iki durumda da <code>Matrah + KDV</code> olarak bulunur. %20 oranda KDV dahil tutar 1,20'ye, %10 oranda 1,10'a, %1 oranda 1,01'e bölünür.</p>
 
-<h2>Örnek hesaplama</h2>
-<p><strong>KDV hariç 10.000,00 TL, %20 KDV:</strong> KDV = 10.000,00 × 20 / 100 = <strong>2.000,00 TL</strong>; genel toplam 12.000,00 TL.</p>
-<p><strong>KDV dahil 12.000,00 TL, %20 KDV:</strong> Matrah = 12.000,00 / 1,20 = <strong>10.000,00 TL</strong>; KDV = 2.000,00 TL.</p>
+<h2>KDV oranlarına göre örnek tutarlar</h2>
+<p>KDV hariç 10.000,00 TL'ye %20 KDV eklenirken KDV = 10.000,00 × 20 / 100 = <strong>2.000,00 TL</strong>; genel toplam 12.000,00 TL.</p>
+<p>KDV dahil 12.000,00 TL'nin içindeki %20 KDV ayrılırken Matrah = 12.000,00 / 1,20 = <strong>10.000,00 TL</strong>; KDV = 2.000,00 TL.</p>
 <p>Aynı 25.000,00 TL tutarın üç oranda KDV hariç ve KDV dahil kabul edilmesi durumundaki sonuçlar:</p>
 <table>
 <thead><tr><th>Oran</th><th>KDV hariç 25.000 TL: KDV / toplam</th><th>KDV dahil 25.000 TL: matrah / KDV</th></tr></thead>
@@ -36,30 +36,33 @@ return [
 <tr><td>%20</td><td>5.000,00 TL / 30.000,00 TL</td><td>20.833,33 TL / 4.166,67 TL</td></tr>
 </tbody>
 </table>
-<p><strong>İskontolu satış:</strong> Liste fiyatı 40.000,00 TL olan bir malda faturada %10 iskonto gösterilirse matrah 36.000,00 TL olur. KDV 36.000,00 × 20 / 100 = 7.200,00 TL, genel toplam 43.200,00 TL'dir. KDV, iskonto düşülmeden önceki 40.000 TL üzerinden hesaplanmaz.</p>
+<p>İskontolu satışta liste fiyatı 40.000,00 TL olan bir malda faturada %10 iskonto gösterilirse matrah 36.000,00 TL olur. KDV 36.000,00 × 20 / 100 = 7.200,00 TL, genel toplam 43.200,00 TL'dir. KDV, iskonto düşülmeden önceki 40.000 TL üzerinden hesaplanmaz.</p>
 
 <h2>Güncel KDV oranları</h2>
-<ul>
-<li><strong>%20</strong> — genel oran (çoğu mal ve hizmet).</li>
-<li><strong>%10</strong> — bazı gıda ürünleri, tekstil, lokanta hizmetleri gibi (II) sayılı listedekiler.</li>
-<li><strong>%1</strong> — temel gıda maddeleri, bazı tarım ürünleri gibi (I) sayılı listedekiler.</li>
-</ul>
-<p>Oranlar 3065 sayılı KDV Kanunu'nun 28. maddesine dayanarak Cumhurbaşkanı Kararı ile belirlenir. Faturanızda kullanacağınız oranı ürün veya hizmetin listesine göre kontrol edin. Aynı faturada farklı oranlı kalemler varsa her kalemin KDV'si ayrı hesaplanır ve faturada oranlara göre ayrı gösterilir. Örneğin lokantada verilen yemek hizmeti %10, ekmek ve un gibi temel gıdalar %1, danışmanlık ve yazılım hizmetleri %20 oranına tabidir. KDV dahil satış fiyatını kâr oranıyla birlikte belirlemek için <a href="/araclar/kar-marji-hesaplama">kâr marjı hesaplama</a> aracından yararlanabilirsiniz.</p>
+<table>
+<thead><tr><th>Oran</th><th>Kapsam</th></tr></thead>
+<tbody>
+<tr><td>%20</td><td>Genel oran (çoğu mal ve hizmet)</td></tr>
+<tr><td>%10</td><td>Bazı gıda ürünleri, tekstil, lokanta hizmetleri gibi (II) sayılı listedekiler</td></tr>
+<tr><td>%1</td><td>Temel gıda maddeleri, bazı tarım ürünleri gibi (I) sayılı listedekiler</td></tr>
+</tbody>
+</table>
+<p>Oranlar 3065 sayılı KDV Kanunu'nun 28. maddesine dayanarak Cumhurbaşkanı Kararı ile belirlenir. Faturanızda kullanacağınız oranı ürün veya hizmetin listesine göre kontrol edin. Aynı faturada farklı oranlı kalemler varsa her kalemin KDV'si ayrı hesaplanır ve faturada oranlara göre ayrı gösterilir. Örneğin lokantada verilen yemek hizmeti %10, ekmek ve un gibi temel gıdalar %1, danışmanlık ve yazılım hizmetleri %20 oranına tabidir. KDV dahil satış fiyatı kâr oranıyla birlikte <a href="/araclar/kar-marji-hesaplama">kâr marjı hesaplama</a> sayfasında belirlenir.</p>
 
-<h2>Hesaplanan KDV, indirilecek KDV ve beyan</h2>
+<h2>Ödenecek KDV nasıl bulunur?</h2>
 <p>Satış faturasında gösterilen KDV satıcı için <strong>hesaplanan KDV</strong>, alış faturasındaki KDV ise alıcı için <strong>indirilecek KDV</strong>dir. Mükellef, dönem içinde hesapladığı KDV'den, belgelendirdiği alışlarındaki KDV'yi indirir (KDV Kanunu md. 29); fark pozitifse ödenecek, negatifse devreden KDV olur. Örneğin ay içinde 2.000,00 TL hesaplanan, 1.250,00 TL indirilecek KDV'si olan bir işletme 750,00 TL KDV öder. Beyan, vergilendirme dönemini izleyen ayın 28. günü akşamına kadar 1 No.lu KDV Beyannamesi ile yapılır.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>İskontolu ya da çok kalemli faturada KDV</h2>
 <ul>
 <li>İskonto varsa KDV, iskonto düşüldükten sonraki tutar üzerinden hesaplanır.</li>
 <li>Tevkifatlı işlemlerde KDV'nin bir kısmını alıcı beyan eder; bunun için <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplamasını</a> kullanın.</li>
-<li>Yalnızca genel toplamı ve toplam KDV'si bilinen, iki farklı oranlı satışlarda (ör. Z raporu) her oranın matrahını <a href="/araclar/iki-bilinmeyenli-kdv-matrah-hesaplama">iki bilinmeyenli KDV matrah hesaplamasıyla</a> ayırabilirsiniz.</li>
+<li>Yalnızca genel toplamı ve toplam KDV'si bilinen, iki farklı oranlı satışlarda (ör. Z raporu) her oranın matrahı <a href="/araclar/iki-bilinmeyenli-kdv-matrah-hesaplama">iki bilinmeyenli KDV matrah hesaplamasıyla</a> ayrılır.</li>
 <li>Kuruş farklarında faturadaki satır bazlı yuvarlama esas alınır. Çok kalemli faturada her satırın KDV'si ayrı yuvarlandığı için toplam, tek seferde hesaplanan tutardan birkaç kuruş farklı olabilir.</li>
-<li>Fatura tutarını yazıyla göstermeniz gerekiyorsa <a href="/araclar/tutari-yaziya-cevirme">tutarı yazıya çevirme</a> aracını kullanabilirsiniz.</li>
+<li>Fatura tutarının yazıyla karşılığını <a href="/araclar/tutari-yaziya-cevirme">tutarı yazıya çevirme</a> verir.</li>
 <li>Faturayı kâğıt mı, e-Arşiv mi, e-Fatura mı düzenlemeniz gerektiği ayrı bir konudur; güncel kurallar için <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> sayfasına bakın.</li>
 </ul>
 
-<p>Bir fiyat listesinin tamamı için <a href="/araclar/toplu-kdv-hesaplama">toplu KDV hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Fiyat listesindeki bütün kalemlerin KDV'si tek seferde <a href="/araclar/toplu-kdv-hesaplama">toplu KDV hesaplama</a> ile çıkar.</p>
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 20 (matrah), md. 24 (matraha dahil olan unsurlar), md. 25 (matraha dahil olmayan unsurlar, iskontolar), md. 28 (oranlar), md. 29 (indirim) ve md. 41 (beyan süresi).</p>
 HTML,

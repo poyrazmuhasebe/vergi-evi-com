@@ -8,11 +8,13 @@ declare(strict_types=1);
  *  1. Eski satırlar test veritabanının satırlarının yerine yazılır, bekleyen migration'lar sırayla koşar, sonuç bugünkü satırlarla karşılaştırılır;
  *     hiç audit notu düşmemeli. İkinci koşu hiçbir şeyi değiştirmemeli (idempotent).
  *  2. Panelden değiştirilmiş alanlar (0096 sıra, ad ve SEO başlığı; 0098 kurum adresi; 0099 ana sayfa başlığı; 0100 sıra ve iki içerik
- *     parçası) korunur, her biri için not düşer; değiştirilmeyen alanlar yine güncellenir.
+ *     parçası; 0103 araç içeriği ve editoryal ilkeler maddesi; 0104 editoryal ilkelerin "Sınırlar" bölümü) korunur, her biri için not
+ *     düşer; değiştirilmeyen alanlar yine güncellenir. Yalnız bekleyen migration'ların senaryoları uygulanır: yayındaki sürüm ilerledikçe
+ *     uygulanmış migration'ın senaryosu kendiliğinden düşer.
  *  3. 0100: önceki sürümün yanlış Resmî Gazete bağlantılı içeriği de (geliştirmede uygulanmış ara hâl) doğru bağlantıya döner.
  *  4. Giriş metinleri: database.sql'de araç giriş metni boştur (kurulu sitede "Kod ile eşitle" doldurur), 1. adım bu yüzden giriş metni
  *     güncellemesini sınamaz. Eski satırlara yayındaki sürümün meta.php giriş metinleri yazılıp migration'lar koşturulur; sonuç bugünkü
- *     meta.php giriş metni olmalı, not düşmemeli.
+ *     meta.php giriş metni olmalı, not düşmemeli. Giriş metinlerini taşıyan 0101 bekliyorsa en az 100 metin değişmiş olmalı.
  * Test sonunda tüm satırlar ilk hâline döner. git ya da yayındaki commit yoksa 1 ve 2 atlanır.
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
@@ -23,7 +25,7 @@ use App\Core\Migrator;
 
 $ykDb = Database::instance();
 // Yayındaki (canlı) sürümün commit'i: canlıya yeni sürüm çıkınca güncellenir.
-$ykYayindaki = '6d9da69';
+$ykYayindaki = 'd7abdd7';
 // Karşılaştırılan tablolar: tablo => [anahtar ifadesi, karşılaştırılan sütunlar (ad => SQL ifadesi ya da sütun adı)]
 $ykTablolar = [
     'tools' => ['slug', ['name', 'menu_label', 'short_desc', 'intro', 'content', 'faq_json', 'icon', 'status', 'is_active', 'is_featured', 'sort_order', 'reviewed_by', 'keywords']],
@@ -163,19 +165,35 @@ if (!str_contains($ykEskiSql, 'INSERT INTO tools (')) {
         count($ykEskiAnlik) > 1000, $ykEskiAnlik !== $ykYeni, $ykFark($ykYeni, $ykSonra), $ykNotSay() - $ykNot0 === 0 ? [] : $ykNotlar, $ykFark($ykSonra, $ykAnlik()),
     ], [true, true, [], [], []]);
 
-    // 2. Panelden değiştirilmiş alanlar korunur ve not düşer; değiştirilmeyenler güncellenir
+    // 2. Panelden değiştirilmiş alanlar korunur ve not düşer; değiştirilmeyenler güncellenir. Senaryo: [migration, SQL, parametre,
+    // korunması beklenen alan (anlık görüntü anahtarı) ya da null, beklenen değer, düşecek not sayısı, fark listesinde yok sayılacak alan deseni]
     $ykGeriYukle('yk_eski');
-    $ykPanel = [
-        ['UPDATE tools SET sort_order = 5 WHERE slug = ?', 'mtv-hesaplama', 'tools:mtv-hesaplama:sort_order', '5'],
-        ['UPDATE tools SET name = \'Panelden İşten Çıkış\' WHERE slug = ?', 'isten-cikis-hesaplama', 'tools:isten-cikis-hesaplama:name', 'Panelden İşten Çıkış'],
-        ['UPDATE seo_meta SET title = \'Panelden Maaş Başlığı\' WHERE route_key = ?', 'tool:maas-hesaplama', 'seo_meta:tool:maas-hesaplama:title', 'Panelden Maaş Başlığı'],
-        ['UPDATE kurumlar SET adres = \'Panelden adres\' WHERE ad = ?', 'Tuzla Vergi Dairesi', null, null],
-        ['UPDATE settings SET svalue = \'Panelden ana başlık\' WHERE skey = ?', 'home_h1', 'settings:home_h1:svalue', 'Panelden ana başlık'],
-        ['UPDATE tools SET sort_order = 7 WHERE slug = ?', 'adat-hesaplama', 'tools:adat-hesaplama:sort_order', '7'],
-        ['UPDATE tools SET content = REPLACE(content, \'eklemeyi unutmayın\', \'eklenmeli\') WHERE slug = ?', 'tecil-faizi-hesaplama', null, null],
-        ['UPDATE tools SET content = REPLACE(content, \'RG 01.04.2022/31816\', \'RG 31816\') WHERE slug = ?', 'kdv-tevkifat-hesaplama', null, null],
+    $ykPanelTum = [
+        ['0096', 'UPDATE tools SET sort_order = 5 WHERE slug = ?', 'mtv-hesaplama', 'tools:mtv-hesaplama:sort_order', '5', 1, 'tools:mtv-hesaplama:sort_order'],
+        ['0096', 'UPDATE tools SET name = \'Panelden İşten Çıkış\' WHERE slug = ?', 'isten-cikis-hesaplama', 'tools:isten-cikis-hesaplama:name', 'Panelden İşten Çıkış', 1,
+            'tools:isten-cikis-hesaplama:name'],
+        ['0096', 'UPDATE seo_meta SET title = \'Panelden Maaş Başlığı\' WHERE route_key = ?', 'tool:maas-hesaplama', 'seo_meta:tool:maas-hesaplama:title',
+            'Panelden Maaş Başlığı', 1, 'seo_meta:tool:maas-hesaplama:title'],
+        ['0098', 'UPDATE kurumlar SET adres = \'Panelden adres\' WHERE ad = ?', 'Tuzla Vergi Dairesi', null, null, 1, 'kurumlar:[^:]*\\|Tuzla Vergi Dairesi:adres'],
+        ['0099', 'UPDATE settings SET svalue = \'Panelden ana başlık\' WHERE skey = ?', 'home_h1', 'settings:home_h1:svalue', 'Panelden ana başlık', 1, 'settings:home_h1:svalue'],
+        ['0100', 'UPDATE tools SET sort_order = 7 WHERE slug = ?', 'adat-hesaplama', 'tools:adat-hesaplama:sort_order', '7', 1, 'tools:adat-hesaplama:sort_order'],
+        ['0100', 'UPDATE tools SET content = REPLACE(content, \'eklemeyi unutmayın\', \'eklenmeli\') WHERE slug = ?', 'tecil-faizi-hesaplama', null, null, 1,
+            'tools:tecil-faizi-hesaplama:content'],
+        ['0100', 'UPDATE tools SET content = REPLACE(content, \'RG 01.04.2022/31816\', \'RG 31816\') WHERE slug = ?', 'kdv-tevkifat-hesaplama', null, null, 1,
+            'tools:kdv-tevkifat-hesaplama:content'],
+        // 0105 bu aracın içeriğine dokunmaz: 0103'ün atladığı içerik sonraki migration'da ikinci bir not doğurmaz
+        ['0103', 'UPDATE tools SET content = CONCAT(content, \'<p>Panelden eklenen paragraf.</p>\') WHERE slug = ?', 'netten-brute-maas-hesaplama', null, null, 1,
+            'tools:netten-brute-maas-hesaplama:content'],
+        // Editoryal ilkelerde hem 0103'ün değiştirdiği madde hem 0104'ün çapası ("Sınırlar" başlığı) panelden değişmiş: ikisi de not düşer
+        ['0103', 'UPDATE pages SET content = REPLACE(content, \'"Dikkat edilmesi gerekenler" bölümünde ayrıca belirtilir\', \'ayrı bölümde belirtilir\') WHERE slug = ?',
+            'editoryal-ilkeler', null, null, 1, 'pages:editoryal-ilkeler:content'],
+        ['0104', 'UPDATE pages SET content = REPLACE(content, \'<h2>Sınırlar</h2>\', \'<h2>Sınırlar ve sorumluluk</h2>\') WHERE slug = ?', 'editoryal-ilkeler', null, null, 1,
+            'pages:editoryal-ilkeler:content'],
     ];
-    foreach ($ykPanel as [$sql, $p]) {
+    $ykPanel = array_values(array_filter($ykPanelTum, static fn (array $x): bool => in_array($x[0], $ykBekleyen, true)));
+    $ykPanelVar = static fn (string $surum, ?string $param = null): bool => (bool) array_filter($ykPanel,
+        static fn (array $x): bool => $x[0] === $surum && ($param === null || $x[2] === $param));
+    foreach ($ykPanel as [, $sql, $p]) {
         $ykDb->query($sql, [$p]);
     }
     $ykPanelOnce = $ykAnlik();
@@ -183,25 +201,43 @@ if (!str_contains($ykEskiSql, 'INSERT INTO tools (')) {
     $ykKos($ykBekleyen);
     $ykSonra = $ykAnlik();
     $ykKorundu = [];
-    foreach ($ykPanel as [, , $alan, $deger]) {
+    foreach ($ykPanel as [, , , $alan, $deger]) {
         if ($alan !== null && ($ykSonra[$alan] ?? null) !== $deger) {
             $ykKorundu[] = $alan;
         }
     }
-    // Tecil içeriği yalnız 0100'ün kapsamında: aynen kalır. KDV tevkifat içeriğine 0097 kanun bağlantılarını ekler; panel metni ve
-    // eski atıf korunur, 0100 yeni bağlantıyı eklemez.
-    $ykIcerikKorundu = static fn (string $slug): bool => $ykSonra["tools:{$slug}:content"] === $ykPanelOnce["tools:{$slug}:content"];
-    $ykKdvSon = (string) $ykDb->value('SELECT content FROM tools WHERE slug = ?', ['kdv-tevkifat-hesaplama']);
+    $ykIcerikKorundu = static fn (string $alan): bool => ($ykSonra[$alan] ?? null) === ($ykPanelOnce[$alan] ?? '∅');
     $ykNotAdet = static fn (string $onek): int => (int) $ykDb->value("SELECT COUNT(*) FROM audit_log WHERE action = 'veritabani_guncelle_not' AND detail LIKE ? AND id > (SELECT MAX(id) - ? FROM audit_log)",
         [$onek . '%', $ykNotSay() - $ykNot0]);
-    $ykDigerFark = array_values(array_filter($ykFark($ykYeni, $ykSonra), static fn (string $f): bool => !preg_match(
-        '/^(tools:(mtv-hesaplama|adat-hesaplama):sort_order|tools:isten-cikis-hesaplama:name|seo_meta:tool:maas-hesaplama:title|settings:home_h1:svalue|kurumlar:[^:]*\|Tuzla Vergi Dairesi:adres|tools:(tecil-faizi|kdv-tevkifat)-hesaplama:content):/u', $f)));
-    $eq('yükseltme: panelden değiştirilmiş alanlar korunur, her biri için not; diğer alanlar güncellenir', [
-        $ykKorundu, $ykIcerikKorundu('tecil-faizi-hesaplama'), [str_contains($ykKdvSon, 'Seri No: 41 Tebliğ, RG 31816)'), str_contains($ykKdvSon, '20220421.htm')],
-        (string) $ykDb->value("SELECT adres FROM kurumlar WHERE ad = 'Tuzla Vergi Dairesi'"),
-        [$ykNotAdet('0096:'), $ykNotAdet('0098:'), $ykNotAdet('0099:'), $ykNotAdet('0100:')],
-        $ykDigerFark,
-    ], [[], true, [true, false], 'Panelden adres', [3, 1, 1, 3], []]);
+    $ykNotBekle = [];
+    $ykNotGelen = [];
+    foreach ($ykPanel as [$surum, , , , , $adet]) {
+        $ykNotBekle[$surum] = ($ykNotBekle[$surum] ?? 0) + $adet;
+    }
+    foreach (array_keys($ykNotBekle) as $surum) {
+        $ykNotGelen[$surum] = $ykNotAdet($surum . ':');
+    }
+    $ykDesen = implode('|', array_unique(array_column($ykPanel, 6)));
+    $ykDigerFark = array_values(array_filter($ykFark($ykYeni, $ykSonra), static fn (string $f): bool => $ykDesen === '' || !preg_match('/^(' . $ykDesen . '):/u', $f)));
+    // İçeriği panelden değişen satırlar aynen kalır. İstisna KDV tevkifat: 0097 kanun bağlantılarını ekler, panel metni ve eski atıf
+    // korunur, 0100 yeni bağlantıyı eklemez.
+    $ykIcerikBekle = [];
+    $ykIcerikGelen = [];
+    foreach ($ykPanel as [, , $p, $alan, , , $desen]) {
+        if ($alan === null && str_ends_with($desen, ':content') && $p !== 'kdv-tevkifat-hesaplama') {
+            $ykIcerikGelen[$desen] = $ykIcerikKorundu($desen);
+            $ykIcerikBekle[$desen] = true;
+        }
+    }
+    $ykKdvSon = (string) $ykDb->value('SELECT content FROM tools WHERE slug = ?', ['kdv-tevkifat-hesaplama']);
+    $eq('yükseltme: panelden değiştirilmiş alanlar korunur, her biri için not; diğer alanlar güncellenir (' . count($ykPanel) . ' senaryo, '
+        . implode(',', array_keys($ykNotBekle)) . ')', [
+        count($ykPanel) > 0, $ykKorundu, $ykIcerikGelen,
+        $ykPanelVar('0100', 'kdv-tevkifat-hesaplama') ? [str_contains($ykKdvSon, 'Seri No: 41 Tebliğ, RG 31816)'), str_contains($ykKdvSon, '20220421.htm')] : null,
+        $ykPanelVar('0098') ? (string) $ykDb->value("SELECT adres FROM kurumlar WHERE ad = 'Tuzla Vergi Dairesi'") : null,
+        $ykNotGelen, $ykDigerFark,
+    ], [true, [], $ykIcerikBekle, $ykPanelVar('0100', 'kdv-tevkifat-hesaplama') ? [true, false] : null, $ykPanelVar('0098') ? 'Panelden adres' : null,
+        $ykNotBekle, []]);
     $ykDb->query("DELETE FROM audit_log WHERE action = 'veritabani_guncelle_not' AND id > (SELECT m FROM (SELECT MAX(id) - ? AS m FROM audit_log) x)", [$ykNotSay() - $ykNot0]);
 
     // 4. Giriş metinleri: eski satırlara yayındaki sürümün meta.php giriş metni yazılır (kurulu sitenin "Kod ile eşitle" sonrası hâli).
@@ -232,8 +268,9 @@ if (!str_contains($ykEskiSql, 'INSERT INTO tools (')) {
             $ykGirisFark[] = $slug;
         }
     }
-    $eq('yükseltme: yayındaki meta.php giriş metinleri bugünkü meta.php giriş metnine taşınır (en az 100 değişen), not yok', [
-        count(array_filter(array_column($ykGirisBekle, 0))) >= 100, $ykGirisFark,
+    $eq('yükseltme: yayındaki meta.php giriş metinleri bugünkü meta.php giriş metnine taşınır' . (in_array('0101', $ykBekleyen, true)
+        ? ' (en az 100 değişen)' : '') . ', not yok', [
+        !in_array('0101', $ykBekleyen, true) || count(array_filter(array_column($ykGirisBekle, 0))) >= 100, $ykGirisFark,
         $ykNotSay() === $ykNot0 ? [] : array_column($ykDb->fetchAll("SELECT detail FROM audit_log WHERE action = 'veritabani_guncelle_not' ORDER BY id DESC LIMIT " . ($ykNotSay() - $ykNot0)), 'detail'),
     ], [true, [], []]);
     $ykDb->query("DELETE FROM audit_log WHERE action = 'veritabani_guncelle_not' AND id > (SELECT m FROM (SELECT MAX(id) - ? AS m FROM audit_log) x)", [$ykNotSay() - $ykNot0]);

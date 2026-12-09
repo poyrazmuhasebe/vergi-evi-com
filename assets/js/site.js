@@ -73,8 +73,8 @@
   // Mobil menü: Esc ile kapanır, odak düğmeye döner; düğme etiketi duruma göre değişir
   const mbtn = document.querySelector('[data-mnav]');
   const mnav = document.getElementById('mnav');
-  // Açıkken (denetim C7): arka plan (main, alt bilgi, WhatsApp düğmesi) inert — Tab ve ekran okuyucu menüde kalır; sayfa kaydırması
-  // kilitli (html.mnav-acik); simge X (CSS: [aria-expanded=true] .ico-menu ↔ .ico-close).
+  // Açıkken: arka plan (main, alt bilgi, WhatsApp düğmesi) inert — Tab ve ekran okuyucu menüde kalır; sayfa kaydırması
+  // kilitli (html.mnav-acik; kilit yalnız html'de, nedeni main.css'te); simge X (CSS: [aria-expanded=true] .ico-menu ↔ .ico-close).
   const arka = () => [document.getElementById('icerik'), document.querySelector('.site-footer'), document.querySelector('.wa-float')].filter(Boolean);
   const setMnav = (open) => {
     mnav.classList.toggle('is-open', open);

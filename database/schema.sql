@@ -120,7 +120,7 @@ CREATE TABLE settings (
   svalue TEXT NULL,
   sgroup VARCHAR(40) NOT NULL DEFAULT 'genel',
   label VARCHAR(255) NOT NULL DEFAULT '',
-  stype VARCHAR(20) NOT NULL DEFAULT 'text',
+  stype VARCHAR(255) NOT NULL DEFAULT 'text',
   sort_order INT NOT NULL DEFAULT 0,
   default_value TEXT NULL,
   updated_at DATETIME NULL,

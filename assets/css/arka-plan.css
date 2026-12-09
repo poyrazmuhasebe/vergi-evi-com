@@ -1,0 +1,88 @@
+/* Hava durumuna göre statik arka plan (partials/arka-plan.php; html[data-hava][data-vakit] sunucuda yazılır).
+   Animasyon, geçiş ve betik yok. Sayfanın üst bandında: gökyüzü degradesi (vakit + hava tonu) ve üstünde özgün SVG katmanlar
+   (güneş, ay, yıldız, bulut, yağmur, kar, sis, şimşek). Katman görselleri maske: şekil SVG'den, renk buradan; böylece tek görsel
+   iki temada ve her havada kullanılır. Varsayılan yollar aşağıda; panelden değişen görsel --ap-m-* değişkeniyle gelir.
+   Okunaklılık: zemin üstündeki metin de AA'da kalsın diye her renk sınırlı. Açık temada tüm gök/katman renkleri göreli parlaklığı
+   0,68'in üstünde (soluk metin --ink-600 en az 4,7:1), koyu temada 0,051'in altında (soluk metin --night-300 en az 4,8:1).
+   Kartlar ve tablolar kendi opak zemininde, etkilenmez. Renkler main.css'in kum/gece paletinden; mavi/mor degrade yok. */
+
+.arka-plan{
+  --ap-gok:var(--sand-150);--ap-gunes:var(--coral-200);--ap-ay:var(--sand-50);--ap-yildiz:var(--sand-50);
+  --ap-bulut:var(--sand-50);--ap-yagmur:#DDD7CC;--ap-kar:var(--sand-50);--ap-sis:var(--sand-50);--ap-simsek:#FBE3B5;
+  position:absolute;top:0;left:0;right:0;height:min(78vh,720px);z-index:-1;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,var(--ap-gok) 0,var(--color-bg) 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+
+/* Gök tonu: bulutlu havada grileşir, fırtınada ve gece biraz koyulaşır (sınır yukarıda). */
+html[data-hava="kapali"] .arka-plan,html[data-hava="sis"] .arka-plan,html[data-hava="yagmur"] .arka-plan,html[data-hava="kar"] .arka-plan{
+  --ap-gok:#E8E4DC;--ap-bulut:#EEEAE3}
+html[data-hava="firtina"] .arka-plan{--ap-gok:#E0DBD2;--ap-bulut:#E9E5DE}
+html[data-vakit="gece"] .arka-plan{--ap-gok:#E4DDD0}
+html[data-vakit="gece"][data-hava="firtina"] .arka-plan{--ap-gok:#DDD7CC}
+
+/* Koyu tema: gece paleti; açık katmanlar zeminden yalnız biraz açık. İki seçici, main.css'teki tema düzeniyle aynı. */
+:root[data-theme="dark"] .arka-plan{
+  --ap-gok:#232A33;--ap-gunes:#463F2E;--ap-ay:#3B3F47;--ap-yildiz:#3B3F47;--ap-bulut:#2A313C;
+  --ap-yagmur:#353D4A;--ap-kar:#3B3F47;--ap-sis:#2A313C;--ap-simsek:#463F2E}
+:root[data-theme="dark"][data-vakit="gece"] .arka-plan{--ap-gok:var(--night-850)}
+:root[data-theme="dark"][data-hava="kapali"] .arka-plan,:root[data-theme="dark"][data-hava="yagmur"] .arka-plan,
+:root[data-theme="dark"][data-hava="kar"] .arka-plan{--ap-bulut:#2D3746}
+:root[data-theme="dark"][data-hava="firtina"] .arka-plan{--ap-gok:#1A2029;--ap-bulut:#323A47}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .arka-plan{
+    --ap-gok:#232A33;--ap-gunes:#463F2E;--ap-ay:#3B3F47;--ap-yildiz:#3B3F47;--ap-bulut:#2A313C;
+    --ap-yagmur:#353D4A;--ap-kar:#3B3F47;--ap-sis:#2A313C;--ap-simsek:#463F2E}
+  :root:not([data-theme="light"])[data-vakit="gece"] .arka-plan{--ap-gok:var(--night-850)}
+  :root:not([data-theme="light"])[data-hava="kapali"] .arka-plan,:root:not([data-theme="light"])[data-hava="yagmur"] .arka-plan,
+  :root:not([data-theme="light"])[data-hava="kar"] .arka-plan{--ap-bulut:#2D3746}
+  :root:not([data-theme="light"])[data-hava="firtina"] .arka-plan{--ap-gok:#1A2029;--ap-bulut:#323A47}
+}
+
+/* Katman: dış öğe konum, iç öğe maskeli renk. */
+.arka-plan>span{position:absolute;display:block}
+.arka-plan>span>i{position:absolute;inset:0;background:var(--ap-renk);
+  -webkit-mask:var(--ap-maske) center/contain no-repeat;mask:var(--ap-maske) center/contain no-repeat}
+
+.ap-gunes{top:12%;right:9%;width:clamp(64px,8vw,112px);aspect-ratio:1;--ap-renk:var(--ap-gunes);
+  --ap-maske:var(--ap-m-gunes,url(../img/arka-plan/gunes.svg))}
+.ap-ay{top:12%;right:10%;width:clamp(52px,6vw,88px);aspect-ratio:1;--ap-renk:var(--ap-ay);
+  --ap-maske:var(--ap-m-ay,url(../img/arka-plan/ay.svg))}
+.ap-yildiz{top:4%;left:0;right:0;height:min(34%,240px);--ap-renk:var(--ap-yildiz);--ap-maske:var(--ap-m-yildiz,url(../img/arka-plan/yildiz.svg))}
+.arka-plan>.ap-yildiz>i{-webkit-mask-size:600px 200px;mask-size:600px 200px;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}
+
+.ap-bulut{aspect-ratio:3/1;--ap-renk:var(--ap-bulut);--ap-maske:var(--ap-m-bulut,url(../img/arka-plan/bulut.svg))}
+/* Bulutlar metnin arkasına düşmesin: başlık, kısa açıklama ve kırıntı yolu her sayfa tipinde solda başlar ve üst bilginin hemen
+   altındaki şeritte sağa doğru kısalır. Bulutlar bu şeridin sağ yarısında, üst bilgiye göre piksel konumlu durur (yüzde konum
+   pencere yüksekliğiyle kayıp başlığın üstüne inerdi). Gölge yok: bulutun altındaki sert gölge, metnin altında çizgi ya da vurgu
+   kalemi gibi görünüyordu. */
+.ap-b1{top:84px;left:47%;width:clamp(140px,15vw,230px)}
+.ap-b3{top:70px;left:66%;width:clamp(120px,12vw,180px)}
+.ap-b2{top:92px;right:3%;width:clamp(150px,18vw,280px)}
+/* Parçalı bulut: güneşin/ayın önünden geçen küçük bulut. */
+html[data-hava="parcali"] .ap-b2{top:17%;right:6%;width:clamp(120px,14vw,210px)}
+
+.ap-yagmur,.ap-kar{top:18%;left:0;right:0;height:50%}
+.ap-yagmur{--ap-renk:var(--ap-yagmur);--ap-maske:var(--ap-m-yagmur,url(../img/arka-plan/yagmur.svg))}
+.ap-kar{--ap-renk:var(--ap-kar);--ap-maske:var(--ap-m-kar,url(../img/arka-plan/kar.svg))}
+.arka-plan>.ap-yagmur>i{-webkit-mask-size:48px 48px;mask-size:48px 48px;-webkit-mask-repeat:repeat;mask-repeat:repeat}
+.arka-plan>.ap-kar>i{-webkit-mask-size:80px 80px;mask-size:80px 80px;-webkit-mask-repeat:repeat;mask-repeat:repeat}
+.ap-sis{top:16%;left:-4%;right:-4%;height:48%;--ap-renk:var(--ap-sis);--ap-maske:var(--ap-m-sis,url(../img/arka-plan/sis.svg))}
+/* Sis: dar ekranda bantlar sıkışıp vurgu kalemi gibi görünmesin diye en az 960 px genişlikte kırpılır; bulanıklık kenarı yumuşatır. */
+.ap-sis{filter:blur(5px);opacity:.85}
+.arka-plan>.ap-sis>i{-webkit-mask-size:max(100%,960px) 100%;mask-size:max(100%,960px) 100%}
+.ap-simsek{top:80px;right:20%;width:clamp(28px,3vw,44px);aspect-ratio:1/2;--ap-renk:var(--ap-simsek);
+  --ap-maske:var(--ap-m-simsek,url(../img/arka-plan/simsek.svg))}
+
+/* Dar ekranda başlık tüm genişliği kaplar, bulutun metinden uzak duracağı yer yoktur: tek küçük bulut sağ üst köşede, kısmen
+   ekran dışında; şimşek ve güneş köşede kalır. */
+@media (max-width:767.98px){
+  .arka-plan{height:min(70vh,560px)}
+  .ap-b1,.ap-b3{display:none}
+  .ap-b2,html[data-hava="parcali"] .ap-b2{top:70px;right:-6%;width:130px}
+  .ap-gunes,.ap-ay{top:6%;right:5%}
+  .ap-simsek{top:14%;right:8%}
+}
+
+/* Yüksek kontrast kipinde ve baskıda süs yok. */
+@media (forced-colors:active){.arka-plan{display:none}}
+@media print{.arka-plan{display:none!important}}

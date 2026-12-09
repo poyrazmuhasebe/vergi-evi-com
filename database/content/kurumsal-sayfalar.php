@@ -59,7 +59,7 @@ HTML, 10],
 <h2>Dil ve anlatım</h2>
 <ul>
 <li>Metinler sade Türkçe ile yazılır; mesleki terimler ilk geçtikleri yerde açıklanır.</li>
-<li>Bir kuralın istisnası veya sonucu değiştirebilecek özel durumlar "Dikkat edilmesi gerekenler" bölümünde ayrıca belirtilir.</li>
+<li>Bir kuralın istisnası veya sonucu değiştirebilecek özel durumlar, konusunu adlandıran ayrı bir başlık altında belirtilir.</li>
 <li>Başka sitelerin metinleri kopyalanmaz; içerik resmî metinlerden ve hesabın kendisinden hareketle yazılır.</li>
 </ul>
 <h2>Beta etiketi</h2>
@@ -85,6 +85,8 @@ HTML, 10],
 <li><strong>07.12.2026, <a href="/kurum-numaralari">kurum numaraları</a>:</strong> Başakşehir Vergi Dairesinin kodu boş görünüyordu; GİB listesindeki 034299 kodu eklendi.</li>
 <li><strong>07.12.2026, kurum numaraları:</strong> Tuzla Vergi Dairesinin adresinde kapı numarası "No:48/A" yazılmıştı; GİB İstanbul Defterdarlığı adres listesine göre doğrusu "No:47/A B Blok".</li>
 </ul>
+<h2>Dış veri kaynakları</h2>
+<p>Sayfa arka planındaki hava görünümü İstanbul'un anlık hava durumunu yansıtır. Bu veri <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> servisinden saatte en fazla bir kez sunucu tarafından alınır ve <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" rel="noopener">CC BY 4.0</a> lisansıyla kullanılır. İstekte ziyaretçiye ait hiçbir bilgi gönderilmez; hava verisi hiçbir hesaplamada kullanılmaz.</p>
 <h2>Sınırlar</h2>
 <p>İçerikler genel bilgilendirme amacıyla hazırlanır ve kişiye özel danışmanlık yerine geçmez. Mevzuat yayımlandıktan sonra sitedeki güncellemeye kadar kısa bir süre geçebilir; bu nedenle sayfadaki son kontrol tarihine dikkat edin.</p>
 HTML, 20],

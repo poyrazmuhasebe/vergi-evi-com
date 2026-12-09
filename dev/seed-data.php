@@ -69,6 +69,10 @@ $settings = [
     ['color_primary_dark', '#14243A', 'tasarim', 'Koyu ana renk — alt bilgi zemini (varsayılan #14243A)', 'color', 3],
     ['color_accent', '#B0442A', 'tasarim', 'Vurgu rengi — mercan (varsayılan #B0442A; metin olarak kullanıldığından açık zeminde ≥ 4,5:1 olmalı)', 'color', 4],
     ['font_family', 'onest', 'tasarim', 'Yazı tipi (onest: sitenin yazı tipi, assets/fonts/onest; sistem: cihazın kendi yazı tipi)', 'select:onest,sistem', 5],
+    // Hava durumuna göre arka plan (App\Core\Hava, partials/arka-plan.php; migration 0104). yok: sayfaya hiçbir şey eklenmez, dış istek yok.
+    ['arka_plan', 'tum', 'tasarim', 'Hava durumuna göre arka plan (İstanbul, saatte bir güncellenir; yok: kapalı, ana: yalnız ana sayfa, tum: tüm sayfalar)', 'select:yok,ana,tum', 10],
+    ['arka_plan_hava', 'otomatik', 'tasarim', 'Arka plan havası: otomatik (güncel hava) ya da önizleme için sabit bir hava; sabit seçim tüm ziyaretçilere görünür', 'select:otomatik,acik,parcali,kapali,sis,yagmur,kar,firtina,notr', 11],
+    ['arka_plan_vakit', 'otomatik', 'tasarim', 'Arka plan vakti: otomatik (İstanbul gün doğumu/batımı) ya da önizleme için sabit gündüz/gece', 'select:otomatik,gunduz,gece', 12],
 
     ['gsc_verification', '', 'analitik', 'Google Search Console doğrulama kodu (yalnızca content değeri)', 'text', 1],
     ['bing_verification', '', 'analitik', 'Bing Webmaster doğrulama kodu', 'text', 2],
@@ -445,6 +449,15 @@ $media = [
     ['illus-404_koyu', 'Sayfa bulunamadı görseli (koyu tema)', 'illustrasyon', 'assets/img/illus/not-found-dark.svg', '', 280, 200, 'Koyu temada 404 sayfası', 41],
     ['earsiv-hero_koyu', 'e-Arşiv giriş illüstrasyonu (koyu tema)', 'arac', 'assets/img/illus/earsiv-login-dark.svg', '', 420, 320, 'Koyu temada e-Arşiv giriş ekranı', 11],
     ['earsiv-steps_koyu', 'e-Arşiv adımlar şeması (koyu tema)', 'arac', 'assets/img/illus/earsiv-steps-dark.svg', '', 640, 384, 'Koyu temada e-Arşiv rehber içeriği', 21],
+    // Hava durumuna göre arka plan katmanları (partials/arka-plan.php; mevcut kurulumlara migration 0104 ekler)
+    ['arka-plan-gunes', 'Arka plan: güneş', 'illustrasyon', 'assets/img/arka-plan/gunes.svg', '', 120, 120, 'Açık havada gündüz, sağ üstte. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 50],
+    ['arka-plan-ay', 'Arka plan: ay', 'illustrasyon', 'assets/img/arka-plan/ay.svg', '', 120, 120, 'Açık ve parçalı havada gece, sağ üstte. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 51],
+    ['arka-plan-yildiz', 'Arka plan: yıldızlar', 'illustrasyon', 'assets/img/arka-plan/yildiz.svg', '', 600, 200, 'Gece, üst bantta yatay tekrarlanır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 52],
+    ['arka-plan-bulut', 'Arka plan: bulut', 'illustrasyon', 'assets/img/arka-plan/bulut.svg', '', 480, 160, 'Parçalı, kapalı, yağmur, kar ve fırtınada; üç boyda kullanılır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 53],
+    ['arka-plan-yagmur', 'Arka plan: yağmur', 'illustrasyon', 'assets/img/arka-plan/yagmur.svg', '', 48, 48, 'Yağmur ve fırtınada; döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 54],
+    ['arka-plan-kar', 'Arka plan: kar', 'illustrasyon', 'assets/img/arka-plan/kar.svg', '', 80, 80, 'Karda; döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 55],
+    ['arka-plan-sis', 'Arka plan: sis bantları', 'illustrasyon', 'assets/img/arka-plan/sis.svg', '', 600, 200, 'Siste; bandın genişliğine uzatılır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 56],
+    ['arka-plan-simsek', 'Arka plan: şimşek', 'illustrasyon', 'assets/img/arka-plan/simsek.svg', '', 60, 120, 'Fırtınada, sağ üstte. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 57],
 ];
 
 // Yasal sayfalar ortak dosyadan (database/content/yasal-metinler.php; mevcut kurulumlara migration 0002 ile gider).

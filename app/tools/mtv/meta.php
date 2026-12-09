@@ -96,13 +96,13 @@ return [
 <h2>MTV nasıl hesaplanır?</h2>
 <p>Motorlu taşıtlar vergisi (MTV), trafik siciline kayıtlı taşıtın sahibinden her yıl alınan maktu bir vergidir. Tutar bir oranla değil, 197 sayılı Kanun'a ekli tarifelerden okunur. Hangi satırın uygulanacağını taşıtın cinsi, motor silindir hacmi (elektrikli taşıtlarda motor gücü), yaşı ve 2018'den sonra tescil edilen otomobillerde taşıt değeri belirler. Hesap şu sırayla yapılır:</p>
 <ol>
-<li><strong>Tarife seçilir.</strong> Otomobil, arazi taşıtı ve motosikletler (I) sayılı tarifeye; panelvan, minibüs, otobüs, kamyonet ve kamyonlar (II) sayılı tarifeye tabidir. 31.12.2017 veya öncesinde ilk kez tescil edilen otomobiller için değer dilimi içermeyen (I/A) sayılı tarife uygulanır.</li>
-<li><strong>Yaş bulunur.</strong> Kanuna göre yaş, model yılına göre geçen süredir ve takvim yılı itibarıyla tespit edilir; taşıt, tescil belgesindeki model yılında 1 yaşındadır. Yani <code>yaş = vergi yılı − model yılı + 1</code>. 2024 model bir otomobil 2026'da 3 yaşındadır. Satın alma ya da tescil tarihi yaşı değiştirmez.</li>
-<li><strong>Satır bulunur.</strong> (I) sayılı tarifede motor grubu ile değer dilimi birlikte satırı verir. Değer dilimi, taşıtın <strong>ilk tescil edildiği yılın</strong> sınırlarıyla belirlenir ve sonraki yıllarda değişmez. Taşıt değeri, teslim veya ithalde KDV matrahını oluşturan bedeldir; KDV dahil değildir, ÖTV ise dahildir (vade farkına hesaplanan ÖTV hariç).</li>
-<li><strong>Tutar iki taksitte ödenir.</strong> Yıllık vergi Ocak ve Temmuz aylarında iki eşit taksitte ödenir; son gün 31 Ocak ve 31 Temmuz'dur.</li>
+<li>Önce tarife seçilir. Otomobil, arazi taşıtı ve motosikletler (I) sayılı tarifeye; panelvan, minibüs, otobüs, kamyonet ve kamyonlar (II) sayılı tarifeye tabidir. 31.12.2017 veya öncesinde ilk kez tescil edilen otomobiller için değer dilimi içermeyen (I/A) sayılı tarife uygulanır.</li>
+<li>Sonra yaş bulunur. Kanuna göre yaş, model yılına göre geçen süredir ve takvim yılı itibarıyla tespit edilir; taşıt, tescil belgesindeki model yılında 1 yaşındadır. Yani <code>yaş = vergi yılı − model yılı + 1</code>. 2024 model bir otomobil 2026'da 3 yaşındadır. Satın alma ya da tescil tarihi yaşı değiştirmez.</li>
+<li>Satır, (I) sayılı tarifede motor grubu ile değer diliminden birlikte bulunur. Değer dilimi, taşıtın <strong>ilk tescil edildiği yılın</strong> sınırlarıyla belirlenir ve sonraki yıllarda değişmez. Taşıt değeri, teslim veya ithalde KDV matrahını oluşturan bedeldir; KDV dahil değildir, ÖTV ise dahildir (vade farkına hesaplanan ÖTV hariç).</li>
+<li>Yıllık vergi Ocak ve Temmuz aylarında iki eşit taksitte ödenir; son gün 31 Ocak ve 31 Temmuz'dur.</li>
 </ol>
 
-<h2>Formül</h2>
+<h2>Yıllık MTV formülü</h2>
 <ul>
 <li><code>Yıllık MTV = Tarife tutarı (satır × yaş sütunu)</code></li>
 <li><code>Sadece elektrik motorlu taşıtta Yıllık MTV = Tarife tutarı × %25</code></li>
@@ -110,7 +110,7 @@ return [
 </ul>
 <p>(I) sayılı tarifenin yaş sütunları 1–3, 4–6, 7–11, 12–15 ve 16 ve üzeri; (II) sayılı tarifenin sütunları 1–6, 7–15 ve 16 ve üzeridir.</p>
 
-<h2>Örnek hesaplama</h2>
+<h2>MTV hesaplama örnekleri: benzinli, dizel ve elektrikli otomobil</h2>
 <p>1.598 cm³ benzinli, 2024 model bir otomobil 10.05.2024'te ilk kez tescil edilmiş, KDV hariç taşıt değeri 450.000 TL olsun. 2026 için hesap:</p>
 <table>
 <thead><tr><th>Adım</th><th>Sonuç</th></tr></thead>
@@ -127,19 +127,19 @@ return [
 <p>İkinci örnek: 2015 model, 2015'te tescil edilmiş 1.461 cm³ dizel otomobil 2026'da 12 yaşındadır. (I/A) tarifesinde 1301–1600 cm³ satırının 12–15 yaş sütunu 3.077 TL'dir; taksitler 1.538,50 TL'dir.</p>
 <p>Üçüncü örnek: 160 kW gücünde, 2025 model, 2025'te tescil edilmiş ve değeri 1.500.000 TL olan elektrikli otomobil 150–180 kW grubundadır (13–14. satırlar). 2025 sınırı 1.628.900 TL'yi aşmadığı için 13. satır uygulanır: 64.175 TL × %25 = 16.043,75 TL.</p>
 
-<h2>Elektrikli ve hibrit taşıtlar</h2>
+<h2>Elektrikli taşıtta motor gücü, hibritte silindir hacmi</h2>
 <p>Sadece elektrik motoru olan otomobillerde silindir hacmi yerine motor gücü esas alınır: 70 kW'a kadar 1300 cm³, 70–85 kW 1301–1600 cm³, 85–105 kW 1601–1800 cm³, 105–120 kW 1801–2000 cm³, 120–150 kW 2001–2500 cm³, 150–180 kW 2501–3000 cm³, 180–210 kW 3001–3500 cm³, 210–240 kW 3501–4000 cm³ ve 240 kW üzeri 4001 cm³ ve üzeri satırlarına karşılık gelir. Bulunan tutarın %25'i ödenir. Elektrikli motosikletlerde 6–15, 15–40, 40–60 ve 60 kW üzeri; elektrikli panelvanlarda 115 kW sınırı kullanılır. Hibrit taşıtlar için ayrı bir MTV kuralı yoktur; benzinli veya dizel gibi motor silindir hacmine göre vergilendirilir.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Yıl içinde tescil ya da devirde araç vergisi</h2>
 <ul>
 <li>Yıl içinde ilk kez tescil edilen taşıtta ilk altı ayda tescil yapılırsa yıllık verginin tamamı tahakkuk eder; süresi geçmiş taksit tescilden itibaren bir ay içinde ödenir. Temmuz veya sonrasında tescilde yalnızca ikinci yarıya ait vergi tahakkuk eder.</li>
 <li>İkinci el alımda vergi yeniden hesaplanmaz; Ocak ve Temmuz aylarında yapılan devirlerde o dönemin vergisi devirden önce ödenir.</li>
-<li>(I/A) tarifesindeki otomobillerde vergi, Türkiye Sigorta Birliği'nin Ocak ayında ilan ettiği kasko değerinin %5'ini aşarsa bir önceki satırın aynı yaş tutarı uygulanır. Araçta kasko değeri girerseniz bu kontrol yapılır.</li>
+<li>(I/A) tarifesindeki otomobillerde vergi, Türkiye Sigorta Birliği'nin Ocak ayında ilan ettiği kasko değerinin %5'ini aşarsa bir önceki satırın aynı yaş tutarı uygulanır (197 sayılı Kanun geçici md. 8). Hesap formuna kasko değerini girerseniz bu kontrol yapılır.</li>
 <li>100 cm³ altındaki motosikletler tarifede yer almaz. Engelli, diplomatik ve benzeri istisnalar araçta hesaplanmaz.</li>
 <li>Son ödeme günü hafta sonuna denk gelirse süre izleyen ilk iş günü biter. Süresinde ödenmeyen vergiye gecikme zammı uygulanır.</li>
 </ul>
 
-<p>Araç alımında ödenen özel tüketim vergisi için <a href="/araclar/otv-hesaplama">ÖTV hesaplama</a>, sürücü belgesi harcı için <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracına bakabilirsiniz.</p>
+<p>Araç alımında ödenen özel tüketim vergisini <a href="/araclar/otv-hesaplama">ÖTV hesaplama</a>, sürücü belgesi harcını <a href="/araclar/harc-hesaplama">harç hesaplama</a> gösterir.</p>
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=197&amp;MevzuatTur=1&amp;MevzuatTertip=5">197 sayılı Motorlu Taşıtlar Vergisi Kanunu</a> md. 2 (yaş ve taşıt değeri tanımları), md. 5 ((I) sayılı tarife ve elektrikli otomobil, motosiklet kuralları), md. 6 ((II) sayılı tarife), md. 9 (Ocak ve Temmuz taksitleri), md. 10 (yeniden değerleme ve kesir kuralı), md. 11 (yaşın model yılına göre belirlenmesi) ve geçici md. 8 ((I/A) sayılı tarife). 2026 tutarları, 30.12.2025 tarihli ve 10783 sayılı Cumhurbaşkanı Kararı ile %18,95 olarak belirlenen artış oranına göre hazırlanan Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58) ile ilan edilmiştir (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>). 2027 tutarları Aralık sonunda yayımlandığında güncellenecektir. Kaynak ve kontrol tarihi: 22.11.2026.</p>
 HTML,

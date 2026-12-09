@@ -383,9 +383,13 @@ $idGeri = [
 ];
 $idOranIcerik = require ROOT_PATH . '/database/content/oranlar.php';
 // 0092'nin yazdığı metin: içerik dosyası sonraki migration'ların eklemeleri geri alınarak bulunur (0097: kıdem tavanı sayfasına
-// dönem tablosu bölümü ve "Kaynaklar" listesinde resmî kaynak bağlantıları).
+// dönem tablosu bölümü ve "Kaynaklar" listesinde resmî kaynak bağlantıları; 0105: kira artışı sayfasından çıkan özel gösterge rakamı).
 $id92Metin = static function (string $slug) use ($idOranIcerik): string {
     $m = (string) $idOranIcerik[$slug][1];
+    if ($slug === 'kira-artis-orani') {
+        $m = str_replace('Bazı haberlerde bu değerler kira artış oranı gibi verilebilir. Kira artışında',
+            "Bazı haberlerde bu değerler kira artış oranı gibi verilebilir; örneğin Ekim 2026 için özel kapsamlı B göstergesinin 12 aylık ortalaması %30,45'tir. Kira artışında", $m);
+    }
     if ($slug === 'kidem-tazminati-tavani') {
         $m = (string) preg_replace("#<h2>Çıkış tarihine göre tavan[^<]*</h2>\n<p>[^<]*</p>\n\{\{tablo:kidem-tavan-donem\}\}\n#u", '', $m);
         $m = (string) preg_replace('#<a href="https://www\.(?:mevzuat|resmigazete)\.gov\.tr/[^"]*">([^<]*)</a>#u', '$1', $m);
@@ -697,3 +701,69 @@ $eq('tavanlı kalıplar: denetim düzeneği eski kalıbı yakalar, karışık li
     (bool) preg_match($idGirisKalip['tanım açılışı'], 'Cari hesaba faiz işletirken faiz adattan hesaplanır: adat, bakiye çarpı gündür.'),
     (bool) preg_match($idGirisKalip['tanım açılışı'], 'Amme alacağı vadesinde ödenmezse gecikme zammı işler; oran değişirse ayrı hesaplanır.'),
 ], [true, [], ['girin…görün: 1/2', 'araç cümlesi: 1/2'], true, false, true, false, true, true, true, false, false]);
+
+// ---------------------------------------------------------------- Araç içeriğindeki H2 başlıkları (TAVAN)
+// Aynı başlık metni birçok araçta tekrar edince sayfalar tek kalıptan çıkmış gibi okunur ve başlık arama sorgusunu taşımaz. Kural: bir
+// H2 metni en çok 3 araçta. Eski kalıp başlıkların (iskelet) sayısı bugünkü değerinde tavanlıdır, yalnız azalabilir. "Yasal dayanak…"
+// başlığı resmî kaynak bağlantılarının bölüm işaretidir (App\Core\ResmiKaynaklar), sayılmaz. En çok aranan araçlarda (konuya özgü
+// başlıklara geçen 0103 listesi) kalıp başlık, kalın etiketli madde ve "-abilirsiniz" ayrıca sınırlıdır.
+$idH2Norm = static fn (string $h): string => trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+$idH2 = [];
+$idIcerik = [];
+foreach (glob(APP_PATH . '/tools/*/meta.php') ?: [] as $f) {
+    $m = require $f;
+    if (!isset($m['slug'])) {
+        continue;
+    }
+    $idIcerik[(string) $m['slug']] = (string) ($m['content'] ?? '');
+    preg_match_all('#<h2[^>]*>(.*?)</h2>#su', (string) ($m['content'] ?? ''), $mm);
+    foreach (array_unique(array_map($idH2Norm, $mm[1])) as $h) {
+        $idH2[$h][] = (string) $m['slug'];
+    }
+}
+$idH2Eski = ['Dikkat edilmesi gerekenler' => 79, 'Örnek hesaplama' => 75, 'Formül' => 53, 'Sık yapılan hatalar' => 29, 'Örnek hesaplamalar' => 22,
+    'Nasıl hesaplanır?' => 9, 'Formüller' => 4, 'Örnek' => 4, 'Dayanak' => 4];
+$idH2Ihlal = [];
+foreach ($idH2 as $h => $sluglar) {
+    if (!preg_match('/^Yasal dayanak/u', $h) && count($sluglar) > ($idH2Eski[$h] ?? 3)) {
+        $idH2Ihlal[] = $h . ': ' . count($sluglar);
+    }
+}
+// Beş çekirdek başlığın (NASIL > FORMÜL > ÖRNEK > DİKKAT > DAYANAK) aynı sırayla tamamını taşıyan araç sayısı
+$idCekirdek = static function (string $icerik) use ($idH2Norm): string {
+    preg_match_all('#<h2[^>]*>(.*?)</h2>#su', $icerik, $mm);
+    $d = [];
+    foreach ($mm[1] as $h) {
+        $h = mb_strtolower($idH2Norm($h));
+        $k = match (true) {
+            (bool) preg_match('/nasıl (hesaplan|yapılır)/u', $h) => 'NASIL', (bool) preg_match('/^formül/u', $h) => 'FORMUL',
+            (bool) preg_match('/^örnek/u', $h) => 'ORNEK', (bool) preg_match('/^dikkat edilmesi/u', $h) => 'DIKKAT',
+            (bool) preg_match('/^(yasal )?dayanak/u', $h) => 'DAYANAK', default => '',
+        };
+        if ($k !== '' && !in_array($k, $d, true)) {
+            $d[] = $k;
+        }
+    }
+    return implode('>', $d);
+};
+$idDizilim = array_count_values(array_map($idCekirdek, $idIcerik));
+$idOncelikli = [];
+preg_match_all("/'([a-z0-9-]+)' => \['[a-z0-9]+', '[0-9a-f]{64}'\]/", (string) file_get_contents(ROOT_PATH . '/database/migrations/0103_arac_icerik_basliklari_konuya_ozgu.php'), $mm);
+$idOncelikIhlal = [];
+foreach ($mm[1] as $slug) {
+    $c = $idIcerik[$slug] ?? '';
+    $kalip = preg_match_all('#<h2[^>]*>\s*(Formül|Formüller|Örnek|Örnek hesaplamalar?|Dikkat edilmesi gerekenler|Sık yapılan hatalar|Nasıl hesaplanır\?)\s*</h2>#u', $c);
+    $li = preg_match_all('#<li>\s*<strong>#u', $c);
+    $abil = preg_match_all('/\p{L}+(?:abilirsiniz|ebilirsiniz)\b/u', $idDuz($c));
+    if ($kalip > 0 || $li > 3 || $abil > 3) {
+        $idOncelikIhlal[] = "{$slug}: kalıp başlık {$kalip}, <li><strong> {$li}, -abilirsiniz {$abil}";
+    }
+}
+$eq('tavanlı kalıplar: araç H2 başlıkları (aynı metin ≤ 3 araç, eski kalıp başlıklar bugünkü sayıda, 5 çekirdek başlıklı aynı dizilim ≤ 24 araç; öncelikli 20 araçta kalıp başlık 0, kalın etiketli madde ≤ 3, "-abilirsiniz" ≤ 3)',
+    [$idH2Ihlal, ($idDizilim['NASIL>FORMUL>ORNEK>DIKKAT>DAYANAK'] ?? 0) <= 24, count($mm[1]), $idOncelikIhlal], [[], true, 20, []]);
+// Düzenek: tekrar eden yeni başlığı ve öncelikli araçtaki kalıp başlığı yakalar
+$eq('tavanlı kalıplar: H2 düzeneği', [
+    $idCekirdek("<h2>KDV nasıl hesaplanır?</h2><h2>Formül</h2><h2>Örnek hesaplama</h2><h2>Dikkat edilmesi gerekenler</h2><h2>Yasal dayanak</h2>"),
+    $idCekirdek("<h2>KDV nasıl hesaplanır?</h2><h2>KDV dahil ve hariç tutarda formül</h2><h2>Yasal dayanak</h2>"),
+    preg_match('/^Yasal dayanak/u', $idH2Norm('<h2>Yasal dayanak ve kaynaklar</h2>')),
+], ['NASIL>FORMUL>ORNEK>DIKKAT>DAYANAK', 'NASIL>DAYANAK', 1]);

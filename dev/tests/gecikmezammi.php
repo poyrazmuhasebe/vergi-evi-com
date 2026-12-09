@@ -90,10 +90,15 @@ $gzA = Gz::turAyarlari();
 $gzK = static fn (string $tur, float $t, string $v, string $o) => Gz::hesapla($t, $d($v), $d($o), $gzR, $gzA[$tur][0], $gzA[$tur][1]);
 $gz = $gzK('belediye', 10000, '2026-01-31', '2026-04-30');
 $eq('gz belediye 3 tam ay', [$gz['toplamZam'], $gz['odenecek'], $gz['rows'][0]['ay'], $gz['rows'][0]['gun'], $gz['uygulanmaz'], $gz['tekSefer']], [1110.0, 11110.0, 3, 0, false, false]);
-$gz = $gzK('belediye', 10000, '2026-10-31', '2026-12-15');
-$eq('gz belediye oran değişimi', [$gz['rows'][0]['gun'], $gz['rows'][0]['zam'], $gz['rows'][1]['gun'], $gz['rows'][1]['zam'], $gz['toplamZam']], [26, 320.84, 19, 202.73, 523.57]);
-$gz = $gzK('mahkeme_ceza', 10000, '2026-10-31', '2026-12-15');
-$eq('gz mahkeme cezası yarım oran', [$gz['rows'][0]['oran'], $gz['rows'][0]['zam'], $gz['rows'][1]['oran'], $gz['rows'][1]['zam'], $gz['toplamZam'], $gz['katsayi']], [1.85, 160.42, 1.6, 101.46, 261.88, 0.5]);
+// İçerikteki belediye örneği: birinci taksitin son günü 31.05.2026 Pazar, süre 01.06.2026 Pazartesi biter
+$gz = $gzK('belediye', 10000, '2026-06-01', '2026-12-15');
+$eq('gz belediye oran değişimi', [$gz['rows'][0]['ay'], $gz['rows'][0]['gun'], $gz['rows'][0]['zam'], $gz['rows'][1]['gun'], $gz['rows'][1]['zam'], $gz['toplamZam']], [5, 25, 2158.5, 19, 202.73, 2361.23]);
+$eq('gz belediye örneği kaydırmalı ve kaydırmasız', [
+    $gzQ(['tur' => 'belediye', 'vade' => '2026-05-31', 'odeme' => '2026-12-15', 'kaydir' => '1'])['sonuc']['toplamZam'],
+    $gzQ(['tur' => 'belediye', 'vade' => '2026-05-31', 'odeme' => '2026-12-15'])['sonuc']['toplamZam'],
+], [2361.23, 2373.57]);
+$gz = $gzK('mahkeme_ceza', 10000, '2026-06-01', '2026-12-15');
+$eq('gz mahkeme cezası yarım oran', [$gz['rows'][0]['oran'], $gz['rows'][0]['zam'], $gz['rows'][1]['oran'], $gz['rows'][1]['zam'], $gz['toplamZam'], $gz['katsayi']], [1.85, 1079.25, 1.6, 101.46, 1180.71, 0.5]);
 $eq('gz yarım oranın günlüğü', [Gz::gunlukOran(1.85), Gz::gunlukOran(1.6)], [0.0617, 0.0534]);
 $eq('gz belediye 2. taksit', [$gzK('belediye', 2500, '2026-11-30', '2027-01-30')['toplamZam'], $gzK('belediye', 2500, '2026-11-30', '2027-01-30')['toplamOran']], [160.0, 6.4]);
 $gz = $gzK('diger_ceza', 5000, '2026-01-31', '2026-06-30');
@@ -104,7 +109,13 @@ $eq('gz belediye 1 ay 15 gün', $gzK('belediye', 5000, '2026-03-31', '2026-05-15
 // Vergi / belediye / vergi ziyaı / ecrimisil aynı oran: mevcut hesapla eşit
 $eq('gz tam oranlı türler aynı', array_map(static fn ($t) => $gzK($t, 10000, '2025-03-26', '2026-01-15')['toplamZam'], ['vergi', 'belediye', 'vergi_ziyai', 'ecrimisil']), [4182.02, 4182.02, 4182.02, 4182.02]);
 // Form: alacak türü seçimi, bilinmeyen tür → vergi; parametreden gelen katsayılar
-$eq('gz sorgu tür', [$gzQ(['tur' => 'mahkeme_ceza', 'vade' => '2026-10-31', 'odeme' => '2026-12-15'])['sonuc']['toplamZam'], $gzQ(['tur' => 'xyz'])['in']['tur'], $gzQ([])['in']['tur']], [261.88, 'vergi', 'vergi']);
+$eq('gz sorgu tür', [$gzQ(['tur' => 'mahkeme_ceza', 'vade' => '2026-05-31', 'odeme' => '2026-12-15', 'kaydir' => '1'])['sonuc']['toplamZam'], $gzQ(['tur' => 'xyz'])['in']['tur'], $gzQ([])['in']['tur']], [1180.71, 'vergi', 'vergi']);
 $eq('gz sorgu parametre', Gz::sorgu(['tutar' => '1.000', 'vade' => '2026-01-31', 'odeme' => '2026-06-30', 'tur' => 'koy'], $gzT, $gzR, Gz::turAyarlari(0.5, 12.5))['sonuc']['toplamZam'], 125.0);
 $eq('gz bozuk parametre → varsayılan', [Gz::turAyarlari(-1, 0)['mahkeme_ceza'][0], Gz::turAyarlari(2, 101)['koy'][1]], [0.5, 10.0]);
-$eq('gz içerik kip', [str_contains($gzM['content'], '2464 sayılı'), str_contains($gzM['content'], '261,88 TL'), str_contains($gzM['content'], 'md. 53')], [true, true, true]);
+$eq('gz içerik kip', [str_contains($gzM['content'], '2464 sayılı'), str_contains($gzM['content'], '1.180,71 TL'), str_contains($gzM['content'], 'md. 53')], [true, true, true]);
+// Örnek vade iş gününe düşen gerçek taksit tarihi; "kaydırma yapmaz" diyen ve okura teyit bırakan cümle yok
+$gzSss = json_encode($gzM['faq'], JSON_UNESCAPED_UNICODE);
+$eq('gz belediye örneği ve kaydırma cümlesi', [
+    str_contains($gzM['content'], '<strong>2.361,23 TL</strong>'), str_contains($gzSss, '2.361,23 TL'), str_contains($gzM['content'] . $gzSss, '31.10.2026'),
+    str_contains($gzM['content'], 'kaydırma yapmaz'), str_contains($gzM['content'], 'teyit edilmelidir'), str_contains($gzM['content'], 'kutusu işaretlenmedikçe olduğu gibi kullanılır'),
+], [true, true, false, false, false, true]);

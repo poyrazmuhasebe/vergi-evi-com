@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\App;
+use App\Core\BaslikYili;
 use App\Core\CardValue;
 use App\Core\Database;
 use App\Core\LegalText;
@@ -93,7 +94,8 @@ final class PageController extends Controller
             // öne alsa da ("2027 Asgari Ücret", değerler henüz 2026) kartta baştaki yıl değerin yılıyla değiştirilir.
             // Kart değeri yeni yılın durumunu anlatıyorsa ({{yeniyil:…}}, ör. "2027 tarifesi bekleniyor") başlıktaki yıl değerle zaten tutarlıdır.
             $p['card_title'] = $p['card'] !== null && !str_contains((string) ($p['card_value'] ?? ''), '{{yeniyil:')
-                ? CardValue::donemBasligi((string) $p['title']) : (string) $p['title'];
+                ? CardValue::donemBasligi((string) $p['title'], null, BaslikYili::eslemeli('page:' . $p['slug']) ? BaslikYili::yil('page:' . $p['slug']) : null)
+                : (string) $p['title'];
             $html = $p['card'] === null || (int) ($p['show_in_menu'] ?? 1) !== 1 ? self::content($p) : '';
             $p['summary'] = $html !== '' ? self::describe($html) : '';
             if ($sec === 'rehber') {

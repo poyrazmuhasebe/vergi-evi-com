@@ -450,12 +450,16 @@ html:not(.nav-js) .dd:hover>.dd-panel,html:not(.nav-js) .dd:focus-within>.dd-pan
 .hdr-cta{display:none;white-space:nowrap;margin-left:var(--space-2)}   /* çerçeveli düğme (btn-ghost): dolu düğme menünün diğer öğelerini gölgede bırakıyordu */
 .hdr-cta[aria-current="page"]{box-shadow:0 0 0 2px var(--color-surface),0 0 0 4px var(--color-primary)}
 @media (min-width:768px){.hdr-cta{display:inline-flex}}
-/* Mobil menü */
-.mnav{display:none;border-top:1px solid var(--color-border);padding-block:var(--space-4) var(--space-5);max-height:calc(100vh - var(--header-h));max-height:calc(100dvh - var(--header-h));overflow:auto;overscroll-behavior:contain;background:var(--color-surface)}
+/* Mobil menü. Üst bilgi (satır + 1px alt kenarlık + menü) ekrandan uzun olursa yapışkan konum, sayfa sonunda body'nin sınırına
+   takılıp üst bilgiyi yukarı iter; bu yüzden kenarlık da yükseklikten düşülür. Çerez bandı açıkken menünün son öğeleri bandın
+   altında kalmasın diye bandın yüksekliği de düşülür (--mnav-alt). */
+.mnav{--mnav-alt:0px;display:none;border-top:1px solid var(--color-border);padding-block:var(--space-4) var(--space-5);max-height:calc(100vh - var(--header-h) - 1px - var(--mnav-alt));max-height:calc(100dvh - var(--header-h) - 1px - var(--mnav-alt));overflow:auto;overscroll-behavior:contain;background:var(--color-surface)}
+html.has-cookie-bar .mnav{--mnav-alt:var(--cookie-h,140px)}
 .mnav.is-open{display:block}
-/* Mobil menü açıkken (site.js, denetim C7): sayfa kaydırması kilitli; düğme simgesi X */
-html.mnav-acik{overflow:hidden}
-html.mnav-acik body{overflow:hidden;overscroll-behavior:none}
+/* Mobil menü açıkken (site.js): sayfa kaydırması kilitli; düğme simgesi X. Kilit yalnız html'de: html'in overflow'u görünür
+   değilken body'ye verilen overflow:hidden pencereye aktarılmaz, body kendi kaydırma kutusu olur ve yapışkan üst bilgi body'nin
+   (0'daki) kaydırmasına göre konumlanır; aşağı kaydırılmış sayfada menü ekranın üstünde, görünmeyen yerde açılır. */
+html.mnav-acik{overflow:hidden;overscroll-behavior:none}
 [data-mnav] .ico-close,[data-mnav][aria-expanded="true"] .ico-menu{display:none}
 [data-mnav][aria-expanded="true"] .ico-close{display:inline-block}
 .mnav details{border-bottom:1px solid var(--color-border)}

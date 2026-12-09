@@ -27,12 +27,16 @@ return [
 </table>
 <p>Bina oranları Kanunun 8., arsa ve arazi oranları 18. maddesinde yer alır. Bu oranlar, 5216 sayılı Kanunun uygulandığı büyükşehir belediye sınırları ve mücavir alanlar içinde %100 artırımlı uygulanır. Taşınmazınız büyükşehir olan bir ilin herhangi bir ilçesindeyse "Büyükşehir: Evet" seçeneğini kullanın.</p>
 
-<h2>Örnek hesaplamalar</h2>
-<ol>
-<li><strong>Büyükşehirde konut:</strong> Vergi değeri 3.250.000 TL olan ve tek malike ait konutta vergi 3.250.000 × binde 2 = <strong>6.500 TL</strong>'dir. Birinci taksit 3.250 TL Mart–Mayıs döneminde, ikinci taksit 3.250 TL Kasım ayında ödenir. Konut iki eş adına yarı yarıya kayıtlıysa her biri 1.625.000 × binde 2 = 3.250 TL vergi öder.</li>
-<li><strong>Büyükşehir dışında işyeri:</strong> Vergi değeri 1.800.000 TL olan dükkânın vergisi 1.800.000 × binde 2 = <strong>3.600 TL</strong>'dir.</li>
-<li><strong>Birim değerden arsa:</strong> Büyükşehirdeki 600 m² arsanın birim değeri 4.250 TL ise vergi değeri 600 × 4.250 = 2.550.000 TL, vergisi 2.550.000 × binde 6 = <strong>15.300 TL</strong>'dir.</li>
-</ol>
+<h2>Konut, dükkân ve arsa: yıllık vergi ne kadar tutar?</h2>
+<table>
+<thead><tr><th>Taşınmaz</th><th>Hesap</th><th>Yıllık vergi</th></tr></thead>
+<tbody>
+<tr><td>Büyükşehirde konut, vergi değeri 3.250.000 TL, tek malik</td><td>3.250.000 × binde 2</td><td>6.500 TL</td></tr>
+<tr><td>Büyükşehir dışında işyeri (dükkân), vergi değeri 1.800.000 TL</td><td>1.800.000 × binde 2</td><td>3.600 TL</td></tr>
+<tr><td>Büyükşehirde 600 m² arsa, birim değeri 4.250 TL</td><td>vergi değeri 600 × 4.250 = 2.550.000 TL; 2.550.000 × binde 6</td><td>15.300 TL</td></tr>
+</tbody>
+</table>
+<p>Konuttaki 6.500 TL iki taksitte ödenir: birinci taksit 3.250 TL Mart–Mayıs döneminde, ikinci taksit 3.250 TL Kasım ayında. Konut iki eş adına yarı yarıya kayıtlıysa her biri 1.625.000 × binde 2 = 3.250 TL vergi öder.</p>
 
 <h2>2026 yılı artış sınırı</h2>
 <p>2026, takdir komisyonlarının arsa ve arazi birim değerlerini yeniden belirlediği genel takdir yılıdır. 7566 sayılı Kanunla değiştirilen geçici 23. madde uyarınca 2026 yılı için hesaplanan bina ve arazi vergi değerleri, 2025 yılı vergi değerlerinin <strong>iki kat fazlasını</strong>, yani üç katını geçemez. 89 Seri No.lu Emlak Vergisi Kanunu Genel Tebliği'ndeki örnekte 2025 vergi değeri 900.000 TL olan 1.500 m² arsanın 2026 birim değeri 4.000 TL'dir; hesaplanan 6.000.000 TL yerine 900.000 × 3 = 2.700.000 TL esas alınır. Büyükşehir dışında bu arsanın vergisi 2.700.000 × binde 3 = 8.100 TL olur. Araçta "Önceki yıl (2025) vergi değeri" alanını doldurduğunuzda bu sınır kendiliğinden uygulanır.</p>
@@ -41,12 +45,12 @@ return [
 <h2>Tek konut muafiyeti</h2>
 <p>Kanunun 8. maddesinin ikinci fıkrası; hiçbir geliri olmadığını belgeleyenler, geliri yalnızca sosyal güvenlik kurumundan aldığı aylıktan ibaret olanlar (emekliler), gaziler, engelliler ile şehitlerin dul ve yetimleri için Türkiye'deki <strong>brüt 200 m²'yi geçmeyen tek konutlarında</strong> vergi oranının sıfıra indirilmesine imkân tanır. Hisseli sahiplikte hisseye düşen kısım için de uygulanır; yazlık gibi dönemsel dinlenme amaçlı konutlar kapsam dışındadır. Muafiyet kendiliğinden uygulanmaz; belgelerle belediyeye başvurmak gerekir. Kira veya faiz gibi ek geliri olan emekli bu muafiyetten yararlanamaz.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Kesin vergi değeri nereden öğrenilir?</h2>
 <ul>
 <li>Vergi değeri, tapu harcı ve değer artış kazancı gibi başka hesaplarda da kullanılır. Kesin değer için belediyenin e-belediye ekranına veya e-Devlet'teki emlak vergisi bilgilerine bakın.</li>
 <li>Yeni inşa edilen binaların vergisi, inşaatın bittiği yılı izleyen dört yıl boyunca arsasının vergisinden az olamaz.</li>
 <li>Değeri 2026 için 17.711.000 TL'yi aşan konutlarda ayrıca değerli konut vergisi doğabilir; bu araç onu hesaplamaz, <a href="/araclar/degerli-konut-vergisi-hesaplama">değerli konut vergisi hesaplama</a> aracını kullanın.</li>
-<li>Taksitler süresinde ödenmezse 6183 sayılı Kanuna göre gecikme zammı işler. Tutarı <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a> aracıyla görebilirsiniz.</li>
+<li>Taksitler süresinde ödenmezse 6183 sayılı Kanuna göre gecikme zammı işler; tutarı <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a> oran dönemlerine bölerek bulur.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

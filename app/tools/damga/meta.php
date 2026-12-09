@@ -31,7 +31,7 @@ return [
 </table>
 <p>Fesihname gibi listede ayrıca seçilemeyen kâğıtlar için formda "Diğer" türünü seçip oranı girin. Kağıt başına üst sınır 2026 yılı için <strong>29.115.961,10 TL</strong>'dir. Bu tutar kural olarak yeniden değerleme oranıyla güncellenir; 2026'da yeniden değerleme oranı %25,49 iken Cumhurbaşkanı Kararı (10783) ile %18,95 uygulanmıştır (üst sınır 29.115.961,10 TL, Damga Vergisi Kanunu Genel Tebliği Seri No: 71, Resmî Gazete 31.12.2025). Kaynak ve son kontrol tarihi 23.11.2026: oranlar ve üst sınır, Damga Vergisi Kanunu Genel Tebliği Seri No: 71'in (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) metni ve ekindeki (1) sayılı tabloyla karşılaştırılmıştır.</p>
 
-<h2>Örnek hesaplama</h2>
+<h2>Sözleşme türüne göre damga vergisi tutarı</h2>
 <table>
 <thead><tr><th>Belge</th><th>Hesap</th><th>Vergi</th></tr></thead>
 <tbody>
@@ -46,7 +46,7 @@ return [
 </table>
 <p>İlk örnekte taraflar sözleşmeyi iki asıl nüsha olarak imzalamıştır. 488 sayılı Kanun'un 5. maddesi (6728 sayılı Kanunla yapılan değişiklik, 09.08.2016'dan itibaren) uyarınca nispi vergiye tabi kâğıtlarda yalnızca bir nüsha vergilendirildiği için ödenecek vergi 9.480 TL'dir. Damga Vergisi Kanunu Genel Tebliği Seri No: 60'taki örnek de aynı sonuca varır.</p>
 
-<h2>Dikkat edilmesi gerekenler</h2>
+<h2>Matrah, istisna ve ödeme</h2>
 <ul>
 <li>Sözleşme bedeline KDV dahil edilmez; KDV ayrıca gösteriliyorsa matrah KDV hariç tutardır.</li>
 <li>Kanuna ekli (1) sayılı tablonun I/A-2 bendi, kira sözleşmelerinde matrahı "mukavele süresine göre kira bedeli" olarak belirler. Süresi belirsiz kira sözleşmelerinde matrahın nasıl hesaplanacağına ilişkin Kanunda ve tebliğlerde açık bir kural yoktur. Araç yalnızca formda girdiğiniz süreyle hesap yapar; süresiz bir sözleşmede esas alınacak matrahı vergi dairesinden veya özelge yoluyla teyit edin.</li>

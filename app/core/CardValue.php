@@ -55,10 +55,12 @@ final class CardValue
     /**
      * Kart başlığında baştaki yıl ("2027 Asgari Ücret: …") kart değerinin dönemine (bugün yürürlükteki değer → içinde bulunulan
      * yıl) çekilir; yalnız başlık bir SONRAKİ yılı gösteriyorsa (sayfa yeni yılı önden karşılıyor). Başka yıllara dokunulmaz.
+     * $degerYili verilirse (BaslikYili: yeni yılın değeri henüz yayında değilse önceki yıl) takvim yılı yerine o kullanılır; yoksa
+     * 1 Ocak'ta değer girilmeden kart "2027" başlığıyla 2026 tutarını gösterirdi.
      */
-    public static function donemBasligi(string $title, ?\DateTimeInterface $bugun = null): string
+    public static function donemBasligi(string $title, ?\DateTimeInterface $bugun = null, ?int $degerYili = null): string
     {
-        $yil = (int) ($bugun ?? new \DateTimeImmutable('today'))->format('Y');
+        $yil = $degerYili ?? (int) ($bugun ?? new \DateTimeImmutable('today'))->format('Y');
         return (string) preg_replace_callback('/^((?:19|20)\d{2})(?=\s)/u', static fn ($m): string => (int) $m[1] > $yil ? (string) $yil : $m[1], $title);
     }
 
