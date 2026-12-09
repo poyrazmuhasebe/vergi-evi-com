@@ -8,7 +8,7 @@ declare(strict_types=1);
  * Neden: üretimde php-fpm request_terminate_timeout = 120 sn; büyük yedek web isteğinde yarıda kalır. CLI'da süre sınırı yoktur.
  * VDS cron örneği (/etc/cron.d/vergievi):  * * * * * www-data php /var/www/site/app/cli/yedek.php >> /var/www/site/storage/logs/yedek.log 2>&1
  * cPanel: Cron İşleri → her dakika: php /home/KULLANICI/public_html/app/cli/yedek.php
- * Kuyruk boşsa hiçbir şey yazmaz ve hemen çıkar. Yedekler storage/backups/ altında kalıcıdır (otomatik silinmez).
+ * Kuyruk boşsa hiçbir şey yazmaz ve hemen çıkar. Yedekler storage/backups/ altında Backup::RETENTION_DAYS gün kalır; saatlik bakım görevi (app/cli/bakim.php) sonra siler.
  */
 
 if (PHP_SAPI !== 'cli') {

@@ -68,7 +68,9 @@ return [
     // İşlem e-postaları (App\Core\Mailer; Yönetim → E-posta). Tüm anahtarlar isteğe bağlı:
     // yazılmayan anahtar varsayılanı kullanır. Gönderici adı/adresi panelden değiştirilebilir (ayar önceliklidir).
     'mail' => [
-        // 'smtp' = yerel posta sunucusuna gönder (üretim) | 'file' = gönderme, storage/mail-out/ altına .eml yaz (geliştirme)
+        // 'smtp' = yerel posta sunucusuna gönder (üretim) | 'file' = gönderme, storage/mail-out/ altına .eml yaz (geliştirme).
+        // env 'production' değilse ya da testlerde her zaman 'file' kullanılır; üretim dışında gerçek gönderim için üst düzeyde
+        // 'posta_gercek_gonder_gelistirme' => true yazılmalıdır.
         'transport' => 'smtp',
         'host'      => '127.0.0.1',
         'port'      => 25,
@@ -90,4 +92,16 @@ return [
     // 'og_on_deneme_dosyasi' => '/var/lib/vergievi-og/on-deneme.json',
     // Geliştirme sitesinin yerel adresi (yalnız döngü adresi kabul edilir; HTTP duman denetimi):
     // 'og_on_deneme_http' => 'http://127.0.0.1:8020',
+
+    // Nöbetçi (app/cli/nobetci.php; yalnız cron kurabilen VPS kurulumu). Tüm anahtarlar isteğe bağlı; eşikler ve uyarı alıcısı
+    // Site Ayarları → İzleme ve Uyarılar'dan değişir. Boş yol ('') o denetimi kapatır.
+    // 'nobetci' => [
+    //     'erisim_gunlugu' => '/var/log/nginx/access.log',            // 5xx ve 429 sayımı (web kullanıcısı okuyabilmeli)
+    //     'alan_adi'       => 'alanadi.com',                          // varsayılan: base_url'deki alan adı
+    //     'sertifika'      => '/etc/letsencrypt/live/alanadi.com/fullchain.pem', // okunamazsa TLS ile kendi alan adına bağlanılır
+    //     'tls_adres'      => '127.0.0.1',
+    //     'yedek_durum'    => '/var/lib/vergievi-yedek/durum.json',     // gece yedek betiğinin yazdığı durum
+    //     'root_durum'     => '/var/lib/vergievi-izleme/sistem-durum.json', // root denetimlerinin sonucu (servis, fail2ban, SSH)
+    //     'butunluk_haric' => ['storage/cache/.gitkeep'],              // webroot bütünlüğünde yok sayılan yollar
+    // ],
 ];

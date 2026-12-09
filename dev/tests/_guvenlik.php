@@ -352,25 +352,29 @@ require ' . var_export($root . '/app/bootstrap.php', true) . '; App\Core\Session
         foreach ($varyant as $v) {
             [$k, $o, $du] = $istek('GET', $v, [], $ids[$rol]);
             // 301 = App::canonicalRedirect küçük harfli/tekil adrese yönlendirir (orada yeniden denetlenir); 200 yalnız izinli role.
+            // Gereksiz yüzde kodlaması (%73 → s) da tekil adrese yönlendirilir: kodlu yol uygulamaya hiç ulaşmaz.
             $gelen[] = match (true) {
                 $k === 301 => 'kanonik', $k === 200 => 'açık', $k === 302 && str_contains($du['flash'], 'yetkiniz yok') => 'ret', default => 'beklenmeyen ' . $k,
             };
         }
         $eq('normal yol GET (sayfalar varyantları) rol ' . $rol . ': ' . ($bek === 200 ? 'reddedilmez' : 'hiçbiri açılmaz'),
             [in_array($bek === 200 ? 'ret' : 'açık', $gelen, true), count(array_filter($gelen, static fn ($g) => str_starts_with($g, 'beklenmeyen'))), $gelen[3]],
-            [false, 0, $bek === 200 ? 'açık' : 'ret']);
+            [false, 0, 'kanonik']);
     }
     foreach (['seo', 'hesap'] as $rol) {
         foreach ([$buyuk . '/kategoriler/yeni', $karisik . '/Kategoriler/Yeni/', $admin . '//kategoriler//yeni', $admin . '/%6Bategoriler/yeni'] as $v) {
             $ad = 'Sızma ' . $rol . ' ' . substr(md5($v), 0, 6);
             [$k, , $du] = $istek('POST', $v, ['name' => $ad, 'slug' => slugify($ad), 'is_active' => '1'], $ids[$rol]);
-            $eq('normal yol POST ' . $v . ' rol ' . $rol . ' reddedilir (302 yetki ya da 404)', [($k === 302 && str_contains($du['flash'], 'yetkiniz yok')) || $k === 404, (int) $db->value('SELECT COUNT(*) FROM tool_categories WHERE name = ?', [$ad])], [true, 0]);
+            // 308: tekil olmayan yazım işlenmeden tekil adrese yönlendirilir (yöntem ve gövde korunur; orada yeniden denetlenir)
+            $eq('normal yol POST ' . $v . ' rol ' . $rol . ' reddedilir (308 tekil adres, 302 yetki ya da 404)', [$k === 308 || ($k === 302 && str_contains($du['flash'], 'yetkiniz yok')) || $k === 404, (int) $db->value('SELECT COUNT(*) FROM tool_categories WHERE name = ?', [$ad])], [true, 0]);
         }
         [$k, , $du] = $istek('POST', $buyuk . '/seo/duzenle?key=home', ['title' => 'x'], $ids['hesap']);
-        $eq('normal yol POST SEO (hesap rolü) reddedilir', [$k, str_contains($du['flash'], 'yetkiniz yok')], [302, true]);
+        $eq('normal yol POST SEO (hesap rolü) işlenmez (308 tekil adres)', [$k, (string) $du['flash']], [308, '']);
+        [$k, , $du] = $istek('POST', $admin . '/seo/duzenle?key=home', ['title' => 'x'], $ids['hesap']);
+        $eq('normal yol POST SEO (hesap rolü) tekil adreste reddedilir', [$k, str_contains($du['flash'], 'yetkiniz yok')], [302, true]);
     }
     [$k, , $du] = $istek('POST', $buyuk . '/YONETICILER/yeni', ['username' => 'tg_buyuk' . $pid, 'password' => 'Sizma-Parola-12345', 'role' => 'admin', 'is_active' => '1'], $ids['icerik']);
-    $eq('normal yol: büyük harfle yönetici eklenemez', [$k, (int) $db->value('SELECT COUNT(*) FROM admins WHERE username = ?', ['tg_buyuk' . $pid])], [302, 0]);
+    $eq('normal yol: büyük harfle yönetici eklenemez', [$k, (int) $db->value('SELECT COUNT(*) FROM admins WHERE username = ?', ['tg_buyuk' . $pid])], [308, 0]);
     $eq('Yetki::altYol normalleştirme', [Yetki::altYol('/YONETIM/Seo/'), Yetki::altYol($admin . '//a//b/'), Yetki::altYol($admin . '/./seo'), Yetki::altYol($admin . '/seo/../ayarlar'), Yetki::altYol($admin . 'x/seo'), Yetki::altYol('/')],
         ['seo', 'a/b', 'seo', null, null, null]);
     // --- yönetim oturumunun mutlak üst süresi (12 saat, admin_sessions.created_at; etkinlikten bağımsız) ---

@@ -221,7 +221,8 @@ $eq('arama çekirdek: gizli/taslak/pasif veri ve panel yolu dizinde yok', $acSiz
 $eq('arama çekirdek: gizli belirteç aranınca sonuç yok', [Search::ara($acGizli, 'sayfa')['en_iyi'], Search::ara($acGizli, 'sayfa')['gruplar']], [null, []]);
 
 // --- Geçersizleşme: yalnız değişen parça yeniden üretilir; Search::flush ve Cache::clear (OG Depo::onbellekTemizle, panel kayıtları)
-$acMan = static fn (): array => (unserialize(substr((string) file_get_contents(Cache::klasor() . '/arama_dizin.cache.php'), 15)) ?: [])['parca'] ?? [];
+// Manifest başlığı: 15 baytlık exit satırı + 64 haneli mühür + satır sonu (toplam 80 bayt), ardından serialize
+$acMan = static fn (): array => (unserialize(substr((string) file_get_contents(Cache::klasor() . '/arama_dizin.cache.php'), 80), ['allowed_classes' => false]) ?: [])['parca'] ?? [];
 $acOnce = $acMan();
 $ac->insert('pages', ['slug' => 'zq-yeni-sayfa', 'title' => 'Zqyenisayfa başlığı', 'content' => '<h2>Zqbolum başlığı</h2><p>zqicerikkelime metni</p>',
     'is_active' => 1, 'updated_at' => date('Y-m-d H:i:s', time() + 10)]);

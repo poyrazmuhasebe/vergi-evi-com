@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Yönetici kimlik doğrulama: password_hash/verify (bcrypt/argon), giriş denemesi sınırlama (IP + kullanıcı adı başına
- * 15 dakikada 5 hata), oturum sabitleme koruması, isteğe bağlı iki adımlı doğrulama (TOTP; App\Core\Totp), açık oturum
- * kaydı (admin_sessions) ve rol/izin denetimi (App\Core\Yetki).
+ * Yönetici kimlik doğrulama: password_hash/verify (bcrypt/argon), giriş denemesi sınırlama (IP başına 15 dakikada 5 hata,
+ * kullanıcı adı başına 20; tanınan cihaz kullanıcı adı kilidinden muaf), oturum sabitleme koruması, isteğe bağlı iki adımlı
+ * doğrulama (TOTP; App\Core\Totp), açık oturum kaydı (admin_sessions) ve rol/izin denetimi (App\Core\Yetki).
  *
  * Giriş akışı: attempt() parolayı doğrular. Yöneticide 2FA kapalıysa oturum hemen açılır; açıksa oturuma yalnız
  * "doğrulama bekleyen" kaydı yazılır (admin_id YAZILMAZ) ve completeTwoFactor() 5 dakika içinde, en çok 5 denemede
@@ -98,10 +98,14 @@ final class Auth
         return mb_substr(RateLimit::istemci($ip), 0, 45);
     }
 
+    /**
+     * IP ve kullanıcı adı ayrı sayılır; başkası bilinen kullanıcı adını kolayca kilitleyemesin diye kullanıcı adı eşiği daha
+     * yüksektir. Kullanıcı adı kilidi IP'den bağımsız olduğu için çok adresli bir saldırgan gerçek yöneticiyi dışarıda
+     * bırakabilirdi: daha önce bu hesapla giriş yapılmış tarayıcı (imzalı tanınan cihaz çerezi, TaninanCihaz) bu kilitten
+     * muaftır. IP kilidi herkes için geçerlidir.
+     */
     public static function isLocked(string $username, string $ip): bool
     {
-        // IP ve kullanıcı adı ayrı sayılır; başkası bilinen kullanıcı adını kolayca kilitleyemesin diye
-        // kullanıcı adı eşiği daha yüksektir.
         $since = date('Y-m-d H:i:s', time() - self::WINDOW);
         $db = Database::instance();
         try {
@@ -111,7 +115,10 @@ final class Auth
             $byIp = (int) $db->value('SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND success = 0 AND created_at > ?', [$ip, $since]);
         }
         $byUser = (int) $db->value('SELECT COUNT(*) FROM login_attempts WHERE username = ? AND success = 0 AND created_at > ?', [$username, $since]);
-        return $byIp >= self::MAX_ATTEMPTS || $byUser >= self::MAX_ATTEMPTS * 4;
+        if ($byIp >= self::MAX_ATTEMPTS) {
+            return true;
+        }
+        return $byUser >= self::MAX_ATTEMPTS * 4 && !TaninanCihaz::gecerli($username);
     }
 
     /**
@@ -280,6 +287,7 @@ final class Auth
         self::refresh();
         // İç trafik işareti (ön yüz ziyaretleri raporlarda varsayılan hariç; App\Core\Ziyaretci\IcTrafik)
         \App\Core\Ziyaretci\IcTrafik::koy((int) $row['id']);
+        TaninanCihaz::koy((int) $row['id']);
         Audit::log('giris', 'Yönetici girişi' . ($how !== '' ? ' (' . $how . ')' : ''), (int) $row['id']);
     }
 

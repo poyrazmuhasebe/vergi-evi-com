@@ -31,15 +31,19 @@ final class App
     }
 
     /**
-     * Tekil URL (SEO): GET/HEAD isteklerinde /index.php öneki, sondaki eğik çizgi, yinelenen eğik çizgi ve büyük harfli
-     * (ASCII) yol 301 ile temiz adrese yönlendirilir. Sorgu dizesi korunur. (.htaccess sondaki eğik çizgiyi zaten kaldırır;
-     * bu katman PHP yerleşik sunucusunda ve .htaccess'in kapsamadığı durumlarda da aynı sonucu verir.)
+     * Tekil URL (SEO ve hız sınırı): /index.php öneki, sondaki eğik çizgi, yinelenen eğik çizgi, büyük harfli (ASCII) yol ve
+     * gereksiz yüzde kodlaması (%61 → a) temiz adrese yönlendirilir; GET/HEAD 301, diğer yöntemler 308 (gövde ve yöntem korunur).
+     * Sorgu dizesi korunur. (.htaccess sondaki eğik çizgiyi zaten kaldırır; bu katman PHP yerleşik sunucusunda ve .htaccess'in
+     * kapsamadığı durumlarda da aynı sonucu verir.)
+     *
+     * Neden her yöntemde: web sunucusu pahalı uçları (hesap POST'u, arama) ham istek satırına bakarak sınıflandırır, uygulama ise
+     * yolu çözüp normalleştirerek eşler. Aynı uca farklı yazımla (POST //araclar/…, /%61raclar/…, /ARACLAR/…) gelen istek sunucunun
+     * sınırına takılmadan hesaba ulaşabilirdi. Tekil olmayan yazım hesaba hiç ulaşmaz; tekil adres sunucuda yeniden sınıflandırılır.
+     * Meşru istemciler (formlar url() ile üretilir) bu yazımları üretmez.
      */
     private static function canonicalRedirect(): void
     {
-        if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
-            return;
-        }
+        $method = (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET');
         // parse_url, "//x" ile başlayan yolu alan adı sanar; sorgu dizesini elle ayır
         $raw = explode('?', (string) ($_SERVER['REQUEST_URI'] ?? '/'), 2)[0];
         $base = Request::basePath();
@@ -49,16 +53,26 @@ final class App
             return;
         }
         $qs = (string) ($_SERVER['QUERY_STRING'] ?? '');
-        header('Location: ' . url($clean) . ($qs !== '' ? '?' . $qs : ''), true, 301);
+        header('Location: ' . url($clean) . ($qs !== '' ? '?' . $qs : ''), true, in_array($method, ['GET', 'HEAD'], true) ? 301 : 308);
         exit;
     }
 
     /**
      * Ham (kodlanmış) istek yolunun tekil biçimi. Kendi çıktısına uygulandığında aynı sonucu vermelidir (idempotent),
      * aksi halde 301 döngüsü oluşur (dev/tests/_url_tekil.php).
+     *
+     * Ayrılmamış ASCII karakterlerin (harf, rakam, - . _ ~) yüzde kodlaması çözülür: RFC 3986'nın yüzde kodlaması normalleştirmesine göre eşdeğerdir ve
+     * Request yolu zaten çözerek eşler. Kodlanmış eğik çizgi (%2F) de çözülür: Request onu yol ayırıcısı olarak okur, yani uygulama
+     * için /araclar%2Fkdv ile /araclar/kdv aynı adrestir. Diğer kodlamalara (Türkçe karakterler %C3..., %25, %3F) dokunulmaz;
+     * bunlar çözülünce hiçbir rotanın sabit parçasına ya da parametre desenine ([a-z0-9-_.]) uymaz.
      */
     public static function canonicalPath(string $path): string
     {
+        $path = (string) preg_replace_callback(
+            '/%(2[dDeEfF]|3[0-9]|[46][1-9a-fA-F]|[57][0-9aA]|5[fF]|7[eE])/',
+            static fn ($m) => rawurldecode($m[0]),
+            $path
+        );
         $clean = (string) preg_replace('#/{2,}#', '/', '/' . ltrim($path, '/'));
         if ($clean === '/index.php' || str_starts_with($clean, '/index.php/')) {
             $clean = substr($clean, strlen('/index.php')) ?: '/';

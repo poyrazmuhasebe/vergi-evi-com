@@ -13,7 +13,16 @@ use App\Core\Search;
  *  - OPcache açıksa parça `return [...]` biçiminde PHP dosyasıdır (include paylaşımlı bellekten, unserialize yok); kapalıysa
  *    serialize biçimi (büyük PHP dizisini her istekte derlemek unserialize'dan yavaştır).
  *  - Dosya adı imzanın özetini içerir (aynı yol hiç yeniden yazılmaz → OPcache bayatlığı olmaz); yazım geçici dosya + rename (atomik).
- *  - Manifest (storage/cache/arama_dizin.cache.php, serialize): kaynak kodu → [imza, dosya, biçim]. Cache::clear() (panel kayıtları,
+ *  - Bütünlük: PHP parçası include edilmeden önce dosyanın izi (inode, ctime, boyut, izin) manifestteki izle karşılaştırılır; manifest
+ *    app_key'den türetilmiş anahtarla HMAC'lenir (mühür). Yazılabilir klasördeki bir parçanın üzerine yazılırsa ya da manifest
+ *    başka bir dosyayı gösterecek biçimde değiştirilirse dosya include edilmez, parça yeniden üretilir. ctime kullanıcı alanından
+ *    geri alınamaz (yazma, rename, chmod hepsi değiştirir); config.php'yi okuyamayan biri geçerli mühür üretemez. Manifest
+ *    silindiğinde (aşağıda) aynı izler klasördeki mühürlü iz defterinden (.izler) okunur; defterde olmayan PHP parçası
+ *    benimsenmez, yeniden üretilir. app_key geçersizse (Crypto::appKeyValid) PHP biçimi hiç kullanılmaz (serialize, include yok).
+ *    Yazılan her dosya (parça, manifest, iz defteri) rename'den önce salt okunur (0444) yapılır: sahibi de olsa süreç dosyayı
+ *    yerinde açıp yazamaz; tek adımlık bir dosya yazma açığı parçanın aynı inode'unu aynı saniyede değiştirip izi tutturamaz.
+ *    İzni geri açmak (chmod) izin alanını ve ctime'ı değiştirir, iz tutmaz. Değiştirme her zaman yeni dosya + rename ile yapılır.
+ *  - Manifest (storage/cache/arama_dizin.cache.php, serialize): kaynak kodu → [imza, dosya, biçim, iz]. Cache::clear() (panel kayıtları,
  *    otomatik güncelleme Depo::onbellekTemizle, takvim/parametre kaydı) ve Search::flush() manifesti siler → sonraki istekte tüm
  *    imzalar yeniden okunur ve yalnız imzası değişen parçalar yeniden üretilir. Manifest varken imzalar en çok KONTROL_SN'de bir
  *    yeniden denetlenir (panel dışı değişiklikler için emniyet).
@@ -28,6 +37,8 @@ final class Dizin
     public const SURUM = 1;
     public const GRUPLAR = ['araclar', 'sayfalar', 'takvim', 'kayitlar', 'sorular'];
     private const MANIFEST = 'arama_dizin';
+    /** Parça klasöründeki mühürlü iz defteri: dosya adı → iz (manifest silinince PHP parçalarını yeniden üretmeden benimsemek için). */
+    private const IZ_DEFTERI = '.izler';
     private const KONTROL_SN = 60;
     /** Bellek kipinde (hiçbir klasör yazılamıyor) istek başına parça üretim süresi üst sınırı; aşılınca kalan kaynaklar atlanır. */
     private const BELLEK_BUTCE_SN = 1.5;
@@ -140,7 +151,28 @@ final class Dizin
             foreach (glob($k . '/*') ?: [] as $f) {
                 @unlink($f);
             }
+            @unlink($k . '/' . self::IZ_DEFTERI);
         }
+    }
+
+    /**
+     * Asıl klasördeki (storage/cache/arama) kayıtlı PHP parçalarının dosya adları: mühürlü manifest ve mühürlü iz defterinin
+     * birleşimi. Nöbetçinin bütünlük denetimi bu listede olmayan .php dosyasını bildirir. Test kipinde (önbellek ayrı klasörde,
+     * listenin webroot'taki dosyalarla ilgisi yok) null.
+     * @return ?list<string>
+     */
+    public static function kayitliParcalar(): ?array
+    {
+        if (\App\Core\Config::isTest()) {
+            return null;
+        }
+        $adlar = array_keys(self::muhurluOku(self::klasor() . '/' . self::IZ_DEFTERI) ?? []);
+        foreach ((array) (self::muhurluOku(Cache::klasor() . '/' . self::MANIFEST . '.cache.php')['parca'] ?? []) as $g) {
+            if (is_array($g) && ($g['bicim'] ?? '') === 'php') {
+                $adlar[] = (string) ($g['dosya'] ?? '');
+            }
+        }
+        return array_values(array_unique(array_filter(array_map('strval', $adlar), static fn (string $a): bool => $a !== '')));
     }
 
     /** Asıl parça klasörü (storage/cache/arama). */
@@ -258,19 +290,73 @@ final class Dizin
         return $out;
     }
 
+    /** Mühürsüz, mühürü tutmayan ya da bozuk manifest yok sayılır (tüm imzalar yeniden okunur). */
     private static function manifestOku(): ?array
     {
-        $raw = @file_get_contents(self::manifestYolu());
-        if ($raw === false || !str_starts_with($raw, "<?php exit; ?>\n")) {
-            return null;
-        }
-        $m = @unserialize(substr($raw, 15), ['allowed_classes' => false]);
-        return is_array($m) ? $m : null;
+        $m = self::muhurluOku(self::manifestYolu());
+        return $m !== null && is_array($m['parca'] ?? null) ? $m : null;
     }
 
     private static function manifestYaz(array $m): void
     {
-        self::atomikYaz(self::manifestYolu(), "<?php exit; ?>\n" . serialize($m));
+        self::muhurluYaz(self::manifestYolu(), $m);
+    }
+
+    /** Mühür anahtarı: app_key'den türetilir (app_key'in kendisi hiçbir dosyaya yazılmaz). */
+    private static function muhurAnahtari(): string
+    {
+        static $anahtar = [];
+        $k = (string) \App\Core\Config::get('app_key', '');
+        return $anahtar[$k] ??= hash_hmac('sha256', 'arama-dizin-muhur-v1', $k, true);
+    }
+
+    /** PHP biçimi (include) yalnız app_key gerçekten gizli ve güçlüyse: zayıf anahtarla mühür sahtelenebilirdi. */
+    private static function phpIzinli(): bool
+    {
+        static $izin = [];
+        $k = (string) \App\Core\Config::get('app_key', '');
+        return $izin[$k] ??= \App\Core\Crypto::appKeyValid($k);
+    }
+
+    private static function muhur(string $govde): string
+    {
+        return hash_hmac('sha256', $govde, self::muhurAnahtari());
+    }
+
+    /** Biçim: exit satırı (15 bayt) + mühür (64 hane) + satır sonu + serialize. Mühür tutmazsa null. */
+    private static function muhurluOku(string $yol): ?array
+    {
+        $raw = @file_get_contents($yol);
+        if ($raw === false || !str_starts_with($raw, "<?php exit; ?>\n") || strlen($raw) < 81 || $raw[79] !== "\n") {
+            return null;
+        }
+        $govde = substr($raw, 80);
+        if (!hash_equals(self::muhur($govde), substr($raw, 15, 64))) {
+            return null;
+        }
+        $m = @unserialize($govde, ['allowed_classes' => false]);
+        return is_array($m) ? $m : null;
+    }
+
+    private static function muhurluYaz(string $yol, array $m): void
+    {
+        $govde = serialize($m);
+        self::atomikYaz($yol, "<?php exit; ?>\n" . self::muhur($govde) . "\n" . $govde);
+    }
+
+    /** Dosyanın izi: inode, ctime, boyut, izin (stat önbelleği atlanır). Dosya yoksa boş dizgi. */
+    public static function izi(string $yol): string
+    {
+        clearstatcache(true, $yol);
+        $s = @stat($yol);
+        return $s === false ? '' : $s['ino'] . ':' . $s['ctime'] . ':' . $s['size'] . ':' . decoct($s['mode'] & 07777);
+    }
+
+    /** PHP parçasının izi kayıtlı izle aynı mı (değilse include edilmez). */
+    private static function izTutar(array $g, string $yol): bool
+    {
+        $iz = (string) ($g['iz'] ?? '');
+        return $iz !== '' && self::phpIzinli() && hash_equals($iz, self::izi($yol));
     }
 
     /**
@@ -291,11 +377,20 @@ final class Dizin
                 fclose($kilit);
                 return $simdi;
             }
+            // Aynı parçayı başka süreç az önce yeniden ürettiyse (eşzamanlı iki istek aynı bozuk parçayı gördü) tekrar üretilmez
+            if ($zorla !== null && $simdi !== null && ($simdi['surum'] ?? 0) === self::SURUM && is_array($sg = $simdi['parca'][$zorla] ?? null)
+                && ($sg['iz'] ?? '') !== ($eski['parca'][$zorla]['iz'] ?? '') && (($sg['bicim'] ?? '') !== 'php'
+                    || self::izTutar($sg, $klasor . '/' . basename((string) $sg['dosya'])))) {
+                flock($kilit, LOCK_UN);
+                fclose($kilit);
+                return $simdi;
+            }
             $eski = $simdi ?? $eski;
         }
         try {
             $man = ['surum' => self::SURUM, 'kontrol' => time(), 'parca' => []];
-            $bicim = self::opcacheAcik() && !self::yedekte() ? 'php' : 'ser';
+            $bicim = self::opcacheAcik() && !self::yedekte() && self::phpIzinli() ? 'php' : 'ser';
+            $defter = null;
             $opcYetersiz = is_file($klasor . '/.opcache-yetersiz') && (int) @filemtime($klasor . '/.opcache-yetersiz') > time() - self::OPCACHE_ISARET_SN;
             foreach (self::kaynaklar() as $kod => $k) {
                 try {
@@ -317,10 +412,20 @@ final class Dizin
                 if ($zorla !== $kod) {
                     foreach ($bicim === 'php' || $opcYetersiz ? [$bicim] : ['ser', 'php'] as $b) {
                         $dosya = $kod . '-' . substr($imza, 0, 12) . '.' . $b;
-                        if (is_file($klasor . '/' . $dosya)) {
-                            $man['parca'][$kod] = ['imza' => $imza, 'dosya' => $dosya, 'bicim' => $b, 'belge' => -1];
-                            continue 2;
+                        if (!is_file($klasor . '/' . $dosya)) {
+                            continue;
                         }
+                        $yeni = ['imza' => $imza, 'dosya' => $dosya, 'bicim' => $b, 'belge' => -1];
+                        if ($b === 'php') {
+                            // PHP parçası yalnız iz defterindeki izi tutuyorsa benimsenir (adı tahmin edilebilir; içeriği değil)
+                            $defter ??= self::muhurluOku($klasor . '/' . self::IZ_DEFTERI) ?? [];
+                            $yeni['iz'] = (string) ($defter[$dosya] ?? '');
+                            if (!self::izTutar($yeni, $klasor . '/' . $dosya)) {
+                                continue;
+                            }
+                        }
+                        $man['parca'][$kod] = $yeni;
+                        continue 2;
                     }
                 }
                 if (self::$yazimHatasi) {
@@ -335,6 +440,13 @@ final class Dizin
             }
             if (!self::$yazimHatasi) {
                 self::manifestYaz($man);
+                $izler = [];
+                foreach ($man['parca'] as $g) {
+                    if (($g['bicim'] ?? '') === 'php' && ($g['iz'] ?? '') !== '') {
+                        $izler[(string) $g['dosya']] = (string) $g['iz'];
+                    }
+                }
+                self::muhurluYaz($klasor . '/' . self::IZ_DEFTERI, $izler);
                 self::eskileriSil($man);
             }
             return $man;
@@ -354,7 +466,7 @@ final class Dizin
             . '|' . @filemtime(__FILE__));
     }
 
-    /** @return array{imza: string, dosya: string, bicim: string, belge: int}|null */
+    /** @return array{imza: string, dosya: string, bicim: string, belge: int, iz?: string}|null */
     private static function uret(Kaynak $k, string $imza, string $bicim): ?array
     {
         $kod = $k->kod();
@@ -371,14 +483,19 @@ final class Dizin
         $icerik = $bicim === 'php'
             ? "<?php\n// Arama dizini parçası (otomatik üretildi; elle düzenlemeyin)\nreturn " . var_export($p, true) . ";\n"
             : serialize($p);
-        if (!self::atomikYaz(self::calismaKlasoru() . '/' . $dosya, $icerik)) {
+        $hedef = self::calismaKlasoru() . '/' . $dosya;
+        if (!self::atomikYaz($hedef, $icerik)) {
             // Disk dolu / izin değişti: bu istek bellekteki parçayla sürer, sonraki kaynaklar yazım denemeden üretilir
             self::$yazimHatasi = true;
             self::$bellek[$kod] = $p;
             self::uyar('Arama dizini parçası yazılamadı (' . self::calismaKlasoru() . '); bu istekte bellekte üretildi.');
             return null;
         }
-        return ['imza' => $imza, 'dosya' => $dosya, 'bicim' => $bicim, 'belge' => count($p['belge'])];
+        $g = ['imza' => $imza, 'dosya' => $dosya, 'bicim' => $bicim, 'belge' => count($p['belge'])];
+        if ($bicim === 'php') {
+            $g['iz'] = self::izi($hedef);
+        }
+        return $g;
     }
 
     /** Yazım başarısızken kaynağın parçasını yalnız bu istek için bellekte üretir. */
@@ -400,6 +517,13 @@ final class Dizin
         if (($g['bicim'] ?? '') === 'php') {
             if (self::yedekte()) {
                 return null; // yedek klasörde PHP parçası asla include edilmez (yeniden serialize üretilir)
+            }
+            if (!self::izTutar($g, $yol)) {
+                // Dosya bu süreçlerin yazdığı dosya değil (üzerine yazılmış, değiştirilmiş ya da başka bir dosya): include edilmez,
+                // çağıran parçayı yeniden üretir. chown/chmod gibi meşru bakım da ctime'ı değiştirir; o zaman yalnız bir kez
+                // yeniden üretim olur.
+                self::uyar('Arama dizini parçasının izi kayıtlı izle uyuşmuyor; include edilmedi, yeniden üretiliyor.');
+                return null;
             }
             $p = @include $yol;
             // OPcache parçayı tutamıyorsa (bellek/interned string tamponu dolu) PHP biçimi her istekte derlenir ve serialize'dan
@@ -444,6 +568,10 @@ final class Dizin
         $tmp = $yol . '.' . bin2hex(random_bytes(4)) . '.tmp';
         if (@file_put_contents($tmp, $icerik) === false) {
             return false;
+        }
+        // Salt okunur (bkz. sınıf açıklaması). Windows'ta salt okunur hedefin üzerine rename yapılamaz; orada atlanır.
+        if (PHP_OS_FAMILY !== 'Windows') {
+            @chmod($tmp, 0444);
         }
         if (!@rename($tmp, $yol)) {
             @unlink($tmp);

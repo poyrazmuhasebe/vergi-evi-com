@@ -131,6 +131,11 @@ $settings = [
     // Sınıflama sürümü (migration 0082; App\Core\Ziyaretci\Depo::SINIFLAMA_SURUM): yeni kurulumda yeniden hesaplanacak geçmiş yok → güncel.
     ['ziyaretci_siniflama_surum', '1', 'gizli', '', 'text', 99],
 ];
+// Nöbetçi ayarları (App\Core\Nobetci; migration 0107 mevcut kurulumlara aynı dosyadan ekler)
+foreach (require dirname(__DIR__) . '/database/content/nobetci-ayarlari.php' as [$__k, $__v, $__l, $__t, $__s]) {
+    $settings[] = [$__k, $__v, 'izleme', $__l, $__t, $__s];
+}
+unset($__k, $__v, $__l, $__t, $__s);
 
 $categories = [
     // [id, slug, ad, açıklama, ikon, sıra]

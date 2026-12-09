@@ -76,9 +76,19 @@ $zgParca = (static function (string $kaynak): array {
     }
     return (array) eval('return ' . $m[1] . ';');
 })($zgMigKaynak);
+// 0108 (barındırma yeri, şifreli yedekler, VE_TC çerezi) sonradan eklendi: önceki metin kurulurken 0108'in parçaları da geri çevrilir
+$zg108 = preg_match('/\$metinler = (\[.*?\n        \]);/s', (string) file_get_contents(ROOT_PATH . '/database/migrations/0108_yasal_metinler_yedek_barindirma_ve_cihaz_cerezi.php'), $zgM108)
+    ? (array) eval('return ' . $zgM108[1] . ';') : [];
+$zgGeri108 = static function (string $slug, string $c) use ($zg108): string {
+    foreach ($zg108[$slug]['parcalar'] ?? [] as [, $capa, $parca]) {
+        $c = str_replace($parca, $capa, $c);
+    }
+    return $c;
+};
+$zgOnce = array_combine($zgSlug, array_map(static fn (string $s): string => $zgGeri108($s, $zgYasal[$s][1]), $zgSlug));
 $zgEski = [];
 foreach ($zgParca as $s => $m) {
-    $c = $zgYasal[$s][1];
+    $c = $zgOnce[$s];
     foreach ($m['parcalar'] as [, $eskiP, $yeniP]) {
         $c = str_replace($yeniP, $eskiP, $c);
     }
@@ -109,7 +119,8 @@ try {
     $zgMig['up']($zgDb);
     $zgMig['up']($zgDb); // ikinci koşu: değişiklik/not yok
     $eq('migration 0083: düzenlenmiş metinde yalnız ziyaretçi parçaları değişir, panel eklemesi kalır; idempotent, not yok', [
-        array_map(static fn (string $s): bool => $zgDb->value('SELECT content FROM pages WHERE slug = ?', [$s]) === $zgYasal[$s][1] . "\n<p>Panelden eklenen paragraf.</p>", $zgSlug),
+        // parça güncellemesi yalnız 0083'ün parçalarını değiştirir: sonuç 0108 öncesi metin + panel eklemesi
+        array_map(static fn (string $s): bool => $zgDb->value('SELECT content FROM pages WHERE slug = ?', [$s]) === $zgOnce[$s] . "\n<p>Panelden eklenen paragraf.</p>", $zgSlug),
         (int) $zgDb->value("SELECT COUNT(*) FROM audit_log WHERE action = 'veritabani_guncelle_not' AND detail LIKE '0083:%'"),
     ], [[true, true, true], 0]);
     // c) Parça bulunamayan düzenlenmiş metin: içeriğe dokunulmaz, parça başına tek denetim notu
@@ -431,8 +442,8 @@ try {
         }
     }
     sort($zgSetcookie);
-    $eq('gizlilik çerez: setcookie yalnız oturum (MA_OTURUM), e-Arşiv anahtarı (MA_K), kurulum sihirbazı ve VE_IC', $zgSetcookie,
-        ['app/controllers/KurulumController.php', 'app/core/Crypto.php', 'app/core/Session.php', 'app/core/ziyaretci/IcTrafik.php']);
+    $eq('gizlilik çerez: setcookie yalnız oturum (MA_OTURUM), e-Arşiv anahtarı (MA_K), kurulum sihirbazı, VE_IC ve yönetim yolundaki VE_TC', $zgSetcookie,
+        ['app/controllers/KurulumController.php', 'app/core/Crypto.php', 'app/core/Session.php', 'app/core/TaninanCihaz.php', 'app/core/ziyaretci/IcTrafik.php']);
 } finally {
     @unlink($zgScript);
     $zgKuyrukSil();

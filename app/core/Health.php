@@ -145,6 +145,10 @@ final class Health
         if (($z = self::ziyaretciKuyrukUyarisi()) !== null) {
             $add('warning', $z);
         }
+        // Nöbetçinin (cron) yazdığı durum: etkin sunucu uyarıları ve nöbetçinin kendi sağlığı. Dosya yoksa nöbetçi kurulmamıştır.
+        foreach (Nobetci::panelUyarilari() as $u) {
+            $add($u['level'], $u['message']);
+        }
 
         return $out;
     }

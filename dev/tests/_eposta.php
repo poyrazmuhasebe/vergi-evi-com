@@ -115,10 +115,19 @@ $eq('eposta: günlükte açık adres/içerik yok', [str_contains($gunluk, 'alici
 if (is_file($dosya)) {
     @unlink($dosya);
 }
-// SMTP: kapalı bir porta bağlanma hatası yakalanır (ileti gönderilmez)
+// Test kipinde config smtp olsa da ileti dosyaya yazılır (test koşusu ağ postası göndermez)
 $items['mail'] = ['transport' => 'smtp', 'host' => '127.0.0.1', 'port' => 1, 'timeout' => 2];
 $ref->setValue(null, $items);
-$eq('eposta: bağlantı hatası yakalanır', [Mailer::send('alici@ornek.com', 'K', 'm'), str_contains(Mailer::lastError(), 'bağlanılamadı'), Mailer::probe()['ok']], [false, true, false]);
+$eq('eposta: test kipinde smtp yapılandırması dosyaya yazar', [Mailer::transport(), Mailer::send('alici@ornek.com', 'K', 'm'), Mailer::lastFile() !== ''], ['file', true, true]);
+@unlink(Mailer::lastFile());
+// SMTP: kapalı bir porta bağlanma hatası yakalanır (ileti gönderilmez; SMTP yolu doğrudan çağrılır)
+$smtpHata = '';
+try {
+    (new ReflectionMethod(Mailer::class, 'smtpSend'))->invoke(null, Mailer::build('alici@ornek.com', 'K', 'm'));
+} catch (\RuntimeException $e) {
+    $smtpHata = $e->getMessage();
+}
+$eq('eposta: bağlantı hatası yakalanır', [str_contains($smtpHata, 'bağlanılamadı'), Mailer::probe()['ok']], [true, false]);
 $items['mail'] = $mailKeep;
 if ($mailKeep === null) {
     unset($items['mail']);

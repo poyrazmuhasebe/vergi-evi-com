@@ -109,8 +109,10 @@ final class AuthController extends AdminController
             } else {
                 $db->update('admins', ['password_hash' => password_hash($new, PASSWORD_DEFAULT), 'must_change_password' => 0], 'id = :id', ['id' => $user['id']]);
                 Session::regenerate();
-                // Parola değişince bu tarayıcı dışındaki oturumlar kapanır.
+                // Parola değişince bu tarayıcı dışındaki oturumlar kapanır; eski tanınan cihaz çerezleri de geçersizleşir,
+                // bu tarayıcınınki yenilenir.
                 $closed = Auth::revokeSessions((int) $user['id'], Auth::currentSessionId());
+                \App\Core\TaninanCihaz::koy((int) $user['id']);
                 Audit::log('parola', 'Parola değiştirildi' . ($closed > 0 ? '; diğer ' . $closed . ' oturum kapatıldı' : ''));
                 $this->flash('success', 'Parolanız güncellendi.' . ($closed > 0 ? ' Diğer ' . $closed . ' oturumunuz kapatıldı.' : ''));
                 $this->redirect(admin_path());

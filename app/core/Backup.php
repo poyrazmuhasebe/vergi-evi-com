@@ -4,7 +4,9 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Yönetim panelinden alınan sunucu yedekleri (storage/backups/, web'e kapalı, kalıcı; otomatik silinmez).
+ * Yönetim panelinden alınan sunucu yedekleri (storage/backups/, web'e kapalı). Şifrelenmemiş tam veritabanı kopyası taşıdıkları
+ * için sunucuda RETENTION_DAYS gün kalır, sonra saatlik bakım görevi (app/cli/bakim.php) siler: gizlilik metnindeki "şifrelenmemiş
+ * kopyalar sunucuda 14 gün" süresi bu yedekler için de geçerli. Daha uzun saklanacak yedek panelden indirilir.
  *
  * Türler:
  *  - sql   : yalnız veritabanı → yedek-sql-…-<rastgele>.sql.gz (zlib yoksa .sql)
@@ -48,9 +50,11 @@ final class Backup
 
     /** Tahmini boyutu bunu aşan yedek web isteğinde alınmaz, kuyruğa yazılır (php-fpm request_terminate_timeout 120 sn). */
     public const LARGE_BYTES = 300 * 1024 * 1024;
-    /** Bu sayı/toplam boyut aşılınca panelde ve kurulum kontrollerinde uyarı (otomatik silme YOK: yedekler kalıcı). */
+    /** Bu sayı/toplam boyut aşılınca panelde ve kurulum kontrollerinde uyarı (saklama süresi dolmadan silinmez). */
     public const WARN_COUNT = 20;
     public const WARN_TOTAL = 5 * 1024 * 1024 * 1024;
+    /** Panel yedeğinin sunucuda kalacağı gün (yasal metindeki şifrelenmemiş yedek süresiyle aynı; testler metinle karşılaştırır). */
+    public const RETENTION_DAYS = 14;
     /** Yedekten sonra diskte kalması gereken en az boş alan: max(1 GB, diskin %10'u). */
     private const MIN_RESERVE = 1024 * 1024 * 1024;
     /** Yarıda kalmış yedeklemenin artıkları (php-fpm süreci öldürürse finally çalışmaz). */
@@ -197,6 +201,27 @@ final class Backup
         return $ok;
     }
 
+    /**
+     * Saklama süresini dolduran yedekleri siler (saatlik bakım görevi). Yedeğin yaşı, bilgi dosyasındaki oluşturma anı ile dosya
+     * zamanından eski olanına göre hesaplanır: bilgi dosyası bozuk ya da eksik olsa da yedek süresinden uzun kalmaz.
+     * @return list<string> silinen yedeklerin adları
+     */
+    public static function pruneExpired(?int $now = null, int $days = self::RETENTION_DAYS): array
+    {
+        $limit = ($now ?? time()) - max(1, $days) * 86400;
+        $dir = self::dir();
+        $deleted = [];
+        foreach (self::all() as $b) {
+            $created = strtotime((string) $b['created_at']);
+            $mtime = @filemtime($dir . '/' . $b['name']);
+            $age = min($created === false ? PHP_INT_MAX : $created, $mtime === false ? PHP_INT_MAX : $mtime);
+            if ($age <= $limit && self::delete((string) $b['name'])) {
+                $deleted[] = (string) $b['name'];
+            }
+        }
+        return $deleted;
+    }
+
     /** Son yedeğin tarihi (Y-m-d H:i:s) ya da null. */
     public static function lastBackupAt(): ?string
     {
@@ -276,13 +301,13 @@ final class Backup
         return $n;
     }
 
-    /** Toplam yedek sayısı/boyutu eşiği aşıyorsa uyarı metni (otomatik silme yapılmaz). */
+    /** Toplam yedek sayısı/boyutu eşiği aşıyorsa uyarı metni. */
     public static function storageWarning(): ?string
     {
         $all = self::all();
         $total = array_sum(array_column($all, 'size'));
         if (count($all) > self::WARN_COUNT || $total > self::WARN_TOTAL) {
-            return sprintf('Sunucuda %d panel yedeği var (toplam %s). Yedekler otomatik silinmez; gereksiz olanları Yönetim → Yedekleme ekranından silin.', count($all), self::human($total));
+            return sprintf('Sunucuda %d panel yedeği var (toplam %s). Yedekler %d gün sonra kendiliğinden silinir; gereksiz olanları Yönetim → Yedekleme ekranından daha önce silebilirsiniz.', count($all), self::human($total), self::RETENTION_DAYS);
         }
         return null;
     }

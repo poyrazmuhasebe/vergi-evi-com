@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Core\App;
+use App\Core\Config;
 use App\Core\Embed;
 use App\Core\RateLimit;
 use App\Core\RateWidgets;
@@ -121,8 +122,8 @@ final class ToolController extends Controller
      */
     private static function hizSiniri(Request $req, array $tool): void
     {
-        if (PHP_SAPI === 'cli') {
-            return; // test koşucusu sayfaları süreç içinde üretir (tek "istemci"); sınır yalnız HTTP isteklerine
+        if (PHP_SAPI === 'cli' && !(Config::isTest() && getenv('MUHASEBE_TEST_HIZ_SINIRI') === '1')) {
+            return; // test koşucusu sayfaları süreç içinde üretir (tek "istemci"); sınır yalnız HTTP isteklerine (ve onu sınayan teste)
         }
         $hesap = $req->isPost();
         if (!$hesap) {

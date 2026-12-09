@@ -7,7 +7,7 @@ $turEtiket = ['sql' => 'Veritabanı', 'dosya' => 'Dosyalar', 'tam' => 'Tam'];
 ?>
 <div class="page-head"><h1>Yedekleme</h1></div>
 
-<p class="muted">Yedekler sunucuda <code>storage/backups/</code> klasöründe kalıcı olarak saklanır (otomatik silinmez, web'den erişilemez). İndirme ve silme için parolanızı yeniden girmeniz gerekir. Sunucunun gece otomatik yedeği bu ekrandan ayrıdır.</p>
+<p class="muted">Yedekler sunucuda <code>storage/backups/</code> klasöründe <?= Backup::RETENTION_DAYS ?> gün saklanır (web'den erişilemez), sonra kendiliğinden silinir; daha uzun saklamak istediğiniz yedeği indirin. İndirme ve silme için parolanızı yeniden girmeniz gerekir. Sunucunun gece otomatik yedeği bu ekrandan ayrıdır.</p>
 
 <?php if (!$dirOk): ?><div class="alert alert-error" role="alert"><?= e($dirError) ?></div><?php endif; ?>
 <?php if (!$zipOk): ?><div class="alert alert-warning">Sunucuda PHP zip eklentisi yok: yalnız veritabanı yedeği alınabilir.</div><?php endif; ?>
@@ -58,7 +58,7 @@ $turEtiket = ['sql' => 'Veritabanı', 'dosya' => 'Dosyalar', 'tam' => 'Tam'];
     <?php foreach ($backups as $b): $m = $b['meta']; ?>
       <tr>
         <td><span class="badge <?= $b['type'] === 'tam' ? 'badge-ok' : 'badge-info' ?>"><?= e($turEtiket[$b['type']] ?? $b['type']) ?></span></td>
-        <td><?= e(date('d.m.Y H:i', strtotime((string) $b['created_at']) ?: time())) ?><?php if (!empty($m['by'])): ?><br><small class="muted"><?= e((string) $m['by']) ?></small><?php endif; ?></td>
+        <td><?= e(date('d.m.Y H:i', $olusma = strtotime((string) $b['created_at']) ?: time())) ?><?php if (!empty($m['by'])): ?><br><small class="muted"><?= e((string) $m['by']) ?></small><?php endif; ?><br><small class="muted">Silinme: <?= e(date('d.m.Y', $olusma + Backup::RETENTION_DAYS * 86400)) ?></small></td>
         <td class="r num"><?= e(Backup::human((int) $b['size'])) ?></td>
         <td class="yedek-icerik">
           <?php if (isset($m['tables'])): ?><?= (int) $m['tables'] ?> tablo, <?= number_format((int) ($m['rows'] ?? 0), 0, ',', '.') ?> satır<?php if (($m['method'] ?? '') === 'mysqldump'): ?> (mysqldump)<?php endif; ?><br><?php endif; ?>

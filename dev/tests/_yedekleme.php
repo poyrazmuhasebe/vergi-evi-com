@@ -300,3 +300,45 @@ try {
     $db->query('DELETE FROM admins WHERE id IN (?, ?)', [$adminId, $editorId]);
     $temizle();
 }
+
+// ---------- Saklama süresi: RETENTION_DAYS günden eski panel yedekleri bakım görevinde silinir ----------
+// Yaş, bilgi dosyasındaki oluşturma anı ile dosya zamanından eski olanıdır; ad desenine uymayan dosyaya ve kuyruğa dokunulmaz.
+$ssNow = time();
+$ssGun = Backup::RETENTION_DAYS * 86400;
+$ssYaz = static function (string $tur, int $olusma, ?int $metaZaman, string $uz) use ($bdir): string {
+    $ad = 'yedek-' . $tur . '-' . date('Y-m-d-Hi', $olusma) . '-' . bin2hex(random_bytes(6)) . '.' . $uz;
+    file_put_contents($bdir . '/' . $ad, 'x');
+    touch($bdir . '/' . $ad, $olusma);
+    if ($metaZaman !== null) {
+        file_put_contents($bdir . '/' . $ad . '.json', json_encode(['created_at' => date('Y-m-d H:i:s', $metaZaman)]));
+    }
+    return $ad;
+};
+try {
+    Backup::ensureDir();
+    $ssEski = $ssYaz('tam', $ssNow - $ssGun - 3600, $ssNow - $ssGun - 3600, 'zip');
+    $ssTaze = $ssYaz('sql', $ssNow - $ssGun + 3600, $ssNow - $ssGun + 3600, 'sql.gz');
+    $ssMetaYeni = $ssYaz('dosya', $ssNow - 20 * 86400, $ssNow - 60, 'zip');   // bilgi dosyası "yeni" dese de dosya eski
+    $ssMetasiz = $ssYaz('sql', $ssNow - $ssGun - 60, null, 'sql');
+    $ssBugun = $ssYaz('tam', $ssNow - 120, $ssNow - 120, 'zip');
+    file_put_contents($bdir . '/notlar.txt', 'x');
+    touch($bdir . '/notlar.txt', $ssNow - 40 * 86400);
+    file_put_contents($bdir . '/.kuyruk-20260101000000-abcdef01.json', '{}');
+    touch($bdir . '/.kuyruk-20260101000000-abcdef01.json', $ssNow - 40 * 86400);
+    $ssSilinen = Backup::pruneExpired($ssNow);
+    sort($ssSilinen);
+    $ssBek = [$ssEski, $ssMetaYeni, $ssMetasiz];
+    sort($ssBek);
+    $eq('yedek saklama: süresi dolan silinir (bilgi dosyasıyla), taze ve ad desenine uymayan kalır', [
+        $ssSilinen === $ssBek,
+        array_map(static fn ($b) => $b['name'], Backup::all()) === [$ssBugun, $ssTaze],
+        is_file($bdir . '/' . $ssEski . '.json'), is_file($bdir . '/notlar.txt'), is_file($bdir . '/.kuyruk-20260101000000-abcdef01.json'),
+        Backup::pruneExpired($ssNow),
+    ], [true, true, false, true, true, []]);
+    $eq('yedek saklama: bakım görevi siler, panel metni süreyi söyler', [
+        str_contains((string) file_get_contents($root . '/app/cli/bakim.php'), 'Backup::pruneExpired('),
+        str_contains((string) file_get_contents($root . '/app/views/admin/backup/index.php'), 'Backup::RETENTION_DAYS ?> gün saklanır'),
+    ], [true, true]);
+} finally {
+    $temizle();
+}

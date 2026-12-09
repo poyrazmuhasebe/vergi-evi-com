@@ -10,7 +10,8 @@ namespace App\Core;
  *  - 'smtp' (varsayılan): yerel Postfix'e 127.0.0.1:25 üzerinden SMTP (EHLO, MAIL FROM, RCPT TO, DATA, QUIT). Postfix
  *    iletiyi OpenDKIM ile imzalar ve dışarı yollar. Sunucu yerel değilse ve STARTTLS sunuyorsa TLS'e geçilir.
  *  - 'file': ileti gönderilmez, storage/mail-out/ (test kipinde storage/cache/test[-kanal]/mail-out/) altına .eml yazılır.
- *    Geliştirme ortamı ve testler bunu kullanır.
+ *    Test koşusunda her zaman, üretim dışı ortamda (env ≠ production) açık izin yoksa config'ten bağımsız olarak bu kullanılır
+ *    (tasiyiciSec).
  *
  * Güvenlik: başlık değerlerinde CR/LF/NUL reddedilir (başlık enjeksiyonu), adresler doğrulanır, Türkçe başlıklar RFC 2047
  * (UTF-8, base64) ile kodlanır. Günlüğe yalnız maskeli alıcı adresi ve hata yazılır; ileti içeriği asla yazılmaz.
@@ -44,10 +45,30 @@ final class Mailer
         return ($v === null || $v === '') ? (self::DEFAULTS[$key] ?? null) : $v;
     }
 
+    /** Gerçek gönderimin üretim dışında yine de istendiğini bildiren config anahtarı (yalnız true kabul edilir). */
+    public const GELISTIRMEDE_GONDER = 'posta_gercek_gonder_gelistirme';
+
     public static function transport(): string
     {
-        $t = (string) self::config('transport');
-        return in_array($t, ['smtp', 'file'], true) ? $t : 'smtp';
+        return self::tasiyiciSec((string) self::config('transport'), Config::isTest(), (string) Config::get('env', 'production'),
+            Config::get(self::GELISTIRMEDE_GONDER) === true);
+    }
+
+    /**
+     * Taşıyıcı kararı. Test koşusu hiçbir koşulda ağ postası göndermez. Üretim dışı ortamda (env ≠ production) config'te smtp
+     * yazsa bile ileti dosyaya yazılır; geliştirme sitesi ve yerel kopyalar alanadi.com adına DKIM imzalı posta yollamasın diye
+     * gerçek gönderim yalnız açık izinle (GELISTIRMEDE_GONDER = true) yapılır. Üretimde config değeri aynen geçerlidir.
+     */
+    public static function tasiyiciSec(string $config, bool $test, string $env, bool $gelistirmedeIzin): string
+    {
+        if ($test) {
+            return 'file';
+        }
+        $t = in_array($config, ['smtp', 'file'], true) ? $config : 'smtp';
+        if ($env !== 'production' && !$gelistirmedeIzin) {
+            return 'file';
+        }
+        return $t;
     }
 
     /** Gönderici adresi (ayar → config → varsayılan; geçersizse varsayılan). */

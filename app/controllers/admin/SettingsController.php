@@ -29,6 +29,7 @@ final class SettingsController extends AdminController
         'tasarim' => 'Renk ve Yazı Tipi',
         'analitik' => 'Analitik ve Doğrulama',
         'earsiv' => 'e-Arşiv Aracı',
+        'izleme' => 'İzleme ve Uyarılar',
     ];
 
     public function index(Request $req): void
@@ -244,7 +245,7 @@ final class SettingsController extends AdminController
     /** İşlem kaydında değeri maskelenecek ayarlar (kişisel veri, iletişim, kod/doğrulama, parola/anahtar). */
     public static function isSensitive(string $key): bool
     {
-        return (bool) preg_match('/(sifre|parola|password|pass|secret|token|anahtar|api|smtp|dkim|contact_|whatsapp_numara|^vs_|_code$|verification)/i', $key);
+        return (bool) preg_match('/(sifre|parola|password|pass|secret|token|anahtar|api|smtp|dkim|contact_|whatsapp_numara|^vs_|_code$|verification|_eposta$)/i', $key);
     }
 
     /**

@@ -25,6 +25,7 @@ use App\Core\TextMatch;
  *  - aynı istemci aynı sorguyu günde en çok 1 kez saydırır → popüler listede sayaç ≈ o gün o sorguyu arayan istemci sayısı
  *    (tek kaynaklı tekrar şişirmesi etkisiz);
  *  - aynı istemciden saatte en çok ISTEMCI_SAAT kayıt (rastgele sorgu seli tabloyu şişiremez; arama yine çalışır, yalnız kaydedilmez);
+ *  - site genelinde saatte en çok GENEL_SAAT kayıt (çok sayıda adres bloğuyla sayaç dosyası seli yapılamaz);
  *  - gün başına en çok GUNLUK_SATIR yeni satır (toplam üst sınır; aşılınca yalnız var olan satırların sayacı artar).
  * Panel popüler listesi ayrıca kaç farklı günde arandığını gösterir (tek günlük patlama ayırt edilir).
  */
@@ -34,6 +35,13 @@ final class Gunluk
     public const SAKLAMA_GUN = 90;
     public const ISTEMCI_SAAT = 30;
     public const GUNLUK_SATIR = 3000;
+    /**
+     * Site genelinde saatte en çok bu kadar kayıt sayaç dosyasına ulaşır. İstemci kotası /64 başınadır; çok sayıda adres bloğu olan
+     * bir saldırgan her blokla yeni sayaç dosyaları (inode) açabilirdi. Tavan dolunca istemci ve tekillik dosyaları hiç açılmaz;
+     * arama çalışmayı sürdürür, yalnız o saat kaydedilmez. Meşru trafik bu sayının çok altında.
+     */
+    public const GENEL_SAAT = 3000;
+    public const GENEL_ANAHTAR = 'arama-kayit:genel';
 
     /**
      * Sorgu günlüğe yazılamayacak kadar hassas mı (kişisel veri BİÇİMİ: e-posta, IBAN, sağlamalı TCKN/VKN, telefon, Luhn'lu kart,
@@ -70,9 +78,12 @@ final class Gunluk
             $istemci = RateLimit::istemci(Request::clientIp());
         }
         if ($istemci !== null) {
-            // Önce sorgu tekilliği (kayıt sayılmaz), sonra saatlik istemci kotası
-            if (!RateLimit::hit('arama-kayit-q:' . $istemci . '|' . date('Y-m-d') . '|' . $yuzey . '|' . $n, 1, 86400)
-                || !RateLimit::hit('arama-kayit:' . $istemci, self::ISTEMCI_SAAT, 3600)) {
+            // Her farklı sorgu kendi tekillik sayaç dosyasını açar. Bu yüzden önce saatlik kota bakılır (aynı kilit altında): kota
+            // doluysa tekillik dosyası hiç açılmaz; yoksa rastgele sorgu seli kota dolduktan sonra da diske dosya ekleyebilirdi.
+            // İstemci başına saatte en çok ISTEMCI_SAAT + 1 dosya. Günün tekrarlanan sorgusu kotadan düşmez.
+            $tekil = 'arama-kayit-q:' . $istemci . '|' . date('Y-m-d') . '|' . $yuzey . '|' . $n;
+            if (!RateLimit::hitIf(self::GENEL_ANAHTAR, self::GENEL_SAAT, 3600, static fn (): bool => RateLimit::hitIf('arama-kayit:' . $istemci,
+                self::ISTEMCI_SAAT, 3600, static fn (): bool => RateLimit::hit($tekil, 1, 86400)))) {
                 return false;
             }
         }

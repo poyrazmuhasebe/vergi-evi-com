@@ -11,6 +11,7 @@ declare(strict_types=1);
  * - Ziyaretçi kuyruğunu aktarır, günlük toplamları üretir, 7 günden eski tam IP/UA'yı maskeler, 30 günden eski ziyaretçi
  *   ayrıntısını siler (geçmiş yeniden hesaplama bekliyorsa önce onu yapar; migration 0082; 48 saati aşarsa maskeleme beklemez).
  * - Otomatik güncellemenin okunmuş bilgi notlarını 180 gün sonra siler (uyarı/alarm kalıcı; migration 0081).
+ * - Panelden alınan yedekleri (storage/backups) saklama süresi (Backup::RETENTION_DAYS) dolunca siler.
  * - Günlük dosyalarını döndürür / 12 aydan eskileri siler.
  * Yalnızca komut satırından çalışır; app/ klasörü web'e kapalıdır (.htaccess).
  */
@@ -159,6 +160,17 @@ try {
             . ($y['kontrol'] > 0 ? date('d.m.Y H:i', $y['kontrol']) : '—') . ')');
 } catch (Throwable $e) {
     $out[] = 'TCMB kurları: atlandı';
+}
+
+// 3c) Panel yedekleri: şifrelenmemiş tam veritabanı kopyası taşırlar; gizlilik metnindeki sunucu saklama süresi dolunca silinir.
+try {
+    $silinen = App\Core\Backup::pruneExpired();
+    foreach ($silinen as $ad) {
+        App\Core\Audit::log('yedek_sil', $ad . ' (saklama süresi doldu, ' . App\Core\Backup::RETENTION_DAYS . ' gün)', 0);
+    }
+    $out[] = 'panel yedeği: ' . count($silinen) . ' yedek silindi (' . App\Core\Backup::RETENTION_DAYS . ' günden eski)';
+} catch (Throwable $e) {
+    $out[] = 'panel yedeği: silme yapılamadı (' . get_class($e) . ')';
 }
 
 // 4) Günlükler

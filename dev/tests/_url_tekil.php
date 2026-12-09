@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 /**
  * Tekil URL yönlendirmesi (App::canonicalPath): %XX dizilerinin hex rakamları küçültülmemeli, aksi halde sunucu/CDN
- * normalizasyonu (%c3 ↔ %C3) ile sonsuz 301 döngüsü oluşur. Sonuç kendi üzerine uygulandığında değişmemeli (idempotent).
+ * normalizasyonu (%c3 ↔ %C3) ile sonsuz 301 döngüsü oluşur. Ayrılmamış ASCII karakterlerin ve eğik çizginin kodlaması çözülür
+ * (hız sınırını farklı yazımla atlatmaya karşı). Sonuç kendi üzerine uygulandığında değişmemeli (idempotent).
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
 
@@ -12,8 +13,19 @@ use App\Core\App;
 $cases = [
     '/araclar/%C3%A7ok'        => '/araclar/%C3%A7ok',
     '/araclar/%c3%a7ok'        => '/araclar/%c3%a7ok',
-    '/araclar/a%2fb'           => '/araclar/a%2fb',
-    '/araclar/A%2Fb'           => '/araclar/a%2Fb',
+    // Kodlanmış eğik çizgi: Request onu ayırıcı okur, tekil biçimde de ayırıcıdır
+    '/araclar/a%2fb'           => '/araclar/a/b',
+    '/araclar/A%2Fb'           => '/araclar/a/b',
+    '/araclar%2F%2Fkdv'        => '/araclar/kdv',
+    // Ayrılmamış ASCII karakterlerin kodlaması çözülür (RFC 3986, yüzde kodlaması normalleştirmesi); büyük harf küçülür
+    '/%61raclar/kdv'           => '/araclar/kdv',
+    '/%41RACLAR/%4B%44%56'     => '/araclar/kdv',
+    '/a%2Db%5Fc%7E%2E%30'      => '/a-b_c~.0',
+    '/%69ndex.php/araclar'     => '/araclar',
+    '/%C3%A7%61'               => '/%C3%A7a',
+    // Ayrılmış ya da ASCII dışı kodlama çözülmez (çift kodlama tek adımda açılmaz)
+    '/a%2541'                  => '/a%2541',
+    '/a%3Fb%20c%25'            => '/a%3Fb%20c%25',
     '/Araclar/KDV-Hesaplama/'  => '/araclar/kdv-hesaplama',
     '/ARACLAR/%C3%87OK'        => '/araclar/%C3%87ok',
     '//araclar//kdv'           => '/araclar/kdv',
