@@ -394,6 +394,27 @@ CREATE TABLE takvim (
   KEY idx_takvim_tarih (tarih, sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
+-- Site duyuruları (Yönetim → Duyurular; App\Core\Duyuru; mevcut kurulumlara migration 0109). Saatler Europe/Istanbul yerel saati;
+-- şerit baslangic <= şimdi < bitis aralığında görünür. tema: kandil | bayram | genel; kapsam: tum | ana.
+CREATE TABLE duyurular (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  baslik VARCHAR(120) NOT NULL,
+  ust_baslik VARCHAR(80) NOT NULL DEFAULT '',
+  metin VARCHAR(300) NOT NULL DEFAULT '',
+  link_url VARCHAR(300) NOT NULL DEFAULT '',
+  link_metni VARCHAR(60) NOT NULL DEFAULT '',
+  tema VARCHAR(20) NOT NULL DEFAULT 'genel',
+  kapsam VARCHAR(10) NOT NULL DEFAULT 'tum',
+  baslangic DATETIME NOT NULL,
+  bitis DATETIME NOT NULL,
+  kapatilabilir SMALLINT NOT NULL DEFAULT 1,
+  is_active SMALLINT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_duyuru_aralik (is_active, baslangic, bitis)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
 -- Hesaplama formülleri (Yönetim → Hesaplama formülleri; docs/panel/formul-sistemi.md; mevcut kurulumlara migration 0038).
 -- arac_slug = araç MODÜL adı (klasör, ör. kirastopaji). yayindaki_surum NULL → araç koddaki hesabı kullanır.
 CREATE TABLE formuller (
@@ -9898,6 +9919,7 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 <h2>Tarayıcı deposu (çerez değildir)</h2>
 <ul>
 <li><strong>ma-tema:</strong> açık/koyu tema tercihiniz.</li>
+<li><strong>ve-duyuru-kapali:</strong> kapattığınız site duyurularının kısa kimlikleri; aynı duyuru size yeniden gösterilmez. Kişisel bilgi içermez.</li>
 <li><strong>e-Arşiv defterleri:</strong> alıcı ve mal/hizmet defteriniz ile isterseniz kullanıcı kodunuz. Bu bilgiler yalnızca tarayıcınızda kalır, sunucuya gönderilmez.</li>
 </ul>
 <h2 id="cerez-tercihleri">Tercihinizi değiştirme</h2>
@@ -13139,6 +13161,9 @@ INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, u
 INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, usage_note, sort_order, updated_at) VALUES ('arka-plan-kar', 'Arka plan: kar', 'illustrasyon', 'assets/img/arka-plan/kar.svg', '', 80, 80, 'Karda; döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS''ten gelir.', 55, '2026-11-22 00:00:00');
 INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, usage_note, sort_order, updated_at) VALUES ('arka-plan-sis', 'Arka plan: sis bantları', 'illustrasyon', 'assets/img/arka-plan/sis.svg', '', 600, 200, 'Siste; bandın genişliğine uzatılır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS''ten gelir.', 56, '2026-11-22 00:00:00');
 INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, usage_note, sort_order, updated_at) VALUES ('arka-plan-simsek', 'Arka plan: şimşek', 'illustrasyon', 'assets/img/arka-plan/simsek.svg', '', 60, 120, 'Fırtınada, sağ üstte. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS''ten gelir.', 57, '2026-11-22 00:00:00');
+INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, usage_note, sort_order, updated_at) VALUES ('duyuru-kandil', 'Duyuru: kandil simgesi', 'illustrasyon', 'assets/img/duyuru/kandil.svg', '', 96, 96, 'Kandil temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 70, '2026-11-22 00:00:00');
+INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, usage_note, sort_order, updated_at) VALUES ('duyuru-bayram', 'Duyuru: hilal ve yıldız', 'illustrasyon', 'assets/img/duyuru/bayram.svg', '', 96, 96, 'Bayram temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 71, '2026-11-22 00:00:00');
+INSERT INTO media (mkey, title, mgroup, default_path, alt_text, width, height, usage_note, sort_order, updated_at) VALUES ('duyuru-desen', 'Duyuru: zemin deseni', 'illustrasyon', 'assets/img/duyuru/desen.svg', '', 48, 48, 'Kandil ve bayram şeridinin zemininde döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil önemli, renk CSS''ten gelir.', 72, '2026-11-22 00:00:00');
 
 INSERT INTO param_values (skey, valid_from, svalue, status, note, updated_at) VALUES ('parametre_yili', '2025-01-01', '2025', 'yayinda', '2025 gelir yılı (geçmiş dönem; kira geliri aracı). 329 Seri No. GVGT. Migration 0015', '2026-11-22 00:00:00');
 INSERT INTO param_values (skey, valid_from, svalue, status, note, updated_at) VALUES ('gv_tarife_ucret', '2025-01-01', '[[158000,15],[330000,20],[1200000,27],[4300000,35],[null,40]]', 'yayinda', '', '2026-11-22 00:00:00');
@@ -13491,6 +13516,7 @@ INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0104',
 INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0105', 'Araç içeriğinde çift soru ve "ve" yoğunluğu azalan başlıklar; gecikme zammı belediye örneği ve kaydırma cümlesi; emekli maaşı, MTV ve kira artışı metin düzeltmeleri', '2026-11-22 00:00:00');
 INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0107', 'Nöbetçi izleme ve uyarı ayarları (İzleme ve Uyarılar grubu)', '2026-11-22 00:00:00');
 INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0108', 'Gizlilik ve KVKK metinleri: barındırma yeri, şifreli yedekler ve saklama süreleri; Çerez Politikası: tanınan cihaz çerezi', '2026-11-22 00:00:00');
+INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0109', 'Site duyuruları: duyurular tablosu, tema görselleri, Regaip Kandili duyurusu, Çerez Politikası tarayıcı deposu satırı', '2026-11-22 00:00:00');
 
 
 

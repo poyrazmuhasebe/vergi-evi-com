@@ -120,6 +120,26 @@
   sysDark.addEventListener?.('change', syncTheme);
   syncTheme();
 
+  // Duyuru şeridi: kapat düğmesi betikle görünür. Kapatılan duyurunun jetonu yerel depoya yazılır (en çok 10, en yenisi sonda);
+  // tema.js sonraki sayfalarda ilk boyamadan önce <html data-duyuru-kapali> niteliğine taşır, şerit hiç görünmez.
+  // Odak içeriğe geçer ki klavye kullanıcısı kaybolmasın.
+  $$('[data-duyuru-kapat]').forEach((b) => {
+    const bant = b.closest('[data-duyuru]');
+    if (!bant) return;
+    b.hidden = false;
+    b.addEventListener('click', () => {
+      const jeton = bant.getAttribute('data-duyuru') || '';
+      const liste = (root.getAttribute('data-duyuru-kapali') || '').split(' ').filter((j) => j && j !== jeton);
+      liste.push(jeton);
+      const yeni = liste.slice(-10).join(' ');
+      root.setAttribute('data-duyuru-kapali', yeni);
+      try { localStorage.setItem('ve-duyuru-kapali', yeni); } catch (_) { /* depolama kapalı: yalnız bu sayfada kapanır */ }
+      bant.hidden = true;
+      const main = document.getElementById('icerik');
+      if (main) { if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    });
+  });
+
   // Düğme etiketini geçici olarak değiştirip özgün etikete (ikonlar dahil) geri döndürür.
   const flash = (b, text) => {
     if (b.dataset.busyLabel) return;

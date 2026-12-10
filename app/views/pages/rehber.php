@@ -17,7 +17,7 @@ $meta = static function (array $p, bool $topic = true) use ($dt): string {
 ?>
 <div class="container">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <header class="section-head">
+  <header class="section-head liste-bas">
     <h1><?= e($konu !== '' ? $konuAdi . ' rehberleri' : $title) ?></h1>
     <p class="lead"><?= e($desc) ?></p>
   </header>

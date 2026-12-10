@@ -81,6 +81,7 @@ final class Yetki
         'kurum-numaralari' => 'icerik',
         'kurum-talepleri' => 'icerik',
         'hata-bildirimleri' => 'icerik',
+        'duyurular' => 'icerik',
         'gorseller' => 'gorsel',
         'seo' => 'seo',
         // Anonim site araması günlüğü (salt okuma): SEO sorumlusu ve tam yönetici ('ayar' yalnız tam yöneticidedir)

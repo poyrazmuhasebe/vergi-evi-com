@@ -146,7 +146,8 @@ final class App
             Session::start();
         } elseif ($_GET === [] && Request::hostTrusted()) {
             // Oturumsuz, girdisiz GET: tarayıcı ve vekil sunucu 5 dakika önbellekleyebilir (oturum başlarsa PHP bunu ezer).
-            header('Cache-Control: public, max-age=300');
+            // Bir duyuru şeridinin başlangıcı ya da bitişi daha yakınsa süre o ana kadar kısalır: şerit zamanında açılıp kapanır.
+            header('Cache-Control: public, max-age=' . Duyuru::onbellekSuresi());
         }
         $this->router = new Router();
         $this->routes($this->router);

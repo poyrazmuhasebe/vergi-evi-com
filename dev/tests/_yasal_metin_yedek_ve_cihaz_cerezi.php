@@ -20,9 +20,12 @@ $ymMig = require $ymDosya;
 $ymParca = preg_match('/\$metinler = (\[.*?\n        \]);/s', (string) file_get_contents($ymDosya), $ymM) ? (array) eval('return ' . $ymM[1] . ';') : [];
 $ymSlug = array_keys($ymParca);
 $ymYeni = array_combine($ymSlug, array_map(static fn (string $s): string => rtrim($ymYasal[$s][1]), $ymSlug));
+// 0109 (site duyuruları) Çerez Politikası'na sonradan bir tarayıcı deposu satırı ekledi: önceki metin kurulurken o satır da çıkarılır
+$ymSatir0109 = preg_match('/\$satir = \'(.*?)\';/', (string) file_get_contents(ROOT_PATH . '/database/migrations/0109_site_duyurulari.php'), $ymM109)
+    ? stripslashes($ymM109[1]) : '';
 $ymEski = [];
 foreach ($ymParca as $s => $m) {
-    $c = $ymYeni[$s];
+    $c = $s === 'cerez-politikasi' && $ymSatir0109 !== '' ? str_replace("\n" . $ymSatir0109, '', $ymYeni[$s]) : $ymYeni[$s];
     foreach ($m['parcalar'] as [, $capa, $parca]) {
         $c = str_replace($parca, $capa, $c);
     }
@@ -62,7 +65,9 @@ try {
     $ymMig['up']($ymDb);
     $ymMig['up']($ymDb);
     $eq('yasal metin 0108: düzenlenmiş metne yalnız parçalar eklenir, panel eklemesi kalır; idempotent, not yok', [
-        array_map(static fn (string $s): bool => $ymIcerik($s) === $ymYeni[$s] . "\n<p>Panelden eklenen paragraf.</p>", $ymSlug),
+        // 0108 yalnız kendi parçalarını ekler; 0109'un satırı bu durumda 0109'a kalır
+        array_map(static fn (string $s): bool => $ymIcerik($s) === ($s === 'cerez-politikasi' ? str_replace("\n" . $ymSatir0109, '', $ymYeni[$s]) : $ymYeni[$s])
+            . "\n<p>Panelden eklenen paragraf.</p>", $ymSlug),
         $ymNot(),
     ], [[true, true, true], 0]);
     // c) Çapası olmayan metin: dokunulmaz, parça başına bir not (yinelenmez); d) işaret elle eklenmişse parça atlanır

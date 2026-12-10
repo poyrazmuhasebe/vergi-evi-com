@@ -2,7 +2,7 @@
 /*
  * Hava durumuna göre statik arka plan (yalnız layouts/main; durum App\Core\Hava\ArkaPlan::sayfa, <html data-hava data-vakit>).
  * Kapsam dışında ($arkaPlan null) hiçbir şey basılmaz. Gövdenin sonunda: stil dosyası içerikten sonra geldiği için ilk boyamayı
- * bekletmez; kapsayıcı mutlak konumlu olduğundan yerleşimi kaydırmaz. Katmanlar yalnız süs: ekran okuyucudan gizli.
+ * bekletmez; kapsayıcı görünüm alanına sabit (fixed) olduğundan yerleşimi kaydırmaz. Katmanlar yalnız süs: ekran okuyucudan gizli.
  * Görseller CSS maskesi (renk CSS'ten); yalnız bu hava için gereken katmanlar basılır, diğer görseller indirilmez.
  * Panelden değiştirilmiş görsel için tek bir <style> bloğu: gövdede style niteliği kullanılmaz.
  */

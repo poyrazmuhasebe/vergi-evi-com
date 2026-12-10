@@ -40,6 +40,7 @@ final class ArkaPlan
 
     /**
      * Çizilecek katmanlar (sınıf adları; arkadan öne). Yalnız gereken öğeler basılır: inmeyen maske görseli indirilmez.
+     * b4/b5 geniş ekranda içerik sütununun dışındaki kenar boşluklarındaki bulutlardır (dar ekranda CSS gizler; görsel aynı bulut).
      * @return list<string>
      */
     public static function katmanlar(string $hava, string $vakit): array
@@ -47,12 +48,12 @@ final class ArkaPlan
         $cisim = $vakit === 'gece' ? ['yildiz', 'ay'] : ['gunes'];
         return match ($hava) {
             'acik' => $cisim,
-            'parcali' => [...$cisim, 'bulut b1', 'bulut b2'],
-            'kapali' => ['bulut b1', 'bulut b2', 'bulut b3'],
+            'parcali' => [...$cisim, 'bulut b1', 'bulut b2', 'bulut b4'],
+            'kapali' => ['bulut b1', 'bulut b2', 'bulut b3', 'bulut b4', 'bulut b5'],
             'sis' => ['sis'],
-            'yagmur' => ['yagmur', 'bulut b1', 'bulut b2'],
-            'kar' => ['kar', 'bulut b1', 'bulut b2'],
-            'firtina' => ['yagmur', 'simsek', 'bulut b1', 'bulut b2', 'bulut b3'],
+            'yagmur' => ['yagmur', 'bulut b1', 'bulut b2', 'bulut b4', 'bulut b5'],
+            'kar' => ['kar', 'bulut b1', 'bulut b2', 'bulut b4', 'bulut b5'],
+            'firtina' => ['yagmur', 'simsek', 'bulut b1', 'bulut b2', 'bulut b3', 'bulut b4', 'bulut b5'],
             default => [],
         };
     }

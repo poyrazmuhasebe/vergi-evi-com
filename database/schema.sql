@@ -389,6 +389,27 @@ CREATE TABLE takvim (
   KEY idx_takvim_tarih (tarih, sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
+-- Site duyuruları (Yönetim → Duyurular; App\Core\Duyuru; mevcut kurulumlara migration 0109). Saatler Europe/Istanbul yerel saati;
+-- şerit baslangic <= şimdi < bitis aralığında görünür. tema: kandil | bayram | genel; kapsam: tum | ana.
+CREATE TABLE duyurular (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  baslik VARCHAR(120) NOT NULL,
+  ust_baslik VARCHAR(80) NOT NULL DEFAULT '',
+  metin VARCHAR(300) NOT NULL DEFAULT '',
+  link_url VARCHAR(300) NOT NULL DEFAULT '',
+  link_metni VARCHAR(60) NOT NULL DEFAULT '',
+  tema VARCHAR(20) NOT NULL DEFAULT 'genel',
+  kapsam VARCHAR(10) NOT NULL DEFAULT 'tum',
+  baslangic DATETIME NOT NULL,
+  bitis DATETIME NOT NULL,
+  kapatilabilir SMALLINT NOT NULL DEFAULT 1,
+  is_active SMALLINT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_duyuru_aralik (is_active, baslangic, bitis)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
 -- Hesaplama formülleri (Yönetim → Hesaplama formülleri; docs/panel/formul-sistemi.md; mevcut kurulumlara migration 0038).
 -- arac_slug = araç MODÜL adı (klasör, ör. kirastopaji). yayindaki_surum NULL → araç koddaki hesabı kullanır.
 CREATE TABLE formuller (

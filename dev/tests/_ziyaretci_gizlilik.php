@@ -79,7 +79,13 @@ $zgParca = (static function (string $kaynak): array {
 // 0108 (barındırma yeri, şifreli yedekler, VE_TC çerezi) sonradan eklendi: önceki metin kurulurken 0108'in parçaları da geri çevrilir
 $zg108 = preg_match('/\$metinler = (\[.*?\n        \]);/s', (string) file_get_contents(ROOT_PATH . '/database/migrations/0108_yasal_metinler_yedek_barindirma_ve_cihaz_cerezi.php'), $zgM108)
     ? (array) eval('return ' . $zgM108[1] . ';') : [];
-$zgGeri108 = static function (string $slug, string $c) use ($zg108): string {
+// 0109 (site duyuruları) Çerez Politikası'na bir tarayıcı deposu satırı ekledi: o da geri çevrilir
+$zgSatir0109 = preg_match('/\$satir = \'(.*?)\';/', (string) file_get_contents(ROOT_PATH . '/database/migrations/0109_site_duyurulari.php'), $zgM109)
+    ? stripslashes($zgM109[1]) : '';
+$zgGeri108 = static function (string $slug, string $c) use ($zg108, $zgSatir0109): string {
+    if ($slug === 'cerez-politikasi' && $zgSatir0109 !== '') {
+        $c = str_replace("\n" . $zgSatir0109, '', $c);
+    }
     foreach ($zg108[$slug]['parcalar'] ?? [] as [, $capa, $parca]) {
         $c = str_replace($parca, $capa, $c);
     }

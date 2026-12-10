@@ -142,6 +142,7 @@ HTML, 50],
 <h2>Tarayıcı deposu (çerez değildir)</h2>
 <ul>
 <li><strong>ma-tema:</strong> açık/koyu tema tercihiniz.</li>
+<li><strong>ve-duyuru-kapali:</strong> kapattığınız site duyurularının kısa kimlikleri; aynı duyuru size yeniden gösterilmez. Kişisel bilgi içermez.</li>
 <li><strong>e-Arşiv defterleri:</strong> alıcı ve mal/hizmet defteriniz ile isterseniz kullanıcı kodunuz. Bu bilgiler yalnızca tarayıcınızda kalır, sunucuya gönderilmez.</li>
 </ul>
 <h2 id="cerez-tercihleri">Tercihinizi değiştirme</h2>

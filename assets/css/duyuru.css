@@ -1,0 +1,95 @@
+/* Site duyurusu şeridi (partials/duyuru.php, App\Core\Duyuru). Yalnız şerit gösterilen sayfada <head>'e eklenir.
+   Üst bilginin altında, sayfayla birlikte kayar (yapışkan değil: okumayı kalıcı olarak daraltmasın).
+   Temalar: kandil ve bayram gece mavisi zemin + altın; genel site renkleri. Mor/mavi degrade yok; zemin düz, üstünde altın desen
+   (maske, düşük saydamlık) ve simgenin arkasında sıcak bir ışık. Metin renkleri zemin üstünde AA'nın belirgin üstünde
+   (başlık ~15:1, alt metin ~11:1, üst satır altını ~9:1). */
+.duyuru{--dy-zemin:#13213A;--dy-altin:#E9C46A;--dy-altin-acik:#F0D58C;--dy-yazi:#FFF8EA;--dy-yazi-2:#E3DCCD;
+  --dy-desen:url(../img/duyuru/desen.svg);
+  position:relative;overflow:hidden;color:var(--dy-yazi);background:var(--dy-zemin);
+  border-bottom:1px solid rgb(233 196 106 / .5);box-shadow:inset 0 1px 0 rgb(233 196 106 / .28)}
+/* Desen: altın, çok soluk; sağa doğru biraz belirginleşir ki metnin arkası sakin kalsın. */
+.duyuru-kandil::before,.duyuru-bayram::before{content:"";position:absolute;inset:0;background:var(--dy-altin);opacity:.11;
+  -webkit-mask:var(--dy-desen) 0 0/48px 48px repeat,linear-gradient(90deg,rgb(0 0 0 / .35),#000 70%);
+  mask:var(--dy-desen) 0 0/48px 48px repeat,linear-gradient(90deg,rgb(0 0 0 / .35),#000 70%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;pointer-events:none}
+
+.duyuru-in{position:relative;z-index:1;display:flex;align-items:center;gap:var(--space-4);padding-block:var(--space-4)}
+.duyuru[data-duyuru] .duyuru-in{padding-right:calc(var(--gutter) + 52px)}
+
+/* Simge ve arkasındaki ışık. Işık yavaşça (4,5 sn) parlayıp söner; yalnız küçük bir öğenin saydamlığı değişir (birleştiricide,
+   sayfa yeniden boyanmaz). Hareket azaltma tercihinde sabit. */
+.duyuru-simge{position:relative;flex:none;width:72px;height:72px;display:grid;place-items:center}
+.duyuru-simge::before{content:"";position:absolute;inset:-28px;border-radius:50%;
+  background:radial-gradient(closest-side,rgb(240 213 140 / .34),rgb(233 196 106 / .1) 55%,transparent);pointer-events:none}
+.duyuru-simge img{position:relative;display:block;width:100%;height:100%}
+@keyframes dy-isik{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .duyuru-kandil .duyuru-simge::before,.duyuru-bayram .duyuru-simge::before{animation:dy-isik 4.5s ease-in-out infinite alternate}
+}
+
+.duyuru-metin{min-width:0;flex:1}
+.duyuru-ust{margin:0 0 2px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dy-altin)}
+.duyuru-baslik{margin:0;font-family:var(--font-heading);font-weight:700;font-size:clamp(1.1875rem,1.02rem + .9vw,1.625rem);
+  line-height:1.2;letter-spacing:-.01em;color:var(--dy-yazi);text-wrap:balance}
+.duyuru-alt{margin:4px 0 0;font-size:var(--fs-sm);line-height:1.5;color:var(--dy-yazi-2);max-width:68ch}
+
+.duyuru-link{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border-radius:var(--radius);
+  border:1px solid rgb(233 196 106 / .6);color:var(--dy-altin-acik);font-weight:600;font-size:var(--fs-sm);text-decoration:none}
+.duyuru-link:hover{background:rgb(233 196 106 / .12);color:var(--dy-yazi)}
+
+.duyuru-kapat{position:absolute;top:50%;right:var(--gutter);transform:translateY(-50%);width:44px;height:44px;padding:0;
+  display:grid;place-items:center;border-radius:50%;border:1px solid rgb(233 196 106 / .38);background:transparent;
+  color:var(--dy-altin-acik);cursor:pointer}
+.duyuru-kapat[hidden]{display:none}
+.duyuru-kapat:hover{background:rgb(255 255 255 / .08);color:var(--dy-yazi)}
+.duyuru-kapat .ico{width:18px;height:18px}
+.duyuru-link:focus-visible,.duyuru-kapat:focus-visible{outline:2px solid var(--dy-altin-acik);outline-offset:2px}
+
+/* Genel tema: site renkleri (açık/koyu tema değişkenleriyle), ışık ve desen yok. */
+.duyuru-genel{--dy-zemin:var(--color-primary-soft);--dy-yazi:var(--color-text);--dy-yazi-2:var(--color-text-muted);
+  --dy-altin:var(--color-primary);--dy-altin-acik:var(--color-primary);
+  border-bottom-color:var(--color-border);box-shadow:none}
+.duyuru-genel .duyuru-simge{width:40px;height:40px;color:var(--color-primary)}
+.duyuru-genel .duyuru-simge::before{content:none}
+.duyuru-genel .duyuru-simge .ico{width:28px;height:28px}
+.duyuru-genel .duyuru-baslik{font-size:var(--fs-lg)}
+.duyuru-genel .duyuru-link,.duyuru-genel .duyuru-kapat{border-color:var(--color-border-strong)}
+.duyuru-genel .duyuru-link:hover,.duyuru-genel .duyuru-kapat:hover{background:var(--color-surface);color:var(--color-text)}
+
+/* Geniş ekranda kandil şeridinin sağı boş kalmasın: kapat düğmesinin solunda büyük, soluk hilal ve yıldız (süs; kenarlardan
+   taşan kısmı kırpılır). Konum .container hesabıyla aynı: sütunun sağ kenarından düğme payı kadar içeride. */
+@media (min-width:1024px){
+  .duyuru-kandil::after{content:"";position:absolute;top:50%;width:150px;height:150px;transform:translateY(-50%);
+    right:calc(max(var(--gutter),(100% - var(--container)) / 2) + 72px);
+    background:url(../img/duyuru/bayram.svg) center/contain no-repeat;opacity:.2;pointer-events:none}
+  .duyuru-kandil:has(.duyuru-link)::after{content:none}   /* bağlantı düğmesi hilalin önüne gelmesin */
+}
+
+/* Tablet: simge biraz küçülür. */
+@media (max-width:1023.98px){
+  .duyuru-simge{width:60px;height:60px}
+}
+/* Telefon: sıkı düzen; bağlantı metnin altına iner, kapat düğmesi sağ üst köşede. */
+@media (max-width:767.98px){
+  .duyuru-in{gap:var(--space-3);padding-block:var(--space-3);flex-wrap:wrap}
+  .duyuru[data-duyuru] .duyuru-in{padding-right:calc(var(--gutter) + 40px)}
+  .duyuru-simge{width:48px;height:48px;align-self:flex-start;margin-top:2px}
+  .duyuru-simge::before{inset:-18px}
+  .duyuru-metin{flex-basis:calc(100% - 48px - var(--space-3))}
+  .duyuru-ust{font-size:.6875rem}
+  .duyuru-alt{font-size:var(--fs-xs)}
+  .duyuru-link{margin-left:calc(48px + var(--space-3))}
+  .duyuru-kapat{top:6px;transform:none;right:calc(var(--gutter) - 8px)}
+}
+
+@media (forced-colors:active){
+  .duyuru{border-bottom:1px solid CanvasText}
+  .duyuru::before,.duyuru-simge::before{display:none}
+}
+@media print{.duyuru{display:none!important}}
+
+/* Şerit kapatılınca odak içeriğe (main) geçer; tüm içeriğin çevresine odak çerçevesi çizilmesin. */
+#icerik:focus{outline:none}
+
+/* Yönetim paneli önizlemesi (admin/duyurular/edit.php). */
+.duyuru-onizleme{margin:0 0 var(--space-5);border-radius:var(--radius);overflow:hidden}

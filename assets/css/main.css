@@ -258,7 +258,7 @@ sup,sub{font-size:max(12px,.75em);line-height:0}                       /* küç�
 @media (max-width:479.98px){.fld-row>.btn+.btn{margin-top:var(--space-2)}}   /* tek sütunda alt alta düğmeler bitişmesin */
 /* Yan yana alanlarda etiket | giriş | ipucu satırları hizalanır (subgrid). .fld en çok 3 doğrudan çocuk içermeli. */
 @supports (grid-template-rows:subgrid){@media (min-width:480px){.fld-row>.fld{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:6px;align-content:start}.fld-row>.fld>*{align-self:end}.fld-row>.fld>small,.fld-row>.fld>.muted{align-self:start}}}
-input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],input[type=date],input[type=month],input[type=time],input[type=search],input[type=tel],select,textarea{
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=url],input[type=date],input[type=datetime-local],input[type=month],input[type=time],input[type=search],input[type=tel],select,textarea{
   width:100%;min-height:var(--input-h);padding:10px 12px;font:inherit;font-size:16px;color:var(--color-text);background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);transition:border-color .15s,box-shadow .15s}
 input::placeholder,textarea::placeholder{color:var(--color-text-muted);opacity:.85}
 /* Açılır liste: özel ok (currentColor; ek görsel yok) */
@@ -1786,3 +1786,30 @@ img.img-koyu{display:none}
 
 /* Bordro araçları: uygulanan Hazine teşviki cümlesi (app/tools/maas/Tesvik.php; dış denetim F4) */
 .tesvik-uygulanan{font-size:var(--fs-sm);margin:var(--space-3) 0 0;padding-left:10px;border-left:3px solid var(--color-primary)}
+
+/* Ana listeleme sayfaları (ana sayfa, tüm araçlar, kategori, oranlar, rehberler) telefonda ve tablette: kartta başlık yeterli; araç
+   adları zaten ne yaptığını söylüyor, "…" ile kesilen açıklamalar listeyi taramayı zorlaştırıyordu. Açıklama sayfada kalır (arama
+   motoru ve geniş ekran için), yalnız gizlenir. Kart kuralları liste-sade sınıfıyla sınırlı; iç sayfalar (araç, makale, e-Arşiv
+   paneli) bu sınıfı kullanmaz. */
+@media (max-width:1023.98px){
+  .liste-sade{gap:var(--space-2)}
+  .liste-sade .tcard p,.liste-sade .ccard-body p{display:none}
+  .liste-sade .tcard{padding:var(--space-3) var(--space-4);align-items:center}
+  .liste-sade .tcard h3,.liste-sade .ccard h3{margin:0}
+  .liste-sade .tcard .ico-box{width:36px;height:36px}
+  .liste-sade .ccard{min-height:0;padding:var(--space-3) var(--space-4)}
+}
+/* Telefonda sayfa girişi iki satır; ana sayfa ve rehber/oranlar listelerindeki ara açıklamalar kısalır ya da gizlenir. Bu
+   sınıflar (facts-h, rb-h-sub, rd-*, rcard-s) yalnız bu liste şablonlarında var. */
+@media (max-width:767.98px){
+  .liste-bas .lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .facts-h>span,.rb-h-sub{display:none}
+  .rd-item-s,.rcard-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rd-hero-s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* Ana sayfa, mobil ve tablet: bağımsızlık beyanı arama ve kısayolların altına iner, küçük yazıyla; görünür kalır (resmî kurum
+   sanılmasın). */
+@media (max-width:1023.98px){
+  .hero>div{display:flex;flex-direction:column}
+  .hero .home-tanim{order:9;font-size:var(--fs-sm);color:var(--color-text-muted);margin:var(--space-4) 0 0}
+}

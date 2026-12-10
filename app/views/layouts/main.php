@@ -13,6 +13,7 @@ $toolCount = count(Tools::active());
 // Kategorili mega menü (_mega) ortak biçimde: partials/mega-menu.php (masaüstü) ve partials/mnav-cats.php (mobil akordeon).
 $cur = (new App\Core\Request())->path();
 $arkaPlan = App\Core\Hava\ArkaPlan::sayfa($cur); // hava durumuna göre arka plan; kapalıysa null
+$duyuru = App\Core\Duyuru::sayfa($cur); // üst bilginin altındaki duyuru şeridi; yoksa null
 $link = static fn (string $u, string $label): array => ['href' => path($u), 'label' => $label, 'current' => $cur === $u];
 $toolMega = [
     'cols' => array_map(static fn (array $c): array => [
@@ -96,7 +97,8 @@ $siteName = setting('site_name', 'Site Adı');
 <script src="<?= e(asset('js/tema.js')) ?>"></script>
 <?= App\Core\Theme::preloadTags() ?>
 <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
-<?= App\Core\Theme::styleTag() ?>
+<?php if ($duyuru): ?><link rel="stylesheet" href="<?= e(asset('css/duyuru.css')) ?>">
+<?php endif; ?><?= App\Core\Theme::styleTag() ?>
 <?= $this->section('head') ?>
 <?php if (setting('head_code') !== ''): ?><?= setting('head_code') ?>
 <?php endif; ?>
@@ -176,6 +178,7 @@ $siteName = setting('site_name', 'Site Adı');
     </nav>
   </div>
 </header>
+<?= $this->insert('partials/duyuru', ['duyuru' => $duyuru]) ?>
 
 <main id="icerik">
 <?= $this->section('content') ?>

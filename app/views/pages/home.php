@@ -56,14 +56,14 @@ $quick = array_slice($featured ?? [], 0, 4);
 <?php if ($featured): ?>
 <section class="container section">
   <div class="section-h"><h2>Sık kullanılan araçlar</h2><a href="<?= e(path('/araclar')) ?>">Tüm araçlar</a></div>
-  <div class="grid grid-feat"><?php foreach (array_slice($featured, 0, 9) as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t, 'ikon' => true]) ?><?php endforeach; ?></div>
+  <div class="grid grid-feat liste-sade"><?php foreach (array_slice($featured, 0, 9) as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t, 'ikon' => true]) ?><?php endforeach; ?></div>
 </section>
 <?php endif; ?>
 
 <section class="section section-alt">
   <div class="container">
     <div class="section-h"><h2>Kategoriler</h2></div>
-    <div class="grid">
+    <div class="grid liste-sade">
       <?php foreach ($groups as $g): $c = $g['category']; ?>
         <a class="ccard" href="<?= e(path('/kategori/' . $c['slug'])) ?>">
           <span class="ico-box"><?= icon($c['icon'] ?: 'calc') ?></span>

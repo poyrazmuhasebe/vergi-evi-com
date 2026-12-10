@@ -463,6 +463,9 @@ $media = [
     ['arka-plan-kar', 'Arka plan: kar', 'illustrasyon', 'assets/img/arka-plan/kar.svg', '', 80, 80, 'Karda; döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 55],
     ['arka-plan-sis', 'Arka plan: sis bantları', 'illustrasyon', 'assets/img/arka-plan/sis.svg', '', 600, 200, 'Siste; bandın genişliğine uzatılır. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 56],
     ['arka-plan-simsek', 'Arka plan: şimşek', 'illustrasyon', 'assets/img/arka-plan/simsek.svg', '', 60, 120, 'Fırtınada, sağ üstte. Maske olarak kullanılır: yalnız şekil (saydam zemin üstünde dolu alan) önemli, renk temaya göre CSS\'ten gelir.', 57],
+    ['duyuru-kandil', 'Duyuru: kandil simgesi', 'illustrasyon', 'assets/img/duyuru/kandil.svg', '', 96, 96, 'Kandil temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 70],
+    ['duyuru-bayram', 'Duyuru: hilal ve yıldız', 'illustrasyon', 'assets/img/duyuru/bayram.svg', '', 96, 96, 'Bayram temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 71],
+    ['duyuru-desen', 'Duyuru: zemin deseni', 'illustrasyon', 'assets/img/duyuru/desen.svg', '', 48, 48, 'Kandil ve bayram şeridinin zemininde döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil önemli, renk CSS\'ten gelir.', 72],
 ];
 
 // Yasal sayfalar ortak dosyadan (database/content/yasal-metinler.php; mevcut kurulumlara migration 0002 ile gider).

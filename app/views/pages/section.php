@@ -6,7 +6,7 @@ $dt = static fn (?string $d): string => $d ? '<time datetime="' . e(date('Y-m-d'
 ?>
 <div class="container">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <header class="section-head">
+  <header class="section-head liste-bas">
     <h1><?= e($title) ?></h1>
     <p class="lead"><?= e($desc) ?></p>
   </header>

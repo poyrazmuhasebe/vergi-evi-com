@@ -6,7 +6,8 @@ declare(strict_types=1);
  *  - WMO kodu → kategori, gündüz/gece yerel hesap, sağlayıcı yanıtının çözümü.
  *  - Saklanan durum: 1 saatlik yenileme, 6 saatte "notr"a düşme, kilit, ağ hatasında son iyi durumu koruma. Gerçek ağ yok: sahte sağlayıcı.
  *  - Sayfa: kapalıyken hiçbir iz yok; açıkken <html data-hava data-vakit>, yalnız gereken katmanlar, betik ve style niteliği yok; CSP aynı.
- *  - Animasyon ve eski hareketli sürüm/kütüphane kalıntısı yok.
+ *  - CSS: sabit tam görünüm katmanı, sabit düşük desen yoğunluğu (animasyon yok), kenar boşluğu hesabı,
+ *    renk parlaklık sınırı; eski hareketli sürüm/kütüphane kalıntısı yok.
  * dev/test-araclar.php tarafından yüklenir; $eq kullanılabilir.
  */
 
@@ -110,9 +111,10 @@ if ($apDb->driver() !== 'sqlite') {
 $eq('arka plan: sekiz katman media kaydı ve dosyası', array_map(static fn ($k, $key) => [$key, (string) (Media::find($key)['default_path'] ?? ''),
     is_file(ROOT_PATH . '/assets/img/arka-plan/' . $k . '.svg')], array_keys(ArkaPlan::GORSELLER), ArkaPlan::GORSELLER),
     array_map(static fn ($k, $key) => [$key, 'assets/img/arka-plan/' . $k . '.svg', true], array_keys(ArkaPlan::GORSELLER), ArkaPlan::GORSELLER));
+// Yalnız belge içi başvuru (url(#…), ör. sisin bulanıklık filtresi) serbest; dış kaynak yok.
 $eq('arka plan: SVG\'ler kendi içinde (betik, olay, bağlantı yok)', array_values(array_filter(array_keys(ArkaPlan::GORSELLER), static function (string $k): bool {
     $svg = (string) file_get_contents(ROOT_PATH . '/assets/img/arka-plan/' . $k . '.svg');
-    return (bool) preg_match('/<script|\son[a-z]+=|href=|url\(/i', $svg) || substr_count($svg, 'http') !== 1;
+    return (bool) preg_match('/<script|\son[a-z]+=|href=|url\((?!#)/i', $svg) || substr_count($svg, 'http') !== 1;
 })), []);
 
 // --- WMO eşlemesi ve sağlayıcı yanıtı
@@ -187,7 +189,10 @@ if (function_exists('posix_geteuid') && posix_geteuid() !== 0) {
 // --- Katmanlar
 $eq('arka plan: katmanlar (gündüz güneş, gece ay+yıldız, notr boş)', [ArkaPlan::katmanlar('acik', 'gunduz'), ArkaPlan::katmanlar('acik', 'gece'),
     ArkaPlan::katmanlar('firtina', 'gece'), ArkaPlan::katmanlar('notr', 'gunduz')],
-    [['gunes'], ['yildiz', 'ay'], ['yagmur', 'simsek', 'bulut b1', 'bulut b2', 'bulut b3'], []]);
+    [['gunes'], ['yildiz', 'ay'], ['yagmur', 'simsek', 'bulut b1', 'bulut b2', 'bulut b3', 'bulut b4', 'bulut b5'], []]);
+$eq('arka plan: kenar bulutları (b4, b5) bulutlu havalarda, güneşli/sisli havada yok', [ArkaPlan::katmanlar('parcali', 'gunduz'),
+    ArkaPlan::katmanlar('kapali', 'gece'), ArkaPlan::katmanlar('sis', 'gunduz'), ArkaPlan::katmanlar('acik', 'gunduz')],
+    [['gunes', 'bulut b1', 'bulut b2', 'bulut b4'], ['bulut b1', 'bulut b2', 'bulut b3', 'bulut b4', 'bulut b5'], ['sis'], ['gunes']]);
 
 // --- Sayfa: kapalı → iz yok
 Settings::set('arka_plan', 'yok');
@@ -201,7 +206,8 @@ Settings::set('arka_plan_vakit', 'gece');
 $apHtml = $apRender('/araclar/' . $apSlug);
 $eq('arka plan tum: <html> niteliği', (bool) preg_match('/<html lang="tr" data-hava="yagmur" data-vakit="gece">/', $apHtml), true);
 $eq('arka plan tum: yalnız gereken katmanlar', (string) (preg_match('#<div class="arka-plan" aria-hidden="true">(.*?)</div>#', $apHtml, $apM) ? $apM[1] : ''),
-    '<span class="ap-yagmur"><i></i></span><span class="ap-bulut ap-b1"><i></i></span><span class="ap-bulut ap-b2"><i></i></span>');
+    '<span class="ap-yagmur"><i></i></span><span class="ap-bulut ap-b1"><i></i></span><span class="ap-bulut ap-b2"><i></i></span>'
+    . '<span class="ap-bulut ap-b4"><i></i></span><span class="ap-bulut ap-b5"><i></i></span>');
 $eq('arka plan tum: betik yok, gövdede style niteliği ve bloğu yok, stil altbilgiden sonra', [
     (bool) preg_match('#<script[^>]*arka-plan#', $apHtml), (bool) preg_match('/\sstyle="/i', (string) strstr($apHtml, '</footer>')),
     str_contains($apHtml, '--ap-m-'), strpos($apHtml, 'css/arka-plan.css') > strpos($apHtml, '</footer>')], [false, false, false, true]);
@@ -231,7 +237,79 @@ foreach ($apAyarlar as $i => $k) {
 
 // --- CSS: statik (animasyon/geçiş yok), varsayılan maske yolları media kaydıyla aynı, iki tema seçicisi, baskıda gizli
 $apCss = (string) file_get_contents(ROOT_PATH . '/assets/css/arka-plan.css');
-$eq('arka plan css: animasyon ve geçiş yok', (bool) preg_match('/@keyframes|animation|transition|will-change/i', $apCss), false);
+// Yorumlar ayıklanır: kuralları açıklayan metin denetimi yanıltmasın.
+$apKural = (string) preg_replace('#/\*.*?\*/#s', '', $apCss);
+// Bir @-bloğunun içeriği (süslü parantezler eşlenerek); yoksa null.
+$apBlok = static function (string $css, string $bas): ?string {
+    $i = strpos($css, $bas);
+    if ($i === false) {
+        return null;
+    }
+    $i += strlen($bas);
+    for ($d = 1, $j = $i; $j < strlen($css) && $d > 0; $j++) {
+        $d += ['{' => 1, '}' => -1][$css[$j]] ?? 0;
+    }
+    return substr($css, $i, $j - $i - 1);
+};
+// Desenler sabit ve düşük yoğunlukta: animasyon, geçiş, will-change ve kare tanımı yok (kaydırmaya bağlı yoğunluk geniş ekranda
+// her karede yeniden birleştirme maliyeti getiriyordu).
+$eq('arka plan css: animasyon/geçiş/will-change yok, desen yoğunluğu %55', [
+    (bool) preg_match('/transition|will-change|animation|@keyframes/i', $apKural),
+    (bool) preg_match('/\.ap-yagmur,\.ap-kar,\.ap-sis\{top:var\(--header-h\);left:0;right:0;bottom:45%;opacity:\.55;/', $apKural),
+], [false, true]);
+// Sabit katman: tam görünüm alanı (lvh, vh yedeği önce), kendi içine kapalı, desenler aşağı doğru maskeyle solar
+$eq('arka plan css: sabit, 100vh yedeği + 100lvh, contain:strict, desen maskesi', [
+    (bool) preg_match('/\.arka-plan\{[^}]*position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;[^}]*contain:strict;/', $apKural),
+    (bool) preg_match('/position:absolute;top:0;left:0;right:0;height:min\(78vh/', $apKural),
+    (bool) preg_match('/\.ap-yagmur,\.ap-kar,\.ap-sis\{[^}]*mask-image:linear-gradient\(180deg,#000 0,[^}]*#000 25%,[^}]*transparent\)/', $apKural),
+    (bool) preg_match('/@supports \(color:color-mix\(in srgb,red,blue\)\)\{\s*\.arka-plan\{background:linear-gradient/', $apKural),
+], [true, false, true, true]);
+// Kenar boşluğu main.css'teki .container ile aynı hesap; kenar bulutları yalnız geniş ekranda
+$apMain = (string) file_get_contents(ROOT_PATH . '/assets/css/main.css');
+$eq('arka plan css: kenar boşluğu --container/--gutter ile, kenar bulutları ≥1280 px', [
+    str_contains($apKural, '.arka-plan{--ap-kenar:max(var(--gutter),calc((100% - var(--container)) / 2))}'),
+    str_contains($apMain, '.container{max-width:calc(var(--container) + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}'),
+    (bool) preg_match('/\.ap-b1,\.ap-b3,\.ap-b4,\.ap-b5\{display:none;/', $apKural),
+    str_contains((string) $apBlok($apKural, '@media (min-width:1280px){'), '.ap-b1,.ap-b3,.ap-b4,.ap-b5{display:block}'),
+    (bool) preg_match('/\.arka-plan>span\{position:absolute;display:block\}/', $apKural),
+], [true, true, true, true, false]);
+$eq('arka plan: sis bulanıklığı görselde, CSS filtresi yok', [str_contains($apKural, 'filter:'),
+    str_contains((string) file_get_contents(ROOT_PATH . '/assets/img/arka-plan/sis.svg'), '<feGaussianBlur')], [false, true]);
+// Renk sınırı: açık temada her gök/katman rengi ve degradenin color-mix ara tonları göreli parlaklık > 0,68, koyu temada < 0,051
+$apHex = [];
+preg_match_all('/--([\w-]+):\s*(#[0-9A-Fa-f]{6})/', $apMain, $apM, PREG_SET_ORDER);
+foreach ($apM as $m) {
+    $apHex[$m[1]] ??= $m[2];
+}
+$apL = static function (string $hex): float {
+    $c = array_map(static fn ($v) => ($v /= 255) <= 0.03928 ? $v / 12.92 : (($v + 0.055) / 1.055) ** 2.4, array_map('hexdec', str_split(ltrim($hex, '#'), 2)));
+    return 0.2126 * $c[0] + 0.7152 * $c[1] + 0.0722 * $c[2];
+};
+$apKaris = static fn (string $a, string $b, float $t): string => '#' . implode('', array_map(static fn ($x, $y) => sprintf('%02X', (int) round(hexdec($x) * $t + hexdec($y) * (1 - $t))),
+    str_split(ltrim($a, '#'), 2), str_split(ltrim($b, '#'), 2)));
+$apSinirDisi = [];
+$apSay = 0;
+preg_match_all('/([^{}]+)\{([^{}]*--ap-(?:gok|gunes|ay|yildiz|bulut|yagmur|kar|sis|simsek):[^{}]*)\}/', $apKural, $apR, PREG_SET_ORDER);
+foreach ($apR as [, $sec, $dek]) {
+    $koyu = str_contains($sec, 'data-theme="dark"') || str_contains($sec, ':not([data-theme="light"])');
+    preg_match_all('/--ap-(gok|gunes|ay|yildiz|bulut|yagmur|kar|sis|simsek):(#[0-9A-Fa-f]{6}|var\(--([\w-]+)\))/', $dek, $apD, PREG_SET_ORDER);
+    foreach ($apD as $d) {
+        $hex = isset($d[3]) ? ($apHex[$d[3]] ?? '#000000') : $d[2];
+        $renkler = [$hex];
+        if ($d[1] === 'gok') {
+            foreach ([0.55, 0.22, 0.10] as $t) {
+                $renkler[] = $apKaris($hex, $koyu ? $apHex['night-950'] : $apHex['sand-100'], $t);
+            }
+        }
+        foreach ($renkler as $r) {
+            $apSay++;
+            if ($koyu ? $apL($r) >= 0.051 : $apL($r) <= 0.68) {
+                $apSinirDisi[] = trim($sec) . ' --ap-' . $d[1] . ' ' . $r;
+            }
+        }
+    }
+}
+$eq('arka plan css: renkler ve degrade ara tonları parlaklık sınırında (açık > 0,68, koyu < 0,051)', [$apSay > 60, $apSinirDisi], [true, []]);
 $eq('arka plan css: varsayılan maske yolları', array_values(array_filter(array_keys(ArkaPlan::GORSELLER),
     static fn ($k) => !str_contains($apCss, 'var(--ap-m-' . $k . ',url(../img/arka-plan/' . $k . '.svg))'))), []);
 $eq('arka plan css: koyu tema iki seçiciyle, baskıda ve yüksek kontrastta gizli', [
@@ -249,5 +327,5 @@ $eq('arka plan: Open-Meteo isteğinde site kimliği yok, zaman aşımı ≤ 3 sn
 
 // --- Eski hareketli sürüm ve kütüphane kalıntısı yok
 $eq('arka plan: Vanta/three, betik ve durdurma düğmesi kalıntısı yok', [is_dir(ROOT_PATH . '/assets/vendor'), is_file(ROOT_PATH . '/assets/js/arka-plan.js'),
-    (bool) preg_match('/vanta|three\.min|arka-plan-dugme|prefers-reduced-motion/i', $apCss . (string) file_get_contents(APP_PATH . '/views/partials/arka-plan.php')),
+    (bool) preg_match('/vanta|three\.min|arka-plan-dugme/i', $apCss . (string) file_get_contents(APP_PATH . '/views/partials/arka-plan.php')),
     stripos((string) file_get_contents(ROOT_PATH . '/docs/MIMARI_VE_VERITABANI.md'), 'vanta') !== false], [false, false, false, false]);
