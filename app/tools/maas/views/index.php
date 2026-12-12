@@ -70,6 +70,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
       <small class="muted">Karşılaştırma seçiliyken "Yıl içi zam" alanları kullanılmaz. Aynı yıl zamsız ve zamlı iki bordro hesaplanır.</small>
     </details>
     <button class="btn btn-primary btn-block mt-4" type="submit">Net maaşı hesapla</button>
+    <?= $this->insert('tool:maas/ters-yon', ['yon' => 'nete']) ?>
   </form>
 
   <section class="tool-result">

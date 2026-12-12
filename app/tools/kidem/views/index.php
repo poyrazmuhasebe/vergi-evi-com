@@ -52,7 +52,9 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
     </div>
     <label class="fld"><span>Son aylık brüt ücret</span>
       <span class="input-suffix"><input type="text" name="brut" inputmode="decimal" autocomplete="off" value="<?= e($in['brut']) ?>" placeholder="Örn. 45.000,00" required<?= $inv('brut') ?>><b>TL</b></span>
-      <small>Çıkış tarihindeki aylık brüt (çıplak) ücret.</small>
+      <?php /* Netten brüte her ay farklı brüt verir (kümülatif vergi) ve yalnız yürürlükteki yılın parametreleriyle hesaplar;
+         bu yüzden yol, çıkış ayının satırına ve o yıla bağlanır. Gömmede site içi bağlantı basılmaz. */ ?>
+      <small>Çıkış tarihindeki aylık brüt (çıplak) ücret; son bordroda yazar.<?php if (!App\Core\Embed::active()): ?> Bordro yoksa ve çıkış <?= e($yil) ?> içindeyse yan haklar hariç neti <a href="<?= e(path('/araclar/netten-brute-maas-hesaplama')) ?>">Netten Brüte Maaş Hesaplama</a> aracına girin, tablodan çıkış ayının "Gereken brüt" değerini alın.<?php endif; ?></small>
     </label>
     <label class="fld"><span>Düzenli ek ödemeler (aylık)</span>
       <span class="input-suffix"><input type="text" name="ekler" inputmode="decimal" autocomplete="off" value="<?= e($in['ekler']) ?>" placeholder="Örn. 3.000,00"<?= $inv('ekler') ?>><b>TL</b></span>

@@ -33,6 +33,7 @@ $inv = static fn (string $n): string => in_array($n, (array) $hataAlan, true) ? 
     </label>
     <?= $this->insert('tool:maas/tesvik-secimi', ['p' => $p, 'secili' => $in['isyeri'], 'onek' => 'nb', 'inv' => $inv('isyeri')]) /* gereken brütü değiştirmez, yalnız işveren maliyetini */ ?>
     <button class="btn btn-primary btn-block mt-4" type="submit">Brüt ücreti bul</button>
+    <?= $this->insert('tool:maas/ters-yon', ['yon' => 'brute']) ?>
   </form>
 
   <section class="tool-result">

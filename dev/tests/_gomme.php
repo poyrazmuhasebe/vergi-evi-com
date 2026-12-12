@@ -84,6 +84,31 @@ $eq('araç sayfası: gömme kodu ve yazdırma başlığı', [
     str_contains($gmN, 'Bu aracı sitenize ekleyin'), str_contains($gmN, 'data-copy-embed'), str_contains($gmN, 'print-head'),
     str_contains($gmN, 'data-print-inputs'), str_contains($gmN, e(url('/araclar/kdv-hesaplama')) . '</p>'), Embed::active(),
 ], [Embed::enabled(), Embed::enabled(), true, true, true, false]);
+// Brütten nete ve netten brüte araçları formun altındaki bilgi kutusuyla birbirine bağlanır; gömmede kutu basılmaz
+$gmTy = static function (string $h, string $hedef): array {
+    $kutu = preg_match_all('~<p class="alert alert-info ters-yon[^"]*">(.*?)</p>~s', $h, $m) === 1 ? $m[1][0] : '';
+    return [$kutu !== '', str_contains($kutu, 'href="' . e(path('/araclar/' . $hedef)) . '"')];
+};
+$eq('maaş araçları: karşı araca bilgi kutusu', [
+    $gmTy($gmRender('maas-hesaplama', false), 'netten-brute-maas-hesaplama'),
+    $gmTy($gmRender('netten-brute-maas-hesaplama', false), 'maas-hesaplama'),
+], [[true, true], [true, true]]);
+$eq('maaş araçları: gömmede bilgi kutusu yok', [
+    str_contains($gmRender('maas-hesaplama', true), 'ters-yon'), str_contains($gmRender('netten-brute-maas-hesaplama', true), 'ters-yon'),
+], [false, false]);
+$gmActive->setValue(null, false);
+// Kıdemde brüt ücret yardım satırı önce bordroyu gösterir; yürürlükteki yıl içindeki çıkışta netten brüte tablosunun çıkış ayı satırına bağlanır; gömmede yalnız ilk cümle kalır
+$gmKy = static function (string $h): array {
+    $yardim = preg_match('~<input type="text" name="brut".*?<small>(.*?)</small>~s', $h, $m) === 1 ? $m[1] : '';
+    return [
+        str_contains($yardim, 'Çıkış tarihindeki aylık brüt (çıplak) ücret; son bordroda yazar.'),
+        str_contains($yardim, 'href="' . e(path('/araclar/netten-brute-maas-hesaplama')) . '"'),
+        str_contains($yardim, 'çıkış ayının "Gereken brüt"') && str_contains($yardim, 'çıkış ' . e(App\Core\Tax::get('parametre_yili')) . ' içindeyse'), str_contains($yardim, 'target='),
+    ];
+};
+$eq('kıdem: brüt ücret yardımında netten brüte bağlantısı', $gmKy($gmRender('kidem-tazminati-hesaplama', false)), [true, true, true, false]);
+$eq('kıdem: gömmede brüt ücret yardımında bağlantı yok', $gmKy($gmRender('kidem-tazminati-hesaplama', true)), [true, false, false, false]);
+$gmActive->setValue(null, false);
 $gmV = $gmRender('vkn-dogrulama', false);
 $eq('araç sayfası: VKN\'de gömme kodu yok', str_contains($gmV, 'Bu aracı sitenize ekleyin'), false);
 
