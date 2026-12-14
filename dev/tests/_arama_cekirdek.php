@@ -126,7 +126,7 @@ $acKn = Search::ara('ankara bilinmeyen kurum telefon');
 $acKurumKart = array_values(array_filter($acKn['gruplar'], static fn ($g) => $g['kod'] === 'kayitlar'))[0]['kart'] ?? null;
 $eq('arama çekirdek: kurum niyeti eşleşme yoksa da rehber kartı', str_starts_with((string) ($acKurumKart['url'] ?? ''), path('/kurum-numaralari?q=')), true);
 // Geçmiş olay geri planda: aynı başlıklı geçmiş ve gelecek olay
-$ac->insert('takvim', ['tarih' => date('Y-m-d', strtotime('-20 days')), 'baslik' => 'Zqtakvimolay beyannamesi', 'aciklama' => 'geçmiş', 'tur' => 'diger',
+$acGecmisId = $ac->insert('takvim', ['tarih' => date('Y-m-d', strtotime('-20 days')), 'baslik' => 'Zqtakvimolay beyannamesi', 'aciklama' => 'geçmiş', 'tur' => 'diger',
     'is_active' => 1, 'created_at' => $acSimdi, 'updated_at' => $acSimdi]);
 $acGelecekId = $ac->insert('takvim', ['tarih' => date('Y-m-d', strtotime('+200 days')), 'baslik' => 'Zqtakvimolay beyannamesi', 'aciklama' => 'gelecek',
     'tur' => 'diger', 'is_active' => 1, 'created_at' => $acSimdi, 'updated_at' => date('Y-m-d H:i:s', time() + 5)]);
@@ -134,7 +134,16 @@ App\Core\Takvim::flush();
 Cache::clear();
 Dizin::sifirla();
 Search::flush();
-$eq('arama çekirdek: geçmiş takvim olayı geri planda', Search::ara('zqtakvimolay')['en_iyi']['url'] ?? null, path('/beyanname-takvimi#t-' . $acGelecekId));
+$acZq = Search::ara('zqtakvimolay');
+$acZqUrl = [];
+foreach ($acZq['gruplar'] as $g) {
+    foreach ($g['ogeler'] ?? [] as $o) {
+        $acZqUrl[] = (string) ($o['url'] ?? '');
+    }
+}
+$eq('arama çekirdek: geçmiş takvim olayı sonuçlarda yok, gelecek olay en iyi sonuç', [
+    $acZq['en_iyi']['url'] ?? null, in_array(path('/beyanname-takvimi#t-' . $acGecmisId), $acZqUrl, true),
+], [path('/beyanname-takvimi#t-' . $acGelecekId), false]);
 
 // --- Kişisel veri: aranmaz, yönlendirilir, günlüğe yazılmaz, değer URL'ye konmaz
 $ac->delete('arama_kayitlari', '1 = 1');

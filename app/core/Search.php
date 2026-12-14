@@ -894,9 +894,9 @@ final class Search
                     $s *= 1.4;
                 }
                 if ($b['tarih'] !== '') {
-                    // Takvim: geçmiş olaylar geri planda, yaklaşan olay öne
+                    // Takvim: son günü geçmiş olay sonuçlara girmez (takvim sayfası onu artık listelemez, çapa boşa çıkar); yaklaşan olay öne
                     if ($b['tarih'] < $bugun) {
-                        $s *= 0.5;
+                        continue;
                     } else {
                         $gun = (strtotime($b['tarih']) - strtotime($bugun)) / 86400;
                         $s *= 1.0 + 0.25 * (1.0 - min(365.0, $gun) / 365.0);

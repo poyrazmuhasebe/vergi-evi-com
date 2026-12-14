@@ -1335,11 +1335,6 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 .takvim-ay h2{font-size:var(--fs-lg);border-bottom:2px solid var(--color-accent-bright);padding:6px 0;margin:0;position:sticky;top:var(--header-h);z-index:2;background:var(--color-bg)}
 .takvim-liste{list-style:none;margin:0;padding:0}
 .takvim-kayit{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--color-border);scroll-margin-top:calc(var(--header-h) + 56px)}
-.takvim-kayit.is-gecti{color:var(--color-text-muted)}
-.takvim-gecmis{margin:var(--space-6) 0;border-top:1px solid var(--color-border);padding-top:var(--space-4)}
-.takvim-gecmis>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2)}
-.takvim-gecmis>summary h2{display:inline;margin:0;font-size:var(--fs-lg)}
-.takvim-gecmis[open]>summary{margin-bottom:var(--space-4)}
 .takvim-kayit.is-siradaki{border-left:4px solid var(--color-accent-bright);padding-inline:12px;background:var(--color-accent-soft)}
 .takvim-tarih{margin:0;line-height:1.3}
 .takvim-tarih time{display:block;font-weight:700}

@@ -15,7 +15,7 @@ $sirId = $siradaki ? (int) $siradaki['id'] : 0;
     Hafta sonuna ya da resmî tatile denk gelen son günler izleyen ilk iş gününe kaydırılmıştır (VUK md. 18).</p>
   </header>
 
-  <?php /* m10: ana uyarı her zaman görünür (summary); ayrıntılar katlanır — telefonda sayfa kısalır. */ ?>
+  <?php /* Ana uyarı her zaman görünür (summary); ayrıntılar katlanır — telefonda sayfa kısalır. */ ?>
   <details class="alert alert-warning takvim-uyari">
     <summary><strong><?= e(TC::UYARI) ?></strong> <span class="takvim-uyari-ac">Ayrıntılar</span></summary>
     <p>Arife günleri ve 28 Ekim yarım gün tatildir; süre bu günlerde uzamaz. Form Ba ve Form Bs bildirimleri Eylül 2024 döneminden itibaren
@@ -29,7 +29,7 @@ $sirId = $siradaki ? (int) $siradaki['id'] : 0;
       <label for="tay">Ay</label>
       <select id="tay" name="ay">
         <option value="">Tüm aylar</option>
-        <?php foreach (T::AYLAR as $n => $ad): ?><option value="<?= $n ?>"<?= $f['ay'] === $n ? ' selected' : '' ?>><?= e($ad) ?></option><?php endforeach; ?>
+        <?php foreach ($aylar as $ym => $ad): ?><option value="<?= e($ym) ?>"<?= $f['ay'] === $ym ? ' selected' : '' ?>><?= e($ad) ?></option><?php endforeach; ?>
       </select>
     </div>
     <div class="fld">
@@ -53,8 +53,8 @@ $sirId = $siradaki ? (int) $siradaki['id'] : 0;
   </form>
 
   <p class="takvim-sayi">
-    <?= $f['aktif'] ? e($say . ' kayıt bulundu (toplam ' . $toplam . ').') : e($toplam . ' kayıt.') ?><?php if ($gecmisSay > 0): ?> <span class="muted"><?= e(($say - $gecmisSay) . ' kayıt bu ay ve sonrasında; geçmiş aylar sayfanın sonunda.') ?></span><?php endif; ?>
-    <a class="btn btn-ghost btn-sm" href="<?= e($icsUrl) ?>" download><?= icon('calendar') ?> <?= $f['aktif'] ? 'Bu listeyi' : 'Tümünü' ?> takvime ekle (.ics)</a>
+    <?= $f['aktif'] ? e($say . ' kayıt bulundu (bugünden itibaren toplam ' . $toplam . ').') : e('Bugünden itibaren ' . $toplam . ' kayıt.') ?>
+    <?php if ($say > 0): ?><a class="btn btn-ghost btn-sm" href="<?= e($icsUrl) ?>" download><?= icon('calendar') ?> <?= $f['aktif'] ? 'Bu listeyi' : 'Tümünü' ?> takvime ekle (.ics)</a><?php endif; ?>
   </p>
 
   <details class="takvim-abone embed-code">
@@ -83,43 +83,33 @@ $sirId = $siradaki ? (int) $siradaki['id'] : 0;
 
   <?php if ($f['tur'] === 'babs'): ?>
     <p class="muted">Form Ba ve Form Bs bildirimleri 565 Sıra No.lu VUK Genel Tebliği ile Eylül 2024 döneminden itibaren kaldırılmıştır; verilecek bildirim yoktur.</p>
-  <?php elseif (!$gruplar && !$gecmis): ?>
-    <p class="muted">Seçtiğiniz ay ve türde kayıt yok. Süzgeçleri değiştirin ya da temizleyin.</p>
+  <?php elseif (!$gruplar && $f['aktif']): ?>
+    <p class="muted">Seçtiğiniz süzgeçlerde bugün ve sonrasına ait son gün yok. Süzgeçleri değiştirin ya da temizleyin.</p>
   <?php elseif (!$gruplar): ?>
-    <p class="muted">Bu süzgeçte bu ay ve sonrasına ait kayıt yok; süresi geçmiş kayıtlar aşağıdaki "Geçmiş aylar" bölümündedir.</p>
+    <p class="muted">Bugün ve sonrası için takvimde kayıt yok.</p>
   <?php endif; ?>
 
-  <?php $ayBolumu = static function (string $ym, array $liste, string $hb = 'h2') use ($sirId, $bugun, $araclar): void {
-    [$gy, $gm] = array_map('intval', explode('-', $ym)); ?>
-  <section class="takvim-ay" aria-labelledby="ay-<?= e($ym) ?>">
-    <<?= $hb ?> id="ay-<?= e($ym) ?>"><?= e(T::donem($gy, $gm)) ?></<?= $hb ?>>
+  <?php foreach ($gruplar as $ym => $liste): [$gy, $gm] = array_map('intval', explode('-', (string) $ym)); ?>
+  <section class="takvim-ay" aria-labelledby="ay-<?= e((string) $ym) ?>">
+    <h2 id="ay-<?= e((string) $ym) ?>"><?= e(T::donem($gy, $gm)) ?></h2>
     <ol class="takvim-liste">
-    <?php foreach ($liste as $r): $d = new DateTimeImmutable((string) $r['tarih']); $id = (int) $r['id']; $sira = $id === $sirId; $gecti = (string) $r['tarih'] < $bugun; ?>
-      <li class="takvim-kayit<?= $sira ? ' is-siradaki' : '' ?><?= $gecti ? ' is-gecti' : '' ?>" id="t-<?= $id ?>">
+    <?php foreach ($liste as $r): $d = new DateTimeImmutable((string) $r['tarih']); $id = (int) $r['id']; $sira = $id === $sirId; ?>
+      <li class="takvim-kayit<?= $sira ? ' is-siradaki' : '' ?>" id="t-<?= $id ?>">
         <p class="takvim-tarih"><time datetime="<?= e($d->format('Y-m-d')) ?>"><span class="tg"><?= (int) $d->format('j') ?></span> <?= e(T::AYLAR[(int) $d->format('n')]) ?></time>
-          <span class="tgun"><?= e(T::gunAdi($d)) ?></span><?php if ($sira): ?> <span class="badge badge-info">Sıradaki</span><?php elseif ($gecti): ?> <span class="badge">Süresi geçti</span><?php endif; ?></p>
+          <span class="tgun"><?= e(T::gunAdi($d)) ?></span><?php if ($sira): ?> <span class="badge badge-info">Sıradaki</span><?php endif; ?></p>
         <div class="takvim-icerik">
           <h3><?= e($r['baslik']) ?> <span class="badge"><?= e(T::TURLER[$r['tur']] ?? 'Diğer') ?></span><?php if (T::teyitGerekli($r)): ?> <span class="badge badge-warn" title="GİB takvimi ya da duyurusuyla teyit edilmelidir">Teyit edilmeli</span><?php endif; ?></h3>
           <?php if ((string) $r['aciklama'] !== ''): ?><p><?= e($r['aciklama']) ?></p><?php endif; ?>
           <?php if ((string) $r['kaynak'] !== ''): ?><p class="takvim-kaynak">Dayanak: <?= e($r['kaynak']) ?></p><?php endif; ?>
           <p class="takvim-bag">
             <?php if ($r['arac_slug'] !== '' && isset($araclar[$r['arac_slug']])): ?><a href="<?= e(path('/araclar/' . $r['arac_slug'])) ?>"><?= e($araclar[$r['arac_slug']]) ?></a><?php endif; ?>
-            <?php if (!$gecti): ?><a href="<?= e(path('/beyanname-takvimi/' . $id . '.ics')) ?>" download rel="nofollow">Takvime ekle<span class="sr-only">: <?= e($r['baslik']) ?></span></a><?php endif; ?>
+            <a href="<?= e(path('/beyanname-takvimi/' . $id . '.ics')) ?>" download rel="nofollow">Takvime ekle<span class="sr-only">: <?= e($r['baslik']) ?></span></a>
           </p>
         </div>
       </li>
     <?php endforeach; ?>
     </ol>
   </section>
-  <?php }; ?>
-
-  <?php foreach ($gruplar as $ym => $liste) { $ayBolumu((string) $ym, $liste); } ?>
-
-  <?php if ($gecmis): ?>
-  <details class="takvim-gecmis" id="gecmis-aylar">
-    <summary><h2>Geçmiş aylar</h2> <span class="muted">(<?= e((string) $gecmisSay) ?> kayıt, süresi dolmuş)</span></summary>
-    <?php foreach ($gecmis as $ym => $liste) { $ayBolumu((string) $ym, $liste, 'h3'); } ?>
-  </details>
-  <?php endif; ?>
+  <?php endforeach; ?>
 </div>
 <script src="<?= e(asset('js/derin-baglanti.js')) ?>" defer></script>

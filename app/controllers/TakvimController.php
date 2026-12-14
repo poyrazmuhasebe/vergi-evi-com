@@ -21,27 +21,22 @@ final class TakvimController extends Controller
     public function index(Request $req): void
     {
         $f = self::filters($req);
+        $bugun = self::bugun();
         $all = Takvim::active();
-        $rows = self::filter($all, $f);
-        $bugun = (new \DateTimeImmutable('today'))->format('Y-m-d');
-        $siradaki = Takvim::siradaki($rows, $bugun);
-
-        // Bu ay ve sonrası öne; önceki aylar sayfanın sonunda daraltılmış "Geçmiş aylar" bölümünde (çapa bağlantısı açar)
-        $ayBasi = substr($bugun, 0, 7) . '-01';
-        $gruplar = [];
-        $gecmis = [];
-        $gecmisSay = 0;
-        foreach ($rows as $r) {
-            $ym = substr((string) $r['tarih'], 0, 7);
-            if ((string) $r['tarih'] < $ayBasi) {
-                $gecmis[$ym][] = $r;
-                $gecmisSay++;
-            } else {
-                $gruplar[$ym][] = $r;
-            }
+        // Sayfa yalnız bugün ve sonrasını gösterir: son günü geçmiş kayıt listede yer almaz, bugün son gün olan kalır.
+        $gelecek = self::gelecek($all, $bugun);
+        $rows = self::filter($gelecek, $f);
+        // "Sıradaki" ay süzgecinden bağımsızdır (Ocak seçiliyken Aralık'taki son gün sıradakidir); listede yoksa gösterilmez.
+        $siradaki = Takvim::siradaki(self::filter($gelecek, ['ay' => ''] + $f), $bugun);
+        if ($siradaki !== null && !in_array((int) $siradaki['id'], array_map(static fn ($r) => (int) $r['id'], $rows), true)) {
+            $siradaki = null;
         }
-        krsort($gecmis); // en yakın geçmiş ay üstte
-        $yilMetni = Takvim::yilMetni($all, $bugun);
+
+        $gruplar = [];
+        foreach ($rows as $r) {
+            $gruplar[substr((string) $r['tarih'], 0, 7)][] = $r;
+        }
+        $yilMetni = Takvim::yilMetni($gelecek, $bugun); // başlıktaki yıllar sayfada gösterilen kayıtlarla aynı
 
         $araclar = [];
         foreach (Tools::active() as $t) {
@@ -53,7 +48,7 @@ final class TakvimController extends Controller
             'description' => '{yil} vergi beyanname ve ödeme son günleri: KDV, muhtasar ve prim hizmet, damga, geçici vergi, gelir ve kurumlar vergisi, SGK ve e-Defter; takvime ekleyin.',
             'canonical' => '/beyanname-takvimi',
         ]);
-        // {yil} (seo_meta 'takvim' varsayılanı, migration 0072): yıl sabit yazılmaz, yıl devrinde eskimez
+        // {yil}: yıl sabit yazılmaz, yıl devrinde eskimez
         foreach (['title', 'description', 'ogTitle', 'ogDescription'] as $k) {
             $seo->{$k} = Takvim::yerTut((string) $seo->{$k}, $yilMetni);
         }
@@ -68,20 +63,32 @@ final class TakvimController extends Controller
         ]);
 
         $this->view('pages/takvim', [
-            'seo' => $seo, 'f' => $f, 'gruplar' => $gruplar, 'gecmis' => $gecmis, 'gecmisSay' => $gecmisSay, 'toplam' => count($all), 'say' => count($rows),
-            'siradaki' => $siradaki, 'bugun' => $bugun, 'araclar' => $araclar, 'yil' => $yilMetni,
-            'icsUrl' => path('/beyanname-takvimi.ics') . self::query($f),
-            // Abonelik adresi ay süzgecini taşımaz (tek aya abonelik anlamsız); kitle ve tür süzgeci korunur.
-            'aboneUrl' => url('/beyanname-takvimi.ics') . self::query(['ay' => 0] + $f),
+            'seo' => $seo, 'f' => $f, 'gruplar' => $gruplar, 'toplam' => count($gelecek), 'say' => count($rows),
+            'aylar' => self::aySecenekleri($gelecek, $f['ay']),
+            'siradaki' => $siradaki, 'araclar' => $araclar, 'yil' => $yilMetni,
+            // İndirilen dosya sayfadaki listenin kopyasıdır (yalnız bugün ve sonrası).
+            'icsUrl' => path('/beyanname-takvimi.ics') . self::query(['gelecek' => true] + $f),
+            // Abonelik geçmişi de taşır (takvim uygulamasındaki geçmiş son günler silinmesin) ve ay süzgecini almaz
+            // (tek aya abonelik anlamsız); kitle ve tür süzgeci korunur.
+            'aboneUrl' => url('/beyanname-takvimi.ics') . self::query(['ay' => '', 'gelecek' => false] + $f),
         ]);
     }
 
+    /**
+     * Süzgeçli ya da süzgeçsiz tüm liste. Varsayılan geçmiş kayıtları da içerir (abonelik adresi bu biçimdedir);
+     * ?gelecek=1 yalnız bugün ve sonrasını verir (sayfadaki indirme bağlantısı).
+     */
     public function icsAll(Request $req): void
     {
         $f = self::filters($req);
-        $rows = self::filter(Takvim::active(), $f);
+        $rows = Takvim::active();
+        if ($f['gelecek']) {
+            $rows = self::gelecek($rows, self::bugun());
+        }
+        $rows = self::filter($rows, $f);
         $ad = 'Beyanname ve Ödeme Takvimi' . ($f['kitle'] !== '' ? ' — ' . Takvim::KITLELER[$f['kitle']][0] : '')
-            . ($f['tur'] !== '' ? ' — ' . Takvim::TURLER[$f['tur']] : '') . ($f['ay'] > 0 ? ' — ' . Takvim::AYLAR[$f['ay']] : '');
+            . ($f['tur'] !== '' ? ' — ' . Takvim::TURLER[$f['tur']] : '')
+            . ($f['ay'] !== '' ? ' — ' . Takvim::donem((int) substr($f['ay'], 0, 4), (int) substr($f['ay'], 5, 2)) : '');
         self::sendIcs($rows, $ad, 'beyanname-takvimi.ics');
     }
 
@@ -119,30 +126,100 @@ final class TakvimController extends Controller
         exit;
     }
 
-    /** @return array{ay:int, tur:string, kitle:string, aktif:bool} */
+    /** Sabit "bugün" (Y-m-d; testler), null → gerçek gün. */
+    private static ?string $bugunSabit = null;
+
+    public static function bugunAyarla(?string $ymd): void
+    {
+        self::$bugunSabit = $ymd;
+    }
+
+    public static function bugun(): string
+    {
+        return self::$bugunSabit ?? (new \DateTimeImmutable('today'))->format('Y-m-d');
+    }
+
+    /** @param array<int, array> $rows @return array<int, array> bugün ve sonrasındaki kayıtlar */
+    public static function gelecek(array $rows, string $bugun): array
+    {
+        return array_values(array_filter($rows, static fn ($r) => (string) $r['tarih'] >= $bugun));
+    }
+
+    /**
+     * Ay süzgecinin seçenekleri (değer YYYY-MM => "Ocak 2027"): kitle/tür süzgecinden bağımsız, verilen (gelecek) kayıtların ayları.
+     * Seçili ay listede yoksa (kayıtları bitmiş ya da elle yazılmış ay) o da eklenir; seçim kutusu süzgeci doğru göstersin.
+     * @param array<int, array> $rows @return array<string, string>
+     */
+    public static function aySecenekleri(array $rows, string $secili = ''): array
+    {
+        $aylar = [];
+        foreach ($rows as $r) {
+            $aylar[substr((string) $r['tarih'], 0, 7)] = true;
+        }
+        if ($secili !== '') {
+            $aylar[$secili] = true;
+        }
+        ksort($aylar);
+        $out = [];
+        foreach (array_keys($aylar) as $ym) {
+            $out[(string) $ym] = Takvim::donem((int) substr((string) $ym, 0, 4), (int) substr((string) $ym, 5, 2));
+        }
+        return $out;
+    }
+
+    /**
+     * ?ay= değeri: YYYY-MM; eski bağlantılardaki 1–12, bugünden itibaren o ayın ilk gelen yılına eşlenir
+     * (Aralık 2026'da ay=12 → 2026-12, ay=1 → 2027-01). Geçersiz değer: '' (tüm aylar).
+     */
+    public static function ayCoz(mixed $ay, string $bugun, array $aylar = []): string
+    {
+        if (!is_string($ay)) {
+            return '';
+        }
+        if (preg_match('/^(20\d\d)-(0[1-9]|1[0-2])$/D', $ay)) {
+            return $ay;
+        }
+        if (ctype_digit($ay) && strlen($ay) <= 2 && (int) $ay >= 1 && (int) $ay <= 12) {
+            // Kaydı olan ilk gelen ay tercih edilir (ayın kayıtları bittiyse sonraki yılınki); yoksa takvim aritmetiği
+            sort($aylar);
+            foreach ($aylar as $ym) {
+                if (is_string($ym) && str_ends_with($ym, sprintf('-%02d', (int) $ay)) && $ym >= substr($bugun, 0, 7)) {
+                    return $ym;
+                }
+            }
+            $yil = (int) substr($bugun, 0, 4) + ((int) $ay < (int) substr($bugun, 5, 2) ? 1 : 0);
+            return sprintf('%04d-%02d', $yil, (int) $ay);
+        }
+        return '';
+    }
+
+    /** @return array{ay:string, tur:string, kitle:string, gelecek:bool, aktif:bool} */
     public static function filters(Request $req): array
     {
-        $ay = $req->query('ay');
-        $ay = is_string($ay) && ctype_digit($ay) && (int) $ay >= 1 && (int) $ay <= 12 ? (int) $ay : 0;
+        $ay = self::ayCoz($req->query('ay'), self::bugun(), array_keys(self::aySecenekleri(self::gelecek(Takvim::active(), self::bugun()))));
         $tur = $req->query('tur');
         $tur = is_string($tur) && isset(Takvim::TURLER[$tur]) ? $tur : '';
         $kitle = $req->query('kitle');
         $kitle = is_string($kitle) && isset(Takvim::KITLELER[$kitle]) ? $kitle : '';
-        return ['ay' => $ay, 'tur' => $tur, 'kitle' => $kitle, 'aktif' => $ay > 0 || $tur !== '' || $kitle !== ''];
+        // gelecek yalnız .ics'te anlamlıdır (sayfa her zaman bugün ve sonrasını gösterir); görünür süzgeç sayılmaz
+        $gelecek = $req->query('gelecek') === '1';
+        return ['ay' => $ay, 'tur' => $tur, 'kitle' => $kitle, 'gelecek' => $gelecek, 'aktif' => $ay !== '' || $tur !== '' || $kitle !== ''];
     }
 
     /** @param array<int, array> $rows @return array<int, array> */
     public static function filter(array $rows, array $f): array
     {
-        return array_values(array_filter($rows, static fn ($r) => ($f['ay'] === 0 || (int) substr((string) $r['tarih'], 5, 2) === $f['ay'])
-            && ($f['tur'] === '' || $r['tur'] === $f['tur'])
+        $ay = is_string($f['ay'] ?? null) ? $f['ay'] : '';
+        return array_values(array_filter($rows, static fn ($r) => ($ay === '' || substr((string) $r['tarih'], 0, 7) === $ay)
+            && (($f['tur'] ?? '') === '' || $r['tur'] === $f['tur'])
             && (($f['kitle'] ?? '') === '' || Takvim::kitle((string) $r['tur']) === $f['kitle'])));
     }
 
-    /** Süzgeç sorgu dizgesi ("?ay=3&tur=kdv" ya da boş). */
+    /** Süzgeç sorgu dizgesi ("?ay=2027-03&tur=kdv" ya da boş). */
     public static function query(array $f): string
     {
-        $q = array_filter(['ay' => $f['ay'] ?: null, 'kitle' => ($f['kitle'] ?? '') ?: null, 'tur' => $f['tur'] ?: null]);
+        $q = array_filter(['ay' => ($f['ay'] ?? '') ?: null, 'kitle' => ($f['kitle'] ?? '') ?: null, 'tur' => ($f['tur'] ?? '') ?: null,
+            'gelecek' => !empty($f['gelecek']) ? 1 : null]);
         return $q ? '?' . http_build_query($q) : '';
     }
 }

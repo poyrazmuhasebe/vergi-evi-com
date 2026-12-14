@@ -8,7 +8,7 @@ $this->layout('layouts/admin', ['title' => $isNew ? 'Yeni takvim kaydı' : (stri
 $v = static fn (string $f, string $d = '') => (string) ($t[$f] ?? $d);
 ?>
 <div class="page-head"><h1><?= $isNew ? 'Yeni takvim kaydı' : e($t['baslik']) ?></h1>
-  <div class="row-gap"><?php if (!$isNew): ?><a class="btn btn-ghost" href="<?= e(path('/beyanname-takvimi')) ?>#t-<?= (int) $t['id'] ?>" target="_blank" rel="noopener">Sitede gör</a><?php endif; ?>
+  <div class="row-gap"><?php if (!$isNew && (int) ($t['is_active'] ?? 0) === 1 && (string) ($t['tarih'] ?? '') >= date('Y-m-d')): ?><a class="btn btn-ghost" href="<?= e(path('/beyanname-takvimi')) ?>#t-<?= (int) $t['id'] ?>" target="_blank" rel="noopener">Sitede gör</a><?php elseif (!$isNew): ?><span class="muted">Sitede listelenmez (pasif ya da son günü geçmiş).</span><?php endif; ?>
   <a class="btn btn-ghost" href="<?= e(admin_path('beyanname-takvimi')) ?>">Listeye dön</a></div>
 </div>
 <?php if (!empty($error)): ?><div class="alert alert-error" role="alert"><?= e($error) ?></div><?php endif; ?>

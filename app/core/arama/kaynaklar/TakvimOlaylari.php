@@ -9,8 +9,8 @@ use App\Core\Database;
 use App\Core\Takvim;
 
 /**
- * Beyanname takvimi olayları (yayındakiler): /beyanname-takvimi#t-{id}. Tarihli belge: Search geçmiş olayları geri plana atar,
- * yaklaşanı öne alır (tarih sorgu anında değerlendirilir; dizin her gün yeniden üretilmez).
+ * Beyanname takvimi olayları (yayındakiler): /beyanname-takvimi#t-{id}. Tarihli belge: Search son günü geçmiş olayı sonuçlara almaz,
+ * yaklaşanı öne alır (tarih sorgu anında değerlendirilir; dizin her gün yeniden üretilmez, bu yüzden süzme dizinde yapılmaz).
  */
 final class TakvimOlaylari implements Kaynak
 {

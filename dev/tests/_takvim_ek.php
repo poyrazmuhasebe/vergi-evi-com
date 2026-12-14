@@ -170,17 +170,18 @@ $eq('7440 üretici: 48. (son) taksit 31.05.2027; sonrasında kayıt yok (Haziran
 
 // Kitle süzgeci: filtre, sorgu dizgesi, .ics
 $teAktif = TK::active();
-$teOtv = TC::filter($teAktif, ['ay' => 0, 'tur' => '', 'kitle' => 'otv', 'aktif' => true]);
-$teGenel = TC::filter($teAktif, ['ay' => 0, 'tur' => '', 'kitle' => 'genel', 'aktif' => true]);
+$teOtv = TC::filter($teAktif, ['ay' => '', 'tur' => '', 'kitle' => 'otv', 'aktif' => true]);
+$teGenel = TC::filter($teAktif, ['ay' => '', 'tur' => '', 'kitle' => 'genel', 'aktif' => true]);
 $eq('kitle süzgeci: ÖTV yalnız ÖTV; genel sektörel içermez; toplam korunur', [
     count($teOtv) > 0 && !array_filter($teOtv, static fn ($r) => $r['tur'] !== 'otv'),
     (bool) array_filter($teGenel, static fn ($r) => in_array($r['tur'], ['otv', 'bsmv', 'kkdf', 'oiv', 'dhv', 'konaklama', 'turizm', 'sov', 'gkkp'], true)),
-    array_sum(array_map(static fn ($k) => count(TC::filter($teAktif, ['ay' => 0, 'tur' => '', 'kitle' => $k, 'aktif' => true])), array_keys(TK::KITLELER))) === count($teAktif),
-    TC::query(['ay' => 12, 'tur' => '', 'kitle' => 'finans'])], [true, false, true, '?ay=12&kitle=finans']);
+    array_sum(array_map(static fn ($k) => count(TC::filter($teAktif, ['ay' => '', 'tur' => '', 'kitle' => $k, 'aktif' => true])), array_keys(TK::KITLELER))) === count($teAktif),
+    TC::query(['ay' => '2026-12', 'tur' => '', 'kitle' => 'finans']), TC::query(['ay' => '', 'tur' => 'kdv', 'kitle' => '', 'gelecek' => true])],
+    [true, false, true, '?ay=2026-12&kitle=finans', '?tur=kdv&gelecek=1']);
 $teIcs = TK::ics($teOtv, 'ornek.test', 'Takvim');
 $eq('.ics kitle süzgeciyle: yalnız ÖTV etkinlikleri', [substr_count($teIcs, 'BEGIN:VEVENT') === count($teOtv), substr_count($teIcs, 'CATEGORIES:ÖTV') === count($teOtv)], [true, true]);
 
-// Sayfa: kitle seçimi, noindex, teyit rozeti
+// Sayfa: kitle seçimi, noindex, teyit rozeti ("bugün" sabit: sayfa yalnız bugün ve sonrasını gösterir)
 $teSayfa = static function (array $get): string {
     $keep = $_GET;
     $_GET = $get;
@@ -188,12 +189,14 @@ $teSayfa = static function (array $get): string {
     $_SERVER['SCRIPT_NAME'] ??= '/index.php';
     set_error_handler(static fn (int $no, string $msg): bool => str_contains($msg, 'header') || str_contains($msg, 'response code'));
     ob_start();
+    TC::bugunAyarla('2026-12-14');
     try {
         (new TC())->index(new Request());
     } finally {
         $html = (string) ob_get_clean();
         restore_error_handler();
         $_GET = $keep;
+        TC::bugunAyarla(null);
     }
     return $html;
 };
@@ -202,7 +205,7 @@ $teHTum = $teSayfa([]);
 $eq('sayfa: kitle süzgeci seçili, noindex, yalnız ÖTV, .ics bağlantısı süzgeçli', [
     str_contains($teH, '<option value="otv" selected>'), (bool) preg_match('#<meta name="robots" content="noindex#', $teH),
     str_contains($teH, 'KKDF kesinti bildirimi'), str_contains($teH, 'ÖTV (III) sayılı liste beyannamesi'),
-    str_contains($teH, 'beyanname-takvimi.ics?kitle=otv')], [true, true, false, true, true]);
+    str_contains($teH, 'beyanname-takvimi.ics?kitle=otv&amp;gelecek=1')], [true, true, false, true, true]);
 $eq('sayfa: varsayılan hepsi görünür, teyit rozeti var, robots index', [str_contains($teHTum, 'KKDF kesinti bildirimi'), str_contains($teHTum, 'Muhtasar ve prim hizmet'),
     str_contains($teHTum, 'Teyit edilmeli'), (bool) preg_match('#<meta name="robots" content="noindex#', $teHTum)], [true, true, true, false]);
 
