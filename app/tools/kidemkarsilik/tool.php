@@ -14,7 +14,7 @@ use App\Tools\Kidemkarsilik\Calculator;
 return [
     'module' => 'kidemkarsilik',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $bugun = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $bugun = \App\Core\Saat::bugun();
         // Dönem sonu işlemleri izleyen yılın ilk aylarında yapılır: Ocak–Mart'ta önceki yıl sonu önerilir.
         $yil = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 3 ? 1 : 0);
         $q = [];

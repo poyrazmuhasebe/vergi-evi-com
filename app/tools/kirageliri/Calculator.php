@@ -61,7 +61,7 @@ final class Calculator
     /** Varsayılan gelir yılı: Ocak–Mart döneminde (beyan ayı) bir önceki yıl, diğer aylarda içinde bulunulan yıl; listede yoksa en yakın. */
     public static function varsayilanYil(?\DateTimeImmutable $bugun = null): int
     {
-        $bugun ??= new \DateTimeImmutable('today');
+        $bugun ??= \App\Core\Saat::bugun();
         $y = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 3 ? 1 : 0);
         $yillar = self::yillar();
         $pick = $yillar[0];

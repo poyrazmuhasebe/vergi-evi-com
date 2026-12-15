@@ -4,7 +4,7 @@ use App\Tools\Ucretbeyan\Calculator;
 
 $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
-$yil = App\Core\Tax::period();
+$yil = \App\Core\BaslikYili::aracYili($tool['slug']);
 $v = $sonuc;
 // Erişilebilirlik: sunucu hatasında hatalı alan (mesaja göre) işaretlenir ve hata mesajına bağlanır (JS'teki alanBul ile aynı kural).
 $hataAlan = null;

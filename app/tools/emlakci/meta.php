@@ -48,7 +48,7 @@ return [
 <li>Yönetmeliğin son değişiklikleri (RG 29.04.2026/33238 ve 01.10.2026/33387) güvenli ödeme sistemiyle ilgilidir; hizmet bedeli maddesini değiştirmemiştir.</li>
 <li>3065 sayılı KDV Kanunu md. 1 ve 28 (aracılık hizmetinde genel oran)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Yönetmelik yetki belgeli işletmelere uygulanır; güvenli ödeme sistemi kullanım bedeli ve emlakçının gelir vergisi hesaba katılmaz. Madde metni ve numarası mevzuat.gov.tr konsolide metninden yeniden doğrulanacaktır. Son kontrol: 02.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> Yönetmelik yetki belgeli işletmelere uygulanır; güvenli ödeme sistemi kullanım bedeli ve emlakçının gelir vergisi hesaba katılmaz. Son kontrol: 15.12.2026.</p>
 
 <h2>Alım satım ve kirada öbür masraflar</h2>
 <ul>

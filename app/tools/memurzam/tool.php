@@ -27,7 +27,7 @@ return [
         // Varsayılan dönem: bugünden sonraki ilk zam dönemi.
         $varsayilan = end($donemler) ?: '';
         foreach ($donemler as $d) {
-            if ($d > date('Y-m')) {
+            if ($d > \App\Core\Saat::bugun()->format('Y-m')) {
                 $varsayilan = $d;
                 break;
             }

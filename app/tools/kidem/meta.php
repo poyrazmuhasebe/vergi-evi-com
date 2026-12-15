@@ -40,7 +40,7 @@ return [
 <tr><td>Damga vergisi</td><td>408.789,04 × 0,00759</td><td>3.102,71 TL</td></tr>
 <tr><td>Net kıdem tazminatı</td><td>408.789,04 − 3.102,71</td><td>405.686,33 TL</td></tr>
 </table>
-<p>Aynı çalışana 12 gün kullanılmamış izin ücreti ödendiğini ve yıl içi kümülatif gelir vergisi matrahının 344.250 TL olduğunu varsayalım. Sekiz haftalık <a href="/araclar/ihbar-tazminati-hesaplama">ihbar tazminatı</a> 48.000 / 30 × 56 = 89.600 TL brüt; gelir vergisi 20.289,50 TL, damga vergisi 680,06 TL kesilerek net 68.630,44 TL olur. İzin ücreti 45.000 / 30 × 12 = 18.000 TL brüttür; 2.700 TL SGK işçi ve işsizlik payı, 4.131 TL gelir vergisi ve 136,62 TL damga vergisi düşülünce net 11.032,38 TL kalır. Üç kalemin toplam neti 485.349,15 TL'dir.</p>
+<p>Aynı çalışana 12 gün kullanılmamış izin ücreti ödendiğini ve yıl içi kümülatif gelir vergisi matrahının 344.250 TL olduğunu varsayalım. Sekiz haftalık <a href="/araclar/ihbar-tazminati-hesaplama">ihbar tazminatı</a> 48.000 / 30 × 56 = 89.600 TL brüt; gelir vergisi 20.289,50 TL, damga vergisi 680,06 TL kesilerek net 68.630,44 TL olur. İzin ücreti 45.000 / 30 × 12 = 18.000 TL brüttür. İhbar tazminatı kümülatif matraha önce eklendiği için izin ücreti %27 dilimine düşer; 2.700 TL SGK işçi ve işsizlik payı, 4.131 TL gelir vergisi ve 136,62 TL damga vergisi düşülünce net 11.032,38 TL kalır. Üç kalemin toplam neti 485.349,15 TL'dir.</p>
 <p>Çıkış ayının kıst maaşı da eklenince işçinin bütün alacakları kesintileriyle birlikte <a href="/araclar/isten-cikis-hesaplama">işten çıkış hesaplama</a> sayfasında tek tabloda toplanır.</p>
 
 <h2>Sonucu değiştiren ayrıntılar: izin ücreti, ihbar, eski tavan</h2>

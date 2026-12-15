@@ -55,7 +55,7 @@ return [
         while (count($ham) < $satirSayisi) {
             $ham[] = ['m' => '', 'f' => '', 'i' => '', 'k' => $varsayilanKdv];
         }
-        $bugun = (new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         View::display('tool:proforma/index', $data + compact('oranlar', 'varsayilanKdv', 'ham', 'pb', 'sonuc', 'hata', 'hataSatir', 'bugun'));
     },
 ];

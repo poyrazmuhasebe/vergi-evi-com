@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Tools\Maas;
 
+use App\Core\BaslikYili;
 use App\Core\Num;
 use App\Core\Tax;
 
@@ -46,7 +47,8 @@ final class Bordro
             'issizlikIsveren' => Tax::float('issizlik_isveren_orani'),
             'tavan' => Tax::sgkCeiling(),
             'damgaBinde' => Tax::float('damga_ucret_binde'),
-            'yil' => Tax::get('parametre_yili'),
+            // Etiket yılı: değerlerin ait olduğu yıl (yeni yılın asgari ücreti/tarifesi yayına alınmadan önceki yılda kalır)
+            'yil' => (string) BaslikYili::degerYili(BaslikYili::BORDRO),
         ];
     }
 

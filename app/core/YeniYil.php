@@ -47,7 +47,7 @@ final class YeniYil
     /** Gündemdeki yıl: Temmuz'dan itibaren gelecek yıl, öncesinde içinde bulunulan yıl. */
     public static function hedefYil(?\DateTimeImmutable $bugun = null): int
     {
-        $bugun ??= new \DateTimeImmutable('today');
+        $bugun ??= Saat::bugun();
         $y = (int) $bugun->format('Y');
         return (int) $bugun->format('n') >= self::GECIS_AYI ? $y + 1 : $y;
     }
@@ -103,7 +103,7 @@ final class YeniYil
         $out = $t + ['kod' => $kod, 'durum' => self::BEKLENIYOR, 'deger' => null, 'onceki' => '', 'oncekiEtiket' => (string) ($yil - 1),
             'aciklanma' => null, 'islenme' => null, 'eksik' => []];
         $ilk = new \DateTimeImmutable($yil . '-01-01');
-        $bugun = new \DateTimeImmutable('today');
+        $bugun = Saat::bugun();
         $oncekiGun = min($bugun, new \DateTimeImmutable(($yil - 1) . '-12-31'));
 
         if ($kod === 'memur' || $kod === 'emekli') {
@@ -662,7 +662,7 @@ final class YeniYil
 
     private static function oncekiGun(int $yil): \DateTimeImmutable
     {
-        return min(new \DateTimeImmutable('today'), new \DateTimeImmutable(($yil - 1) . '-12-31'));
+        return min(Saat::bugun(), new \DateTimeImmutable(($yil - 1) . '-12-31'));
     }
 
     /** @param int[] $yillar @param array<int, array{0:string, 1?:array<int,string>}> $satirlar */

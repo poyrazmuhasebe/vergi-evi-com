@@ -138,12 +138,12 @@ $deger = static fn (string $k): string => $s === null ? '—' : ($k === 'bakiye'
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
     <p class="result-note" data-o="not"><?= e(implode(' ', $notlar)) ?></p>
-    <p class="result-note"><?= e((string) App\Core\Tax::period()) ?> tarifesi: nispi harç binde <?= e(Num::format($p['nispi_binde'])) ?> (en az <?= e(tl($p['nispi_alt'])) ?>&nbsp;TL), peşin pay 1/<?= e(Num::format($p['pesin_bolen'])) ?>. Sonuç bilgilendirme amaçlıdır; kesin tutarı mahkeme veznesi ve UYAP belirler. Harç muafiyeti ve adli yardım hesaplanmaz.</p>
+    <p class="result-note"><?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> tarifesi: nispi harç binde <?= e(Num::format($p['nispi_binde'])) ?> (en az <?= e(tl($p['nispi_alt'])) ?>&nbsp;TL), peşin pay 1/<?= e(Num::format($p['pesin_bolen'])) ?>. Sonuç bilgilendirme amaçlıdır; kesin tutarı mahkeme veznesi ve UYAP belirler. Harç muafiyeti ve adli yardım hesaplanmaz.</p>
   </section>
 </div>
 
 <section class="plan-wrap">
-  <h2><?= e((string) App\Core\Tax::period()) ?> yargı harçları (hukuk davaları)</h2>
+  <h2><?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> yargı harçları (hukuk davaları)</h2>
   <div class="table-wrap" tabindex="0" aria-label="Yargı harçları tablosu">
     <table class="tbl">
       <thead><tr><th scope="col">Kalem</th><th scope="col" class="r">Tutar</th></tr></thead>

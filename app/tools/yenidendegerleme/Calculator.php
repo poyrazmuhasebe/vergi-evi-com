@@ -105,7 +105,7 @@ final class Calculator
     /** İçinde bulunulan yıl tabloda varsa o, yoksa ondan önceki son yıl, o da yoksa tablodaki ilk yıl. */
     public static function varsayilanYil(array $oranlar, ?\DateTimeImmutable $bugun = null): int
     {
-        $buYil = (int) ($bugun ?? new \DateTimeImmutable('now', new \DateTimeZone('Europe/Istanbul')))->format('Y');
+        $buYil = (int) ($bugun ?? \App\Core\Saat::simdi())->format('Y');
         $sec = null;
         foreach (array_keys($oranlar) as $y) {
             if ($y <= $buYil) {

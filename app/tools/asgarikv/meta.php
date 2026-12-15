@@ -23,7 +23,7 @@ return [
 <li>Teknoloji geliştirme bölgesi kazanç istisnası (4691 sayılı Kanun) ile Ar-Ge ve tasarım indirimleri.</li>
 <li>7582 sayılı Kanunla eklenen, 7412 sayılı Kanun md. 6/1-a kapsamındaki kazanç indirimi.</li>
 </ul>
-<p>Bağış ve yardımlar, sponsorluk harcamaları, yatırım indirimi, nakdi sermaye artışı faiz indirimi, yurt dışı şube ve yurt dışı inşaat kazançları gibi kalemler normal matrahı azaltır ama asgari matrahtan düşülemez. Yurt dışı iştirak kazançlarında tebliğ, yurt dışında ödenen vergi yüküne bağlı ayrı bir uygulama öngörür; bu kalemleri hangi alana gireceğinizi tebliğe göre belirleyin. İndirimli oran (ihracat 5 puan, üretim 1 puan) nedeniyle alınmayan vergi ise asgari vergiden düşülür (md. 32/C-3).</p>
+<p>Bağış ve yardımlar, sponsorluk harcamaları, yatırım indirimi, nakdi sermaye artışı faiz indirimi, yurt dışı şube ve yurt dışı inşaat kazançları gibi kalemler normal matrahı azaltır ama asgari matrahtan düşülemez. Yurt dışı iştirak kazançlarında tebliğ, yurt dışında ödenen vergi yüküne bağlı ayrı bir uygulama öngörür; bu kalemleri hangi alana gireceğinizi tebliğe göre belirleyin. İndirimli oran (ihracat 5 puan; üretim 2026'ya kadar 1 puan, 2027'den itibaren 12,5 puan) nedeniyle alınmayan vergi ise asgari vergiden düşülür (md. 32/C-3). 2027'den itibaren kıymetli maden rafinerileri, petrol rafinerileri, tütün mamulleri ve alkollü içki üreticileri üretim indiriminden yararlanamaz (7599 sayılı Kanun md. 11).</p>
 
 <h2>Formül</h2>
 <ul>

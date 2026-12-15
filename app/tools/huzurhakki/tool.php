@@ -18,7 +18,7 @@ return [
         $q = static fn (string $k): string => is_string($req->query($k)) ? trim((string) $req->query($k)) : '';
         $bp = Bordro::params();
         $gonderildi = $req->query('tutar') !== null;
-        $buAy = (int) (new DateTimeImmutable('now', new DateTimeZone('Europe/Istanbul')))->format('n');
+        $buAy = (int) \App\Core\Saat::simdi()->format('n');
         $in = [
             'yon' => $q('yon') === 'net' ? 'net' : 'brut',
             'tutar' => $q('tutar'),

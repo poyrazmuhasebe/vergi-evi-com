@@ -68,7 +68,8 @@ final class Harcirah
         }
         usort($bas, static fn (array $a, array $b): int => $b[0] <=> $a[0]);
         // md. 42: ilk 90 gün tam, sonrası gündeliğin 2/3'ü (formüldeki param.harcirah_* ile aynı değerler)
-        return ['gundelik' => $gundelik, 'konaklama' => $kon, 'basamaklar' => $bas, 'donem' => Tax::get('harcirah_ozel_donem', '1.7.2026–31.12.2026'),
+        $donem = Tax::get('harcirah_ozel_donem', '1.7.2026–31.12.2026');
+        return ['gundelik' => $gundelik, 'konaklama' => $kon, 'basamaklar' => $bas, 'donem' => $donem, 'donemBitti' => self::donemBitti($donem, Tax::date()),
             'tamGun' => (int) floor(Tax::sayiParam('harcirah_tam_gundelik_gun', 90.0)), 'azPay' => Tax::sayiParam('harcirah_azalan_gundelik_pay', 2.0),
             'azPayda' => Tax::sayiParam('harcirah_azalan_gundelik_payda', 3.0)];
     }
@@ -100,6 +101,18 @@ final class Harcirah
             return null;
         }
         return $c;
+    }
+
+    /**
+     * Basamak tablosunun dönemi ("1.7.2026–31.12.2026") hesap gününden önce bitti mi? Dönem metninin son tarihi bitiş sayılır;
+     * tarih okunamazsa false (not eski davranışla gösterilir).
+     */
+    public static function donemBitti(string $donem, \DateTimeInterface $gun): bool
+    {
+        if (!preg_match('/(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$/u', trim($donem), $m) || !checkdate((int) $m[2], (int) $m[1], (int) $m[3])) {
+            return false;
+        }
+        return sprintf('%04d-%02d-%02d', (int) $m[3], (int) $m[2], (int) $m[1]) < $gun->format('Y-m-d');
     }
 
     /** n. gün (1'den başlar) için konaklama sınırı oranı (% gündelik). */

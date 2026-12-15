@@ -153,14 +153,14 @@ final class RateWidgets
     /** Tek bir metin yer tutucusunun düz değeri; bilinmiyorsa null. */
     public static function metin(string $ns, string $key): ?string
     {
-        $bugun = (new \DateTimeImmutable('today'))->format('Y-m-d');
+        $bugun = Saat::bugun()->format('Y-m-d');
         $tarih = static fn (string $iso): string => (new \DateTimeImmutable($iso))->format('d.m.Y');
         switch ($ns) {
             case 'deger':
                 if (!self::degerIzinli($key)) {
                     return null; // yalnız Yıllık Parametreler (sgroup 'parametreler'); site/gizli/iletişim ayarları içerikte okunamaz
                 }
-                $v = str_replace(',', '.', Tax::getAt($key, new \DateTimeImmutable('today')));
+                $v = str_replace(',', '.', Tax::getAt($key, Saat::bugun()));
                 return is_numeric($v) ? Num::format((float) $v) : null;
             case 'tufe':
                 // yayim-YYYY-AA: o ayın TÜFE (ve Yİ-ÜFE; aynı bülten) verisinin BEKLENEN yayım günü — Yiufe::beklenenYayim (izleyen ayın 3'ü,
@@ -429,7 +429,7 @@ final class RateWidgets
      */
     private static function krediKarti(): string
     {
-        $bugun = (new \DateTimeImmutable('today'))->format('Y-m-d');
+        $bugun = Saat::bugun()->format('Y-m-d');
         $satirlar = self::krediKartiSatirlari($bugun);
         if (!$satirlar) {
             return '';

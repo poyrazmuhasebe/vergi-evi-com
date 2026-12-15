@@ -32,15 +32,15 @@ return [
 
 <h2>Kimler e-Arşiv fatura düzenler?</h2>
 <p>e-Fatura sistemine kayıtlı olmayan alıcılara (nihai tüketiciler ve e-Fatura mükellefi olmayan işletmeler) düzenlenen faturalar e-Arşiv fatura olarak düzenlenir. e-Fatura mükellefi bir alıcıya ise e-Fatura düzenlenir. Portal üzerinden fatura kesebilmek için GİB'den e-Arşiv Portal kullanıcısı olmanız gerekir; başvuru adımları <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> sayfasında anlatılmıştır.</p>
-<p>e-Fatura ve e-Arşiv sistemine dahil olmak zorunda olmayan mükellefler için kâğıt fatura dönemi 589 Sıra No.lu VUK Genel Tebliği ile sona erdirilmektedir:</p>
+<p>e-Fatura ve e-Arşiv sistemine dahil olmak zorunda olmayan mükellefler için kâğıt fatura dönemi 589 Sıra No.lu VUK Genel Tebliği ile sona erdirildi:</p>
 <table>
-<thead><tr><th>Mükellef</th><th>31.12.2026'ya kadar</th><th>1.1.2027'den itibaren</th></tr></thead>
+<thead><tr><th>Mükellef</th><th>1.1.2026–31.12.2026</th><th>1.1.2027'den itibaren</th></tr></thead>
 <tbody>
 <tr><td>Bilanço esasına göre defter tutanlar</td><td colspan="2">1.1.2026'dan beri tutara bakılmaksızın tüm faturalar e-Arşiv</td></tr>
 <tr><td>İşletme hesabı esasına göre defter tutanlar ve basit usul mükellefleri</td><td>Vergiler dahil 3.000 TL'yi aşan faturalar e-Arşiv; 3.000 TL'ye kadar olanlar kâğıt olabilir</td><td>Tutara bakılmaksızın tüm faturalar e-Arşiv</td></tr>
 </tbody>
 </table>
-<p>Örneğin işletme hesabı esasına göre defter tutan bir esnaf, 15.12.2026'da vergiler dahil 2.900 TL'lik satışı için kâğıt fatura düzenleyebilir; aynı satışı 5.1.2027'de yaparsa e-Arşiv fatura düzenlemesi gerekir. Geçiş takvimi <a href="/rehber/kagit-fatura-kalkiyor-2027">Kâğıt fatura kalkıyor: 2027</a> sayfasında, kendi durumunuz ise hasılat ve faaliyet bilgilerinizle <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracında değerlendirilebilir.</p>
+<p>Örneğin işletme hesabı esasına göre defter tutan bir esnafın vergiler dahil 2.900 TL'lik satışında fatura tarihi 15.12.2026 ise kâğıt fatura kullanılabilir; aynı satışın fatura tarihi 5.1.2027 ise e-Arşiv fatura gerekir. Geçiş takvimi <a href="/rehber/kagit-fatura-kalkiyor-2027">Kâğıt fatura kalkıyor: 2027</a> sayfasında, kendi durumunuz ise hasılat ve faaliyet bilgilerinizle <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracında değerlendirilebilir.</p>
 
 <h2>Güvenlik</h2>
 <p>Tarayıcılar GİB portalına doğrudan bağlanamadığı için istekler sunucumuz üzerinden iletilir. <strong>GİB kullanıcı kodunuz ve şifreniz veritabanına, dosyaya, çereze veya kayıtlara yazılmaz</strong>; yalnızca giriş isteğini GİB'e iletmek için kullanılır. GİB'in verdiği oturum anahtarı yalnızca şifrelenmiş olarak oturumunuzda tutulur ve çıkış yaptığınızda ya da {{earsiv_dakika}} dakika işlem yapmadığınızda silinir. Fatura içerikleri sunucuda saklanmaz; alıcı ve mal/hizmet defterleri yalnızca kendi tarayıcınızda tutulur. Ayrıntılar <a href="/gizlilik-politikasi">gizlilik politikasında</a> yer alır.</p>
@@ -61,7 +61,7 @@ HTML,
         ['q' => 'GİB şifrem kaydediliyor mu?', 'a' => 'Hayır. Şifreniz yalnızca giriş isteğini GİB\'e iletmek için kullanılır ve veritabanına, dosyaya, çereze veya kayıtlara yazılmaz. GİB\'in verdiği oturum anahtarı şifrelenmiş olarak yalnızca oturumunuz süresince tutulur.'],
         ['q' => 'Oluşturduğum fatura hemen geçerli olur mu?', 'a' => 'Hayır. Oluşturulan fatura GİB\'de taslak olarak durur. Belgeler listesinden SMS ile onayladığınızda kesinleşir.'],
         ['q' => 'Onaylanmış faturayı silebilir miyim?', 'a' => 'Onaylanmış fatura silinemez. Alıcıya iptal talebi gönderebilirsiniz; alıcı kabul ederse fatura iptal edilir.'],
-        ['q' => '2027\'de kâğıt fatura kesmeye devam edebilir miyim?', 'a' => '589 Sıra No.lu VUK Genel Tebliği\'ne göre işletme hesabı esasına göre defter tutanlar ve basit usul mükellefleri 31.12.2026\'ya kadar vergiler dahil 3.000 TL\'ye kadar kâğıt fatura düzenleyebilir; 1.1.2027\'den itibaren tüm faturalar e-Arşiv olarak düzenlenir. Bilanço esasında kâğıt fatura 1.1.2026\'dan beri kullanılamaz.'],
+        ['q' => '2027\'de kâğıt fatura kesmeye devam edebilir miyim?', 'a' => 'Hayır. 589 Sıra No.lu VUK Genel Tebliği\'ne göre işletme hesabı esasına göre defter tutanlar ve basit usul mükellefleri 1.1.2026–31.12.2026 tarihli faturalarda vergiler dahil 3.000 TL\'ye kadar kâğıt fatura kullanabiliyordu; 1.1.2027 ve sonrası tarihli faturaların tamamı e-Arşiv olarak düzenlenir. Bilanço esasında kâğıt fatura 1.1.2026\'dan beri kullanılamaz.'],
         ['q' => 'Faturayı PDF olarak nasıl indiririm?', 'a' => 'Belgeler listesinde "Görüntüle"yi açın ve "Yazdır / PDF" düğmesine basın. Tarayıcının yazdırma penceresinde "PDF olarak kaydet"i seçin.'],
         ['q' => 'Belge listesinde neden en fazla 7 gün sorgulanabiliyor?', 'a' => 'GİB portalı tek sorguda bir haftadan uzun aralığa izin vermiyor; aralık ayrıca aynı ay içinde olmalı.'],
     ],

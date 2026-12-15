@@ -58,7 +58,7 @@ final class Prim
             'gssIsveren' => $f('sgkprimi_gss_isveren', '7.5'),
             'puanImalat' => $f('sgk_tesvik_imalat', '5'),
             'puanDiger' => $f('sgk_tesvik_diger', '2'),
-            'yil' => Tax::get('parametre_yili'),
+            'yil' => (string) \App\Core\BaslikYili::degerYili(['asgari-ucret']),
         ];
     }
 

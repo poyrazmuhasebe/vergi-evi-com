@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 return [
     'slug' => 'dava-harci-hesaplama',
-    'name' => 'Dava Harcı Hesaplama 2026 (Peşin, Islah, Karar, İstinaf)',
+    'name' => 'Dava Harcı Hesaplama (Peşin, Islah, Karar, İstinaf)',
     'menu_label' => 'Dava Harcı',
     'short_desc' => 'Dava değerinden başvurma ve peşin harç, gider avansı, ıslah harcı, karar sonrası bakiye ile istinaf ve temyiz harçları; 2026 tarifesi.',
     'category' => 'harc-ve-yargi-giderleri',

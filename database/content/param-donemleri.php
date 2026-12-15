@@ -22,6 +22,13 @@ declare(strict_types=1);
  *  - sgk_tecil_faizi 39 → 29 (aynı Tebliğ; 5510 md. 88 gereği SGK alacaklarında 6183 uygulanır, md. 48 istisna değildir — mevcut
  *    kurulumlara migration 0062; 0049'daki "SGK oranı değişmez" varsayımı yanlıştı).
  * Her yürürlük tarihinin bir parametre_yili (dönem) satırı vardır: Parametre dönemleri ekranı dönemi bu satırla tanır (migration 0062).
+ *
+ * 2027-01-01 dönemi TASLAK açılır (mevcut kurulumlara migration 0110). Taslak sitede kullanılmaz; yönetici yeni yılın açıklanan
+ * değerlerini bu döneme girip hepsini birlikte yayına alır. Şimdiden kanunla belli olan iki değer:
+ *  - sgk_tesvik_imalat 5 → 2: 5510 sayılı Kanun geçici md. 108 imalattaki 5 puanı 31.12.2026'ya kadar uygular; Cumhurbaşkanı
+ *    31.12.2027'ye kadar uzatabilir. Uzatma kararı Resmî Gazete'de yayımlanırsa bu değer dönemden silinir.
+ *  - emlak_sinir_kat 3 → 0: 1319 sayılı Kanun geçici md. 23'teki "iki kat fazlası" sınırı yalnız 2026 vergi değerleri içindir;
+ *    2027–2029'da değer md. 29'a göre önceki yıl değerinin yeniden değerleme oranı kadar artırılmasıyla bulunur (0 → sınır yok).
  */
 return [
     ['parametre_yili', '2025-01-01', '2025', 'yayinda', '2025 gelir yılı (geçmiş dönem; kira geliri aracı). 329 Seri No. GVGT. Migration 0015'],
@@ -40,4 +47,7 @@ return [
     ['gecikme_zammi_aylik', '2026-11-27', '3.2', 'yayinda', '12028 sayılı Cumhurbaşkanı Kararı (RG 27.11.2026, sayı 33443), 6183 md. 51'],
     ['vergi_tecil_faizi', '2026-11-27', '29', 'yayinda', 'Tahsilat Genel Tebliği Seri: C Sıra No: 10 (RG 27.11.2026, sayı 33443), 6183 md. 48'],
     ['sgk_tecil_faizi', '2026-11-27', '29', 'yayinda', 'Tahsilat Genel Tebliği Seri: C Sıra No: 10 (RG 27.11.2026, sayı 33443), 6183 md. 48; 5510 md. 88'],
+    ['parametre_yili', '2027-01-01', '2027', 'taslak', '2027 dönemi. İmalat teşviki 2 puan: 5510 geç. md. 108 (uzatma kararı yoksa yayına alınır). Emlak: 1319 geç. md. 23 sınırı 2027\'de yok.'],
+    ['sgk_tesvik_imalat', '2027-01-01', '2', 'taslak', '5510 geç. md. 108; uzatma kararı yoksa yayına alınır'],
+    ['emlak_sinir_kat', '2027-01-01', '0', 'taslak', '1319 geç. md. 23: iki kat fazlası sınırı yalnız 2026 değerleri için; 2027\'de md. 29 uygulanır'],
 ];

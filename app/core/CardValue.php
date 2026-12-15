@@ -60,7 +60,7 @@ final class CardValue
      */
     public static function donemBasligi(string $title, ?\DateTimeInterface $bugun = null, ?int $degerYili = null): string
     {
-        $yil = $degerYili ?? (int) ($bugun ?? new \DateTimeImmutable('today'))->format('Y');
+        $yil = $degerYili ?? (int) ($bugun ?? Saat::bugun())->format('Y');
         return (string) preg_replace_callback('/^((?:19|20)\d{2})(?=\s)/u', static fn ($m): string => (int) $m[1] > $yil ? (string) $yil : $m[1], $title);
     }
 
@@ -111,7 +111,7 @@ final class CardValue
     /** Tek bir ek ad alanı değeri; bilinmiyorsa null (RateWidgets::metin'in yedeği). */
     public static function metin(string $ns, string $key): ?string
     {
-        $today = new \DateTimeImmutable('today');
+        $today = Saat::bugun();
         switch ($ns) {
             case 'asgari':
                 $p = \App\Tools\Maas\Bordro::params();

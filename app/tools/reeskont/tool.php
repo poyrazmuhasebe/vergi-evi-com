@@ -16,7 +16,7 @@ use App\Tools\Reeskont\Calculator;
 return [
     'module' => 'reeskont',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $today = \App\Core\Saat::bugun();
         // Dönem sonu işlemleri çoğunlukla izleyen yılın ilk aylarında yapılır: Ocak–Mart'ta önceki yıl sonu önerilir.
         $yil = (int) $today->format('Y') - ((int) $today->format('n') <= 3 ? 1 : 0);
         $tarihce = Tcmb::oranlar();

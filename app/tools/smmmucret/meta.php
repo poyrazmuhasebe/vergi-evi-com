@@ -32,7 +32,7 @@ return [
 <li>KDV hariç brüt ücret = 3.864 / 1,20 = <strong>3.220,00 TL</strong></li>
 <li>KDV (%20) = 644,00 TL</li>
 <li>Gelir vergisi stopajı (%20, şirket tarafından kesilir) = 3.220 × 0,20 = 644,00 TL</li>
-<li>Meslek mensubuna ödenecek tutar = 3.864 − 644 = <strong>3.220,00 TL</strong>; yıllık asgari ücret 46.368 TL</li>
+<li>Meslek mensubuna ödenecek tutar = 3.864 − 644 = <strong>3.220,00 TL</strong>; yıllık asgari defter tutma ücreti (KDV dahil) 3.864 × 12 = 46.368 TL</li>
 </ul>
 <p>Aynı şirketin dış ticaret işlemi (Not 3.5, %10) ve merkez dışında bir şubesi (Not 3.1, %20) varsa ilaveler toplamı %30 olur: 3.864 × 1,30 = <strong>5.023,20 TL</strong>. Bu tutarın KDV hariç karşılığı 4.186 TL, KDV'si ve stopajı 837,20'şer TL'dir.</p>
 <p>Basit usulde işçisiz bir esnafın 1. gruptaki aylık ücreti 313 TL, 2–4. gruplarda 229 TL'dir. Erzurum'da (3. grup) işçisiz alım-satım işiyle uğraşan ve 2026'da ilk kez gerçek usule geçen bir işletme defteri mükellefi için tarife ücreti 887 TL, Not 4.4 indirimiyle <strong>443,50 TL</strong>'dir.</p>

@@ -33,7 +33,7 @@ return [
         foreach (['borc', 'taksit', 'oran', 'basvuru', 'ilk', 'vade', 'dahil', 'karar'] as $k) {
             $q[$k] = $req->query($k);
         }
-        ['in' => $in, 'plan' => $plan, 'hata' => $hata] = Plan::sorgu($q, new DateTimeImmutable('today', $tz), $p);
+        ['in' => $in, 'plan' => $plan, 'hata' => $hata] = Plan::sorgu($q, \App\Core\Saat::bugun(), $p);
         if ($in['borc'] !== '') {
             $data['seo']->robots = 'noindex,follow';
         }

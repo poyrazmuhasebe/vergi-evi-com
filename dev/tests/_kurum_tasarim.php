@@ -101,6 +101,20 @@ $ktSonuc = static function (string $h): string {
     $b = strpos($h, 'id="numara-talebi"');
     return $a !== false && $b !== false ? substr($h, $a, $b - $a) : '';
 };
+// Her numara bağlantısının (a[data-kr-tel]) hemen ardında aynı href'li "Ara" (.kr-cagri) ve "{numara} numarasını ara" etiketi
+$ktAraDenetle = static function (string $h): array {
+    // Faks satırlarında Ara basılmaz (sesli arama işe yaramaz): onları ayır, kalanlarda her numaranın ardında Ara olmalı
+    preg_match_all('#<li class="kr-no">\s*<span class="kr-birim"><span class="kb">[^<]*Faks.*?</li>#si', $h, $fm);
+    $faksTemiz = !str_contains(implode('', $fm[0]), 'kr-cagri');
+    $h = str_replace($fm[0], '', $h);
+    $tel = preg_match_all('/<a class="kr-tel[^"]*" href="tel:[^"]*" data-kr-tel>/', $h);
+    $esles = preg_match_all('#<a class="kr-tel[^"]*" href="tel:([^"]+)" data-kr-tel>(?:<mark>)?([^<]+)(?:</mark>)?</a><a class="kr-cagri" href="tel:\1" aria-label="\2 numarasını ara"><svg class="kr-cagri-ico"[^>]*aria-hidden="true"[^>]*>.*?</svg>Ara</a>#s', $h);
+    return [$tel > 0, $esles === $tel, $faksTemiz && preg_match_all('/class="kr-cagri"/', $h) === $tel];
+};
+$eq('Ara düğmesi: tel: bağlantısı, erişilebilir ad, simge gizli; rakamsız metinde basılmaz', [
+    KtKR::araDugme('0212 453 82 00'), KtKR::araDugme(' 189 ') !== '' && str_contains(KtKR::araDugme(' 189 '), 'href="tel:189" aria-label="189 numarasını ara"'), KtKR::araDugme('—'),
+], ['<a class="kr-cagri" href="tel:+902124538200" aria-label="0212 453 82 00 numarasını ara"><svg class="kr-cagri-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+    . '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Ara</a>', true, '']);
 $h = $ktRender([]);
 $s = $ktSonuc($h);
 $ktIdler = array_map(static fn ($k) => (int) $k['id'], $ktAll);
@@ -110,7 +124,7 @@ $eq('dizin: tüm kurumlar tek sayfada (#kurum-N), türe göre h2, tablo/sayfalam
     str_starts_with($h, 'HATA') ? $h : 'ok', $ktEksik, substr_count($s, '<h2 class="kr-grup-bas"') === count(array_unique(array_column($ktAll, 'tur'))),
     str_contains($s, '<table'), str_contains($s, 'class="pager"'),
 ], ['ok', [], true, false, false]);
-$eq('dizin: DOM bütçesi (sonuç bölümü < 15 öğe/kurum; tüm numaralar basılsaydı ≈ 9/numara)', count($ktEt[0]) < 15 * count($ktAll), true);
+$eq('dizin: DOM bütçesi (sonuç bölümü < 18 öğe/kurum, öne çıkan numara başına Ara + simge dahil; tüm numaralar basılsaydı ≈ 12/numara)', count($ktEt[0]) < 18 * count($ktAll), true);
 $eq('dizin: "Tüm numaralar (N)" → kurum sayfası (JS kapalıyken çalışır; JS kartta açar)', (bool) preg_match('#<a class="kr-tumu" href="/kurum-numaralari/[a-z0-9-]+" data-kr-ac="\d+">Tüm numaralar \(\d+\)</a>#', $s), true);
 $eq('dizin: kart başlığı kurum sayfasına bağlı; bina ilçesi farklıysa "Bina:"', [
     (bool) preg_match('#<h3 class="kr-ad" id="kr-ad-(\d+)"><a href="/kurum-numaralari/[a-z0-9-]+">#', $s),
@@ -118,6 +132,7 @@ $eq('dizin: kart başlığı kurum sayfasına bağlı; bina ilçesi farklıysa "
     (bool) preg_match('#id="kurum-' . (int) ($ktBul('Bakırköy Vergi Dairesi')['id'] ?? 0) . '".*?<p class="kr-meta">Bina: Fatih#s', $s),
 ], [true, true, true]);
 $eq('dizin: telefonlar tel: bağlantısı; kopyala düğmesi sunucuda basılmaz (JS ekler)', [substr_count($s, 'href="tel:+90') > count($ktAll), str_contains($h, 'kr-kopyala')], [true, false]);
+$eq('dizin + kısa hatlar: her numaranın ardında aynı href\'li Ara (sunucuda basılır, JS\'siz çalışır)', $ktAraDenetle($h), [true, true, true]);
 $eq('dizin: başlık sırası h1 > h2 (grup) > h3 (kurum)', [substr_count($h, '<h1'), (bool) preg_match('/<h2 class="kr-grup-bas"[^>]*>.*?<\/h2>\s*<div class="kr-dizin">\s*<article[^>]*>\s*<h3/s', $s)], [1, true]);
 $eq('sayfa: kısa hat şeridi, arama ARIA, tür bölümlü seçim, canlı bölgeler', [
     str_contains($h, 'Sık aranan kısa hatlar'), str_contains($h, 'href="tel:170"'), str_contains($h, 'href="tel:189"'),
@@ -137,6 +152,8 @@ $eq('sayfa: dizin dizinlenir (canonical sayfasız), JSON-LD kurum listesi', [str
 $bid = (int) ($ktBes['id'] ?? 0);
 $h = $ktRender(['q' => 'kadıköy sicil']);
 $s = $ktSonuc($h);
+$eq('ayrıntı arama: santral başlığı ve numara listesinde her numaranın ardında Ara; numara + Ara grup içinde', [...$ktAraDenetle($s),
+    preg_match_all('#<span class="kr-tel-grup"><a class="kr-tel"#', $s) === preg_match_all('/data-kr-tel>/', $s)], [true, true, true, true]);
 $eq('ayrıntı arama: yalnız dahili dönse de santral başlıkta; vurgu; "Santral üzerinden"', [
     str_contains($s, 'class="kr-santral-bas"'), str_contains($s, '<mark>Sicil</mark>'), str_contains($s, 'Santral üzerinden'), str_contains($h, 'value="kadıköy sicil"'),
 ], [true, true, true, true]);
@@ -174,6 +191,7 @@ try {
         $ktIstek('/kurum-numaralari/numaralar?kurum=' . $bid)[0]], [200, 200, 200]);
     [$kod, , $h] = $ktIstek('/kurum-numaralari?tur=sgk&parca=1');
     $eq('parça yanıtı: yalnız sonuç bölümü, dizin süzülür', [$kod, str_contains($h, '<html'), str_contains($h, 'data-kurum-sonuc'), substr_count($h, '<h2 class="kr-grup-bas"')], [200, false, true, 1]);
+    $eq('parça yanıtı (dizin): her numaranın ardında Ara', $ktAraDenetle($h), [true, true, true]);
     $eq('?kurum=ID → 301 (kurum sayfası); ?kurum=ID&parca=1 ve talep yönlenmez; bilinmeyen slug 404', [$ktIstek('/kurum-numaralari?kurum=' . $bid)[0],
         $ktIstek('/kurum-numaralari?talep=yeni_numara&kurum=' . $bid)[0], $ktIstek('/kurum-numaralari/yok-boyle-bir-kurum')[0],
         $ktIstek('/kurum-numaralari/' . $ktBes['slug'])[0]], [301, 200, 404, 200]);
@@ -183,6 +201,7 @@ try {
     ], [path('/kurum-numaralari/' . $ktBes['slug']), path('/kurum-numaralari'), null, null, null]);
     [$kod, , $h] = $ktIstek('/kurum-numaralari?kurum=' . $bid . '&parca=1');
     $eq('parça yanıtı ?kurum=: kartın numaraları (JS kartta açar)', [$kod, str_contains($h, 'id="kurum-' . $bid . '"'), str_contains($h, 'data-kr-numaralar')], [200, true, true]);
+    $eq('parça yanıtı ?kurum=: her numaranın ardında Ara', $ktAraDenetle($h), [true, true, true]);
 } catch (Throwable $e) {
     @unlink($ktScript);
     throw $e;
@@ -265,6 +284,10 @@ $eq('kurum sayfası: tüm numaralar tel: + düzeltme öner; santral kutusu; adre
     str_contains($h, 'href="/kurum-numaralari?talep=yeni_numara&amp;kurum=' . $bid . '#numara-talebi"'), str_contains($h, 'talep=duzeltme&amp;kurum=' . $bid),
     str_contains($h, 'js/kurumlar.js'), str_contains($h, 'aria-live="polite" data-kr-duyuru'),
 ], [count($ktBes['numaralar']), true, true, true, true, true, true, true, true, true]);
+$eq('kurum sayfası: santral kutusu, tüm numaralar ve yakın kurumlarda her numaranın ardında Ara', [...$ktAraDenetle($h),
+    (bool) preg_match('#<ul class="kr-one-liste">\s*<li><span class="kr-etiket">[^<]+</span> <a class="kr-tel kr-one-no" href="tel:([^"]+)" data-kr-tel>[^<]+</a><a class="kr-cagri" href="tel:\1"#', $h),
+    (bool) preg_match('#<span class="kr-meta">(<span>[^<]*</span>)?<span class="kr-tel-grup"><a class="kr-tel" href="tel:([^"]+)" data-kr-tel>[^<]+</a><a class="kr-cagri" href="tel:\2"#', $h)],
+    [true, true, true, true, true]);
 $eq('kurum sayfası: yakın kurumlar aynı tür ve ilden, kendisi yok, sayfalarına bağlı', [
     (bool) preg_match('#<section class="kr-yakin"#', $h), substr_count($h, 'class="kr-yakin-ad"') > 0 && substr_count($h, 'class="kr-yakin-ad"') <= 6,
     str_contains($h, 'class="kr-yakin-ad" href="/kurum-numaralari/besiktas-vergi-dairesi"'),
@@ -324,6 +347,12 @@ $ktJs = (string) file_get_contents(ROOT_PATH . '/assets/js/kurumlar.js');
 $eq('CSS: eski .kurum-tbl/.kurum-filtre kuralları kaldırıldı, .kr-* önekli; çapa kuralları ortak', [
     str_contains($ktCss, '.kurum-tbl'), str_contains($ktCss, '.kurum-filtre'), str_contains($ktCss, '.kr-ara{'), str_contains($ktCss, '.kurum:is(:target,.capa-hedef)'),
 ], [false, false, true, true]);
+$eq('CSS: Ara düğmesi Kopyala ile aynı aile (odak halkası, dokunmatikte ≥40 px), ızgarada ayrı sütun, masaüstünde gizli (Kopyala yerine geçer); JS Kopyala\'yı Ara\'dan sonra ekler', [
+    str_contains($ktCss, '.kr-kopyala:focus-visible,.kr-cagri:focus-visible'), str_contains($ktCss, '@media (pointer:coarse){.kr-kopyala,.kr-cagri{min-height:40px'),
+    str_contains($ktCss, '.kr-hizli .kr-cagri{grid-column:3}') && str_contains($ktCss, '.kr-hizli .kr-kopyala{grid-column:4'),
+    str_contains($ktCss, '.kr-one-liste .kr-cagri{grid-column:3}') && str_contains($ktCss, '.kr-one-liste .kr-kopyala{grid-column:4'),
+    str_contains($ktCss, '.kr-kisa-liste .kr-cagri{grid-area:ara'), str_contains($ktCss, "@media (hover:hover) and (pointer:fine){\n  .kr-cagri{display:none}\n  .kr-hizli .kr-kopyala,.kr-one-liste .kr-kopyala{grid-column:3}\n  .kr-kisa-liste .kr-kopyala{grid-area:ara}"), str_contains($ktJs, "classList.contains('kr-cagri') ? a.nextElementSibling : a"), str_contains($ktJs, 'yer.after(b)'),
+], array_fill(0, 8, true));
 $eq('JS: kopyala aria-live bildirimi, aria-expanded, parça isteği, innerHTML yalnız şablonda', [
     str_contains($ktJs, 'data-kr-duyuru'), str_contains($ktJs, "'aria-expanded'"), str_contains($ktJs, "'&parca=1'"), substr_count($ktJs, '.innerHTML ='),
     str_contains($ktJs, 'eval('),

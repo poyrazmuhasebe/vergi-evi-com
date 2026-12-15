@@ -16,7 +16,7 @@ return [
     'render' => static function (Request $req, array $tool, array $data): void {
         $tarifeler = Calculator::tarifeler();
         $kat = Calculator::katsayilar();
-        $bugun = date('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         $q = [];
         foreach (['tur', 'mahkeme', 'kira_tur', 'tarih', 'kabul', 'red', 'aylik', 'eski_kira', 'takip', 'kesinlesen', 'odeme', 'tahliye', 'erken', 'maddi'] as $k) {
             $q[$k] = $req->query($k);

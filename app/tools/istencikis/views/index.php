@@ -11,7 +11,7 @@ $inv = static fn (string $n): string => $hata && in_array($n, (array) $hataAlan,
 $T = static fn (?float $n): string => $n === null ? '—' : tl($n) . ' TL';
 $E = static fn (?float $n): string => $n === null ? '—' : ($n > 0 ? '−' . tl($n) : tl($n)) . ' TL';
 $N = static fn (?float $n): string => $n === null ? '—' : Num::format($n, 0);
-$yil = Tax::get('parametre_yili');
+$yil = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
 ?>
 <div class="tool-layout" data-istencikis>
   <form class="tool-form" method="post" action="<?= e(path('/araclar/' . $tool['slug'])) ?>" novalidate>

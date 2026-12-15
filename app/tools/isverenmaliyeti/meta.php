@@ -15,7 +15,7 @@ return [
 <ol>
 <li><strong>SGK matrahı:</strong> brüt ücret; SGK prime esas kazanç üst sınırını (2026'da 297.270,00 TL) aşan kısım prime tabi değildir.</li>
 <li><strong>İşveren SGK payı:</strong> SGK matrahının %21,75'i (malullük, yaşlılık ve ölüm %12, genel sağlık %7,5, kısa vadeli sigorta kolları %2,25).</li>
-<li><strong>Hazine teşviki:</strong> şartları taşıyan özel sektör işverenlerinde işveren payından imalat sektöründe 5 puan, diğer sektörlerde 2 puan düşülür. İmalat sektöründeki 5 puan 31.12.2026 tarihine kadar uygulanır; süre uzatılırsa araç güncellenir.</li>
+<li><strong>Hazine teşviki:</strong> şartları taşıyan özel sektör işverenlerinde işveren payından imalat sektöründe 5 puan, diğer sektörlerde 2 puan düşülür. İmalat sektöründeki 5 puan 5510 sayılı Kanun geçici md. 108 uyarınca 31.12.2026'ya kadar uygulanır; Cumhurbaşkanı 31.12.2027'ye kadar uzatabilir. Uzatma kararı yayımlanmazsa 01.01.2027'den itibaren imalatta da 2 puan düşülür.</li>
 <li><strong>İşsizlik sigortası işveren payı:</strong> SGK matrahının %2'si.</li>
 </ol>
 <p>Net ücretten başlarsanız araç, maaş hesaplama aracındaki bordro motoruyla o nete ulaşan en küçük brüt ücreti kuruş hassasiyetinde arar; ardından aynı adımlarla işveren maliyetini hesaplar. Teşvik puanı net ücreti değiştirmez, yalnızca işveren maliyetini etkiler.</p>

@@ -27,7 +27,7 @@ return [
             'destek' => (float) str_replace(',', '.', Tax::get('sgktesvik_asgari_destek', '1269.90')),
             'destek_donem' => Tax::get('sgktesvik_asgari_destek_donem', '2026'),
             'destek_bitis' => Tax::get('sgktesvik_destek_bitis', '2026-12-31'),
-            'yil' => Tax::get('parametre_yili'),
+            'yil' => (string) \App\Core\BaslikYili::aracYili($tool['slug']),
         ];
         $p['destek_bitti'] = Calculator::destekSonaErdi(Tax::date(), $p['destek_bitis']);
         $q = [];

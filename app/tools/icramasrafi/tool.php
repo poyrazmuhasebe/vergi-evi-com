@@ -17,7 +17,7 @@ return [
     'module' => 'icramasrafi',
     'render' => static function (Request $req, array $tool, array $data): void {
         $p = Calculator::parametreler(static fn (string $k, string $d): string => Tax::get($k, $d));
-        $bugun = date('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         $q = [];
         foreach (['takip_turu', 'asama', 'tutar', 'borclu', 'vekaletname', 'tebligat', 'avans', 'tahsil', 'odeme'] as $k) {
             $q[$k] = $req->query($k);

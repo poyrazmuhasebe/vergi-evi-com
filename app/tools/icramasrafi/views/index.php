@@ -97,7 +97,7 @@ if ($s) {
 </div>
 
 <section class="plan-wrap">
-  <h2><?= e((string) App\Core\Tax::period()) ?> icra harçları</h2>
+  <h2><?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> icra harçları</h2>
   <div class="table-wrap" tabindex="0" aria-label="İcra harçları tablosu">
     <table class="tbl">
       <thead><tr><th scope="col">Kalem</th><th scope="col" class="r">Tutar / oran</th></tr></thead>

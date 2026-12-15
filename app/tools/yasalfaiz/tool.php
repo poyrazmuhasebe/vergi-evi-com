@@ -18,7 +18,7 @@ use App\Tools\Yasalfaiz\Calculator;
 return [
     'module' => 'yasalfaiz',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $today = (new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $today = \App\Core\Saat::bugun()->format('Y-m-d');
         $p = [
             'yasal' => Calculator::yasalTarihce(Tax::get('yasal_faiz_tarihcesi', Calculator::DEFAULT_YASAL)),
             'avans' => Tcmb::oranlar(),

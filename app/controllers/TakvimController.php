@@ -136,7 +136,7 @@ final class TakvimController extends Controller
 
     public static function bugun(): string
     {
-        return self::$bugunSabit ?? (new \DateTimeImmutable('today'))->format('Y-m-d');
+        return self::$bugunSabit ?? \App\Core\Saat::bugun()->format('Y-m-d');
     }
 
     /** @param array<int, array> $rows @return array<int, array> bugün ve sonrasındaki kayıtlar */

@@ -86,7 +86,7 @@ $sayi = static fn (int $n): string => number_format($n, 0, ',', '.');
     <ul class="kr-kisa-liste">
       <?php foreach ($kisaHatlar as $h): ?>
       <li>
-        <a class="kr-tel kr-kisa-no" href="tel:<?= e(KR::telHref($h['telefon'])) ?>" data-kr-tel><?= e($h['telefon']) ?></a>
+        <a class="kr-tel kr-kisa-no" href="tel:<?= e(KR::telHref($h['telefon'])) ?>" data-kr-tel><?= e($h['telefon']) ?></a><?= KR::araDugme($h['telefon']) ?>
         <a class="kr-kisa-ad" href="<?= e(path($h['yol'])) ?>"><?= e($h['kurum']) ?></a>
       </li>
       <?php endforeach; ?>

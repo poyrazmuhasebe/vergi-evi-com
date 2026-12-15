@@ -116,11 +116,41 @@ final class BaslikYili
         if ($secili !== null) {
             return $secili;
         }
-        $buYil = (int) (self::$bugun ?? new \DateTimeImmutable('today'))->format('Y');
+        $buYil = (int) (self::$bugun ?? Saat::bugun())->format('Y');
         if (!self::eslemeli($rota)) {
             return Tax::defaultPeriod($buYil);
         }
         return self::eksikler((string) $rota, $buYil) === [] ? $buYil : $buYil - 1;
+    }
+
+    /** Bordro parametrelerinin (asgari ücret, SGK tavanı, ücret tarifesi) gereklilikleri. */
+    public const BORDRO = ['asgari-ucret', 'gelir-vergisi'];
+
+    /**
+     * Sayfa içindeki "{yıl} parametreleri", "{yıl} yılında yürürlükte" gibi etiketlerin yılı: hesapta kullanılan dönem (Tax::period),
+     * gereklilikleri o yıl için hazır değilse bir önceki yıl (başlıkla aynı hazır olma kuralı). Başlıktan tek farkı açık dönem
+     * seçiminde de değerlere bakmasıdır: yeni yılın dönemi kısmen yayındayken (ör. yalnız bir harç girilmişken) ya da o dönem
+     * açıkça seçilmişken, değeri henüz girilmemiş tutar yeni yılın etiketiyle gösterilmez. Gereklilik verilmezse dönem yılıdır.
+     * @param list<string> $gereklilikler ESLEME'deki türler
+     */
+    public static function degerYili(array $gereklilikler): int
+    {
+        $yil = Tax::period();
+        if ($gereklilikler === [] || $yil < Tax::baseYear()) {
+            return $yil;
+        }
+        foreach ($gereklilikler as $g) {
+            if (!self::hazir($g, $yil)) {
+                return $yil - 1;
+            }
+        }
+        return $yil;
+    }
+
+    /** Aracın sayfa içi etiket yılı: ESLEME'deki gereklilikleriyle degerYili; eşlemesi yoksa dönem yılı. */
+    public static function aracYili(string $slug): int
+    {
+        return self::degerYili(self::ESLEME['tool:' . $slug] ?? []);
     }
 
     /**
@@ -146,6 +176,9 @@ final class BaslikYili
     private static function devirKopyasi(string $key, int $yil): bool
     {
         $key = Tax::ALIASES[$key] ?? $key;
+        if (!Tax::kayitVar($key, $yil . '-01-01')) {
+            return false;
+        }
         try {
             $r = Database::instance()->fetch("SELECT svalue, note FROM param_values WHERE skey = ? AND status = 'yayinda' AND valid_from >= ? AND valid_from < ?",
                 [$key, $yil . '-01-01', $yil . '-01-02']);

@@ -56,7 +56,7 @@ final class Calculator
      */
     public static function varsayilan(?\DateTimeImmutable $bugun = null): array
     {
-        $bugun ??= new \DateTimeImmutable('today');
+        $bugun ??= \App\Core\Saat::bugun();
         $y = (int) $bugun->format('Y');
         $m = (int) $bugun->format('n');
         [$y, $c] = $m <= 3 ? [$y - 1, 4] : [$y, intdiv($m - 1, 3)];

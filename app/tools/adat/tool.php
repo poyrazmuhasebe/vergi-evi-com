@@ -14,7 +14,7 @@ use App\Tools\Adat\Calculator;
 return [
     'module' => 'adat',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $today = \App\Core\Saat::bugun();
         $q = [];
         foreach (['oran', 'kapanis', 'esas', 'kdv', 'kdvoran'] as $k) {
             if ($req->query($k) !== null) {

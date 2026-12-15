@@ -27,7 +27,7 @@ return [
             'oranGss' => Tax::sayiParam('borclanma_prim_orani_kismi_gss', 39.0),
             'alt' => $alt,
             'ust' => $alt * Tax::float('sgk_tavan_katsayi'),
-            'yil' => Tax::get('parametre_yili'),
+            'yil' => (string) \App\Core\BaslikYili::aracYili($tool['slug']),
         ];
         $q = [];
         foreach (['tur', 'dogum', 'gun', 'ktip', 'kazanc', 'oran', 'gss'] as $k) {

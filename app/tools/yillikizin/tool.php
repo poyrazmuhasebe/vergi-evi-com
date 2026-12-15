@@ -16,7 +16,7 @@ use App\Tools\Yillikizin\Calculator;
 return [
     'module' => 'yillikizin',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $today = \App\Core\Saat::bugun();
         $bayramlar = Takvim::bayramlar();
         $q = [];
         foreach (['islem', 'giris', 'hesap', 'dogum', 'yeralti', 'kullanilan', 'bas', 'gun', 'calisma', 'cumartesi', 'brut', 'izinGun', 'kum', 'sgkAy', 'sgkGun'] as $k) {

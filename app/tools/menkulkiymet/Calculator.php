@@ -75,7 +75,7 @@ final class Calculator
     /** Bugünün tarihi (iktisap tarihi girilmemişse; seçili dönemden bağımsız). */
     public static function bugun(): string
     {
-        return (new \DateTimeImmutable('now', new \DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        return \App\Core\Saat::simdi()->format('Y-m-d');
     }
 
     /**

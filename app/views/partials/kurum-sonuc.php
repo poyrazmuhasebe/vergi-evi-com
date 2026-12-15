@@ -4,7 +4,8 @@
  * aynı şablon kullanılır (KurumController::sayfa). İki görünüm (KurumController::detayMi):
  *  - Dizin: türe göre gruplu (h2; tür süzgeci formdaki bölümlü seçimde), kurum başına kart (h3): öne çıkan numaralar + "Tüm numaralar (N)" → ?kurum=ID (JS kartta açar).
  *  - Ayrıntı: kurum kartı (h2) tüm/eşleşen numaralarıyla (liste), arama vurgusu, sayfalama.
- * Telefonlar tel: bağlantısıdır (.kr-tel[data-kr-tel]); kopyala düğmeleri JS ile eklenir (JS'siz çalışmayan düğme basılmaz).
+ * Telefonlar tel: bağlantısıdır (.kr-tel[data-kr-tel]); hemen ardında sunucuda basılan "Ara" (KR::araDugme, .kr-cagri) gelir;
+ * kopyala düğmeleri JS ile Ara'dan sonra eklenir (JS'siz çalışmayan düğme basılmaz).
  * Sınıf öneki .kr-* (ortak CSS'te çakışmasın); .kurum[id] çapa kuralları (scroll-margin, :target/.capa-hedef) main.css'te ortak.
  * @var App\Core\View $this
  * @var array $f filtreler (KurumController::filters)
@@ -34,7 +35,7 @@ $sayfaUrl = static function (int $p, ?string $q = null) use ($f, $taban): string
     return $taban . ($q ? '?' . http_build_query($q, '', '&', PHP_QUERY_RFC3986) : '');
 };
 $telA = static fn (string $t, bool $isaretli = false): string => '<a class="kr-tel" href="tel:' . e(KR::telHref($t)) . '" data-kr-tel>'
-    . ($isaretli ? '<mark>' . e($t) . '</mark>' : e($t)) . '</a>';
+    . ($isaretli ? '<mark>' . e($t) . '</mark>' : e($t)) . '</a>' . KR::araDugme($t);
 $yer = static fn (array $k): string => trim($k['ilce'] . ($k['ilce'] !== '' && $k['il'] !== '' && KR::norm($k['ilce']) !== KR::norm($k['il']) ? ' · ' . $k['il'] : ($k['ilce'] === '' ? $k['il'] : '')));
 ?>
 <div class="kurum-sonuc kr-sonuc<?= $detay ? ' kr-sonuc-detay' : '' ?>" id="kr-sonuc" data-kurum-sonuc data-sayi="<?= e($sayiMetni) ?>">
@@ -79,7 +80,7 @@ $yer = static fn (array $k): string => trim($k['ilce'] . ($k['ilce'] !== '' && $
         </p>
         <?php // Süzülmüş listede santral yoksa (ör. "kadıköy sicil" yalnız dahili döndürür) başlıkta gösterilir; varsa yinelenmez
         $gorunenTel = array_merge(...array_map(static fn ($n) => KR::telParcala((string) $n['telefon']), $k['numaralar'] ?: [['telefon' => '']]));
-        foreach (array_filter($santral[$kid] ?? [], static fn ($o) => !in_array($o['telefon'], $gorunenTel, true)) as $o): ?><p class="kr-santral-bas"><span class="kr-etiket"><?= e($o['birim'] !== '' ? $o['birim'] : 'Telefon') ?></span> <?= $telA($o['telefon']) ?></p><?php endforeach; ?>
+        foreach (array_filter($santral[$kid] ?? [], static fn ($o) => !in_array($o['telefon'], $gorunenTel, true)) as $o): ?><p class="kr-santral-bas"><span class="kr-etiket"><?= e($o['birim'] !== '' ? $o['birim'] : 'Telefon') ?></span> <span class="kr-tel-grup"><?= $telA($o['telefon']) ?></span></p><?php endforeach; ?>
       </header>
       <?= $this->insert('partials/kurum-numaralar', ['k' => $k, 'vurgu' => $vurgu]) ?>
       <?php if ($k['adres'] !== '' || $k['eposta'] !== '' || $k['web'] !== ''): ?>

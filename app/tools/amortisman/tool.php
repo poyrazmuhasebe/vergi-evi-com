@@ -15,7 +15,7 @@ use App\Tools\Amortisman\Calculator;
 return [
     'module' => 'amortisman',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $buYil = (int) (new DateTimeImmutable('now', new DateTimeZone('Europe/Istanbul')))->format('Y');
+        $buYil = (int) \App\Core\Saat::simdi()->format('Y');
         $q = [];
         foreach (['maliyet', 'omur', 'yontem', 'yil', 'kist', 'ay', 'tur'] as $k) {
             if ($req->query($k) !== null) {

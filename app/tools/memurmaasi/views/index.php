@@ -18,14 +18,19 @@ $gizli = static fn (string $k): string => $s === null || ($s[$k] ?? 0.0) == 0.0 
 $r5510 = $rejim === '5510' ? '' : ' hidden';
 $r5434 = $rejim === '5434' ? '' : ' hidden';
 $makamVar = $s !== null && Num::round2((float) (Num::parse($in['makam']) ?? 0.0)) > 0;
-$istemci = ['yil' => Tax::period(), 'katsayilar' => $kt, 'engelli' => Calculator::engelliTutarlari()];
+$yil = Calculator::hesapYili();
+$istemci = ['yil' => $yil, 'katsayilar' => $kt, 'engelli' => Calculator::engelliTutarlari()];
 ?>
-<div class="tool-layout" data-memurmaasi>
+<div class="tool-layout" data-memurmaasi data-katsayi-ipucu="<?= e(Calculator::katsayiIpucu()) ?>">
   <form class="tool-form" method="post" action="<?= e(path('/araclar/' . $tool['slug'])) ?>" novalidate>
     <?php if ($hata): ?><div class="alert alert-error" id="memurmaasi-hata" role="alert"><?= e($hata) ?></div><?php endif; ?>
     <div class="alert alert-error" id="memurmaasi-hata-js" data-err hidden role="alert"></div>
     <div class="fld-row">
-      <?= donem_field('Yıl') ?>
+      <div class="fld fld-donem"><label for="donem">Yıl</label>
+        <select id="donem" name="donem"<?= $inv('ay') ?>>
+          <?php foreach (Calculator::yillar() as $y): ?><option value="<?= $y ?>"<?= $y === $yil ? ' selected' : '' ?>><?= $y ?></option><?php endforeach; ?>
+        </select>
+      </div>
       <label class="fld"><span>Bordro ayı</span>
         <select name="ay"<?= $inv('ay') ?>>
           <?php foreach (Calculator::AYLAR as $i => $ad): ?><option value="<?= $i + 1 ?>"<?= $sec('ay', (string) ($i + 1)) ?>><?= e($ad) ?></option><?php endforeach; ?>

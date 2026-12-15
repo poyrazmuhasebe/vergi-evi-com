@@ -26,7 +26,7 @@ return [
         foreach (['tutar', 'vade', 'odeme', 'tur', 'kaydir'] as $k) {
             $q[$k] = $req->query($k);
         }
-        ['in' => $in, 'sonuc' => $sonuc, 'hata' => $hata, 'kayma' => $kayma] = Calculator::sorgu($q, new DateTimeImmutable('today', $tz), $rates, $ayarlar);
+        ['in' => $in, 'sonuc' => $sonuc, 'hata' => $hata, 'kayma' => $kayma] = Calculator::sorgu($q, \App\Core\Saat::bugun(), $rates, $ayarlar);
         if ($in['tutar'] !== '') {
             $data['seo']->robots = 'noindex,follow';
         }

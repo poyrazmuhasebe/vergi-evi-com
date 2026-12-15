@@ -29,7 +29,7 @@ return [
 <tr><td>Maaş, ücret, gündelik ve benzeri ödemeler</td><td>Binde 7,59</td></tr>
 </tbody>
 </table>
-<p>Fesihname gibi listede ayrıca seçilemeyen kâğıtlar için formda "Diğer" türünü seçip oranı girin. Kağıt başına üst sınır 2026 yılı için <strong>29.115.961,10 TL</strong>'dir. Bu tutar kural olarak yeniden değerleme oranıyla güncellenir; 2026'da yeniden değerleme oranı %25,49 iken Cumhurbaşkanı Kararı (10783) ile %18,95 uygulanmıştır (üst sınır 29.115.961,10 TL, Damga Vergisi Kanunu Genel Tebliği Seri No: 71, Resmî Gazete 31.12.2025). Kaynak ve son kontrol tarihi 23.11.2026: oranlar ve üst sınır, Damga Vergisi Kanunu Genel Tebliği Seri No: 71'in (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) metni ve ekindeki (1) sayılı tabloyla karşılaştırılmıştır.</p>
+<p>Fesihname gibi listede ayrıca seçilemeyen kâğıtlar için formda "Diğer" türünü seçip oranı girin. Kağıt başına üst sınır 2026 yılı için <strong>29.115.961,10 TL</strong>'dir. Bu tutar kural olarak yeniden değerleme oranıyla güncellenir; 2026 tutarlarında 2025 yılı yeniden değerleme oranı (%25,49) yerine Cumhurbaşkanı Kararı (10783) ile %18,95 uygulanmıştır (üst sınır 29.115.961,10 TL, Damga Vergisi Kanunu Genel Tebliği Seri No: 71, Resmî Gazete 31.12.2025). Kaynak ve son kontrol tarihi 23.11.2026: oranlar ve üst sınır, Damga Vergisi Kanunu Genel Tebliği Seri No: 71'in (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) metni ve ekindeki (1) sayılı tabloyla karşılaştırılmıştır.</p>
 
 <h2>Sözleşme türüne göre damga vergisi tutarı</h2>
 <table>

@@ -10,7 +10,7 @@ $s = $sonuc;
 $G = static fn (float|int $n): string => Num::format((float) $n, 2);
 $T = static fn (float $n): string => tl($n) . ' TL';
 $damgaBinde = str_replace('.', ',', Tax::get('damga_ucret_binde'));
-$yil = Tax::get('parametre_yili');
+$yil = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
 $hak = $islem === 'hak' ? $s : null;
 $pl = $islem === 'plan' ? $s : null;
 $uc = $islem === 'ucret' ? $s : null;

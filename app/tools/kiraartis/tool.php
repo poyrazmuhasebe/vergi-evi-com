@@ -20,7 +20,7 @@ return [
                 $q[$k] = (string) $req->query($k);
             }
         }
-        $today = (new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $today = \App\Core\Saat::bugun()->format('Y-m-d');
         $form = Calculator::form($q, $today);
         if ($form['in']['kira'] !== '') {
             $data['seo']->robots = 'noindex,follow';

@@ -24,7 +24,7 @@ return [
         if ($dolu) {
             $data['seo']->robots = 'noindex,follow';
         }
-        $yil = Tax::get('parametre_yili', '2026');
+        $yil = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
         View::display('tool:davaharci/index', $data + compact('p', 'in', 'sonuc', 'hata', 'hataAlan', 'yil'));
     },
 ];

@@ -145,7 +145,11 @@ $siSeed = require $siRoot . '/dev/seed-data.php';
 $siSeedSet = array_column($siSeed['settings'], 1, 0);
 $siMig = (string) file_get_contents($siRoot . '/database/migrations/0036_icerik_seo.php');
 $eq('0036 ayarları seed ile aynı', array_map(static fn ($k) => str_contains($siMig, var_export($siSeedSet[$k] ?? '#yok#', true)),
-    ['home_tanim', 'home_facts_not', 'home_trust_html']), [true, true, true]);
+    ['home_facts_not', 'home_trust_html']), [true, true]);
+// home_tanim'in tanım cümlesi 0112 ile değişti: seed, 0112'nin yazdığı cümleyle başlar
+$siMig112 = (string) file_get_contents($siRoot . '/database/migrations/0112_tecil_ve_fatura_sayfalari_site_tanimi_ve_kaynak_ayarlari.php');
+$siTanim = strstr($siSeedSet['home_tanim'] ?? '', ' Resmî bir kurum', true);
+$eq('home_tanim seed ile 0112 aynı', [is_string($siTanim) && str_contains($siMig112, var_export($siTanim, true))], [true]);
 $eq('ana sayfa metinleri: "yayımlandığı gün" iddiası yok', [
     str_contains($siSeedSet['home_trust_html'] ?? '', 'yayımlandığı gün'), str_contains($siSeedSet['home_facts_not'] ?? '', 'yayımlandığı gün'),
 ], [false, false]);

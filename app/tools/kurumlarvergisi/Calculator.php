@@ -72,7 +72,7 @@ final class Calculator
     /** Varsayılan dönem: Ocak–Nisan (beyan dönemi) bir önceki yıl, diğer aylarda içinde bulunulan yıl; aralık dışındaysa en yakın uç. */
     public static function varsayilanYil(?\DateTimeImmutable $bugun = null): int
     {
-        $bugun ??= new \DateTimeImmutable('today');
+        $bugun ??= \App\Core\Saat::bugun();
         $y = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 4 ? 1 : 0);
         return max(self::ILK_YIL, min(self::SON_YIL, $y));
     }

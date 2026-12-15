@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 return [
     'slug' => 'icra-masrafi-hesaplama',
-    'name' => 'İcra Masrafı Hesaplama 2026 (Harç, Tahsil, Cezaevi Harcı)',
+    'name' => 'İcra Masrafı Hesaplama (Harç, Tahsil, Cezaevi Harcı)',
     'menu_label' => 'İcra Masrafı',
     'short_desc' => 'İcra takibi açarken ve tahsilde ödenecek başvurma ve peşin harç, vekalet suret harcı, tebligat, tahsil ve cezaevi harcı ile icra vekalet ücreti; 2026 tarifesi.',
     'category' => 'harc-ve-yargi-giderleri',
@@ -73,7 +73,7 @@ HTML,
         ['q' => 'Takipten sonra işleyen faiz harca dahil mi?', 'a' => 'Hayır. Harçlar Kanunu md. 20\'ye göre takipten sonra işleyen faiz tahsil harcının matrahına girmez.'],
         ['q' => 'Merkezî Takip Sistemi harcı ne kadar?', 'a' => 'Abonelik sözleşmesinden doğan alacaklarda MTS harcı alacağın %2\'sidir ve icraya başvurma harcından az olamaz. Takip haciz aşamasına geçmeden MTS\'de sonuçlanırsa ayrıca başvurma ve tahsil harcı alınmaz.'],
         ['q' => 'İcra gider avansı ne kadar?', 'a' => 'Ülke çapında resmî bir icra gider avansı tarifesi yoktur; icra dairesi dosyanın tebligat ve işlem giderlerine göre ister. Araçta bu tutarı kendiniz girersiniz.'],
-        ['q' => 'İcra vekalet ücreti nasıl hesaplanır?', 'a' => '2027 tarifesine göre takip tutarı 78.125 TL\'ye kadarsa 12.500 TL maktu ücret, üzerindeyse nispi ücret uygulanır. Borçlu ödeme süresinde öderse dörtte üçü alınır.'],
+        ['q' => 'İcra vekalet ücreti nasıl hesaplanır?', 'a' => '03.11.2026\'da yürürlüğe giren 2027 tarifesine (AAÜT) göre takip tutarı 78.125 TL\'ye kadarsa 12.500 TL maktu ücret, üzerindeyse nispi ücret uygulanır. Borçlu ödeme süresinde öderse dörtte üçü alınır.'],
     ],
     'settings' => [
         ['icramasrafi_tarife', '{"basvurma":732,"pesin_binde":5,"tahsil_haciz_oncesi":4.55,"tahsil_haciz_sonrasi":9.10,"tahsil_satis":11.38,"tahsil_maas":4.55,"mts_yuzde":2,"cezaevi_yuzde":2,"etebligat":20}', 'İcra harçları — JSON (492 s. HK (1) s. tarife B; Seri 98): başvurma TL, peşin binde, tahsil harcı %, MTS %, cezaevi % (2548 s.K.), e-tebligat TL. Suret harcı/pulu/tebligat: davaharci_tarife.', 92],

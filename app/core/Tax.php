@@ -221,6 +221,17 @@ final class Tax
         return false;
     }
 
+    /** Anahtarın tam $gun (YYYY-AA-GG) tarihinde başlayan yayındaki dönemli kaydı var mı? Bellekteki dönem listesinden okunur. */
+    public static function kayitVar(string $key, string $gun): bool
+    {
+        foreach (self::overrides()[self::ALIASES[$key] ?? $key] ?? [] as [$from]) {
+            if ($from === $gun) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** @return array<string, array<int, array{0:string,1:string}>> */
     private static function overrides(): array
     {
@@ -251,7 +262,7 @@ final class Tax
 
     public static function date(): \DateTimeImmutable
     {
-        return self::$date ?? new \DateTimeImmutable('today');
+        return self::$date ?? Saat::bugun();
     }
 
     /** Temel değerlerin yılı (Site Ayarları → parametre_yili). */
@@ -283,7 +294,7 @@ final class Tax
      */
     public static function defaultPeriod(?int $buYil = null): int
     {
-        $now = $buYil ?? (int) date('Y');
+        $now = $buYil ?? Saat::yil();
         $pick = self::periods()[0];
         foreach (self::periods() as $y) {
             if ($y <= $now) {
@@ -320,7 +331,7 @@ final class Tax
         if (!in_array($y, self::periods(), true)) {
             return;
         }
-        $now = (int) date('Y');
+        $now = Saat::yil();
         self::$selected = $y;
         self::$date = match (true) {
             $y === $now => null,

@@ -31,7 +31,7 @@ return [
             'prim' => $q('prim'),
             'kesintisiz' => $q('kesintisiz', 'evet') === 'hayir' ? 'hayir' : 'evet',
             'neden' => $q('neden', 'isveren'),
-            'fesih' => $q('fesih', (new DateTimeImmutable('today', $tz))->format('Y-m-d')),
+            'fesih' => $q('fesih', \App\Core\Saat::bugun()->format('Y-m-d')),
             'basvuru' => $q('basvuru'),
         ];
         $p = Calculator::params();

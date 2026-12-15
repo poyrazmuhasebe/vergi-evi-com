@@ -28,8 +28,8 @@ return [
 <p>Her tutar kuruşa yuvarlanır. Ters hesapta yuvarlama nedeniyle toplam bütçeyi bir kuruş aşarsa fark döviz tutarından düşülür.</p>
 
 <h2>Örnek hesaplama</h2>
-<p><strong>1.000 USD alımı:</strong> Bankanın satış kuru 42,50 TL. Döviz tutarı 1.000 × 42,50 = 42.500,00 TL. Kambiyo vergisi 42.500 × 0,002 = <strong>85,00 TL</strong>. Ödenecek toplam <strong>42.585,00 TL</strong>.</p>
-<p><strong>5.000 EUR alımı:</strong> Kur 49,80 TL. Döviz tutarı 249.000,00 TL, vergi <strong>498,00 TL</strong>, toplam 249.498,00 TL. Alıcı sanayi sicil belgeli bir işletmeyse oran sıfırdır; toplam 249.000,00 TL olur.</p>
+<p><strong>1.000 USD alımı:</strong> Bankanın satış kuru 42,50 TL olsun (örnek kur). Döviz tutarı 1.000 × 42,50 = 42.500,00 TL. Kambiyo vergisi 42.500 × 0,002 = <strong>85,00 TL</strong>. Ödenecek toplam <strong>42.585,00 TL</strong>.</p>
+<p><strong>5.000 EUR alımı:</strong> Örnek kur 49,80 TL. Döviz tutarı 249.000,00 TL, vergi <strong>498,00 TL</strong>, toplam 249.498,00 TL. Alıcı sanayi sicil belgeli bir işletmeyse oran sıfırdır; toplam 249.000,00 TL olur.</p>
 <p><strong>Bütçeden hesap:</strong> 100.000 TL ile kuru 42,50 TL olan dolardan ne kadar alınır? Döviz tutarı 100.000 ÷ 1,002 = 99.800,40 TL, vergi 199,60 TL, toplam 100.000,00 TL. Alınabilecek döviz 99.800,40 ÷ 42,50 = 2.348,24 USD.</p>
 
 <h2>Sıfır oranlı işlemler</h2>

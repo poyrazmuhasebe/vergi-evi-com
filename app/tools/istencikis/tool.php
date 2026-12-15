@@ -17,7 +17,7 @@ return [
         foreach (Calculator::ALANLAR as $k) {
             $q[$k] = $req->query($k);
         }
-        $bugun = (new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         ['in' => $in, 'sonuc' => $sonuc, 'hata' => $hata, 'hataAlan' => $hataAlan, 'dolu' => $dolu] = Calculator::sorgu($q, $bugun);
         if ($dolu) {
             $data['seo']->robots = 'noindex,follow';

@@ -23,7 +23,7 @@ return [
         $p['asgari'] = Tax::float('asgari_ucret_brut');
         $stopaj = json_decode(Tax::get('giderpusulasi_oranlar', '{}'), true);
         $p['stopaj'] = is_array($stopaj) ? array_intersect_key($stopaj, array_flip(['esnaf_9_6', 'esnaf_hurda', 'esnaf_mal', 'esnaf_hizmet'])) : [];
-        $yil = (int) Tax::get('parametre_yili', date('Y'));
+        $yil = \App\Core\BaslikYili::aracYili($tool['slug']);
 
         $bayrak = ['gercek', 'bagli', 'isci', 'motor', 'pazar', 'makine', 'ayri', 'motorlu', 'istisnamal', 'atik', 'mahalle', 'md51', 'bilfiil_degil', 'pazarci'];
         $tutar = array_keys(Calculator::ALAN_ADLARI);

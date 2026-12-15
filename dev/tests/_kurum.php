@@ -79,6 +79,23 @@ $eq('süz: dahiliyle arama', $say(KC::filter($all, ['q' => '12207'] + $f0)), [1,
 $eq('servis grubu: "Vergilendirme 1 Servisi"', KR::servisleri('Vergilendirme 1 Servisi'), ['vergilendirme']);
 $eq('servis grubu: "İcra Satış Servisi"', KR::servisleri('İcra Satış Servisi'), ['icra']);
 $eq('tel bağlantısı', [KR::telHref('0212 453 82 00'), KR::telHref('189')], ['+902124538200', '189']);
+$eq('Ara düğmesi: href telHref ile aynı, numara kaçışlanır, rakamsızda yok', [
+    (bool) preg_match('#^<a class="kr-cagri" href="tel:\+903121891122" aria-label="0090 312 189 11 22 numarasını ara">#', KR::araDugme('0090 312 189 11 22')),
+    str_contains(KR::araDugme('444 0 486 <b>'), 'aria-label="444 0 486 &lt;b&gt; numarasını ara"'), KR::araDugme(''), KR::araDugme('Santral'),
+], [true, true, '', '']);
+$faksHtml = (static function (): string {
+    $k = ['numaralar' => [
+        ['id' => 1, 'birim' => 'Santral', 'telefon' => '0212 453 82 00', 'dahili' => '', 'aciklama' => '', 'kaynak_turu' => 'resmi'],
+        ['id' => 2, 'birim' => 'Faks', 'telefon' => '0212 453 82 99', 'dahili' => '', 'aciklama' => '', 'kaynak_turu' => 'resmi'],
+    ]];
+    ob_start();
+    include dirname(__DIR__, 2) . '/app/views/partials/kurum-numaralar.php';
+    return (string) ob_get_clean();
+})();
+$eq('Ara düğmesi faks hattında basılmaz, telefonda basılır', [
+    str_contains($faksHtml, 'aria-label="0212 453 82 00 numarasını ara"'), str_contains($faksHtml, '0212 453 82 99 numarasını ara'),
+    str_contains($faksHtml, 'href="tel:+902124538299" data-kr-tel'),
+], [true, false, true]);
 
 // "Bağcılar SGK" (derleme) + "Bağcılar Sosyal Güvenlik Merkezi" (resmî) → tek kurum, resmî ad, eski ad notta
 $dir2 = sys_get_temp_dir() . '/kurum-test2-' . getmypid();

@@ -390,6 +390,22 @@ $id92Metin = static function (string $slug) use ($idOranIcerik): string {
         $m = str_replace('Bazı haberlerde bu değerler kira artış oranı gibi verilebilir. Kira artışında',
             "Bazı haberlerde bu değerler kira artış oranı gibi verilebilir; örneğin Ekim 2026 için özel kapsamlı B göstergesinin 12 aylık ortalaması %30,45'tir. Kira artışında", $m);
     }
+    // 0112: gecikme zammı sayfasına %18 özel tecil, ceza ve SGK tecil düzeltmeleri; damga sayfasında "bugün yürürlükteki" kalıbı
+    if ($slug === 'gecikme-zammi-ve-tecil-faizi-orani') {
+        $m = (string) preg_replace(['# Bu genel orandan ayrı olarak, [^\n]*?\(SGK 2026/24 sayılı Genelge\)\.#u', '#\n<li><strong>Yıllık %18 özel tecil:</strong>[^\n]*</li>#u'], '', $m);
+        $m = strtr($m, [
+            'tecil faizi uygulandı. Tebliğde taksit sayısı' => 'tecil faizi uygulanır. Tebliğde taksit sayısı',
+            'en fazla 12 olarak belirlenmişti. Başvuru süresi 31.08.2026\'da doldu.</li>' => 'en fazla 12 olarak belirlenmiştir. Başvuru süresi sona ermiştir.</li>',
+            'Gecikme zammının kendisine yeniden zam hesaplanmaz. Cezalarda ayrım vardır (6183 md. 51/3): vergi ziyaı cezasına tam oranda, mahkemelerin verdiği ceza niteliğindeki amme alacaklarına oranın yarısıyla gecikme zammı uygulanır; usulsüzlük cezası ve idari para cezası gibi diğer ceza niteliğindeki alacaklara uygulanmaz.'
+                => 'Gecikme zammı yalnızca asıl alacağa uygulanır; vergi cezalarına ve gecikme zammının kendisine yeniden zam hesaplanmaz.',
+            'gecikme cezası ayrıca uygulanır. Tecilde 6183 md. 48 ve aynı tecil faizi oranı geçerlidir, ancak başvuru, süre ve teminat şartlarını SGK genelgeleri belirler (2026/15 ve 2026/24); bu borçlar için'
+                => 'gecikme cezası ayrıca uygulanır ve taksitlendirme SGK\'nın kendi düzenlemelerine tabidir; bu borçlar için',
+        ]);
+    }
+    if ($slug === 'damga-vergisi-oranlari') {
+        $m = str_replace('Bugün yürürlükteki damga vergisi oranı sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}} olarak uygulanır. Beyannamelerdeki maktu tutar 2026\'da KDV',
+            '2026\'da damga vergisi sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}}; KDV', $m);
+    }
     if ($slug === 'kidem-tazminati-tavani') {
         $m = (string) preg_replace("#<h2>Çıkış tarihine göre tavan[^<]*</h2>\n<p>[^<]*</p>\n\{\{tablo:kidem-tavan-donem\}\}\n#u", '', $m);
         $m = (string) preg_replace('#<a href="https://www\.(?:mevzuat|resmigazete)\.gov\.tr/[^"]*">([^<]*)</a>#u', '$1', $m);

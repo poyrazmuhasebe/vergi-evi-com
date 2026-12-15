@@ -14,7 +14,7 @@ use App\Tools\Kirastopaji\Calculator;
 return [
     'module' => 'kirastopaji',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $p = ['stopaj' => Tax::float('stopaj_kira'), 'yil' => Tax::get('parametre_yili')];
+        $p = ['stopaj' => Tax::float('stopaj_kira'), 'yil' => (string) \App\Core\BaslikYili::aracYili($tool['slug'])];
         $q = [];
         foreach (['yon', 'tutar', 'ay', 'oran'] as $k) {
             if ($req->query($k) !== null) {

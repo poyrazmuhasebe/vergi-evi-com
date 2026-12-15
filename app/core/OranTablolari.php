@@ -427,7 +427,7 @@ final class OranTablolari
         } catch (\Throwable) {
             return '';
         }
-        $bugun = new \DateTimeImmutable('today');
+        $bugun = Saat::bugun();
         $bugunS = $bugun->format('Y-m-d');
         $temel = sprintf('%04d-01-01', Tax::baseYear());
         $h = '<table class="tbl tbl-oran tbl-suzgec tbl-parametreler"><caption>Sitede kullanılan oran, tutar ve hadler (' . e($bugun->format('d.m.Y')) . ' itibarıyla)</caption>'
@@ -468,7 +468,7 @@ final class OranTablolari
     /** @return array<int, array{0:string,1:float,2:float,3:float,4:string}> geçerli satırlar, eskiden yeniye */
     public static function memurKatsayilari(): array
     {
-        $t = json_decode(Tax::getAt('memur_katsayi_tarihcesi', new \DateTimeImmutable('today')), true);
+        $t = json_decode(Tax::getAt('memur_katsayi_tarihcesi', Saat::bugun()), true);
         $out = [];
         foreach (is_array($t) ? $t : [] as $r) {
             if (is_array($r) && count($r) >= 4 && is_string($r[0]) && preg_match('/^\d{4}-(01|07)-01$/', $r[0])
@@ -589,7 +589,7 @@ final class OranTablolari
 
     private static function bugun(): string
     {
-        return (new \DateTimeImmutable('today'))->format('Y-m-d');
+        return Saat::bugun()->format('Y-m-d');
     }
 
     /** Puan farkı: "+2,50" / "−2,50" / "0" */

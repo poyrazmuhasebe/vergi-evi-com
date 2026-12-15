@@ -29,7 +29,7 @@ return [
         }
         $p = [
             'ust' => $flt(Settings::get(Calculator::UST_SINIR_ANAHTAR, Calculator::UST_SINIR_VARSAYILAN)),
-            'yil' => Tax::get('parametre_yili'),
+            'yil' => (string) \App\Core\BaslikYili::degerYili(['damga_ust_sinir']),
         ];
         $q = [];
         foreach (['tur', 'tutar', 'aylik', 'sure', 'oran'] as $k) {

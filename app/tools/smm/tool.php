@@ -17,7 +17,7 @@ return [
         $p = [
             'stopaj' => Tax::float('stopaj_smm'),
             'kdv' => Tax::float('kdv_genel'),
-            'yil' => Tax::get('parametre_yili'),
+            'yil' => (string) \App\Core\BaslikYili::aracYili($tool['slug']),
         ];
         $kdvSecenek = Calculator::KDV_SECENEK;
         $q = [];

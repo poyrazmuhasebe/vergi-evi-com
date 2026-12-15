@@ -16,10 +16,12 @@ return [
     'render' => static function (Request $req, array $tool, array $data): void {
         $table = Calculator::table();
         $oran = Calculator::giderOrani();
-        $bugun = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $bugun = \App\Core\Saat::bugun();
         $yillar = array_keys($table);
         $buYil = (int) $bugun->format('Y');
         $varsayilanYil = in_array($buYil, $yillar, true) ? $buYil : max($yillar);
+        // İçinde bulunulan yılın sınırları tabloda yoksa (ör. Ocak'ta tebliğ yayımlanmadan önce) önceki yılın sınırlarına sessizce düşülmez
+        $eksikYil = $buYil > max($yillar) ? $buYil : null;
         // Alan hiç gönderilmemişse varsayılan; gönderilmiş ama boşsa boş kalır (doğrulama hatası verir).
         $q = static fn (string $k, string $d = ''): string => is_string($req->query($k)) ? trim((string) $req->query($k)) : $d;
         $in = [
@@ -53,6 +55,6 @@ return [
         if (!in_array(Calculator::tamSayi($in['yil']), Calculator::yillar($table), true)) {
             $in['yil'] = (string) $varsayilanYil;
         }
-        View::display('tool:binekoto/index', $data + compact('in', 'table', 'oran', 'sonuc', 'hata', 'hataAlan'));
+        View::display('tool:binekoto/index', $data + compact('in', 'table', 'oran', 'sonuc', 'hata', 'hataAlan', 'eksikYil'));
     },
 ];

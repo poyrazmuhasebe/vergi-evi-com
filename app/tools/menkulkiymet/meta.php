@@ -32,7 +32,7 @@ return [
 <tbody>
 <tr><td>Repo</td><td>%15</td></tr>
 <tr><td>Hazine bonosu, devlet tahvili, kamu kira sertifikası (22.12.2021–31.12.2026 arası iktisap)</td><td>%0</td></tr>
-<tr><td>Aynı kıymetler, 22.12.2021 öncesi ya da 01.01.2027'den sonra iktisap (yeni karar çıkmazsa)</td><td>%10</td></tr>
+<tr><td>Aynı kıymetler, 22.12.2021 öncesi ya da 01.01.2027 ve sonrasında iktisap (süreyi uzatan karar yoksa)</td><td>%10</td></tr>
 <tr><td>Özel sektör ve banka tahvili, VDMK, özel kira sertifikası (01.02.2025'ten itibaren)</td><td>%10</td></tr>
 <tr><td>Finansman bonosu (24.05.2020'den itibaren iktisap; öncesi %10)</td><td>%15</td></tr>
 <tr><td>Yatırım fonları (para piyasası, borçlanma, değişken, serbest vb.; 09.07.2025'ten itibaren)</td><td>%17,5</td></tr>
@@ -51,7 +51,7 @@ return [
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li>Oranı satış tarihine göre belirlemek; geçici 67'de oran iktisap (alış) tarihine göre belirlenir.</li>
-<li>DİBS'teki %0 oranı her alıma uygulamak; oran yalnız 22.12.2021–31.12.2026 arasında iktisap edilenlere uygulanır, önceki alımlarda %10'dur ve 31.12.2026'dan sonraki alımlar için yeni karar beklenmektedir.</li>
+<li>DİBS'teki %0 oranı her alıma uygulamak; oran yalnız 22.12.2021–31.12.2026 arasında iktisap edilenlere uygulanır, önceki alımlarda %10'dur. 01.01.2027 ve sonrasındaki alımlarda %0 ancak süreyi uzatan yeni bir Cumhurbaşkanı Kararıyla uygulanır; karar yoksa oran %10'dur.</li>
 <li>Repo getirisini aylık oranla hesaplamak; repo oranları yıllık basit faiz olarak verilir.</li>
 <li>Eurobond kupon gelirini stopajlı sanmak; Türkiye'de stopaj yapılmaz, beyan yükümlülüğü ayrıca değerlendirilir.</li>
 <li>Kurumlar vergisi mükelleflerinin oranlarını gerçek kişiye uygulamak; bu araç tam mükellef gerçek kişi içindir.</li>
@@ -64,7 +64,7 @@ return [
 <li>4936 sayılı CK (DİBS %0, 22.12.2021'den itibaren iktisap); 11444 sayılı CK (RG 20.06.2026/33286; DİBS ve kamu kira sertifikalarında %0 oranın 31.12.2026'ya uzatılması)</li>
 <li>GİB, GVK Geçici 67. Madde Uygulaması Gerçek Kişilere Yönelik Vergi Rehberi (Şubat 2026, Yayın No 598)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar yürürlükteki stopaj oranlarıdır; aracı kurumun uyguladığı oran esastır. 11107 ve 11444 sayılı kararların Resmî Gazete metinleri yeniden doğrulanacaktır. Son kontrol: 02.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar yürürlükteki stopaj oranlarıdır; aracı kurumun uyguladığı oran esastır. Son kontrol: 15.12.2026.</p>
 
 <h2>Faiz getirisi ve kâr payında vergi</h2>
 <ul>
@@ -76,7 +76,7 @@ return [
 HTML,
     'faq' => [
         ['q' => 'Repo stopaj oranı 2026\'da yüzde kaç?', 'a' => 'Repo gelirlerinde stopaj oranı %15\'tir (GVK geçici 67/4). Oran, geliri elde edenin niteliğinden bağımsız olarak uygulanır.'],
-        ['q' => 'Hazine bonosu ve devlet tahvilinde stopaj var mı?', 'a' => '22.12.2021 ile 31.12.2026 arasında iktisap edilen DİBS ve kamu kira sertifikalarında oran %0\'dır (11444 s. CK ile uzatıldı); 22.12.2021 öncesi iktisap edilenlerde %10\'dur. 01.01.2027\'den itibaren iktisap edilenlerde yeni karar çıkmazsa genel oran %10 uygulanır.'],
+        ['q' => 'Hazine bonosu ve devlet tahvilinde stopaj var mı?', 'a' => '22.12.2021 ile 31.12.2026 arasında iktisap edilen DİBS ve kamu kira sertifikalarında oran %0\'dır (11444 s. CK ile uzatıldı); 22.12.2021 öncesi iktisap edilenlerde %10\'dur. 01.01.2027 ve sonrasında iktisap edilenlerde süreyi uzatan bir karar yayımlanmadıkça oran %10\'dur.'],
         ['q' => 'Fon stopaj oranı 2026\'da kaç?', 'a' => '09.07.2025\'ten itibaren iktisap edilen para piyasası, borçlanma araçları, değişken ve serbest fon gibi fonlarda %17,5\'tir. Hisse senedi yoğun fonlarda %0, TEFAS\'ta işlem görmeyen serbest hisse yoğun fonlarda 27.03.2026\'dan itibaren %17,5\'tir.'],
         ['q' => 'Stopaj oranı neye göre belirlenir?', 'a' => 'Menkul kıymetin türüne ve iktisap (alış) tarihine göre. Satış tarihindeki oran değil, alış tarihinde yürürlükte olan oran uygulanır.'],
         ['q' => 'Eurobond gelirinde vergi var mı?', 'a' => 'Yurt dışında ihraç edilen eurobondların faiz ve alım satım kazancından Türkiye\'de stopaj yapılmaz. Gelir, tutarına ve diğer gelirlerinize göre yıllık beyannameyle beyan edilebilir; durumunuzu bir uzmana danışarak değerlendirin.'],

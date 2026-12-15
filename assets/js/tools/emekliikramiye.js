@@ -37,7 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     } catch (e) {
       if (!(e instanceof window.Formul.DogrulamaHatasi)) throw e;
-      yaz(null); C.markErrors(f, (e.alan || 'yil').split(','), e.message); return true;
+      // Katsayısı yayımlanmamış tarih: sunucudaki gibi kayıtlı son katsayıların geçerli olduğu son gün eklenir
+      const ipucu = e.message.startsWith('Bu tarih için memur maaş katsayıları henüz yayımlanmadı') && root.dataset.katsayiIpucu ? ' ' + root.dataset.katsayiIpucu : '';
+      yaz(null); C.markErrors(f, (e.alan || 'yil').split(','), e.message + ipucu); return true;
     }
     if (!R) { yaz(null); return false; }
     yaz(R);

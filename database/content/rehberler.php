@@ -9,11 +9,11 @@ declare(strict_types=1);
  */
 return [
     'kagit-fatura-kalkiyor-2027' => ['Kâğıt Fatura 2027\'de Kalkıyor mu? Kimleri Kapsıyor', <<<'HTML'
-<p>Kâğıt fatura 2027'de işletme ve basit usul mükellefleri için de kalkıyor: 1 Ocak 2027'den itibaren tutarı ne olursa olsun tüm faturalar e-Arşiv olacak.</p>
+<p>Kâğıt fatura işletme ve basit usul mükellefleri için de kalkıyor: 1 Ocak 2027 ve sonrası tarihli faturaların tamamı, tutarı ne olursa olsun e-Arşiv olarak düzenlenir.</p>
 <h2>Kısa cevap</h2>
 <p>Evet. 573 Sıra No.lu Vergi Usul Kanunu Genel Tebliği ile e-Arşiv Fatura uygulamasına dahil olmayan mükelleflerin kâğıt fatura düzenleme imkânı kademeli olarak kaldırılmış, 589 Sıra No.lu Tebliğ ile işletme hesabı ve basit usul mükellefleri için süre uzatılmıştır. Bilanço esasına göre defter tutanlar için kâğıt fatura 1 Ocak 2026'dan beri yoktur. İşletme hesabı esasına göre defter tutanlar ve basit usulde vergilendirilenler için son tarih 31 Aralık 2026'dır.</p>
 <table>
-<thead><tr><th>Mükellef grubu</th><th>31.12.2026'ya kadar</th><th>1.1.2027'den itibaren</th></tr></thead>
+<thead><tr><th>Mükellef grubu</th><th>1.1.2026–31.12.2026</th><th>1.1.2027'den itibaren</th></tr></thead>
 <tbody>
 <tr><td>Bilanço esası</td><td>Tüm faturalar e-Arşiv (1.1.2026'dan beri)</td><td>Tüm faturalar e-Arşiv</td></tr>
 <tr><td>İşletme hesabı esası</td><td>Vergiler dahil 3.000 TL'yi aşan faturalar e-Arşiv; 3.000 TL'ye kadar kâğıt fatura düzenlenebilir</td><td>Tutara bakılmaksızın tüm faturalar e-Arşiv</td></tr>
@@ -24,7 +24,7 @@ return [
 <p>e-Arşiv Fatura uygulamasının kapsamı 509 Sıra No.lu VUK Genel Tebliği'nin IV.2.4.3 bölümünde düzenlenir. Bu bölüm, 31.12.2025 tarihli ve 33124 sayılı (5. mükerrer) Resmî Gazete'de yayımlanan 589 Sıra No.lu VUK Genel Tebliği ile değiştirilmiştir. Değişiklikten sonraki kural şöyledir:</p>
 <ul>
 <li>e-Arşiv uygulamasına dahil olmayan mükellefler, 1.1.2025–31.12.2025 döneminde vergiler dahil 3.000 TL'yi aşan faturalarını e-Arşiv Fatura olarak düzenlemek zorundaydı. 1.1.2026'dan itibaren tutara bakılmaksızın tüm faturalar e-Arşiv olarak düzenlenir.</li>
-<li>Basit usulde vergilendirilen ve işletme hesabı esasına göre defter tutan mükellefler için bu geçiş dönemi 1.1.2025–31.12.2026 olarak uzatılmıştır. Bu mükellefler 31.12.2026'ya kadar vergiler dahil 3.000 TL'ye kadar olan faturaları kâğıt olarak düzenleyebilir; 1.1.2027'den itibaren tüm faturalarını e-Arşiv olarak düzenler.</li>
+<li>Basit usulde vergilendirilen ve işletme hesabı esasına göre defter tutan mükellefler için bu geçiş dönemi 1.1.2025–31.12.2026 olarak uzatılmıştır. Bu mükellefler 31.12.2026 dahil bu tarihe kadar düzenlenen, vergiler dahil 3.000 TL'ye kadar olan faturaları kâğıt olarak düzenleyebilir; 1.1.2027 ve sonrası tarihli faturaların tamamını e-Arşiv olarak düzenler.</li>
 </ul>
 <h2>Eski 5.000 TL ve 30.000 TL eşikleri</h2>
 <p>İnternette hâlâ "vergi mükellefi olmayana 5.000 TL, mükellefe 30.000 TL'yi aşan faturalar e-Arşiv olur" bilgisi dolaşmaktadır. Bu eşikler eski dönemlere aittir ve <strong>güncel değildir</strong>. 2025 yılı için eşik vergiler dahil 3.000 TL'ye indirilmiş, sonrasında yukarıdaki tarihlerle tamamen kaldırılmıştır. Alıcının vergi mükellefi olup olmaması artık e-Arşiv zorunluluğunu değiştirmez.</p>
@@ -312,7 +312,7 @@ HTML, 30],
 <p>Beyanname ve ödeme son günleri tatiller ve idari düzenlemelerle kanundaki tarihten farklılaşabilir. Kesin son günler için <a href="/beyanname-takvimi">beyanname ve ödeme takvimine</a> bakın. Hesaplamalarda <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a> ve <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> araçları, aylık beyannamede ödenecek ya da devreden KDV için <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a> aracı yardımcı olur.</p>
 <h2>2027'de neler değişiyor?</h2>
 <ul>
-<li><strong>Kâğıt fatura bitiyor:</strong> İşletme defteri ve basit usulde 31.12.2026'ya kadar vergiler dahil 3.000 TL'ye kadar kâğıt fatura düzenlenebiliyor. <strong>1.1.2027'den itibaren</strong> tutarı ne olursa olsun tüm faturalar e-Arşiv olacak (509 ve 589 Sıra No.lu VUK Genel Tebliğleri). Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde.</li>
+<li><strong>Kâğıt fatura bitiyor:</strong> İşletme defteri ve basit usulde 1.1.2026–31.12.2026 tarihli faturalarda vergiler dahil 3.000 TL'ye kadar kâğıt fatura kullanılabilir. <strong>1.1.2027 ve sonrası</strong> tarihli faturaların tamamı tutarı ne olursa olsun e-Arşiv olarak düzenlenir (509 ve 589 Sıra No.lu VUK Genel Tebliğleri). Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde.</li>
 <li><strong>YN ÖKC ile e-Arşiv:</strong> 598 Sıra No.lu VUK Genel Tebliği'ne göre e-Arşiv uygulamasına dahil olmayanlar 1.1.2027'den itibaren faturalarını yeni nesil ödeme kaydedici cihaz (YN ÖKC), güvenli mobil ödeme ve elektronik belge yönetim sistemi ya da taksi mali cihazı üzerinden e-Arşiv olarak düzenleyebilecek; "bilgi fişi" tanımı kaldırıldı.</li>
 <li><strong>Hadler artacak:</strong> 2027'de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. Basit usul ve bilanço hadleri, 2027 için Aralık sonunda yayımlanacak tebliğlerle güncellenecek. Bu rehberdeki tutarlar 2026 tutarlarıdır.</li>
 <li><strong>Bağ-Kur ve genç girişimci tutarı:</strong> Bağ-Kur primi 2027 asgari ücretine, genç girişimci istisnası 2027 gelir vergisi tarifesinin ikinci dilimine göre değişecek.</li>
@@ -374,7 +374,7 @@ HTML, 30],
 <h3>Esnaf odasına mı ticaret odasına mı kaydolmalıyım?</h3>
 <p>Basit usulde vergilendirilenler, hadleri aşmayan işletme defteri mükellefleri ve muaf esnaf esnaf odasına; bilanço esasındakiler ve esnaf ölçülerini aşanlar ticaret veya sanayi odasına kaydolur. İki odaya birden kayıt yapılamaz.</p>
 <h3>Şahıs şirketi 2027'de kâğıt fatura kesebilir mi?</h3>
-<p>Hayır. İşletme defteri ve basit usulde 31.12.2026'ya kadar vergiler dahil 3.000 TL'ye kadar kâğıt fatura düzenlenebilir; 1.1.2027'den itibaren tüm faturalar e-Arşiv olarak düzenlenir.</p>
+<p>Hayır. İşletme defteri ve basit usulde vergiler dahil 3.000 TL'ye kadar kâğıt fatura yalnız 1.1.2026–31.12.2026 tarihli faturalarda kullanılabilir; 1.1.2027 ve sonrası tarihli faturaların tamamı e-Arşiv olarak düzenlenir.</p>
 <h3>Şahıs şirketi e-Fatura'ya geçmek zorunda mı?</h3>
 <p>Brüt satış hasılatı bir yılda 3 milyon TL'ye (internet satışı ve gayrimenkul ya da taşıt alım-satımı ve kiralamasında 500 bin TL'ye) ulaşırsa izleyen yılın 1 Temmuz'undan itibaren zorunludur. Durumunuzu <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracıyla görebilirsiniz.</p>
 <h3>Memur şahıs şirketi açabilir mi?</h3>

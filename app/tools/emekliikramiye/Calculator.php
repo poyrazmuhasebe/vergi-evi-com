@@ -87,8 +87,30 @@ final class Calculator
             return ['in' => $in, 'sonuc' => $sonuc, 'hata' => null, 'hataAlan' => [], 'dolu' => true];
         } catch (\InvalidArgumentException $e) {
             $alan = $e instanceof DogrulamaHatasi && $e->alan !== null ? explode(',', $e->alan) : ['yil'];
-            return ['in' => $in, 'sonuc' => null, 'hata' => $e->getMessage(), 'hataAlan' => $alan, 'dolu' => true];
+            return ['in' => $in, 'sonuc' => null, 'hata' => self::hataMetni($e->getMessage()), 'hataAlan' => $alan, 'dolu' => true];
         }
+    }
+
+    /** Formülün ve koddaki yedeğin "katsayı yayımlanmadı" mesajının başı (ikisinde aynı). */
+    public const YAYIMLANMADI = 'Bu tarih için memur maaş katsayıları henüz yayımlanmadı';
+
+    /**
+     * Katsayısı yayımlanmamış tarih için yol gösteren ek cümle: kayıtlı son katsayıların geçerli olduğu son gün. Mesajın kendisi
+     * formülde durur; ek cümle hem sunucuda (hataMetni) hem tarayıcıda (data-katsayi-ipucu) aynı metinle eklenir.
+     */
+    public static function katsayiIpucu(): string
+    {
+        $kt = self::katsayilar();
+        $son = new \DateTimeImmutable($kt[count($kt) - 1][0]);
+        $gecerli = \App\Tools\Ihbar\Calculator::addMonths($son, 6)->modify('-1 day')->format('d.m.Y');
+        return 'Kayıtlı son katsayılar (' . $son->format('d.m.Y') . ' itibarıyla) ' . $gecerli . ' tarihine kadar geçerlidir; emeklilik tarihi olarak '
+            . $gecerli . ' ya da daha önceki bir günü seçerseniz bu katsayılarla hesaplanır.';
+    }
+
+    /** Hata mesajı; katsayısı yayımlanmamış tarihte katsayiIpucu eklenir. */
+    public static function hataMetni(string $mesaj): string
+    {
+        return str_starts_with($mesaj, self::YAYIMLANMADI) ? rtrim($mesaj) . ' ' . self::katsayiIpucu() : $mesaj;
     }
 
     public static function tarihGecerli(string $s): bool

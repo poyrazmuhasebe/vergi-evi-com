@@ -18,7 +18,7 @@ return [
         foreach (['kip', 'tur', 'tarih', 'giris', 'cikis', 'tutar', 'kdv', 'muaf'] as $k) {
             $q[$k] = $req->query($k);
         }
-        $bugun = (new DateTimeImmutable('now', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $bugun = \App\Core\Saat::simdi()->format('Y-m-d');
         $r = Calculator::sorgu($q, $bugun);
         if ($q['tutar'] !== null) {
             $data['seo']->robots = 'noindex,follow';

@@ -66,7 +66,7 @@ return [
 <ul>
 <li>Bankaların ilan ettiği oran genellikle vergiler hariç aylık akdi faizdir; araca bu oranı girin. Vergiler dahil oranı girerseniz vergiler iki kez sayılır.</li>
 <li>Tüketici kredilerinde vade üst sınırları BDDK düzenlemeleriyle tutara göre belirlenir; araç bu sınırları denetlemez.</li>
-<li>Erken kapamada kalan anapara ve o güne kadar işleyen faiz ödenir; tüketici kredilerinde erken ödeme indirimi 6502 sayılı Kanun md. 30'a göre hesaplanır.</li>
+<li>Erken kapamada kalan anapara ve o güne kadar işleyen faiz ödenir; tüketici kredilerinde erken ödeme indirimi 6502 sayılı Kanun md. 27'ye göre hesaplanır (konut finansmanında md. 37).</li>
 <li>Araç her ayı eşit dönem sayar; bankanın gün sayısına göre faiz hesabı ve ilk taksit tarihindeki kaymalar plana yansımaz. Sonuçlar bilgilendirme amaçlıdır; bankanın ödeme planı esastır.</li>
 <li>Taksit dışında hayat ve konut sigortası, ekspertiz, ipotek tesis ücreti gibi masraflar olabilir; bunlar plana dahil değildir.</li>
 <li>Faiz oranının tek başına etkisini görmek için <a href="/araclar/faiz-hesaplama">basit ve bileşik faiz</a> aracını kullanabilirsiniz.</li>

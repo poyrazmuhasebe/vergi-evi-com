@@ -273,7 +273,7 @@ HTML, 40],
     'yeniden-degerleme-orani' => ['Yeniden Değerleme Oranı 2026: 2027 Tutarlarını Belirleyen Oran', <<<'HTML'
 <p>2026 yeniden değerleme oranı %27,83'tür; 599 Sıra No.lu VUK Genel Tebliği ile 24.11.2026'da ilan edildi ve 2027'de uygulanacak harç, ceza ve hadleri belirler.</p>
 <h2>Yeniden değerleme oranı nedir?</h2>
-<p>Yeniden değerleme oranı, vergi mevzuatındaki maktu tutarların enflasyon karşısında aşınmasını önlemek için kullanılan orandır. 213 sayılı Vergi Usul Kanunu'nun mükerrer 298. maddesine göre oran, Türkiye İstatistik Kurumu'nun yayımladığı yurt içi üretici fiyat endeksinin (Yİ-ÜFE) Ekim ayı itibarıyla son bir yılda gösterdiği artış oranıdır. Oran, Hazine ve Maliye Bakanlığı'nın Vergi Usul Kanunu Genel Tebliği ile Resmî Gazete'de ilan edilir.</p>
+<p>Yeniden değerleme oranı, vergi mevzuatındaki maktu tutarların enflasyon karşısında aşınmasını önlemek için kullanılan orandır. 213 sayılı Vergi Usul Kanunu'nun mükerrer 298. maddesine göre oran, Türkiye İstatistik Kurumu'nun yayımladığı yurt içi üretici fiyat endeksinde (Yİ-ÜFE) Ekim ayı itibarıyla on iki aylık ortalamalara göre meydana gelen artış oranıdır. Oran, Hazine ve Maliye Bakanlığı'nın Vergi Usul Kanunu Genel Tebliği ile Resmî Gazete'de ilan edilir.</p>
 <p>Oran her yıl Kasım ayında belli olur ve belirlendiği yılı izleyen yılda uygulanacak tutarların hesaplanmasında kullanılır. Yani "2025 yılı için yeniden değerleme oranı" 2026'da geçerli tutarları, "2026 yılı için yeniden değerleme oranı" 2027'de geçerli tutarları belirler.</p>
 <h2>2025 ve 2026 oranları</h2>
 <table>
@@ -342,7 +342,7 @@ HTML, 50],
 <p>Tablo, hesaplama araçlarının kullandığı güncel oranlardan üretilir. Oran bir Cumhurbaşkanı Kararı ile değiştiğinde tablo yeni oranla güncellenir.</p>
 {{tablo:gecikme-zammi}}
 <p>Gecikme zammı oranı 27 Kasım 2026'dan itibaren aylık %3,2 olarak belirlenmiştir (Cumhurbaşkanı Kararı 12028, Resmî Gazete 27.11.2026, sayı 33443; kararda ayrı bir yürürlük tarihi olmadığından yayım günü esas alınır). 13 Kasım 2025–26 Kasım 2026 arasında aylık %3,7 uygulanmıştır (Cumhurbaşkanı Kararı 10556). Bugün yürürlükteki oran: aylık %{{deger:gecikme_zammi_aylik}} ({{gecikme:baslangic}} tarihinden beri).</p>
-<p>Vergi dairesi alacaklarında tecil faizi oranı, Tahsilat Genel Tebliği (Seri: C Sıra No: 10, Resmî Gazete 27.11.2026) ile 27 Kasım 2026'dan itibaren yıllık %29'dur; önceki oran yıllık %39'du (Seri: C Sıra No: 9, 13.11.2025'ten itibaren). 27.11.2026'dan önce başvurulup sonra tecil edilen borçlarda başvuru tarihinden 26.11.2026'ya kadar %39, sonrasında %29 uygulanır; tecil kararı 27.11.2026'dan önce verilmiş ve ödenmekte olan borçlarda ise 27.11.2026'ya kadar vadesi gelen taksitlere %39, sonra vadesi gelen taksitlere %29 uygulanır (Seri: A Sıra No: 1, A/11-a). SGK alacaklarında da 5510 sayılı Kanun md. 88 gereği 6183 sayılı Kanun uygulandığından (tecil bu maddedeki istisnalar arasında değildir) Kurum aynı oranı uygular: SGK tecil faizi de 27.11.2026'dan itibaren yıllık %29'dur. Bugün yürürlükteki tecil faizi: vergi dairesi alacaklarında yıllık %{{deger:vergi_tecil_faizi}}, SGK alacaklarında yıllık %{{deger:sgk_tecil_faizi}}.</p>
+<p>Vergi dairesi alacaklarında tecil faizi oranı, Tahsilat Genel Tebliği (Seri: C Sıra No: 10, Resmî Gazete 27.11.2026) ile 27 Kasım 2026'dan itibaren yıllık %29'dur; önceki oran yıllık %39'du (Seri: C Sıra No: 9, 13.11.2025'ten itibaren). 27.11.2026'dan önce başvurulup sonra tecil edilen borçlarda başvuru tarihinden 26.11.2026'ya kadar %39, sonrasında %29 uygulanır; tecil kararı 27.11.2026'dan önce verilmiş ve ödenmekte olan borçlarda ise 27.11.2026'ya kadar vadesi gelen taksitlere %39, sonra vadesi gelen taksitlere %29 uygulanır (Seri: A Sıra No: 1, A/11-a). SGK alacaklarında da 5510 sayılı Kanun md. 88 gereği 6183 sayılı Kanun uygulandığından (tecil bu maddedeki istisnalar arasında değildir) Kurum aynı oranı uygular: SGK tecil faizi de 27.11.2026'dan itibaren yıllık %29'dur. Bugün yürürlükteki tecil faizi: vergi dairesi alacaklarında yıllık %{{deger:vergi_tecil_faizi}}, SGK alacaklarında yıllık %{{deger:sgk_tecil_faizi}}. Bu genel orandan ayrı olarak, 30.11.2026 dahil vadesi gelmiş vergi dairesi alacakları için 05.02.2027'ye kadar başvurulan tecillerde yıllık %18 uygulanır (Seri: B Sıra No: 21, Resmî Gazete 03.12.2026, sayı 33449). SGK'da %18, Kasım 2026 dahil önceki aylara ait prim borçları için başvurusu ve ilk taksiti 01.02.2027'ye kadar yapılan tecillerde uygulanır (SGK 2026/24 sayılı Genelge).</p>
 <h2>Gecikme zammı, gecikme faizi ve tecil faizi farkı</h2>
 <p>Üçü de vadesinde ödenmeyen kamu alacakları için hesaplanır, ancak dayanakları ve uygulandıkları durumlar farklıdır.</p>
 <table>
@@ -375,16 +375,17 @@ HTML, 50],
 <ul>
 <li><strong>Tecil süresi:</strong> 6183 sayılı Kanun'un 48. maddesindeki en fazla 36 aylık tecil süresi, 7582 sayılı Kanun (Resmî Gazete 04.06.2026) ile 72 aya çıkarılmıştır. Vergi dairesi borçlunun mali durumuna göre daha kısa süre belirleyebilir.</li>
 <li><strong>Teminat sınırı:</strong> Tahsil dairesi bazında tecil edilen borçların toplamı 10.000.000 TL'yi (dahil) aşmıyorsa teminat aranmaz; uygulanan sınır 11414 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 13.06.2026) ile belirlenmiştir.</li>
-<li><strong>Vergi dairesi alacaklarında geçici %29:</strong> Tahsilat Genel Tebliği (Seri: B Sıra No: 20, Resmî Gazete 16.06.2026) kapsamında, 05.06.2026 dahil vadesi geldiği hâlde ödenmemiş vergi dairesi alacakları için 31.08.2026 tarihine kadar yapılan ve tebliğ şartlarına uyan tecil başvurularında yıllık %29 tecil faizi uygulanır. Tebliğde taksit sayısı likidite oranına göre 36, 48 veya 72; KDV ve BSMV borçlarında en fazla 12 olarak belirlenmiştir. Başvuru süresi sona ermiştir.</li>
+<li><strong>Vergi dairesi alacaklarında geçici %29:</strong> Tahsilat Genel Tebliği (Seri: B Sıra No: 20, Resmî Gazete 16.06.2026) kapsamında, 05.06.2026 dahil vadesi geldiği hâlde ödenmemiş vergi dairesi alacakları için 31.08.2026 tarihine kadar yapılan ve tebliğ şartlarına uyan tecil başvurularında yıllık %29 tecil faizi uygulandı. Tebliğde taksit sayısı likidite oranına göre 36, 48 veya 72; KDV ve BSMV borçlarında en fazla 12 olarak belirlenmişti. Başvuru süresi 31.08.2026'da doldu.</li>
 <li><strong>Genel tecil faizi %29:</strong> Tahsilat Genel Tebliği (Seri: C Sıra No: 10, Resmî Gazete 27.11.2026, sayı 33443) ile vergi dairesi alacaklarında genel tecil faizi 27.11.2026'dan itibaren yıllık %39'dan %29'a indirilmiştir (Tebliğ yayımı tarihinde yürürlüğe girmiştir).</li>
+<li><strong>Yıllık %18 özel tecil:</strong> Tahsilat Genel Tebliği (Seri: B Sıra No: 21, Resmî Gazete 03.12.2026, sayı 33449) 30.11.2026 dahil vadesi gelmiş vergi dairesi alacakları için 05.02.2027'ye kadar yapılan başvurularda yıllık %18 tecil faizi getirdi; ilk taksit Şubat 2027'de, taksit sayısı likidite oranına göre 48, 60 ya da 72, KDV'de 36'dır. ÖTV, BSMV ve 2026 geçici vergisi kapsam dışıdır. O tarihte ödenmekte olan tecillerin kalan taksitlerine de 03.12.2026'dan itibaren %18 uygulanır. SGK aynı oranı 2026/24 sayılı Genelgeyle uygular.</li>
 <li><strong>Gecikme zammı %3,2:</strong> 12028 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 27.11.2026) ile 6183 md. 51 gecikme zammı oranı aylık %3,7'den %3,2'ye indirilmiştir.</li>
 </ul>
 <h2>Sık yapılan hatalar</h2>
 <ul>
-<li><strong>Zamma zam uygulamak:</strong> Gecikme zammı yalnızca asıl alacağa uygulanır; vergi cezalarına ve gecikme zammının kendisine yeniden zam hesaplanmaz.</li>
+<li><strong>Zamma zam uygulamak:</strong> Gecikme zammının kendisine yeniden zam hesaplanmaz. Cezalarda ayrım vardır (6183 md. 51/3): vergi ziyaı cezasına tam oranda, mahkemelerin verdiği ceza niteliğindeki amme alacaklarına oranın yarısıyla gecikme zammı uygulanır; usulsüzlük cezası ve idari para cezası gibi diğer ceza niteliğindeki alacaklara uygulanmaz.</li>
 <li><strong>Tecil tarihine kadar işleyen zammı unutmak:</strong> Tecil edilen borca, tecil tarihine kadar hesaplanan gecikme zammı da eklenir; tecil faizi bu tarihten sonra işler.</li>
 <li><strong>Tatil gününe denk gelen vadeyi dikkate almamak:</strong> Son ödeme günü resmî tatile rastlarsa süre izleyen ilk iş günü sona erer; zam bu tarihten sonra başlar.</li>
-<li><strong>SGK borcunu vergi borcu gibi hesaplamak:</strong> SGK prim borçlarında 5510 sayılı Kanun'un 89. maddesine göre gecikme cezası ayrıca uygulanır ve taksitlendirme SGK'nın kendi düzenlemelerine tabidir; bu borçlar için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme hesaplama</a> aracı kullanılmalıdır.</li>
+<li><strong>SGK borcunu vergi borcu gibi hesaplamak:</strong> SGK prim borçlarında 5510 sayılı Kanun'un 89. maddesine göre gecikme cezası ayrıca uygulanır. Tecilde 6183 md. 48 ve aynı tecil faizi oranı geçerlidir, ancak başvuru, süre ve teminat şartlarını SGK genelgeleri belirler (2026/15 ve 2026/24); bu borçlar için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme hesaplama</a> aracı kullanılmalıdır.</li>
 </ul>
 <h2>Hesaplama araçları</h2>
 <ul>
@@ -670,7 +671,7 @@ HTML, 64],
 HTML, 66],
 
     'fatura-duzenleme-siniri' => ['Fatura Düzenleme Sınırı (VUK 232)', <<<'HTML'
-<p>Fatura düzenleme sınırı 2026'da {{deger:kdvtevkifat_alt_sinir}} TL'dir (2025'te 9.900 TL): bedeli bu tutarı aşan satış ve hizmetlerde fatura vermek ve almak zorunludur (VUK md. 232). Sınırın altında da alıcı isterse fatura verilmesi mecburidir. 2027 tutarı henüz ilan edilmemiştir.</p>
+<p>Bugün yürürlükteki fatura düzenleme sınırı {{deger:kdvtevkifat_alt_sinir}} TL'dir: bedeli bu tutarı aşan satış ve hizmetlerde fatura vermek ve almak zorunludur (VUK md. 232). Sınırın altında da alıcı isterse fatura verilmesi mecburidir. Önceki yılların tutarları aşağıdaki tablodadır.</p>
 <h2>Yıllara göre fatura düzenleme sınırı</h2>
 {{tablo:fatura-siniri}}
 <p>Tutar her yıl yeniden değerleme oranıyla güncellenir ve VUK genel tebliğiyle ilan edilir. 2026 tutarı 588 Sıra No.lu Tebliğ ile belirlenmiştir. 2026 yeniden değerleme oranı %27,83 olarak ilan edildi (599 Sıra No.lu Tebliğ); 2027 fatura sınırı ise ayrı tebliğle ilan edildiğinde tabloya eklenir.</p>
@@ -704,11 +705,11 @@ HTML, 66],
 <li>577 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 30.12.2024, sayı 32768, 2. mük.)</li>
 <li>KDV Genel Uygulama Tebliği, bölüm I/C-2.1.3.4.1</li>
 </ul>
-<p>2025 ve 2026 tutarları Resmî Gazete metninden okunmuştur; önceki yıllar resmî metinle karşılaştırıldıktan sonra eklenecektir. Bilgilendirme amaçlıdır. Son kontrol: 02.12.2026</p>
+<p>Tablodaki 2025 ve 2026 tutarları Resmî Gazete'de yayımlanan 577 ve 588 Sıra No.lu tebliğlerden alınmıştır. Bilgilendirme amaçlıdır. Son kontrol: 15.12.2026</p>
 HTML, 68],
 
     'damga-vergisi-oranlari' => ['Damga Vergisi Oranları ve Tutarları: (1) Sayılı Tablo', <<<'HTML'
-<p>2026'da damga vergisi sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}}; KDV beyannamesinde 791,00 TL, kurumlar vergisi beyannamesinde 1.605,80 TL'dir. 488 sayılı Kanuna ekli (1) sayılı tablonun tamamı aşağıdadır.</p>
+<p>Bugün yürürlükteki damga vergisi oranı sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}} olarak uygulanır. Beyannamelerdeki maktu tutar 2026'da KDV beyannamesinde 791,00 TL, kurumlar vergisi beyannamesinde 1.605,80 TL'dir. 488 sayılı Kanuna ekli (1) sayılı tablonun tamamı aşağıdadır.</p>
 <h2>(1) sayılı tablo: oran ve tutarlar</h2>
 <p>Binde oranlı (nispi) satırlar kâğıttaki para tutarına uygulanır; TL yazan (maktu) satırlar kâğıt başına ödenir. Sözleşme, kira, kefalet, ihale ve ücret oranları <a href="/araclar/damga-vergisi-hesaplama">damga vergisi hesaplama</a> aracının kullandığı güncel oranlardan gelir.</p>
 {{tablo:damga-1}}
@@ -776,7 +777,7 @@ HTML, 70],
 </ul>
 <p>Tutarlar resmî kaynakta yayımlandıktan sonra güncellenir. Bilgilendirme amaçlıdır; kesin değer için ilgili mevzuat metni esas alınır. Dayanak eşlemesi son kontrol: 02.12.2026</p>
 HTML, 72],
-    'ticaret-sicili-harclari' => ['Ticaret Sicili Harçları 2026: Tescil Harcı, TTSG İlanı ve Oda Ücretleri', <<<'HTML'
+    'ticaret-sicili-harclari' => ['Ticaret Sicili Harçları: Tescil Harcı, TTSG İlanı ve Oda Ücretleri', <<<'HTML'
 <p>Şirket kuruluşunda, adres ve unvan değişikliğinde, şube açılışında ve kapanışta ticaret siciline ödenen harçlar tüm Türkiye'de aynıdır: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümünde yer alır ve 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edilmiştir. Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücreti kelime sayısına göre hesaplanır; oda hizmet ücretleri ise her odanın kendi tarifesine göre değişir. Aşağıdaki tablolar <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracının kullandığı güncel tutarlardan üretilir.</p>
 <h2>Tescil harçları</h2>
 <p>Anonim, limited şirket ve kooperatiflerin kuruluşu, sermaye artırımı, pay devri, birleşme, bölünme ve tür değişikliği işlemleri harçtan müstesnadır (HK md. 123/2). Kollektif ve adi komandit şirketin kuruluşu ise harca tabidir. Temsilci harcı tescil edilen her kişi için ayrı alınır; şube açılışında şube müdürü için de ödenir.</p>

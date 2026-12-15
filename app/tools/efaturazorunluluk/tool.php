@@ -16,7 +16,7 @@ return [
     'module' => 'efaturazorunluluk',
     'render' => static function (Request $req, array $tool, array $data): void {
         $q = static fn (string $k): string => is_string($req->query($k)) ? trim((string) $req->query($k)) : '';
-        $bugun = (new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         $buYil = (int) substr($bugun, 0, 4);
         $d = Calculator::DEFAULT_PARAMS;
         $num = static fn (string $k) => (float) str_replace(',', '.', Tax::get('efatura_' . $k, (string) $d[$k]));

@@ -83,7 +83,7 @@ $inv = static fn (string $n): string => in_array($n, $hataAlan, true) ? ' aria-i
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#bagkur-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e(\App\Core\Tax::get('parametre_yili')) ?> parametreleri: taban <?= e(tl($p['taban'])) ?>&nbsp;TL, tavan <?= e(tl($p['tavan'])) ?>&nbsp;TL; 4/b oranı <?= e($pct($p['myo'] + $p['gss'] + $p['kv'])) ?> (indirimli <?= e($pct($p['myo'] + $p['gss'] + $p['kv'] - $p['indirim'])) ?>), isteğe bağlı <?= e($pct($p['istege'])) ?>. Tutarlar kuruşa yuvarlanır; kesin tahakkuk SGK kayıtlarına göre yapılır.</p>
+    <p class="result-note"><?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> parametreleri: taban <?= e(tl($p['taban'])) ?>&nbsp;TL, tavan <?= e(tl($p['tavan'])) ?>&nbsp;TL; 4/b oranı <?= e($pct($p['myo'] + $p['gss'] + $p['kv'])) ?> (indirimli <?= e($pct($p['myo'] + $p['gss'] + $p['kv'] - $p['indirim'])) ?>), isteğe bağlı <?= e($pct($p['istege'])) ?>. Tutarlar kuruşa yuvarlanır; kesin tahakkuk SGK kayıtlarına göre yapılır.</p>
   </section>
 </div>
 <?php $this->end(); ?>

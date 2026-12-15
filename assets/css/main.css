@@ -1151,9 +1151,10 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 .kr-kisa{margin:0 0 var(--space-5)}
 .kr-kisa-bas{font-size:var(--fs-md);margin:0 0 var(--space-2)}
 .kr-kisa-liste{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-.kr-kisa-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"no kop" "ad ad";align-items:center;column-gap:var(--space-2);padding:var(--space-1) var(--space-3) var(--space-2);background:var(--color-surface);border:1px solid var(--color-border-card);border-radius:var(--radius)}
+.kr-kisa-liste li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"no no" "ad ad" "ara kop";align-items:center;column-gap:var(--space-2);padding:var(--space-1) var(--space-3) var(--space-2);background:var(--color-surface);border:1px solid var(--color-border-card);border-radius:var(--radius)}
 .kr-kisa-liste .kr-kisa-no{grid-area:no;font-size:var(--fs-lg);font-weight:700}
-.kr-kisa-liste .kr-kopyala{grid-area:kop;margin:0}
+.kr-kisa-liste .kr-cagri{grid-area:ara;justify-self:start;margin:var(--space-1) 0 0}
+.kr-kisa-liste .kr-kopyala{grid-area:kop;justify-self:start;margin:var(--space-1) 0 0}   /* Ara ve Kopyala ayrı alanda: JS'siz de satır yüksekliği aynı */
 .kr-kisa-liste .kr-kisa-ad{grid-area:ad;font-size:var(--fs-sm);color:var(--color-text-muted);line-height:1.35;min-height:24px;overflow-wrap:anywhere}
 /* Dar ekranda şerit yatay kayar (4+ kutu alt alta ekranı doldurmasın) */
 @media (max-width:767.98px){
@@ -1171,12 +1172,14 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 /* Telefon bağlantısı + kopyala (tüm görünümler) */
 .kr-tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none}
 .kr-tel:hover{text-decoration:underline}
-.kr-kopyala{display:inline-flex;align-items:center;min-height:28px;padding:0 8px;margin-left:var(--space-1);font:inherit;font-size:var(--fs-xs);font-weight:600;color:var(--color-text-muted);background:transparent;border:1px solid var(--color-border-card);border-radius:var(--radius-sm);cursor:pointer;vertical-align:middle}
-.kr-kopyala:hover{color:var(--color-primary);border-color:var(--color-primary)}
-.kr-kopyala:hover{background:var(--color-primary-soft)}
-.kr-kopyala:focus-visible,.kr-tumu:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+/* "Ara" (sunucunun bastığı tel: bağlantısı) ve "Kopyala" (JS) aynı ailedir: ikincil ton, küçük; sıra numara · Ara · Kopyala */
+.kr-kopyala,.kr-cagri{display:inline-flex;align-items:center;flex:none;min-height:28px;padding:0 8px;margin-left:var(--space-1);font:inherit;font-size:var(--fs-xs);font-weight:600;line-height:1.2;white-space:nowrap;color:var(--color-text-muted);background:transparent;border:1px solid var(--color-border-card);border-radius:var(--radius-sm);cursor:pointer;vertical-align:middle}
+.kr-cagri{gap:5px;text-decoration:none}
+.kr-cagri-ico{width:14px;height:14px;flex:none}
+.kr-kopyala:hover,.kr-cagri:hover{color:var(--color-primary);border-color:var(--color-primary);background:var(--color-primary-soft);text-decoration:none}
+.kr-kopyala:focus-visible,.kr-cagri:focus-visible,.kr-tumu:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .kr-kopyala.is-ok{color:var(--color-success);border-color:var(--color-success)}
-@media (pointer:coarse){.kr-kopyala{min-height:40px;padding:0 12px}}
+@media (pointer:coarse){.kr-kopyala,.kr-cagri{min-height:40px;padding:0 12px}}
 @media (min-width:768px) and (pointer:fine){.kr-tel{min-height:32px}}
 .kr-gizli-alan{position:fixed;left:-9999px;top:0;opacity:0}
 /* Dizin: türe atlama, gruplar, cetvelli kartlar (gölgesiz) */
@@ -1198,11 +1201,36 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 .kr-meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin:0;font-size:var(--fs-sm);color:var(--color-text-muted)}
 .kr-kod{font-variant-numeric:tabular-nums}
 /* Öne çıkan numaralar: etiket | numara | kopyala sütunları kart içinde hizalı */
-.kr-hizli{list-style:none;margin:var(--space-1) 0 0;padding:0;display:grid;grid-template-columns:minmax(0,max-content) auto 1fr;column-gap:var(--space-3);align-items:center}
-.kr-hizli li{display:contents}
 .kr-etiket{font-size:var(--fs-sm);color:var(--color-text-muted);min-width:0;max-width:11rem;overflow-wrap:anywhere;line-height:1.3}
-.kr-hizli .kr-etiket{grid-column:1}.kr-hizli .kr-tel{grid-column:2}
-.kr-hizli .kr-kopyala{grid-column:3;justify-self:start;margin:0}   /* sütunlar açık: JS düğmeleri eklemeden önce de satırlar hizalı (kayma yok) */
+/* Etiket | numara | Ara | Kopyala. Kap genişliğine göre (kart, ekran değil; dizinde kart 1–3 sütun):
+   dar (varsayılan, kap sorgusu desteklemeyen tarayıcı da): etiket üstte, numara + düğmeler altında, sığmazsa sarılır;
+   çok dar: numara kendi satırında, düğmeler altında; geniş: tek satır ızgara, her düğmenin kendi sütunu
+   (JS Kopyala'yı eklemeden önce de satırlar hizalı, kayma yok). */
+.kr-hizli,.kr-one-liste{list-style:none;margin:0;padding:0;container-type:inline-size;display:grid;grid-template-columns:minmax(0,max-content) max-content max-content auto 1fr;column-gap:var(--space-2);align-items:center}
+.kr-hizli{margin-top:var(--space-1)}
+.kr-hizli li,.kr-one-liste li{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-2);min-width:0}
+.kr-hizli .kr-etiket,.kr-one-liste .kr-etiket{flex:0 0 100%;max-width:none;padding-top:var(--space-1)}
+.kr-hizli li>.kr-cagri,.kr-hizli li>.kr-kopyala,.kr-one-liste li>.kr-cagri,.kr-one-liste li>.kr-kopyala{margin:0}
+@container (max-width:18.49rem){.kr-hizli .kr-tel{flex:0 0 100%}}
+@container (max-width:19.99rem){.kr-one-liste .kr-tel{flex:0 0 100%}}
+@container (min-width:22rem){
+  .kr-hizli li{display:contents}
+  .kr-hizli .kr-etiket{grid-column:1;max-width:11rem;padding-top:0;overflow-wrap:break-word}
+  .kr-hizli .kr-tel{grid-column:2}.kr-hizli .kr-cagri{grid-column:3}.kr-hizli .kr-kopyala{grid-column:4;justify-self:start}
+}
+@container (min-width:27rem){
+  .kr-one-liste{column-gap:var(--space-3)}
+  .kr-one-liste li{display:contents}
+  .kr-one-liste .kr-etiket{grid-column:1;padding-top:0}
+  .kr-one-liste .kr-tel{grid-column:2}.kr-one-liste .kr-cagri{grid-column:3}.kr-one-liste .kr-kopyala{grid-column:4;justify-self:start}
+}
+/* Fare/dokunmatik olmayan ince işaretçili cihazlarda (masaüstü) tel: çoğu zaman hiçbir uygulama açmaz: Ara gizlenir, Kopyala onun yerine geçer.
+   Numaranın kendisi tel: bağlantısı olarak kalır. Dokunmatik dizüstüler birincil işaretçiye göre (genelde ince) masaüstü sayılır. */
+@media (hover:hover) and (pointer:fine){
+  .kr-cagri{display:none}
+  .kr-hizli .kr-kopyala,.kr-one-liste .kr-kopyala{grid-column:3}
+  .kr-kisa-liste .kr-kopyala{grid-area:ara}
+}
 .kr-yalniz-dahili{margin:var(--space-1) 0 0;font-size:var(--fs-sm);color:var(--color-text-muted)}
 .kr-tumu{display:inline-flex;align-items:center;min-height:44px;padding:0;font:inherit;font-size:var(--fs-sm);font-weight:600;color:var(--color-primary);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 @media (min-width:768px) and (pointer:fine){.kr-tumu{min-height:32px}}
@@ -1213,23 +1241,24 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 .kr-liste{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);margin-bottom:var(--space-6)}
 .kr-kart-detay{background:var(--color-surface);border:var(--card-border);border-radius:var(--card-radius);padding:var(--card-pad)}
 .kr-kart-detay .kr-ad{font-size:var(--fs-lg);margin:0 0 var(--space-1)}
-.kr-santral-bas{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-2);margin:var(--space-1) 0 0}
+.kr-santral-bas{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-2);margin:var(--space-1) 0 0;container-type:inline-size}
 .kr-nlist{list-style:none;margin:var(--space-3) 0 0;padding:0;border-top:1px solid var(--color-border)}
-.kr-no{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"birim oner" "tels dahili" "not not";column-gap:var(--space-3);align-items:center;padding:var(--space-1) 0;border-bottom:1px solid var(--color-border)}
+.kr-no{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"birim oner" "tels tels" "dahili dahili" "not not";column-gap:var(--space-3);align-items:center;padding:var(--space-1) 0;border-bottom:1px solid var(--color-border)}
 .kr-birim{grid-area:birim;font-weight:600;overflow-wrap:anywhere}
 .kr-birim .badge{margin-left:4px;font-weight:600;white-space:normal}
 .kr-birim .kb:empty::before{content:"Birim belirtilmemiş";color:var(--color-text-muted);font-weight:500}
-.kr-tels{grid-area:tels;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-1);min-width:0}
-.kr-tels .kr-kopyala{margin-right:var(--space-3)}
-.kr-tels .kr-kopyala:last-child{margin-right:0}
+.kr-tels{grid-area:tels;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-5);min-width:0;container-type:inline-size}
+/* Numara + Ara + Kopyala bir arada sarılır: dar sütunda düğmeler kendi numarasının altına iner, başka numaranın yanına düşmez */
+.kr-tel-grup{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-2);min-width:0;max-width:100%}
+.kr-tel-grup>.kr-cagri,.kr-tel-grup>.kr-kopyala{margin:0}
+@container (max-width:18.49rem){.kr-tel-grup .kr-tel{flex:0 0 100%}}   /* çok dar: numara üstte, iki düğme birlikte altta (Kopyala tek başına sarılmaz) */
 .kr-santral{font-size:var(--fs-sm);color:var(--color-text-muted)}
-.kr-dahili{grid-area:dahili;justify-self:end;font-size:var(--fs-sm);color:var(--color-text-muted);white-space:nowrap}
+.kr-dahili{grid-area:dahili;justify-self:start;font-size:var(--fs-sm);color:var(--color-text-muted);white-space:nowrap}
 .kr-dahili b{color:var(--color-text);font-variant-numeric:tabular-nums;font-size:var(--fs-base)}
 .kr-nnot{grid-area:not;font-size:var(--fs-sm);color:var(--color-text-muted)}
 .kr-no .kt-oner{grid-area:oner;justify-self:end;margin:0;font-size:var(--fs-xs)}
 @media (min-width:768px){
-  .kr-no{grid-template-columns:minmax(0,2fr) minmax(0,2.2fr) 8.5rem auto;grid-template-areas:"birim tels dahili oner" "not not not .";padding:2px 0}
-  .kr-dahili{justify-self:start}
+  .kr-no{grid-template-columns:minmax(0,2fr) minmax(19rem,2.2fr) 8.5rem auto;grid-template-areas:"birim tels dahili oner" "not not not .";padding:2px 0}   /* numara sütunu en az numara + Ara + Kopyala */
 }
 .kr-iletisim{display:flex;flex-wrap:wrap;gap:0 var(--space-4);align-items:center;margin:var(--space-3) 0 0;font-size:var(--fs-sm);color:var(--color-text-muted);overflow-wrap:anywhere}
 .kr-iletisim a{display:inline-flex;align-items:center;min-height:44px}
@@ -1243,12 +1272,9 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 .kr-kurum-not{color:var(--color-text-muted);margin:0 0 var(--space-3)}
 .kr-one{background:var(--color-surface);border:var(--card-border);border-radius:var(--card-radius);padding:var(--card-pad);margin:var(--space-4) 0 0}
 .kr-kurum-sayfa .kr-one-bas{font-size:var(--fs-md);margin:0 0 var(--space-2)}
-.kr-one-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,max-content) auto 1fr;column-gap:var(--space-3);align-items:center}
-.kr-one-liste li{display:contents}
-.kr-one-liste .kr-etiket{grid-column:1}.kr-one-liste .kr-tel{grid-column:2}.kr-one-liste .kr-kopyala{grid-column:3;justify-self:start;margin:0}
 .kr-one-no{font-size:var(--fs-xl);font-weight:700}
 .kr-one-liste .kr-etiket{white-space:nowrap;max-width:none}
-@media (max-width:479.98px){.kr-one-no{font-size:var(--fs-lg)}.kr-one-liste{column-gap:var(--space-2)}}
+@media (max-width:479.98px){.kr-one-no{font-size:var(--fs-lg)}}
 .kr-one-ipucu{margin:var(--space-2) 0 0;font-size:var(--fs-sm);color:var(--color-text-muted)}
 .kr-dl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px var(--space-4);margin:0 0 var(--space-3)}
 .kr-dl dt{font-size:var(--fs-sm);color:var(--color-text-muted);font-weight:600}
@@ -1262,7 +1288,7 @@ body:has(.wa-float) main{padding-bottom:var(--space-4)}
 .kr-yakin-liste{list-style:none;margin:0 0 var(--space-3);padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--space-6)}
 @media (min-width:768px){.kr-yakin-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1280px){.kr-yakin-liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.kr-yakin-liste li{display:flex;flex-direction:column;padding:var(--space-2) 0;border-bottom:1px solid var(--color-border)}
+.kr-yakin-liste li{display:flex;flex-direction:column;padding:var(--space-2) 0;border-bottom:1px solid var(--color-border);container-type:inline-size}
 .kr-yakin-ad{font-weight:600;display:inline-flex;align-items:center;min-height:32px}
 .kr-yakin-liste .kr-meta .kr-tel{min-height:32px}
 /* Sayfalama */

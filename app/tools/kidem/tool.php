@@ -26,7 +26,7 @@ return [
         };
         $in = [
             'giris' => $str('giris'),
-            'cikis' => $str('cikis', (new DateTimeImmutable('today', $tz))->format('Y-m-d')),
+            'cikis' => $str('cikis', \App\Core\Saat::bugun()->format('Y-m-d')),
             'brut' => $str('brut'),
             'ekler' => $str('ekler'),
             'neden' => $str('neden', 'isveren'),

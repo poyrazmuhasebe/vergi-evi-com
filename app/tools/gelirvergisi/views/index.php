@@ -3,7 +3,7 @@
 $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
 $v = $sonuc;
-$yil = App\Core\Tax::get('parametre_yili');
+$yil = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
 $aralik = static fn (array $d): string => $d['ust'] === null ? tl($d['alt'], 0) . ' TL üzeri' : tl($d['alt'], 0) . ' – ' . tl($d['ust'], 0) . ' TL';
 $tarifeAd = ['ucret' => 'Ücret gelirleri', 'diger' => 'Ücret dışı gelirler'];
 ?>

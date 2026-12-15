@@ -73,7 +73,7 @@ final class Calculator
             'issizlikIsci' => Tax::float('issizlik_isci_orani'),
             'tavan' => Tax::sgkCeiling(),
             'tutarlar' => self::tutarlar(Tax::get('engelli_indirim_tutarlari', '')),
-            'yil' => Tax::get('parametre_yili'),
+            'yil' => (string) \App\Core\BaslikYili::degerYili([...\App\Core\BaslikYili::BORDRO, 'engelli_indirim_tutarlari']),
         ];
     }
 

@@ -65,7 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const ay = n.ay ?? 0, eng = n.engelli ?? 0;
     if (!(Number.isFinite(ay) && ay >= 1 && ay <= 12 && Math.floor(ay) === ay)) { yaz(null, {}); C.markErrors(f, ['ay'], 'Ayı seçin (Ocak–Aralık).'); return true; }
     if (!(Number.isFinite(eng) && eng >= 0 && eng <= 3 && Math.floor(eng) === eng)) { yaz(null, {}); C.markErrors(f, ['engelli'], 'Engellilik derecesini seçin (yok, 1, 2 ya da 3).'); return true; }
-    const g = { donem: String(veri.yil || new Date().getFullYear()).padStart(4, '0') + '-' + String(ay).padStart(2, '0') + '-01', rejim };
+    // Yıl: formdaki yıl seçici (sunucunun sunduğu yıllar), yoksa sunucunun hesap yılı; tarayıcı saati kullanılmaz
+    const yilSec = f.querySelector('[name="donem"]');
+    const yil = (yilSec && /^\d{4}$/.test(yilSec.value)) ? yilSec.value : String(veri.yil || '');
+    if (!/^\d{4}$/.test(yil)) return false;
+    const g = { donem: yil + '-' + String(ay).padStart(2, '0') + '-01', rejim };
     Object.keys(SAYI).forEach((k) => { if (k !== 'ay' && k !== 'engelli') g[SAYI[k]] = sn(n[k] ?? 0); });
     g.kesenek_derece = n.kderece === null ? g.derece : sn(n.kderece);
     g.kesenek_kademe = n.kkademe === null ? g.kademe : sn(n.kkademe);
@@ -77,7 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
       R = FR.hesapla(g);
     } catch (e) {
       if (!(e instanceof window.Formul.DogrulamaHatasi)) throw e;
-      yaz(null, {}); C.markErrors(f, (e.alan || 'hizmet').split(','), e.message); return true;
+      // Katsayısı yayımlanmamış ay: sunucudaki gibi kayıtlı son katsayıların kapsadığı aylar eklenir
+      const ipucu = e.message.startsWith('Bu ay için memur maaş katsayıları henüz yayımlanmadı') && root.dataset.katsayiIpucu ? ' ' + root.dataset.katsayiIpucu : '';
+      yaz(null, {}); C.markErrors(f, (e.alan || 'hizmet').split(','), e.message + ipucu); return true;
     }
     if (!R) { yaz(null, {}); return false; }
     g.ay = ay;

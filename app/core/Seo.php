@@ -53,7 +53,7 @@ final class Seo
     public static function siteDescription(): string
     {
         $site = Settings::get('site_name', 'Site Adı');
-        return $site . ' (alanadi.com), vergi, muhasebe, bordro ve SGK hesaplarını kolaylaştırmak için hazırlanmış ücretsiz, bağımsız bir çevrimiçi platformdur. '
+        return $site . ' (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için ücretsiz hesaplama araçları sunan bağımsız bir sitedir. '
             . $site . ' resmî bir kurum değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.';
     }
 

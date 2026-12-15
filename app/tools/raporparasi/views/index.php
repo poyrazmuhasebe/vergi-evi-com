@@ -82,7 +82,7 @@ $sinirNot = [
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#raporparasi-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e(Tax::get('parametre_yili')) ?> parametreleri: günlük kazanç alt sınırı <?= tl($p['asgari'] / 30) ?>&nbsp;TL, üst sınırı <?= tl($p['asgari'] * $p['tavanKatsayi'] / 30) ?>&nbsp;TL;
+    <p class="result-note"><?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> parametreleri: günlük kazanç alt sınırı <?= tl($p['asgari'] / 30) ?>&nbsp;TL, üst sınırı <?= tl($p['asgari'] * $p['tavanKatsayi'] / 30) ?>&nbsp;TL;
       hastalık ve analıkta en az <?= (int) $p['primSarti'] ?> gün prim; analık <?= (int) $p['analikTekil'] ?> gün (çoğul <?= (int) $p['analikCogul'] ?>). Ödenek gelir vergisinden istisnadır; tutar brüttür ve SGK'nın ödeyeceği tutardır.</p>
   </section>
 </div>

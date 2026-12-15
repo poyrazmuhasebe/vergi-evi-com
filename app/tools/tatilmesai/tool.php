@@ -20,7 +20,9 @@ return [
             $v = $req->query($k);
             return is_string($v) ? mb_substr(trim($v), 0, 40) : '';
         };
-        $yil = (int) Tax::get('parametre_yili', Tax::date()->format('Y')) ?: (int) Tax::date()->format('Y');
+        // Tatil günleri takvim yılından (hesap tarihi; dönem seçilmişse o dönemin tarihi) gelir, bordro parametreleri yürürlükteki
+        // dönemden: yeni yılın parametreleri yayına alınmadan da Ocak'ta yılbaşı ve o yılın bayramları seçilebilmeli.
+        $yil = (int) Tax::date()->format('Y');
         $gunler = TatilMesai::gunler($yil);
         $gunlukSaat = (float) str_replace(',', '.', Tax::get('tatilmesai_gunluk_saat', '7.5'));
         $gunlukSaat = $gunlukSaat > 0 ? $gunlukSaat : 7.5;

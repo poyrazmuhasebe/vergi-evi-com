@@ -3,7 +3,7 @@
 $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
 $v = $sonuc;
-$yil = App\Core\Tax::get('parametre_yili');
+$yil = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
 // Yİ-ÜFE tablosu (App\Core\Yiufe): boş endeks alanı işlem ayından önceki ayın tablo değeriyle doldurulur (Calculator::endeksler).
 $yiufe = App\Core\Yiufe::all();
 $endeks = $endeks ?? App\Tools\Degerartis\Calculator::endeksler(null, null, null, null, $yiufe);

@@ -120,7 +120,7 @@ $isSecenek = static function (string $secili, bool $bos) use ($isler): string {
         </tbody>
       </table>
     </div>
-    <p class="result-note">Oranlar: iş türü oranı × <?= e(Num::format(100 - Tax::float('asgariiscilik_eksiltme'), 2)) ?>/100 (ünite araştırmasında %<?= e(Num::format(Tax::float('asgariiscilik_eksiltme'), 2)) ?> eksiltme; tescilsiz işte eksiltme yok). Fark prim oranı <?= e(Tax::get('parametre_yili')) ?> parametreleriyle SGK işçi + işsizlik işçi + SGK işveren + işsizlik işveren payıdır; teşvik indirimi uygulanmaz. Sonuç tahmindir; kesin tutarı SGK ünitesi belirler.</p>
+    <p class="result-note">Oranlar: iş türü oranı × <?= e(Num::format(100 - Tax::float('asgariiscilik_eksiltme'), 2)) ?>/100 (ünite araştırmasında %<?= e(Num::format(Tax::float('asgariiscilik_eksiltme'), 2)) ?> eksiltme; tescilsiz işte eksiltme yok). Fark prim oranı <?= e((string) \App\Core\BaslikYili::degerYili(\App\Core\BaslikYili::BORDRO)) ?> parametreleriyle SGK işçi + işsizlik işçi + SGK işveren + işsizlik işveren payıdır; teşvik indirimi uygulanmaz. Sonuç tahmindir; kesin tutarı SGK ünitesi belirler.</p>
   </section>
 </div>
 <?php $this->end(); ?>

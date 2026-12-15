@@ -51,7 +51,7 @@ $hkHtml = $hkRender('/hakkimizda', static fn () => (new App\Controllers\PageCont
 $hkText = html_entity_decode(strip_tags($hkHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $hkS = $hkSchemas($hkHtml) ?? [];
 $eq('hakkımızda: tanım, resmî kurum değil, işleten, indekslenir', [
-    str_contains($hkText, 'Site Adı (alanadi.com), vergi, muhasebe, bordro ve SGK hesaplarını kolaylaştırmak için hazırlanmış ücretsiz, bağımsız bir çevrimiçi platformdur.'),
+    str_contains($hkText, 'Site Adı (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için ücretsiz hesaplama araçları sunan bağımsız bir sitedir.'),
     str_contains($hkText, 'Site Adı resmî bir kurum değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.'),
     str_contains($hkText, 'dijital.gib.gov.tr') && str_contains($hkText, 'turkiye.gov.tr'),
     str_contains($hkText, 'tarafından hazırlanır'), // ad girilmemiş: işleten cümlesi yok

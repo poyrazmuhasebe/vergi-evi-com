@@ -31,17 +31,17 @@ return [
 <p>Her vergi kuruşa yuvarlanır. Gümrüklenmiş maliyet (KDV hariç), KDV matrahına eşittir. KDV indirim hakkı olan işletme için ithalat KDV'si maliyete girmez; nihai tüketici için girer.</p>
 
 <h2>Örnek hesaplama</h2>
-<p><strong>Ticari ithalat (Çin, mal mukabili):</strong> FOB 10.000 USD, navlun 800 USD, sigorta 50 USD, kur 40,00; GV %10, İGV %20, KDV %20.</p>
+<p><strong>Ticari ithalat (Çin, mal mukabili):</strong> FOB 10.000 USD, navlun 800 USD, sigorta 50 USD, örnek kur 40,00; GV %10, İGV %20, KDV %20.</p>
 <ul>
 <li>Kıymet = 10.850 × 40 = <strong>434.000,00 TL</strong></li>
 <li>GV = 43.400,00 TL; İGV = 86.800,00 TL; KKDF (%6) = 26.040,00 TL; damga vergisi 1.605,80 TL</li>
 <li>KDV matrahı = 591.845,80 TL; KDV = <strong>118.369,16 TL</strong></li>
 <li>Toplam vergi = <strong>276.214,96 TL</strong>; gümrüklenmiş maliyet (KDV hariç) 591.845,80 TL</li>
 </ul>
-<p><strong>ÖTV'li eşya (peşin ödeme):</strong> CIF 2.000 USD, kur 40,00; GV %5, ÖTV %25, KDV %20. Kıymet 80.000 TL, GV 4.000 TL, damga 1.605,80 TL. ÖTV matrahı 85.605,80 TL, ÖTV 21.401,45 TL; KDV matrahı 107.007,25 TL, KDV 21.401,45 TL. Toplam vergi <strong>48.408,70 TL</strong>. Peşin ödemede KKDF alınmaz.</p>
+<p><strong>ÖTV'li eşya (peşin ödeme):</strong> CIF 2.000 USD, örnek kur 40,00; GV %5, ÖTV %25, KDV %20. Kıymet 80.000 TL, GV 4.000 TL, damga 1.605,80 TL. ÖTV matrahı 85.605,80 TL, ÖTV 21.401,45 TL; KDV matrahı 107.007,25 TL, KDV 21.401,45 TL. Toplam vergi <strong>48.408,70 TL</strong>. Peşin ödemede KKDF alınmaz.</p>
 
 <h2>Posta, hızlı kargo ve reçeteli ilaç</h2>
-<p>6 Ocak 2026 tarihli ve 10813 sayılı Cumhurbaşkanı Kararı (RG 07.01.2026/33130) 06.02.2026'da yürürlüğe girdi. Gerçek kişiye gelen ve kıymeti 1.500 avroyu geçmeyen e-ticaret gönderileri artık ilk avrodan itibaren normal usulde beyan edilir; 30 avroluk muafiyet kalktı. Örneğin Çin'den 25 € ürün ve 5 € kargo (kur 45,00; GV %20, İGV %20) için kıymet 1.350 TL, GV ve İGV 270'er TL, KDV 699,16 TL olur.</p>
+<p>6 Ocak 2026 tarihli ve 10813 sayılı Cumhurbaşkanı Kararı (RG 07.01.2026/33130) 06.02.2026'da yürürlüğe girdi. Gerçek kişiye gelen ve kıymeti 1.500 avroyu geçmeyen e-ticaret gönderileri artık ilk avrodan itibaren normal usulde beyan edilir; 30 avroluk muafiyet kalktı. Örneğin Çin'den 25 € ürün ve 5 € kargo (kur 45,00; GV %20, İGV %20) için kıymet 1.350 TL, GV ve İGV 270'er TL olur. KDV matrahına gümrük beyannamesi damga vergisi (1.605,80 TL) de girer: (1.350 + 270 + 270 + 1.605,80) × %20 = 699,16 TL KDV. Gönderi posta liste beyannamesiyle beyan edilirse (araçta damga vergisi seçimi "Posta liste beyanı") damga vergisi 8,30 TL'dir ve KDV (1.350 + 270 + 270 + 8,30) × %20 = 379,66 TL olur.</p>
 <p>%30 (AB'den doğrudan) ve %60 (diğer ülkeler) oranlı tek ve maktu vergi artık yalnız rapor veya reçeteyle gelen, 1.500 avroyu geçmeyen ilaç ve takviye edici gıdaya uygulanır; ÖTV (IV) listesindeki eşyada oran 20 puan artar. 200 € ilaç ve 20 € kargo, kur 45,00: ABD'den 5.940,00 TL, AB'den 2.970,00 TL.</p>
 <p>Ticaret Bakanlığının posta ve hızlı kargo sıkça sorulan sorularına (05.03.2026) göre navlun gönderide ayrı gösterilmemişse eşya bedeline 3 € emsal navlun eklenir; kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %0'dır. Araç navlun alanı boş bırakıldığında emsal navlunu ekler ve kitap seçeneğinde vergiyi sıfır hesaplar.</p>
 

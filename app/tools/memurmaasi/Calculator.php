@@ -155,7 +155,9 @@ final class Calculator
             if ($in['hizmet'] === '') {
                 throw new DogrulamaHatasi('Hizmet yılını girin (kıdem aylığı için; yeni başlayanlar 0).', 'hizmet');
             }
-            $g = ['yil' => (float) Tax::period()];
+            // Yıl hesap tarihinden (dönem seçimi ya da bugün): yeni yılın parametre dönemi henüz yokken Ocak seçimi önceki yılın
+            // Ocak katsayılarına düşmesin, katsayısı yayımlanmamış ay açık hata versin.
+            $g = ['yil' => (float) self::hesapYili()];
             foreach (self::SAYI_ALANLARI as $k => $ad) {
                 $g[$ad] = $n[$k] ?? 0.0;
             }
@@ -169,8 +171,49 @@ final class Calculator
             return ['in' => $in, 'sonuc' => $sonuc, 'hata' => null, 'hataAlan' => [], 'dolu' => true];
         } catch (\InvalidArgumentException $e) {
             $alan = $e instanceof DogrulamaHatasi && $e->alan !== null ? explode(',', $e->alan) : ['hizmet'];
-            return ['in' => $in, 'sonuc' => null, 'hata' => $e->getMessage(), 'hataAlan' => $alan, 'dolu' => true];
+            return ['in' => $in, 'sonuc' => null, 'hata' => self::hataMetni($e->getMessage()), 'hataAlan' => $alan, 'dolu' => true];
         }
+    }
+
+    /** Formülün ve koddaki yedeğin "katsayı yayımlanmadı" mesajının başı (ikisinde aynı). */
+    public const YAYIMLANMADI = 'Bu ay için memur maaş katsayıları henüz yayımlanmadı';
+
+    /**
+     * Katsayısı yayımlanmamış ay için yol gösteren ek cümle: kayıtlı son katsayıların kapsadığı dönem. Mesajın kendisi formülde durur;
+     * ek cümle hem sunucuda (hataMetni) hem tarayıcıda (data-katsayi-ipucu) aynı metinle eklenir.
+     */
+    public static function katsayiIpucu(): string
+    {
+        $kt = self::katsayilar();
+        $son = new \DateTimeImmutable($kt[count($kt) - 1][0]);
+        $bitis = \App\Tools\Ihbar\Calculator::addMonths($son, 6)->modify('-1 day');
+        return 'Kayıtlı son katsayılar ' . self::AYLAR[(int) $son->format('n') - 1] . '–' . self::AYLAR[(int) $bitis->format('n') - 1] . ' '
+            . $bitis->format('Y') . ' aylarına aittir; yıl ve ay olarak bu aylardan birini seçerek hesaplayabilirsiniz.';
+    }
+
+    /** Hata mesajı; katsayısı yayımlanmamış ayda katsayiIpucu eklenir. */
+    public static function hataMetni(string $mesaj): string
+    {
+        return str_starts_with($mesaj, self::YAYIMLANMADI) ? rtrim($mesaj) . ' ' . self::katsayiIpucu() : $mesaj;
+    }
+
+    /** Bordro yılı: hesap tarihinin yılı (Tax::date; ?donem= seçilmişse o dönemin tarihi, yoksa bugün). İstemci de bunu alır. */
+    public static function hesapYili(): int
+    {
+        return (int) Tax::date()->format('Y');
+    }
+
+    /**
+     * Yıl seçicideki yıllar: yayındaki parametre dönemleri ve içinde bulunulan yıl. Dönemi olmayan içinde bulunulan yıl da seçilebilir
+     * (Ocak'ta yeni yılın dönemi açılmadan önceki yılın Aralık bordrosu ve yeni yılın ayları ayrı ayrı hesaplanabilsin); dönem
+     * listesinde olmayan geçmiş yıl sunulmaz, çünkü Tax::setPeriod onu yok sayar ve hesap sessizce bugüne düşerdi.
+     * @return list<int>
+     */
+    public static function yillar(): array
+    {
+        $y = array_values(array_unique([...Tax::periods(), \App\Core\Saat::yil(), self::hesapYili()]));
+        sort($y);
+        return $y;
     }
 
     /** Sayısal girdi formüle: sonlu değilse aralık dışı −1 (koddaki denetimle aynı hata). */
@@ -181,7 +224,7 @@ final class Calculator
 
     /**
      * Ön denetim (kodda; formüle girmeyen alanlar) + formül girdileri (formul.json 'girdiler' adlarıyla):
-     * donem = Parametre dönemi yılı + ay (ayın 1'i), engelli_indirimi = derecenin aylık tutarı. Seçimler metin, sayılar float.
+     * donem = hesap yılı (hesapYili) + ay (ayın 1'i), engelli_indirimi = derecenin aylık tutarı. Seçimler metin, sayılar float.
      * @param array<string, mixed> $g yil, ay, engelli_derece ve formül girdileri (donem ve engelli_indirimi hariç)
      * @return array<string, mixed>
      * @throws DogrulamaHatasi

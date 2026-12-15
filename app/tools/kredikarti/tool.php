@@ -17,7 +17,7 @@ return [
     'render' => static function (Request $req, array $tool, array $data): void {
         $p = Calculator::parametreler(static fn (string $k, string $d): string => Tax::get($k, $d));
         $vergi = Tax::kreditVergileri('tuketici');
-        $bugun = (new DateTimeImmutable('today'))->format('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         $q = [];
         foreach (['borc', 'limit', 'odeme', 'kesim', 'gun1', 'gun2', 'mod', 'akdi', 'gecikme', 'asgari'] as $k) {
             $q[$k] = $req->query($k);

@@ -44,6 +44,7 @@ $ozetSatir = ['kira' => 'Kira', 'vergi' => 'ÖTV ve KDV (edinim yılında)', 'am
       </select>
       <small>Kira sınırı bu yılın tutarıdır (yalnız <?= (int) min(array_keys($table)) ?>–<?= (int) max(array_keys($table)) ?>); özet bu yılın gider ve KKEG tutarlarını gösterir. Sonraki yıllar, önceden edinilen aracın amortismanı içindir.</small>
     </label>
+    <?php if ($eksikYil !== null): ?><div class="alert alert-info" role="note" data-eksik-yil><?= (int) $eksikYil ?> yılının binek oto sınırları henüz eklenmedi. Listedeki son yıl <?= (int) max(array_keys($table)) ?>; o yılı seçerseniz hesap <?= (int) max(array_keys($table)) ?> sınırlarıyla yapılır. <?= (int) $eksikYil ?> tutarları yayımlanıp eklenince listeye gelir.</div><?php endif; ?>
     <?php if ($hata): ?><div class="alert alert-error" id="binekoto-hata" role="alert"><?= e($hata) ?></div><?php endif; ?>
     <div class="alert alert-error" id="binekoto-hata-js" data-err hidden role="alert"></div>
     <label class="check"><input type="checkbox" name="muaf" value="1" <?= $in['muaf'] === '1' ? 'checked' : '' ?>> Faaliyetim binek otomobil kiralama veya işletme; araç bu amaçla kullanılıyor (kısıtlama yok)</label>

@@ -28,7 +28,7 @@ return [
         $enDusukDonem = Tax::get('emeklizam_en_dusuk_donem', 'Temmuz 2026');
         $varsayilan = end($donemler) ?: '';
         foreach ($donemler as $d) {
-            if ($d > date('Y-m')) {
+            if ($d > \App\Core\Saat::bugun()->format('Y-m')) {
                 $varsayilan = $d;
                 break;
             }

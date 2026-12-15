@@ -33,9 +33,9 @@ return [
             'azami' => max(1, (int) Tax::get('sgk_tecil_azami_taksit', '72')),
             'sinir' => (float) Tax::get('sgk_teminatsiz_sinir', '10000000'),
             'teminat' => (float) str_replace(',', '.', Tax::get('sgk_teminat_orani', '50')),
-            'kaynak' => Tax::get('sgk_tecil_kaynak', '6183 s.K. md. 48 (7582 s.K.), 11414 s. CK, SGK 2026/15 Genelgesi'),
+            'kaynak' => Tax::get('sgk_tecil_kaynak', '6183 s.K. md. 48 (7582 s.K.), 11414 s. CK, SGK 2026/15 ve 2026/24 Genelgeleri'),
         ];
-        $today = new DateTimeImmutable('today', $tz);
+        $today = \App\Core\Saat::bugun();
         $date = static function (mixed $v, DateTimeImmutable $d) use ($tz): DateTimeImmutable {
             $s = is_string($v) ? $v : '';
             return preg_match('/^\d{4}-\d{2}-\d{2}$/', $s) && checkdate((int) substr($s, 5, 2), (int) substr($s, 8, 2), (int) substr($s, 0, 4))

@@ -18,9 +18,10 @@ $settings = [
     ['home_h1', 'KDV, kıdem tazminatı ve maaş hesaplama, formülü ve dayanağıyla', 'genel', 'Ana sayfa ana başlık (H1)', 'text', 5],
     ['home_lead', 'Tevkifat, stopaj, gecikme zammı, amortisman ve harç hesapları da var; üyelik gerekmez.', 'genel', 'Ana sayfa giriş metni', 'textarea', 6],
     // İçerik SEO 2026-12 (migration 0036 mevcut kurulumlara yalnız eksikse ekler)
-    ['home_tanim', 'Site Adı (alanadi.com), vergi, muhasebe, bordro ve SGK hesaplarını kolaylaştırmak için hazırlanmış ücretsiz, bağımsız bir çevrimiçi platformdur. Resmî bir kurum ya da vergi dairesi değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.', 'genel', 'Ana sayfa "Site Adı nedir" paragrafı (düz metin; Hakkımızda ilk paragrafıyla aynı tanım)', 'textarea', 7],
+    ['home_tanim', 'Site Adı (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için ücretsiz hesaplama araçları sunan bağımsız bir sitedir. Resmî bir kurum ya da vergi dairesi değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.', 'genel', 'Ana sayfa "Site Adı nedir" paragrafı (düz metin; Hakkımızda ilk paragrafıyla aynı tanım)', 'textarea', 7],
     ['home_facts_not', 'Resmî kaynakta yayımlandıktan sonra güncellenir', 'genel', 'Ana sayfa "Güncel temel değerler" kutusunun notu', 'text', 9],
     ['home_trust_html', '<p>Her araç ilgili kanun ve tebliğdeki formülle hesap yapar; kullanılan oran ve tutarlar sayfada açıkça yazılır. Oranlar Resmî Gazete\'de ya da ilgili kurumun sitesinde yayımlandıktan sonra güncellenir; her sayfada son kontrol tarihi görünür.</p><p>Hesaplamalar tarayıcınızda yapılır, girdiğiniz tutarlar kaydedilmez. e-Arşiv aracında GİB şifreniz sunucuda saklanmaz; yalnızca oturum süresince kullanılır.</p>', 'genel', 'Ana sayfa "Hesaplar nasıl hazırlanıyor?" metni (HTML)', 'textarea', 8],
+    ['home_facts_elle', '0', 'genel', 'Ana sayfa "Güncel temel değerler" kutularını aşağıdaki bilgi 1–4 alanlarından göster (kapalıyken değerler yürürlükteki parametrelerden otomatik gelir; alanlar yalnız otomatik değer üretilemeyen kutu için kullanılır)', 'bool', 9],
     ['fact_1_value', '33.030,00 TL', 'genel', 'Ana sayfa bilgi 1 — değer', 'text', 10],
     ['fact_1_label', '2026 brüt asgari ücret', 'genel', 'Ana sayfa bilgi 1 — açıklama', 'text', 11],
     ['fact_2_value', '%3,2', 'genel', 'Ana sayfa bilgi 2 — değer', 'text', 12],
@@ -119,7 +120,7 @@ $settings = [
     ['sgk_tecil_azami_taksit', '72', 'parametreler', 'SGK tecil — azami taksit sayısı (ay)', 'text', 11],
     ['sgk_teminatsiz_sinir', '10000000', 'parametreler', 'SGK tecil — teminatsız tecil sınırı (TL)', 'text', 12],
     ['sgk_teminat_orani', '50', 'parametreler', 'SGK tecil — sınırı aşan kısım için teminat oranı (%)', 'text', 13],
-    ['sgk_tecil_kaynak', '6183 s.K. md. 48 (7582 s.K.), 11414 s. CK, SGK 2026/15 Genelgesi', 'parametreler', 'SGK tecil parametrelerinin kaynağı (sayfada gösterilir)', 'text', 14],
+    ['sgk_tecil_kaynak', '6183 s.K. md. 48 (7582 s.K.), 11414 s. CK, SGK 2026/15 ve 2026/24 Genelgeleri', 'parametreler', 'SGK tecil parametrelerinin kaynağı (sayfada gösterilir)', 'text', 14],
 
     ['earsiv_test_mode', '0', 'earsiv', 'e-Arşiv test portalını kullan (earsivportaltest.efatura.gov.tr)', 'bool', 1],
     ['earsiv_mock', '0', 'earsiv', 'Deneme modu: GİB\'e istek atmadan örnek verilerle çalış', 'bool', 2],

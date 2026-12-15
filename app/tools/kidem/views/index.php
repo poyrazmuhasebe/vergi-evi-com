@@ -7,7 +7,7 @@ $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
 $s = $sonuc;
 $damgaBinde = str_replace('.', ',', Tax::get('damga_ucret_binde'));
-$yil = Tax::get('parametre_yili');
+$yil = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
 $T = static fn (float $n): string => tl($n) . ' TL';
 $msgs = [];
 if ($s) {

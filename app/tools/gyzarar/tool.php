@@ -14,7 +14,7 @@ use App\Tools\Gyzarar\Calculator;
 return [
     'module' => 'gyzarar',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $bugun = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $bugun = \App\Core\Saat::bugun();
         // Ocak–Nisan beyan dönemi: önceki yıl önerilir.
         $yil = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 4 ? 1 : 0);
         $q = [];

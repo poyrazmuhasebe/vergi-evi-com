@@ -88,7 +88,7 @@ $inv = static fn (string $n): string => in_array($n, $hataAlan, true) ? ' aria-i
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#kdvtev-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Tevkif edilen KDV'yi alıcı 2 No.lu KDV Beyannamesi ile beyan edip öder. Tutarlar kuruşa yuvarlanır. Alt sınır parametresi: <?= e(tl($altSinir, 0)) ?>&nbsp;TL (VUK 232 fatura düzenleme sınırı, <?= e(\App\Core\Tax::get('parametre_yili')) ?>).</p>
+    <p class="result-note">Tevkif edilen KDV'yi alıcı 2 No.lu KDV Beyannamesi ile beyan edip öder. Tutarlar kuruşa yuvarlanır. Alt sınır parametresi: <?= e(tl($altSinir, 0)) ?>&nbsp;TL (VUK 232 fatura düzenleme sınırı, <?= e((string) \App\Core\BaslikYili::degerYili(['kdvtevkifat_alt_sinir'])) ?>).</p>
   </section>
 </div>
 <?php $this->end(); ?>

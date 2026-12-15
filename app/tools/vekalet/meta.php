@@ -15,7 +15,7 @@ return [
 <h2>Vekalet ücreti nasıl hesaplanır?</h2>
 <p>Avukatlık Asgari Ücret Tarifesi (AAÜT), Türkiye Barolar Birliği tarafından her yıl hazırlanır ve Resmî Gazete'de yayımlandığı gün yürürlüğe girer. Tarife iki tür ücret içerir: konusu para olan işlerde <strong>nispi ücret</strong> (Üçüncü Kısım), konusu para olmayan işlerde ve mahkemelere göre <strong>maktu ücret</strong> (İkinci Kısım). Karşı tarafa yükletilecek vekalet ücreti, hükmün verildiği tarihte yürürlükte olan tarifeye göre belirlenir (md. 21/1); davanın açıldığı tarih esas alınmaz.</p>
 <ol>
-<li><strong>Nispi ücret:</strong> tutar dilimlere bölünür ve her dilim kendi oranıyla çarpılır. 2027 tarifesinde ilk 800.000 TL için %16, sonraki 800.000 TL için %15 uygulanır; oran kademeli olarak %1'e iner.</li>
+<li><strong>Nispi ücret:</strong> tutar dilimlere bölünür ve her dilim kendi oranıyla çarpılır. 03.11.2026'da yürürlüğe giren 2027 tarifesinde ilk 800.000 TL için %16, sonraki 800.000 TL için %15 uygulanır; oran kademeli olarak %1'e iner.</li>
 <li><strong>Maktu taban:</strong> nispi ücret, davanın görüldüğü mahkemenin maktu ücretinden az olamaz (md. 13/1). Asliye mahkemelerinde bu tutar 62.000 TL'dir.</li>
 <li><strong>Tutar sınırı:</strong> hükmedilen ücret kabul ya da reddedilen miktarı geçemez (md. 13/2).</li>
 <li><strong>Kısmen kabul:</strong> davacı vekili için kabul edilen, davalı vekili için reddedilen kısım üzerinden ayrı ücret hesaplanır.</li>

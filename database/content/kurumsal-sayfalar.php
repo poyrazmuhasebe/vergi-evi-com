@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 return [
     'hakkimizda' => ['Hakkımızda', <<<'HTML'
-<p>{{site_adi}} (alanadi.com), vergi, muhasebe, bordro ve SGK hesaplarını kolaylaştırmak için hazırlanmış ücretsiz, bağımsız bir çevrimiçi platformdur. Sitede 100'ü aşkın hesaplama aracı, e-Arşiv fatura yardımcısı, beyanname ve ödeme takvimi ile resmî kurumların telefon rehberi bulunur; araçlar mali müşavirler, işletmeler ve çalışanlar için hazırlanır. {{site_adi}} resmî bir kurum değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.</p>
+<p>{{site_adi}} (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için ücretsiz hesaplama araçları sunan bağımsız bir sitedir. Sitede 100'ü aşkın hesaplama aracı, e-Arşiv fatura yardımcısı, beyanname ve ödeme takvimi ile resmî kurumların telefon rehberi bulunur; araçlar mali müşavirler, işletmeler ve çalışanlar için hazırlanır. {{site_adi}} resmî bir kurum değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.</p>
 <p>Kullanmak için üyelik gerekmez; ad, e-posta ya da kimlik bilgisi istenmez.</p>
 <h2>Sitede neler var</h2>
 <ul>
@@ -29,7 +29,7 @@ return [
 <p>Sitedeki sonuçlar bilgilendirme amaçlıdır. Somut bir işlemde sözleşme hükümleri, özel durumlar ve sonradan yapılan mevzuat değişiklikleri sonucu değiştirebilir; resmî işlemlerde kullanmadan önce sonucun kontrol edilmesi kullanıcının sorumluluğundadır (bkz. <a href="/kullanim-kosullari">Kullanım Koşulları</a>). Hesaplamaların çoğu tarayıcınızda yapılır; girdiğiniz değerler varsayılan olarak adres satırına yazılmaz. Ayrıntılar <a href="/gizlilik-politikasi">Gizlilik Politikası</a>'nda yer alır.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>{{site_adi}} nedir?</h3>
-<p>{{site_adi}} (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için 100'ü aşkın ücretsiz hesaplama aracı, e-Arşiv fatura yardımcısı, beyanname ve ödeme takvimi ile resmî kurum telefon rehberi sunan bağımsız bir çevrimiçi platformdur.</p>
+<p>{{site_adi}} (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için 100'ü aşkın ücretsiz hesaplama aracı, e-Arşiv fatura yardımcısı, beyanname ve ödeme takvimi ile resmî kurum telefon rehberi sunan bağımsız bir sitedir.</p>
 <h3>{{site_adi}} resmî bir kurum mu?</h3>
 <p>Hayır. {{site_adi}} resmî bir kurum değildir; Gelir İdaresi Başkanlığı, SGK ya da e-Devlet ile bir bağlantısı yoktur. Resmî işlemler dijital.gib.gov.tr ve turkiye.gov.tr üzerinden yapılır.</p>
 <h3>{{site_adi}} sitesini kim hazırlıyor?</h3>

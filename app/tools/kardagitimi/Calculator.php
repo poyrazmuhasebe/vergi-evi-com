@@ -122,7 +122,7 @@ final class Calculator
     /** Varsayılan gelir yılı: Ocak–Mart (beyan dönemi) bir önceki yıl, diğer aylarda içinde bulunulan yıl; listede yoksa en yakın. */
     public static function varsayilanYil(?\DateTimeImmutable $bugun = null): int
     {
-        $bugun ??= new \DateTimeImmutable('today');
+        $bugun ??= \App\Core\Saat::bugun();
         $y = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 3 ? 1 : 0);
         $yillar = self::yillar();
         $pick = $yillar[0];
@@ -152,7 +152,7 @@ final class Calculator
         return [
             'kvOran' => (float) str_replace(',', '.', Tax::get('kurumlarvergisi_genel_oran', '25')),
             'donemler' => $donemler,
-            'bugun' => ($bugun ?? new \DateTimeImmutable('today'))->format('Y-m-d'),
+            'bugun' => ($bugun ?? \App\Core\Saat::bugun())->format('Y-m-d'),
         ];
     }
 

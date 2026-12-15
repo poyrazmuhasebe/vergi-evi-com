@@ -104,7 +104,7 @@ $odenek = $s !== null && $in['pek'] !== '';
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#dogumizni-sonuc">Planı kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note">Süreler 7578 sayılı Kanunla (RG 01.05.2026) değişen 4857 md. 74'e göredir: doğum öncesi 8, sonrası 16 hafta. Ödenekler <?= e(Tax::get('parametre_yili')) ?> asgari ücretiyle hesaplanır; ödeme ayındaki tutara göre değişir. Hekim raporuyla uzatma ve doğumdan önce kullanılan raporlu günler ayrıca değerlendirilir.</p>
+    <p class="result-note">Süreler 7578 sayılı Kanunla (RG 01.05.2026) değişen 4857 md. 74'e göredir: doğum öncesi 8, sonrası 16 hafta. Ödenekler <?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> asgari ücretiyle hesaplanır; ödeme ayındaki tutara göre değişir. Hekim raporuyla uzatma ve doğumdan önce kullanılan raporlu günler ayrıca değerlendirilir.</p>
   </section>
 </div>
 <?php $this->end(); ?>

@@ -129,7 +129,7 @@ $money = static fn (string $name, string $label, string $ph, string $help = ''):
       <button class="btn btn-ghost btn-sm" type="button" data-copy-table="#issizlik-sonuc">Sonucu kopyala</button>
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
-    <p class="result-note"><?= e(Tax::get('parametre_yili')) ?> parametreleri: ödenek oranı %<?= e(Num::format((float) $p['oran'])) ?>, üst sınır brüt asgari ücretin %<?= e(ekli(Num::format((float) $p['tavanOrani']), 'si')) ?> (bugünkü asgari ücretle <?= e(tl($asgariSimdi * (float) $p['tavanOrani'] / 100)) ?>&nbsp;TL), damga vergisi binde <?= e($damgaBinde) ?>, başvuru süresi <?= (int) $p['basvuruGun'] ?> gün. Üst sınır her ödemenin tarihindeki asgari ücretle hesaplanır.</p>
+    <p class="result-note"><?= e((string) \App\Core\BaslikYili::aracYili($tool['slug'])) ?> parametreleri: ödenek oranı %<?= e(Num::format((float) $p['oran'])) ?>, üst sınır brüt asgari ücretin %<?= e(ekli(Num::format((float) $p['tavanOrani']), 'si')) ?> (bugünkü asgari ücretle <?= e(tl($asgariSimdi * (float) $p['tavanOrani'] / 100)) ?>&nbsp;TL), damga vergisi binde <?= e($damgaBinde) ?>, başvuru süresi <?= (int) $p['basvuruGun'] ?> gün. Üst sınır her ödemenin tarihindeki asgari ücretle hesaplanır.</p>
   </section>
 </div>
 <?php $this->end(); ?>

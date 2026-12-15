@@ -35,7 +35,7 @@ return [
 <tr><td>İhtarname, ihbarname</td><td>Tebliğ edilecek nüsha başına 411,60 TL*</td></tr>
 </tbody>
 </table>
-<p>* İhtarname harcı: Harçlar Kanunu Genel Tebliği (Seri No: 98) ekindeki tarifede bu satırın tutarı Resmî Gazete metninden okunamadı. Kaynaklarda 411,60 TL ve 434,30 TL olarak farklı geçiyor; araç 411,60 TL'yi kullanır. İşlem öncesi tutarı noterden teyit edin.</p>
+<p>* İhtarname harcı: Harçlar Kanunu Genel Tebliği (Seri No: 98, Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) ekindeki (2) sayılı tarifenin II-2 sırası, "her nevi tebliğ … ihbar, ihtar ve protestolardan muhataba tebliğ edilecek beher nüsha" için 2026 tutarı 411,60 TL'dir.</p>
 <p>Taşınmaz satış sözleşmesini noter düzenlediğinde ücret farklıdır: satış değerinin binde 1'i, en az 500 TL en çok 4.000 TL. Noter bu işlemde başka ücret alamaz; tapu harcı ve döner sermaye ücreti ayrıca ödenir.</p>
 
 <h2>Örnek hesaplama</h2>

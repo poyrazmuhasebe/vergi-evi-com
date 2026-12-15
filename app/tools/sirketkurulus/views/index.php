@@ -14,7 +14,7 @@ $para = static fn (string $ad, string $etiket, string $ph = '0') => '<label clas
     . '" inputmode="decimal" autocomplete="off" value="' . e($in[$ad]) . '" placeholder="' . e($ph) . '"' . $inv($ad) . '><b>TL</b></span></label>';
 $sayi = static fn (string $ad, string $etiket, string $ph, string $ipucu = '') => '<label class="fld"><span>' . e($etiket) . '</span><input type="text" name="' . e($ad)
     . '" inputmode="numeric" autocomplete="off" value="' . e($in[$ad]) . '" placeholder="' . e($ph) . '"' . $inv($ad) . '>' . ($ipucu !== '' ? '<small class="muted">' . e($ipucu) . '</small>' : '') . '</label>';
-$donem = (string) App\Core\Tax::period();
+$donem = (string) \App\Core\BaslikYili::aracYili($tool['slug']);
 ?>
 <div class="tool-layout" data-sirketkurulus>
   <form class="tool-form" method="post" action="<?= e(path('/araclar/' . $tool['slug'])) ?>" novalidate>

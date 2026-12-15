@@ -14,7 +14,7 @@ use App\Tools\Faturaiptal\Calculator;
 return [
     'module' => 'faturaiptal',
     'render' => static function (Request $req, array $tool, array $data): void {
-        $bugun = new DateTimeImmutable('today', new DateTimeZone('Europe/Istanbul'));
+        $bugun = \App\Core\Saat::bugun();
         $bugun = new DateTimeImmutable($bugun->format('Y-m-d'));
         $in = [];
         foreach (['tur', 'iletim', 'ftarih', 'teslim'] as $k) {

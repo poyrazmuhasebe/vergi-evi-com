@@ -22,7 +22,7 @@ final class HomeController extends Controller
         $seo->addSchema(Seo::websiteSchema());
         $seo->addSchema(Seo::organizationSchema());
 
-        $bugun = (new \DateTimeImmutable('today'))->format('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         $this->view('pages/home', [
             'seo' => $seo,
             'bugun' => $bugun,

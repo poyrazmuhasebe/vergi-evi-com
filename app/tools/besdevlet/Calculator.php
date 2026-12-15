@@ -65,7 +65,7 @@ final class Calculator
     /** Varsayılan yıl: içinde bulunulan yıl; listede yoksa ondan önceki en yakın yıl (yoksa ilk yıl). */
     public static function varsayilanYil(?\DateTimeImmutable $bugun = null): int
     {
-        $y = (int) ($bugun ?? new \DateTimeImmutable('today'))->format('Y');
+        $y = (int) ($bugun ?? \App\Core\Saat::bugun())->format('Y');
         $yillar = self::yillar();
         $pick = $yillar[0];
         foreach ($yillar as $v) {

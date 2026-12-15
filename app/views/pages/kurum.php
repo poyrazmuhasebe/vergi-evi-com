@@ -1,6 +1,6 @@
 <?php
 /**
- * Kurum sayfası /kurum-numaralari/{slug} (KurumController::goster): tüm numaralar (tel: + kopyala), hizmet binası notu, iletişim,
+ * Kurum sayfası /kurum-numaralari/{slug} (KurumController::goster): tüm numaralar (tel: + Ara + kopyala), hizmet binası notu, iletişim,
  * kaynak ve son güncelleme, aynı tür/ildeki yakın kurumlar, talep bağlantıları. Kopyala ve bildirim: assets/js/kurumlar.js.
  * @var App\Core\View $this
  * @var array $k kurum (publicData; numaralar dahil)
@@ -36,7 +36,7 @@ $dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string)
     <section class="kr-one" aria-labelledby="kr-one-bas">
       <h2 id="kr-one-bas" class="kr-one-bas">Önce bu numarayı arayın</h2>
       <ul class="kr-one-liste">
-        <?php foreach ($santral as $o): ?><li><span class="kr-etiket"><?= e($o['birim'] !== '' ? $o['birim'] : 'Telefon') ?></span> <a class="kr-tel kr-one-no" href="tel:<?= e(KR::telHref($o['telefon'])) ?>" data-kr-tel><?= e($o['telefon']) ?></a></li><?php endforeach; ?>
+        <?php foreach ($santral as $o): ?><li><span class="kr-etiket"><?= e($o['birim'] !== '' ? $o['birim'] : 'Telefon') ?></span> <a class="kr-tel kr-one-no" href="tel:<?= e(KR::telHref($o['telefon'])) ?>" data-kr-tel><?= e($o['telefon']) ?></a><?= KR::araDugme($o['telefon']) ?></li><?php endforeach; ?>
       </ul>
       <?php if ($dahiliSay): ?><p class="kr-one-ipucu">Aşağıdaki <?= $dahiliSay ?> servis yalnız dahili numarayla ulaşılır: santrali arayıp sesli yanıtta dahili numarayı tuşlayın.</p><?php endif; ?>
     </section>
@@ -82,7 +82,7 @@ $dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string)
       <?php foreach ($yakin as $y): $yo = KR::oneCikan($y, 1); ?>
       <li>
         <a class="kr-yakin-ad" href="<?= e(path(KR::sayfaYolu($y))) ?>"><?= e($y['ad']) ?></a>
-        <span class="kr-meta"><?= e($y['ilce']) ?><?php if ($yo): ?> · <a class="kr-tel" href="tel:<?= e(KR::telHref($yo[0]['telefon'])) ?>" data-kr-tel><?= e($yo[0]['telefon']) ?></a><?php endif; ?></span>
+        <span class="kr-meta"><?php if ($y['ilce'] !== ''): ?><span><?= e($y['ilce']) ?></span><?php endif; ?><?php if ($yo): ?><span class="kr-tel-grup"><a class="kr-tel" href="tel:<?= e(KR::telHref($yo[0]['telefon'])) ?>" data-kr-tel><?= e($yo[0]['telefon']) ?></a><?= KR::araDugme($yo[0]['telefon']) ?></span><?php endif; ?></span>
       </li>
       <?php endforeach; ?>
     </ul>

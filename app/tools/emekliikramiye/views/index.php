@@ -12,7 +12,7 @@ $K = static fn (?float $n, int $b = 6): string => $n === null ? '—' : Num::for
 $tarihTr = static fn (string $t): string => substr($t, 8, 2) . '.' . substr($t, 5, 2) . '.' . substr($t, 0, 4);
 $kt = Calculator::katsayilar();
 ?>
-<div class="tool-layout" data-emekliikramiye>
+<div class="tool-layout" data-emekliikramiye data-katsayi-ipucu="<?= e(Calculator::katsayiIpucu()) ?>">
   <form class="tool-form" method="post" action="<?= e(path('/araclar/' . $tool['slug'])) ?>" novalidate>
     <?php if ($hata): ?><div class="alert alert-error" id="emekliikramiye-hata" role="alert"><?= e($hata) ?></div><?php endif; ?>
     <div class="alert alert-error" id="emekliikramiye-hata-js" data-err hidden role="alert"></div>

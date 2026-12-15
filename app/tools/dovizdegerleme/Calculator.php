@@ -310,7 +310,7 @@ final class Calculator
      */
     public static function varsayilanTarih(?\DateTimeImmutable $simdi = null): string
     {
-        $bugun = ($simdi ?? new \DateTimeImmutable('now'))->setTimezone(new \DateTimeZone('Europe/Istanbul'));
+        $bugun = ($simdi ?? \App\Core\Saat::simdi())->setTimezone(new \DateTimeZone('Europe/Istanbul'));
         $yil = (int) $bugun->format('Y') - ((int) $bugun->format('n') <= 3 ? 1 : 0);
         return min($yil . '-12-31', $bugun->format('Y-m-d'));
     }

@@ -56,3 +56,39 @@ $ep0 = Emlak::parametreler(static fn (string $k, string $d): string => $k === 'e
 $eq('emlak sınır kapalı param', $ep0['sinirKat'], 0.0);
 $r = Emlak::form(['tur' => 'arsa', 'bs' => '0', 'yontem' => 'birim', 'm2' => '1500', 'birim' => '4000', 'onceki' => '900000'], $ep0);
 $eq('emlak sınır kapalı', [$r['sonuc']['sinir'], $r['sonuc']['uygulanan']], [null, 6000000.0]);
+
+// 2027: geçici md. 23'teki üç kat sınırı yalnız 2026 vergi değerleri içindir. 2027-01-01 dönemi (kurulumda taslak) emlak_sinir_kat = 0
+// getirir; dönem yayına alınınca 2027 hesabında önceki yıl değeri girilse de sınır uygulanmaz, 2026 hesabı aynı kalır.
+$emDonem = array_values(array_filter((array) require dirname(__DIR__, 2) . '/database/content/param-donemleri.php',
+    static fn (array $p): bool => $p[1] === '2027-01-01'));
+$emDeger = array_column($emDonem, 2, 0);
+$eq('emlak 2027 taslak dönemi', [$emDeger['emlak_sinir_kat'] ?? null, $emDeger['sgk_tesvik_imalat'] ?? null, $emDeger['parametre_yili'] ?? null,
+    array_values(array_unique(array_column($emDonem, 3)))], ['0', '2', '2027', ['taslak']]);
+$emDb = App\Core\Database::instance();
+$emOku = static fn (): array => Emlak::parametreler(static fn (string $k, string $d): string => App\Core\Tax::get($k, $d));
+$emSinirli = static function (array $p): array {
+    $s = Emlak::form(['tur' => 'arsa', 'bs' => '0', 'yontem' => 'birim', 'm2' => '1500', 'birim' => '4000', 'onceki' => '900000'], $p)['sonuc'];
+    return [$s['sinir'], $s['uygulanan']];
+};
+$emDb->pdo()->beginTransaction();
+try {
+    $emDb->delete('param_values', "valid_from = '2027-01-01'");
+    foreach ($emDonem as $p) {
+        $emDb->insert('param_values', ['skey' => $p[0], 'valid_from' => $p[1], 'svalue' => $p[2], 'status' => 'taslak', 'note' => '', 'updated_at' => App\Core\Database::now()]);
+    }
+    App\Core\Tax::flush();
+    App\Core\Tax::setDate(new DateTimeImmutable('2027-03-01'));
+    $eq('emlak 2027 taslakken sınır katsayısı temel değer', $emOku()['sinirKat'], 3.0);
+    $emDb->query("UPDATE param_values SET status = 'yayinda' WHERE valid_from = '2027-01-01'");
+    App\Core\Tax::flush();
+    App\Core\Tax::setDate(new DateTimeImmutable('2027-03-01'));
+    $eq('emlak 2027 yayında: sınır yok', [$emOku()['sinirKat'], $emSinirli($emOku())], [0.0, [null, 6000000.0]]);
+    $eq('emlak 2027 yayında: imalat teşviki 2 puan', (float) App\Core\Tax::get('sgk_tesvik_imalat'), 2.0);
+    App\Core\Tax::setDate(new DateTimeImmutable('2026-06-01'));
+    $eq('emlak 2026 hesabı: sınır sürer', [$emOku()['sinirKat'], $emSinirli($emOku())], [3.0, [2700000.0, 2700000.0]]);
+    $eq('emlak 2026 hesabı: imalat teşviki 5 puan', (float) App\Core\Tax::get('sgk_tesvik_imalat'), 5.0);
+} finally {
+    $emDb->pdo()->rollBack();
+    App\Core\Tax::flush();
+    App\Core\Tax::setPeriod(null);
+}

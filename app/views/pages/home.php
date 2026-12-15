@@ -45,10 +45,9 @@ $quick = array_slice($featured ?? [], 0, 4);
   <div class="facts-band">
     <p class="facts-h"><strong id="facts-h">Güncel temel değerler</strong><span><?= e(setting('home_facts_not', 'Resmî kaynakta yayımlandıktan sonra güncellenir')) ?></span></p>
     <ul class="facts">
-      <li><b><?= e(setting('fact_1_value', '33.030,00 TL')) ?></b><span><?= e(setting('fact_1_label', '2026 brüt asgari ücret')) ?></span></li>
-      <li><b><?= e(setting('fact_2_value', '%3,2')) ?></b><span><?= e(setting('fact_2_label', 'Aylık gecikme zammı oranı')) ?></span></li>
-      <li><b><?= e(setting('fact_3_value', '64.948,77 TL')) ?></b><span><?= e(setting('fact_3_label', 'Kıdem tazminatı tavanı (Ocak–Haziran 2026)')) ?></span></li>
-      <li><b><?= e(setting('fact_4_value', '297.270,00 TL')) ?></b><span><?= e(setting('fact_4_label', 'SGK prime esas kazanç üst sınırı')) ?></span></li>
+      <?php foreach (\App\Core\TemelDegerler::liste() as $f): ?>
+      <li><b><?= e($f['deger']) ?></b><span><?= e($f['etiket']) ?></span></li>
+      <?php endforeach; ?>
     </ul>
   </div>
 </section>

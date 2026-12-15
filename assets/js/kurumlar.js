@@ -4,7 +4,7 @@
       sorgu başına bellekte tutulur (geri silmede/temizlemede ağ yok). Adres çubuğu history.replaceState ile güncellenir.
    2) Dizindeki "Tüm numaralar (N)" bağlantısı (?kurum=ID) düğmeye çevrilir; numaralar ?kurum=ID&parca=1 ile kartın içine açılır.
       Adres #kurum-N ise o kart açılır (site araması derin bağlantısı; derin-baglanti.js vurgular).
-   3) Kopyala: her telefon bağlantısının yanına düğme eklenir (JS'siz çalışmayacağı için sunucu basmaz); sonuç görünür ("Kopyalandı")
+   3) Kopyala: her telefon bağlantısının yanına (sunucunun bastığı "Ara" bağlantısından sonra) düğme eklenir (JS'siz çalışmayacağı için sunucu basmaz); sonuç görünür ("Kopyalandı")
       ve ekran okuyucuya aria-live bölgesinden ([data-kr-duyuru]) bildirilir.
    Kurum sayfasında (/kurum-numaralari/{slug}) yalnız 3) çalışır. "Tüm numaralar" bağlantısı JS'siz kurum sayfasına gider.
    JS kapalıyken form, sayfa ve "Tüm numaralar" bağlantıları normal GET ile çalışır. Yalnız DOM/sınıf değişir; CSP uyumlu. */
@@ -14,21 +14,23 @@
   const sayi = document.querySelector('[data-kurum-sayi]');
   const duyuru = document.querySelector('[data-kr-duyuru]');
   const base = form ? form.getAttribute('action') : '';
-  // "Ara" düğmesi JS açıkken de görünür kalır (gizlemek arama kutusunu genişletip yerleşim kayması yaratıyordu; Enter/düğme anında süzer)
+  // Arama formundaki "Ara" düğmesi JS açıkken de görünür kalır (gizlemek arama kutusunu genişletip yerleşim kayması yaratıyordu; Enter/düğme anında süzer)
 
   // ---------------------------------------------------------------- kopyala
   const kopyalaVar = !!(navigator.clipboard && window.isSecureContext) || !!document.queryCommandSupported?.('copy');
   const zenginlestir = (kok) => {
     if (kopyalaVar) {
       kok.querySelectorAll('a[data-kr-tel]').forEach((a) => {
-        if (a.nextElementSibling?.classList.contains('kr-kopyala')) return;
+        // Sıra: numara · Ara (sunucu basar, .kr-cagri) · Kopyala. Ara yoksa Kopyala numaranın ardına gelir.
+        const yer = a.nextElementSibling?.classList.contains('kr-cagri') ? a.nextElementSibling : a;
+        if (yer.nextElementSibling?.classList.contains('kr-kopyala')) return;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'kr-kopyala';
         b.textContent = 'Kopyala';
         b.dataset.tel = a.textContent.trim();
         b.setAttribute('aria-label', b.dataset.tel + ' numarasını kopyala');
-        a.after(b);
+        yer.after(b);
       });
     }
     if (form && window.fetch) kok.querySelectorAll('a[data-kr-ac]').forEach((a) => {

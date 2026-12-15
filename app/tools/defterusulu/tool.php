@@ -27,7 +27,7 @@ return [
         if ($dolu) {
             $data['seo']->robots = 'noindex,follow';
         }
-        $bugun = date('Y-m-d');
+        $bugun = \App\Core\Saat::bugun()->format('Y-m-d');
         View::display('tool:defterusulu/index', $data + compact('hadler', 'in', 'sonuc', 'hata', 'hataAlan', 'bugun'));
     },
 ];
