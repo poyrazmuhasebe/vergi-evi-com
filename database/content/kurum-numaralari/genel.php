@@ -72,7 +72,7 @@ return [
         'adres'  => 'Akşemsettin Mah. Adnan Menderes Bulvarı Vatan Cad. No:56 Fatih / İstanbul',
         'eposta' => '',
         'web'    => '',
-        'not'    => 'GİB adres rehberinde İstanbul için "Defterdarlık" katmanında listelenen birim (İstanbul vergi idaresi santrali)',
+        'not'    => "Hazine ve Maliye Bakanlığının İstanbul'daki taşra birimi. Vergi beyanı, borç ve sicil işleri için bağlı olduğunuz vergi dairesini arayın.",
         'kaynak_turu' => 'resmi',
         'kaynak' => 'GİB — Adres ve Telefon Bilgileri (İstanbul › Defterdarlık › İstanbul Defterdarlığı): https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=34&katman=Defterdarl%C4%B1k&vdKod=%C4%B0stanbul+Defterdarl%C4%B1%C4%9F%C4%B1',
         'numaralar' => [

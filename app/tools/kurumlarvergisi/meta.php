@@ -85,7 +85,7 @@ return [
 <p>Asgari vergi karşılaştırmasının ayrıntısı <a href="/araclar/asgari-kurumlar-vergisi-hesaplama">asgari kurumlar vergisi hesaplama</a>, yabancı kaynak giderlerinin kanunen kabul edilmeyen kısmı <a href="/araclar/finansman-gider-kisitlamasi-hesaplama">finansman gider kısıtlaması hesaplama</a> aracındadır.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 6, 9, 10, 11, 32, 32/C, 34; 7456, 7524 ve 7582 sayılı Kanunlar.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 6, 9, 10, 11, 32, 32/C, 34; 7456, 7524 ve 7582 sayılı Kanunlar.</li>
 <li>Kurumlar Vergisi Genel Tebliği (Seri No: 1) ile 23 ve 26 Seri No.lu değişiklik tebliğleri.</li>
 </ul>
 <p>Son kontrol tarihi 05.12.2026.</p>

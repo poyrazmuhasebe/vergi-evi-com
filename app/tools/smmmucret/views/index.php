@@ -232,6 +232,43 @@ $json = static fn ($v): string => json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | 
     </table>
   </div>
 </section>
+<?php
+// İl grubu özeti: "kocaeli basit usul defter tutma ücreti" gibi tek rakam arayan ziyaretçi formu doldurmadan grubu ve tutarı görsün.
+// Tutarlar yayındaki tarife parametresinden; yeni yılın tarifesi girilince tablo da kendiliğinden değişir.
+$smYil = (string) App\Core\BaslikYili::aracYili($tool['slug']);
+$smTarife = Sm::tarife();
+$smOzet = [
+    'basit_iscisiz' => 'Basit usul, işçisiz',
+    'basit_iscili' => 'Basit usul, işçili',
+    'isletme_ticari' => 'İşletme defteri (hizmet, alım-satım), işçisiz',
+    'serbest_meslek' => 'Serbest meslek kazanç defteri, işçisiz',
+    'bilanco_ltd_hizmet' => 'Bilanço, limited şirket (hizmet), işçisiz',
+    'bilanco_as_hizmet' => 'Bilanço, anonim şirket (hizmet), işçisiz',
+];
+$smGrupIl = [];
+foreach ($iller as $smIl => $smG) {
+    $smGrupIl[$smG][] = $smIl;
+}
+ksort($smGrupIl);
+?>
+<section class="plan-wrap" id="il-gruplari">
+  <h2>İl grupları ve aylık defter tutma ücreti (<?= e($smYil) ?>)</h2>
+  <div class="table-wrap" tabindex="0" aria-label="İl grubuna göre aylık defter tutma ücreti, yatay kaydırılabilir">
+    <table class="tbl" id="sm-gruplar">
+      <thead><tr><th scope="col">Mükellef</th><?php foreach (array_keys($smGrupIl) as $smG): ?><th scope="col" class="r"><?= e((string) $smG) ?>. grup</th><?php endforeach; ?></tr></thead>
+      <tbody>
+        <?php foreach ($smOzet as $smSatir => $smEtiket): ?>
+        <tr><th scope="row"><?= e($smEtiket) ?></th><?php foreach (array_keys($smGrupIl) as $smG):
+            $smV = str_starts_with($smSatir, 'basit_') ? ($smTarife[$smSatir][$smG - 1] ?? null) : ($smTarife[$smSatir][$smG - 1][0] ?? null); ?><td class="r"><?= is_numeric($smV) ? e($tlx((float) $smV)) : '–' ?></td><?php endforeach; ?></tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+  <p class="result-note">Tutarlar aylık ve KDV dahil tarife ücretidir; işçi sayısı, ilave ve indirimler için yukarıdaki formu kullanın.</p>
+  <ul class="sm-il-listesi">
+    <?php foreach ($smGrupIl as $smG => $smListe): ?><li><strong><?= e((string) $smG) ?>. grup (<?= count($smListe) ?> il):</strong> <?= e(implode(', ', $smListe)) ?></li><?php endforeach; ?>
+  </ul>
+</section>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>
 <script src="<?= e(asset('js/calc-kit.js')) ?>" defer></script>

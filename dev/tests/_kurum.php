@@ -80,7 +80,7 @@ $eq('servis grubu: "Vergilendirme 1 Servisi"', KR::servisleri('Vergilendirme 1 S
 $eq('servis grubu: "İcra Satış Servisi"', KR::servisleri('İcra Satış Servisi'), ['icra']);
 $eq('tel bağlantısı', [KR::telHref('0212 453 82 00'), KR::telHref('189')], ['+902124538200', '189']);
 $eq('Ara düğmesi: href telHref ile aynı, numara kaçışlanır, rakamsızda yok', [
-    (bool) preg_match('#^<a class="kr-cagri" href="tel:\+903121891122" aria-label="0090 312 189 11 22 numarasını ara">#', KR::araDugme('0090 312 189 11 22')),
+    (bool) preg_match('#^ <a class="kr-cagri" href="tel:\+903121891122" aria-label="0090 312 189 11 22 numarasını ara">#', KR::araDugme('0090 312 189 11 22')),
     str_contains(KR::araDugme('444 0 486 <b>'), 'aria-label="444 0 486 &lt;b&gt; numarasını ara"'), KR::araDugme(''), KR::araDugme('Santral'),
 ], [true, true, '', '']);
 $faksHtml = (static function (): string {

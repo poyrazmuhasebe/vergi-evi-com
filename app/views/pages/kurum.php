@@ -8,6 +8,9 @@
  * @var list<array> $yakin aynı tür ve ildeki kurumlar
  * @var string $tur tür etiketi
  * @var ?string $sonGuncelleme
+ * @var string $cevap H1 altındaki tek cümlelik cevap (KurumController::cevapCumlesi; boş olabilir)
+ * @var list<array> $hatlar sık aranan ilgili hatlar (KurumRehberi::ilgiliHatlar)
+ * @var list<array{url:string,title:string}> $hesaplar ilgili araç ve sayfalar (KurumController::ilgiliHesaplar)
  */
 use App\Core\KurumRehberi as KR;
 
@@ -17,12 +20,19 @@ $bina = KR::binaNotu($k);
 $talep = static fn (string $t): string => path('/kurum-numaralari') . '?talep=' . $t . '&kurum=' . $kid . '#numara-talebi';
 $n = count($k['numaralar']);
 $dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string) $x['telefon']) === ''));
+$kaynaklar = KR::kaynakParcala((string) $k['kaynak']);
+$ilkKaynak = $k['kaynak_turu'] === 'resmi' ? ($kaynaklar[0] ?? null) : null;
+// Kaynak bağlantısı yalnız kamu alanına verilir; diğer adresler bağlantısız ad olarak kalır
+$kaynakHtml = static fn (array $p): string => KR::resmiAdresMi($p['url'])
+    ? '<a href="' . e((string) $p['url']) . '" rel="noopener">' . e($p['ad']) . '</a>' : e($p['ad']);
 ?>
 <div class="container kr-sayfa kr-kurum-sayfa">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
   <article class="kr-kurum" id="kurum-<?= $kid ?>" aria-labelledby="kr-h1">
     <header class="kr-bas">
       <h1 id="kr-h1"><?= e($k['ad']) ?> Telefon Numaraları</h1>
+      <?php if ($cevap !== ''): ?><p class="kr-cevap"><?= e($cevap) ?></p><?php endif; ?>
+      <p class="kr-bagimsiz">Site Adı bağımsız bir bilgi sitesidir; <?= e($k['ad']) ?> ile bağlantısı yoktur.<?php if ($ilkKaynak): ?> Bilgiler <?= $kaynakHtml($ilkKaynak) ?> <?= $ilkKaynak['url'] !== null ? 'sayfasından' : 'kaynağından' ?><?php if ($sonGuncelleme): ?> <time datetime="<?= e(date('Y-m-d', (int) strtotime($sonGuncelleme))) ?>"><?= e(tr_date($sonGuncelleme)) ?></time> tarihinde<?php endif; ?> alınmıştır.<?php elseif ($k['kaynak_turu'] !== 'resmi'): ?> Bu sayfadaki numaralar resmî kaynakla doğrulanmamış bir derlemeden gelir.<?php endif; ?></p>
       <p class="kr-meta kr-kurum-meta">
         <span class="badge"><?= e($tur) ?></span>
         <?php if ($k['ilce'] !== '' || $k['il'] !== ''): ?><span><?= KR::binaFarkli($k) ? 'Hizmet binası: ' : '' ?><?= e(trim($k['ilce'] . ($k['ilce'] !== '' && $k['il'] !== '' ? ', ' : '') . $k['il'])) ?></span><?php endif; ?>
@@ -42,6 +52,21 @@ $dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string)
     </section>
     <?php endif; ?>
 
+    <?php if ($hatlar): ?>
+    <section class="kr-hatlar" aria-labelledby="kr-hatlar-bas">
+      <h2 id="kr-hatlar-bas">Sık aranan ilgili hatlar</h2>
+      <ul class="kr-hatlar-liste">
+        <?php foreach ($hatlar as $h): $ho = KR::oneCikan($h, 1); ?>
+        <li>
+          <a class="kr-hat-ad" href="<?= e(path(KR::sayfaYolu($h))) ?>"><?= e($h['ad']) ?></a>
+          <?php if ($ho): ?><span class="kr-tel-grup"><a class="kr-tel" href="tel:<?= e(KR::telHref($ho[0]['telefon'])) ?>" data-kr-tel><?= e($ho[0]['telefon']) ?></a><?= KR::araDugme($ho[0]['telefon']) ?></span><?php elseif ($h['eposta'] !== ''): ?><span class="kr-meta">e-posta: <a href="mailto:<?= e($h['eposta']) ?>"><?= e($h['eposta']) ?></a></span><?php endif; ?>
+          <?php if ($h['aciklama'] !== ''): ?><span class="kr-nnot"><?= e($h['aciklama']) ?></span><?php endif; ?>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+    <?php endif; ?>
+
     <section class="kr-tum" aria-labelledby="kr-tum-bas">
       <h2 id="kr-tum-bas">Tüm numaralar ve dahililer</h2>
       <?= $this->insert('partials/kurum-numaralar', ['k' => $k, 'vurgu' => []]) ?>
@@ -51,13 +76,13 @@ $dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string)
       <h2 id="kr-adres-bas">Adres ve iletişim</h2>
       <?php if ($bina !== null): ?><p class="alert alert-info kr-bina"><?= e($k['ad']) ?>: <?= e($bina) ?> Gitmeden önce aşağıdaki adresi kontrol edin.</p><?php endif; ?>
       <dl class="kr-dl">
-        <?php if ($k['adres'] !== ''): ?><dt>Adres</dt><dd><?= e($k['adres']) ?></dd><?php endif; ?>
+        <?php if ($k['adres'] !== ''): ?><dt>Adres</dt><dd><?= e($k['adres']) ?> <a class="kr-harita" href="<?= e(KR::haritaAdresi($k['adres'])) ?>" target="_blank" rel="noopener noreferrer">Haritada aç<span class="sr-only"> (Google Haritalar, yeni sekmede açılır)</span></a></dd><?php endif; ?>
         <?php if ($k['ilce'] !== ''): ?><dt>Hizmet binası ilçesi</dt><dd><?= e($k['ilce']) ?><?= $k['il'] !== '' ? ', ' . e($k['il']) : '' ?></dd><?php elseif ($k['il'] !== ''): ?><dt>İl</dt><dd><?= e($k['il']) ?></dd><?php endif; ?>
         <?php if ($k['eposta'] !== ''): ?><dt>E-posta</dt><dd><a href="mailto:<?= e($k['eposta']) ?>"><?= e($k['eposta']) ?></a></dd><?php endif; ?>
         <?php if ($k['web'] !== '' && preg_match('#^https?://#i', $k['web'])): ?><dt>Web sitesi</dt><dd><a href="<?= e($k['web']) ?>" rel="noopener"><?= e(preg_replace('#^https?://(www\.)?#i', '', rtrim($k['web'], '/'))) ?></a></dd><?php endif; ?>
       </dl>
       <p class="kr-kaynak">
-        <?php if ($k['kaynak'] !== ''): ?>Kaynak: <?= e($k['kaynak']) ?><?php if ($k['kaynak_turu'] === 'resmi'): ?> <span class="badge badge-ok">Resmî</span><?php else: ?> <span class="badge badge-warn">Doğrulanmamış derleme</span><?php endif; ?>.<?php endif; ?>
+        <?php if ($kaynaklar): ?>Kaynak: <?= implode(', ', array_map($kaynakHtml, $kaynaklar)) ?><?php if ($k['kaynak_turu'] === 'resmi'): ?> <span class="badge badge-ok">Resmî</span><?php else: ?> <span class="badge badge-warn">Doğrulanmamış derleme</span><?php endif; ?>.<?php endif; ?>
         <?php if ($sonGuncelleme): ?> Bu sayfadaki bilgiler en son <time datetime="<?= e(date('Y-m-d', (int) strtotime($sonGuncelleme))) ?>"><?= e(tr_date($sonGuncelleme)) ?></time> tarihinde güncellendi.<?php endif; ?>
         Kurumlar numaralarını değiştirebilir; önemli işlemlerden önce resmî siteden doğrulayın.
       </p>
@@ -73,6 +98,15 @@ $dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string)
         <a class="btn btn-ghost btn-sm" rel="nofollow" href="<?= e($talep('duzeltme')) ?>">Hatalı numarayı bildir</a>
       </p>
     </section>
+
+    <?php if ($hesaplar): ?>
+    <section class="kr-hesaplar" aria-labelledby="kr-hesaplar-bas">
+      <h2 id="kr-hesaplar-bas">Bu kurumla ilgili hesaplar</h2>
+      <ul class="kr-hesaplar-liste">
+        <?php foreach ($hesaplar as $hs): ?><li><a href="<?= e(path($hs['url'])) ?>"><?= e($hs['title']) ?></a></li><?php endforeach; ?>
+      </ul>
+    </section>
+    <?php endif; ?>
   </article>
 
   <?php if ($yakin): ?>

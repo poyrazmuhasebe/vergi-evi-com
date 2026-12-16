@@ -468,3 +468,6 @@ tr.is-drag{opacity:.5}
 .rp-pdf .rp-kapali span:hover{background:none}
 .rp-pdf small.rp-not{display:block;margin-top:4px}
 .rp-pdf .rp-baglanti{display:block;margin-top:4px}
+/* Haberler (resmî kaynaklar): üst üste hata veren kaynak satırı */
+.tbl tr.satir-hata>td{background:var(--color-danger-soft)}
+.text-err{color:var(--color-danger)}

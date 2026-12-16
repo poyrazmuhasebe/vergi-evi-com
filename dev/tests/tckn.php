@@ -41,6 +41,6 @@ $eq('tckn içerik', [
     str_contains($m['content'], 'mükerrer 257'),
     str_contains($m['content'] . $faq, 'aynı algoritmaya göre üretilir'),
     str_contains($m['content'] . $faq, 'aynı kontrol kurallarına göre üretilir;'),
-    str_contains($m['content'], 'Sıra No: 3; 29.08.2006 tarihli ve 26274 sayılı'),
+    str_contains(strip_tags($m['content']), 'Sıra No: 3; 29.08.2006 tarihli ve 26274 sayılı'), // künye Resmî Gazete'ye bağlı
     str_contains($m['content'], 'kaynak ve kontrol tarihi 22.11.2026'),
 ], [false, false, false, true, true]);

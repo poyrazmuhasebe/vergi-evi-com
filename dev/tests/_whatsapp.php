@@ -27,6 +27,8 @@ Settings::set('whatsapp_numara', '905990000001');
 
 $waKeepGet = $_GET;
 $_GET = [];
+// Bu dosya eski WhatsApp düğmesini sınar: düğme yardım penceresi (asistan_aktif) kapalıyken basılır (açık hâli: _asistan_on_yuz.php)
+(new ReflectionProperty(Settings::class, 'cache'))->setValue(null, array_merge(Settings::all(), ['asistan_aktif' => '0']));
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $_SERVER['SCRIPT_NAME'] = $_SERVER['SCRIPT_NAME'] ?? '/index.php';
@@ -98,8 +100,9 @@ $_GET = $waKeepGet;
 // Görünüm: satır içi betik ya da on* niteliği yok
 $waPartial = (string) file_get_contents(ROOT_PATH . '/app/views/partials/whatsapp.php');
 $eq('whatsapp: partial CSP uyumlu', [(bool) preg_match('/<script\b/i', $waPartial), (bool) preg_match('/\son[a-z]+\s*=/i', $waPartial)], [false, false]);
-$eq('whatsapp: yalnız ana düzende', [
-    str_contains((string) file_get_contents(ROOT_PATH . '/app/views/layouts/main.php'), "partials/whatsapp"),
+$eq('whatsapp: yalnız ana düzende (yardım parçası üzerinden)', [
+    str_contains((string) file_get_contents(ROOT_PATH . '/app/views/layouts/main.php'), "partials/asistan")
+        && str_contains((string) file_get_contents(ROOT_PATH . '/app/views/partials/asistan.php'), "partials/whatsapp"),
     str_contains((string) file_get_contents(ROOT_PATH . '/app/views/layouts/embed.php'), 'whatsapp'),
     str_contains((string) file_get_contents(ROOT_PATH . '/app/views/layouts/admin.php'), 'whatsapp'),
 ], [true, false, false]);
@@ -132,8 +135,10 @@ $waGeri83 = static function (string $slug, string $ad, string $c) use ($wa83): s
     }
     return $c;
 };
-// Sonraki eklemeler (0074 "Ziyaret istatistiği" bölümü) 0032'nin bildiği önceki metinde yoktu: önceki varsayılandan çıkarılır
-$waOnceki = preg_replace(['#<h2>WhatsApp ile iletişim</h2>\n<p>.*?</p>\n#s', '#<h2>Ziyaret istatistiği \(çerezsiz\)</h2>\n(?:<p>.*?</p>\n)+(?=<h2>)#s'], '',
+// Sonraki eklemeler (0074 "Ziyaret istatistiği", 0115 "Yardım penceresi" bölümleri) 0032'nin bildiği önceki metinde yoktu: önceki
+// varsayılandan çıkarılır
+$waOnceki = preg_replace(['#<h2>WhatsApp ile iletişim</h2>\n<p>.*?</p>\n#s', '#<h2>Ziyaret istatistiği \(çerezsiz\)</h2>\n(?:<p>.*?</p>\n)+(?=<h2>)#s',
+    '#<h2>Yardım penceresi</h2>\n<p>.*?</p>\n#s'], '',
     $waGeri83('gizlilik-politikasi', '"Sunucu kayıtları" bölümü', $waGeri108('gizlilik-politikasi', $waYeni)), 1); // 0083: bölüm iki paragraf
 $waOncekiSunucu = $waGeri83('gizlilik-politikasi', '"Sunucu kayıtları" bölümü', $waYeni) !== $waYeni;
 $waDb->query('UPDATE pages SET content = ? WHERE slug = ?', [$waOnceki, 'gizlilik-politikasi']);
@@ -215,13 +220,17 @@ App\Core\Cache::clear();
 // Migration 0033: whatsapp_yanitlayan eksikse boş eklenir; İletişim ve KVKK yalnız önceki varsayılansa güncellenir
 $waMig33 = require ROOT_PATH . '/database/migrations/0033_whatsapp_metinler.php';
 $waYasal = require ROOT_PATH . '/database/content/yasal-metinler.php';
+// 0033'ün yazdığı İletişim metni: 0123'ün eklediği bağımsız site notu geri alınmış içerik dosyası
+$waIletisim = strtr($waYasal['iletisim'][1], (require ROOT_PATH . '/dev/tests/veri/icerik-0121-oncesi.php')['yasal-metinler']['iletisim'] ?? []);
 $waEski = [
-    'iletisim' => preg_replace('#<h2>WhatsApp ile mali müşavire danışma</h2>\n<p>.*?</p>\n#s', '', $waYasal['iletisim'][1], 1),
+    'iletisim' => preg_replace('#<h2>WhatsApp ile mali müşavire danışma</h2>\n<p>.*?</p>\n#s', '', $waIletisim, 1),
     'kvkk-aydinlatma-metni' => preg_replace('#<p><strong>WhatsApp ile yazışma:</strong>.*?</p>\n#s', '', $waGeri108('kvkk-aydinlatma-metni', $waYasal['kvkk-aydinlatma-metni'][1]), 1),
 ];
-// Sonraki KVKK eklemeleri (0068 "Site araması" satırı) 0033'ün bildiği metinde yoktu: iki yönden de çıkarılır
+// Sonraki KVKK eklemeleri (0068 "Site araması" satırı, 0115 "Yardım penceresi" satırı ve paragrafı) 0033'ün bildiği metinde yoktu:
+// iki yönden de çıkarılır
 $waSonraki = static fn (string $c): string => str_replace('sitenin kendi çerezsiz ziyaret kayıtları, ', '', (string) preg_replace(
-    ['#<tr><td>Site araması</td>.*?</tr>\n#s', '#<tr><td>Ziyaret istatistiği ve site güvenliği \(çerezsiz\)</td>.*?</tr>\n#s'], '', $c, 1)); // + 0074 satırları
+    ['#<tr><td>Site araması</td>.*?</tr>\n#s', '#<tr><td>Ziyaret istatistiği ve site güvenliği \(çerezsiz\)</td>.*?</tr>\n#s',
+        '#<tr><td>Yardım penceresi</td>.*?</tr>\n#s', '#<p><strong>Yardım penceresi:</strong>.*?</p>\n#s'], '', $c, 1)); // + 0074 satırları
 $waEski['kvkk-aydinlatma-metni'] = $waSonraki($waGeri83('kvkk-aydinlatma-metni', '"Siteyi ziyaret" satırı', $waEski['kvkk-aydinlatma-metni']));
 $waSakla = [];
 foreach ($waEski as $waSlug => $waC) {
@@ -231,7 +240,7 @@ foreach ($waEski as $waSlug => $waC) {
 $waDb->query("DELETE FROM settings WHERE skey = 'whatsapp_yanitlayan'");
 $waMig33['up']($waDb);
 $eq('migration 0033: metinler güncellenir, ayar boş eklenir', [
-    $waDb->value('SELECT content FROM pages WHERE slug = ?', ['iletisim']) === $waYasal['iletisim'][1],
+    rtrim((string) $waDb->value('SELECT content FROM pages WHERE slug = ?', ['iletisim'])) === rtrim($waIletisim),
     $waDb->value('SELECT content FROM pages WHERE slug = ?', ['kvkk-aydinlatma-metni']) === $waYasal['kvkk-aydinlatma-metni'][1],
     $waVal('whatsapp_yanitlayan'), $waDb->value('SELECT sgroup FROM settings WHERE skey = ?', ['whatsapp_yanitlayan']),
 ], [true, true, '', 'iletisim']);
@@ -252,5 +261,6 @@ $waHttp = @file_get_contents('http://localhost:8020/', false, stream_context_cre
 if ($waHttp === false) {
     echo "Bilgi: http://localhost:8020 yanıt vermiyor; WhatsApp HTTP testi atlandı.\n";
 } else {
-    $eq('whatsapp: HTTP ana sayfada düğme', str_contains($waHttp, 'class="wa-float" href="https://wa.me/'), false); // açık repo: başlangıç verisinde WhatsApp numarası yok, düğme görünmez
+    // Geliştirme sitesinde yardım penceresi açık olabilir: JS'siz düğme yine wa.me bağlantısıdır
+    $eq('whatsapp: HTTP ana sayfada düğme', (bool) preg_match('#class="(wa-float|as-dugme)" href="https://wa\.me/#', $waHttp), false); // açık repo: başlangıç verisinde WhatsApp numarası yok, düğme görünmez
 }

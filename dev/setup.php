@@ -191,6 +191,13 @@ $sql .= $ins('guncelleme_kaynak', ['kod', 'aktif', 'otomatik_uygula', 'son_durum
     ['tuik_endeks', 1, 1, '', '', $now], ['tcmb_evds_endeks', 0, 0, '', '', $now],
     ['gib_takvim', 1, 0, '', '', $now], ['gib_takvim_teyit', 1, 1, '', '', $now],
 ]);
+// Sohbet asistanı içeriği (database/content/asistan.php; mevcut kurulumlara migration 0114 — App\Core\Asistan\Tohum::uygula).
+// Dosya yoksa tablolar boş kalır; içerik gelince setup yeniden çalıştırılır (--sync geliştirme veritabanına eksikleri ekler).
+require_once $root . '/app/core/asistan/Tohum.php';
+$asistan = App\Core\Asistan\Tohum::satirlar(App\Core\Asistan\Tohum::oku(), $now);
+$sql .= $ins('asistan_dugum', ['id', 'anahtar', 'mesajlar', 'aktif', 'sira', 'updated_at'], $asistan['dugum']);
+$sql .= $ins('asistan_secenek', ['id', 'dugum_id', 'etiket', 'tur', 'hedef', 'sira'], $asistan['secenek']);
+$sql .= $ins('asistan_niyet', ['id', 'anahtar', 'ifadeler', 'dugum_anahtar', 'oncelik', 'aktif', 'updated_at'], $asistan['niyet']);
 // Şema zaten en güncel hâliyle oluşturulduğu için mevcut tüm migration'lar "uygulandı" sayılır.
 $migs = [];
 foreach (glob($root . '/database/migrations/*.php') ?: [] as $mf) {
@@ -361,6 +368,9 @@ if (in_array('--sync', $argv, true)) {
             $added++;
         }
     }
+    // Sohbet asistanı: içerik dosyasındaki eksik düğüm ve niyetler (var olanlara dokunulmaz)
+    $as = App\Core\Asistan\Tohum::uygula($db);
+    $added += $as['dugum'] + $as['niyet'];
     // Arama anahtar kelimesi boş olan araçlar doldurulur (panelden girilmiş değerler korunur).
     foreach ($keywords as $slug => $kw) {
         $db->query("UPDATE tools SET keywords = ? WHERE slug = ? AND keywords = ''", [mb_substr((string) $kw, 0, 500), (string) $slug]);

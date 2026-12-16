@@ -418,6 +418,14 @@ final class ToolController extends Controller
         foreach (array_values($tools) as $i => $t) {
             $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'url' => url('/araclar/' . $t['slug']), 'name' => $t['name']];
         }
-        $seo->addSchema(['@context' => 'https://schema.org', '@type' => 'ItemList', 'itemListElement' => $items]);
+        // Liste sayfası CollectionPage; tarihi, listelenen araçların en yeni içerik tarihi (sitemap lastmod ile aynı kaynak)
+        $tarihler = array_filter(array_map([Seo::class, 'contentDate'], $tools));
+        $base = $seo->pageUrl();
+        $seo->addSchema(array_filter(['@context' => 'https://schema.org', '@type' => 'CollectionPage',
+            'name' => Seo::fill($seo->title, $seo->routeKey), 'description' => Seo::fill($seo->description, $seo->routeKey) ?: null,
+            'url' => $base ?: null, 'inLanguage' => 'tr-TR', 'isPartOf' => ['@id' => url('/') . '#website'],
+            'breadcrumb' => $base !== '' ? ['@id' => $base . '#breadcrumb'] : null, 'publisher' => Seo::orgRef(),
+            'dateModified' => $tarihler ? date('c', (int) strtotime((string) max($tarihler))) : null,
+            'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($items), 'itemListElement' => $items]], static fn ($v) => $v !== null));
     }
 }

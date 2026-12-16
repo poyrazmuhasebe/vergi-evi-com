@@ -49,7 +49,7 @@ $paramNot = $yil . ' (EVK Genel Tebliği Seri No: 88): ' . tl($p['alt'], 0) . '�
   </form>
 
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span>Ödenecek değerli konut vergisi</span><b data-o="toplam"><?= $v ? $T($v['toplam']) : ($hata ? '—' : $T(0)) ?></b></div>
+    <div class="result-main" aria-live="polite"><span>Ödenecek değerli konut vergisi</span><b data-o="toplam"><?= $v ? $T($v['toplam']) : '—' ?></b></div>
     <div class="table-wrap">
       <table class="tbl dkv-tbl" id="dkv-sonuc">
         <caption class="sr-only">Konut bazında değerli konut vergisi</caption>

@@ -55,7 +55,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>1136 sayılı Avukatlık Kanunu md. 164 ve 168; Avukatlık Asgari Ücret Tarifesi md. 3, 6, 7, 9, 10, 11, 13, 15, 21. 2027 tarifesi: Resmî Gazete 03.11.2026, sayı 33419. Önceki tarife: Resmî Gazete 04.11.2025, sayı 33067. Son kontrol: 01.12.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1136&amp;MevzuatTur=1&amp;MevzuatTertip=5">1136 sayılı Avukatlık Kanunu</a> md. 164 ve 168; Avukatlık Asgari Ücret Tarifesi md. 3, 6, 7, 9, 10, 11, 13, 15, 21. 2027 tarifesi: <a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261103.htm">Resmî Gazete 03.11.2026, sayı 33419</a>. Önceki tarife: <a href="https://www.resmigazete.gov.tr/eskiler/2025/11/20251104.htm">Resmî Gazete 04.11.2025, sayı 33067</a>. Son kontrol: 01.12.2026.</p>
 <p>Sonuçlar bilgilendirme amaçlıdır. Somut dosyada hangi tutarın ve hangi mahkeme tabanının esas alınacağı içtihada bağlı olabilir. Avukatlık ücretinin makbuz karşılığı (stopaj ve KDV) için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">serbest meslek makbuzu hesaplama</a>, dava açılış harçları için <a href="/araclar/dava-harci-hesaplama">dava harcı hesaplama</a>, icra açılış ve tahsil harçları için <a href="/araclar/icra-masrafi-hesaplama">icra masrafı hesaplama</a> aracını kullanabilirsiniz.</p>
 HTML,
     'faq' => [

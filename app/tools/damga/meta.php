@@ -59,7 +59,7 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>488 sayılı Damga Vergisi Kanunu md. 1 (konu), md. 5 (nüshalar: nispi vergide yalnızca bir nüsha), md. 14 (her bir kâğıt için üst sınır) ve ekli (1) sayılı tablo.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> md. 1 (konu), md. 5 (nüshalar: nispi vergide yalnızca bir nüsha), md. 14 (her bir kâğıt için üst sınır) ve ekli (1) sayılı tablo.</li>
 <li>Damga Vergisi Kanunu Genel Tebliği Seri No: 60: 6728 sayılı Kanunla yapılan nüsha değişikliğinin uygulanması.</li>
 <li>Damga Vergisi Kanunu Genel Tebliği Seri No: 71: 2026 yılı maktu tutarlar ve üst sınır.</li>
 </ul>

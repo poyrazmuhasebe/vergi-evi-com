@@ -60,7 +60,7 @@ return [
 
 <p>Tek bir geciken ödemeye faiz yürütülecekse cari hesap adatı yerine <a href="/araclar/vade-farki-hesaplama">vade farkı hesaplama</a> aracı daha pratiktir.</p>
 <h2>Yasal dayanak</h2>
-<p>Cari hesap sözleşmesi 6102 sayılı Türk Ticaret Kanunu md. 89 ve devamında düzenlenir; ticari işlerde faiz oranının serbestçe kararlaştırılabileceği TTK md. 8'de yer alır. Faizin KDV matrahına dahil olması 3065 sayılı KDV Kanunu md. 24, ilişkili kişilerle işlemlerde emsal faiz 5520 sayılı Kurumlar Vergisi Kanunu md. 13 kapsamındadır.</p>
+<p>Cari hesap sözleşmesi <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a> md. 89 ve devamında düzenlenir; ticari işlerde faiz oranının serbestçe kararlaştırılabileceği TTK md. 8'de yer alır. Faizin KDV matrahına dahil olması <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 24, ilişkili kişilerle işlemlerde emsal faiz <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 13 kapsamındadır.</p>
 HTML,
     'faq' => [
         ['q' => 'Adat hesabında ilk gün ve son gün sayılır mı?', 'a' => 'Bu araçta bakiyenin oluştuğu gün sayılır, bir sonraki hareketin günü ve kapanış günü sayılmaz; gün sayısı iki tarih arasındaki takvim farkıdır. Kapanış gününü de katmak için kapanış tarihini bir gün ileri girebilirsiniz.'],

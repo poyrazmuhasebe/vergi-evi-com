@@ -72,7 +72,7 @@ return [
 <p>Yıl içinde ödenen ve yıllık vergiden mahsup edilen tutarlar için <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a>, hesaplanan kurumlar vergisinin bulunmasında önceki yıl zararlarının nasıl düşüldüğü için <a href="/araclar/gecmis-yil-zarari-mahsubu">geçmiş yıl zararı mahsubu</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 32 ve 32/C (7524 sayılı Kanun md. 36, Resmî Gazete 02.08.2024; 7582 sayılı Kanun değişiklikleri).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 32 ve 32/C (<a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7524&amp;MevzuatTur=1&amp;MevzuatTertip=5">7524 sayılı Kanun</a> md. 36, <a href="https://www.resmigazete.gov.tr/eskiler/2024/08/20240802.htm">Resmî Gazete 02.08.2024</a>; 7582 sayılı Kanun değişiklikleri).</li>
 <li>Kurumlar Vergisi Genel Tebliği (Seri No: 1) ile 23 Seri No.lu değişiklik tebliği; Danıştay 3. Daire 25.11.2025, E.2024/5700 K.2025/4831.</li>
 </ul>
 <p>Son kontrol tarihi 24.11.2026.</p>

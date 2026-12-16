@@ -68,10 +68,11 @@ return [
 <p>Kendi adına çalışanların primini <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a>, raporlu günlerde SGK'nın ödediği ödeneği <a href="/araclar/rapor-parasi-hesaplama">rapor parası hesaplama</a> gösterir. Özel bina inşaatı ve ihale işlerinde bildirilmesi gereken en az işçilik tutarı ayrı bir hesaptır: <a href="/araclar/asgari-iscilik-hesaplama">SGK asgari işçilik hesaplama</a>.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5510 sayılı Kanun md. 81 (sigorta kollarına göre prim oranları ve 81/1-ı Hazine indirimi) ve md. 82 (prime esas kazancın alt ve üst sınırları).</li>
-<li>4447 sayılı İşsizlik Sigortası Kanunu md. 49 (işsizlik sigortası primi oranları).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 81 (sigorta kollarına göre prim oranları ve 81/1-ı Hazine indirimi) ve md. 82 (prime esas kazancın alt ve üst sınırları).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 49 (işsizlik sigortası primi oranları).</li>
 <li>7566 sayılı Kanun: 1 Ocak 2026'dan itibaren malullük, yaşlılık ve ölüm sigortası işveren payının %12'ye çıkması, üst sınırın asgari ücretin 9 katı olması ve imalat dışı sektörlerde Hazine indiriminin 2 puan uygulanması (SGK 2026/1 sayılı Genelge).</li>
 </ul>
+<p>Alt ve üst sınırı belirleyen 2026 brüt asgari ücreti: Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>).</p>
 <p>Oranlar 2026 yılı için 22.11.2026 tarihinde kontrol edilmiştir. Sonuçlar bilgilendirme amaçlıdır; bildirimde işyerinizin SGK kayıtlarını esas alın.</p>
 HTML,
     'faq' => [

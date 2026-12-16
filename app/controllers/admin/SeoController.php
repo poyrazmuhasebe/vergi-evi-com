@@ -135,7 +135,16 @@ final class SeoController extends AdminController
             Settings::set('robots_txt', str_replace("\r", '', (string) $req->input('robots_txt', '')));
             Settings::set('site_indexing', self::bool($req->input('site_indexing')) ? '1' : '0');
             Audit::log('robots_kaydet');
-            $this->flash('success', 'robots.txt ayarları kaydedildi.');
+            // Özel metin olduğu gibi yayımlanır; arama ve yapay zekâ botlarını siteden kesiyorsa kaydedene hemen söylenir.
+            $engelli = Settings::get('site_indexing', '1') === '1'
+                ? \App\Controllers\SeoController::engellenenBotlar(\App\Controllers\SeoController::robotsText(), '/', ['*', ...\App\Controllers\SeoController::AI_BOTLARI])
+                : [];
+            if ($engelli) {
+                $this->flash('error', 'robots.txt kaydedildi, ancak şu botlar ana sayfayı tarayamıyor: ' . implode(', ', $engelli)
+                    . '. Arama motorlarında ve yapay zekâ yanıtlarında görünmek için bu engeli kaldırın.');
+            } else {
+                $this->flash('success', 'robots.txt ayarları kaydedildi.');
+            }
             $this->redirect(admin_path('seo/robots'));
         }
         $this->view('admin/seo/robots', [

@@ -80,6 +80,10 @@ final class BaslikYili
         'tool:sirket-kurulus-masrafi-hesaplama' => ['ts_harc_tescil_sermaye'],
         'tool:noter-ucreti-hesaplama' => ['noter_harc_tarifesi', 'noter_ucret_tarifesi'],
         'tool:harcirah-hesaplama' => ['harcirah_gundelikler'],
+        'tool:damga-vergisi-hesaplama' => ['damga_ust_sinir'],
+        // Meslek ücret tarifeleri her yıl Resmî Gazete'de yeniden yayımlanır; yeni tarife girilmeden başlık yeni yılı söylemez
+        'tool:smmm-ucret-tarifesi-hesaplama' => ['smmmucret_tarife'],
+        'tool:ymm-tasdik-ucreti-hesaplama' => ['ymm_tam_tasdik_dilimleri'],
         // Oran sayfaları ve liste sayfaları. Literal yıllı başlıklarda (ör. "2027 Asgari Ücret") yalnız /oranlar kartının başlığı etkilenir.
         'page:asgari-ucret' => ['asgari-ucret'],
         'page:sgk-taban-tavan' => ['asgari-ucret'],

@@ -118,7 +118,7 @@ final class Kayit
 
     /**
      * Kuyruk satırını yazar (istek bağlamındaki $_SERVER'dan). Alanlar: t zaman, ip, z günlük özet, m yöntem (G/P), y yol, d durum,
-     * ua, k dış kaynak alan adı, s motor, l Accept-Language var mı, dl birincil dil, r site içi Referer YOLU (sorgusuz; dış Referer'da
+     * ua, k dış kaynak alan adı, s motor (Referer motor vermediyse tanınan yapay zekâ utm_source'u; Cozumleyici::giris), l Accept-Language var mı, dl birincil dil, r site içi Referer YOLU (sorgusuz; dış Referer'da
      * boş), ic yönetici (VE_IC imzası geçerli) + ia yönetici izi (IcTrafik::istektekiIz), sf Sec-Fetch başlığı (1 var / 0 yok; HTTP'de tarayıcı göndermediği için yazılmaz).
      */
     public static function yaz(string $yol, string $yontem, int $durum): bool
@@ -130,7 +130,7 @@ final class Kayit
         $ua = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 400);
         $ref = (string) ($_SERVER['HTTP_REFERER'] ?? '');
         $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
-        [$kaynak, $motor] = Cozumleyici::kaynak($ref, $host);
+        [$kaynak, $motor, $icOnceki] = Cozumleyici::giris($ref, $host, Request::basePath(), $_GET['utm_source'] ?? null);
         $al = trim((string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''));
         $dil = Kimlik::dil($al);
         $an = microtime(true);
@@ -146,7 +146,7 @@ final class Kayit
             's' => $motor,
             'l' => $al !== '' ? 1 : 0,
             'dl' => $dil,
-            'r' => $kaynak === '' ? Cozumleyici::icYol($ref, $host, Request::basePath()) : '',
+            'r' => $icOnceki,
         ];
         if (($ia = IcTrafik::istektekiIz()) !== null) {
             $satir['ic'] = 1;

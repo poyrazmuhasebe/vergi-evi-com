@@ -71,10 +71,10 @@ return [
 <p>Yıl sonundaki vergi ve ödenen geçici verginin mahsubu için <a href="/araclar/kurumlar-vergisi-hesaplama">kurumlar vergisi hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 103 ve mükerrer md. 120.</li>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 32 ve 32/C (asgari kurumlar vergisi, geçici vergi dönemlerinde de uygulanır: 32/C-4).</li>
-<li>7566 sayılı Kanun md. 2 (RG 19.12.2025, sayı 33112): 4. geçici vergi döneminin yeniden uygulanması.</li>
-<li>213 sayılı Vergi Usul Kanunu md. 18 (sürenin tatil gününe rastlaması).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 103 ve mükerrer md. 120.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 32 ve 32/C (asgari kurumlar vergisi, geçici vergi dönemlerinde de uygulanır: 32/C-4).</li>
+<li>7566 sayılı Kanun md. 2 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">RG 19.12.2025, sayı 33112</a>): 4. geçici vergi döneminin yeniden uygulanması.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 18 (sürenin tatil gününe rastlaması).</li>
 <li>Gelir İdaresi Başkanlığı, Kurumlar Vergisi rehberi (asgari kurumlar vergisinin geçici vergide uygulanması).</li>
 </ul>
 <p>Son kontrol tarihi 23.11.2026.</p>

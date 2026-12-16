@@ -60,7 +60,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>193 sayılı Gelir Vergisi Kanunu md. 31 (engellilik indirimi), md. 23/18 (asgari ücret istisnası), md. 103 (tarife); 332 Seri No.lu Gelir Vergisi Genel Tebliği (Resmî Gazete 31.12.2025, 5. mükerrer, sayı 33124; 2026 tutarları). Son kontrol tarihi: 01.12.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 31 (engellilik indirimi), md. 23/18 (asgari ücret istisnası), md. 103 (tarife); 332 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>, sayı 33124; 2026 tutarları). Son kontrol tarihi: 01.12.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Engellilik indirimi vergiden mi düşülür, matrahtan mı?', 'a' => 'Matrahtan düşülür. 1. derece için 12.000 TL\'lik indirim, %15 dilimindeki bir çalışanın vergisini 1.800 TL, %20 dilimindekinin 2.400 TL, %27 dilimindekinin 3.240 TL azaltır.'],

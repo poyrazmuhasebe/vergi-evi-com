@@ -66,7 +66,7 @@ return [
 
 <p>Mirasla edinilen taşınmaz daha sonra satılırsa alıcı ve satıcının ödeyeceği harcı <a href="/araclar/tapu-harci-hesaplama">tapu harcı hesaplama</a> aracıyla bulabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>7338 sayılı Veraset ve İntikal Vergisi Kanunu md. 4, 9, 10, 12, 16 ve 19 (7582 sayılı Kanunla değişik); Veraset ve İntikal Vergisi Kanunu Genel Tebliği (Seri No: 57), Resmî Gazete 31.12.2025, 33124 (5. mükerrer). Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7338&amp;MevzuatTur=1&amp;MevzuatTertip=3">7338 sayılı Veraset ve İntikal Vergisi Kanunu</a> md. 4, 9, 10, 12, 16 ve 19 (7582 sayılı Kanunla değişik); Veraset ve İntikal Vergisi Kanunu Genel Tebliği (Seri No: 57), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, 33124</a> (5. mükerrer). Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Annemden kalan mirasta ne kadar vergi öderim?', 'a' => 'Çocuk olarak hissenize düşen değerin 2.907.136 TL\'si istisnadır; aşan kısma %1\'den başlayan veraset tarifesi uygulanır. 4.000.000 TL hisse için matrah 1.092.864 TL, vergi 10.928,64 TL\'dir.'],

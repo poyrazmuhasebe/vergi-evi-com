@@ -64,14 +64,14 @@ return [
 
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>657 sayılı Devlet Memurları Kanunu md. 43 (gösterge tablosu), md. 152 (yan ödeme ve tazminatlar), md. 154, md. 202–206 (aile yardımı) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.657.pdf" rel="noopener">mevzuat.gov.tr</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 43 (gösterge tablosu), md. 152 (yan ödeme ve tazminatlar), md. 154, md. 202–206 (aile yardımı) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.657.pdf" rel="noopener">mevzuat.gov.tr</a></li>
 <li>375 sayılı KHK md. 1/A (taban ve kıdem aylığı), ek md. 4 (toplu sözleşme ikramiyesi), ek md. 9 (ek ödeme), ek md. 40 (ilave ödeme) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/4.5.375.pdf" rel="noopener">mevzuat.gov.tr</a></li>
-<li>5510 sayılı Kanun md. 80–81 (prime esas kazanç, prim oranları; 7566 s.K.), geçici md. 4 (5434'lüler) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5510.pdf" rel="noopener">mevzuat.gov.tr</a></li>
-<li>5434 sayılı T.C. Emekli Sandığı Kanunu md. 14 (kesenek %16, kurum karşılığı %20), ek md. 70/b (yansıma oranları) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.3.5434.pdf" rel="noopener">mevzuat.gov.tr</a></li>
-<li>Gelir Vergisi Kanunu md. 23/18 (asgari ücret istisnası), md. 31 (engellilik indirimi), md. 63 (matrahtan indirimler), md. 103 (tarife) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.4.193.pdf" rel="noopener">mevzuat.gov.tr</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 80–81 (prime esas kazanç, prim oranları; 7566 s.K.), geçici md. 4 (5434'lüler) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5510.pdf" rel="noopener">mevzuat.gov.tr</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&amp;MevzuatTur=1&amp;MevzuatTertip=3">5434 sayılı T.C. Emekli Sandığı Kanunu</a> md. 14 (kesenek %16, kurum karşılığı %20), ek md. 70/b (yansıma oranları) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.3.5434.pdf" rel="noopener">mevzuat.gov.tr</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">Gelir Vergisi Kanunu</a> md. 23/18 (asgari ücret istisnası), md. 31 (engellilik indirimi), md. 63 (matrahtan indirimler), md. 103 (tarife) — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.4.193.pdf" rel="noopener">mevzuat.gov.tr</a></li>
 <li>Kamu Görevlileri Hakem Kurulu 26.08.2025 tarihli, 2025/1 sayılı Kararı (8. Dönem Toplu Sözleşme; md. 22, 39, 45) — <a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250827-18.pdf" rel="noopener">Resmî Gazete 27.08.2025</a></li>
 <li>Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri (2026 Ocak Sıra No 1, Temmuz Sıra No 5) — <a href="https://ms.hmb.gov.tr/" rel="noopener">ms.hmb.gov.tr</a></li>
-<li>4632 sayılı Bireysel Emeklilik Kanunu ek md. 2 (otomatik katılım, %3)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4632&amp;MevzuatTur=1&amp;MevzuatTertip=5">4632 sayılı Bireysel Emeklilik Kanunu</a> ek md. 2 (otomatik katılım, %3)</li>
 </ul>
 <p>Hesaplama bilgilendirme amaçlıdır; kesin tutar kurumunuzun bordrosu ve e-Devlet'teki e-Bordro'dur. Son kontrol: 02.12.2026.</p>
 <p>İlgili sayfalar: <a href="/oranlar/memur-maas-katsayilari">Memur maaş katsayıları</a>, <a href="/araclar/memur-maas-zammi-hesaplama">Memur Maaş Zammı Hesaplama</a>, <a href="/araclar/emekli-ikramiyesi-hesaplama">Memur Emekli İkramiyesi Hesaplama</a>, <a href="/araclar/maas-hesaplama">Maaş Hesaplama (özel sektör)</a>, <a href="/araclar/engellilik-indirimi-hesaplama">Engellilik İndirimi Hesaplama</a>, <a href="/oranlar/gelir-vergisi-dilimleri">Gelir vergisi dilimleri</a>.</p>

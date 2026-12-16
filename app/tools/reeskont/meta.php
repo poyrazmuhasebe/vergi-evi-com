@@ -56,7 +56,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 281 (alacakların değerlemesi, alacak senetlerinin değerleme gününün kıymetine ircası), md. 285 (borçların değerlemesi, borç senetlerinde zorunlu reeskont) ve md. 280 (yabancı paralar); Muhasebe Sistemi Uygulama Genel Tebliği tek düzen hesap planı (122, 322, 647, 657 hesaplar). Oranlar: TCMB "Reeskont ve Avans Faiz Oranları" tablosu; güncel oran ve 2019'dan bu yana tüm değişiklikler <a href="/oranlar/reeskont-ve-avans-faiz-orani">reeskont ve avans faiz oranı</a> sayfasındadır.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 281 (alacakların değerlemesi, alacak senetlerinin değerleme gününün kıymetine ircası), md. 285 (borçların değerlemesi, borç senetlerinde zorunlu reeskont) ve md. 280 (yabancı paralar); Muhasebe Sistemi Uygulama Genel Tebliği tek düzen hesap planı (122, 322, 647, 657 hesaplar). Oranlar: TCMB "Reeskont ve Avans Faiz Oranları" tablosu; güncel oran ve 2019'dan bu yana tüm değişiklikler <a href="/oranlar/reeskont-ve-avans-faiz-orani">reeskont ve avans faiz oranı</a> sayfasındadır.</p>
 HTML,
     'faq' => [
         ['q' => 'Reeskontta hangi faiz oranı kullanılır?', 'a' => 'Senette faiz oranı yazılıysa o oran, yazılı değilse TCMB\'nin resmî iskonto haddi (reeskont oranı) kullanılır. Bugün yürürlükteki oranlar ({{reeskont:baslangic}} tarihinden beri): reeskont %{{reeskont:oran}}, avans faiz oranı %{{reeskont:avans}}.'],

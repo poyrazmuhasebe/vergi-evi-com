@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Rehber sayfaları (/rehber/{slug}).
  * Bölüm B (589 ve 509 Sıra No.lu VUK Genel Tebliğleri, VUK md. 353, 588 Sıra No.lu tebliğ tutarları).
- * Son kontrol: 22.11.2026 (şirket kuruluşu rehberleri: 01.12.2026). Araştırma notunda [DOĞRULA] etiketli maddeler kesin bilgi olarak yazılmamıştır.
+ * Son kontrol: 22.11.2026 (şirket kuruluşu rehberleri: 01.12.2026; bilanço esasına geçiş: 15.12.2026). Araştırma notunda [DOĞRULA] etiketli maddeler kesin bilgi olarak yazılmamıştır.
  * Dönüş: slug => [başlık, içerik, sıra]
  */
 return [
@@ -53,14 +53,100 @@ return [
 <p>Perakende satışlarda düzenlenen kâğıt fişlerin de kaldırılacağına ilişkin iddialar resmî bir kaynakla doğrulanamamıştır; bu konu netleşmemiştir. Fatura düzenleme sınırının e-Arşiv zorunluluğuyla birlikte nasıl yorumlanacağı da bu rehberin kapsamında kesin bilgi olarak verilmemiştir.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer)</li>
+<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
 <li>509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, bölüm IV.2.4.3 (güncel metin, mevzuat.gov.tr)</li>
-<li>213 sayılı Vergi Usul Kanunu, md. 353</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 353</li>
 <li>588 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (2026 ceza tutarları)</li>
 <li>TÜRMOB sirküleri, 02.01.2026, sayı 16-1</li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>
 HTML, 10],
+
+    'bilanco-esasina-gecis-2027' => ['2027\'de Bilanço Esasına Kimler Geçiyor? 2026 Hadleri ve Şartlar', <<<'HTML'
+<p>İşletme defteri tutan bir tüccarın 2026 iş hacmi bilanço hadlerini aştıysa, 1 Ocak 2027'den itibaren defterini bilanço esasına göre tutması gerekebilir. Haddi bir kez aşmak her zaman yetmez: geçiş, aşımın oranına ve bir önceki yıla bağlıdır (VUK md. 180).</p>
+<h2>Kısa cevap</h2>
+<p>İşletme hesabı esasındaki tüccar, aşağıdaki iki durumdan biri gerçekleşirse 1.1.2027'den itibaren bilanço esasına geçer:</p>
+<ul>
+<li>2026 iş hacmi, 2026 hadlerini <strong>%20'den fazla</strong> aştıysa (tek yıl yeterli),</li>
+<li>2026 iş hacmi 2026 hadlerini en çok %20 aştıysa ve 2025 iş hacmi de 2025 hadlerini aştıysa (arka arkaya iki yıl).</li>
+</ul>
+<p>2026'da hadleri %20'ye kadar aşan, 2025'te ise aşmayan tüccar 2027'de işletme defterine devam eder. 2027 iş hacmi de 2027 hadlerini aşarsa geçiş 1.1.2028'de olur.</p>
+<table>
+<thead><tr><th>İş hacmi ölçüsü (VUK md. 177)</th><th>2025 haddi</th><th>2026 haddi</th><th>2026'da %20 aşım sınırı</th></tr></thead>
+<tbody>
+<tr><td>Yıllık alışlar (alım satım, imalat)</td><td>2.000.000 TL</td><td>2.500.000 TL</td><td>3.000.000 TL</td></tr>
+<tr><td>Yıllık satışlar (alım satım, imalat)</td><td>2.800.000 TL</td><td>3.500.000 TL</td><td>4.200.000 TL</td></tr>
+<tr><td>Gayrisafi iş hasılatı (hizmet ve diğer işler)</td><td>990.000 TL</td><td>1.200.000 TL</td><td>1.440.000 TL</td></tr>
+<tr><td>Karma: iş hasılatının 5 katı + yıllık satışlar</td><td>2.000.000 TL</td><td>2.500.000 TL</td><td>3.000.000 TL</td></tr>
+</tbody>
+</table>
+<p>2026 hadleri 588 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer), 2025 hadleri 577 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 30.12.2024, sayı 32768, 2. mükerrer) ile belirlendi. "%20 aşım sınırı" sütunu kanundaki oranın 2026 hadlerine uygulanmasıdır; tebliğde ayrıca yazmaz. Önceki yıllar <a href="/oranlar/defter-tutma-hadleri">defter tutma hadleri</a> tablosunda.</p>
+<h2>Hangi işte hangi tutara bakılır?</h2>
+<ul>
+<li><strong>Alım satım ve imalat (177/1):</strong> malları olduğu gibi ya da işledikten sonra satanlarda yıllık alışlar veya yıllık satışlar ölçülür. İkisinden birinin haddi aşması yeter.</li>
+<li><strong>Hizmet ve diğer işler (177/2):</strong> bir yılda elde edilen gayrisafi iş hasılatına bakılır.</li>
+<li><strong>İkisi birlikte (177/3):</strong> iş hasılatının beş katı ile yıllık satışlar toplanır, toplam karma hadle karşılaştırılır.</li>
+</ul>
+<p>Kanun "aşanlar" der; hadde eşit tutar haddi aşmış sayılmaz. Aynı şekilde tam %20 fazlalık "%20'yi aşan" sayılmaz: 2026 satışları tam 4.200.000 TL olan tüccar için tek yıl kuralı işlemez, iki yıl kuralına bakılır. Her yılın iş hacmi o yılın hadleriyle karşılaştırılır; 2025 tutarları 2025 hadleriyle, 2026 tutarları 2026 hadleriyle.</p>
+<h2>Hadlere bakılmadan bilanço esasında olanlar</h2>
+<p>Her türlü ticaret şirketi (limited, anonim, kollektif, komandit) ve kurumlar vergisine tabi diğer tüzel kişiler iş hacminden bağımsız olarak birinci sınıf tüccardır (VUK md. 177/4 ve 177/5). Bu nedenle şirketler için "hadleri aştım mı?" sorusu doğmaz; işletme hesabına da geçemezler. Kurumlar vergisine tabi diğer tüzel kişilerden işin gereği bilanço tutması gerekmeyenlere Bakanlık izniyle işletme hesabı tutturulabilir; bu izin istisnadır. Adi ortaklıklar ise yaptıkları işe göre 177/1, 177/2 ya da 177/3'teki hadlere tabidir.</p>
+<p>Basit usulde vergilendirilenler ve serbest meslek erbabı bu sınıflandırmanın dışındadır. Basit usul şartları için <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muaflığı ve basit usul kontrolü</a> aracına bakılabilir.</p>
+<h2>Örnek hesaplar</h2>
+<h3>Alım satım: tek yılda %20'den fazla aşım</h3>
+<p>Bir hırdavatçının 2026 alışları 3.000.000 TL, satışları 4.400.000 TL. Alışlar haddin tam 1,20 katı, yani %20'yi aşmıyor. Satışlar ise 4.400.000 / 3.500.000 = 1,257; had %25,7 aşılmış. Tek yıl kuralı işler: <strong>1.1.2027'den bilanço esası</strong>, 2025'e bakılmaz.</p>
+<p>Aynı işletmenin 2026 satışları 3.900.000 TL (aşım %11,4), alışları 3.000.000 TL (aşım tam %20) olsaydı tek yıl kuralı işlemezdi. Bu durumda 2025'e bakılır: 2025 alışları 1.900.000 TL (had 2.000.000 TL) ve satışları 2.600.000 TL (had 2.800.000 TL) ise 2025'te aşım yoktur ve 2027'de işletme defteri devam eder. 2025'te alış ya da satıştan biri haddi aşmış olsaydı 1.1.2027'den bilanço esasına geçilirdi.</p>
+<h3>Hizmet: arka arkaya iki yıl aşım</h3>
+<p>Bir oto tamircisinin gayrisafi iş hasılatı 2025'te 1.050.000 TL (990.000 TL'lik haddi %6,1 aşıyor), 2026'da 1.300.000 TL (1.200.000 TL'lik haddi %8,3 aşıyor). İki yıl üst üste aşım var, ikisi de %20'nin altında. Sonuç: <strong>1.1.2027'den bilanço esası</strong>.</p>
+<h3>Karma faaliyet</h3>
+<p>Hem parça satan hem montaj hizmeti veren bir işletme düşünün. 2026'da iş hasılatı 400.000 TL, satışlar 800.000 TL: 400.000 × 5 + 800.000 = 2.800.000 TL. Karma had 2.500.000 TL, aşım %12. 2025'te iş hasılatı 330.000 TL, satışlar 500.000 TL: 330.000 × 5 + 500.000 = 2.150.000 TL; 2025 karma haddi 2.000.000 TL, aşım %7,5. İki yıl üst üste aşım olduğu için 1.1.2027'den bilanço esasına geçilir. 2025 toplamı 2.000.000 TL'yi aşmasaydı 2027'de işletme defteri sürerdi.</p>
+<p>Kendi rakamlarınızı <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü ve sınıf tespiti</a> aracına girerek aynı karşılaştırmayı yıl yıl görebilirsiniz.</p>
+<h2>Kendi isteğiyle bilanço esasına geçmek</h2>
+<p>Hadleri aşmayan ikinci sınıf tüccar da dilerse bilanço esasına göre defter tutabilir (VUK md. 177/6 ve 181). Madde 181'e göre bu yolla birinci sınıfa geçenler hakkında "evvelki maddenin hükümleri" uygulanır; kanunda isteğe bağlı geçişten sonra dilendiği yıl işletme defterine dönmeye izin veren ayrı bir hüküm yoktur. Uygulamada dönüş, hadlere göre birinci sınıfta olanlar için konan md. 179 şartlarına (bir yılda hadlerin %20'sinden fazla altında kalmak ya da arka arkaya üç yıl altında kalmak) bağlı tutulur. Kanun bunu isteğe bağlı geçenler için açıkça yazmadığından karar vermeden önce vergi dairesine sorulmalıdır. İsteğe bağlı geçen de e-Defter tutmak zorundadır (aşağıya bakın).</p>
+<h2>Geçişle birlikte ne değişir?</h2>
+<ul>
+<li>Defterler: işletme defteri yerine yevmiye defteri, defterikebir ve envanter defteri tutulur (VUK md. 182).</li>
+<li>e-Defter: 1.1.2025'ten itibaren bilanço esasına göre defter tutan herkes (zorunlu ya da isteğe bağlı) e-Defter tutar; sınıf değiştirerek geçenler sınıf değiştirme tarihinden itibaren (Elektronik Defter Genel Tebliği Sıra No: 1, 3.2.1/3 ve 3.2.6/3; Sıra No: 5 ile eklendi). 2027'de geçen tüccar için bu tarih 1.1.2027'dir. Yevmiye ve defterikebir elektronik tutulur; envanter defterinin e-Defter olarak tutulması isteğe bağlıdır; isteyen, Dijital Vergi Dairesi'ndeki "Envanter Defteri Başvuru Dilekçesi" ile başvurur. Başvurmayan mükellefin e-Defter hesabı Gelir İdaresi tarafından zorunluluk tarihinden itibaren re'sen açılır ve bu tarihten sonra kâğıda tutulan defterler hiç tutulmamış sayılır.</li>
+<li>Açılış envanteri ve bilançosu: bilanço esasında ticari kazanç, dönem sonu ve dönem başı özsermayesi arasındaki farktan bulunur. Bu yüzden 1.1.2027 itibarıyla işletmedeki mallar, alacaklar ve borçlar sayılıp ölçülerek değerlenir (envanter, VUK md. 186) ve açılış bilançosu çıkarılır. Envanter ve bilançolar envanter defterine kaydedilir (VUK md. 185).</li>
+<li>e-Fatura: bilanço esasına geçmek tek başına e-Fatura zorunluluğu doğurmaz. Zorunluluk brüt satış hasılatına bağlıdır: 2026 hasılatı 3 milyon TL ve üzerindeyse 1 Temmuz 2027'ye kadar e-Fatura'ya geçilir. Ayrıntılar <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberinde. Kâğıt fatura ise 1.1.2027'den itibaren işletme defteri tutanlar için de kalkıyor (<a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a>).</li>
+</ul>
+<h2>31 Aralık'tan önce ne yapılmalı?</h2>
+<ol>
+<li><strong>2026 iş hacmini yıl sonu tahminiyle hesaplayın.</strong> Kesin rakam 31 Aralık'ta belli olur, ama defter işlemleri yeni yıldan önce bitmelidir. 1 Ocak–15 Aralık arasındaki alış, satış ve hasılata yılın kalan günleri için tahmininizi ekleyin.</li>
+<li><strong>2025 iş hacmini de 2025 hadleriyle karşılaştırın.</strong> 2026 aşımı %20'yi geçmiyorsa sonucu 2025 belirler.</li>
+<li><strong>Geçiş gerekiyorsa e-Defter düzenini kurun.</strong> e-Defter başvurusu edefter.gov.tr üzerinden yapılır; başvuruda nitelikli elektronik sertifika (e-imza), mali mühür ya da Dijital Vergi Dairesi / e-Devlet şifresi kullanılabilir. Defter ve berat dosyaları e-imza ya da mali mühürle imzalanır ve Gelir İdaresinden uyumluluk onayı almış bir yazılım gerekir. Mükellef muvafakatname verirse defter ve berat dosyalarını yetkili meslek mensubu kendi mali mührü ya da e-imzasıyla da onaylayabilir.</li>
+<li><strong>Envanter defterine karar verin.</strong> Envanter defterini e-Defter olarak tutmayacaksanız kâğıt envanter defterini sınıf değiştirme tarihinden, yani 1.1.2027'den önce notere tasdik ettirin (VUK md. 220 ve 221/3).</li>
+<li><strong>Açılış envanterine hazırlanın.</strong> 31.12.2026 akşamı ya da 1.1.2027 sabahı stok sayımı yapın; cari hesap bakiyelerini, banka, kasa ve borç dökümlerini mutabakatla hazırlayın.</li>
+<li><strong>Muhasebe ücretini yeniden konuşun.</strong> Bilanço esasında defter yükü artar; mesleki ücret tarifesindeki fark için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracına bakılabilir.</li>
+</ol>
+<h2>2027 hadleri ne olacak?</h2>
+<p>2027 hadleri 15.12.2026 itibarıyla yayımlanmadı. Hadler her yıl, önceki yılın yeniden değerleme oranında artırılarak VUK genel tebliğiyle ilan edilir (VUK mük. md. 414; 2026 için oran %27,83, 599 Sıra No.lu VUK Genel Tebliği). Hesaplanan tutarın %5'ini aşmayan kesirler dikkate alınmadığı için 2027 tutarları basit çarpımla kesin olarak bulunamaz; bu sayfada tahmin verilmez. 2027 hadleri 1.1.2028 geçişini belirler: 2027 iş hacmi 2027 hadleriyle karşılaştırılır. Tebliğ yayımlandığında <a href="/oranlar/defter-tutma-hadleri">defter tutma hadleri</a> tablosuna eklenir.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>2026'da hadleri aştım, 2027'de bilanço esasına geçmek zorunda mıyım?</h3>
+<p>Aşım %20'yi geçtiyse evet. Geçmediyse 2025 iş hacmine bakılır: 2025'te de 2025 hadleri aşıldıysa evet, aşılmadıysa 2027'de işletme defteri sürer.</p>
+<h3>Satışlarım hadde tam eşit; haddi aşmış sayılır mıyım?</h3>
+<p>Hayır. VUK md. 177 "aşanlar" der; eşit tutar haddi aşmaz.</p>
+<h3>Limited şirketim var, cirom düşük; işletme defteri tutabilir miyim?</h3>
+<p>Hayır. Ticaret şirketleri iş hacminden bağımsız olarak bilanço esasına göre defter tutar (VUK md. 177/4).</p>
+<h3>Geçiş yıl ortasında olabilir mi?</h3>
+<p>Hadleri aşma nedeniyle geçişte hayır. Sınıf değiştirme, şartların gerçekleştiği hesap dönemini izleyen dönemin başından itibaren hüküm doğurur (VUK md. 180). Takvim yılını hesap dönemi olarak kullanan tüccar için bu tarih 1 Ocak'tır.</p>
+<h3>Yeni işe başladım; hangi defteri tutarım?</h3>
+<p>Yeni işe başlayan tüccar, yıllık iş hacmine göre sınıflandırılıncaya kadar ikinci sınıf tüccar gibi hareket edebilir (VUK md. 178). Şirket kurduysanız bu kural uygulanmaz; şirket kuruluştan itibaren bilanço esasındadır.</p>
+<h3>Bilanço esasına geçince e-Defter zorunlu mu?</h3>
+<p>Evet. 1.1.2025'ten itibaren sınıf değiştirerek bilanço esasına geçen mükellefler sınıf değiştirme tarihinden itibaren e-Defter tutar. İsteğe bağlı olarak bilanço esasına geçenler için de aynı kural geçerlidir. Envanter defterinin elektronik tutulması ise isteğe bağlıdır.</p>
+<h2>Netleşmemiş konular</h2>
+<p>Alış, satış ve hasılat tutarlarının KDV dahil mi hariç mi ölçüleceği VUK md. 177'nin metninde açıkça yazmaz; bu sayfa bu konuda kesin bilgi vermez. Yıl içinde işe başlayanların ilk yıl iş hacminin yıllığa çevrilip çevrilmeyeceği de kanun metninden çıkmaz. Bu iki durumda karar vermeden önce muhasebecinizle ya da vergi dairesiyle teyit edin; gerekirse Gelir İdaresinden özelge istenebilir.</p>
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 176–182, 185, 186, 220, 221 ve mük. 414</li>
+<li>588 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>): 2026 hadleri</li>
+<li>577 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241230M2.htm">Resmî Gazete 30.12.2024, sayı 32768, 2. mükerrer</a>): 2025 hadleri</li>
+<li>599 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">Resmî Gazete 24.11.2026, sayı 33440</a>): 2026 yeniden değerleme oranı</li>
+<li>Elektronik Defter Genel Tebliği (Sıra No: 1)'nde Değişiklik Yapılmasına Dair Tebliğ (Sıra No: 5), <a href="https://www.resmigazete.gov.tr/eskiler/2024/11/20241108.htm">Resmî Gazete 08.11.2024, sayı 32716</a></li>
+<li>Gelir İdaresi Başkanlığı, "Bilanço hesabı esasına göre defter tutma hadleri" (588 Sıra No.lu Tebliğ) ve "e-Defter Geçiş Zorunluluğu" bilgi notları (gib.gov.tr)</li>
+<li>Gelir İdaresi Başkanlığı, Ticari Kazancın Gerçek Usulde Vergilendirilmesi Rehberi (2013 baskısı), "Sınıf Değiştirme" bölümü (kurallar için; tutarlar eskidir)</li>
+</ul>
+<p>Son kontrol: 15.12.2026</p>
+HTML, 5],
 
     'e-fatura-e-arsiv-zorunlulugu' => ['e-Fatura ve e-Arşiv Zorunluluğu: Eşikler ve Geçiş Tarihleri', <<<'HTML'
 <p>e-Fatura ve e-Arşiv zorunluluğu 2026: genel hasılat eşiği 3 milyon TL, sektörel eşik 500 bin TL. Geçiş tarihi, eşiksiz gruplar ve e-SMM kuralları.</p>
@@ -130,7 +216,7 @@ HTML, 10],
 <h2>Kaynaklar</h2>
 <ul>
 <li>509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, bölüm IV.1.4, IV.1.5, IV.2.4 (güncel metin, mevzuat.gov.tr)</li>
-<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer)</li>
+<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
 <li>5957 sayılı Sebze ve Meyveler ile Yeterli Arz ve Talep Derinliği Bulunan Diğer Malların Ticaretinin Düzenlenmesi Hakkında Kanun</li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>
@@ -189,7 +275,7 @@ HTML, 20],
 <ul>
 <li>509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, bölüm V.1.1 (güncel metin, mevzuat.gov.tr)</li>
 <li>Gelir İdaresi Başkanlığı, e-Belge sitesi "Başvuru Kılavuzları"</li>
-<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer)</li>
+<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>
 HTML, 30],
@@ -385,17 +471,17 @@ HTML, 30],
 <p>İşi bırakma, olay tarihinden itibaren 1 ay içinde vergi dairesine bildirilir. Bağ-Kur faaliyetin sona erdiği tarihte biter. Sicil kaydınızın silinmesi için de esnaf ya da ticaret siciline başvurursunuz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu, md. 107/A, 127–131, 153, 154, 160, 168, 177, 178, 221, 232</li>
-<li>193 sayılı Gelir Vergisi Kanunu, md. 9, 46, 47, 48, 51, 92, 94, 98; mük. md. 20, 20/A, 120; 332 Seri No.lu GV Genel Tebliği (2026 tutarları)</li>
-<li>3065 sayılı Katma Değer Vergisi Kanunu, md. 17/4-a</li>
-<li>6102 sayılı Türk Ticaret Kanunu, md. 11, 12, 15, 40, 41</li>
-<li>492 sayılı Harçlar Kanunu, (1) sayılı tarife C; Harçlar Kanunu Genel Tebliği (Seri No: 98), RG 31.12.2025, sayı 33124 (5. mük.); 5174 sayılı Kanun, md. 10, 24</li>
-<li>657 sayılı Devlet Memurları Kanunu, md. 28; 634 sayılı Kat Mülkiyeti Kanunu, md. 24</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 107/A, 127–131, 153, 154, 160, 168, 177, 178, 221, 232</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, md. 9, 46, 47, 48, 51, 92, 94, 98; mük. md. 20, 20/A, 120; 332 Seri No.lu GV Genel Tebliği (2026 tutarları)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a>, md. 17/4-a</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a>, md. 11, 12, 15, 40, 41</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a>, (1) sayılı tarife C; Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025, sayı 33124</a> (5. mük.); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&amp;MevzuatTur=1&amp;MevzuatTertip=5">5174 sayılı Kanun</a>, md. 10, 24</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a>, md. 28; 634 sayılı Kat Mülkiyeti Kanunu, md. 24</li>
 <li>5362 sayılı Esnaf ve Sanatkârlar Meslek Kuruluşları Kanunu, md. 3, 6, 68; Bakanlar Kurulu Kararı 2007/12362</li>
-<li>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu, md. 4, 6, 7, 8, 9, 53, 81, 82; 7566 sayılı Kanun md. 23 (RG 19.12.2025)</li>
-<li>10380 sayılı Cumhurbaşkanı Kararı (RG 9.9.2025) ve 10679 sayılı Cumhurbaşkanı Kararı (RG 11.12.2025); 100 No.lu Gelir Vergisi Sirküleri</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a>, md. 4, 6, 7, 8, 9, 53, 81, 82; 7566 sayılı Kanun md. 23 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">RG 19.12.2025</a>)</li>
+<li>10380 sayılı Cumhurbaşkanı Kararı (RG 9.9.2025) ve 10679 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251211.htm">RG 11.12.2025</a>); 100 No.lu Gelir Vergisi Sirküleri</li>
 <li>İşyeri Açma ve Çalışma Ruhsatlarına İlişkin Yönetmelik, md. 11–13</li>
-<li>509, 589, 596 (RG 11.10.2026) ve 598 (RG 24.11.2026) Sıra No.lu VUK Genel Tebliğleri; 588 Sıra No.lu VUK Genel Tebliği (2026 hadleri)</li>
+<li>509, 589, 596 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/10/20261011.htm">RG 11.10.2026</a>) ve 598 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">RG 24.11.2026</a>) Sıra No.lu VUK Genel Tebliğleri; 588 Sıra No.lu VUK Genel Tebliği (2026 hadleri)</li>
 <li>KOSGEB Girişimci Destek Programı Yönergesi, Rev. 16 (06.11.2026)</li>
 </ul>
 <p>Son kontrol: 01.12.2026. Tutarlar 2026 yılına aittir; 2027 tutarları resmî olarak yayımlandığında güncellenecektir.</p>
@@ -578,13 +664,13 @@ HTML, 40],
 <p>Sermayesini 31.12.2027'ye kadar en az 50.000 TL'ye yükseltmelidir. Yükseltmeyen şirket infisah etmiş sayılır (TTK geçici md. 15; süre 17.10.2026 tarihli tebliğle uzatıldı).</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>6102 sayılı Türk Ticaret Kanunu, md. 40, 64, 332, 344, 519, 541, 543, 573–576, 580, 581, 583, 585–588, 595, 608, 610, 623, 636, geçici md. 15</li>
-<li>7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye); Anonim ve Limited Şirketlerin Sermayelerinin Yeni Asgari Tutarlara Yükseltme Süresinin Uzatılmasına İlişkin Tebliğ (RG 17.10.2026, sayı 33403)</li>
-<li>492 sayılı Harçlar Kanunu, md. 123 ve (1) sayılı tarife C; Harçlar Kanunu Genel Tebliği (Seri No: 98), RG 31.12.2025, sayı 33124 (5. mük.); 488 sayılı Damga Vergisi Kanunu, (2) sayılı tablo IV-16; 4054 sayılı Kanun, md. 39; 5174 sayılı Kanun, md. 24, 26, 71</li>
-<li>213 sayılı Vergi Usul Kanunu, md. 10, 107/A, 153, 177, 353; 509, 589 ve 596 (RG 11.10.2026) Sıra No.lu VUK Genel Tebliğleri; e-Defter Genel Tebliği (Sıra No: 1 ve 5)</li>
-<li>5520 sayılı Kurumlar Vergisi Kanunu, md. 14, 17, 21, 32, 32/C</li>
-<li>193 sayılı Gelir Vergisi Kanunu, md. 22/3, 86, 94, 98, 103; mük. md. 120</li>
-<li>5510 sayılı Kanun, md. 4, 7, 9, 53; 6183 sayılı Kanun, md. 35 ve 35 mükerrer</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a>, md. 40, 64, 332, 344, 519, 541, 543, 573–576, 580, 581, 583, 585–588, 595, 608, 610, 623, 636, geçici md. 15</li>
+<li>7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye); Anonim ve Limited Şirketlerin Sermayelerinin Yeni Asgari Tutarlara Yükseltme Süresinin Uzatılmasına İlişkin Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2026/10/20261017.htm">RG 17.10.2026, sayı 33403</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a>, md. 123 ve (1) sayılı tarife C; Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025, sayı 33124</a> (5. mük.); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a>, (2) sayılı tablo IV-16; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4054&amp;MevzuatTur=1&amp;MevzuatTertip=5">4054 sayılı Kanun</a>, md. 39; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&amp;MevzuatTur=1&amp;MevzuatTertip=5">5174 sayılı Kanun</a>, md. 24, 26, 71</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 10, 107/A, 153, 177, 353; 509, 589 ve 596 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/10/20261011.htm">RG 11.10.2026</a>) Sıra No.lu VUK Genel Tebliğleri; e-Defter Genel Tebliği (Sıra No: 1 ve 5)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a>, md. 14, 17, 21, 32, 32/C</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, md. 22/3, 86, 94, 98, 103; mük. md. 120</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a>, md. 4, 7, 9, 53; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Kanun</a>, md. 35 ve 35 mükerrer</li>
 </ul>
 <p>Son kontrol: 01.12.2026. Tutarlar 2026 yılına aittir; 2027 tutarları resmî olarak yayımlandığında güncellenecektir.</p>
 HTML, 50],
@@ -631,8 +717,8 @@ HTML, 50],
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</a>, md. 1 ve 2</li>
 <li>Diyanet İşleri Başkanlığı, 2027 Yılı Dini Günler ve 2027 Yılı Resmi Tatiller listeleri (vakithesaplama.diyanet.gov.tr)</li>
-<li>4857 sayılı İş Kanunu, md. 44 ve 47</li>
-<li>213 sayılı Vergi Usul Kanunu, md. 18</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a>, md. 44 ve 47</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 18</li>
 </ul>
 <p>Son kontrol: 08.12.2026</p>
 HTML, 60],

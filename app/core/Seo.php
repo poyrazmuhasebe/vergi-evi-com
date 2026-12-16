@@ -37,7 +37,7 @@ final class Seo
     public const LOGO_PNG = 'assets/img/brand/logo-512.png';
 
     /** Ana sayfa meta açıklamasının varsayılanı (ayar home_description ve database/content/seo.php 'home' ile aynı). */
-    public const HOME_DESCRIPTION = 'Site Adı (alanadi.com): 100\'ü aşkın ücretsiz vergi, muhasebe ve bordro hesaplama aracı, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.';
+    public const HOME_DESCRIPTION = 'Site Adı (alanadi.com): ücretsiz vergi, muhasebe ve bordro hesaplama araçları, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.';
 
     /** Markanın arama motorlarındaki diğer yazılışları (WebSite/Organization alternateName). */
     public const ALTERNATE_NAMES = ['Siteadi', 'alanadi.com'];

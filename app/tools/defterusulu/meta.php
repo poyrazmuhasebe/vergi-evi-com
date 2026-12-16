@@ -59,7 +59,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 176 (tüccar sınıfları), 177 (birinci sınıf), 178 (ikinci sınıf), 179 (birinciden ikinciye geçiş), 180 (ikinciden birinciye geçiş), 181 (isteğe bağlı bilanço) ve mükerrer 298 (yeniden değerleme); 588 Sıra No.lu VUK Genel Tebliği (RG 31.12.2025, 33124 5. Mük.). Yeni işe başlayanlar yıllık iş hacmine göre sınıflandırılıncaya kadar ikinci sınıf tüccar gibi hareket edebilir (md. 178).</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 176 (tüccar sınıfları), 177 (birinci sınıf), 178 (ikinci sınıf), 179 (birinciden ikinciye geçiş), 180 (ikinciden birinciye geçiş), 181 (isteğe bağlı bilanço) ve mükerrer 298 (yeniden değerleme); 588 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025, 33124</a> 5. Mük.). Yeni işe başlayanlar yıllık iş hacmine göre sınıflandırılıncaya kadar ikinci sınıf tüccar gibi hareket edebilir (md. 178).</p>
 <p>Basit usul ve esnaf muaflığı için <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti kontrolü</a>, aylık KDV beyannamesi için <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a>, e-Defter ve e-Fatura yükümlülüğü için <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura ve e-Arşiv zorunluluk kontrolü</a>, yeniden değerleme oranı için <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a> sayfasına bakabilirsiniz.</p>
 <p>Sonuç ön değerlendirmedir ve bilgilendirme amaçlıdır. Karma faaliyet, ortaklıklar ve kıst yıl gibi özel durumlarda Gelir İdaresi özelgelerine bakılmalıdır.</p>
 HTML,

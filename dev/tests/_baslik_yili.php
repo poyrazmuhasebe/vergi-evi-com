@@ -215,6 +215,23 @@ try {
     $eq('başlık yılı yalnız asgari ücret: araç sayfalarının lastmod\'u değişmez', $byAracLm($byLm3), $byAracLm($byLm1));
     $byTemizle();
 
+    // 3b) Meslek ücret tarifeleri: asgari ücret girilip 2027 dönemi açılsa da tarife girilmeden başlık 2026; yalnız SMMM tarifesi
+    //     girilince SMMM aracı 2027, YMM tarifesi bekleyen araç 2026 kalır
+    $byGir(['asgari-ucret']);
+    BaslikYili::$bugun = $byGun('2027-01-01');
+    $eq('başlık yılı tarifeler: 2027 dönemi açık, tarife yok → SMMM, YMM ve damga başlığı 2026', [
+        BaslikYili::yil('tool:smmm-ucret-tarifesi-hesaplama'), BaslikYili::yil('tool:ymm-tasdik-ucreti-hesaplama'),
+        BaslikYili::yil('tool:damga-vergisi-hesaplama'), Tax::defaultPeriod(2027)], [2026, 2026, 2026, 2027]);
+    BaslikYili::$bugun = null;
+    $byTemizle();
+    $byGir(['smmmucret_tarife']);
+    BaslikYili::$bugun = $byGun('2027-01-01');
+    $eq('başlık yılı tarifeler: yalnız SMMM tarifesi girildi → SMMM 2027, YMM 2026', [
+        BaslikYili::yil('tool:smmm-ucret-tarifesi-hesaplama'), BaslikYili::yil('tool:ymm-tasdik-ucreti-hesaplama'),
+        Seo::fill('SMMM Ücret Tarifesi {Yıl}', 'tool:smmm-ucret-tarifesi-hesaplama')], [2027, 2026, 'SMMM Ücret Tarifesi 2027']);
+    BaslikYili::$bugun = null;
+    $byTemizle();
+
     // 4) Hepsi girildi: eşlemeli tüm rotalar 2027; ?donem=2026 seçimi başlığı 2026 yapar
     $byTum = [];
     foreach (BaslikYili::ESLEME as $g) {

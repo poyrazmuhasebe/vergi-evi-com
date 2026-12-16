@@ -58,9 +58,9 @@ return [
 <p>Kanunen kabul edilmeyen gider olarak eklenen tutarın vergiye etkisini <a href="/araclar/kurumlar-vergisi-hesaplama">kurumlar vergisi hesaplama</a> aracında görebilirsiniz.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 11/1-i (6322 sayılı Kanunla eklendi).</li>
-<li>193 sayılı Gelir Vergisi Kanunu md. 41/9.</li>
-<li>3490 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 04.02.2021, sayı 31385): oran %10, 01.01.2021'den itibaren.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 11/1-i (6322 sayılı Kanunla eklendi).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 41/9.</li>
+<li>3490 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2021/02/20210204.htm">Resmî Gazete 04.02.2021, sayı 31385</a>): oran %10, 01.01.2021'den itibaren.</li>
 <li>Kurumlar Vergisi Genel Tebliği (Seri No: 1) ve Gelir Vergisi Genel Tebliğlerinin finansman gider kısıtlamasına ilişkin bölümleri.</li>
 </ul>
 <p>Son kontrol tarihi 24.11.2026.</p>

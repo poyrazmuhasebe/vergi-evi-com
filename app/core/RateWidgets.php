@@ -16,7 +16,7 @@ final class RateWidgets
     public const NAMES = ['asgari-ucret', 'gv-ucret', 'gv-diger', 'sgk-sinirlar', 'kidem-tavani', 'gecikme-zammi', 'damga-stopaj', 'kira-artis', 'yiufe',
         'amortisman', 'hesap-plani', 'tufe', 'defter-hadleri', 'fatura-siniri', 'damga-1', 'parametreler',
         'ts-harclar', 'ts-belge', 'ts-ttsg', 'ts-oda', 'kredikarti', 'doviz-kurlari', 'kidem-tavan-donem',
-        'zam-tablosu-2027', 'zam-gunlugu-2027', 'mtv-2027', 'harc-2027', 'resmi-tatiller-2027'];
+        'zam-tablosu-2027', 'zam-gunlugu-2027', 'mtv-2027', 'harc-2027', 'resmi-tatiller-2027', 'degisiklik-gunlugu'];
 
     /**
      * Yıllı tablolar (ad-YYYY; yıl adın içinde, sayfa o yılı konu edinir): yeni yılın zam ve oran tablosu, değişiklik günlüğü, MTV ve
@@ -64,7 +64,8 @@ final class RateWidgets
      *  - yasalfaiz:oran|baslangic|onceki-oran|ticari|sonraki-gun               (kanuni faiz dönemleri ve ticari temerrüt faizi; OranTablolari)
      *  - zam:son-donem|ssk-oran|memur-oran|memur-fark|memur-tsz|sonraki-donem|sonraki-veri-ay|sonraki-tarih|sonraki-tsz|sonraki-esik|
      *        en-dusuk|en-dusuk-donem                                           (OranTablolari::zamDonemleri; emeklizam_en_dusuk_*)
-     *  - yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY                 yılın zam ve oran kalemlerinden açıklananlar (YeniYil::metin)
+     *  - yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY|ozet-<kalem>-YYYY   yılın zam ve oran kalemlerinden açıklananlar; ozet: yıl durumu
+     *                                                                          cümlesi (YeniYil::metin)
      * Bilinmeyen ad alanı/anahtar ya da çözülemeyen değer: boş metin + hata günlüğü (yer tutucu sayfada çiğ görünmez).
      */
     public const METIN = ['deger', 'tufe', 'yiufe', 'kira', 'reeskont', 'kredikarti', 'gecikme', 'yasalfaiz', 'zam', 'yeniyil'];
@@ -540,6 +541,10 @@ final class RateWidgets
 
     private static function yillik(string $name): string
     {
+        if ($name === 'degisiklik-gunlugu') {
+            // Sitenin kendi kayıtlarından üretilen son değişiklikler (araç içerik tarihi, oran/rehber sayfası, yayına alınan değer)
+            return DegisiklikGunlugu::html();
+        }
         if ($name === 'kidem-tavan-donem') {
             // Dönem dönem tavan (2024'ten bugüne + sonraki yarıyıl "Bekleniyor"): kıdem aracının sayfasındaki tabloyla aynı kaynak
             return TutarTablolari::tabloHtml($name);

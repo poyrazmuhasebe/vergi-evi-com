@@ -58,7 +58,7 @@ return [
 <li>Bulunan matrahlar 1 No.lu KDV Beyannamesinde ilgili oran satırlarına yazılır. Tevkifatlı satışlar bu hesaba katılmamalıdır; onlar için <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplamasını</a> kullanın.</li>
 </ul>
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı KDV Kanunu md. 20 (matrah) ve md. 28 (oranlar); ÖKC kullanımı için 426 Sıra No.lu VUK Genel Tebliği.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 20 (matrah) ve md. 28 (oranlar); ÖKC kullanımı için 426 Sıra No.lu VUK Genel Tebliği.</p>
 HTML,
     'faq' => [
         ['q' => 'Mali hafıza raporunda toplam KDV görünüyor ama oranlara göre döküm yok. Matrahları nasıl ayırırım?', 'a' => 'Genel toplamı, toplam KDV\'yi ve iki KDV oranını girin. Araç iki bilinmeyenli denklemle her oranın matrahını ve KDV\'sini hesaplar.'],

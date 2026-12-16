@@ -60,7 +60,7 @@ $eq('iban yeni banka kodları', [Banks::name('00157'), Banks::name('00161'), Ban
     ['Enpara Bank', 'Aytemiz Yatırım Bankası', 'Dünya Katılım Bankası', null, null]);
 // İçerik: tebliğ künyesi
 $m = require ROOT_PATH . '/app/tools/iban/meta.php';
-$eq('iban içerik tebliğ', [str_contains($m['content'], 'Sayı: 2008/6; 10.10.2008 tarihli ve 27020 sayılı'), str_contains($m['content'], '89 ülke'), str_contains($m['content'], 'Son kontrol: Kasım 2026')], [true, true, false]);
+$eq('iban içerik tebliğ', [str_contains(strip_tags($m['content']), 'Sayı: 2008/6; 10.10.2008 tarihli ve 27020 sayılı'), str_contains($m['content'], '89 ülke'), str_contains($m['content'], 'Son kontrol: Kasım 2026')], [true, true, false]);
 
 // Kip (02.12.2026): SWIFT/BIC gösterimi
 $ib = static fn (string $v): array => array_intersect_key(Iban::check($v), array_flip(['gecerli', 'banka', 'bic', 'bic11']));

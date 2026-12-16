@@ -71,8 +71,8 @@ return [
 
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 21 (konut istisnası), 70 ve 72 (gayrimenkul sermaye iradı, tahsil esası), 74 (giderler), 86 (beyan sınırları), 94/5-a (%20 stopaj), 103 (tarife), 117 (taksitler).</li>
-<li>329 ve 332 Seri No.lu Gelir Vergisi Genel Tebliğleri (2025 ve 2026 tutarları); 7566 sayılı Kanun md. 1 (RG 19.12.2025; konutlarda faizin gider olarak indirilmemesi, 2025 gelirlerinden itibaren).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 21 (konut istisnası), 70 ve 72 (gayrimenkul sermaye iradı, tahsil esası), 74 (giderler), 86 (beyan sınırları), 94/5-a (%20 stopaj), 103 (tarife), 117 (taksitler).</li>
+<li>329 ve 332 Seri No.lu Gelir Vergisi Genel Tebliğleri (2025 ve 2026 tutarları); 7566 sayılı Kanun md. 1 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">RG 19.12.2025</a>; konutlarda faizin gider olarak indirilmemesi, 2025 gelirlerinden itibaren).</li>
 <li>Gelir İdaresi Başkanlığı, Kira Geliri Elde Eden Mükellefler İçin Vergi Rehberi (Şubat 2026).</li>
 </ul>
 <p>Son kontrol tarihi 23.11.2026.</p>

@@ -807,6 +807,7 @@ final class KurumRehberi
      * bunu numara bağlantısının (a[data-kr-tel]) HEMEN ARDINA koyar; kurumlar.js "Kopyala"yı bundan sonraya ekler
      * (sıra: numara · Ara · Kopyala). Sınıf .kr-cagri: .kr-ara arama formunun sınıfıdır. Stil: main.css .kr-cagri.
      * Erişilebilir ad görünen "Ara" sözcüğünü içerir (WCAG 2.5.3). Rakamsız metinde boş döner.
+     * Numara ile düğme arasında gerçek bir boşluk karakteri bulunur (aşağıdaki açıklama).
      */
     public static function araDugme(string $tel): string
     {
@@ -815,9 +816,126 @@ final class KurumRehberi
         if ($href === '') {
             return '';
         }
-        return '<a class="kr-cagri" href="tel:' . \e($href) . '" aria-label="' . \e($tel . ' numarasını ara') . '">'
+        // Baştaki boşluk: düğme numaraya bitişik basılırsa sayfanın düz metninde (arama sonucu özetinde) "0212 453 82 00Ara" görünür.
+        // Esnek/ızgara yerleşimde boşluk düğümü yer kaplamaz; JS'in kullandığı nextElementSibling metin düğümünü atlar.
+        return ' <a class="kr-cagri" href="tel:' . \e($href) . '" aria-label="' . \e($tel . ' numarasını ara') . '">'
             . '<svg class="kr-cagri-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
             . '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
             . 'Ara</a>';
+    }
+
+    /**
+     * Rozetteki tür etiketi. Defterdarlık kayıtları dizinde vergi daireleriyle birlikte listelenir (aranan yer orası), ama bir
+     * defterdarlık vergi dairesi değildir: rozet "Vergi dairesi" yerine "Defterdarlık" der.
+     */
+    public static function turEtiketi(array $k): string
+    {
+        if (str_ends_with(self::norm((string) ($k['ad'] ?? '')), 'defterdarlığı')) {
+            return 'Defterdarlık';
+        }
+        return self::TURLER[$k['tur'] ?? ''] ?? '';
+    }
+
+    /**
+     * Kaynak alanını parçalar: "GİB — Adres ve Telefon Bilgileri (Ankara › Merkez): https://… ; Müdürlükler: https://…" →
+     * [['ad' => 'GİB — Adres ve Telefon Bilgileri', 'url' => 'https://…'], ['ad' => 'Müdürlükler', 'url' => 'https://…']].
+     * Adresi olmayan kaynak (kullanıcı derlemesi, "GİB PDF") tek parça döner, url null. Ayraç " ; ".
+     * @return list<array{ad:string, url:?string}>
+     */
+    public static function kaynakParcala(string $kaynak): array
+    {
+        $out = [];
+        foreach (preg_split('/\s+;\s+/u', trim($kaynak)) ?: [] as $p) {
+            $p = trim($p);
+            if ($p === '') {
+                continue;
+            }
+            if (preg_match('#^(.*?)\s*:\s*(https?://\S+)$#u', $p, $m)) {
+                // Parantez içi gezinme yolu ("(Ankara › Merkez › …)") bağlantı metninde gereksiz: adres zaten oraya götürür
+                $ad = trim((string) preg_replace('/\s*\([^()]*\)\s*$/u', '', $m[1]));
+                $out[] = ['ad' => $ad !== '' ? $ad : $m[1], 'url' => $m[2]];
+            } else {
+                $out[] = ['ad' => $p, 'url' => null];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Kaynak bağlantısı tıklanabilir basılacak mı: yalnız https/http ve kamu alanı (.gov.tr) ya da kamu kurumu niteliğindeki meslek
+     * kuruluşunun kendi alanı. Başka alan düz metin kalır (rehber, kurumun yerine üçüncü taraf siteye yönlendirmesin).
+     */
+    public static function resmiAdresMi(?string $url): bool
+    {
+        if ($url === null || !preg_match('#^https?://#i', $url)) {
+            return false;
+        }
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        return $host !== '' && (str_ends_with($host, '.gov.tr') || in_array($host, ['ito.org.tr', 'www.ito.org.tr'], true));
+    }
+
+    /** Adresin harita aramasında açılan bağlantısı (dış servis; sayfaya harita gömülmez, betik yüklenmez). */
+    public static function haritaAdresi(string $adres): string
+    {
+        return 'https://www.google.com/maps/search/?api=1&query=' . urlencode(trim($adres));
+    }
+
+    /**
+     * Arama sonucu açıklaması için sokak düzeyinde kısa adres: mahalle öneki, posta kodu, sondaki il ve parantez notu atılır, ilçe
+     * yoksa eklenir ("Maltepe Mah. Gümüşsuyu Cad. No:60 34010 Zeytinburnu / İstanbul" → "Gümüşsuyu Cad. No:60 Zeytinburnu").
+     * Mahalle öneki yalnız ardında cadde/sokak/bulvar adı kalıyorsa atılır (aksi hâlde yalnız "No:13" kalırdı). Adres yoksa boş.
+     */
+    public static function sokakAdresi(array $k): string
+    {
+        $a = trim((string) ($k['adres'] ?? ''));
+        if ($a === '') {
+            return '';
+        }
+        $a = (string) preg_replace('/\s*\([^()]*\)\s*$/u', '', $a);
+        $a = (string) preg_replace('/\bPK\s*:?\s*\d+|\b\d{5}\b/u', ' ', $a);
+        $il = trim((string) ($k['il'] ?? ''));
+        if ($il !== '') {
+            $a = (string) preg_replace('/[\s,\/\-–]*' . preg_quote($il, '/') . '\s*$/u', '', $a);
+        }
+        $cadde = '/\b(Cad|Cd|Caddesi|Sok|Sk|Sokak|Sokağı|Bul|Bulvar|Bulvarı|Yolu|Yanyol|Yokuşu|Meydanı|Çıkmazı)\b/iu';
+        $kirp = (string) preg_replace('/^.*?\b(Mahallesi|Mah\.|Mh\.)\s*/iu', '', $a, 1);
+        if ($kirp !== $a && preg_match($cadde, $kirp)) {
+            $a = $kirp;
+        }
+        $a = (string) preg_replace(['/\s+/u', '/^[\s,\/\-–]+|[\s,\/\-–]+$/u'], [' ', ''], $a);
+        $ilce = trim((string) ($k['ilce'] ?? ''));
+        if ($ilce !== '' && !str_contains(self::norm($a), self::norm($ilce))) {
+            $a .= ' ' . $ilce;
+        }
+        return $a;
+    }
+
+    /**
+     * Kurum sayfasındaki "sık aranan ilgili hatlar": vergi idaresi kurumlarında VİMER 189, GİB'de ayrıca e-Belge destek sayfası,
+     * SGK birimlerinde ALO 170. Hatlar rehber verisinden okunur (yayında değilse çıkmaz); kurumun kendisi listelenmez.
+     * @return list<array> kurum kayıtları (publicData biçimi)
+     */
+    public static function ilgiliHatlar(array $all, array $k): array
+    {
+        $ad = self::norm((string) $k['ad']);
+        $sluglar = [];
+        if (str_starts_with($ad, self::norm('Gelir İdaresi Başkanlığı'))) {
+            $sluglar = ['vergi-iletisim-merkezi-vimer', 'gelir-idaresi-baskanligi-e-belge-uygulamalari'];
+        } elseif ($k['tur'] === 'vergi_dairesi') {
+            $sluglar = ['vergi-iletisim-merkezi-vimer'];
+        } elseif ($k['tur'] === 'sgk') {
+            $sluglar = ['alo-170-sgk-iletisim-merkezi'];
+        }
+        $by = [];
+        foreach ($all as $x) {
+            $by[(string) ($x['slug'] ?? '')] = $x;
+        }
+        $out = [];
+        foreach ($sluglar as $s) {
+            if (isset($by[$s]) && (int) $by[$s]['id'] !== (int) $k['id']) {
+                $out[] = $by[$s];
+            }
+        }
+        return $out;
     }
 }

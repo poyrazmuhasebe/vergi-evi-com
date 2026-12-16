@@ -18,7 +18,7 @@ foreach ($hata ? Calculator::HATA_ALAN : [] as $k => $a) {
 $inv = static fn (string $n): string => in_array($n, $hataAlan, true) ? ' aria-invalid="true" aria-describedby="giderpusulasi-hata"' : '';
 $gruplar = ['Esnaf muaflığından yararlananlar (gider pusulası)' => 'esnaf_', 'Serbest meslek (gider pusulası)' => 'telif', 'Çiftçiler (müstahsil makbuzu)' => 'zirai_', 'Diğer' => 'diger'];
 $anaEtiket = $in['yon'] === 'net' ? 'Brüt tutar (gider yazılacak)' : 'Satıcıya ödenecek net tutar';
-$tlv = static fn (?array $r, string $k, string $suf = ''): string => $hata ? '—' : tl($r[$k] ?? 0) . $suf;
+$tlv = static fn (?array $r, string $k, string $suf = ''): string => ($hata || $sonuc === null) ? '—' : tl($r[$k] ?? 0) . $suf;
 $oranGoster = $v['oran'] ?? ($in['tur'] === 'diger' ? App\Core\Num::parse($in['oran']) : ($oranlar[$in['tur']] ?? null));
 $oranTxt = $oranGoster !== null && is_finite($oranGoster) ? '%' . $f($oranGoster) : '—';
 $belgeNot =static fn (?array $r): string => ($r['belge'] ?? 'gider') === 'mustahsil'

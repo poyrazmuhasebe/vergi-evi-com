@@ -72,9 +72,9 @@ return [
 <p>Aracın yıllık amortisman tutarını <a href="/araclar/amortisman-hesaplama">amortisman hesaplama</a> aracıyla bulup buradaki sınırla karşılaştırabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 40/1 bent 1, 5 ve 7; md. 68/1 bent 4 ve 5 (7194 sayılı Kanunla); 5520 sayılı Kurumlar Vergisi Kanunu md. 6</li>
-<li>3065 sayılı KDV Kanunu md. 30/b ve 30/d; 213 sayılı Vergi Usul Kanunu md. 320; 197 sayılı Motorlu Taşıtlar Vergisi Kanunu md. 14</li>
-<li>311 Seri No.lu Gelir Vergisi Genel Tebliği; yıllık tutarlar için 310 (RG 27.12.2019/30991 2. mük.), 313 (RG 29.12.2020/31349 mük.), 317 (RG 21.12.2021/31696), 323, 324, 329 ve 332 Seri No.lu Gelir Vergisi Genel Tebliğleri</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 40/1 bent 1, 5 ve 7; md. 68/1 bent 4 ve 5 (7194 sayılı Kanunla); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 6</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 30/b ve 30/d; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 320; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=197&amp;MevzuatTur=1&amp;MevzuatTertip=5">197 sayılı Motorlu Taşıtlar Vergisi Kanunu</a> md. 14</li>
+<li>311 Seri No.lu Gelir Vergisi Genel Tebliği; yıllık tutarlar için 310 (<a href="https://www.resmigazete.gov.tr/eskiler/2019/12/20191227.htm">RG 27.12.2019/30991</a> 2. mük.), 313 (<a href="https://www.resmigazete.gov.tr/eskiler/2020/12/20201229.htm">RG 29.12.2020/31349</a> mük.), 317 (<a href="https://www.resmigazete.gov.tr/eskiler/2021/12/20211221.htm">RG 21.12.2021/31696</a>), 323, 324, 329 ve 332 Seri No.lu Gelir Vergisi Genel Tebliğleri</li>
 <li>Gelir İdaresi Başkanlığı, Binek Otomobillerin Giderleri ve Amortismanlarının Vergi Matrahından İndirilmesi rehberi, Yayın No: 566, Temmuz 2025</li>
 </ul>
 <p>Son kontrol: 23.11.2026. Sınırlar Site Ayarları'ndaki yıllık tablodan okunur; yeni yıl tutarı ilan edildiğinde tabloya eklenir.</p>

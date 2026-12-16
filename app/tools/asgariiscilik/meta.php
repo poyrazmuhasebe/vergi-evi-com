@@ -53,10 +53,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5510 sayılı Kanun md. 81 (prim oranları), md. 85 (asgari işçilik), md. 89 (gecikme cezası ve zammı).</li>
-<li>Sosyal Sigorta İşlemleri Yönetmeliği md. 110, 111, 112 (RG 12.05.2010/27579; değişiklik RG 16.05.2026/33255).</li>
-<li>Asgari İşçilik Oranlarını Gösterir Tebliğ ve Ek-1 listesi (son değişiklik RG 22.03.2023/32140).</li>
-<li>2026 Yılı Yapı Yaklaşık Birim Maliyetleri Hakkında Tebliğ (RG 03.02.2026/33157).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 81 (prim oranları), md. 85 (asgari işçilik), md. 89 (gecikme cezası ve zammı).</li>
+<li>Sosyal Sigorta İşlemleri Yönetmeliği md. 110, 111, 112 (<a href="https://www.resmigazete.gov.tr/eskiler/2010/05/20100512.htm">RG 12.05.2010/27579</a>; değişiklik <a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260516.htm">RG 16.05.2026/33255</a>).</li>
+<li>Asgari İşçilik Oranlarını Gösterir Tebliğ ve Ek-1 listesi (son değişiklik <a href="https://www.resmigazete.gov.tr/eskiler/2023/03/20230322.htm">RG 22.03.2023/32140</a>).</li>
+<li>2026 Yılı Yapı Yaklaşık Birim Maliyetleri Hakkında Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2026/02/20260203.htm">RG 03.02.2026/33157</a>).</li>
 <li>SGK Genelgesi 2011/13 ve değişiklikleri (2026/3, 2026/16).</li>
 </ul>
 <p>Hesaplama bilgilendirme amaçlıdır; kesin tutarı SGK ünitesi ya da inceleme raporu belirler. Kısmi ilişiksizlik, safha araştırması, tadilat ve yıkım işleri, faturalı işçilik mahsubu, gecikme cezası ve zammı, idari para cezası bu hesabın kapsamı dışındadır. 2027 birim maliyetleri yayımlanmadan 2027 içinde başlayıp biten iş için tablo değeri yoktur. Sınıf tanımları 2025 tebliğinde yeniden düzenlendi; çok yıllı ortalamada her yılın aynı adlı grubu kullanılır (tebliğ md. 2/2). Son kontrol: 01.12.2026.</p>

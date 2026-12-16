@@ -86,6 +86,8 @@ $zgGeri108 = static function (string $slug, string $c) use ($zg108, $zgSatir0109
     if ($slug === 'cerez-politikasi' && $zgSatir0109 !== '') {
         $c = str_replace("\n" . $zgSatir0109, '', $c);
     }
+    // 0115 (yardım penceresi satırı, paragrafı ve bölümü) sonradan eklendi: önceki metinden çıkarılır
+    $c = (string) preg_replace(['#<tr><td>Yardım penceresi</td>.*?</tr>\n#s', '#<p><strong>Yardım penceresi:</strong>.*?</p>\n#s', '#<h2>Yardım penceresi</h2>\n<p>.*?</p>\n#s'], '', $c);
     foreach ($zg108[$slug]['parcalar'] ?? [] as [, $capa, $parca]) {
         $c = str_replace($parca, $capa, $c);
     }

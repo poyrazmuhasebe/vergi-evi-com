@@ -56,10 +56,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>193 sayılı GVK md. 94/1-19 ve 5520 sayılı KVK md. 15/1-(h), 30 (7524 sayılı Kanun, RG 02.08.2024)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı GVK</a> md. 94/1-19 ve 5520 sayılı KVK md. 15/1-(h), 30 (<a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7524&amp;MevzuatTur=1&amp;MevzuatTertip=5">7524 sayılı Kanun</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2024/08/20240802.htm">RG 02.08.2024</a>)</li>
 <li>21.12.2024 tarihli ve 9284 sayılı Cumhurbaşkanı Kararı (oran %1, yürürlük 01.01.2025)</li>
-<li>Gelir Vergisi Genel Tebliği Seri No: 330 (RG 30.12.2024) md. 5–7</li>
-<li>3065 sayılı KDV Kanunu md. 28 ve 29</li>
+<li>Gelir Vergisi Genel Tebliği Seri No: 330 (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241230.htm">RG 30.12.2024</a>) md. 5–7</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 28 ve 29</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Gelir veya kurumlar vergisi, iade ve kampanya indirimleri hesaba katılmaz; platform adları yalnız arama terimi olarak geçer. Son kontrol: 01.12.2026.</p>
 

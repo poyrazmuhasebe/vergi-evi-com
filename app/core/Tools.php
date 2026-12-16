@@ -68,6 +68,23 @@ final class Tools
         return array_values(array_filter(self::all(), static fn ($t) => (int) $t['is_active'] === 1));
     }
 
+    /**
+     * Sitede "N hesaplama aracı" diye sayılan araç: aktif, yayında (beta sayfası noindex'tir, planned henüz açılmadı) ve hesap aracı
+     * (e-Arşiv fatura yardımcısı ayrı bir hizmet olarak anılır). Hakkımızda ({{arac_sayisi}}), llms.txt ve alt bilgideki sayı bu
+     * tek tanımdan gelir; bir beta araç açılınca ya da kapanınca sayfalar birbirini tutmazlık etmez.
+     */
+    public static function hesapAraciMi(array $t): bool
+    {
+        return (int) ($t['is_active'] ?? 0) === 1 && !in_array((string) ($t['status'] ?? ''), ['beta', 'planned'], true)
+            && (string) ($t['module'] ?? '') !== 'earsiv';
+    }
+
+    /** @return list<array> yayındaki hesaplama araçları (hesapAraciMi), menü sırasıyla */
+    public static function yayindakiHesapAraclari(): array
+    {
+        return array_values(array_filter(self::active(), [self::class, 'hesapAraciMi']));
+    }
+
     public static function bySlug(string $slug): ?array
     {
         foreach (self::all() as $t) {

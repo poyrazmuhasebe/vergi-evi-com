@@ -44,9 +44,9 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>Taşınmaz Ticareti Hakkında Yönetmelik (RG 05.06.2018, sayı 30442) md. 20 "Hizmet bedeli" (madde 14.10.2020 tarihli ve 31274 sayılı RG'de yayımlanan değişiklik yönetmeliğiyle yeniden düzenlenmiştir)</li>
-<li>Yönetmeliğin son değişiklikleri (RG 29.04.2026/33238 ve 01.10.2026/33387) güvenli ödeme sistemiyle ilgilidir; hizmet bedeli maddesini değiştirmemiştir.</li>
-<li>3065 sayılı KDV Kanunu md. 1 ve 28 (aracılık hizmetinde genel oran)</li>
+<li>Taşınmaz Ticareti Hakkında Yönetmelik (<a href="https://www.resmigazete.gov.tr/eskiler/2018/06/20180605.htm">RG 05.06.2018, sayı 30442</a>) md. 20 "Hizmet bedeli" (madde 14.10.2020 tarihli ve 31274 sayılı RG'de yayımlanan değişiklik yönetmeliğiyle yeniden düzenlenmiştir)</li>
+<li>Yönetmeliğin son değişiklikleri (<a href="https://www.resmigazete.gov.tr/eskiler/2026/04/20260429.htm">RG 29.04.2026/33238</a> ve 01.10.2026/33387) güvenli ödeme sistemiyle ilgilidir; hizmet bedeli maddesini değiştirmemiştir.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 1 ve 28 (aracılık hizmetinde genel oran)</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Yönetmelik yetki belgeli işletmelere uygulanır; güvenli ödeme sistemi kullanım bedeli ve emlakçının gelir vergisi hesaba katılmaz. Son kontrol: 15.12.2026.</p>
 

@@ -53,7 +53,7 @@ return [
 
 <p>Hafta sonları ve tatiller dahil takvim günü farkı için <a href="/araclar/gun-hesaplama">gün hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun (md. 1 ve 2; 15 Temmuz, 29.10.2016 tarihli ve 29872 sayılı Resmî Gazete'de yayımlanıp aynı gün yürürlüğe giren 6752 sayılı Kanunun 2. maddesiyle eklenmiştir; araç bu nedenle 15 Temmuz'u 2017 ve sonraki yıllarda tatil sayar. Kaynak ve kontrol tarihi 22.11.2026: Resmî Gazete / alomaliye.com kanun metni), 4857 sayılı İş Kanunu md. 44 (genel tatil ücreti) ve md. 46 (hafta tatili). Dinî bayram tarihleri: Diyanet İşleri Başkanlığı Hicrî takvimi.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</a> (md. 1 ve 2; 15 Temmuz, <a href="https://www.resmigazete.gov.tr/eskiler/2016/10/20161029.htm">29.10.2016 tarihli ve 29872 sayılı Resmî Gazete</a>'de yayımlanıp aynı gün yürürlüğe giren 6752 sayılı Kanunun 2. maddesiyle eklenmiştir; araç bu nedenle 15 Temmuz'u 2017 ve sonraki yıllarda tatil sayar. Kaynak ve kontrol tarihi 22.11.2026: Resmî Gazete / alomaliye.com kanun metni), <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 44 (genel tatil ücreti) ve md. 46 (hafta tatili). Dinî bayram tarihleri: Diyanet İşleri Başkanlığı Hicrî takvimi.</p>
 HTML,
     'faq' => [
         ['q' => 'Başlangıç ve bitiş günü sayıma dahil mi?', 'a' => 'Evet. 1 Mayıs ile 31 Mayıs arası sorgulandığında her iki gün de değerlendirilir; takvim günü 31 olarak sayılır.'],

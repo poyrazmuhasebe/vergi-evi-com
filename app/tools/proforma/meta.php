@@ -54,7 +54,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 229 (fatura tanımı), md. 230 (faturada bulunması gereken bilgiler) ve md. 231 (fatura düzenleme süresi); 3065 sayılı KDV Kanunu md. 10 (vergiyi doğuran olay) ve md. 28 ile ilgili Cumhurbaşkanı Kararları (KDV oranları). Proforma fatura bu düzenlemelerde tanımlı bir vergi belgesi değildir; ticari teamülde teklif belgesi olarak kullanılır. Son kontrol: 24.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 229 (fatura tanımı), md. 230 (faturada bulunması gereken bilgiler) ve md. 231 (fatura düzenleme süresi); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 10 (vergiyi doğuran olay) ve md. 28 ile ilgili Cumhurbaşkanı Kararları (KDV oranları). Proforma fatura bu düzenlemelerde tanımlı bir vergi belgesi değildir; ticari teamülde teklif belgesi olarak kullanılır. Son kontrol: 24.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Proforma fatura yasal bir belge midir?', 'a' => 'Hayır. Proforma fatura bir satış teklifidir; VUK md. 229 anlamında fatura değildir. KDV indirimi ve gider kaydı için kullanılamaz. Satış gerçekleşince fatura, e-Fatura veya e-Arşiv fatura düzenlenir.'],

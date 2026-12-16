@@ -19,7 +19,7 @@ $inv = static fn (string $n): string => in_array($n, $hataAlan, true) ? ' aria-i
 $turBilgi = Calculator::TURLER[$in['tur']] ?? Calculator::TURLER['smm'];
 $kdvUygun = $turBilgi[2];
 $anaEtiket = $in['yon'] === 'net' ? 'Brüt tutar (stopaj dahil)' : 'Alıcıya ödenecek net tutar';
-$tlv = static fn (?array $r, string $k): string => $hata ? '—' : tl($r[$k] ?? 0) . ' TL';
+$tlv = static fn (?array $r, string $k): string => ($hata || $sonuc === null) ? '—' : tl($r[$k] ?? 0) . ' TL';
 $oranGoster = $v['oran'] ?? ($in['tur'] === 'diger' ? App\Core\Num::parse($in['oran']) : ($oranlar[$in['tur']] ?? null));
 $oranTxt = $oranGoster !== null && is_finite($oranGoster) ? '%' . $f($oranGoster) : '—';
 $kdvGoster = $v !== null && $v['kdvOrani'] > 0;

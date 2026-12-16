@@ -21,10 +21,17 @@ final class Cozumleyici
         ['DuckDuckBot|DuckAssistBot', 'DuckDuckBot'],
         ['Baiduspider', 'Baiduspider'],
         ['Applebot', 'Applebot'],
+        // Yapay zekâ botları üç işe ayrılır ve panelde ayrı sayılır: kullanıcının sorusu anında sayfayı açan getirici (-User; sitenin
+        // yanıtta kaynak olarak kullanıldığının doğrudan izi), arama dizini tarayıcısı (SearchBot) ve eğitim verisi tarayıcısı.
+        ['ChatGPT-User', 'ChatGPT-User (soru anında)'],
+        ['OAI-SearchBot', 'OAI-SearchBot (ChatGPT arama)'],
         ['GPTBot', 'GPTBot (OpenAI)'],
-        ['ChatGPT-User|OAI-SearchBot', 'ChatGPT (OpenAI)'],
-        ['ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai', 'Claude (Anthropic)'],
-        ['PerplexityBot|Perplexity-User', 'Perplexity'],
+        ['Claude-User', 'Claude-User (soru anında)'],
+        ['Claude-SearchBot', 'Claude-SearchBot (Claude arama)'],
+        ['ClaudeBot|anthropic-ai', 'Claude (Anthropic)'],
+        ['Perplexity-User', 'Perplexity-User (soru anında)'],
+        ['PerplexityBot', 'Perplexity'],
+        ['MistralAI-User', 'MistralAI-User (soru anında)'],
         ['CCBot', 'Common Crawl'],
         ['Bytespider|TikTokSpider', 'Bytespider'],
         ['meta-externalagent|meta-externalfetcher|FacebookBot', 'Meta'],
@@ -54,6 +61,8 @@ final class Cozumleyici
 
     /** Arama motorları ve yapay zekâ asistanları: [alan adı deseni, görünen ad]. */
     private const MOTORLAR = [
+        // Gemini ve eski adı Bard google.com alt alan adındadır: genel Google deseninden önce gelmeli, yoksa organik sayılır.
+        ['(^|\.)gemini\.google\.com$|(^|\.)bard\.google\.com$|^com\.google\.android\.apps\.bard$', 'Gemini'],
         ['(^|\.)google\.[a-z.]+$|^googlequicksearchbox$|^com\.google\.android', 'Google'],
         ['(^|\.)bing\.com$', 'Bing'],
         ['(^|\.)yandex\.[a-z.]+$|^ya\.ru$', 'Yandex'],
@@ -67,10 +76,56 @@ final class Cozumleyici
         ['(^|\.)yaani\.com\.tr$', 'Yaani'],
         ['(^|\.)chatgpt\.com$|(^|\.)openai\.com$', 'ChatGPT'],
         ['(^|\.)perplexity\.ai$', 'Perplexity'],
-        ['(^|\.)gemini\.google\.com$', 'Gemini'],
-        ['(^|\.)copilot\.microsoft\.com$', 'Copilot'],
-        ['(^|\.)claude\.ai$', 'Claude'],
+        ['(^|\.)copilot\.microsoft\.com$|(^|\.)copilot\.com$', 'Copilot'],
+        ['(^|\.)claude\.ai$|(^|\.)claude\.com$', 'Claude'],
+        ['(^|\.)grok\.com$', 'Grok'],
+        ['(^|\.)deepseek\.com$', 'DeepSeek'],
+        ['(^|\.)chat\.mistral\.ai$', 'Mistral'],
     ];
+
+    /**
+     * utm_source değeri → [alan adı, asistan]. Yapay zekâ uygulamaları bağlantıya utm_source ekler ama mobil uygulamalar ve
+     * noreferrer bağlantılar Referer göndermez; bu ziyaretler aksi hâlde "doğrudan" görünür. Yalnız bu listedeki değerler tanınır:
+     * serbest utm metni (kampanya adı, kişisel değer) hiçbir yere yazılmaz.
+     */
+    private const UTM_ASISTANLAR = [
+        'chatgpt.com' => ['chatgpt.com', 'ChatGPT'], 'chatgpt' => ['chatgpt.com', 'ChatGPT'], 'chat.openai.com' => ['chatgpt.com', 'ChatGPT'],
+        'openai' => ['chatgpt.com', 'ChatGPT'], 'openai.com' => ['chatgpt.com', 'ChatGPT'],
+        'perplexity' => ['perplexity.ai', 'Perplexity'], 'perplexity.ai' => ['perplexity.ai', 'Perplexity'], 'www.perplexity.ai' => ['perplexity.ai', 'Perplexity'],
+        'copilot' => ['copilot.microsoft.com', 'Copilot'], 'copilot.com' => ['copilot.microsoft.com', 'Copilot'],
+        'copilot.microsoft.com' => ['copilot.microsoft.com', 'Copilot'],
+        'gemini' => ['gemini.google.com', 'Gemini'], 'gemini.google.com' => ['gemini.google.com', 'Gemini'], 'bard' => ['gemini.google.com', 'Gemini'],
+        'claude' => ['claude.ai', 'Claude'], 'claude.ai' => ['claude.ai', 'Claude'],
+        'grok' => ['grok.com', 'Grok'], 'grok.com' => ['grok.com', 'Grok'],
+        'deepseek' => ['chat.deepseek.com', 'DeepSeek'], 'chat.deepseek.com' => ['chat.deepseek.com', 'DeepSeek'],
+        'mistral' => ['chat.mistral.ai', 'Mistral'], 'chat.mistral.ai' => ['chat.mistral.ai', 'Mistral'],
+    ];
+
+    /**
+     * İsteğin giriş kaynağı: [dış kaynak alan adı, motor, site içi önceki yol]. Referer'dan çıkan motor ve site içi gezinti önce gelir;
+     * ikisi de yoksa (Referer yok ya da tanınmayan bir dış site) yapay zekâ utm_source'u kaynak sayılır.
+     *
+     * @return array{0: string, 1: string, 2: string}
+     */
+    public static function giris(string $referer, string $kendiHost, string $tabanYol, mixed $utmSource): array
+    {
+        [$kaynak, $motor] = self::kaynak($referer, $kendiHost);
+        $icOnceki = $kaynak === '' ? self::icYol($referer, $kendiHost, $tabanYol) : '';
+        if ($motor === '' && $icOnceki === '' && is_string($utmSource)) {
+            [$utmKaynak, $utmMotor] = self::utmAsistan($utmSource);
+            if ($utmMotor !== '') {
+                return [$utmKaynak, $utmMotor, ''];
+            }
+        }
+        return [$kaynak, $motor, $icOnceki];
+    }
+
+    /** @return array{0: string, 1: string} tanınmayan değer → ['', ''] */
+    public static function utmAsistan(string $utmSource): array
+    {
+        $v = strtolower(trim($utmSource));
+        return self::UTM_ASISTANLAR[$v] ?? ['', ''];
+    }
 
     /**
      * @return array{cihaz: string, tarayici: string, os: string, bot: string}
@@ -187,7 +242,7 @@ final class Cozumleyici
         . '|^com\\.(facebook|instagram|whatsapp|linkedin|twitter)\\.';
 
     /** Yapay zekâ asistanları (MOTORLAR'daki görünen adlar): "asistan" kanalı. */
-    public const ASISTANLAR = ['ChatGPT', 'Perplexity', 'Gemini', 'Copilot', 'Claude'];
+    public const ASISTANLAR = ['ChatGPT', 'Perplexity', 'Gemini', 'Copilot', 'Claude', 'Grok', 'DeepSeek', 'Mistral'];
 
     /** Kanal kodları → panel etiketi. */
     public const KANALLAR = ['organik' => 'Arama motoru', 'asistan' => 'Yapay zekâ asistanı', 'sosyal' => 'Sosyal medya', 'yonlendiren' => 'Yönlendiren site',

@@ -73,7 +73,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak ve kaynaklar</h2>
-<p>213 sayılı VUK md. 112, 344, 370 ve 371; 6183 sayılı Kanun md. 51; Cumhurbaşkanı kararları (8484 sayılı: 21.05.2024 %4,5; 10556 sayılı: 13.11.2025 %3,7; 12028 sayılı: 27.11.2026 %3,2). Hesap yöntemi: Gelir İdaresi Başkanlığı, Pişmanlıkla Beyan Rehberi (Ağustos 2024, Örnek 2); ay içi oran değişikliğinde dönem oranı için Tahsilat Genel Tebliği (Seri: A Sıra No: 1) kıyasen. Oran tarihçesi gecikme zammı aracıyla ortaktır; yeni bir Cumhurbaşkanı kararı yayımlandığında güncellenir. Kaynak ve son kontrol tarihi: 01.12.2026. Sonuç bilgilendirme amaçlıdır.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı VUK</a> md. 112, 344, 370 ve 371; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Kanun</a> md. 51; Cumhurbaşkanı kararları (8484 sayılı: 21.05.2024 %4,5; 10556 sayılı: 13.11.2025 %3,7; 12028 sayılı: 27.11.2026 %3,2). Hesap yöntemi: Gelir İdaresi Başkanlığı, Pişmanlıkla Beyan Rehberi (Ağustos 2024, Örnek 2); ay içi oran değişikliğinde dönem oranı için Tahsilat Genel Tebliği (Seri: A Sıra No: 1) kıyasen. Oran tarihçesi gecikme zammı aracıyla ortaktır; yeni bir Cumhurbaşkanı kararı yayımlandığında güncellenir. Kaynak ve son kontrol tarihi: 01.12.2026. Sonuç bilgilendirme amaçlıdır.</p>
 HTML,
     'faq' => [
         ['q' => 'Pişmanlık zammında ay kesri nasıl hesaplanır?', 'a' => 'Ay kesri tam ay sayılır. Normal vadeden sonraki her aylık dönem vade gününe bağlıdır; ödeme bir dönemin ilk gününde bile yapılsa o dönem için tam aylık oran uygulanır.'],

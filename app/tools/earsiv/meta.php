@@ -5,6 +5,7 @@ return [
     'slug' => 'e-arsiv-fatura',
     'status' => 'live',
     'is_active' => 1,
+    'intro' => 'e-Arşiv fatura, GİB e-Arşiv Portal\'da kendi kullanıcı kodunuzla taslak olarak açılır ve GİB\'de kayıtlı telefonunuza gelen SMS şifresiyle onaylanınca kesinleşir; onaylanmamış taslak hukuki sonuç doğurmaz. Kullanıcı kodu ve şifre yalnız bu oturumda kullanılır, kaydedilmez.',
     'content' => <<<'HTML'
 <h2>e-Arşiv fatura bu araçla nasıl kesilir?</h2>
 <ol>
@@ -55,7 +56,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 231, 232 ve 242; 509 Sıra No.lu VUK Genel Tebliği (e-Belge düzenlemeleri); 589 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) ile değişik 509 Sıra No.lu Tebliğ IV.2.4.3 bölümü.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 231, 232 ve 242; 509 Sıra No.lu VUK Genel Tebliği (e-Belge düzenlemeleri); 589 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>) ile değişik 509 Sıra No.lu Tebliğ IV.2.4.3 bölümü.</p>
 HTML,
     'faq' => [
         ['q' => 'GİB şifrem kaydediliyor mu?', 'a' => 'Hayır. Şifreniz yalnızca giriş isteğini GİB\'e iletmek için kullanılır ve veritabanına, dosyaya, çereze veya kayıtlara yazılmaz. GİB\'in verdiği oturum anahtarı şifrelenmiş olarak yalnızca oturumunuz süresince tutulur.'],

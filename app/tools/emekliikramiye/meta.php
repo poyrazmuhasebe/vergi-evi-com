@@ -52,10 +52,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5434 sayılı T.C. Emekli Sandığı Kanunu md. 89 (emekli ikramiyesi), ek md. 70 (ek ödeme oranları; 7417 s.K. md. 2), ek md. 82 (4/1-c'liler), geç. md. 226 (6770 s.K., RG 27.01.2017).</li>
-<li>5510 sayılı Kanun geçici md. 4 ve md. 49 (itibari hizmet ikramiyede dikkate alınmaz).</li>
-<li>657 sayılı Devlet Memurları Kanunu md. 43 (gösterge cetveli).</li>
-<li>Anayasa Mahkemesi 25.12.2014 tarihli E.2013/111, K.2014/195 sayılı kararı (RG 07.01.2015).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5434&amp;MevzuatTur=1&amp;MevzuatTertip=3">5434 sayılı T.C. Emekli Sandığı Kanunu</a> md. 89 (emekli ikramiyesi), ek md. 70 (ek ödeme oranları; 7417 s.K. md. 2), ek md. 82 (4/1-c'liler), geç. md. 226 (6770 s.K., <a href="https://www.resmigazete.gov.tr/eskiler/2017/01/20170127.htm">RG 27.01.2017</a>).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> geçici md. 4 ve md. 49 (itibari hizmet ikramiyede dikkate alınmaz).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 43 (gösterge cetveli).</li>
+<li>Anayasa Mahkemesi 25.12.2014 tarihli E.2013/111, K.2014/195 sayılı kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2015/01/20150107.htm">RG 07.01.2015</a>).</li>
 <li>Hazine ve Maliye Bakanlığı mali ve sosyal haklar genelgeleri (2026 Ocak Sıra No 1, Temmuz Sıra No 5) ve ÇSGB kıdem tazminatı tavanı hesap belgeleri.</li>
 </ul>
 <p>Hesaplama bilgilendirme amaçlıdır; kesin tutar SGK'nın ikramiye ödeme yazısıyla belirlenir. Makam, görev ve temsil tazminatı alanlar, özel kanunlu kadrolar (hakim, savcı, TSK, emniyet, öğretim üyesi), ek md. 73'teki altı ay kesenek şartı ve katsayı farkı ödemesi (yaş haddi, malullük, ölüm) bu hesabın kapsamı dışındadır. Gelir ve damga vergisi kesintisi gösterilmez. 2027 katsayıları yayımlanmadan 2027 tarihli emeklilik için hesap yapılmaz. Son kontrol: 01.12.2026.</p>

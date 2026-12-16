@@ -35,7 +35,10 @@ final class PageController extends Controller
      */
     public static function modified(array $page): ?string
     {
-        $d = array_filter([Seo::contentDate($page), RateWidgets::dataDate((string) ($page['content'] ?? ''))]);
+        $content = (string) ($page['content'] ?? '');
+        $d = array_filter([Seo::contentDate($page), RateWidgets::dataDate($content),
+            // Değişiklik günlüğü kendi kayıtlarından üretilir: sayfanın tarihi en son olayın tarihidir
+            str_contains($content, '{{tablo:degisiklik-gunlugu}}') ? \App\Core\DegisiklikGunlugu::sonTarih() : null]);
         return $d ? (string) max($d) : null;
     }
 
@@ -325,7 +328,26 @@ final class PageController extends Controller
                 'about' => Seo::organizationSchema(false),
                 'mainEntity' => ['@id' => url('/') . '#organization'],
             ]);
+            // Hazırlayan kişinin tam düğümü yalnız burada (diğer sayfalar @id ile başvurur): ad ve sayfadaki bölümün adresi.
+            // Meslek unvanı, jobTitle ya da hasCredential bilerek yoktur.
+            if (($kisi = Seo::personRef()) !== null) {
+                $seo->addSchema($kisi + ['url' => Seo::personId()]);
+            }
             $seo->faq(self::faqFrom($html));
+        } elseif ($sec === '') {
+            // Diğer kurumsal/yasal sayfalar: WebPage (iletişimde ContactPage) + içerik tarihi; @id Seo::graph'ta sayfa adresinden.
+            $seo->addSchema(array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => $slug === 'iletisim' ? 'ContactPage' : 'WebPage',
+                'name' => $page['title'],
+                'url' => url($path),
+                'description' => Seo::fill($seo->description, $seo->routeKey),
+                'inLanguage' => 'tr-TR',
+                'isPartOf' => ['@id' => url('/') . '#website'],
+                'breadcrumb' => ['@id' => url($path) . '#breadcrumb'],
+                'publisher' => Seo::orgRef(),
+                'dateModified' => $mod ? date('c', (int) strtotime($mod)) : null,
+            ], static fn ($v) => $v !== null && $v !== ''));
         }
         $this->view('pages/page', ['seo' => $seo, 'page' => $page, 'html' => $html, 'modified' => $mod]);
     }

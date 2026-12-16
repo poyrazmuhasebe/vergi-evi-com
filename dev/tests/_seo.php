@@ -28,6 +28,10 @@ foreach (require ROOT_PATH . '/database/content/seo.php' as $seoK => [$seoT, $se
     }
     $seoT = str_replace('{Yıl}', '2026', (string) App\Core\CardValue::fill($seoT));
     $seoD = (string) App\Core\CardValue::fill($seoD);
+    // Haberler: kurum adları koddaki kaynak listesinden (HaberController)
+    $seoKurum = ['{kurumlar}' => App\Core\Duyurular::kurumMetni(true), '{kurumlar_tam}' => App\Core\Duyurular::kurumMetni()];
+    $seoT = strtr($seoT, $seoKurum);
+    $seoD = strtr($seoD, $seoKurum);
     $seoD = str_replace('{Yıl}', '2026', $seoD);
     // kurum:<slug> yalnız kısa başlık taşır (açıklama boş → KurumController üretir)
     if (mb_strlen($seoT) > 60 || (!(str_starts_with($seoK, 'kurum:') && $seoD === '') && (mb_strlen($seoD) < 140 || mb_strlen($seoD) > 160))) {
@@ -57,7 +61,8 @@ $eq('seo yer tutucu: kira başlığı ay ve oranla çözülür',
     (bool) preg_match('/^Kira Artış Oranı \p{Lu}\p{Ll}+ \d{4}: %\d+,\d{2}$/u', (string) App\Core\CardValue::fill('Kira Artış Oranı {{kira:uygulama-ay}}: %{{kira:oran}}')), true);
 $eq('seo yer tutucu: bilinmeyen anahtar null', App\Core\CardValue::fill('X {{yok:yok}}'), null);
 
-// Cümle içi küçük harf: kısaltma korunur, "İ" Türkçe kurala göre küçülür (mb_strtolower('İ') "i̇" üretir)
+// Cümle içi küçük harf: yalnız cins sözcükler (santral, çağrı merkezi…) küçülür; kısaltma ve özel ad korunur, birleşik nokta (U+0307) oluşmaz
 $seoKc = new ReflectionMethod(App\Controllers\KurumController::class, 'cumleIci');
-$eq('kurum açıklaması: kısaltma korunur, birleşik nokta yok', [$seoKc->invoke(null, 'VİMER (Yurt İçi)'), $seoKc->invoke(null, 'İTO Çağrı Merkezi')],
-    ['VİMER (yurt içi)', 'İTO çağrı merkezi']);
+$seoKcSonuc = [$seoKc->invoke(null, 'VİMER Çağrı Hattı'), $seoKc->invoke(null, 'İTO Çağrı Merkezi'), $seoKc->invoke(null, 'Dikmen Yerleşkesi Santral')];
+$eq('kurum açıklaması: kısaltma ve özel ad korunur, birleşik nokta yok', [...$seoKcSonuc, str_contains(implode('', $seoKcSonuc), "\u{0307}")],
+    ['VİMER çağrı hattı', 'İTO çağrı merkezi', 'Dikmen Yerleşkesi santral', false]);

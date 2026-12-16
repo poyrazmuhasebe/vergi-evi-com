@@ -6,7 +6,7 @@ return [
     // Ana bölümler
     'home' => [
         'Site Adı: KDV, Maaş, Kıdem ve Vergi Hesaplama Araçları',
-        'Site Adı (alanadi.com): 100\'ü aşkın ücretsiz vergi, muhasebe ve bordro hesaplama aracı, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.',
+        'Site Adı (alanadi.com): ücretsiz vergi, muhasebe ve bordro hesaplama araçları, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.',
     ],
     'hub' => [
         'Tüm Muhasebe ve Vergi Hesaplama Araçları Listesi',
@@ -24,12 +24,19 @@ return [
         '{yil} Beyanname ve Ödeme Takvimi: KDV, Muhtasar, SGK', // {yil}: gösterilen yıllar (TakvimController), ör. "2026–2027"
         '{yil} vergi beyanname ve ödeme son günleri: KDV, muhtasar ve prim hizmet, damga, geçici vergi, gelir ve kurumlar vergisi, SGK ve e-Defter; takvime ekleyin.',
     ],
+    // {kurumlar}: çekilen kurumların kısa adları, {kurumlar_tam}: "A, B ve C" (HaberController; App\Core\Duyurular::kurumMetni).
+    // Kurum adı sabit yazılmaz: çekilmeyen bir kurum başlıkta vaat edilmesin, kaynak eklenince metin kendiliğinden uysun; kısa liste
+    // başlığa sığsın diye önek kısa ("Duyurular:", sekiz kurumla 56 karakter).
+    'haberler' => [
+        'Duyurular: {kurumlar}',
+        'Yalnız resmî kurum sitelerinden toplanan duyurular ({kurumlar_tam}): başlık, tarih ve kurumun kendi sayfasına bağlantı.',
+    ],
     // Kapsam (mevcut kurulumlara migration 0092): kurumların ~%94'ü ve numaraların %99'u İstanbul; Ankara'da yalnız
-    // bakanlık/başkanlık santralleri, ülke geneli iki hat. Başlık arama niyetini (vergi dairesi / SGK telefonu) ve kapsamı birlikte
-    // söyler; H1 ("Resmî Kurum Numaraları") ve sayfa alt başlığı (kurumlar.php, veriden) ayrı. Başka il eklenirse bu ikisi güncellenmeli.
+    // bakanlık/başkanlık santralleri, ülke geneli iki hat. Başlık arama niyetini (vergi dairesi / SGK telefonu, dahili numara) ve
+    // İstanbul kapsamını söyler (Ankara'daki birkaç santral aramada aranan bilgi değil, açıklamaya alınmadı); H1 ("Resmî Kurum Numaraları") ve sayfa alt başlığı (kurumlar.php, veriden) ayrı. Başka il eklenirse bu ikisi güncellenmeli.
     'page:kurum-numaralari' => [
-        'İstanbul Vergi Dairesi ve SGK Telefon Numaraları',
-        "İstanbul vergi daireleri ve SGK merkezleri ile Ankara'daki bakanlık ve başkanlık santrallerinin numaraları; VİMER 189 ve ALO 170 dahil, ilçeye göre arama.",
+        'İstanbul Vergi Dairesi ve SGK Telefonları, Dahili Numaralar',
+        'İstanbul vergi daireleri ve SGK merkezlerinin santral ve servis dahili numaraları; VİMER 189 ve ALO 170. Kurum, ilçe ya da servise göre arayın.',
     ],
     // Oran sayfası açıklaması (migration 0091): ilk paragraftan otomatik açıklama (PageController::describe) bu sayfada
     // tam cümleye sığmıyor. Oran/tutar İÇERMEZ (kurlar her gün değişir; sabit sayı bayatlar). Başlık boş: sayfa başlığı kullanılır.
@@ -43,6 +50,44 @@ return [
     'kurum:gelir-idaresi-baskanligi-e-belge-uygulamalari' => ['e-Fatura ve e-Arşiv Destek Hattı: GİB e-Belge Telefonları', ''],
     'kurum:sosyal-guvenlik-kurumu-baskanligi' => ['SGK Başkanlığı (Sosyal Güvenlik Kurumu) Telefon Numaraları', ''],
     'kurum:sureyyapasa-saglik-sosyal-guvenlik-merkezi' => ['Süreyyapaşa Sağlık Sosyal Güvenlik Merkezi Telefonları', ''],
+    // En çok aranan kurum sayfaları: başlık aranan sözcüğü öne alır ("iletişim", "nerede", "SGM", "kodu"). Açıklaması boş olanlarda
+    // KurumController::aciklamaUret kullanılır; dolu olanlar kurum verisinde bulunan bilgiyi söyler (GİB açıklamasındaki VİMER hattı
+    // sayfadaki "Sık aranan ilgili hatlar" bölümünde ve cevap cümlesinde var). Kurumun kendisiymiş gibi konuşulmaz ("resmî site" yok).
+    'kurum:istanbul-defterdarligi' => [
+        'İstanbul Defterdarlığı İletişim: Adres, Santral ve Faks',
+        'İstanbul Defterdarlığı santrali 0212 453 82 00; faks ve Vatan Caddesi (Fatih) adresi GİB adres rehberinden. İstanbul vergi dairesi numaraları da burada.',
+    ],
+    'kurum:gelir-idaresi-baskanligi' => [
+        'Gelir İdaresi Başkanlığı Nerede? Adres, Telefon, VİMER 189',
+        "GİB Ankara (Çankaya) adresi, santral 0312 415 30 00 ve faks; vergi soruları için VİMER 189 hattı. Bilgiler GİB'in resmî adres rehberinden derlenmiştir.",
+    ],
+    'kurum:hazine-ve-maliye-bakanligi' => [
+        'Hazine ve Maliye Bakanlığı İletişim: Santral ve Adresler',
+        'Hazine ve Maliye Bakanlığı Dikmen Yerleşkesi santrali 0312 415 29 00, Emek Yerleşkesi 0312 204 60 00 ve adresleri; hmb.gov.tr iletişim sayfasından.',
+    ],
+    'kurum:istanbul-ticaret-odasi' => [
+        'İTO İletişim: Çağrı Merkezi 444 0 486, KEP ve Adres',
+        "İstanbul Ticaret Odası çağrı merkezi 444 0 486, NACE kodu ve üye bilgileri güncelleme hatları, KEP adresi ve adres; İTO'nun iletişim sayfasından derlendi.",
+    ],
+    'kurum:istanbul-ticaret-sicili-mudurlugu' => [
+        'İstanbul Ticaret Sicili Müdürlüğü İletişim ve Telefon',
+        'İstanbul Ticaret Sicili Müdürlüğü İTO bünyesindedir; işlemler için İTO çağrı merkezi 444 0 486. Ticaret sicili harçları ve kuruluş masrafı hesabı.',
+    ],
+    'kurum:topkapi-saglik-sosyal-guvenlik-merkezi' => ['Topkapı Sağlık SGM Telefon ve Adres (Zeytinburnu)', ''],
+    'kurum:fatih-sosyal-guvenlik-merkezi' => ['Fatih SGM (Sosyal Güvenlik Merkezi) Telefon ve Adres', ''],
+    // Bu iki dairede servisler dahili değil doğrudan numarayla aranır: başlık "dahili" demez
+    'kurum:rihtim-veraset-ve-harclar-vergi-dairesi' => ['Rıhtım Veraset ve Harçlar VD Telefon, Servisler ve Kodu', ''],
+    'kurum:tuna-vergi-dairesi' => ['Tuna Vergi Dairesi Telefon, Servis Numaraları ve Kodu', ''],
+    // Karşılaştırma için eski kalıpta sabit tutulan iki sayfa: başlık ve açıklama, açıklama üreteci değişmeden önceki çıktıdır.
+    // Kurumun santrali ya da servisleri değişirse bu metin elle güncellenir (üretece bırakılmaz).
+    'kurum:bakirkoy-vergi-dairesi' => [
+        'Bakırköy Vergi Dairesi Telefon Numaraları',
+        'Bakırköy Vergi Dairesi telefon numaraları: santral 0212 453 82 00, Müdür, Özlük, Vergilendirme Servisi ve diğer servislerin dahili numaraları.',
+    ],
+    'kurum:buyukcekmece-vergi-dairesi' => [
+        'Büyükçekmece Vergi Dairesi Telefon Numaraları',
+        'Büyükçekmece Vergi Dairesi telefon numaraları: santral 0212 881 33 65, Müdür, Çatalca Dış Vezne — Müdür, Özlük ve diğer servislerin dahili numaraları.',
+    ],
 
     // Kategoriler
     'category:vergi-hesaplamalari' => [
@@ -263,6 +308,14 @@ return [
         'Hakkımızda: Site Adı Nedir, Kim Hazırlıyor?',
         'Site Adı (alanadi.com) nedir, kim hazırlıyor, veriler nereden alınıyor? Ücretsiz ve bağımsız bir hesaplama platformu; resmî bir kurum değildir.',
     ],
+    'page:hesaplama-yontemi-ve-kaynaklar' => [
+        'Hesaplama Yöntemi ve Kaynaklar',
+        'Site Adı araçlarında sonuç nasıl üretilir, oran ve tutarlar hangi resmî kaynaktan alınır, Son güncelleme ve kaynak karşılaştırma tarihleri ne demektir.',
+    ],
+    'page:degisiklik-gunlugu' => [
+        'Değişiklik Günlüğü: Son 90 Günün Güncellemeleri',
+        'Son 90 günde güncellenen hesaplama araçları, oran ve rehber sayfaları ile yayına alınan oran ve tutarlar; liste sitenin kayıtlarından otomatik üretilir.',
+    ],
     'page:editoryal-ilkeler' => [
         'Editoryal İlkeler: Formül, Kaynak ve Güncelleme',
         'Hesaplama araçlarında formüllerin mevzuat dayanağı, oran ve tutarların resmî kaynaklardan alınması, kontrol ve güncelleme süreci ile hata düzeltme ilkeleri.',
@@ -298,7 +351,7 @@ return [
         '2027 gelir vergisi dilimleri ve oranları; ücret ve ücret dışı gelir tarifeleri, 3. dilimdeki fark, kümülatif matrah ve 2026 tarifesiyle karşılaştırma tablosu.',
     ],
     'page:sgk-taban-tavan' => [
-        '2027 SGK Taban ve Tavan: Prime Esas Kazanç Sınırları',
+        'SGK Tavanı ve Tabanı 2027: Prime Esas Kazanç Sınırları',
         '2027 SGK prime esas kazanç tabanı ve tavanı, işçi ve işveren prim oranları; 2026 değerleri, asgari ücrete bağlı hesaplama yöntemi ve Bağ-Kur sınırlarına etkisi.',
     ],
     // Oran sayfalarında başlık ve açıklama {{ad:anahtar}} yer tutucusu taşıyabilir (PageController::show çözer; içerikteki
@@ -379,6 +432,10 @@ return [
     'page:kagit-fatura-kalkiyor-2027' => [
         'Kâğıt Fatura Kalkıyor mu? 2027 e-Arşiv Zorunluluğu',
         '1 Ocak 2027 itibarıyla işletme ve basit usul mükellefleri dahil faturaların tutarı ne olursa olsun e-Arşiv olarak düzenlenmesi; kapsam ve geçiş adımları.',
+    ],
+    'page:bilanco-esasina-gecis-2027' => [
+        '2027\'de Bilanço Esasına Kimler Geçiyor? 2026 Hadleri',
+        '2026 hadleri: alış 2,5 milyon, satış 3,5 milyon, hizmet 1,2 milyon TL. %20 ve iki yıl kuralı, karma faaliyet örneği, e-Defter ve yıl sonu adımları.',
     ],
     'page:e-fatura-e-arsiv-zorunlulugu' => [
         'e-Fatura ve e-Arşiv Zorunluluğu {Yıl}: Eşikler ve Tarihler',
@@ -505,7 +562,7 @@ return [
         'Hastalık, iş kazası ve analık raporunda SGK geçici iş göremezlik ödeneğini gün sayısı ve kazancınıza göre hesaplayın; ayakta ve yatarak tedavi ayrımıyla.',
     ],
     'tool:harcirah-hesaplama' => [
-        'Harcırah Hesaplama {Yıl}: Gündelik ve Yolluk',
+        'Memur Harcırahı Hesaplama {Yıl}: Gündelik ve Yolluk',
         'Yurt içi geçici görev yolluğunda gündelik, konaklama ve yol giderinden oluşan harcırahı kadro derecesi ve gün sayısına göre örnekle hesaplayın.',
     ],
     'tool:kisa-calisma-odenegi-hesaplama' => [
@@ -588,8 +645,8 @@ return [
     ],
     // Ticari Hesaplamalar
     'tool:gun-hesaplama' => [
-        'Gün Hesaplama: İki Tarih Arası Kaç Gün?',
-        'İki tarih arasındaki gün, hafta ve ay farkını hesaplayın ya da bir tarihe gün ekleyip çıkarın; başlangıç gününü dahil etme seçeneği ve örneklerle.',
+        'Gün Hesaplama: İki Tarih Arası Kaç Gün? Tarihe Gün Ekle',
+        'İki tarih arasındaki gün, hafta ve ay farkını bulun ya da bir tarihe gün ekleyip çıkarın: 90 gün sonra hangi tarih? Başlangıç günü dahil seçeneğiyle.',
     ],
     'tool:zam-hesaplama' => [
         'Zam Hesaplama: Yüzde Zam ve İndirim Oranı',
@@ -604,8 +661,8 @@ return [
         'Araç satışı, vekâletname ve sözleşmelerde noter harcı, değerli kâğıt bedeli ve noter ücretini {Yıl} tarifesiyle hesaplayın; kalem kalem döküm ve toplam.',
     ],
     'tool:smmm-ucret-tarifesi-hesaplama' => [
-        'SMMM Ücret Tarifesi {Yıl}: Muhasebe ve Beyanname Ücreti',
-        'Asgari ücret tarifesine göre il grubu, mükellef türü ve işçi sayısından aylık muhasebe ücretini, beyanname ve işlem ücretlerini KDV ve stopajla hesaplayın.',
+        'SMMM Ücret Tarifesi {Yıl}: Defter Tutma ve Beyanname Ücreti',
+        '{Yıl} asgari ücret tarifesine göre basit usul, işletme ve bilanço defteri tutma ücretini il grubu ve işçi sayısıyla hesaplayın; beyanname ücreti ve KDV.',
     ],
     'tool:yuzde-hesaplama' => [
         'Yüzde Hesaplama: Yüzde Kaç, Artış ve Azalış',
@@ -642,8 +699,8 @@ return [
     ],
     // Doğrulama Araçları
     'tool:vergi-dairesi-kodlari' => [
-        'Vergi Dairesi Kodları Listesi: İl ve İlçeye Göre',
-        'İl ve ilçeye göre vergi dairesi adları ve kodlarının aranabilir listesi; e-Beyanname, e-Fatura ve banka ödemelerinde kullanılan vergi dairesi kodunu bulun.',
+        'Vergi Dairesi Kodu Nedir, Nerede Yazar? İl İl Kod Listesi',
+        'Vergi dairesi kodu, dairenize verilen 6 haneli koddur; ilk 3 hane il plakasıdır. Vergi levhanızdaki daire adını yazın, kodunu GİB listesinden bulun.',
     ],
     // Yeni araçlar Y1 (2026-12-02, migration 0053)
     'tool:enflasyon-hesaplama' => [
@@ -684,7 +741,7 @@ return [
     ],
     'tool:emekli-ikramiyesi-hesaplama' => [
         'Memur Emekli İkramiyesi Hesaplama {Yıl} (4/c)',
-        'Memur emekli ikramiyesini derece, kademe, ek gösterge ve hizmet yılına göre {Yıl} katsayılarıyla hesaplayın; ikramiyeye giren beş unsurun dökümü.',
+        'Memur (4/c) emekli ikramiyesini derece, kademe, ek gösterge ve hizmet yılına göre {Yıl} katsayılarıyla hesaplayın; beş unsurun dökümü ve örnekler.',
     ],
     'tool:asgari-iscilik-hesaplama' => [
         'SGK Asgari İşçilik Hesaplama {Yıl}: İnşaat ve İhale',
@@ -765,7 +822,7 @@ return [
     ],
     // P2: şirket kuruluş masrafı
     'tool:sirket-kurulus-masrafi-hesaplama' => [
-        'Şirket Kuruluş Masrafı Hesaplama {Yıl}: Harç ve TTSG İlanı',
+        'Şirket Kuruluş Masrafı Hesaplama {Yıl}: Ticaret Sicil Harcı',
         'Limited, anonim ve şahıs şirketi kuruluşunda, adres değişikliği, şube ve kapanışta ticaret sicili harcını, TTSG ilanını ve İTO oda ücretlerini hesaplayın.',
     ],
 ];

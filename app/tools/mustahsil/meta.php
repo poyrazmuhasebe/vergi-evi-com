@@ -63,7 +63,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 235; 193 sayılı Gelir Vergisi Kanunu md. 94/11; 2009/14592 sayılı Bakanlar Kurulu Kararı; 5510 sayılı Kanun md. 4/1-b ve 88; Tarımsal Ürün Bedellerinden Kesinti Tebliği (RG 01.03.2013, 28574; geçici 3. madde RG 05.04.2024, 32511 ile değişik); 5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu. Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 235; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94/11; 2009/14592 sayılı Bakanlar Kurulu Kararı; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 4/1-b ve 88; Tarımsal Ürün Bedellerinden Kesinti Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2013/03/20130301.htm">RG 01.03.2013, 28574</a>; geçici 3. madde <a href="https://www.resmigazete.gov.tr/eskiler/2024/04/20240405.htm">RG 05.04.2024, 32511</a> ile değişik); 5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu. Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Müstahsil makbuzunda stopaj oranı kaç?', 'a' => 'Borsa dışı zirai ürünlerde %4, borsada tescilli ürünlerde %2; hayvan ve hayvansal ürünlerde borsa dışı %2, borsada tescilli %1. 100.000 TL\'lik borsa dışı buğdayda stopaj 4.000 TL\'dir.'],

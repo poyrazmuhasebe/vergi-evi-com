@@ -73,7 +73,7 @@ $dilimMetni = static function (?array $d): string {
   </form>
 
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span data-o-baslik><?= $in['yon'] === 'geri' ? 'Vergisiz fiyat' : 'Anahtar teslim fiyat' ?></span><b data-o="ana"><?= $v ? $T($in['yon'] === 'geri' ? $v['matrah'] : $v['toplam']) : ($hata ? '—' : $T(0)) ?></b></div>
+    <div class="result-main" aria-live="polite"><span data-o-baslik><?= $in['yon'] === 'geri' ? 'Vergisiz fiyat' : 'Anahtar teslim fiyat' ?></span><b data-o="ana"><?= $v ? $T($in['yon'] === 'geri' ? $v['matrah'] : $v['toplam']) : '—' ?></b></div>
     <table class="tbl" id="otv-sonuc">
       <caption class="sr-only">ÖTV hesap sonucu</caption>
       <tbody>

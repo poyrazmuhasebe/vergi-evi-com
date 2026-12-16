@@ -15,7 +15,7 @@ foreach ($hata ? Calculator::HATA_ALAN : [] as $k => $a) {
     }
 }
 $inv = static fn (string $n): string => in_array($n, $hataAlan, true) ? ' aria-invalid="true" aria-describedby="yemekyol-hata"' : '';
-$h = static fn (?array $r, string $k): string => $hata ? '—' : tl($r[$k] ?? 0);
+$h = static fn (?array $r, string $k): string => ($hata || $sonuc === null) ? '—' : tl($r[$k] ?? 0);
 $f = static fn (float $n): string => App\Core\Num::format($n, 2);
 $satirlar = ['aylik' => 'Aylık ödeme', 'gvIst' => 'Gelir vergisi istisnası', 'gvTabi' => 'Ücrete eklenen (GV ve damga)', 'sgkIst' => 'SGK prim istisnası', 'sgkTabi' => 'SGK primine tabi'];
 $gvYemekKart = $p['yemek'] * (1 + $p['kdv'] / 100);
@@ -77,7 +77,7 @@ $gvYemekKart = $p['yemek'] * (1 + $p['kdv'] / 100);
   </form>
 
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span>Ücrete eklenecek tutar (GV matrahı)</span><b data-o="ana"><?= $hata ? '—' : tl($v['toplam']['gvTabi'] ?? 0) . ' TL' ?></b></div>
+    <div class="result-main" aria-live="polite"><span>Ücrete eklenecek tutar (GV matrahı)</span><b data-o="ana"><?= ($hata || $sonuc === null) ? '—' : tl($v['toplam']['gvTabi'] ?? 0) . ' TL' ?></b></div>
     <div class="table-wrap" tabindex="0" aria-label="Yemek ve yol istisnası tablosu, yatay kaydırılabilir">
       <table class="tbl" id="yemekyol-sonuc">
         <caption class="sr-only">Yemek ve yol istisnası aylık hesap sonucu</caption>
@@ -89,7 +89,7 @@ $gvYemekKart = $p['yemek'] * (1 + $p['kdv'] / 100);
               <td class="r" data-o="yol-<?= e($k) ?>"><?= $h($v['yol'] ?? null, $k) ?></td>
               <td class="r" data-o="toplam-<?= e($k) ?>"><?= $h($v['toplam'] ?? null, $k) ?></td></tr>
           <?php endforeach; ?>
-          <tr><td>Damga vergisi (aşan kısım, binde <?= e($f($p['damga'])) ?>)</td><td></td><td></td><td class="r" data-o="damga"><?= $hata ? '—' : tl($v['damga'] ?? 0) ?></td></tr>
+          <tr><td>Damga vergisi (aşan kısım, binde <?= e($f($p['damga'])) ?>)</td><td></td><td></td><td class="r" data-o="damga"><?= ($hata || $sonuc === null) ? '—' : tl($v['damga'] ?? 0) ?></td></tr>
         </tbody>
       </table>
     </div>

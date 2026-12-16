@@ -4,7 +4,7 @@ $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
 $v = $sonuc ?? ['brut' => 0, 'stopaj' => 0, 'net' => 0, 'kdv' => 0, 'tahsil' => 0];
 // Hata varsa sıfır yerine boş sonuç gösterilir (JS'deki temizle(false) ile aynı).
-$tlv = static fn (float $n): string => $hata ? '—' : tl($n) . ' TL';
+$tlv = static fn (float $n): string => ($hata || $sonuc === null) ? '—' : tl($n) . ' TL';
 $etiket = ['brut' => 'Brüt ücret', 'net' => 'Net ücret (eline geçecek)', 'tahsil' => 'Tahsil edilecek toplam'];
 $oranTxt = static fn (float $n): string => str_replace('.', ',', (string) $n);
 // Erişilebilirlik: hata mesajı → hatalı alan(lar); aynı tablo betikte de kullanılır (JS ve sunucu aynı alanları işaretler).

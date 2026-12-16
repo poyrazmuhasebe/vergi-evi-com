@@ -59,9 +59,9 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>193 sayılı GVK geçici 67. madde; 2006/10731 sayılı BKK</li>
-<li>2382 sayılı CK (finansman bonosu %15, RG 24.05.2020); 10041 sayılı CK (yatırım fonları %17,5; RG 09.07.2025), 9487 sayılı CK (01.02.2025), 11107 sayılı CK (RG 27.03.2026/33206; TEFAS dışı serbest hisse yoğun fonlar)</li>
-<li>4936 sayılı CK (DİBS %0, 22.12.2021'den itibaren iktisap); 11444 sayılı CK (RG 20.06.2026/33286; DİBS ve kamu kira sertifikalarında %0 oranın 31.12.2026'ya uzatılması)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı GVK</a> geçici 67. madde; 2006/10731 sayılı BKK</li>
+<li>2382 sayılı CK (finansman bonosu %15, <a href="https://www.resmigazete.gov.tr/eskiler/2020/05/20200524.htm">RG 24.05.2020</a>); 10041 sayılı CK (yatırım fonları %17,5; <a href="https://www.resmigazete.gov.tr/eskiler/2025/07/20250709.htm">RG 09.07.2025</a>), 9487 sayılı CK (01.02.2025), 11107 sayılı CK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/03/20260327.htm">RG 27.03.2026/33206</a>; TEFAS dışı serbest hisse yoğun fonlar)</li>
+<li>4936 sayılı CK (DİBS %0, 22.12.2021'den itibaren iktisap); 11444 sayılı CK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/06/20260620.htm">RG 20.06.2026/33286</a>; DİBS ve kamu kira sertifikalarında %0 oranın 31.12.2026'ya uzatılması)</li>
 <li>GİB, GVK Geçici 67. Madde Uygulaması Gerçek Kişilere Yönelik Vergi Rehberi (Şubat 2026, Yayın No 598)</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar yürürlükteki stopaj oranlarıdır; aracı kurumun uyguladığı oran esastır. Son kontrol: 15.12.2026.</p>

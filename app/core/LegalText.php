@@ -22,6 +22,7 @@ final class LegalText
         if ($base !== '') {
             $html = str_replace('href="/', 'href="' . e($base) . '/', $html);
         }
+        $html = self::kaynakKontrolu($html);
         if (!str_contains($html, '{{')) {
             return $html;
         }
@@ -46,6 +47,8 @@ final class LegalText
             // WhatsApp mesajlarını yanıtlayan mali müşavir/ofis (isteğe bağlı ayar; işleten değildir): doluysa adı, boşsa genel ifade.
             'whatsapp_yanitlayan' => $v('whatsapp_yanitlayan') !== '' ? e($v('whatsapp_yanitlayan')) : 'bir mali müşavir',
             'site_adi' => e(Settings::get('site_name', 'Site Adı')),
+            // Yayındaki hesaplama aracı sayısı (Tools::hesapAraciMi; llms.txt ve alt bilgiyle aynı tanım)
+            'arac_sayisi' => static fn (): string => (string) count(Tools::yayindakiHesapAraclari()),
             'site_adresi' => e(url('/')),
             'earsiv_dakika' => (string) self::earsivDakika(),
             'oturum_dakika' => (string) self::oturumDakika(),
@@ -65,6 +68,26 @@ final class LegalText
             Logger::error('İçerik yer tutucusu çözülemedi', ['yer_tutucu' => mb_substr($m[0], 0, 80)]);
             return '';
         }, $html);
+    }
+
+    /**
+     * Metindeki "Son kontrol: GG.AA.YYYY" (ve "Son kontrol tarihi …" biçimleri) sayfa başındaki "Son güncelleme" tarihiyle yan yana
+     * iki ayrı güncellik iddiası gibi okunuyordu: biri içeriğin değiştiği gün, öteki kaynak metinlerin karşılaştırıldığı gün.
+     * Sayfanın tek güncellik tarihi "Son güncelleme"dir; içerikteki tarih ne olduğunu açıkça söyleyen ifadeye çevrilir ve makine
+     * okunur <time> ile işaretlenir. Kaynak metinler değişmez; panelde yazılan biçim de aynı şekilde gösterilir. Yalnız cümle ya da
+     * parantez başındaki ifade çevrilir ("dayanak eşlemesi son kontrol" gibi cümle içi kullanım olduğu gibi kalır).
+     */
+    public static function kaynakKontrolu(string $html): string
+    {
+        if (stripos($html, 'on kontrol') === false) {
+            return $html;
+        }
+        return (string) preg_replace_callback(
+            '~(?<=>|\(|\. |^)([Ss])on kontrol(?: tarihi)?:? ?(\d{2})\.(\d{2})\.(\d{4})~u',
+            static fn (array $m): string => ($m[1] === 'S' ? 'Kaynaklarla' : 'kaynaklarla') . ' son karşılaştırma: <time datetime="'
+                . $m[4] . '-' . $m[3] . '-' . $m[2] . '">' . $m[2] . '.' . $m[3] . '.' . $m[4] . '</time>',
+            $html
+        );
     }
 
     /**

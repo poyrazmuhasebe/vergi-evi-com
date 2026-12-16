@@ -346,7 +346,7 @@ $idSeo = require ROOT_PATH . '/database/content/seo.php';
 [$idKT, $idKD] = $idSeo['page:kurum-numaralari'];
 $eq('C4: kurum numaraları başlığı ≤ 60 ve kapsamı söyler; açıklama 140–160', [
     mb_strlen($idKT) <= 60, str_contains($idKT, 'İstanbul'), mb_strlen($idKD) >= 140 && mb_strlen($idKD) <= 160,
-    str_contains($idKD, 'İstanbul') && str_contains($idKD, 'Ankara') && str_contains($idKD, 'VİMER 189') && str_contains($idKD, 'ALO 170'),
+    str_contains($idKD, 'İstanbul') && str_contains($idKD, 'dahili') && str_contains($idKD, 'VİMER 189') && str_contains($idKD, 'ALO 170'),
     $idDb->fetch('SELECT title, description FROM seo_meta WHERE route_key = ?', ['page:kurum-numaralari']),
 ], [true, true, true, true, ['title' => $idKT, 'description' => $idKD]]);
 $eq('C4: <title> ve meta açıklama sayfada; H1 korunur', [
@@ -384,8 +384,10 @@ $idGeri = [
 $idOranIcerik = require ROOT_PATH . '/database/content/oranlar.php';
 // 0092'nin yazdığı metin: içerik dosyası sonraki migration'ların eklemeleri geri alınarak bulunur (0097: kıdem tavanı sayfasına
 // dönem tablosu bölümü ve "Kaynaklar" listesinde resmî kaynak bağlantıları; 0105: kira artışı sayfasından çıkan özel gösterge rakamı).
-$id92Metin = static function (string $slug) use ($idOranIcerik): string {
-    $m = (string) $idOranIcerik[$slug][1];
+$id0121Oncesi = require ROOT_PATH . '/dev/tests/veri/icerik-0121-oncesi.php';
+$id92Metin = static function (string $slug) use ($idOranIcerik, $id0121Oncesi): string {
+    // 0122: yıl durumu cümlesi ve kaynaklardaki resmî metin bağlantıları
+    $m = strtr(rtrim(str_replace("\r\n", "\n", (string) $idOranIcerik[$slug][1])), $id0121Oncesi['oranlar'][$slug] ?? []);
     if ($slug === 'kira-artis-orani') {
         $m = str_replace('Bazı haberlerde bu değerler kira artış oranı gibi verilebilir. Kira artışında',
             "Bazı haberlerde bu değerler kira artış oranı gibi verilebilir; örneğin Ekim 2026 için özel kapsamlı B göstergesinin 12 aylık ortalaması %30,45'tir. Kira artışında", $m);
@@ -405,6 +407,13 @@ $id92Metin = static function (string $slug) use ($idOranIcerik): string {
     if ($slug === 'damga-vergisi-oranlari') {
         $m = str_replace('Bugün yürürlükteki damga vergisi oranı sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}} olarak uygulanır. Beyannamelerdeki maktu tutar 2026\'da KDV',
             '2026\'da damga vergisi sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}}; KDV', $m);
+    }
+    // 0117: defter tutma hadleri sayfasında sınıf değiştirme cümlesi, madde atfı, mük. md. 414 kaynağı ve son kontrol tarihi
+    if ($slug === 'defter-tutma-hadleri') {
+        $m = (string) preg_replace('#<p>Hadler iş hacmine göre sınıf tespitine yarar\. İşletme hesabındaki tüccar[^\n]*</p>#u',
+            '<p>Hadler iş hacmine göre sınıf tespitine yarar. Sınıf değiştirme (VUK md. 179–180) iş hacminin birden fazla yıl hadlerin üstünde ya da altında kalmasına bağlıdır ve izleyen yılın başından itibaren hüküm doğurur; kendi durumunuz için araçtaki adımları izleyebilirsiniz. Ticaret şirketleri ve kooperatifler gibi md. 176\'da sayılanlar iş hacminden bağımsız olarak birinci sınıf tüccardır.</p>', $m);
+        $m = strtr($m, ['md. 176–181, mük. md. 298 ve mük. md. 414</li>' => 'md. 176–181 ve mük. md. 298</li>',
+            'Resmî Gazete ekinden okunmuştur. Son kontrol: 15.12.2026</p>' => 'Resmî Gazete ekinden okunmuştur. Son kontrol: 02.12.2026</p>']);
     }
     if ($slug === 'kidem-tazminati-tavani') {
         $m = (string) preg_replace("#<h2>Çıkış tarihine göre tavan[^<]*</h2>\n<p>[^<]*</p>\n\{\{tablo:kidem-tavan-donem\}\}\n#u", '', $m);

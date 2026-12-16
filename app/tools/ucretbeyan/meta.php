@@ -64,8 +64,8 @@ return [
 <p>Matrahın hangi gelir vergisi dilimine düştüğünü <a href="/araclar/gelir-vergisi-dilimleri">vergi dilimi hesaplama</a> aracında görebilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 86/1-b (beyan sınırları), md. 103 (tarife), md. 63 (ücretin safi tutarı), md. 23/18 (asgari ücret istisnası).</li>
-<li>Gelir Vergisi Genel Tebliği (Seri No: 319), md. 9/1 (Resmî Gazete 27.01.2022, sayı 31732): beyan gerektiğinde asgari ücret istisnası yıllık beyannamede uygulanmaz, yıl içinde istisna öncesi hesaplanan vergiler mahsup edilir.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 86/1-b (beyan sınırları), md. 103 (tarife), md. 63 (ücretin safi tutarı), md. 23/18 (asgari ücret istisnası).</li>
+<li>Gelir Vergisi Genel Tebliği (Seri No: 319), md. 9/1 (<a href="https://www.resmigazete.gov.tr/eskiler/2022/01/20220127.htm">Resmî Gazete 27.01.2022, sayı 31732</a>): beyan gerektiğinde asgari ücret istisnası yıllık beyannamede uygulanmaz, yıl içinde istisna öncesi hesaplanan vergiler mahsup edilir.</li>
 <li>Gelir İdaresi Başkanlığı, Ücret Geliri Elde Edenler İçin Vergi Rehberi (Şubat 2026, yayın no 586), bölüm 4.2.2 "Ücretin Yıllık Beyanname ile Beyan Edilmesi" ve 4.3.4 "Yıllık Beyanname Verilmesi Halinde İstisna Uygulaması".</li>
 </ul>
 <p>Son kontrol tarihi 01.12.2026.</p>

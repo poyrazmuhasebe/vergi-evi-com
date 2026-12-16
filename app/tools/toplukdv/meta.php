@@ -10,7 +10,7 @@ return [
     'icon' => 'percent',
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Ürün adı ve tutar sütunları Excel\'den yapıştırılınca her satırın KDV hariç, KDV ve KDV dahil tutarı ile oranlara göre toplamlar tek seferde çıkar. Sonucu tablo olarak kopyalayabilir ya da CSV olarak indirebilirsiniz.',
+    'intro' => 'Her satırda KDV hariç tutara oran kadar KDV eklenir, KDV dahil tutardan ise matrah 1 + oran / 100\'e bölünerek ayrılır. Excel\'den yapıştırılan ürün listesi satır satır bu kuralla hesaplanır, kuruş yuvarlaması satırda yapılır ve oranlara göre ayrı ara toplam çıkar.',
     'content' => <<<'HTML'
 <h2>Toplu KDV hesaplama ne işe yarar?</h2>
 <p>Fiyat listesi hazırlarken, tedarikçiden gelen KDV dahil listeyi muhasebe kaydına uygun hâle getirirken ya da bir teklifin KDV'li toplamını kontrol ederken onlarca satırı tek tek hesaplamak hem zaman alır hem de hataya açıktır. Bu araç, Excel'den ya da bir metin dosyasından yapıştırdığınız listenin her satırı için KDV hariç tutarı, KDV'yi ve KDV dahil tutarı hesaplar; altta oranlara göre ara toplamları verir. Satırlar tarayıcınızda hesaplanır, hiçbir yere kaydedilmez.</p>
@@ -57,7 +57,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı Katma Değer Vergisi Kanunu md. 20 (matrah), md. 24 (matraha dahil olan unsurlar) ve md. 28 (oranlar); oranlar 2007/13033 sayılı BKK eki listeler ve 7346 sayılı Cumhurbaşkanı Kararı (RG 10.07.2023) ile belirlenmiştir.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 20 (matrah), md. 24 (matraha dahil olan unsurlar) ve md. 28 (oranlar); oranlar 2007/13033 sayılı BKK eki listeler ve 7346 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2023/07/20230710.htm">RG 10.07.2023</a>) ile belirlenmiştir.</p>
 HTML,
     'faq' => [
         ['q' => 'Excel\'den kopyaladığım liste neden tanınmıyor?', 'a' => 'Her satırda en az bir tutar olmalı ve tutar son sütunda (oran sütunu varsa sondan bir önceki sütunda) bulunmalıdır. Ürün adı, tutar ve oran sütunlarını bu sırayla seçip kopyalayın. Okunamayan satırlar tabloda nedeniyle birlikte gösterilir.'],

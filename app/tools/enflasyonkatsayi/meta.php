@@ -51,7 +51,7 @@ return [
 
 <p>Yabancı paralı parasal kalemler bu katsayıyla değil dönem sonu kuruyla değerlenir; bunun için <a href="/araclar/doviz-degerleme-hesaplama">döviz değerleme hesaplama</a> aracını kullanın.</p>
 <h2>Yasal dayanak</h2>
-<p>213 sayılı VUK mükerrer 298/A, geçici 33 ve geçici 37. maddeler (7571 sayılı Kanun md. 34, RG 25.12.2025, 33118); 555 Sıra No.lu VUK Genel Tebliği (RG 30.12.2023, 32415 2. mükerrer) md. 17, 19, 35 ve 36; 12 Sıra No.lu Muhasebe Sistemi Uygulama Genel Tebliği (698 hesap). Endeksler: TÜİK Yİ-ÜFE (2003=100). Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı VUK</a> mükerrer 298/A, geçici 33 ve geçici 37. maddeler (7571 sayılı Kanun md. 34, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251225.htm">RG 25.12.2025, 33118</a>); 555 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2023/12/20231230M2.htm">RG 30.12.2023, 32415 2. mükerrer</a>) md. 17, 19, 35 ve 36; 12 Sıra No.lu Muhasebe Sistemi Uygulama Genel Tebliği (698 hesap). Endeksler: TÜİK Yİ-ÜFE (2003=100). Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Enflasyon düzeltme katsayısı nasıl bulunur?', 'a' => 'Bilanço ayının Yİ-ÜFE\'si, kalemin deftere kaydedildiği ayın Yİ-ÜFE\'sine bölünür ve sonuç virgülden sonra 5 haneye yuvarlanır. Aralık 2024 (3.746,52) ÷ Mart 2024 (3.252,79) = 1,15179.'],

@@ -26,13 +26,13 @@ $v = $sonuc ?? ['matrah' => 0, 'kdv' => 0, 'toplam' => 0];
     <button class="btn btn-primary btn-block" type="submit">KDV'yi hesapla</button>
   </form>
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span>Genel toplam (KDV dahil)</span><b data-out="toplam"><?= tl($v['toplam']) ?>&nbsp;TL</b></div>
+    <div class="result-main" aria-live="polite"><span>Genel toplam (KDV dahil)</span><b data-out="toplam"><?= $sonuc === null ? '—' : tl($v['toplam']) . '&nbsp;TL' ?></b></div>
     <table class="tbl" id="kdv-sonuc">
       <caption class="sr-only">KDV hesaplama sonucu</caption>
       <tbody>
-        <tr><td>Matrah (KDV hariç)</td><td class="r" data-out="matrah"><?= tl($v['matrah']) ?>&nbsp;TL</td></tr>
-        <tr><td>KDV (<span data-out="oran">%<?= (int) $oran ?></span>)</td><td class="r" data-out="kdv"><?= tl($v['kdv']) ?>&nbsp;TL</td></tr>
-        <tr class="total"><td>Genel toplam</td><td class="r" data-out="toplam2"><?= tl($v['toplam']) ?>&nbsp;TL</td></tr>
+        <tr><td>Matrah (KDV hariç)</td><td class="r" data-out="matrah"><?= $sonuc === null ? '—' : tl($v['matrah']) . '&nbsp;TL' ?></td></tr>
+        <tr><td>KDV (<span data-out="oran">%<?= (int) $oran ?></span>)</td><td class="r" data-out="kdv"><?= $sonuc === null ? '—' : tl($v['kdv']) . '&nbsp;TL' ?></td></tr>
+        <tr class="total"><td>Genel toplam</td><td class="r" data-out="toplam2"><?= $sonuc === null ? '—' : tl($v['toplam']) . '&nbsp;TL' ?></td></tr>
       </tbody>
     </table>
     <div class="result-actions">

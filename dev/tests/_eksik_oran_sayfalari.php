@@ -104,7 +104,8 @@ foreach (array_keys($eoSlug) as $s) {
         (bool) preg_match('#<a href="https://www\.(tcmb|mevzuat)\.gov\.tr#', $h),
         (bool) preg_match('#<a href="[^"]*/araclar/#', $h),
         (bool) preg_match('#örneği</h3>#u', $h),
-        str_contains($h, 'Son kontrol: 02.12.2026'),
+        // içerikteki "Son kontrol: 02.12.2026" tek biçimde ve makine okunur tarihle gösterilir (LegalText::kaynakKontrolu)
+        str_contains($h, 'aynaklarla son karşılaştırma: <time datetime="2026-12-02">02.12.2026</time>'),
     ];
 }
 $eq('eksik oranlar: render, yer tutucu yok, 3–5 SSS, güncelleme tarihi, resmî kaynak linki, araç linki, tarihli örnek',

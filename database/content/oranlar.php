@@ -13,7 +13,7 @@ declare(strict_types=1);
  */
 return [
     'asgari-ucret' => ['2027 Asgari Ücret: Brüt, Net ve İşveren Maliyeti', <<<'HTML'
-<p>2027 asgari ücret brüt, net ve işveren maliyeti tutarları; 2026'da brüt 33.030,00 TL, net 28.075,50 TL. 2027 tutarı Aralık'ta açıklanınca tablo güncellenir.</p>
+<p>{{yeniyil:ozet-asgari-ucret-2027}} Brütten nete yalnız SGK ve işsizlik sigortası işçi payları düşülür; asgari ücrete isabet eden gelir ve damga vergisi istisnadır.</p>
 <h2>Güncel asgari ücret tablosu</h2>
 <p>Aşağıdaki tablo, bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2026 değerleri yürürlüktedir; 2027 sütunu, yeni asgari ücret Resmî Gazete'de yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür. Tablo bekâr, tam ay çalışan ve herhangi bir teşvikten yararlanmayan bir işçi için hazırlanmıştır.</p>
 {{tablo:asgari-ucret}}
@@ -67,17 +67,17 @@ return [
 <p>Hesaplamalar bilgilendirme amaçlıdır. Kısmi çalışma, eksik gün, engellilik indirimi ya da teşvik içeren bordrolarda sonuç farklı olabilir.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li>Çalışma ve Sosyal Güvenlik Bakanlığı, 2026 yılı asgari ücret tutarları (Asgari Ücret Tespit Komisyonu kararı)</li>
-<li>193 sayılı Gelir Vergisi Kanunu, md. 23/18 ve md. 103</li>
-<li>488 sayılı Damga Vergisi Kanunu</li>
+<li>Asgari Ücret Tespit Komisyonu Kararı, 2026 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, md. 23/18 ve md. 103</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a></li>
 <li>7566 sayılı Kanun (işveren SGK payı)</li>
-<li>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a></li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>
 HTML, 10],
 
     'gelir-vergisi-dilimleri' => ['2027 Gelir Vergisi Dilimleri: Ücret ve Ücret Dışı Gelirler', <<<'HTML'
-<p>2027 gelir vergisi dilimleri ve oranları; 2026 tarifesi %15'ten %40'a beş dilimlidir. Ücret ve ücret dışı gelirlerde 3. dilim farkı ve kümülatif matrah.</p>
+<p>{{yeniyil:ozet-gelir-vergisi-2027}} 2026 tarifesi %15'ten %40'a beş dilimlidir: matrah dilimlere bölünür ve her dilim kendi oranıyla vergilenir; üçüncü dilimin sınırı ücretlerde ve ücret dışı gelirlerde farklıdır.</p>
 <h2>Gelir vergisi tarifesi</h2>
 <p>Gelir Vergisi Kanunu'nun 103. maddesindeki tarife, ücret gelirleri ve ücret dışı gelirler için iki ayrı tablo halinde gösterilir. Tablolar, gelir vergisi hesaplama araçlarının kullandığı güncel tarifeden üretilir. 2027 tarifesi yayımlanana kadar 2027 sütunu "Bekleniyor" görünür.</p>
 <h3>Ücret gelirleri</h3>
@@ -136,15 +136,15 @@ HTML, 10],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu, md. 103 ve md. 123</li>
-<li>332 Seri No.lu Gelir Vergisi Genel Tebliği (Resmî Gazete 31.12.2025, 5. mükerrer)</li>
-<li>213 sayılı Vergi Usul Kanunu, mükerrer md. 298</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, md. 103 ve md. 123</li>
+<li>332 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, mükerrer md. 298</li>
 </ul>
 <p>Son kontrol: 02.12.2026</p>
 HTML, 20],
 
     'sgk-taban-tavan' => ['2027 SGK Taban ve Tavan: Prime Esas Kazanç Sınırları', <<<'HTML'
-<p>2027 SGK taban ve tavan tutarları ile prim oranları; 2026'da prime esas kazanç tabanı 33.030 TL, tavanı 297.270 TL. Yeni değerler asgari ücretle belirlenir.</p>
+<p>{{yeniyil:ozet-sgk-2027}} Prime esas kazancın tabanı brüt asgari ücrete, tavanı tabanın 9 katına eşittir; bu yüzden yeni sınırlar asgari ücretle aynı gün belli olur.</p>
 <h2>Prime esas kazanç sınırları</h2>
 <p>Tablo, SGK ve bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2027 sınırları, 2027 asgari ücreti yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür.</p>
 {{tablo:sgk-sinirlar}}
@@ -204,15 +204,15 @@ HTML, 20],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu, md. 82 (prime esas kazanç sınırları)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a>, md. 82 (prime esas kazanç sınırları)</li>
 <li>7566 sayılı Kanun (tavanın asgari ücretin 9 katı olması, işveren payı)</li>
-<li>Çalışma ve Sosyal Güvenlik Bakanlığı, 2026 yılı asgari ücret tutarları</li>
+<li>Asgari Ücret Tespit Komisyonu Kararı, 2026 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>)</li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>
 HTML, 30],
 
     'kidem-tazminati-tavani' => ['2027 Kıdem Tazminatı Tavanı', <<<'HTML'
-<p>2027 kıdem tazminatı tavanı ve dayanağı; 2026'da tavan Ocak'ta 64.948,77 TL, Temmuz'da 73.729,87 TL oldu. 2027 Ocak tavanı memur katsayısıyla belli olur.</p>
+<p>{{yeniyil:ozet-kidem-2027}} Tavan yılda iki kez, Ocak ve Temmuz'da memur maaş katsayılarıyla değişir; 2026'da Ocak'ta 64.948,77 TL, Temmuz'da 73.729,87 TL oldu.</p>
 <h2>Kıdem tazminatı tavanı tablosu</h2>
 <p>Tablo, kıdem tazminatı hesaplama aracının kullandığı güncel değerlerden üretilir. 2027 Ocak dönemi tavanı açıklanıp siteye eklenene kadar ilgili sütun "Bekleniyor" görünür.</p>
 {{tablo:kidem-tavani}}
@@ -325,11 +325,11 @@ HTML, 40],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu, mükerrer md. 298</li>
-<li>585 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 27.11.2025, sayı 33090)</li>
-<li>599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 24.11.2026, sayı 33440; 2026 yeniden değerleme oranı)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, mükerrer md. 298</li>
+<li>585 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/11/20251127.htm">Resmî Gazete 27.11.2025, sayı 33090</a>)</li>
+<li>599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">Resmî Gazete 24.11.2026, sayı 33440</a>; 2026 yeniden değerleme oranı)</li>
 <li>588 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (2026 ceza ve had tutarları)</li>
-<li>193 sayılı Gelir Vergisi Kanunu, md. 123</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, md. 123</li>
 <li>Cumhurbaşkanı Kararı 10783 (2026 damga vergisi tutarları)</li>
 <li>Türkiye İstatistik Kurumu, Yurt İçi Üretici Fiyat Endeksi, Ekim 2026</li>
 </ul>
@@ -395,12 +395,12 @@ HTML, 50],
 <p>Hesaplamalar bilgilendirme amaçlıdır; kesin borç tutarı vergi dairesi kayıtlarına göre belirlenir.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li>6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun, md. 48 ve md. 51</li>
-<li>213 sayılı Vergi Usul Kanunu, md. 112</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun</a>, md. 48 ve md. 51</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 112</li>
 <li>Cumhurbaşkanı Kararı 10556 (gecikme zammı oranı, 13.11.2025'ten itibaren)</li>
-<li>Cumhurbaşkanı Kararı 12028 (gecikme zammı oranı aylık %3,2; Resmî Gazete 27.11.2026, sayı 33443)</li>
+<li>Cumhurbaşkanı Kararı 12028 (gecikme zammı oranı aylık %3,2; <a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261127.htm">Resmî Gazete 27.11.2026, sayı 33443</a>)</li>
 <li>Tahsilat Genel Tebliği Seri: C Sıra No: 10 (tecil faizi yıllık %29; Resmî Gazete 27.11.2026, sayı 33443)</li>
-<li>5510 sayılı Kanun, md. 88 ve md. 89 (SGK alacaklarında 6183'ün uygulanması, gecikme cezası ve gecikme zammı)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a>, md. 88 ve md. 89 (SGK alacaklarında 6183'ün uygulanması, gecikme cezası ve gecikme zammı)</li>
 </ul>
 <p>Son kontrol: 01.12.2026</p>
 HTML, 60],
@@ -448,7 +448,7 @@ HTML, 60],
 <p>Hesaplamalar bilgilendirme amaçlıdır; uyuşmazlık durumunda sözleşme hükümleri ve yargı kararları ayrıca değerlendirilmelidir.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li>6098 sayılı Türk Borçlar Kanunu, md. 339 ve md. 344</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&amp;MevzuatTur=1&amp;MevzuatTertip=5">6098 sayılı Türk Borçlar Kanunu</a>, md. 339 ve md. 344</li>
 <li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi aylık bültenleri (12 aylık ortalamalara göre değişim)</li>
 <li>7409 ve 7456 sayılı Kanunlar (konut kiralarında geçici %25 sınırı, 11.06.2022–01.07.2024)</li>
 </ul>
@@ -481,8 +481,8 @@ HTML, 55],
 <h2>Kaynaklar</h2>
 <ul>
 <li>Türkiye İstatistik Kurumu, Üretici Fiyat Endeksleri aylık bültenleri (Yİ-ÜFE, 2003=100)</li>
-<li>193 sayılı Gelir Vergisi Kanunu, mükerrer md. 81</li>
-<li>213 sayılı Vergi Usul Kanunu, mükerrer md. 298</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, mükerrer md. 81</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, mükerrer md. 298</li>
 </ul>
 <p>Ekim 2026'ya kadarki endeks değerleri TCMB üretici fiyatları tablosundaki aylık ve yıllık değişimlerle karşılaştırılarak kontrol edilmiştir (son kontrol: 23.11.2026); sonraki aylar resmî kaynaktan eklenir. Tablodaki son veri ayı: {{yiufe:son-ay}}.</p>
 HTML, 57],
@@ -528,9 +528,9 @@ HTML, 57],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu, md. 315 ve mük. md. 315</li>
-<li>333 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 28.04.2004, sayı 25446) ve ekli liste</li>
-<li>439 (RG 07.08.2014, sayı 29081), 458 (RG 25.12.2015, sayı 29573), 506 (RG 09.03.2019, sayı 30709) ve 576 (RG 07.12.2024, sayı 32745) Sıra No.lu VUK Genel Tebliğleri</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 315 ve mük. md. 315</li>
+<li>333 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2004/04/20040428.htm">Resmî Gazete 28.04.2004, sayı 25446</a>) ve ekli liste</li>
+<li>439 (<a href="https://www.resmigazete.gov.tr/eskiler/2014/08/20140807.htm">RG 07.08.2014, sayı 29081</a>), 458 (<a href="https://www.resmigazete.gov.tr/eskiler/2015/12/20151225.htm">RG 25.12.2015, sayı 29573</a>), 506 (<a href="https://www.resmigazete.gov.tr/eskiler/2019/03/20190309.htm">RG 09.03.2019, sayı 30709</a>) ve 576 (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241207.htm">RG 07.12.2024, sayı 32745</a>) Sıra No.lu VUK Genel Tebliğleri</li>
 </ul>
 <p>389, 439, 458, 506 ve 576 Sıra No.lu tebliğlerle değişen satırlar Resmî Gazete metniyle karşılaştırılmıştır. Son kontrol: 02.12.2026</p>
 HTML, 60],
@@ -574,7 +574,7 @@ HTML, 60],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu, md. 175 ve mük. md. 257</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 175 ve mük. md. 257</li>
 <li>Muhasebe Sistemi Uygulama Genel Tebliği Sıra No 1, 2, 4, 11 ve 12</li>
 <li>Gelir İdaresi Başkanlığı mevzuat sistemi, MSUGT metinleri</li>
 </ul>
@@ -633,7 +633,7 @@ HTML, 64],
 <li><strong>Karma faaliyet (177/3):</strong> gayrisafi iş hasılatının 5 katı ile yıllık satışların toplamı karşılaştırılır.</li>
 <li><strong>Eşitlik:</strong> kanun "aşanlar" dediği için hadde eşit iş hacmi haddi aşmış sayılmaz.</li>
 </ul>
-<p>Hadler iş hacmine göre sınıf tespitine yarar. Sınıf değiştirme (VUK md. 179–180) iş hacminin birden fazla yıl hadlerin üstünde ya da altında kalmasına bağlıdır ve izleyen yılın başından itibaren hüküm doğurur; kendi durumunuz için araçtaki adımları izleyebilirsiniz. Ticaret şirketleri ve kooperatifler gibi md. 176'da sayılanlar iş hacminden bağımsız olarak birinci sınıf tüccardır.</p>
+<p>Hadler iş hacmine göre sınıf tespitine yarar. İşletme hesabındaki tüccar, bir yılda hadleri %20'den fazla aşarsa ya da arka arkaya iki yıl aşarsa izleyen yılın başından bilanço esasına geçer (VUK md. 180). Bilanço esasındaki tüccar, bir yılda hadlerin %20'sinden fazla altında kalırsa ya da arka arkaya üç yıl altında kalırsa izleyen yıldan işletme hesabına geçebilir (VUK md. 179). Ayrıntı ve örnekler: <a href="/rehber/bilanco-esasina-gecis-2027">2027'de bilanço esasına geçiş</a>. Ticaret şirketleri (md. 177/4) ile kooperatifler dahil kurumlar vergisine tabi diğer tüzel kişiler (md. 177/5) iş hacminden bağımsız olarak birinci sınıf tüccardır.</p>
 <h2>Örnekler (2026 hadleri)</h2>
 <table>
 <thead><tr><th>Durum</th><th>Hesap</th><th>Sonuç</th></tr></thead>
@@ -662,12 +662,12 @@ HTML, 64],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu, md. 176–181 ve mük. md. 298</li>
-<li>588 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mük.)</li>
-<li>577 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 30.12.2024, sayı 32768, 2. mük.)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 176–181, mük. md. 298 ve mük. md. 414</li>
+<li>588 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a>, 5. mük.)</li>
+<li>577 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241230.htm">Resmî Gazete 30.12.2024, sayı 32768</a>, 2. mük.)</li>
 <li>534, 544 ve 556 Sıra No.lu VUK Genel Tebliğleri (2022–2024 hadleri)</li>
 </ul>
-<p>2025 ve 2026 tutarları Resmî Gazete ekinden okunmuştur. Son kontrol: 02.12.2026</p>
+<p>2025 ve 2026 tutarları Resmî Gazete ekinden okunmuştur. Son kontrol: 15.12.2026</p>
 HTML, 66],
 
     'fatura-duzenleme-siniri' => ['Fatura Düzenleme Sınırı (VUK 232)', <<<'HTML'
@@ -700,9 +700,9 @@ HTML, 66],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu, md. 232, 233 ve 353</li>
-<li>588 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mük.)</li>
-<li>577 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 30.12.2024, sayı 32768, 2. mük.)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 232, 233 ve 353</li>
+<li>588 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a>, 5. mük.)</li>
+<li>577 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241230.htm">Resmî Gazete 30.12.2024, sayı 32768</a>, 2. mük.)</li>
 <li>KDV Genel Uygulama Tebliği, bölüm I/C-2.1.3.4.1</li>
 </ul>
 <p>Tablodaki 2025 ve 2026 tutarları Resmî Gazete'de yayımlanan 577 ve 588 Sıra No.lu tebliğlerden alınmıştır. Bilgilendirme amaçlıdır. Son kontrol: 15.12.2026</p>
@@ -741,8 +741,8 @@ HTML, 68],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>488 sayılı Damga Vergisi Kanunu, md. 1, 14 ve ekli (1) sayılı tablo</li>
-<li>Damga Vergisi Kanunu Genel Tebliği (Seri No: 71), Resmî Gazete 31.12.2025, sayı 33124 (5. mük.)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a>, md. 1, 14 ve ekli (1) sayılı tablo</li>
+<li>Damga Vergisi Kanunu Genel Tebliği (Seri No: 71), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a> (5. mük.)</li>
 <li>Cumhurbaşkanı Kararı 10783 (2026 artış oranı)</li>
 </ul>
 <p>Tablo Resmî Gazete'deki tebliğ ekinden satır satır okunmuştur. Bilgilendirme amaçlıdır. Son kontrol: 02.12.2026</p>
@@ -813,8 +813,8 @@ HTML, 72],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>492 sayılı Harçlar Kanunu md. 123 ve (1) sayılı tarife C</li>
-<li>Harçlar Kanunu Genel Tebliği (Seri No: 98), Resmî Gazete 31.12.2025, sayı 33124 (5. mük.)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 123 ve (1) sayılı tarife C</li>
+<li>Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a> (5. mük.)</li>
 <li>5174 sayılı Türkiye Odalar ve Borsalar Birliği ile Odalar ve Borsalar Kanunu md. 10, 24, 26, 71</li>
 <li>İstanbul Ticaret Odası, 2026 Yılı Ticaret Sicili Harçları – TTSG İlan Ücretleri – Hizmet Bedelleri tablosu</li>
 </ul>
@@ -880,8 +880,8 @@ HTML, 74],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>657 sayılı Devlet Memurları Kanunu md. 43 (aylık gösterge tablosu) ve md. 154 (katsayı)</li>
-<li>Kamu Görevlileri Hakem Kurulunun 26.08.2025 tarihli ve 2025/1 sayılı Kararı, Resmî Gazete 27.08.2025, sayı 32999</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 43 (aylık gösterge tablosu) ve md. 154 (katsayı)</li>
+<li>Kamu Görevlileri Hakem Kurulunun 26.08.2025 tarihli ve 2025/1 sayılı Kararı, <a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250827.htm">Resmî Gazete 27.08.2025, sayı 32999</a></li>
 <li>Hazine ve Maliye Bakanlığı, Kamu Mali Yönetim ve Dönüşüm Genel Müdürlüğü, "Mali ve Sosyal Haklar" konulu genelgeler: 05.01.2024 (Sıra No: 1), 05.07.2024 (Sıra No: 5), 06.01.2025 (Sıra No: 1), 07.07.2025 (Sıra No: 5), 06.01.2026 (Sıra No: 1), 02.07.2026 (Sıra No: 5)</li>
 </ul>
 <p>2024/1–2026/2 katsayıları Bakanlığın yayımladığı genelge metinleriyle karşılaştırılmıştır; 07.07.2025 tarihli genelgenin değerleri genelge metninin aktarımından alınmış ve bir önceki ile bir sonraki genelgedeki artış oranlarıyla doğrulanmıştır. Bilgilendirme amaçlıdır; bordroda kurumunuzun uyguladığı genelge esastır. Son kontrol: 02.12.2026</p>
@@ -935,7 +935,7 @@ HTML, 76],
 <p>Hayır. Vadesinde ödenmeyen vergi ve SGK prim borçlarına 6183 sayılı Kanun'a göre gecikme zammı uygulanır; oran için <a href="/oranlar/gecikme-zammi-ve-tecil-faizi-orani">gecikme zammı ve tecil faizi</a> sayfasına bakabilirsiniz.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3095&amp;MevzuatTur=1&amp;MevzuatTertip=5">3095 sayılı Kanuni Faiz ve Temerrüt Faizine İlişkin Kanun</a> (md. 1, 2 ve 3; 7589 sayılı Kanun ile değişik md. 1, RG 31.07.2026)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3095&amp;MevzuatTur=1&amp;MevzuatTertip=5">3095 sayılı Kanuni Faiz ve Temerrüt Faizine İlişkin Kanun</a> (md. 1, 2 ve 3; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7589&amp;MevzuatTur=1&amp;MevzuatTertip=5">7589 sayılı Kanun</a> ile değişik md. 1, <a href="https://www.resmigazete.gov.tr/eskiler/2026/07/20260731.htm">RG 31.07.2026</a>)</li>
 <li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Reeskont+ve+Avans+Faiz+Oranlari">TCMB, Reeskont ve Avans Faiz Oranları</a></li>
 <li>Cumhurbaşkanı Kararı 8485 (01.06.2024'ten itibaren yıllık %24)</li>
 </ul>
@@ -982,7 +982,7 @@ HTML, 61],
 <h2>Kaynaklar</h2>
 <ul>
 <li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Reeskont+ve+Avans+Faiz+Oranlari">TCMB, Reeskont ve Avans Faiz Oranları</a> (1990'dan bu yana yürürlük tarihli tablo)</li>
-<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=5">213 sayılı Vergi Usul Kanunu</a>, md. 281 ve md. 285</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 281 ve md. 285</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3095&amp;MevzuatTur=1&amp;MevzuatTertip=5">3095 sayılı Kanuni Faiz ve Temerrüt Faizine İlişkin Kanun</a>, md. 1 ve md. 2</li>
 </ul>
 <p>Tarihçe TCMB tablosuyla satır satır karşılaştırılmıştır. Son kontrol: 02.12.2026</p>
@@ -1078,7 +1078,7 @@ HTML, 65],
 <h2>Kaynaklar</h2>
 <ul>
 <li><a href="https://www.tcmb.gov.tr/kurlar/kurlar_tr.html">TCMB, Gösterge Niteliğindeki Merkez Bankası Kurları</a></li>
-<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=5">213 sayılı Vergi Usul Kanunu</a>, md. 280</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 280</li>
 </ul>
 <p>Kurlar TCMB'nin günlük XML dosyasından alınır. Bilgilendirme amaçlıdır. Son kontrol: 02.12.2026</p>
 HTML, 67],
@@ -1131,7 +1131,7 @@ HTML, 67],
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a>, md. 55</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a>, md. 154</li>
-<li>Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı, Resmî Gazete 27.08.2025, sayı 32999 (8. Dönem Toplu Sözleşme)</li>
+<li>Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı, <a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250827.htm">Resmî Gazete 27.08.2025, sayı 32999</a> (8. Dönem Toplu Sözleşme)</li>
 <li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi aylık bültenleri; Hazine ve Maliye Bakanlığı "Mali ve Sosyal Haklar" genelgeleri</li>
 </ul>
 <p>Oranlar TÜİK endeksleri ve memur katsayı genelgeleriyle karşılaştırılmıştır. Bilgilendirme amaçlıdır; kesin aylık SGK ve kurumun hesabıyla belli olur. Son kontrol: 02.12.2026</p>
@@ -1172,13 +1172,13 @@ HTML, 77],
 <li>Resmî Gazete (asgari ücret kararı; gelir vergisi, motorlu taşıtlar vergisi ve harçlar genel tebliğleri)</li>
 <li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi bültenleri</li>
 <li>Hazine ve Maliye Bakanlığı, "Mali ve Sosyal Haklar" genelgeleri</li>
-<li>Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı, Resmî Gazete 27.08.2025, sayı 32999</li>
-<li>599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, Resmî Gazete 24.11.2026, sayı 33440</li>
+<li>Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı, <a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250827.htm">Resmî Gazete 27.08.2025, sayı 32999</a></li>
+<li>599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, <a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">Resmî Gazete 24.11.2026, sayı 33440</a></li>
 </ul>
 HTML, 5],
 
     'mtv-tutarlari' => ['MTV Tarifesi 2027: Motor Hacmine Göre Tutar Tablosu', <<<'HTML'
-<p>Aracınızın Ocak 2027 MTV taksiti 2027 tarifesiyle ödenir; tarife Aralık sonunda Motorlu Taşıtlar Vergisi Genel Tebliği ile ilan edilir. Tebliğ yayımlanana kadar aşağıdaki tabloda 2026 tutarları ve 2027 sütununda "Bekleniyor" görünür. Kendi taşıtınızın vergisini ve taksitlerini <a href="/araclar/mtv-hesaplama">MTV hesaplama</a> aracı bulur.</p>
+<p>{{yeniyil:ozet-mtv-2027}} Aracınızın Ocak 2027 MTV taksiti 2027 tarifesiyle ödenir; tarife Aralık sonunda Motorlu Taşıtlar Vergisi Genel Tebliği ile ilan edilir. Tebliğ yayımlanana kadar aşağıdaki tabloda 2026 tutarları ve 2027 sütununda "Bekleniyor" görünür. Kendi taşıtınızın vergisini ve taksitlerini <a href="/araclar/mtv-hesaplama">MTV hesaplama</a> aracı bulur.</p>
 <h2>Otomobil MTV tutarları</h2>
 {{tablo:mtv-2027}}
 <h2>MTV tutarı neye göre değişir?</h2>
@@ -1207,13 +1207,13 @@ HTML, 5],
 <h2>Kaynaklar</h2>
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=197&amp;MevzuatTur=1&amp;MevzuatTertip=5">197 sayılı Motorlu Taşıtlar Vergisi Kanunu</a>, (I), (I/A) ve (II) sayılı tarifeler, md. 10</li>
-<li>Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58), Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</li>
+<li>Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a></li>
 <li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği</a>, Resmî Gazete 24.11.2026 (2026 yeniden değerleme oranı)</li>
 </ul>
 HTML, 78],
 
     'harc-tutarlari' => ['Harç Tutarları Tablosu 2027: 2026 ile Karşılaştırma', <<<'HTML'
-<p>Ocak 2027'de pasaport ya da ehliyet başvurusu yapacak, yurt dışından telefon getirecek ya da dava açacaksanız ödenecek harç, Aralık sonunda yayımlanan Harçlar Kanunu Genel Tebliği'ndeki 2027 tutarıdır. Tebliğ yayımlanana kadar tabloda 2026 tutarları geçerlidir. Defter ve kart bedeli dahil toplam ödemeyi <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracı bulur.</p>
+<p>{{yeniyil:ozet-harc-2027}} Ocak 2027'de pasaport ya da ehliyet başvurusu yapacak, yurt dışından telefon getirecek ya da dava açacaksanız ödenecek harç, Aralık sonunda yayımlanan Harçlar Kanunu Genel Tebliği'ndeki 2027 tutarıdır. Tebliğ yayımlanana kadar tabloda 2026 tutarları geçerlidir. Defter ve kart bedeli dahil toplam ödemeyi <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracı bulur.</p>
 <h2>Sık ödenen harçlar</h2>
 {{tablo:harc-2027}}
 <h2>2027 harçları nasıl belirlenir?</h2>
@@ -1234,7 +1234,7 @@ HTML, 78],
 <h2>Kaynaklar</h2>
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a>, (1), (6) ve (8) sayılı tarifeler</li>
-<li>Harçlar Kanunu Genel Tebliği (Seri No: 98), Resmî Gazete 31.12.2025, 5. mükerrer</li>
+<li>Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a></li>
 <li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">599 Sıra No.lu Vergi Usul Kanunu Genel Tebliği</a>, Resmî Gazete 24.11.2026 (2026 yeniden değerleme oranı)</li>
 </ul>
 HTML, 79],

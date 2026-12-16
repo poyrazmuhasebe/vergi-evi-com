@@ -160,7 +160,7 @@ foreach ($htSonra as $i => $r) {
 $eq('0071: idempotent — panel değerine/öne çıkan tercihine dokunmaz, yalnız boş kart değerini doldurur; rehber konusu çoğalmaz', [
     $htFark, (string) $htDb->value("SELECT card_value FROM pages WHERE slug = 'kidem-tazminati-tavani'") !== '',
     (int) $htDb->value("SELECT COUNT(*) FROM page_categories WHERE section = 'rehber'"),
-], [['kidem-tazminati-tavani'], true, 3]);
+], [['kidem-tazminati-tavani'], true, 4]);
 $htDb->query("UPDATE pages SET card_value = 'Asgari ücret (brüt) | {{asgari:brut}} TL | net {{asgari:net}} TL' WHERE slug = 'asgari-ucret'");
 $htDb->query("UPDATE pages SET is_featured = 1 WHERE slug = 'sgk-taban-tavan'");
 $htTemizle();
@@ -299,7 +299,7 @@ try {
     $xp = $htXp($o);
     $htMega = $xp->query('//li[contains(@class,"dd-mega")][a[@aria-controls="dd-' . $htMid . '"]]//p[@class="mega-h"]/a');
     $eq('menü: 3 konulu rehber mega; başlıklar /rehber?konu= (sayfası olan konu; Diğer → /rehber)', [$k, array_map(static fn ($a) => $htPath($a->getAttribute('href')), iterator_to_array($htMega))],
-        [200, ['/rehber?konu=e-fatura-e-arsiv', '/rehber?konu=sirket-kurulusu', '/rehber?konu=takvim-ve-tatiller', '/rehber?konu=ht-tek-konu', '/rehber']]);
+        [200, ['/rehber?konu=e-fatura-e-arsiv', '/rehber?konu=sirket-kurulusu', '/rehber?konu=takvim-ve-tatiller', '/rehber?konu=defter-ve-muhasebe', '/rehber?konu=ht-tek-konu', '/rehber']]);
 } finally {
     $htDb->query("DELETE FROM pages WHERE slug LIKE 'ht-rehber-%'");
     $htDb->query('DELETE FROM page_categories WHERE id = ?', [$htCid]);

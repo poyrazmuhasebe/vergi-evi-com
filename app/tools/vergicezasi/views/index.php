@@ -93,7 +93,7 @@ $paramNot = $yil . ' tutarları (VUK GT Sıra No: 588): usulsüzlük cezası ser
   </form>
 
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span>İndirimli ödenecek ceza</span><b data-o="indirimli"><?= $v ? e(tl($v['indirimli'])) . ' TL' : ($hata ? '—' : '0,00 TL') ?></b></div>
+    <div class="result-main" aria-live="polite"><span>İndirimli ödenecek ceza</span><b data-o="indirimli"><?= $v ? e(tl($v['indirimli'])) . ' TL' : '—' ?></b></div>
     <table class="tbl" id="vc-sonuc">
       <caption class="sr-only">Vergi cezası hesap sonucu</caption>
       <tbody data-o-satirlar>

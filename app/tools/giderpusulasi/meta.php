@@ -56,7 +56,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 234 ve 235; 193 sayılı Gelir Vergisi Kanunu md. 9, 18 ve 94; 2009/14592 sayılı Bakanlar Kurulu Kararı (Resmî Gazete 03.02.2009, 27130); 488 sayılı Damga Vergisi Kanunu (2) sayılı tablo IV-13 ve IV-14. Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 234 ve 235; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 9, 18 ve 94; 2009/14592 sayılı Bakanlar Kurulu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2009/02/20090203.htm">Resmî Gazete 03.02.2009, 27130</a>); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> (2) sayılı tablo IV-13 ve IV-14. Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Gider pusulasında stopaj oranı kaç?', 'a' => 'Alımın türüne göre değişir. Esnaf muafından hizmet alımında %10, mal alımında %5, hurda alımında %2; çiftçiden borsa dışı zirai ürün alımında %4 uygulanır. 10.000 TL\'lik esnaf hizmetinde stopaj 1.000 TL\'dir.'],

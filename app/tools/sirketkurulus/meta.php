@@ -51,11 +51,11 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>492 sayılı Harçlar Kanunu md. 123/2 ve (1) sayılı tarife C (ticaret sicili harçları); Harçlar Kanunu Genel Tebliği Seri No 98 (RG 31.12.2025, sayı 33124, 5. mükerrer)</li>
-<li>5174 sayılı Kanun md. 10 (terk ilanı ücretsiz), md. 24/2 (kayıt ücreti), md. 26 (oda hizmet ücretleri), md. 71 (TTSG ilan tarifesi)</li>
-<li>4054 sayılı Rekabetin Korunması Hakkında Kanun md. 39/1-c ve Rekabet Kurumu Tebliği No 2017/4 md. 5 (RG 31.03.2017, sayı 30024) (Rekabet Kurumu payı)</li>
-<li>488 sayılı Damga Vergisi Kanunu (2) sayılı tablo IV-16 (anonim, eshamlı komandit ve limited şirketin kuruluş, pay devri, sermaye artırımı kâğıtları istisnası; diğer türlerde damga vergisi bu araçta hesaplanmaz)</li>
-<li>6102 sayılı Türk Ticaret Kanunu md. 40, 64, 575, 580, 586–587, 598; 7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 123/2 ve (1) sayılı tarife C (ticaret sicili harçları); Harçlar Kanunu Genel Tebliği Seri No 98 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">RG 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5174&amp;MevzuatTur=1&amp;MevzuatTertip=5">5174 sayılı Kanun</a> md. 10 (terk ilanı ücretsiz), md. 24/2 (kayıt ücreti), md. 26 (oda hizmet ücretleri), md. 71 (TTSG ilan tarifesi)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4054&amp;MevzuatTur=1&amp;MevzuatTertip=5">4054 sayılı Rekabetin Korunması Hakkında Kanun</a> md. 39/1-c ve Rekabet Kurumu Tebliği No 2017/4 md. 5 (<a href="https://www.resmigazete.gov.tr/eskiler/2017/03/20170331.htm">RG 31.03.2017, sayı 30024</a>) (Rekabet Kurumu payı)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> (2) sayılı tablo IV-16 (anonim, eshamlı komandit ve limited şirketin kuruluş, pay devri, sermaye artırımı kâğıtları istisnası; diğer türlerde damga vergisi bu araçta hesaplanmaz)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a> md. 40, 64, 575, 580, 586–587, 598; 7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye)</li>
 <li>İstanbul Ticaret Odası, 2026 Yılı Ticaret Sicili Harçları – TTSG İlan Ücretleri – Hizmet Bedelleri tablosu</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Sonuç tahminidir; kesin tutarı başvuru sırasında sicil müdürlüğü belirler. TTSG kelime ücretleri ve oda ücretleri İstanbul Ticaret Odası 2026 tablosuna dayanır. 2027 harç tutarları ve oda tarifeleri henüz yayımlanmamıştır; Aralık sonu ile Ocak 2027'de yeniden belirlenecektir. Son kontrol: 02.12.2026.</p>

@@ -9,7 +9,7 @@ return [
     // Kodların tamamı GİB "Defterdarlık ve Vergi Daireleri Listesi" (18.06.2026) ile karşılaştırıldı.
     'status' => 'live',
     'is_active' => 1,
-    'intro' => 'Vergi dairesi kodu altı hanelidir ve ilk üç hanesi ilin plaka numarasıdır; daire adı, il ya da kodun bir kısmıyla aranabilir, sonuçlar ile göre süzülür.',
+    'intro' => 'Şirketin ya da kişinin kendine ait bir vergi dairesi kodu yoktur: Gelir İdaresi Başkanlığı altı haneli kodu daireye verir, bu yüzden şirketinizin kodu bağlı olduğu vergi dairesinin kodudur. Dairenizin adı vergi levhasında, İnteraktif Vergi Dairesi\'ndeki mükellef bilgilerinde ve faturalarda yazar; o adı, ili ya da kodun ilk üç hanesini (il plakası) aşağıya yazarak kodu bulun.',
     'content' => <<<'HTML'
 <h2>Vergi dairesi kodu nedir?</h2>
 <p>Gelir İdaresi Başkanlığı (GİB) her vergi dairesine altı haneli bir kod verir. Kodun ilk üç hanesi dairenin bulunduğu ilin plaka numarasıdır: Adana'daki daireler <code>001</code>, Ankara'dakiler <code>006</code>, İstanbul'dakiler <code>034</code> ile başlar. Son üç hane aynı ildeki daireleri birbirinden ayırır. Örneğin Kadıköy Vergi Dairesinin kodu <strong>034272</strong>, Çankaya Vergi Dairesininki <strong>006257</strong>'dir.</p>
@@ -45,6 +45,10 @@ return [
 <p>Kaynak: Gelir İdaresi Başkanlığı, "Defterdarlık ve Vergi Daireleri Listesi" (18.06.2026), gib.gov.tr › Yardım ve Kaynaklar › Yararlı Bilgiler › Vergi Dairesi Kodları. GİB listesinde kod 5 hanelidir ("muhasebe birim kodu", ör. 34272); beyanname ve muhasebe programlarında kullanılan 6 haneli biçim başına 0 eklenerek elde edilir (034272). Bu araçtaki 860 kaydın tamamı resmî listeyle kod, il ve ad bakımından karşılaştırılmıştır. Daire açılışı, kapanışı ve birleşmeleri için GİB duyurularını takip edin. Son kontrol tarihi: 24.11.2026.</p>
 HTML,
     'faq' => [
+        ['q' => 'Vergi dairesi kodu ne demek?', 'a' => 'Gelir İdaresi Başkanlığının her vergi dairesine verdiği altı haneli kimlik numarasıdır. e-Beyanname, muhasebe ve bordro programları ve banka aracılığıyla yapılan vergi ödemelerinde dairenin kendisini belirtmek için kullanılır.'],
+        ['q' => 'Şirketimin vergi dairesi kodu nedir?', 'a' => 'Şirketin kendine ait bir vergi dairesi kodu yoktur; bağlı olduğu vergi dairesinin kodu kullanılır. Dairenin adını vergi levhasından ya da İnteraktif Vergi Dairesi\'nden öğrenip bu listede aratın. Kurumlar vergisi mükellefleri ilçedeki daireye değil, bir kurumlar vergi dairesine bağlı olabilir.'],
+        ['q' => 'Vergi dairesi kodu nerede yazar?', 'a' => 'Belgelerde çoğunlukla kodun kendisi değil dairenin adı yazar: vergi levhasında, İnteraktif Vergi Dairesi\'ndeki mükellef bilgilerinde ve faturalarda. Kodu bu adla listeden bulursunuz. GİB listesinde kod 5 hanelidir (34272); programlarda başına 0 eklenmiş 6 haneli biçim (034272) kullanılır.'],
+        ['q' => 'Vergi dairesi kodu sorgulama nasıl yapılır?', 'a' => 'Arama kutusuna daire adını, ili ya da kodun bir kısmını yazın. Kodun ilk üç hanesini (ör. 026) yazmak o ildeki tüm daireleri getirir; il kutusu sonuçları tek ile daraltır.'],
         ['q' => 'Vergi dairesi kodunun ilk üç hanesi neyi gösterir?', 'a' => 'Dairenin bulunduğu ilin plaka numarasını. 001 Adana, 006 Ankara, 034 İstanbul, 035 İzmir. Arama kutusuna yalnız bu üç haneyi yazarsanız o ildeki tüm daireler listelenir.'],
         ['q' => 'Vergi dairemin kodunu nereden öğrenirim?', 'a' => 'Bağlı olduğunuz dairenin adı vergi levhasında ve GİB İnteraktif Vergi Dairesi\'ndeki mükellef bilgilerinde yazar. Adı bu araçta aratarak kodu bulabilirsiniz; örneğin Kadıköy Vergi Dairesinin kodu 034272\'dir.'],
         ['q' => 'Vergi dairesi kodu ile vergi numarası aynı şey mi?', 'a' => 'Hayır. Vergi kimlik numarası (VKN) 10 hanelidir ve mükellefe aittir; vergi dairesi kodu 6 hanelidir ve mükellefin bağlı olduğu daireyi gösterir.'],

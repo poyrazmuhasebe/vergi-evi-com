@@ -62,11 +62,12 @@ return [
 <p>5 puan dışındaki işveren teşviklerinin aylık tutarı için <a href="/araclar/sgk-tesvik-hesaplama">SGK teşvik hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu md. 81 (prim oranları ve 81/1-ı Hazine indirimi) ve md. 82 (prime esas kazanç alt ve üst sınırları).</li>
-<li>4447 sayılı İşsizlik Sigortası Kanunu md. 49 (işsizlik sigortası primi: işçi %1, işveren %2, devlet %1).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a> md. 81 (prim oranları ve 81/1-ı Hazine indirimi) ve md. 82 (prime esas kazanç alt ve üst sınırları).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 49 (işsizlik sigortası primi: işçi %1, işveren %2, devlet %1).</li>
 <li>7566 sayılı Kanun: 1 Ocak 2026'dan itibaren malullük, yaşlılık ve ölüm sigortası işveren payında 1 puan artış, prime esas kazanç üst sınırının asgari ücretin 9 katı olması ve imalat dışı sektörlerde Hazine indiriminin 2 puan olarak uygulanması (SGK 2026/1 sayılı Genelge).</li>
-<li>193 sayılı Gelir Vergisi Kanunu md. 23/18 ve md. 103; 488 sayılı Damga Vergisi Kanunu ekli (1) ve (2) sayılı tablolar.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 23/18 ve md. 103; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> ekli (1) ve (2) sayılı tablolar.</li>
 </ul>
+<p>2026 tutarlarının dayanağı: asgari ücret için Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>), gelir vergisi tarifesi için 332 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>).</p>
 <p>Oranlar 2026 yılı için 22.11.2026 tarihinde kontrol edilmiştir. Sonuçlar bilgilendirme amaçlıdır; bordro ve teşvik uygulamasında işyerinizin SGK kayıtlarını esas alın.</p>
 HTML,
     'faq' => [

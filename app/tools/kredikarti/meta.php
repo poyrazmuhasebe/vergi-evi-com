@@ -63,7 +63,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>5464 sayılı Banka Kartları ve Kredi Kartları Kanunu md. 26 (faiz, bileşik faiz yasağı, azami oranların TCMB'ce belirlenmesi); TCMB'nin Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranlarına İlişkin Tebliği (Sayı: 2020/16, 2025/28 sayılı Tebliğle değişik) ve aylık ilan edilen oranlar; Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7 ve BDDK'nın 11581 ve 11605 sayılı kararları (asgari ödeme); 6802 sayılı Gider Vergileri Kanunu md. 28 (BSMV) ve KKDF kararları. Oranlar son kontrol tarihi 01.12.2026 itibarıyla yazılmıştır; TCMB oranları her ay yeniden ilan edildiğinden tablo aylık güncellenir.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5464&amp;MevzuatTur=1&amp;MevzuatTertip=5">5464 sayılı Banka Kartları ve Kredi Kartları Kanunu</a> md. 26 (faiz, bileşik faiz yasağı, azami oranların TCMB'ce belirlenmesi); TCMB'nin Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranlarına İlişkin Tebliği (Sayı: 2020/16, 2025/28 sayılı Tebliğle değişik) ve aylık ilan edilen oranlar; Banka Kartları ve Kredi Kartları Hakkında Yönetmelik md. 22/7 ve BDDK'nın 11581 ve 11605 sayılı kararları (asgari ödeme); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6802&amp;MevzuatTur=1&amp;MevzuatTertip=3">6802 sayılı Gider Vergileri Kanunu</a> md. 28 (BSMV) ve KKDF kararları. Oranlar son kontrol tarihi 01.12.2026 itibarıyla yazılmıştır; TCMB oranları her ay yeniden ilan edildiğinden tablo aylık güncellenir.</p>
 HTML,
     'faq' => [
         ['q' => 'Asgari ödemeyi yaparsam faiz öder miyim?', 'a' => 'Evet. Asgari tutarı ödediğinizde gecikme faizi işlemez, ama ödenmeyen kalan borca akdi faiz işler. Faiz ödememek için dönem borcunun tamamını son ödeme tarihine kadar ödemeniz gerekir.'],

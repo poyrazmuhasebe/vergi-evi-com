@@ -5,6 +5,7 @@ return [
     'slug' => 'kdv-hesaplama',
     'status' => 'live',
     'is_active' => 1,
+    'intro' => 'KDV hariç tutarda KDV, tutar × oran / 100\'dür; KDV dahil tutarda ise önce matrah ayrılır: tutar 1 + oran / 100\'e bölünür (%20\'de 1,20), aradaki fark KDV\'dir. Oranlar %1, %10 ve %20\'dir (KDV Kanunu md. 28).',
     'content' => <<<'HTML'
 <h2>KDV nasıl hesaplanır?</h2>
 <p>Katma değer vergisi, mal ve hizmet bedeline (matraha) oran uygulanarak bulunur. Elinizdeki tutarın KDV hariç mi dahil mi olduğuna göre iki farklı formül kullanılır. KDV hariç tutarda vergi doğrudan matrahın yüzdesidir. KDV dahil tutarda ise vergi zaten fiyatın içindedir; önce matrah ayrıştırılır, KDV aradaki farktır.</p>

@@ -8,7 +8,7 @@ return [
     'name' => 'Sorumlu Sıfatıyla KDV (KDV-2) ve Yurt Dışı Hizmet Stopajı Hesaplama',
     'category' => 'vergi-hesaplamalari',
     'short_desc' => 'Yurt dışındaki bir firmadan hizmet aldığınızda sorumlu sıfatıyla ödenecek KDV-2 ve dar mükellef stopajı; net ödeme sözleşmesinde brüte çevirme.',
-    'intro' => 'Yurt dışındaki bir firmadan alınıp Türkiye\'de yararlanılan hizmetin KDV\'sini yabancı firma değil alıcı öder ve sorumlu sıfatıyla (KDV-2) beyan eder. Çifte vergilendirmeyi önleme anlaşmasındaki stopaj oranını kendiniz girebilirsiniz; sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'Yurt dışındaki bir firmadan alınıp Türkiye\'de yararlanılan hizmetin KDV\'sini yabancı firma değil alıcı öder ve sorumlu sıfatıyla (KDV-2) beyan eder. Çifte vergilendirmeyi önleme anlaşmasındaki stopaj oranını kendiniz girebilirsiniz.',
     'content' => <<<'HTML'
 <h2>KDV-2 nedir?</h2>
 <p>Türkiye'de ikametgâhı, işyeri, kanuni merkezi ve iş merkezi bulunmayan bir yabancı firmadan hizmet aldığınızda ve hizmetten Türkiye'de yararlandığınızda, KDV'yi yabancı firma değil hizmeti alan siz ödersiniz (KDVK md. 9/1). Bu "sorumlu sıfatıyla" ödenen KDV, <strong>2 No.lu KDV beyannamesiyle</strong> beyan edilir; ödendikten sonra aynı tutar 1 No.lu beyannamede indirilecek KDV olarak dikkate alınır. Tevkifat tamdır: KDV'nin tamamı alıcıca beyan edilir.</p>
@@ -54,10 +54,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>3065 sayılı KDV Kanunu md. 6/b, 9/1, 24/b ve 29; KDV Genel Uygulama Tebliği I/C-2.1.2</li>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 30 ve 2009/14593 sayılı BKK</li>
-<li>193 sayılı Gelir Vergisi Kanunu md. 94 ve 2009/14592 sayılı BKK</li>
-<li>11344 sayılı Cumhurbaşkanı Kararı (RG 19.05.2026/33258; yalnız nükleer santral istihkakına %1 bendi ekledi)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 6/b, 9/1, 24/b ve 29; KDV Genel Uygulama Tebliği I/C-2.1.2</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 30 ve 2009/14593 sayılı BKK</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94 ve 2009/14592 sayılı BKK</li>
+<li>11344 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260519.htm">RG 19.05.2026/33258</a>; yalnız nükleer santral istihkakına %1 bendi ekledi)</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Ödemenin niteliği ve anlaşma hükümleri her işlemde ayrıca değerlendirilmelidir. Stopaj oranları son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
 

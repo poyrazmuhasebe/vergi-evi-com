@@ -8,7 +8,7 @@ return [
     'name' => 'Konaklama Vergisi Hesaplama',
     'category' => 'vergi-hesaplamalari',
     'short_desc' => 'Otel ve pansiyon faturasında hizmet tarihindeki oranla (%1 veya %2) konaklama vergisi, KDV ve fatura toplamı; KDV dahil tutardan ayrıştırma.',
-    'intro' => 'Konaklama vergisini otel, pansiyon gibi tesisler geceleme hizmeti üzerinden hesaplar ve faturada ayrıca gösterir. Oran değiştiyse konaklama gece gece ayrılır, her şey dahil fiyattan matrah da ayrıştırılabilir. Sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'Konaklama vergisini otel, pansiyon gibi tesisler geceleme hizmeti üzerinden hesaplar ve faturada ayrıca gösterir. Oran değiştiyse konaklama gece gece ayrılır, her şey dahil fiyattan matrah da ayrıştırılabilir.',
     'content' => <<<'HTML'
 <h2>Konaklama vergisi nedir?</h2>
 <p>Konaklama vergisi, 6802 sayılı Gider Vergileri Kanununun 34. maddesiyle getirilen ve otel, motel, tatil köyü, pansiyon, apart otel, misafirhane, kamping, dağ evi ve yayla evi gibi tesislerdeki <strong>geceleme hizmetinden</strong> alınan bir vergidir. Gecelemeyle birlikte satılıp tesiste sunulan yeme, içme, havuz, spor ve termal gibi hizmetler de vergiye dahildir. Mükellef hizmeti sunan işletmedir; vergi faturada ayrıca gösterilir.</p>
@@ -60,9 +60,9 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>6802 sayılı Gider Vergileri Kanunu md. 34 (7194 sayılı Kanunla eklendi)</li>
-<li>11263 sayılı Cumhurbaşkanı Kararı (RG 01.05.2026/33240)</li>
-<li>12059 sayılı Cumhurbaşkanı Kararı (RG 28.11.2026/33444)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6802&amp;MevzuatTur=1&amp;MevzuatTertip=3">6802 sayılı Gider Vergileri Kanunu</a> md. 34 (7194 sayılı Kanunla eklendi)</li>
+<li>11263 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260501.htm">RG 01.05.2026/33240</a>)</li>
+<li>12059 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261128.htm">RG 28.11.2026/33444</a>)</li>
 <li>Gelir Vergisi Kanunu Genel Tebliği Seri No: 330, örnek 3</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Kesin tutar faturadaki ve beyannamedeki tutardır. Son kontrol: 02.12.2026.</p>

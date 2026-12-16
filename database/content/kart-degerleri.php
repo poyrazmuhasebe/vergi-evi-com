@@ -44,5 +44,6 @@ return [
         ['e-fatura-e-arsiv', 'e-Fatura ve e-Arşiv', 10, ['kagit-fatura-kalkiyor-2027', 'e-fatura-e-arsiv-zorunlulugu', 'e-arsiv-portal-basvurusu']],
         ['sirket-kurulusu', 'Şirket kuruluşu', 20, ['sahis-sirketi-nasil-kurulur', 'limited-sirket-nasil-kurulur']],
         ['takvim-ve-tatiller', 'Takvim ve tatiller', 30, ['resmi-tatiller-2027']],
+        ['defter-ve-muhasebe', 'Defter ve muhasebe', 40, ['bilanco-esasina-gecis-2027']],
     ],
 ];

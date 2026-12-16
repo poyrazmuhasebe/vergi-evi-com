@@ -26,6 +26,8 @@ $ymSatir0109 = preg_match('/\$satir = \'(.*?)\';/', (string) file_get_contents(R
 $ymEski = [];
 foreach ($ymParca as $s => $m) {
     $c = $s === 'cerez-politikasi' && $ymSatir0109 !== '' ? str_replace("\n" . $ymSatir0109, '', $ymYeni[$s]) : $ymYeni[$s];
+    // 0115 (yardım penceresi satırı, paragrafı ve bölümü) sonradan eklendi: önceki metinden çıkarılır
+    $c = (string) preg_replace(['#<tr><td>Yardım penceresi</td>.*?</tr>\n#s', '#<p><strong>Yardım penceresi:</strong>.*?</p>\n#s', '#<h2>Yardım penceresi</h2>\n<p>.*?</p>\n#s'], '', $c);
     foreach ($m['parcalar'] as [, $capa, $parca]) {
         $c = str_replace($parca, $capa, $c);
     }
@@ -65,9 +67,10 @@ try {
     $ymMig['up']($ymDb);
     $ymMig['up']($ymDb);
     $eq('yasal metin 0108: düzenlenmiş metne yalnız parçalar eklenir, panel eklemesi kalır; idempotent, not yok', [
-        // 0108 yalnız kendi parçalarını ekler; 0109'un satırı bu durumda 0109'a kalır
-        array_map(static fn (string $s): bool => $ymIcerik($s) === ($s === 'cerez-politikasi' ? str_replace("\n" . $ymSatir0109, '', $ymYeni[$s]) : $ymYeni[$s])
-            . "\n<p>Panelden eklenen paragraf.</p>", $ymSlug),
+        // 0108 yalnız kendi parçalarını ekler; 0109'un satırı ve 0115'in yardım penceresi parçaları bu durumda kendi migration'larına kalır
+        array_map(static fn (string $s): bool => $ymIcerik($s) === (string) preg_replace(['#<tr><td>Yardım penceresi</td>.*?</tr>\n#s',
+            '#<p><strong>Yardım penceresi:</strong>.*?</p>\n#s', '#<h2>Yardım penceresi</h2>\n<p>.*?</p>\n#s'], '',
+            ($s === 'cerez-politikasi' ? str_replace("\n" . $ymSatir0109, '', $ymYeni[$s]) : $ymYeni[$s])) . "\n<p>Panelden eklenen paragraf.</p>", $ymSlug),
         $ymNot(),
     ], [[true, true, true], 0]);
     // c) Çapası olmayan metin: dokunulmaz, parça başına bir not (yinelenmez); d) işaret elle eklenmişse parça atlanır

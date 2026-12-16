@@ -80,6 +80,5 @@ $quick = array_slice($featured ?? [], 0, 4);
       <h2 class="mt-0"><?= e(setting('home_trust_title', 'Hesaplar nasıl hazırlanıyor?')) ?></h2>
       <?= safe_html(setting('home_trust_html', '<p>Her araç ilgili kanun ve tebliğdeki formülle hesap yapar; kullanılan oran ve tutarlar sayfada açıkça yazılır. Oranlar Resmî Gazete\'de yayımlandığı gün güncellenir ve her sayfada son güncelleme tarihi görünür.</p><p>Hesaplamalar tarayıcınızda yapılır, girdiğiniz tutarlar kaydedilmez. e-Arşiv aracında GİB şifreniz sunucuda saklanmaz; yalnızca oturum süresince kullanılır.</p>')) ?>
     </div>
-    <div class="trust-art"><?= Theme::img('illus-trust') ?></div>
   </div>
 </section>

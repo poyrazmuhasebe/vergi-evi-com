@@ -60,7 +60,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 232, 242 ve mükerrer 257; 509 Sıra No.lu VUK Genel Tebliği IV.1.4 ve IV.1.5 (e-Fatura), IV.2.4.1–IV.2.4.3 (e-Arşiv), IV.4.4 ve IV.4.5 (e-SMM); 573 Sıra No.lu Tebliğ (RG 12.11.2024) ve 589 Sıra No.lu Tebliğ (RG 31.12.2025, 33124 5. mükerrer) ile yapılan değişiklikler; ceza tutarları için VUK md. 353 ve 588 Sıra No.lu VUK Genel Tebliği. Son kontrol tarihi: 22.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 232, 242 ve mükerrer 257; 509 Sıra No.lu VUK Genel Tebliği IV.1.4 ve IV.1.5 (e-Fatura), IV.2.4.1–IV.2.4.3 (e-Arşiv), IV.4.4 ve IV.4.5 (e-SMM); 573 Sıra No.lu Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2024/11/20241112.htm">RG 12.11.2024</a>) ve 589 Sıra No.lu Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">RG 31.12.2025, 33124 5. mükerrer</a>) ile yapılan değişiklikler; ceza tutarları için VUK md. 353 ve 588 Sıra No.lu VUK Genel Tebliği. Son kontrol tarihi: 22.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'İşletme defteri tutuyorum; kâğıt fatura kesebilir miyim?', 'a' => '1.1.2026–31.12.2026 tarihli faturalarda vergiler dahil 3.000 TL\'ye kadar kâğıt fatura kullanılabilir, 3.000 TL\'yi aşanlar e-Arşiv olmalıdır. 1.1.2027 ve sonrası tarihli faturaların tamamı tutarına bakılmaksızın e-Arşiv olur (589 Sıra No.lu Tebliğ). Bilanço esasında bu tarih 1.1.2026\'dır.'],

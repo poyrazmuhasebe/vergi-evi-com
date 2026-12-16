@@ -8,7 +8,7 @@ return [
     'name' => 'Kambiyo Vergisi Hesaplama (Döviz ve Altın Alımı BSMV)',
     'category' => 'vergi-hesaplamalari',
     'short_desc' => 'Bankadan döviz alırken kesilen binde 2 kambiyo vergisi (BSMV), ödenecek toplam ve TL bütçeyle alınabilecek döviz miktarı.',
-    'intro' => 'Bankadan döviz alırken ödenen kambiyo vergisi, bankanın döviz satışında aldığı binde 2 oranındaki banka ve sigorta muameleleri vergisidir; ters hesap, eldeki TL bütçeyle vergi dahil ne kadar döviz alınabileceğini gösterir. Sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'Bankadan döviz alırken ödenen kambiyo vergisi, bankanın döviz satışında aldığı binde 2 oranındaki banka ve sigorta muameleleri vergisidir; ters hesap, eldeki TL bütçeyle vergi dahil ne kadar döviz alınabileceğini gösterir.',
     'content' => <<<'HTML'
 <h2>Kambiyo vergisi nedir?</h2>
 <p>Halk arasında "kambiyo vergisi" denen kesinti, bankaların ve yetkili müesseselerin döviz satışı üzerinden aldığı banka ve sigorta muameleleri vergisidir (BSMV). 6802 sayılı Gider Vergileri Kanununun 33. maddesi kambiyo muamelelerinde oranı belirleme yetkisini Cumhurbaşkanına verir. 3031 sayılı Cumhurbaşkanı Kararı (RG 30.09.2020/31260) ile oran <strong>binde 2</strong> (%0,2) olarak belirlenmiştir ve Kasım 2026 sonu itibarıyla değişmemiştir.</p>
@@ -48,10 +48,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>6802 sayılı Gider Vergileri Kanunu md. 28 ve 33</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6802&amp;MevzuatTur=1&amp;MevzuatTertip=3">6802 sayılı Gider Vergileri Kanunu</a> md. 28 ve 33</li>
 <li>98/11591 sayılı Bakanlar Kurulu Kararı eki md. 1/1-(e)</li>
-<li>3031 sayılı Cumhurbaşkanı Kararı (RG 30.09.2020/31260): oran binde 2</li>
-<li>9595 sayılı Cumhurbaşkanı Kararı (RG 15.03.2025/32842): kıymetli maden depo hesapları</li>
+<li>3031 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2020/09/20200930.htm">RG 30.09.2020/31260</a>): oran binde 2</li>
+<li>9595 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/03/20250315.htm">RG 15.03.2025/32842</a>): kıymetli maden depo hesapları</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Kesin tutar bankanın dekontundaki tutardır; kur makası ve masraflar hesaba katılmaz. Son kontrol: 02.12.2026.</p>
 

@@ -619,3 +619,91 @@ CREATE TABLE ziyaretci_aktarilan (
   PRIMARY KEY (anahtar),
   KEY idx_ziyaretci_aktarilan_zaman (zaman)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Sohbet asistanı "Site Adı Yardım" (App\Core\Asistan; uçlar /asistan/veri|sor|olay; mevcut kurulumlara migration 0114).
+-- Başlangıç içeriği database/content/asistan.php (Tohum: anahtar yoksa eklenir, panel düzenlemesi ezilmez).
+-- mesajlar: JSON dizi (1+ söyleyiş, düz metin; {{ad-alani:anahtar}} canlı değer yer tutucusu serbest).
+CREATE TABLE asistan_dugum (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  anahtar VARCHAR(60) NOT NULL,
+  mesajlar TEXT NOT NULL,
+  aktif SMALLINT NOT NULL DEFAULT 1,
+  sira INT NOT NULL DEFAULT 0,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_asistan_dugum_anahtar (anahtar)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Düğüm seçenekleri. tur: dugum (hedef = düğüm anahtarı) | baglanti (site içi yol) | whatsapp (hedef = ek mesaj) | cozuldu.
+CREATE TABLE asistan_secenek (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  dugum_id INT UNSIGNED NOT NULL,
+  etiket VARCHAR(120) NOT NULL,
+  tur VARCHAR(12) NOT NULL,
+  hedef VARCHAR(300) NOT NULL DEFAULT '',
+  sira INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_asistan_secenek_dugum (dugum_id, sira)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Serbest metin niyetleri: ifadeler satır satır; eşleşen soru dugum_anahtar düğümüne gider. oncelik: -9..9 (eşitlik bozucu).
+CREATE TABLE asistan_niyet (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  anahtar VARCHAR(60) NOT NULL,
+  ifadeler TEXT NOT NULL,
+  dugum_anahtar VARCHAR(60) NOT NULL,
+  oncelik SMALLINT NOT NULL DEFAULT 0,
+  aktif SMALLINT NOT NULL DEFAULT 1,
+  updated_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_asistan_niyet_anahtar (anahtar)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Anlaşılamayan sorular: yalnız maskeli metin (rakamlar silinmiş, e-posta atılmış, küçük harf, ≤ 120); IP/çerez/saat yok, yalnız gün.
+CREATE TABLE asistan_bulunamayan (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  metin VARCHAR(120) NOT NULL,
+  sayi INT NOT NULL DEFAULT 1,
+  ilk_gorulme DATE NOT NULL,
+  son_gorulme DATE NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_asistan_bulunamayan_metin (metin)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Günlük anonim olay sayaçları. olay: acildi | cozuldu | whatsapp | baglanti | bulunamadi.
+CREATE TABLE asistan_olay (
+  gun DATE NOT NULL,
+  dugum_anahtar VARCHAR(60) NOT NULL DEFAULT '',
+  olay VARCHAR(12) NOT NULL,
+  sayi INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (gun, dugum_anahtar, olay)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Resmî kurum duyuruları (App\Core\Duyurular): yalnız başlık, tarih, kaynak ve resmî sayfanın bağlantısı; metin kopyalanmaz.
+-- url_ozet: bağlantının karşılaştırma biçiminin (Duyurular::urlAnahtar) SHA-256 özeti (tekrar kayıt yok). yayim_tarihi kaynaktan alınamazsa NULL (bulunduğu gün gösterilir).
+-- ilk_cekim = 1: kaynağın ilk başarılı çekiminde bulunan tarihsiz kayıt; gerçek tarihi bilinmez, listede en sona sıralanır.
+CREATE TABLE resmi_duyurular (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  kaynak VARCHAR(30) NOT NULL,
+  baslik VARCHAR(300) NOT NULL,
+  url VARCHAR(600) NOT NULL,
+  url_ozet CHAR(64) NOT NULL,
+  yayim_tarihi DATE NULL,
+  bulundu DATETIME NOT NULL,
+  ilk_cekim TINYINT NOT NULL DEFAULT 0,
+  gizli TINYINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_resmi_duyurular_url_ozet (url_ozet),
+  KEY idx_resmi_duyurular_kaynak (kaynak, gizli)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+-- Duyuru kaynaklarının sağlığı: ardışık hata sayısı panelde uyarıya döner.
+CREATE TABLE resmi_duyuru_kaynak (
+  kaynak VARCHAR(30) NOT NULL,
+  son_deneme DATETIME NULL,
+  son_basari DATETIME NULL,
+  ardisik_hata INT NOT NULL DEFAULT 0,
+  son_hata VARCHAR(255) NOT NULL DEFAULT '',
+  kayit_sayisi INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (kaynak)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;

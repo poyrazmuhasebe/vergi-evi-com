@@ -80,18 +80,18 @@ $oranlar = static function (array $p, bool $bs) use ($bin): string {
   </form>
 
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span>Yıllık emlak vergisi</span><b data-o="vergi"><?= $hata ? '—' : tl($v['vergi'] ?? 0) . ' TL' ?></b></div>
+    <div class="result-main" aria-live="polite"><span>Yıllık emlak vergisi</span><b data-o="vergi"><?= ($hata || $sonuc === null) ? '—' : tl($v['vergi'] ?? 0) . ' TL' ?></b></div>
     <table class="tbl" id="emlak-sonuc">
       <caption class="sr-only">Emlak vergisi hesap sonucu</caption>
       <tbody>
-        <tr><td>Hesaplanan vergi değeri</td><td class="r" data-o="hesaplanan"><?= $hata ? '—' : $tlv($v['hesaplanan'] ?? 0) ?></td></tr>
+        <tr><td>Hesaplanan vergi değeri</td><td class="r" data-o="hesaplanan"><?= ($hata || $sonuc === null) ? '—' : $tlv($v['hesaplanan'] ?? 0) ?></td></tr>
         <tr data-sinir-satir<?= $v && $v['sinir'] !== null ? '' : ' hidden' ?>><td>Sınır (<?= e($onceYil) ?> değeri ×<?= e(App\Core\Num::format($p['sinirKat'], 2)) ?>)</td><td class="r" data-o="sinir"><?= $tlv($v['sinir'] ?? null) ?></td></tr>
-        <tr><td>Uygulanan vergi değeri</td><td class="r" data-o="uygulanan"><?= $hata ? '—' : $tlv($v['uygulanan'] ?? 0) ?></td></tr>
-        <tr><td>Hisseye düşen değer (<span data-o-hisse>%<?= e(App\Core\Num::format($v['hisse'] ?? 100, 4)) ?></span>)</td><td class="r" data-o="payDeger"><?= $hata ? '—' : $tlv($v['payDeger'] ?? 0) ?></td></tr>
+        <tr><td>Uygulanan vergi değeri</td><td class="r" data-o="uygulanan"><?= ($hata || $sonuc === null) ? '—' : $tlv($v['uygulanan'] ?? 0) ?></td></tr>
+        <tr><td>Hisseye düşen değer (<span data-o-hisse>%<?= e(App\Core\Num::format($v['hisse'] ?? 100, 4)) ?></span>)</td><td class="r" data-o="payDeger"><?= ($hata || $sonuc === null) ? '—' : $tlv($v['payDeger'] ?? 0) ?></td></tr>
         <tr><td>Vergi oranı</td><td class="r" data-o-oran><?= $v ? e($bin($v['oran'])) : '—' ?></td></tr>
-        <tr class="total"><td>Yıllık emlak vergisi</td><td class="r" data-o="vergi2"><?= $hata ? '—' : $tlv($v['vergi'] ?? 0) ?></td></tr>
-        <tr><td>1. taksit (Mart–Mayıs)</td><td class="r" data-o="taksit1"><?= $hata ? '—' : $tlv($v['taksit1'] ?? 0) ?></td></tr>
-        <tr><td>2. taksit (Kasım)</td><td class="r" data-o="taksit2"><?= $hata ? '—' : $tlv($v['taksit2'] ?? 0) ?></td></tr>
+        <tr class="total"><td>Yıllık emlak vergisi</td><td class="r" data-o="vergi2"><?= ($hata || $sonuc === null) ? '—' : $tlv($v['vergi'] ?? 0) ?></td></tr>
+        <tr><td>1. taksit (Mart–Mayıs)</td><td class="r" data-o="taksit1"><?= ($hata || $sonuc === null) ? '—' : $tlv($v['taksit1'] ?? 0) ?></td></tr>
+        <tr><td>2. taksit (Kasım)</td><td class="r" data-o="taksit2"><?= ($hata || $sonuc === null) ? '—' : $tlv($v['taksit2'] ?? 0) ?></td></tr>
       </tbody>
     </table>
     <div class="alert alert-info mt-4" data-not-sinir<?= $v && $v['sinirli'] ? '' : ' hidden' ?>>Hesaplanan değer <?= e($onceYil) ?> vergi değerinin<?= e(App\Core\Num::format($p['sinirKat'], 2)) ?> katını aştığı için vergi, sınır tutarı üzerinden hesaplandı.</div>

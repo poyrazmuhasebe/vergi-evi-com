@@ -257,7 +257,8 @@ final class KurumController extends Controller
         }
         $seo->addSchema([
             '@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => 'Resmî Kurum Numaraları',
-            'url' => url('/kurum-numaralari'), 'inLanguage' => 'tr-TR',
+            'url' => url('/kurum-numaralari'), 'inLanguage' => 'tr-TR', 'isPartOf' => ['@id' => url('/') . '#website'],
+            'breadcrumb' => ['@id' => $seo->pageUrl() . '#breadcrumb'],
             'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($items),
                 'itemListElement' => array_map(static fn ($it, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $it], $items, array_keys($items))],
             'publisher' => \App\Core\Seo::orgRef(),
@@ -330,45 +331,196 @@ final class KurumController extends Controller
         \App\Core\App::notFound();
     }
 
+    /** Birim adında cümle içinde küçük yazılan cins sözcükler; geri kalan sözcükler (özel adlar, kısaltmalar) olduğu gibi kalır. */
+    private const CINS_SOZCUKLER = ['santral', 'santrali', 'telefon', 'çağrı', 'merkezi', 'genel', 'hattı'];
+
     /**
-     * Birim adını cümle içine alır: Türkçe küçük harf (mb_strtolower 'İ'yi i + birleşik nokta U+0307 yapar), kısaltmalar
-     * (VİMER, İTO, SGK gibi tamamı büyük harfli sözcükler) olduğu gibi kalır.
+     * Birim adını cümle içine alır: yalnız cins sözcükler Türkçe küçük harfe iner ("Çağrı merkezi" → "çağrı merkezi"); özel adlar
+     * ("Dikmen Yerleşkesi santral") ve kısaltmalar (İTO, VİMER) bozulmaz.
      */
-    private static function cumleIci(string $s): string
+    public static function cumleIci(string $s): string
     {
-        return (string) preg_replace_callback('/\p{L}+/u', static fn (array $m): string => mb_strlen($m[0]) > 1 && $m[0] === mb_strtoupper($m[0])
-            ? $m[0] : TextMatch::lower($m[0]), $s);
+        return (string) preg_replace_callback('/\p{L}+/u', static fn (array $m): string => in_array(TextMatch::lower($m[0]), self::CINS_SOZCUKLER, true)
+            ? TextMatch::lower($m[0]) : $m[0], $s);
+    }
+
+    /**
+     * Birim adı numarayı tanıtmıyor mu: boş, "Telefon", "Birim belirtilmemiş", numaranın kendisi ("ALO 170") ya da kurum adını
+     * tekrarlıyor (VİMER kurumunda "VİMER (yurt içi)"; cümlede "Vergi İletişim Merkezi (VİMER) VİMER (yurt içi) 189" olmasın).
+     */
+    private static function birimBos(string $birim, string $tel = '', string $ad = ''): bool
+    {
+        $b = trim($birim);
+        $rakam = preg_replace('/\D/', '', $b) ?? '';
+        $ilk = explode(' ', KurumRehberi::norm($b))[0];
+        return $b === '' || in_array(KurumRehberi::norm($b), ['telefon', 'birim belirtilmemiş'], true)
+            || ($tel !== '' && $rakam !== '' && str_contains($rakam, preg_replace('/\D/', '', $tel) ?? 'x'))
+            || ($ad !== '' && $ilk !== '' && in_array($ilk, explode(' ', KurumRehberi::norm($ad)), true));
+    }
+
+    /**
+     * Kurum sayfasının otomatik açıklaması (≤ 155): ad + vergi dairesi kodu + santral → en çok 3 servis adı → sokak düzeyinde adres.
+     * Faks ve birimi belirsiz numaralar servis listesine girmez. Sığmayan isteğe bağlı parça kısaltılır ya da atılır (yarım cümle yok);
+     * tercih sırası: önce servis sayısı azalır, sonra adres ilçe düzeyine iner, en son servisler ve adres düşer.
+     */
+    public static function aciklamaUret(array $k): string
+    {
+        $santral = KurumRehberi::oneCikan($k, 1);
+        $ilkBirim = $santral ? trim($santral[0]['birim']) : '';
+        $servisler = [];
+        foreach ($k['numaralar'] as $x) {
+            $b = trim((string) $x['birim']);
+            $sv = $x['servis'] ?? KurumRehberi::servisleri($b);
+            if (self::birimBos($b, '', (string) $k['ad']) || in_array('santral', $sv, true) || in_array('faks', $sv, true)) {
+                continue;
+            }
+            $servisler[TextMatch::lower(preg_replace('/\s*\d+\s*/u', ' ', $b) ?? $b)] = preg_replace('/\s+\d+(\s|$)/u', '$1', $b) ?? $b;
+        }
+        unset($servisler[TextMatch::lower($ilkBirim)]);
+        $servisler = array_values($servisler);
+        $dahiliVar = (bool) array_filter($k['numaralar'], static fn ($x) => trim((string) $x['dahili']) !== '');
+
+        $bas = $k['ad'] . ($k['tur'] === 'vergi_dairesi' && trim((string) $k['kod']) !== '' ? ' (kod ' . trim((string) $k['kod']) . ')' : '');
+        $tel = '';
+        if ($santral) {
+            $tel = (self::birimBos($ilkBirim, $santral[0]['telefon'], (string) $k['ad']) ? 'telefon' : (KurumRehberi::norm($ilkBirim) === 'santral' ? 'santral' : self::cumleIci($ilkBirim)))
+                . ' ' . $santral[0]['telefon'];
+        }
+        $servisMetni = static function (int $n, bool $uzun) use ($servisler, $dahiliVar): string {
+            $l = array_slice($servisler, 0, $n);
+            if (!$l) {
+                return '';
+            }
+            return implode(', ', $l) . ($dahiliVar ? ($uzun && count($servisler) > $n ? ' ve diğer servislerin dahili numaraları' : ' dahili numaraları') : ' numaraları');
+        };
+        $sokak = KurumRehberi::sokakAdresi($k);
+        $yer = trim($k['ilce'] . ($k['ilce'] !== '' && $k['il'] !== '' ? ', ' : '') . $k['il']);
+        $adresler = array_values(array_unique(array_filter([$sokak !== '' ? 'adres ' . $sokak : '', $k['adres'] !== '' && $yer !== '' ? 'adres ' . $yer : ''])));
+        // Faks ve e-posta adı (numarası değil) en düşük öncelikli ek: yalnız kalan yere sığarsa
+        $faksVar = (bool) array_filter($k['numaralar'], static fn ($x) => in_array('faks', $x['servis'] ?? KurumRehberi::servisleri((string) $x['birim']), true));
+        $ek = implode(' ve ', array_filter([$faksVar ? 'faks' : '', trim((string) $k['eposta']) !== '' ? 'e-posta' : '']));
+        $kur = static function (string $s, string $a, string $e = '') use ($bas, $tel, $dahiliVar): string {
+            $parca = implode(', ', array_filter([$tel, $s, $e]));
+            $t = $tel !== '' ? $bas . ' ' . $parca : ($parca !== '' ? $bas . ': ' . $parca : $bas . ($dahiliVar ? ' dahili numaraları' : ' iletişim bilgileri'));
+            return $t . ($a !== '' ? '; ' . $a : '') . '.';
+        };
+        $adaylar = [];
+        foreach ($adresler as $a) {
+            foreach ([[3, true], [3, false], [2, false]] as [$n, $uzun]) {
+                $adaylar[] = [$servisMetni($n, $uzun), $a];
+            }
+        }
+        foreach ([[1, false], [0, false]] as [$n, $uzun]) {
+            foreach ([...$adresler, ''] as $a) {
+                $adaylar[] = [$servisMetni($n, $uzun), $a];
+            }
+        }
+        foreach ([[3, true], [3, false], [2, false]] as [$n, $uzun]) {
+            $adaylar[] = [$servisMetni($n, $uzun), ''];
+        }
+        foreach ($adaylar as [$sv, $a]) {
+            if (mb_strlen($kur($sv, $a)) <= 155) {
+                return $ek !== '' && mb_strlen($kur($sv, $a, $ek)) <= 155 ? $kur($sv, $a, $ek) : $kur($sv, $a);
+            }
+        }
+        return $kur('', '');
+    }
+
+    /**
+     * H1 altındaki tek cümlelik cevap: yalnız resmî kaynaklı kurumun kayıtlı adresinden ve resmî kaynaklı ilk numarasından üretilir
+     * (serbest metin yok). Doğrulanmamış numara cümleye girmez. GİB sayfasında vergi soruları için VİMER hattı eklenir. Veri yoksa boş.
+     */
+    public static function cevapCumlesi(array $k, array $all): string
+    {
+        if (($k['kaynak_turu'] ?? '') !== 'resmi') {
+            return '';
+        }
+        $resmi = ['numaralar' => array_values(array_filter($k['numaralar'], static fn ($n) => ($n['kaynak_turu'] ?? '') === 'resmi'))];
+        $no = KurumRehberi::oneCikan($resmi, 1)[0] ?? null;
+        $noMetni = '';
+        if ($no) {
+            $b = trim($no['birim']);
+            $noMetni = (self::birimBos($b, $no['telefon'], (string) $k['ad']) ? 'telefon' : (KurumRehberi::norm($b) === 'santral' ? 'santral' : self::cumleIci($b)))
+                . ' numarası ' . $no['telefon'];
+        }
+        $adres = trim((string) $k['adres']);
+        if ($adres !== '') {
+            $c = $k['ad'] . ' hizmet binasının adresi ' . $adres . ($noMetni !== '' ? '; ' . $noMetni : '') . '.';
+        } elseif ($noMetni !== '') {
+            $c = $k['ad'] . ' ' . $noMetni . '.';
+        } else {
+            return '';
+        }
+        if (str_starts_with(KurumRehberi::norm((string) $k['ad']), KurumRehberi::norm('Gelir İdaresi Başkanlığı'))) {
+            foreach (KurumRehberi::ilgiliHatlar($all, $k) as $h) {
+                $hNo = KurumRehberi::oneCikan($h, 1)[0] ?? null;
+                if (($h['slug'] ?? '') === 'vergi-iletisim-merkezi-vimer' && $hNo) {
+                    $c .= ' Vergi soruları için ' . $h['ad'] . ' numarası ' . $hNo['telefon'] . '.';
+                }
+            }
+        }
+        return $c;
+    }
+
+    /**
+     * "Bu kurumla ilgili hesaplar" kutusu: database/content/kurum-ilgili-araclar.php'deki ilk eşleşen kuralın hedefleri, en çok 4.
+     * Araç hedefi yalnız aktif ve yayında (planlanan değil) ise, oran/rehber sayfası yalnız etkinse, takvim her zaman listelenir.
+     * @return list<array{url:string, title:string}>
+     */
+    public static function ilgiliHesaplar(array $k, int $max = 4): array
+    {
+        static $kurallar = null;
+        if ($kurallar === null) {
+            $f = ROOT_PATH . '/database/content/kurum-ilgili-araclar.php';
+            $kurallar = is_file($f) ? (array) require $f : [];
+        }
+        $ad = KurumRehberi::norm((string) $k['ad']);
+        $hedefler = [];
+        foreach ($kurallar as $kural) {
+            $turUyar = !isset($kural['tur']) || $kural['tur'] === $k['tur'];
+            $adUyar = !isset($kural['ad']) || (bool) array_filter((array) $kural['ad'], static fn ($w) => str_contains($ad, KurumRehberi::norm((string) $w)));
+            if ($turUyar && $adUyar) {
+                $hedefler = (array) $kural['hedef'];
+                break;
+            }
+        }
+        $araclar = [];
+        foreach (\App\Core\Tools::active() as $t) {
+            if (($t['status'] ?? '') !== 'planned') {
+                $araclar[(string) $t['slug']] = (string) $t['name'];
+            }
+        }
+        $out = [];
+        foreach ($hedefler as $h) {
+            if (count($out) >= $max) {
+                break;
+            }
+            $h = (string) $h;
+            if ($h === 'beyanname-takvimi') {
+                $out[] = ['url' => '/beyanname-takvimi', 'title' => 'Beyanname ve ödeme takvimi'];
+            } elseif (str_contains($h, '/')) {
+                [$bolum, $slug] = explode('/', $h, 2);
+                try {
+                    $title = Database::instance()->value('SELECT title FROM pages WHERE slug = ? AND section = ? AND is_active = 1', [$slug, $bolum]);
+                } catch (\Throwable) {
+                    $title = null;
+                }
+                if (is_string($title) && $title !== '') {
+                    $out[] = ['url' => '/' . $h, 'title' => $title];
+                }
+            } elseif (isset($araclar[$h])) {
+                $out[] = ['url' => '/araclar/' . $h, 'title' => $araclar[$h]];
+            }
+        }
+        return $out;
     }
 
     private function kurumSayfasi(array $k, array $all): void
     {
         $yol = KurumRehberi::sayfaYolu($k);
         $santral = KurumRehberi::oneCikan($k, 2);
-        $n = count($k['numaralar']);
-        $tur = KurumRehberi::TURLER[$k['tur']] ?? '';
-        $yer = trim($k['ilce'] . ($k['ilce'] !== '' && $k['il'] !== '' ? ', ' : '') . $k['il']);
-        $servisler = [];
-        foreach ($k['numaralar'] as $x) {
-            $b = trim((string) $x['birim']);
-            if ($b !== '' && !in_array('santral', $x['servis'] ?? [], true) && !in_array('faks', $x['servis'] ?? [], true)) {
-                $servisler[TextMatch::lower(preg_replace('/\s*\d+\s*/u', ' ', $b) ?? $b)] = preg_replace('/\s+\d+(\s|$)/u', '$1', $b) ?? $b;
-            }
-        }
-        $ilkBirim = $santral ? trim($santral[0]['birim']) : '';
-        unset($servisler[TextMatch::lower($ilkBirim)]);
-        $servisMetni = implode(', ', array_slice(array_values($servisler), 0, 3));
-        $dahiliVar = (bool) array_filter($k['numaralar'], static fn ($x) => trim((string) $x['dahili']) !== '');
-        // Benzersiz açıklama (≤ 158): ad + ilk numara + servisler + yer; sığmayan isteğe bağlı parça atılır (yarım cümle yok)
-        $ilk = $santral ? (($ilkBirim === '' || in_array(KurumRehberi::norm($ilkBirim), ['telefon', 'birim belirtilmemiş'], true) || str_contains(preg_replace('/\D/', '', $ilkBirim) ?? '', preg_replace('/\D/', '', $santral[0]['telefon']) ?? 'x')
-            ? '' : self::cumleIci($ilkBirim) . ' ') . $santral[0]['telefon']) : 'dahili numaralar';
-        $desc = $k['ad'] . ' telefon numaraları: ' . $ilk;
-        foreach ([$servisMetni !== '' ? ', ' . $servisMetni . ($dahiliVar ? ' ve diğer servislerin dahili numaraları' : ' numaraları') : '',
-            $k['adres'] !== '' ? '; adres ve hizmet binası (' . $yer . ')' : ($yer !== '' ? ' (' . $yer . ')' : '')] as $ek) {
-            if ($ek !== '' && mb_strlen($desc . $ek) <= 157) {
-                $desc .= $ek;
-            }
-        }
-        $desc .= '.';
+        $tur = KurumRehberi::turEtiketi($k);
+        $desc = self::aciklamaUret($k);
         $seo = Seo::for('kurum:' . $k['slug'], [
             'title' => $k['ad'] . ' Telefon Numaraları',
             'description' => $desc,
@@ -398,11 +550,13 @@ final class KurumController extends Controller
         ], static fn ($v) => $v !== null);
         $seo->addSchema($org);
         $seo->addSchema(['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $seo->title, 'url' => url($yol), 'inLanguage' => 'tr-TR',
+            'isPartOf' => ['@id' => url('/') . '#website'], 'breadcrumb' => ['@id' => url($yol) . '#breadcrumb'],
             'about' => ['@id' => url($yol) . '#kurum'], 'publisher' => Seo::orgRef()]
             + (($d = KurumRehberi::sonGuncelleme($k)) ? ['dateModified' => date('Y-m-d', (int) strtotime($d))] : []));
 
         $this->view('pages/kurum', ['seo' => $seo, 'k' => $k, 'santral' => $santral, 'yakin' => KurumRehberi::yakinKurumlar($all, $k),
-            'tur' => $tur, 'sonGuncelleme' => KurumRehberi::sonGuncelleme($k)]);
+            'tur' => $tur, 'sonGuncelleme' => KurumRehberi::sonGuncelleme($k), 'cevap' => self::cevapCumlesi($k, $all),
+            'hatlar' => KurumRehberi::ilgiliHatlar($all, $k), 'hesaplar' => self::ilgiliHesaplar($k)]);
     }
 
     /**

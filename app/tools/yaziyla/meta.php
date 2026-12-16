@@ -59,10 +59,10 @@ return [
 <p>Teklif aşamasındaki belgeleri <a href="/araclar/proforma-fatura">proforma fatura</a> aracıyla hazırlayabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>6102 sayılı Türk Ticaret Kanunu md. 676/1: poliçe bedeli hem yazı hem rakamla gösterilip iki bedel arasında fark bulunursa yazıyla gösterilen bedel üstün tutulur. Md. 676/2: bedel yalnız yazıyla veya yalnız rakamla birden çok gösterilmiş ve aralarında fark varsa en az olan bedel geçerlidir.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a> md. 676/1: poliçe bedeli hem yazı hem rakamla gösterilip iki bedel arasında fark bulunursa yazıyla gösterilen bedel üstün tutulur. Md. 676/2: bedel yalnız yazıyla veya yalnız rakamla birden çok gösterilmiş ve aralarında fark varsa en az olan bedel geçerlidir.</li>
 <li>6102 sayılı Türk Ticaret Kanunu md. 778/2-c: md. 676 bonolara da uygulanır.</li>
 <li>6102 sayılı Türk Ticaret Kanunu md. 818/1-b: md. 676 çeklere de uygulanır.</li>
-<li>5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun: para biriminin adı Türk lirası, alt birimi kuruştur.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5083&amp;MevzuatTur=1&amp;MevzuatTertip=5">5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun</a>: para biriminin adı Türk lirası, alt birimi kuruştur.</li>
 </ul>
 <p>Kaynak ve kontrol tarihi 22.11.2026: madde numaraları ve metinler mevzuat.gov.tr'deki 6102 sayılı Kanun metniyle karşılaştırılmıştır.</p>
 HTML,

@@ -9,7 +9,7 @@ return [
     'category' => 'ticari-hesaplamalar',
     'icon' => 'bank',
     'short_desc' => 'Tutarı TCMB gösterge kurlarıyla TL\'ye ya da başka bir dövize çevirin; geçmiş bir tarihi, döviz veya efektif alış-satış kurunu seçin.',
-    'intro' => 'Döviz çevirisi Türkiye Cumhuriyet Merkez Bankasının (TCMB) seçilen güne ait gösterge kuruyla yapılır; iki yabancı para arasında TL üzerinden çapraz çevrilir, hafta sonu ya da tatilde önceki iş gününün kuru kullanılır. Sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'Döviz çevirisi Türkiye Cumhuriyet Merkez Bankasının (TCMB) seçilen güne ait gösterge kuruyla yapılır; iki yabancı para arasında TL üzerinden çapraz çevrilir, hafta sonu ya da tatilde önceki iş gününün kuru kullanılır.',
     'content' => <<<'HTML'
 <h2>Döviz çevirici ne yapar?</h2>
 <p>Araç, TCMB'nin her iş günü ilan ettiği <strong>gösterge niteliğindeki kurları</strong> kullanır. Seçtiğiniz tarihin kur dosyası TCMB'nin sitesinden sunucumuzda alınır; tutar bu kurla TL'ye, iki yabancı para arasında ise TL üzerinden (çapraz) çevrilir. Kur alınamazsa hesap yapılmaz, tahmini kur gösterilmez.</p>
@@ -65,10 +65,10 @@ return [
 
 <h2>Yasal dayanak ve kaynak</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu md. 280 (yabancı paraların değerlemesi)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 280 (yabancı paraların değerlemesi)</li>
 <li>130 Sıra No.lu VUK Genel Tebliği (RG 20.04.1976/15565) ve 217 Seri No.lu Gelir Vergisi Genel Tebliği (RG 27.12.1998/23566)</li>
-<li>590 Sıra No.lu VUK Genel Tebliği (RG 24.01.2026/33147): 31.12.2025 değerleme kurları</li>
-<li>5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun (1.000.000 TL = 1 YTL, 01.01.2005)</li>
+<li>590 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/01/20260124.htm">RG 24.01.2026/33147</a>): 31.12.2025 değerleme kurları</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5083&amp;MevzuatTur=1&amp;MevzuatTertip=5">5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun</a> (1.000.000 TL = 1 YTL, 01.01.2005)</li>
 <li>Kurlar: TCMB gösterge niteliğindeki kurlar, tcmb.gov.tr (tarihli XML dosyaları)</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Resmî işlemde kurun tarihini ve türünü ilgili mevzuat ya da sözleşmeden kontrol edin. Son kontrol: 02.12.2026.</p>

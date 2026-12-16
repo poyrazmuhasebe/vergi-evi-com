@@ -73,9 +73,9 @@
   // Mobil menü: Esc ile kapanır, odak düğmeye döner; düğme etiketi duruma göre değişir
   const mbtn = document.querySelector('[data-mnav]');
   const mnav = document.getElementById('mnav');
-  // Açıkken: arka plan (main, alt bilgi, WhatsApp düğmesi) inert — Tab ve ekran okuyucu menüde kalır; sayfa kaydırması
+  // Açıkken: arka plan (main, alt bilgi, WhatsApp/Yardım düğmesi ve penceresi) inert — Tab ve ekran okuyucu menüde kalır; sayfa kaydırması
   // kilitli (html.mnav-acik; kilit yalnız html'de, nedeni main.css'te); simge X (CSS: [aria-expanded=true] .ico-menu ↔ .ico-close).
-  const arka = () => [document.getElementById('icerik'), document.querySelector('.site-footer'), document.querySelector('.wa-float')].filter(Boolean);
+  const arka = () => [document.getElementById('icerik'), document.querySelector('.site-footer'), document.querySelector('.wa-float,.as-dugme'), document.getElementById('as-pencere')].filter(Boolean);
   const setMnav = (open) => {
     mnav.classList.toggle('is-open', open);
     mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -296,15 +296,57 @@
     }
   }
 
-  // WhatsApp düğmesi (<768 px): aşağı kaydırırken ve sayfadaki bir form alanı odaktayken gizlenir (içerikteki düğmeleri
+  // WhatsApp ya da Yardım düğmesi (<768 px): aşağı kaydırırken ve sayfadaki bir form alanı odaktayken gizlenir (içerikteki düğmeleri
   // örtmesin; denetim m1), yukarı kaydırınca ya da sayfa sonuna gelince yeniden görünür. Gizliyken tıklanamaz.
-  const wa = document.querySelector('.wa-float');
+  // Yardım düğmesi: pencere betiği ve stili (asistan.js/.css) yalnız ilk tıklamada yüklenir. JS'siz düğme WhatsApp bağlantısıdır;
+  // yalnız sol tık (değiştirici tuşsuz) pencereyi açar, orta tık / Ctrl+tık WhatsApp'ı yeni sekmede açmayı sürdürür.
+  // WhatsApp kapalıyken sunucu düğmeyi gizli basar (JS'siz işe yaramaz); burada görünür olur. Önceki sayfada pencere açık
+  // bırakıldıysa (sessionStorage) dosyalar hemen yüklenir ve pencere odak çalmadan yeniden açılır.
+  const asd = document.querySelector('[data-asistan]');
+  if (asd && window.fetch && asd.dataset.js && asd.dataset.css) {
+    asd.hidden = false;
+    asd.setAttribute('aria-label', asd.dataset.baslik || 'Site Adı Yardım');
+    asd.setAttribute('aria-haspopup', 'dialog');
+    asd.setAttribute('aria-expanded', 'false');
+    asd.setAttribute('aria-controls', 'as-pencere');
+    let yuk = null;
+    const dosya = (etiket, nit) => new Promise((ok, hata) => {
+      const x = document.createElement(etiket);
+      Object.assign(x, nit);
+      x.addEventListener('load', () => ok(), { once: true });
+      x.addEventListener('error', () => { x.remove(); hata(new Error(nit.src || nit.href)); }, { once: true });
+      document.head.append(x);
+    });
+    const yukle = () => yuk || (yuk = Promise.all([
+      dosya('link', { rel: 'stylesheet', href: asd.dataset.css }),
+      dosya('script', { src: asd.dataset.js, async: true }),
+    ]).then(() => { if (!window.__veAsistan) throw new Error('asistan'); }).catch((e) => { yuk = null; throw e; }));
+    asd.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (window.__veAsistan) { window.__veAsistan.gecis(); return; }
+      asd.setAttribute('aria-busy', 'true');
+      yukle().then(() => window.__veAsistan.ac()).catch(() => {
+        // Pencere yüklenemedi: JS'siz davranışa düş (WhatsApp bağlantısı varsa)
+        const h = asd.getAttribute('href');
+        if (h) window.open(h, '_blank', 'noopener');
+      }).finally(() => asd.removeAttribute('aria-busy'));
+    });
+    let onceAcik = false;
+    try { onceAcik = !!JSON.parse(sessionStorage.getItem('ve-asistan') || 'null')?.acik; } catch (_) { onceAcik = false; }
+    if (onceAcik) yukle().then(() => window.__veAsistan.ac({ odak: false })).catch(() => {});
+  }
+  const wa = document.querySelector('.wa-float,.as-dugme');
   const narrow = window.matchMedia('(max-width:767.98px)');
   if (wa) {
     let lastY = window.scrollY;
     let ticking = false;
     const isField = (el) => !!(el && el.closest && el.closest('main') && el.matches('input,select,textarea'));
     const set = (hide) => wa.classList.toggle('is-hidden', hide && narrow.matches);
+    // Yardım düğmesi sitenin ana yardım girişidir: kaydırırken ya da altında tıklanabilir öğe varken gizlenmez (ölçümde telefonda
+    // sayfaların yarısında yüklemede gizli kalıyordu). Son içeriğin altında kalmaması için main ve alt bilgi alt boşluk taşır (main.css).
+    // Yalnız sayfadaki bir alana yazarken (klavye açık) çekilir. Eski WhatsApp düğmesi önceki davranışı korur.
+    const hepGorunur = wa.classList.contains('as-dugme');
     // Denetim C9: düğmenin altında içerikteki tıklanabilir bir öğe (kart, bağlantı, düğme, alan) varsa gizlenir — ölçülür (daire içi
     // nokta ızgarası); ör. 360 px'te /oranlar değer kartları, /rehber "Rehberi oku" bağlantısı.
     const TIK = 'a,button,input,select,textarea,summary,label,[tabindex]:not([tabindex="-1"])';
@@ -329,14 +371,14 @@
         down = !atEnd && y > lastY && y > 120;
         lastY = y;
       }
-      set(isField(document.activeElement) || down || covers());
+      set(isField(document.activeElement) || (!hepGorunur && (down || covers())));
     };
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('load', update, { once: true });
     update();
     document.addEventListener('focusin', (e) => { if (isField(e.target)) set(true); });
-    document.addEventListener('focusout', () => setTimeout(() => { if (!isField(document.activeElement)) set(down || covers()); }, 0));
+    document.addEventListener('focusout', () => setTimeout(() => { if (!isField(document.activeElement)) set(!hepGorunur && (down || covers())); }, 0));
     narrow.addEventListener('change', () => set(false));
   }
 

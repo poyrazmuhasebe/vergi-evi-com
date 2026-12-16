@@ -8,7 +8,7 @@ return [
     'name' => 'Gümrük Vergisi ve İthalat Maliyeti Hesaplama',
     'category' => 'vergi-hesaplamalari',
     'short_desc' => 'İthalatta CIF kıymetten başlayarak gümrük vergisi, İGV, KKDF, ÖTV ve KDV matrahı kalem kalem; posta, hızlı kargo ve reçeteli ilaç gönderileri dahil.',
-    'intro' => 'İthalatta vergiler zincir hâlinde hesaplanır ve ilk halka gümrük kıymetidir: fatura bedeline navlun ve sigorta eklenir, döviz tutar kurla TL\'ye çevrilir. Sonraki halkalar gümrük vergisi, ilave gümrük vergisi, KKDF, damga vergisi, ÖTV ve ithalat KDV\'sidir; sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'İthalatta vergiler zincir hâlinde hesaplanır ve ilk halka gümrük kıymetidir: fatura bedeline navlun ve sigorta eklenir, döviz tutar kurla TL\'ye çevrilir. Sonraki halkalar gümrük vergisi, ilave gümrük vergisi, KKDF, damga vergisi, ÖTV ve ithalat KDV\'sidir.',
     'content' => <<<'HTML'
 <h2>Gümrük vergisi nasıl hesaplanır?</h2>
 <p>İthalatta vergiler zincir hâlinde hesaplanır. Önce eşyanın gümrük kıymeti bulunur: fatura bedeline giriş yerine kadar olan navlun, sigorta ve yükleme giderleri ile alıcının üstlendiği komisyon, ambalaj, royalti gibi unsurlar eklenir (Gümrük Kanunu md. 24 ve 27). Döviz tutar, beyannamenin tescil edildiği gündeki TCMB döviz satış kuruyla Türk lirasına çevrilir (md. 30). Gümrük vergisi (GV) ve ilave gümrük vergisi (İGV) bu kıymet üzerinden alınır. Vadeli ödemelerde KKDF eklenir. ÖTV ve KDV ise önceki vergileri de içeren matrah üzerinden hesaplanır.</p>
@@ -56,11 +56,11 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>4458 sayılı Gümrük Kanunu md. 15, 24, 27, 28 ve 30</li>
-<li>3065 sayılı KDV Kanunu md. 21 ve 28; 4760 sayılı ÖTV Kanunu md. 11/3</li>
-<li>88/12944 sayılı KKDF Kararı ve 2011/2304 sayılı BKK (RG 13.10.2011/28083)</li>
-<li>Damga Vergisi Genel Tebliği Seri No: 71 (RG 31.12.2025/33124 5. Mük.)</li>
-<li>2009/15481 sayılı Karar md. 62 ve 126; 10813 sayılı CK (RG 07.01.2026/33130); Ticaret Bakanlığı Genelgesi 2026/4</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4458&amp;MevzuatTur=1&amp;MevzuatTertip=5">4458 sayılı Gümrük Kanunu</a> md. 15, 24, 27, 28 ve 30</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 21 ve 28; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4760&amp;MevzuatTur=1&amp;MevzuatTertip=5">4760 sayılı ÖTV Kanunu</a> md. 11/3</li>
+<li>88/12944 sayılı KKDF Kararı ve 2011/2304 sayılı BKK (<a href="https://www.resmigazete.gov.tr/eskiler/2011/10/20111013.htm">RG 13.10.2011/28083</a>)</li>
+<li>Damga Vergisi Genel Tebliği Seri No: 71 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025/33124</a> 5. Mük.)</li>
+<li>2009/15481 sayılı Karar md. 62 ve 126; 10813 sayılı CK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/01/20260107.htm">RG 07.01.2026/33130</a>); Ticaret Bakanlığı Genelgesi 2026/4</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Ödenecek tutar gümrük beyannamesindeki tahakkuktur. Gözetim kıymeti, damping, ek mali yükümlülük, dahilde işleme ve teşvik belgesi gibi özel durumlar kapsam dışıdır. Son kontrol: 01.12.2026.</p>
 

@@ -39,7 +39,7 @@ $r = $kf(['tutar' => '20.000', 'yon' => 'net', 'ay' => '3']);
 $eq('kira form netten', [$r['hata'], $r['sonuc']['brut'] ?? null, $r['sonuc']['yillikStopaj'] ?? null], [null, 25000.0, 15000.0]);
 $eq('kira form varsayılan ay', $kf(['tutar' => '1000'])['sonuc']['ay'] ?? null, 12);
 $kiraMeta = require dirname(__DIR__, 2) . '/app/tools/kirastopaji/meta.php';
-$eq('kira dayanak BKK', str_contains($kiraMeta['content'], '2009/14592 sayılı Bakanlar Kurulu Kararı (Resmî Gazete 03.02.2009, sayı 27130; md. 1/5-a)'), true);
+$eq('kira dayanak BKK', str_contains(strip_tags($kiraMeta['content']), '2009/14592 sayılı Bakanlar Kurulu Kararı (Resmî Gazete 03.02.2009, sayı 27130; md. 1/5-a)'), true);
 $kiraView = (string) file_get_contents(dirname(__DIR__, 2) . '/app/tools/kirastopaji/views/index.php')
     . (string) file_get_contents(dirname(__DIR__, 2) . '/assets/js/tools/kirastopaji.js'); // görünüm + araç betiği (satır içi betik yok, CSP)
 $eq('kira js hata temizler', str_contains($kiraView, 'temizle(false)') && str_contains($kiraView, 'wrap.hidden = true'), true);

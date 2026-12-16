@@ -73,7 +73,7 @@ $yer = static fn (array $k): string => trim($k['ilce'] . ($k['ilce'] !== '' && $
       <header class="kr-kart-bas">
         <h2 class="kr-ad" id="kr-ad-<?= $kid ?>"><a href="<?= e(path(KR::sayfaYolu($k))) ?>"><?= $v($k['ad']) ?></a></h2>
         <p class="kr-meta">
-          <span class="badge"><?= e(KR::TURLER[$k['tur']] ?? $k['tur']) ?></span>
+          <span class="badge"><?= e(KR::turEtiketi($k) ?: $k['tur']) ?></span>
           <?php if ($yer($k) !== ''): ?><span><?= $v($yer($k)) ?></span><?php endif; ?>
           <?php if ($k['kod'] !== ''): ?><span class="kr-kod">Kod <?= $v($k['kod']) ?></span><?php endif; ?>
           <?php if ($k['aciklama'] !== ''): ?><span class="kr-not"><?= $v($k['aciklama']) ?></span><?php endif; ?>

@@ -582,26 +582,46 @@ final class YeniYil
         return $h . '</tbody></table>';
     }
 
-    /** Metin yer tutucusu {{yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY}}; bilinmiyorsa null. */
+    /**
+     * Metin yer tutucusu {{yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY|ozet-<kalem>-YYYY}}; bilinmiyorsa null.
+     * ozet: başlığında yeni yıl yazan oran sayfasının ilk cümlesi. Değer açıklanmadıysa önce bunu, sonra sayfadaki tutarların hangi
+     * yıla ait olduğunu söyler; açıklanınca kendiliğinden yeni değeri verir. Başlık ve tablo yılı ile ilk cümle böylece çelişmez.
+     */
     public static function metin(string $key): ?string
     {
-        if (!preg_match('/^(aciklanan|toplam|durum-([a-z-]+))-(\d{4})$/', $key, $m) || (int) $m[3] < 2000 || (int) $m[3] > 2100) {
+        if (!preg_match('/^(aciklanan|toplam|(durum|ozet)-([a-z-]+))-(\d{4})$/', $key, $m) || (int) $m[4] < 2000 || (int) $m[4] > 2100) {
             return null;
         }
-        $yil = (int) $m[3];
+        $yil = (int) $m[4];
         if ($m[1] === 'toplam') {
             return (string) count(self::KALEMLER);
         }
         if ($m[1] === 'aciklanan') {
             return (string) count(array_filter(self::kalemler($yil), static fn (array $k): bool => $k['durum'] === self::ACIKLANDI));
         }
-        if (!in_array($m[2], self::KALEMLER, true)) {
+        if (!in_array($m[3], self::KALEMLER, true)) {
             return null;
         }
-        return match (self::kalem($m[2], $yil)['durum']) {
+        $k = self::kalem($m[3], $yil);
+        if ($m[2] === 'ozet') {
+            return self::ozet($k, $yil);
+        }
+        return match ($k['durum']) {
             self::ACIKLANDI => 'açıklandı',
             self::KISMEN => 'kısmen açıklandı',
             default => 'bekleniyor',
+        };
+    }
+
+    /** @param array{baslik:string, durum:string, deger:?string, onceki:string} $k */
+    private static function ozet(array $k, int $yil): string
+    {
+        $baslik = mb_strtoupper(mb_substr($k['baslik'], 0, 1)) . mb_substr($k['baslik'], 1);
+        $onceki = $k['onceki'] !== '' ? ' (' . $k['onceki'] . ')' : '';
+        return match ($k['durum']) {
+            self::ACIKLANDI => $baslik . ' açıklandı: ' . $k['deger'] . '.',
+            self::KISMEN => $baslik . ' kısmen açıklandı: ' . $k['deger'] . '; açıklanmayan kalemlerde ' . ($yil - 1) . ' tutarları geçerlidir.',
+            default => $baslik . ' henüz açıklanmadı; aşağıdaki tutarlar ' . ($yil - 1) . ' yılına aittir' . $onceki . '.',
         };
     }
 

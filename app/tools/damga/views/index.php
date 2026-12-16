@@ -5,7 +5,7 @@ $this->start('tool');
 $v = $sonuc ?? ['matrah' => 0, 'binde' => $turler[$in['tur']]['binde'] ?? 0, 'hesaplanan' => 0, 'sinirli' => false, 'vergi' => 0];
 $bt = static fn (float $n): string => str_replace('.', ',', rtrim(rtrim(number_format($n, 4, '.', ''), '0'), '.'));
 // Hata varsa sıfır yerine boş sonuç gösterilir (JS'deki temizle(false) ile aynı).
-$tlv = static fn (float $n): string => $hata ? '—' : tl($n) . ' TL';
+$tlv = static fn (float $n): string => ($hata || $sonuc === null) ? '—' : tl($n) . ' TL';
 ?>
 <div class="tool-layout arac-damga" data-damga data-ust="<?= e((string) $p['ust']) ?>">
 <?php

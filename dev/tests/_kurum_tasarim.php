@@ -108,12 +108,12 @@ $ktAraDenetle = static function (string $h): array {
     $faksTemiz = !str_contains(implode('', $fm[0]), 'kr-cagri');
     $h = str_replace($fm[0], '', $h);
     $tel = preg_match_all('/<a class="kr-tel[^"]*" href="tel:[^"]*" data-kr-tel>/', $h);
-    $esles = preg_match_all('#<a class="kr-tel[^"]*" href="tel:([^"]+)" data-kr-tel>(?:<mark>)?([^<]+)(?:</mark>)?</a><a class="kr-cagri" href="tel:\1" aria-label="\2 numarasını ara"><svg class="kr-cagri-ico"[^>]*aria-hidden="true"[^>]*>.*?</svg>Ara</a>#s', $h);
+    $esles = preg_match_all('#<a class="kr-tel[^"]*" href="tel:([^"]+)" data-kr-tel>(?:<mark>)?([^<]+)(?:</mark>)?</a> <a class="kr-cagri" href="tel:\1" aria-label="\2 numarasını ara"><svg class="kr-cagri-ico"[^>]*aria-hidden="true"[^>]*>.*?</svg>Ara</a>#s', $h);
     return [$tel > 0, $esles === $tel, $faksTemiz && preg_match_all('/class="kr-cagri"/', $h) === $tel];
 };
 $eq('Ara düğmesi: tel: bağlantısı, erişilebilir ad, simge gizli; rakamsız metinde basılmaz', [
     KtKR::araDugme('0212 453 82 00'), KtKR::araDugme(' 189 ') !== '' && str_contains(KtKR::araDugme(' 189 '), 'href="tel:189" aria-label="189 numarasını ara"'), KtKR::araDugme('—'),
-], ['<a class="kr-cagri" href="tel:+902124538200" aria-label="0212 453 82 00 numarasını ara"><svg class="kr-cagri-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+], [' <a class="kr-cagri" href="tel:+902124538200" aria-label="0212 453 82 00 numarasını ara"><svg class="kr-cagri-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
     . '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Ara</a>', true, '']);
 $h = $ktRender([]);
 $s = $ktSonuc($h);
@@ -276,7 +276,7 @@ $ktOrg = $ktLd['GovernmentOrganization'][0] ?? [];
 $eq('kurum sayfası: başlık, H1, canonical, açıklama benzersiz kalıp, dizinlenir', [
     str_starts_with($h, 'HATA') ? $h : 'ok', str_contains($h, '<title>Beşiktaş Vergi Dairesi Telefon Numaraları'), str_contains($h, '<h1 id="kr-h1">Beşiktaş Vergi Dairesi Telefon Numaraları</h1>'),
     (bool) preg_match('#<link rel="canonical" href="[^"]*/kurum-numaralari/besiktas-vergi-dairesi">#', $h),
-    (bool) preg_match('#<meta name="description" content="Beşiktaş Vergi Dairesi telefon numaraları: santral 0212[^"]{10,}">#', $h), str_contains($h, 'noindex'), substr_count($h, '<h1'),
+    (bool) preg_match('#<meta name="description" content="Beşiktaş Vergi Dairesi \(kod 034251\) santral 0212[^"]{10,}">#', $h), str_contains($h, 'noindex'), substr_count($h, '<h1'),
 ], ['ok', true, true, true, true, false, 1]);
 $eq('kurum sayfası: tüm numaralar tel: + düzeltme öner; santral kutusu; adres; kaynak; son güncelleme; talep bağlantıları', [
     substr_count($h, 'class="kr-no"'), str_contains($h, 'class="kr-one"'), str_contains($h, 'href="tel:+902122124541"'), str_contains($h, '<dt>Adres</dt>'),
@@ -285,8 +285,8 @@ $eq('kurum sayfası: tüm numaralar tel: + düzeltme öner; santral kutusu; adre
     str_contains($h, 'js/kurumlar.js'), str_contains($h, 'aria-live="polite" data-kr-duyuru'),
 ], [count($ktBes['numaralar']), true, true, true, true, true, true, true, true, true]);
 $eq('kurum sayfası: santral kutusu, tüm numaralar ve yakın kurumlarda her numaranın ardında Ara', [...$ktAraDenetle($h),
-    (bool) preg_match('#<ul class="kr-one-liste">\s*<li><span class="kr-etiket">[^<]+</span> <a class="kr-tel kr-one-no" href="tel:([^"]+)" data-kr-tel>[^<]+</a><a class="kr-cagri" href="tel:\1"#', $h),
-    (bool) preg_match('#<span class="kr-meta">(<span>[^<]*</span>)?<span class="kr-tel-grup"><a class="kr-tel" href="tel:([^"]+)" data-kr-tel>[^<]+</a><a class="kr-cagri" href="tel:\2"#', $h)],
+    (bool) preg_match('#<ul class="kr-one-liste">\s*<li><span class="kr-etiket">[^<]+</span> <a class="kr-tel kr-one-no" href="tel:([^"]+)" data-kr-tel>[^<]+</a> <a class="kr-cagri" href="tel:\1"#', $h),
+    (bool) preg_match('#<span class="kr-meta">(<span>[^<]*</span>)?<span class="kr-tel-grup"><a class="kr-tel" href="tel:([^"]+)" data-kr-tel>[^<]+</a> <a class="kr-cagri" href="tel:\2"#', $h)],
     [true, true, true, true, true]);
 $eq('kurum sayfası: yakın kurumlar aynı tür ve ilden, kendisi yok, sayfalarına bağlı', [
     (bool) preg_match('#<section class="kr-yakin"#', $h), substr_count($h, 'class="kr-yakin-ad"') > 0 && substr_count($h, 'class="kr-yakin-ad"') <= 6,

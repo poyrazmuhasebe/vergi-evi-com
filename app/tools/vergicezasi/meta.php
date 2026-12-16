@@ -68,7 +68,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>213 sayılı Vergi Usul Kanunu md. 336, 337, 339, 343, 344, 352, 353, 359, 376, ek md. 1 ve ek md. 11 (7524 sayılı Kanunla değişik); VUK Genel Tebliği (Sıra No: 588), Resmî Gazete 31.12.2025, 33124 (5. mükerrer); VUK Genel Tebliği (Sıra No: 592, uzlaşma komisyonları), Resmî Gazete 28.03.2026, 33207; Gelir İdaresi Başkanlığı Vergi Cezalarında İndirim Uygulaması Broşürü (Ağustos 2026). Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 336, 337, 339, 343, 344, 352, 353, 359, 376, ek md. 1 ve ek md. 11 (7524 sayılı Kanunla değişik); VUK Genel Tebliği (Sıra No: 588), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, 33124</a> (5. mükerrer); VUK Genel Tebliği (Sıra No: 592, uzlaşma komisyonları), <a href="https://www.resmigazete.gov.tr/eskiler/2026/03/20260328.htm">Resmî Gazete 28.03.2026, 33207</a>; Gelir İdaresi Başkanlığı Vergi Cezalarında İndirim Uygulaması Broşürü (Ağustos 2026). Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Vergi ziyaı cezası ne kadar?', 'a' => 'Ziyaa uğratılan verginin bir katıdır. Kaçakçılık fiilleriyle (VUK 359) ziyaa sebebiyet verilmişse üç katı uygulanır. 376. madde indiriminden yararlanılırsa ödenecek ceza yarıya iner.'],

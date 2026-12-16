@@ -57,7 +57,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı KDV Kanunu md. 9; KDV Genel Uygulama Tebliği I/C-2.1.2.5 (isteğe bağlı tam tevkifat) ve I/C-2.1.3 (kısmi tevkifat); 35 Seri No.lu KDV GUT'ta Değişiklik Yapılmasına Dair Tebliğ (Resmî Gazete 16.02.2021, 31397); 52 Seri No.lu KDV GUT'ta Değişiklik Yapılmasına Dair Tebliğ md. 2 (Resmî Gazete 31.10.2024, 32708); GİB UBL-TR Kod Listeleri V1.43 (yürürlük 14.09.2026; 6xx ve 8xx tevkifat kodlarında değişiklik yoktur). Son kontrol tarihi: 24.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 9; KDV Genel Uygulama Tebliği I/C-2.1.2.5 (isteğe bağlı tam tevkifat) ve I/C-2.1.3 (kısmi tevkifat); 35 Seri No.lu KDV GUT'ta Değişiklik Yapılmasına Dair Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2021/02/20210216.htm">Resmî Gazete 16.02.2021, 31397</a>); 52 Seri No.lu KDV GUT'ta Değişiklik Yapılmasına Dair Tebliğ md. 2 (<a href="https://www.resmigazete.gov.tr/eskiler/2024/10/20241031.htm">Resmî Gazete 31.10.2024, 32708</a>); GİB UBL-TR Kod Listeleri V1.43 (yürürlük 14.09.2026; 6xx ve 8xx tevkifat kodlarında değişiklik yoktur). Son kontrol tarihi: 24.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Temizlik hizmetinin tevkifat kodu nedir?', 'a' => '612 – Temizlik Hizmeti, oranı 9/10, KDV GUT I/C-2.1.3.2.10. Çevre ve bahçe bakımı aynı bölümde 613 koduyla, yine 9/10 oranında yer alır.'],

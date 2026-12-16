@@ -53,7 +53,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>1319 sayılı Emlak Vergisi Kanunu md. 42, 44, 45, 46 ve 47; Emlak Vergisi Kanunu Genel Tebliği (Seri No: 88) md. 3 (2025 tutarı 15.709.000 TL'nin %12,745 artırımı); Emlak Vergisi Kanunu Genel Tebliği (Seri No: 88), Resmî Gazete 31.12.2025, 33124 (5. mükerrer); Gelir İdaresi Başkanlığı Değerli Konut Vergisi Rehberi (Şubat 2026). Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1319&amp;MevzuatTur=1&amp;MevzuatTertip=5">1319 sayılı Emlak Vergisi Kanunu</a> md. 42, 44, 45, 46 ve 47; Emlak Vergisi Kanunu Genel Tebliği (Seri No: 88) md. 3 (2025 tutarı 15.709.000 TL'nin %12,745 artırımı); Emlak Vergisi Kanunu Genel Tebliği (Seri No: 88), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, 33124</a> (5. mükerrer); Gelir İdaresi Başkanlığı Değerli Konut Vergisi Rehberi (Şubat 2026). Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Tek evim var ve değeri 17.711.000 TL\'yi aşıyor; değerli konut vergisi öder miyim?', 'a' => 'Hayır. Türkiye\'de mesken nitelikli tek taşınmazı olanların bu taşınmazı değerli konut vergisinden muaftır (1319 s.K. md. 46/b). Hisseyle sahip olunan tek konutta da muafiyet hisseye düşen kısma uygulanır.'],

@@ -52,10 +52,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>193 sayılı GVK md. 103 (tarife; 2026 tutarları GVK Genel Tebliği Seri No: 332, RG 31.12.2025), md. 22/3, md. 86/1-c, md. 94/6-b-i</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı GVK</a> md. 103 (tarife; 2026 tutarları GVK Genel Tebliği Seri No: 332, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025</a>), md. 22/3, md. 86/1-c, md. 94/6-b-i</li>
 <li>9286 sayılı Cumhurbaşkanı Kararı (kâr payı stopajı %15, 22.12.2024'ten)</li>
 <li>5520 sayılı KVK md. 32/1 (%25) ve md. 32/C (asgari kurumlar vergisi; bu sade modelde %25'in altında kalmaz)</li>
-<li>5510 sayılı Kanun md. 4/1-b (şahıs işletmesi sahibi ve limited şirket ortaklarının sigortalılığı)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 4/1-b (şahıs işletmesi sahibi ve limited şirket ortaklarının sigortalılığı)</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Model sadedir: genç girişimci istisnası, ihracat ve üretim indirimleri, Ar-Ge, geçmiş yıl zararları, ortağa ödenen ücret veya huzur hakkı, örtülü kazanç ve ortakların başka gelirleri hesaba katılmaz; TTK'ya göre ayrılması gereken yedek akçeler düşülmeden dağıtım varsayılır. Şirketleşme kararı için bir uzmana danışın. Son kontrol: 02.12.2026.</p>
 

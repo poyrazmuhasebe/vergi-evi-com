@@ -53,7 +53,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı Katma Değer Vergisi Kanunu md. 25/a uyarınca fatura ve benzeri vesikalarda gösterilmek şartıyla ticari teamüllere uygun olarak yapılan iskontolar matraha dahil edilmez. KDV oranları md. 28 ve ilgili Cumhurbaşkanı Kararı ile belirlenen %1, %10 ve %20 oranlarıdır. İskonto oranı ve hesap yöntemi taraflar arasındaki ticari anlaşmaya bağlıdır; yasal bir oranı yoktur.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 25/a uyarınca fatura ve benzeri vesikalarda gösterilmek şartıyla ticari teamüllere uygun olarak yapılan iskontolar matraha dahil edilmez. KDV oranları md. 28 ve ilgili Cumhurbaşkanı Kararı ile belirlenen %1, %10 ve %20 oranlarıdır. İskonto oranı ve hesap yöntemi taraflar arasındaki ticari anlaşmaya bağlıdır; yasal bir oranı yoktur.</p>
 HTML,
     'faq' => [
         ['q' => '%10+%5 iskonto toplam yüzde kaç eder?', 'a' => '%15 değil, %14,5 eder. İkinci iskonto ilkinden kalan tutara uygulanır: 100 × 0,90 × 0,95 = 85,50; toplam indirim %14,5\'tir.'],

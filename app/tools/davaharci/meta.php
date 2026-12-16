@@ -60,7 +60,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>492 sayılı Harçlar Kanunu md. 16, 22, 27, 28, 30 ve 31 ile kanuna bağlı (1) sayılı tarifenin (A) bölümü; tutarlar Harçlar Kanunu Genel Tebliği (Seri No: 98), Resmî Gazete 31.12.2025, sayı 33124 (5. mükerrer). Gider avansı: 6100 sayılı HMK md. 120 ve HMK Gider Avansı Tarifesi md. 4 (Resmî Gazete 28.10.2025, sayı 33061; 2026'da yeni tarife yayımlanmadı). Son kontrol: 02.12.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 16, 22, 27, 28, 30 ve 31 ile kanuna bağlı (1) sayılı tarifenin (A) bölümü; tutarlar Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a> (5. mükerrer). Gider avansı: 6100 sayılı HMK md. 120 ve HMK Gider Avansı Tarifesi md. 4 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/10/20251028.htm">Resmî Gazete 28.10.2025, sayı 33061</a>; 2026'da yeni tarife yayımlanmadı). Son kontrol: 02.12.2026.</p>
 <p>Sonuçlar bilgilendirme amaçlıdır. Kesin tutarı mahkeme veznesi ve UYAP belirler. Harç muafiyetleri, adli yardım ile idari ve ceza yargısı harçları bu araçta hesaplanmaz. Avukatlık ücreti için <a href="/araclar/vekalet-ucreti-hesaplama">vekalet ücreti hesaplama</a>, icra takibi giderleri için <a href="/araclar/icra-masrafi-hesaplama">icra masrafı hesaplama</a>, dava öncesi faiz için <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a> aracını kullanabilirsiniz.</p>
 HTML,
     'faq' => [

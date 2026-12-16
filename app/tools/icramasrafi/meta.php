@@ -62,7 +62,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>492 sayılı Harçlar Kanunu md. 20, 23, 28/b, 29 ve 29/A ile (1) sayılı tarifenin (B) bölümü; tutarlar Harçlar Kanunu Genel Tebliği (Seri No: 98), Resmî Gazete 31.12.2025, sayı 33124 (5. mükerrer). Cezaevi harcı: 2548 sayılı Kanun md. 1. İcra vekâlet ücreti: Avukatlık Asgari Ücret Tarifesi md. 11. Son kontrol: 01.12.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 20, 23, 28/b, 29 ve 29/A ile (1) sayılı tarifenin (B) bölümü; tutarlar Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a> (5. mükerrer). Cezaevi harcı: 2548 sayılı Kanun md. 1. İcra vekâlet ücreti: Avukatlık Asgari Ücret Tarifesi md. 11. Son kontrol: 01.12.2026.</p>
 <p>Sonuçlar bilgilendirme amaçlıdır. Kesin tutarı icra dairesi ve UYAP belirler. Tebligat ücreti PTT tarifesine, gider avansı icra dairesine göre değişir. Vekâlet ücretinin ayrıntısı için <a href="/araclar/vekalet-ucreti-hesaplama">vekalet ücreti hesaplama</a>, takip öncesi ve sonrası faiz için <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a>, itirazın iptali davası harçları için <a href="/araclar/dava-harci-hesaplama">dava harcı hesaplama</a> aracını kullanabilirsiniz.</p>
 HTML,
     'faq' => [

@@ -54,10 +54,10 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>4857 sayılı İş Kanunu md. 74 (analık izni, yarım çalışma, ücretsiz izin) ve ek md. 2 (babalık izni) — 7578 sayılı Kanunla değişik (RG 01.05.2026/33240).</li>
-<li>5510 sayılı Kanun md. 17 (günlük kazanç) ve md. 18 (analık ödeneği: doğum öncesi 8, sonrası 16 hafta).</li>
-<li>4447 sayılı İşsizlik Sigortası Kanunu ek md. 5 (yarım çalışma ödeneği).</li>
-<li>657 sayılı Devlet Memurları Kanunu md. 104 (memurlarda analık izni).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 74 (analık izni, yarım çalışma, ücretsiz izin) ve ek md. 2 (babalık izni) — 7578 sayılı Kanunla değişik (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260501.htm">RG 01.05.2026/33240</a>).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 17 (günlük kazanç) ve md. 18 (analık ödeneği: doğum öncesi 8, sonrası 16 hafta).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> ek md. 5 (yarım çalışma ödeneği).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 104 (memurlarda analık izni).</li>
 </ul>
 <p>Hesaplama bilgilendirme amaçlıdır; tarihler hekim raporuna, ödenek tutarı SGK ve İŞKUR kayıtlarına göre kesinleşir. Hekim raporuyla süre uzatılması, kısmi süreli çalışma, toplu sözleşmeyle işverence ödenen ücret ve memurlara özgü ek haklar bu hesabın kapsamı dışındadır. Son kontrol: 01.12.2026.</p>
 <p>İlgili araçlar: <a href="/araclar/rapor-parasi-hesaplama">Rapor Parası Hesaplama</a> (aynı ödenek kuralı), <a href="/araclar/asgari-ucret-hesaplama">Asgari Ücret Hesaplama</a>, <a href="/araclar/is-gunu-hesaplama">İş Günü Hesaplama</a>, <a href="/araclar/gun-hesaplama">Gün Hesaplama</a>, <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a>. Babalık, evlilik ve ölüm izninin kaç gün olduğunu ve işe dönüş tarihini <a href="/araclar/mazeret-izni-hesaplama">Mazeret İzni Hesaplama</a> aracıyla bulabilirsiniz.</p>

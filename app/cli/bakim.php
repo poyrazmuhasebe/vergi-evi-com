@@ -7,7 +7,8 @@ declare(strict_types=1);
  *
  * - Süresi dolmuş oturum dosyalarını ve sahipsiz GİB çerez kaplarını siler.
  * - Eski hız sınırı sayaçlarını, 30 günden eski giriş denemelerini, saklama süresinden (ayar audit_saklama_gun) eski yönetici
- *   işlem kayıtlarını, süresi dolmuş hesap kurtarma belirteçlerini ve 90 günden eski arama kayıtlarını temizler.
+ *   işlem kayıtlarını, süresi dolmuş hesap kurtarma belirteçlerini, 90 günden eski arama kayıtlarını ve yardım penceresinin
+ *   1 yıldan eski anlaşılamayan sorularını temizler.
  * - Ziyaretçi kuyruğunu aktarır, günlük toplamları üretir, 7 günden eski tam IP/UA'yı maskeler, 30 günden eski ziyaretçi
  *   ayrıntısını siler (geçmiş yeniden hesaplama bekliyorsa önce onu yapar; migration 0082; 48 saati aşarsa maskeleme beklemez).
  * - Otomatik güncellemenin okunmuş bilgi notlarını 180 gün sonra siler (uyarı/alarm kalıcı; migration 0081).
@@ -107,6 +108,13 @@ try {
         $out[] = "arama kaydı: {$n} eski satır silindi (" . App\Core\Arama\Gunluk::SAKLAMA_GUN . ' günden eski)';
     } catch (Throwable) {
         $out[] = 'arama kaydı: tablo yok, atlandı';
+    }
+    // Yardım penceresinin anlaşılamayan soruları (KVKK Aydınlatma Metni): son görülmesi 1 yıldan eski satırlar silinir
+    try {
+        $n = App\Core\Asistan\Kayit::temizle(Database::instance());
+        $out[] = "yardım penceresi: {$n} eski anlaşılamayan soru silindi (" . App\Core\Asistan\Kayit::SAKLAMA_GUN . ' günden eski)';
+    } catch (Throwable) {
+        $out[] = 'yardım penceresi: tablo yok, atlandı';
     }
     // Otomatik güncelleme notları (migration 0081): okunmuş/kapatılmış BİLGİ notları 180 gün sonra silinir; uyarı ve alarm silinmez
     try {

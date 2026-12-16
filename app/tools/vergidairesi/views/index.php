@@ -17,6 +17,7 @@ $this->start('tool');
       </select></label>
     <button class="btn btn-primary btn-block" type="submit">Ara</button>
     <p class="result-note mt-4">Kod altı hanedir; ilk üç hane ilin plaka numarasıdır (001 Adana, 006 Ankara, 034 İstanbul). Kaynak: GİB Defterdarlık ve Vergi Daireleri Listesi (<?= e(Rehber::KAYNAK_TARIHI) ?>); son kontrol <?= e(Rehber::DERLEME) ?>.</p>
+    <p class="result-note">Vergi dairesinin telefon numarasını mı arıyorsunuz? <a href="<?= e(path('/kurum-numaralari')) ?>">Kurum numaraları</a> rehberinde İstanbul'daki vergi dairelerinin santral ve servis numaraları var.</p>
   </form>
 
   <section class="tool-result">

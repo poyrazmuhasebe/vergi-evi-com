@@ -60,8 +60,8 @@ return [
 <p>Kurumlar vergisi mükellefleri mahsuptan sonra bulunan vergiyi <a href="/araclar/asgari-kurumlar-vergisi-hesaplama">asgari kurumlar vergisi hesaplama</a> aracıyla asgari vergiyle karşılaştırabilir.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 9 (zarar mahsubu), md. 19–20 (devir ve bölünme).</li>
-<li>193 sayılı Gelir Vergisi Kanunu md. 88.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 9 (zarar mahsubu), md. 19–20 (devir ve bölünme).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 88.</li>
 <li>Kurumlar Vergisi Genel Tebliği (Seri No: 1), zarar mahsubuna ilişkin bölüm.</li>
 </ul>
 <p>Son kontrol tarihi 24.11.2026.</p>

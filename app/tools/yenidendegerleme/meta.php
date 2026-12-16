@@ -84,10 +84,10 @@ return [
 <p>Değerleme öncesi birikmiş amortisman, <a href="/araclar/amortisman-hesaplama">amortisman hesaplama</a> tablosunda yer alır.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>213 sayılı VUK mük. 298/B ve 298/Ç, geçici 37. madde (7571 sayılı Kanun, RG 25.12.2025)</li>
-<li><a href="https://www.alomaliye.com/2022/05/12/vergi-usul-kanunu-genel-tebligi-sira-no-537/" rel="noopener">537 Sıra No.lu VUK Genel Tebliği</a> (RG 14.05.2022, 31835)</li>
-<li>585 Sıra No.lu VUK Genel Tebliği (RG 27.11.2025, 33090): 2025 yeniden değerleme oranı %25,49</li>
-<li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm" rel="noopener">599 Sıra No.lu VUK Genel Tebliği</a> (RG 24.11.2026, 33440): 2026 yeniden değerleme oranı %27,83</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı VUK</a> mük. 298/B ve 298/Ç, geçici 37. madde (7571 sayılı Kanun, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251225.htm">RG 25.12.2025</a>)</li>
+<li><a href="https://www.alomaliye.com/2022/05/12/vergi-usul-kanunu-genel-tebligi-sira-no-537/" rel="noopener">537 Sıra No.lu VUK Genel Tebliği</a> (<a href="https://www.resmigazete.gov.tr/eskiler/2022/05/20220514.htm">RG 14.05.2022, 31835</a>)</li>
+<li>585 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/11/20251127.htm">RG 27.11.2025, 33090</a>): 2025 yeniden değerleme oranı %25,49</li>
+<li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm" rel="noopener">599 Sıra No.lu VUK Genel Tebliği</a> (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124.htm">RG 24.11.2026, 33440</a>): 2026 yeniden değerleme oranı %27,83</li>
 <li>5520 sayılı KVK Sirküleri 68–74: geçici vergi dönemi yeniden değerleme oranları</li>
 </ul>
 <p>Son kontrol tarihi: 01.12.2026.</p>

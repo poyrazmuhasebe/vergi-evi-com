@@ -133,7 +133,9 @@ final class App
         // Gömme sayfaları (/gom/{slug}) başka sitelerin iframe'inde açılır: oturum hiç başlatılmaz, çerez yazılmaz.
         // Arama öneri ucu (/arama/oneri) herkese açık ve önbelleklenebilir JSON'dur: oturum açılmaz.
         // Kurum talep formunun numara listesi ucu (/kurum-numaralari/numaralar) de herkese açık JSON'dur.
-        if (preg_match('#^/gom/[a-z0-9-]+$#', $path) || $path === '/arama/oneri' || $path === '/kurum-numaralari/numaralar') {
+        // Sohbet asistanının JSON uçları (/asistan/veri|sor|olay) kimliksizdir: oturum açılmaz.
+        if (preg_match('#^/gom/[a-z0-9-]+$#', $path) || $path === '/arama/oneri' || $path === '/kurum-numaralari/numaralar'
+            || in_array($path, ['/asistan/veri', '/asistan/sor', '/asistan/olay'], true)) {
             $need = false;
         }
         foreach (Tools::manifests() as $module => $m) {
@@ -182,11 +184,17 @@ final class App
         $r->get('/llms.txt', [SeoController::class, 'llms']);
         $r->get('/arama', [ToolController::class, 'search']);
         $r->get('/arama/oneri', [ToolController::class, 'suggest']); // JSON öneri ucu; oturumsuz
+        $r->get('/asistan/veri', [\App\Controllers\AsistanController::class, 'veri']); // sohbet asistanı JSON uçları; oturumsuz
+        // Soru POST gövdesinde: ziyaretçinin yazdığı metin adres satırına ve erişim günlüğüne düşmesin. CSRF'siz (hesap formlarıyla
+        // aynı gerekçe): durumsuz, oturum açmaz, hız sınırlı; tek yan etkisi maskeli anonim sayaç.
+        $r->post('/asistan/sor', [\App\Controllers\AsistanController::class, 'sor']);
+        $r->get('/asistan/olay', [\App\Controllers\AsistanController::class, 'olay']);
         $r->get('/kurum-numaralari', [\App\Controllers\KurumController::class, 'index']);
         $r->get('/kurum-numaralari/numaralar', [\App\Controllers\KurumController::class, 'numaralar']); // JSON; oturumsuz
         $r->post('/kurum-numaralari/talep', [\App\Controllers\KurumController::class, 'talep'], [$csrf]);
         $r->get('/kurum-numaralari/{slug}', [\App\Controllers\KurumController::class, 'goster']); // kurum sayfası; numaralar/talep ayrılmış (KurumRehberi::AYRILMIS_SLUGLAR)
         $r->get('/beyanname-takvimi', [\App\Controllers\TakvimController::class, 'index']);
+        $r->get('/haberler', [\App\Controllers\HaberController::class, 'index']);
         $r->get('/beyanname-takvimi.ics', [\App\Controllers\TakvimController::class, 'icsAll']);
         $r->get('/beyanname-takvimi/{id}.ics', [\App\Controllers\TakvimController::class, 'icsOne']);
         $r->get('/hata-bildir', [\App\Controllers\HataBildirController::class, 'form']);

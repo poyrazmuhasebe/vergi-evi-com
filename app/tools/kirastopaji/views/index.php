@@ -7,7 +7,7 @@ $anaEtiket = $in['yon'] === 'brut' ? 'Kiralayana ödenecek net kira (aylık)' : 
 $ana = $in['yon'] === 'brut' ? $v['net'] : $v['brut'];
 $oranTxt = static fn (float $n): string => str_replace('.', ',', (string) $n);
 // Hata varsa sıfır yerine boş sonuç gösterilir (JS'deki temizle(false) ile aynı).
-$tlv = static fn (float $n, string $suf = ''): string => $hata ? '—' : tl($n) . $suf;
+$tlv = static fn (float $n, string $suf = ''): string => ($hata || $sonuc === null) ? '—' : tl($n) . $suf;
 // Erişilebilirlik: hata mesajı → hatalı alan(lar); aynı tablo betikte de kullanılır (JS ve sunucu aynı alanları işaretler).
 // Biçim hatasında (iki alanı ilgilendirir) listedeki alanlardan yalnız sayı olmayanlar işaretlenir.
 $hataMap = [

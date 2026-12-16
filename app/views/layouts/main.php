@@ -183,7 +183,7 @@ $siteName = setting('site_name', 'Site Adı');
 <main id="icerik">
 <?= $this->section('content') ?>
 </main>
-<?= $this->insert('partials/whatsapp') ?>
+<?= $this->insert('partials/asistan') ?>
 <footer class="site-footer">
   <div class="container">
     <div class="ftr-grid">

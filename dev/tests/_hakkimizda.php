@@ -139,13 +139,68 @@ $hkDb->query('UPDATE seo_meta SET description = ? WHERE route_key = ?', [(requir
 App\Core\Cache::clear();
 Settings::flush();
 
-// "100'ü aşkın" ifadesi içerikte (kurumsal-sayfalar.php) ve home_description'da (Seo::HOME_DESCRIPTION, seed) sabittir
-$hkAktif = count(App\Core\Tools::active());
-if ($hkAktif < 100) {
-    $eq("100'ü aşkın ifadesini güncelleyin (aktif araç sayısı {$hkAktif}; hakkımızda içeriği, Seo::HOME_DESCRIPTION, seed home_description)", $hkAktif >= 100, true);
-} else {
-    $eq("aktif araç sayısı ≥ 100 (\"100'ü aşkın\" ifadesi doğru)", true, true);
+// Ana sayfa açıklaması yuvarlak sayı ("100'ü aşkın") taşımaz: varsayılan, içerik dosyası, seed ve kayıtlı değerler
+$hkYuvarlak = static fn (string $s): bool => (bool) preg_match("/100\\s*['’‘]?\\s*ü aşkın/u", $s);
+$hkSeed = '';
+// Kapanış içinde: seed dosyasının yerel değişkenleri ($now, $tools…) test kapsamına sızmasın
+foreach (((static fn (): array => require ROOT_PATH . '/dev/seed-data.php')())['settings'] ?? [] as $hkS) {
+    if (($hkS[0] ?? '') === 'home_description') {
+        $hkSeed = (string) $hkS[1];
+    }
 }
+$eq('ana sayfa açıklaması: "100\'ü aşkın" yok (Seo::HOME_DESCRIPTION, content/seo.php, seed, settings, seo_meta, ana sayfa)', [
+    $hkYuvarlak(App\Core\Seo::HOME_DESCRIPTION), $hkYuvarlak((require ROOT_PATH . '/database/content/seo.php')['home'][1]), $hkYuvarlak($hkSeed),
+    $hkYuvarlak((string) $hkVal("SELECT svalue FROM settings WHERE skey = 'home_description'", [])),
+    $hkYuvarlak((string) $hkVal("SELECT description FROM seo_meta WHERE route_key = 'home'", [])),
+    $hkYuvarlak(html_entity_decode($hkRender('/', static fn () => (new App\Controllers\HomeController())->index(new Request())), ENT_QUOTES | ENT_HTML5, 'UTF-8')),
+    $hkSeed === App\Core\Seo::HOME_DESCRIPTION,
+], [false, false, false, false, false, false, true]);
+
+// Migration 0124: eski varsayılan sayısız ifadeyle değişir; panelde düzenlenmiş değer korunur ve not düşülür; ikinci koşu değiştirmez
+$hkMig124 = require ROOT_PATH . '/database/migrations/0124_ana_sayfa_aciklamasi_sayisiz.php';
+$hkEski124 = "Site Adı (alanadi.com): 100'ü aşkın ücretsiz vergi, muhasebe ve bordro hesaplama aracı, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.";
+$hkSakla124 = [$hkVal("SELECT svalue FROM settings WHERE skey = 'home_description'", []), $hkVal("SELECT default_value FROM settings WHERE skey = 'home_description'", []),
+    $hkVal("SELECT description FROM seo_meta WHERE route_key = 'home'", [])];
+$hkDb->query("UPDATE settings SET svalue = ?, default_value = ? WHERE skey = 'home_description'", [$hkEski124, $hkEski124]);
+$hkDb->query("UPDATE seo_meta SET description = ? WHERE route_key = 'home'", [$hkEski124]);
+$hkNot124 = static fn (): int => (int) $hkVal("SELECT COUNT(*) FROM audit_log WHERE detail LIKE '0124:%'", []);
+$hkNotOnce = $hkNot124();
+$hkMig124['up']($hkDb);
+$hkC = [$hkVal("SELECT svalue FROM settings WHERE skey = 'home_description'", []), $hkVal("SELECT default_value FROM settings WHERE skey = 'home_description'", []),
+    $hkVal("SELECT description FROM seo_meta WHERE route_key = 'home'", []), $hkNot124() - $hkNotOnce];
+$hkPanel = "Panelde yazılmış: 100’ü aşkın araç";
+$hkDb->query("UPDATE settings SET svalue = ? WHERE skey = 'home_description'", [$hkPanel]);
+$hkDb->query("UPDATE seo_meta SET description = ? WHERE route_key = 'home'", ['Panelde yazılmış açıklama']);
+$hkMig124['up']($hkDb);
+$hkC[] = $hkVal("SELECT svalue FROM settings WHERE skey = 'home_description'", []);
+$hkC[] = $hkVal("SELECT description FROM seo_meta WHERE route_key = 'home'", []);
+$hkC[] = $hkNot124() - $hkNotOnce;
+$eq('migration 0124: eski varsayılan güncellenir; panel değeri korunur, yalnız "100\'ü aşkın" kalan için not', $hkC, [
+    App\Core\Seo::HOME_DESCRIPTION, App\Core\Seo::HOME_DESCRIPTION, (require ROOT_PATH . '/database/content/seo.php')['home'][1], 0,
+    $hkPanel, 'Panelde yazılmış açıklama', 1]);
+$hkDb->query("UPDATE settings SET svalue = ?, default_value = ? WHERE skey = 'home_description'", [$hkSakla124[0], $hkSakla124[1]]);
+$hkDb->query("UPDATE seo_meta SET description = ? WHERE route_key = 'home'", [$hkSakla124[2]]);
+$hkDb->query("DELETE FROM audit_log WHERE detail LIKE '0124:%'");
+App\Core\Cache::clear();
+Settings::flush();
+
+// Hesaplama aracı sayısı tek tanımdan: Hakkımızda ({{arac_sayisi}}) ve llms.txt aynı sayıyı söyler; "Tüm araçlar (N)" bağlantısı
+// ise /araclar listesindeki kart sayısını (beta ve e-Arşiv dahil) gösterir
+$hkSayi = count(App\Core\Tools::yayindakiHesapAraclari());
+$hkHkSayfa = $hkRender('/hakkimizda', static fn () => (new App\Controllers\PageController())->resolve(new Request(), 'hakkimizda'));
+$hkAltBilgi = preg_match('#<footer\b.*?Tüm araçlar \((\d+)\)#su', $hkHkSayfa, $hkFm) ? (int) $hkFm[1] : null;
+$hkListe = count(App\Core\Tools::active());
+$hkLlms = preg_match('/^- (\d+) ücretsiz araç:/mu', App\Controllers\SeoController::llmsText(), $hkLm) ? (int) $hkLm[1] : null;
+$eq('araç sayısı: Hakkımızda ve llms.txt eşit (aktif, beta/planned değil, e-Arşiv hariç); alt bilgi /araclar listesiyle eşit', [
+    (int) App\Core\LegalText::apply('{{arac_sayisi}}'), $hkLlms, $hkAltBilgi,
+    str_contains(html_entity_decode(strip_tags($hkHkSayfa), ENT_QUOTES | ENT_HTML5, 'UTF-8'), $hkSayi . ' ücretsiz hesaplama aracı'),
+], [$hkSayi, $hkSayi, $hkListe, true]);
+// Tanım sınırları: beta, planned, pasif ve e-Arşiv sayılmaz
+$eq('Tools::hesapAraciMi: tanım', array_map([App\Core\Tools::class, 'hesapAraciMi'], [
+    ['is_active' => 1, 'status' => 'live', 'module' => 'kdv'], ['is_active' => 1, 'status' => 'beta', 'module' => 'kdv'],
+    ['is_active' => 1, 'status' => 'planned', 'module' => ''], ['is_active' => 0, 'status' => 'live', 'module' => 'kdv'],
+    ['is_active' => 1, 'status' => 'live', 'module' => 'earsiv'],
+]), [true, false, false, false, false]);
 
 // Migration 0031: vs_unvan yalnız eski varsayılan ('Serbest Muhasebeci Mali Müşavir') ise boşaltılır; etiket yalnız eskiyse
 $hkUnvanEtiket = 'Unvan (isteğe bağlı; işleten için meslek unvanı yalnız gerçekten varsa yazılır)';

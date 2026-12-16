@@ -80,20 +80,25 @@ final class Kilit
 
     /**
      * Var olup bu süreçce yazılamayan kilit/günlük dosyaları (ör. root ile elle çalıştırılınca root'a ait kalmış). Panel uyarısı için.
+     * Varsayılan: otomatik güncellemenin dosyaları; başka bir cron işi kendi kilit adlarını ve storage/logs altındaki günlüklerini verir.
+     * @param string[] $adlar kilit adları
+     * @param string[] $gunlukler storage/logs altındaki dosya adları
      * @return string[] görünen yollar
      */
-    public static function sorunlar(): array
+    public static function sorunlar(array $adlar = ['guncelleme-cron', 'guncelleme-uygula'], array $gunlukler = ['guncelleme.log']): array
     {
         $out = [];
-        foreach (['guncelleme-cron', 'guncelleme-uygula'] as $ad) {
+        foreach ($adlar as $ad) {
             $y = self::yol($ad);
             if (file_exists($y) && (!is_file($y) || !is_writable($y))) {
                 $out[] = self::gorunenYol($ad);
             }
         }
-        $g = STORAGE_PATH . '/logs/guncelleme.log';
-        if (is_file($g) && !is_writable($g)) {
-            $out[] = 'storage/logs/guncelleme.log';
+        foreach ($gunlukler as $gd) {
+            $g = STORAGE_PATH . '/logs/' . basename($gd);
+            if (file_exists($g) && (!is_file($g) || !is_writable($g))) {
+                $out[] = 'storage/logs/' . basename($gd);
+            }
         }
         return $out;
     }

@@ -14,7 +14,7 @@ $settings = [
     ['kaynak_kodu_url', '', 'genel', 'Kaynak kodu adresi (AGPL-3.0: sitenin açık kaynak deposu, ör. https://github.com/kullanici/depo; boşsa altbilgide gösterilmez)', 'text', 2],
     ['org_same_as', '', 'genel', 'Kurumsal profil adresleri (Organization sameAs; satır başına bir https:// adres; boşsa basılmaz)', 'textarea', 2],
     ['home_title', 'Site Adı – Ücretsiz Vergi, Muhasebe ve Maaş Hesaplama Araçları', 'genel', 'Ana sayfa başlığı (title)', 'text', 3],
-    ['home_description', 'Site Adı (alanadi.com): 100\'ü aşkın ücretsiz vergi, muhasebe ve bordro hesaplama aracı, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.', 'genel', 'Ana sayfa açıklaması (meta description)', 'textarea', 4],
+    ['home_description', 'Site Adı (alanadi.com): ücretsiz vergi, muhasebe ve bordro hesaplama araçları, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.', 'genel', 'Ana sayfa açıklaması (meta description)', 'textarea', 4],
     ['home_h1', 'KDV, kıdem tazminatı ve maaş hesaplama, formülü ve dayanağıyla', 'genel', 'Ana sayfa ana başlık (H1)', 'text', 5],
     ['home_lead', 'Tevkifat, stopaj, gecikme zammı, amortisman ve harç hesapları da var; üyelik gerekmez.', 'genel', 'Ana sayfa giriş metni', 'textarea', 6],
     // İçerik SEO 2026-12 (migration 0036 mevcut kurulumlara yalnız eksikse ekler)
@@ -51,6 +51,9 @@ $settings = [
     ['contact_email', 'ornek@alanadi.com', 'iletisim', 'İletişim e-postası', 'email', 1],
     ['contact_phone', '', 'iletisim', 'Telefon', 'text', 2],
     ['contact_address', '', 'iletisim', 'Adres', 'textarea', 3],
+    // Sohbet asistanı "Site Adı Yardım" (App\Core\Asistan; migration 0114). Kapalıyken yerine WhatsApp düğmesi basılır.
+    ['asistan_aktif', '1', 'iletisim', 'Sayfaların sağ altında "Site Adı Yardım" sohbet penceresini göster (kapalıyken yerine WhatsApp düğmesi basılır; WhatsApp seçenekleri aşağıdaki WhatsApp ayarlarını kullanır)', 'bool', 8],
+    ['asistan_baslik', 'Site Adı Yardım', 'iletisim', 'Sohbet penceresinin başlığı', 'text', 9],
     // Sabit WhatsApp düğmesi (App\Core\WhatsApp; migration 0032)
     ['whatsapp_aktif', '1', 'iletisim', 'Sayfaların sağ altında sabit WhatsApp iletişim düğmesini göster (gömme sayfaları ve yönetim panelinde görünmez)', 'bool', 10],
     ['whatsapp_numara', '', 'iletisim', 'WhatsApp numarası — ülke koduyla, yalnız rakam (ör. 905xxxxxxxxx; boşluk, + ve tire kaydederken temizlenir). Geçersizse düğme gösterilmez.', 'text', 11],
@@ -427,6 +430,8 @@ $menu = [
     [10, 'footer', 0, 'Kurumsal', '', 'link', 10],
     [11, 'footer', 10, 'Hakkımızda', '/hakkimizda', 'link', 10],
     [12, 'footer', 10, 'Editoryal ilkeler', '/editoryal-ilkeler', 'link', 20],
+    [14, 'footer', 10, 'Hesaplama yöntemi ve kaynaklar', '/hesaplama-yontemi-ve-kaynaklar', 'link', 24],
+    [15, 'footer', 10, 'Değişiklik günlüğü', '/degisiklik-gunlugu', 'link', 26],
     [13, 'footer', 10, 'İletişim', '/iletisim', 'link', 30],
     [20, 'footer', 0, 'Yasal', '', 'link', 20],
     [21, 'footer', 20, 'Gizlilik politikası', '/gizlilik-politikasi', 'link', 10],

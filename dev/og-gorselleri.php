@@ -7,6 +7,7 @@ declare(strict_types=1);
  *   php -c dev/php-dev.ini dev/og-gorselleri.php            -> eksik olanları üretir
  *   php -c dev/php-dev.ini dev/og-gorselleri.php --hepsi    -> hepsini yeniden üretir
  *   ... --ad="Site Adı"                                     -> görsellerdeki site adını zorla (varsayılan: ayarlardaki site_name)
+ * Kategori ve araç görsellerinde sağda kategori çizimi (dev/og/cizim/<kategori-slug>.png, şeffaf PNG) yer alır.
  * Yönetimden bir sayfaya özel görsel (SEO → og_image_key) seçilirse o kullanılır; varsayılan görsel Görseller → og-default.
  */
 if (PHP_SAPI !== 'cli') {
@@ -72,45 +73,37 @@ $pal = [
 ];
 
 /**
- * Logo işareti (ev + negatif alanda %): assets/img/brand/logo.svg ile aynı geometri (44 birim).
- * GD'de kenar yumuşatma için 4× büyük çizilip küçültülür. $bg: deliklerden görünen zemin rengi.
+ * Logo işareti: assets/img/brand/logo.svg'deki işaretin şeffaf PNG'si (dev/og/marka.png, 44 birimlik kare).
+ * GD SVG okuyamadığı için işaret önceden raster hâle getirildi; büyük çizilmiş olduğundan küçültmede keskin kalır.
  */
-$mark = static function ($im, int $x, int $y, int $size, string $house, string $slash, string $bg) use ($hex): void {
-    $ss = 4;
-    $S = $size * $ss;
-    $k = $S / 44;
-    $m = imagecreatetruecolor($S, $S);
-    imagefilledrectangle($m, 0, 0, $S, $S, $hex($m, $bg));
-    $h = $hex($m, $house);
-    $p = static fn (float ...$v): array => array_map(static fn (float $n): int => (int) round($n * $k), $v);
-    imagefilledpolygon($m, $p(22, 2.8, 41.2, 17.7, 41.2, 38, 2.8, 38, 2.8, 17.7), $h);
-    imagefilledrectangle($m, (int) round(5.8 * $k), (int) round(30 * $k), (int) round(38.2 * $k), (int) round(41 * $k), $h);
-    foreach ([[5.8, 38], [38.2, 38]] as [$cx, $cy]) {
-        imagefilledellipse($m, (int) round($cx * $k), (int) round($cy * $k), (int) round(6 * $k), (int) round(6 * $k), $h);
-    }
-    $b = $hex($m, $bg);
-    foreach ([[14.6, 20.6], [29.4, 31.4]] as [$cx, $cy]) {   // % daireleri: gerçek boşluk (zemin rengi)
-        imagefilledellipse($m, (int) round($cx * $k), (int) round($cy * $k), (int) round(8 * $k), (int) round(8 * $k), $b);
-    }
-    $c = $hex($m, $slash);                                     // % çizgisi: yuvarlak uçlu, 4.4 birim kalın
-    [$x1, $y1, $x2, $y2, $r] = [29.6, 16.2, 14.4, 35.8, 2.2];
-    $len = hypot($x2 - $x1, $y2 - $y1);
-    [$nx, $ny] = [-($y2 - $y1) / $len * $r, ($x2 - $x1) / $len * $r];
-    imagefilledpolygon($m, $p($x1 + $nx, $y1 + $ny, $x2 + $nx, $y2 + $ny, $x2 - $nx, $y2 - $ny, $x1 - $nx, $y1 - $ny), $c);
-    foreach ([[$x1, $y1], [$x2, $y2]] as [$cx, $cy]) {
-        imagefilledellipse($m, (int) round($cx * $k), (int) round($cy * $k), (int) round(2 * $r * $k), (int) round(2 * $r * $k), $c);
-    }
-    imagecopyresampled($im, $m, $x, $y, 0, 0, $size, $size, $S, $S);
+$mark = static function ($im, int $x, int $y, int $size): void {
+    $m = imagecreatefrompng(__DIR__ . '/og/marka.png');
+    imagealphablending($im, true);
+    imagecopyresampled($im, $m, $x, $y, 0, 0, $size, $size, imagesx($m), imagesy($m));
     imagedestroy($m);
 };
 
-$draw = static function (string $file, string $ust, string $baslik, string $alt) use ($bold, $semi, $reg, $hex, $wrap, $site, $pal, $mark): void {
+$draw = static function (string $file, string $ust, string $baslik, string $alt, ?string $cizim = null) use ($bold, $semi, $reg, $hex, $wrap, $site, $pal, $mark): void {
     $W = 1200;
     $H = 630;
     $im = imagecreatetruecolor($W, $H);
     imagefilledrectangle($im, 0, 0, $W, $H, $hex($im, $pal['bg']));
-    // Sağda, kesilmiş ve çok açık kum tonunda ev silueti (markanın ev biçimi; metnin arkasında kalabilir, kontrastı düşük)
-    imagefilledpolygon($im, [1010, 150, 1290, 360, 1290, $H, 730, $H, 730, 360], $hex($im, $pal['sand']));
+    // Kategori çizimi varsa sağ sütunda durur ve metin sütunu daralır; yoksa sağda kesilmiş, çok açık kum tonunda ev silueti
+    // (markanın ev biçimi; metnin arkasında kalabilir, kontrastı düşük).
+    $metinSag = 96;
+    if ($cizim !== null && is_file($cizim) && ($ci = imagecreatefrompng($cizim))) {
+        imagealphablending($im, true);
+        $cw = imagesx($ci);
+        $ch = imagesy($ci);
+        $k = min(360 / $cw, 360 / $ch);
+        $dw = (int) round($cw * $k);
+        $dh = (int) round($ch * $k);
+        imagecopyresampled($im, $ci, 1150 - $dw, (int) round(($H - $dh) / 2), 0, 0, $dw, $dh, $cw, $ch);
+        imagedestroy($ci);
+        $metinSag = 420;
+    } else {
+        imagefilledpolygon($im, [1010, 150, 1290, 360, 1290, $H, 730, $H, 730, 360], $hex($im, $pal['sand']));
+    }
     imagefilledrectangle($im, 0, 0, 24, $H, $hex($im, $pal['primary']));          // sol şerit (lacivert)
     imagefilledrectangle($im, 24, $H - 8, $W, $H, $hex($im, $pal['coral']));      // alt ince çizgi (mercan)
     $ink = $hex($im, $pal['ink']);
@@ -128,10 +121,10 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
     // punto değeriyle hesaplanırsa adım glif yüksekliğinden kısa kalır ve Ü/Ö/İ noktaları üst satırın alt uzantılarına değer.
     $px = static fn (float $pt): float => $pt * 96 / 72;
     $altAdim = (int) round($px(26) * 1.2);   // açıklama satır adımı (26 pt ≈ 34,7 px)
-    $altSatirlar = $alt !== '' ? $wrap($alt, $reg, 26, $W - $x - 120) : [];
+    $altSatirlar = $alt !== '' ? $wrap($alt, $reg, 26, $W - $x - $metinSag - 24) : [];
     $plan = null;
     for ($size = 62.0; $size >= 32 && $plan === null; $size -= 4) {
-        $lines = $wrap($baslik, $bold, $size, $W - $x - 96);
+        $lines = $wrap($baslik, $bold, $size, $W - $x - $metinSag);
         if (count($lines) > 3) {
             continue;
         }
@@ -142,7 +135,7 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
             $d = array_slice($altSatirlar, 0, $n);
             if ($n > 0 && $n < count($altSatirlar)) {     // kesildiyse son satırı … ile bitir
                 $son = $d[$n - 1] . '…';
-                while (mb_strlen($son) > 2 && (imagettfbbox(26, 0, $reg, $son)[2] - imagettfbbox(26, 0, $reg, $son)[0]) > $W - $x - 120) {
+                while (mb_strlen($son) > 2 && (imagettfbbox(26, 0, $reg, $son)[2] - imagettfbbox(26, 0, $reg, $son)[0]) > $W - $x - $metinSag - 24) {
                     $son = rtrim(mb_substr($son, 0, -2)) . '…';
                 }
                 $d[$n - 1] = $son;
@@ -160,7 +153,7 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
         }
     }
     if ($plan === null) {
-        $lines = array_slice($wrap($baslik, $bold, 32, $W - $x - 96), 0, 3);
+        $lines = array_slice($wrap($baslik, $bold, 32, $W - $x - $metinSag), 0, 3);
         $plan = [32.0, $lines, [], 0, $px(32) * 1.2, 228 + (count($lines) - 1) * $px(32) * 1.2];
     }
     [$size, $lines, $descLines, $bottom, $adim, $yEnd] = $plan;
@@ -175,9 +168,9 @@ $draw = static function (string $file, string $ust, string $baslik, string $alt)
         imagettftext($im, 26, 0, $x, (int) $y, $muted, $reg, $l);
         $y += $altAdim;
     }
-    // Logo: ev + % işareti ve kelime markası ("Vergi" mürekkep, "Evi" mercan — logo.svg ile aynı)
-    $mark($im, $x, $markTop, $markSize, $pal['primary'], $pal['coral'], $pal['bg']);
-    $tx = $x + $markSize + 14;
+    // Logo: işaret ve kelime markası ("Vergi" mürekkep, "Evi" mercan — logo.svg ile aynı)
+    $mark($im, $x, $markTop, $markSize);
+    $tx = $x + (int) round($markSize * 40 / 44) + 12;
     $base = $markTop + (int) round($markSize * 33 / 44);
     if ($site === 'Site Adı' && preg_match('/^(\S+)\s+(\S+)$/u', $site, $mm)) {
         imagettftext($im, 32, 0, $tx, $base, $ink, $bold, $mm[1]);
@@ -205,21 +198,23 @@ $items = [
     'takvim' => ['Beyanname takvimi', 'Vergi beyanname ve ödeme takvimi', 'KDV, muhtasar, geçici vergi, SGK ve e-Defter son günleri; takviminize ekleyin'],
 ];
 foreach (Tools::categories() as $c) {
-    $items['category:' . $c['slug']] = ['Kategori', $c['name'], (string) $c['short_desc']];
+    $items['category:' . $c['slug']] = ['Kategori', $c['name'], (string) $c['short_desc'], (string) $c['slug']];
 }
 foreach (Tools::active() as $t) {
-    $items['tool:' . $t['slug']] = [(string) ($t['category_name'] ?? 'Araç'), $t['name'], (string) $t['short_desc']];
+    $items['tool:' . $t['slug']] = [(string) ($t['category_name'] ?? 'Araç'), $t['name'], (string) $t['short_desc'], (string) ($t['category_slug'] ?? '')];
 }
 foreach (Database::instance()->fetchAll("SELECT slug, title, section FROM pages WHERE is_active = 1 AND section <> ''") as $p) {
     $items['page:' . $p['slug']] = [$p['section'] === 'oranlar' ? 'Oranlar' : 'Rehber', $p['title'], ''];
 }
 $n = 0;
-foreach ($items as $key => [$ust, $baslik, $alt]) {
+foreach ($items as $key => $it) {
+    [$ust, $baslik, $alt] = $it;
+    $kat = $it[3] ?? '';
     $file = $out . '/' . preg_replace('/[^a-z0-9-]+/', '-', strtolower($key)) . '.png';
     if (!$all && is_file($file)) {
         continue;
     }
-    $draw($file, $ust, $baslik, mb_strlen($alt) > 140 ? mb_substr($alt, 0, 137) . '…' : $alt);
+    $draw($file, $ust, $baslik, mb_strlen($alt) > 140 ? mb_substr($alt, 0, 137) . '…' : $alt, $kat !== '' ? __DIR__ . '/og/cizim/' . $kat . '.png' : null);
     $n++;
 }
 echo "$n görsel üretildi → assets/img/og/\n";

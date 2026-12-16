@@ -1,0 +1,94 @@
+{
+ "isError": false,
+ "message": "ok",
+ "data": [
+  {
+   "name": "Ücretli Çalışan İstatistikleri",
+   "period": "Ekim 2026",
+   "url": "/tr/press/57957",
+   "date": "2026-12-15T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "Motorlu Kara Taşıtları",
+   "period": "Kasım 2026",
+   "url": "/tr/press/58047",
+   "date": "2026-12-15T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "İnşaat Üretim Endeksi [2021=100]-Revizyon Geçmişi",
+   "period": "2026-10",
+   "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_INSAAT_URETIM_ENDEKS_V1_O,1.0",
+   "date": "2026-12-15T10:00:00",
+   "type": "Tablolar ve Grafikler",
+   "typeId": 2
+  },
+  {
+   "name": "Sanayi Üretim Endeksi",
+   "period": "Ekim 2026",
+   "url": "/tr/press/58190",
+   "date": "2026-12-10T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "İl Bazında Gayrisafi Yurt İçi Hasıla",
+   "period": "2025",
+   "url": "/tr/press/58162",
+   "date": "2026-12-09T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "İnşaat Maliyet Endeksi",
+   "period": "Ekim 2026",
+   "url": "/tr/press/58207",
+   "date": "2026-12-09T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "Mevsim etkisinden arındırılmış TÜFE göstergeleri",
+   "period": "2026-11",
+   "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_TT05,1.0",
+   "date": "2026-12-04T16:00:00",
+   "type": "Tablolar ve Grafikler",
+   "typeId": 2
+  },
+  {
+   "name": "Tüketici Fiyat Endeksi",
+   "period": "Kasım 2026",
+   "url": "/tr/press/58299",
+   "date": "2026-12-03T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "Yurt İçi Üretici Fiyat Endeksi",
+   "period": "Kasım 2026",
+   "url": "/tr/press/58036",
+   "date": "2026-12-03T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  },
+  {
+   "name": "Tüketici fiyat endeksi ve değişim oranları",
+   "period": "2026-11",
+   "url": "https://databrowser2.tuik.gov.tr/#/tr/tuik/TR,DF_TUFE_SDMX_2003,1.0",
+   "date": "2026-12-03T10:00:00",
+   "type": "Tablolar ve Grafikler",
+   "typeId": 2
+  },
+  {
+   "name": "Dönemsel Gayrisafi Yurt İçi Hasıla",
+   "period": "III. Çeyrek: Temmuz-Eylül 2026",
+   "url": "/tr/press/58214",
+   "date": "2026-12-01T10:00:00",
+   "type": "Haber Bülteni",
+   "typeId": 1
+  }
+ ]
+}

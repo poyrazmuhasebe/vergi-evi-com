@@ -8,7 +8,7 @@ return [
     'name' => 'e-Tebligat Tebliğ Tarihi ve Süre Hesaplama',
     'category' => 'vergi-hesaplamalari',
     'short_desc' => 'e-Tebligat hangi gün tebliğ edilmiş sayılır (iletimi izleyen 5. gün), dava, uzlaşma, ceza indirimi ve ödeme emri süreleri ne zaman biter?',
-    'intro' => 'e-Tebligat, iletildiği tarihi izleyen beşinci günün sonunda tebliğ edilmiş sayılır; daha önce açmanız bu tarihi öne çekmez. Dava, uzlaşma, cezada indirim ve ödeme emrine itiraz süreleri bu tarihe göre işler, hafta sonu, resmî tatil, mali tatil ve adli ara verme hesaba katılır. Sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'e-Tebligat, iletildiği tarihi izleyen beşinci günün sonunda tebliğ edilmiş sayılır; daha önce açmanız bu tarihi öne çekmez. Dava, uzlaşma, cezada indirim ve ödeme emrine itiraz süreleri bu tarihe göre işler, hafta sonu, resmî tatil, mali tatil ve adli ara verme hesaba katılır.',
     'content' => <<<'HTML'
 <h2>e-Tebligat ne zaman tebliğ edilmiş sayılır?</h2>
 <p>Vergi Usul Kanununun 107/A maddesine göre elektronik ortamda tebligat, muhataba <strong>iletildiği tarihi izleyen beşinci günün sonunda</strong> yapılmış sayılır. Madde 7587 sayılı Kanunun 9. maddesiyle değişti ve 01.07.2026'dan itibaren "elektronik adrese ulaştığı" yerine "sistem ile muhatabına iletildiği" ifadesini kullanıyor; hesap kuralı aynı kaldı. Tebligatı beşinci günden önce açmanız tebliğ tarihini öne çekmez.</p>
@@ -63,11 +63,11 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu md. 18, 107/A (7587 sayılı Kanunla değişik), 376 ve ek md. 1</li>
-<li>2577 sayılı İdari Yargılama Usulü Kanunu md. 7, 8 ve 61</li>
-<li>5604 sayılı Mali Tatil İhdas Edilmesi Hakkında Kanun md. 1 (RG 28.03.2007/26476)</li>
-<li>6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun md. 55 ve 58</li>
-<li>2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 18, 107/A (7587 sayılı Kanunla değişik), 376 ve ek md. 1</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&amp;MevzuatTur=1&amp;MevzuatTertip=5">2577 sayılı İdari Yargılama Usulü Kanunu</a> md. 7, 8 ve 61</li>
+<li>5604 sayılı Mali Tatil İhdas Edilmesi Hakkında Kanun md. 1 (<a href="https://www.resmigazete.gov.tr/eskiler/2007/03/20070328.htm">RG 28.03.2007/26476</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun</a> md. 55 ve 58</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</a></li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Tebligattaki açıklama ve süreler esastır; hak kaybına uğramamak için süreyi son güne bırakmayın. Vergi dışı UETS ve UYAP tebligatları ayrı düzenlemelere tabidir. Son kontrol: 02.12.2026.</p>
 

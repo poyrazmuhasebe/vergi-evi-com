@@ -57,7 +57,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı KDV Kanunu md. 24/c (kur farkının matraha dahil olması, 7161 sayılı Kanunla eklendi); KDV Genel Uygulama Tebliği (III/A-5.3) — Seri No: 25 Değişiklik Tebliği ile değişik (RG 23.03.2019, sayı 30723); 213 sayılı VUK md. 280 (yabancı paraların ve döviz alacak/borçlarının değerlemesi).</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 24/c (kur farkının matraha dahil olması, 7161 sayılı Kanunla eklendi); KDV Genel Uygulama Tebliği (III/A-5.3) — Seri No: 25 Değişiklik Tebliği ile değişik (<a href="https://www.resmigazete.gov.tr/eskiler/2019/03/20190323.htm">RG 23.03.2019, sayı 30723</a>); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı VUK</a> md. 280 (yabancı paraların ve döviz alacak/borçlarının değerlemesi).</p>
 HTML,
     'faq' => [
         ['q' => 'Kur farkı faturası kesmek zorunlu mu?', 'a' => 'Döviz cinsinden veya dövize endeksli bir satışta bedel teslimden sonra tahsil edilir ve kur satıcı lehine değişirse, kur farkı KDV matrahına dahildir; satıcı alıcıya kur farkı faturası düzenler (KDV GUT III/A-5.3).'],

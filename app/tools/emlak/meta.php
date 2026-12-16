@@ -54,7 +54,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>1319 sayılı Emlak Vergisi Kanunu md. 8, 18, 29, 30 ve geçici md. 23 (7566 sayılı Kanunla değişik, Resmî Gazete 19.12.2025); Emlak Vergisi Kanunu Genel Tebliği Seri No: 89 (Resmî Gazete 31.12.2025, 33124 5. mükerrer). Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=1319&amp;MevzuatTur=1&amp;MevzuatTertip=5">1319 sayılı Emlak Vergisi Kanunu</a> md. 8, 18, 29, 30 ve geçici md. 23 (7566 sayılı Kanunla değişik, <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">Resmî Gazete 19.12.2025</a>); Emlak Vergisi Kanunu Genel Tebliği Seri No: 89 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 33124 5. mükerrer</a>). Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Emlak vergisi ne zaman ödenir?', 'a' => 'Yıllık vergi iki eşit taksitte ödenir: birinci taksit Mart, Nisan ve Mayıs aylarında, ikinci taksit Kasım ayında. 6.500 TL vergide her taksit 3.250 TL\'dir.'],

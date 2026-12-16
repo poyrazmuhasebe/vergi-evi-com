@@ -58,7 +58,7 @@ $paramNot = str_replace('ilk sonraki ', 'ilk ', $paramNot);
   </form>
 
   <section class="tool-result">
-    <div class="result-main" aria-live="polite"><span>Veraset ve intikal vergisi</span><b data-o="vergi"><?= $v ? $T($v['vergi']) : ($hata ? '—' : $T(0)) ?></b></div>
+    <div class="result-main" aria-live="polite"><span>Veraset ve intikal vergisi</span><b data-o="vergi"><?= $v ? $T($v['vergi']) : '—' ?></b></div>
     <table class="tbl" id="viv-sonuc">
       <caption class="sr-only">Veraset ve intikal vergisi hesap sonucu</caption>
       <tbody>

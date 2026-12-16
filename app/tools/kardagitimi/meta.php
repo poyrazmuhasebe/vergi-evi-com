@@ -85,10 +85,10 @@ return [
 <p>Yönetim kurulu üyelerine ödenen huzur hakkının kesintileri için <a href="/araclar/huzur-hakki-hesaplama">huzur hakkı hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
 <ul>
-<li>6102 sayılı Türk Ticaret Kanunu md. 519 (yedek akçeler), 523 (esas sözleşmedeki yedek akçeler), 610 (limited şirketlere uygulanması): <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6102.pdf">mevzuat.gov.tr</a></li>
-<li>193 sayılı Gelir Vergisi Kanunu md. 22/3 (kâr payı istisnası), 86/1-c (beyan sınırı), 94/6-b-i (tevkifat), 103 (tarife): <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.4.193.pdf">mevzuat.gov.tr</a></li>
-<li>5520 sayılı Kurumlar Vergisi Kanunu md. 5/1-a (iştirak kazancı istisnası), 15/2 ve 30/3 (kâr dağıtımında tevkifat), 32 (oran).</li>
-<li>9286 sayılı Cumhurbaşkanı Kararı (RG 22.12.2024, sayı 32760): <a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241222-15.pdf">resmigazete.gov.tr</a>; GİB açıklayıcı notu: <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fmevzuatek%2Fck9286not.pdf">gib.gov.tr</a>; 4936 sayılı Cumhurbaşkanı Kararı (RG 22.12.2021).</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a> md. 519 (yedek akçeler), 523 (esas sözleşmedeki yedek akçeler), 610 (limited şirketlere uygulanması): <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6102.pdf">mevzuat.gov.tr</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 22/3 (kâr payı istisnası), 86/1-c (beyan sınırı), 94/6-b-i (tevkifat), 103 (tarife): <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.4.193.pdf">mevzuat.gov.tr</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 5/1-a (iştirak kazancı istisnası), 15/2 ve 30/3 (kâr dağıtımında tevkifat), 32 (oran).</li>
+<li>9286 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241222.htm">RG 22.12.2024, sayı 32760</a>): <a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241222-15.pdf">resmigazete.gov.tr</a>; GİB açıklayıcı notu: <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fmevzuatek%2Fck9286not.pdf">gib.gov.tr</a>; 4936 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2021/12/20211222.htm">RG 22.12.2021</a>).</li>
 <li>329 ve 332 Seri No.lu Gelir Vergisi Genel Tebliğleri (2025 ve 2026 tarifeleri).</li>
 </ul>
 <p>Son kontrol tarihi 23.11.2026.</p>

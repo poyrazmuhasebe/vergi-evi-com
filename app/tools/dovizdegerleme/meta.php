@@ -61,8 +61,8 @@ return [
 <p>Dövizli bir faturanın tahsil ya da ödeme gününde oluşan kur farkı için <a href="/araclar/kur-farki-hesaplama">kur farkı hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
 <ul>
-<li>213 sayılı Vergi Usul Kanunu md. 280 (yabancı paralar) ve md. 285 (borçlar).</li>
-<li>Vergi Usul Kanunu Genel Tebliği (Sıra No: 590), Resmî Gazete 24.01.2026, sayı 33147: 31.12.2025 değerleme kurları.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 280 (yabancı paralar) ve md. 285 (borçlar).</li>
+<li>Vergi Usul Kanunu Genel Tebliği (Sıra No: 590), <a href="https://www.resmigazete.gov.tr/eskiler/2026/01/20260124.htm">Resmî Gazete 24.01.2026, sayı 33147</a>: 31.12.2025 değerleme kurları.</li>
 <li>Muhasebe Sistemi Uygulama Genel Tebliği: 646 Kambiyo Kârları, 656 Kambiyo Zararları hesapları.</li>
 </ul>
 <p>Son kontrol tarihi 24.11.2026. 31.12.2026 değerleme kurları Bakanlıkça 2027 başında ilan edilecektir.</p>

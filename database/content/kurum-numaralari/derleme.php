@@ -2,6 +2,8 @@
 declare(strict_types=1);
 // Kaynak: Kullanıcının KURUM-NUMARALARI.xlsx dosyası ve WhatsApp notları — resmî kaynakla doğrulanmamış (derleme).
 // Ayrıştırma tarihi: 23.11.2026 · Son kontrol: 23.11.2026
+// Hazine ve Maliye Bakanlığı için birimi belirtilmemiş beş numara çıkarıldı: hangi birime ait olduğu bilinmeyen ve doğrulanmamış numara
+// en çok aranan sayfalardan birinde yanıltıcıdır (resmî santraller genel.php'de).
 // Kişisel veri: personel adları kaldırıldı; numarasız "şahsi numara" satırı atlandı; cep numarası gizli işaretlendi.
 // SGK merkezleri resmî adlarıyla (sgk-istanbul.php ile birleşir; santral numaraları orada). Excel/notlardaki ad: "… SGK".
 // Vergi dairelerinde adres/ilçe/kod boş bırakıldı: aktarımda resmî GİB kaydıyla (vergi-daireleri-istanbul.php) birleşip oradan tamamlanır.
@@ -140,26 +142,6 @@ return [
         'kaynak'       => 'Kullanıcı derlemesi (Excel / notlar) — resmî kaynakla doğrulanmamış',
         'numaralar' => [
             ['birim' => 'Sanayi sicil', 'telefon' => '', 'dahili' => '28464, 28419', 'not' => 'Santral numarası belirtilmemiş'],
-        ],
-    ],
-    [
-        'kurum'        => 'Hazine ve Maliye Bakanlığı',
-        'tur'          => 'bakanlik',
-        'il'           => 'Ankara',
-        'ilce'         => '',
-        'kod'          => '',
-        'adres'        => '',
-        'eposta'       => '',
-        'web'          => '',
-        'not'          => '',
-        'kaynak_turu'  => 'derleme',
-        'kaynak'       => 'Kullanıcı derlemesi (Excel / notlar) — resmî kaynakla doğrulanmamış',
-        'numaralar' => [
-            ['birim' => 'Birim belirtilmemiş', 'telefon' => '0312 204 61 91', 'dahili' => '', 'not' => ''],
-            ['birim' => 'Birim belirtilmemiş', 'telefon' => '0312 204 63 91', 'dahili' => '', 'not' => ''],
-            ['birim' => 'Birim belirtilmemiş', 'telefon' => '0312 204 66 83', 'dahili' => '', 'not' => ''],
-            ['birim' => 'Birim belirtilmemiş', 'telefon' => '0312 204 74 42', 'dahili' => '', 'not' => ''],
-            ['birim' => 'Birim belirtilmemiş', 'telefon' => '0312 204 69 08', 'dahili' => '', 'not' => ''],
         ],
     ],
     [

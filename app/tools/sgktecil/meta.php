@@ -5,6 +5,7 @@ return [
     'slug' => 'sgk-borcu-taksitlendirme-hesaplama',
     'status' => 'live',
     'is_active' => 1,
+    'intro' => 'Vadesi geçmiş SGK prim borcu 6183 sayılı Kanun md. 48\'e göre taksitlendirilebilir; borç ana taksitlere bölünür ve her ana taksite, başvurudan o taksitin ödeneceği güne kadar ana taksit × yıllık oran × gün / 36.000 kadar tecil faizi eklenir.',
     'content' => <<<'HTML'
 <h2>SGK borcu tecil ve taksitlendirme nedir?</h2>
 <p>Vadesinde ödenemeyen SGK prim borçları (4/a işveren primleri ve 4/b Bağ-Kur primleri dahil), 6183 sayılı Kanun'un 48. maddesine göre borçlunun başvurusu üzerine tecil edilip taksitle ödenebilir. Borç silinmez, gecikme zammı da kaldırılmaz; tecil edilen tutara, tecil tarihinden her taksitin ödeneceği güne kadar <strong>tecil faizi</strong> eklenir.</p>
@@ -53,7 +54,7 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p>6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun md. 48 (7582 sayılı Kanunla değişik); 5510 sayılı Kanun md. 88 (6183'ün SGK alacaklarında uygulanması; md. 51 hariç); 11414 sayılı Cumhurbaşkanı Kararı (teminatsız tecil sınırı); Tahsilat Genel Tebliği Seri: C Sıra No: 10 (Resmî Gazete 27.11.2026, sayı 33443; tecil faizi yıllık %29) ve Seri: B Sıra No: 21 (Resmî Gazete 03.12.2026, sayı 33449; yıllık %18); SGK 2026/15 sayılı Genelge (19.06.2026); SGK 2026/24 sayılı Genelge (03.12.2026, sayı E-71266071-206.16.01-155673602; %18 tecil faiz oranıyla uygulanacak tecil işlemleri).</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun</a> md. 48 (7582 sayılı Kanunla değişik); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 88 (6183'ün SGK alacaklarında uygulanması; md. 51 hariç); 11414 sayılı Cumhurbaşkanı Kararı (teminatsız tecil sınırı); Tahsilat Genel Tebliği Seri: C Sıra No: 10 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261127.htm">Resmî Gazete 27.11.2026, sayı 33443</a>; tecil faizi yıllık %29) ve Seri: B Sıra No: 21 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261203.htm">Resmî Gazete 03.12.2026, sayı 33449</a>; yıllık %18); SGK 2026/15 sayılı Genelge (19.06.2026); SGK 2026/24 sayılı Genelge (03.12.2026, sayı E-71266071-206.16.01-155673602; %18 tecil faiz oranıyla uygulanacak tecil işlemleri).</p>
 HTML,
     'faq' => [
         ['q' => 'Tecil ve yapılandırma aynı şey mi?', 'a' => 'Hayır. Yapılandırma özel bir kanunla getirilen ve faiz/zam indirimi içeren bir düzenlemedir. Tecil ise 6183 sayılı Kanun\'a göre her zaman başvurulabilen, borcun tecil faiziyle taksitlendirilmesidir; borç ve gecikme zammı silinmez.'],

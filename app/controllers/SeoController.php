@@ -71,6 +71,8 @@ final class SeoController extends Controller
             }
         }
         $add('takvim', '/beyanname-takvimi', $value('SELECT MAX(updated_at) FROM takvim WHERE is_active = 1'));
+        // Resmî kurum haberleri: kayıtlar dış bağlantıdır (ayrı sayfa yok); liste sayfası tek adres, lastmod en son bulunan kayıt
+        $add('haberler', '/haberler', $value('SELECT MAX(bulundu) FROM resmi_duyurular WHERE gizli = 0'));
         if (\App\Core\Embed::enabled()) {
             $add('gom', '/gom', $allTools); // gömme tanıtım sayfası (liste araçlardan üretilir); /gom/{slug} noindex, haritada yok
         }
@@ -102,19 +104,39 @@ final class SeoController extends Controller
         Response::text(self::robotsText(), 'text/plain');
     }
 
+    /**
+     * robots.txt'de adıyla açık yazılan arama ve yapay zekâ botları (robots belirteci). Kullanıcının sorusu anında sayfayı açan
+     * getiriciler (ChatGPT-User, Claude-User, Perplexity-User), yanıt motorlarının arama dizini tarayıcıları (OAI-SearchBot,
+     * Claude-SearchBot, PerplexityBot, Bingbot) ve eğitim verisi tarayıcıları (GPTBot, ClaudeBot, Google-Extended,
+     * Applebot-Extended, CCBot) siteye açıktır. Adıyla yazılması, panelden yanlışlıkla konan bir "User-agent: *" engelinin testte ve
+     * kayıtta yakalanmasını sağlar.
+     */
+    public const AI_BOTLARI = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
+        'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot'];
+
+    /**
+     * Varsayılan robots kuralları (her gruba aynen yazılır). Yönetim paneli yolu burada YAZILMAZ: robots.txt herkese açıktır ve
+     * tahmin edilemez yolu ilan eder; panel yanıtları bunun yerine X-Robots-Tag: noindex, nofollow (App::run) ve meta robots taşır.
+     * Kurum numarası talep formu (?talep=…) ve hata bildirim formunun sayfa parametreli adresleri (/hata-bildir?sayfa=…, her araç
+     * sayfasından bağlantı) oturum açan, noindex form sayfalarıdır; taranmaz (tarama bütçesi). /hata-bildir'in kendisi açık.
+     * /arama burada engellenmez: sayfa noindex'tir ve engellenen sayfanın noindex etiketini arama motoru göremez.
+     */
+    private const VARSAYILAN_KURALLAR = ['Allow: /', 'Disallow: /hata-bildir?', 'Disallow: /kurum-numaralari?talep='];
+
     /** robots.txt metni. Yönetim paneli yolu (config admin_path) hiçbir durumda yazılmaz. */
     public static function robotsText(): string
     {
         $custom = Settings::get('robots_txt');
         if ($custom === '') {
-            // Yönetim paneli yolu burada YAZILMAZ: robots.txt herkese açıktır ve tahmin edilemez yolu ilan eder. Panel yanıtları
-            // bunun yerine X-Robots-Tag: noindex, nofollow başlığı (App::run, App::isAdminPath) ve meta robots noindex taşır.
-            // Kurum numarası talep formu (?talep=…) ve hata bildirim formunun sayfa parametreli adresleri (/hata-bildir?sayfa=…, her
-            // araç sayfasından bağlantı) oturum açan, noindex form sayfalarıdır; taranmaz (tarama bütçesi). /hata-bildir'in kendisi açık.
-            // /arama burada engellenmez: sayfa noindex'tir ve engellenen sayfanın noindex etiketini arama motoru göremez.
-            $custom = "User-agent: *\nAllow: /\nDisallow: /hata-bildir?\nDisallow: /kurum-numaralari?talep=\n";
+            // Robots grupları birleşmez: adıyla eşleşen bot yalnız kendi grubunu okur ve "*" grubunu yok sayar. Bu yüzden her grup
+            // kuralların tamamını taşır; bir Disallow yalnız "*" grubuna eklenirse adı yazılı botlar için geçersiz kalır.
+            $gruplar = [];
+            foreach (['*', ...self::AI_BOTLARI] as $ua) {
+                $gruplar[] = 'User-agent: ' . $ua . "\n" . implode("\n", self::VARSAYILAN_KURALLAR);
+            }
+            $custom = implode("\n\n", $gruplar) . "\n";
         } else {
-            // Panelden girilmiş özel metinde yönetim yolu geçen satırlar da yayımlanmaz.
+            // Panelden girilmiş özel metin olduğu gibi yayımlanır; yalnız yönetim yolu geçen satırlar çıkarılır.
             $admin = '/' . trim((string) \App\Core\Config::get('admin_path', 'yonetim'), '/');
             $custom = implode("\n", array_filter(preg_split('/\R/', $custom) ?: [], static fn (string $l): bool =>
                 !preg_match('#' . preg_quote($admin, '#') . '(?:/|\s|\*|$)#i', $l)));
@@ -123,6 +145,87 @@ final class SeoController extends Controller
             $custom = "User-agent: *\nDisallow: /\n";
         }
         return rtrim($custom) . "\n\nSitemap: " . url('/sitemap.xml') . "\n";
+    }
+
+    /**
+     * Verilen robots metninde $yol adresi taranamayan botlar (RFC 9309: bot adıyla eşleşen grup, yoksa "*" grubu; en uzun eşleşen
+     * kural kazanır, eşitlikte Allow). Panelde özel metin kaydedilirken uyarı ve testler için; * ve $ joker karakterleri desteklenir.
+     *
+     * @param list<string> $botlar
+     * @return list<string>
+     */
+    public static function engellenenBotlar(string $robots, string $yol = '/', array $botlar = self::AI_BOTLARI): array
+    {
+        $gruplar = []; // [User-agent listesi, [[allow?, desen], ...]]
+        $uaListesi = [];
+        $kurallar = [];
+        $kuralGeldi = false;
+        $kapat = static function () use (&$gruplar, &$uaListesi, &$kurallar): void {
+            if ($uaListesi) {
+                $gruplar[] = [$uaListesi, $kurallar];
+            }
+            $uaListesi = [];
+            $kurallar = [];
+        };
+        foreach (preg_split('/\R/', $robots) ?: [] as $satir) {
+            $satir = trim((string) preg_replace('/#.*$/', '', $satir));
+            if (!preg_match('/^([A-Za-z-]+)\s*:\s*(.*)$/', $satir, $m)) {
+                continue;
+            }
+            $alan = strtolower($m[1]);
+            $deger = trim($m[2]);
+            if ($alan === 'user-agent') {
+                if ($kuralGeldi) {
+                    $kapat();
+                    $kuralGeldi = false;
+                }
+                $uaListesi[] = strtolower($deger);
+            } elseif ($alan === 'allow' || $alan === 'disallow') {
+                $kuralGeldi = true;
+                if ($deger !== '') {
+                    $kurallar[] = [$alan === 'allow', $deger];
+                }
+            }
+        }
+        $kapat();
+
+        $engelli = [];
+        foreach ($botlar as $bot) {
+            $secili = null;
+            $yildiz = null;
+            foreach ($gruplar as [$aj, $kr]) {
+                if (in_array(strtolower($bot), $aj, true)) {
+                    $secili = array_merge($secili ?? [], $kr);
+                } elseif (in_array('*', $aj, true)) {
+                    $yildiz = array_merge($yildiz ?? [], $kr);
+                }
+            }
+            $en = null; // [uzunluk, allow?]
+            foreach ($secili ?? $yildiz ?? [] as [$izin, $desen]) {
+                $re = self::robotsDeseni($desen);
+                if (preg_match($re, $yol)) {
+                    $uz = strlen($desen);
+                    if ($en === null || $uz > $en[0] || ($uz === $en[0] && $izin)) {
+                        $en = [$uz, $izin];
+                    }
+                }
+            }
+            if ($en !== null && !$en[1]) {
+                $engelli[] = $bot;
+            }
+        }
+        return $engelli;
+    }
+
+    /**
+     * robots.txt yol deseni → düzenli ifade (RFC 9309 §2.2.3): "*" herhangi bir karakter dizisi; "$" yalnız desenin son karakteriyse
+     * yolun sonunu bildirir, başka konumda sıradan karakterdir.
+     */
+    public static function robotsDeseni(string $desen): string
+    {
+        $sonda = str_ends_with($desen, '$');
+        $govde = $sonda ? substr($desen, 0, -1) : $desen;
+        return '#^' . str_replace('\\*', '.*', preg_quote($govde, '#')) . ($sonda ? '$' : '') . '#';
     }
 
     /** /llms.txt: siteyi yapay zekâ sistemlerine tanıtan kısa Markdown (llmstxt.org biçimi). */
@@ -135,16 +238,22 @@ final class SeoController extends Controller
     public static function llmsText(): string
     {
         $site = Settings::get('site_name', 'Site Adı');
-        $count = count(Tools::active());
-        $about = $count >= 100 ? '100\'ü aşkın' : (string) $count;
-        $l = static fn (string $name, string $p, string $note = ''): string => '- [' . $name . '](' . url($p) . ')' . ($note !== '' ? ': ' . $note : '');
+        // Sayı Hakkımızda ve alt bilgiyle aynı tanımdan (Tools::hesapAraciMi); e-Arşiv yardımcısı aşağıda ayrıca anılır
+        $tools = Tools::yayindakiHesapAraclari();
+        $l = static fn (string $name, string $p, string $note = ''): string => '- [' . self::mdMetin($name) . '](' . url($p) . ')'
+            . ($note !== '' ? ': ' . self::mdMetin($note) : '');
+        $pages = Database::instance()->fetchAll("SELECT * FROM pages WHERE is_active = 1 AND section <> '' ORDER BY section, sort_order, id");
+        $tarihler = array_filter([...array_map([Seo::class, 'contentDate'], $tools), ...array_map([PageController::class, 'modified'], $pages)]);
 
-        $out = ['# ' . $site, '', '> ' . \App\Core\Seo::siteDescription(), ''];
-        $out[] = 'Diğer yazılışlar: ' . implode(', ', \App\Core\Seo::ALTERNATE_NAMES) . '. Site Türkçedir; araçlar mali müşavirler, işletmeler ve çalışanlar için hazırlanır.';
+        $out = ['# ' . $site, '', '> ' . Seo::siteDescription(), ''];
+        $out[] = 'Diğer yazılışlar: ' . implode(', ', Seo::ALTERNATE_NAMES) . '. Site Türkçedir; araçlar mali müşavirler, işletmeler ve çalışanlar için hazırlanır.';
+        if ($tarihler) {
+            $out[] = 'İçeriğin son güncellenme tarihi: ' . date('Y-m-d', (int) strtotime((string) max($tarihler))) . '.';
+        }
         $out[] = '';
         $out[] = '## Ne sunar';
         $out[] = '';
-        $out[] = '- ' . $about . ' ücretsiz hesaplama aracı: vergi, muhasebe ve ticari hesaplar, bordro ve SGK, faiz ve gecikme zammı, dönem sonu ve değerleme; VKN, TCKN ve IBAN biçimsel kontrolü.';
+        $out[] = '- ' . count($tools) . ' ücretsiz araç: vergi, muhasebe ve ticari hesaplar, bordro ve SGK, faiz ve gecikme zammı, dönem sonu ve değerleme; VKN, TCKN ve IBAN biçimsel kontrolü.';
         $out[] = '- e-Arşiv fatura yardımcısı: kullanıcının kendi GİB e-Arşiv Portal hesabıyla fatura düzenlemesine yardımcı olur; GİB kullanıcı kodu ve şifresi kaydedilmez.';
         $out[] = '- Beyanname ve ödeme takvimi; resmî kurumların (vergi daireleri, SGK merkezleri) telefon rehberi; güncel oran sayfaları ve rehberler.';
         $out[] = '';
@@ -157,23 +266,74 @@ final class SeoController extends Controller
         $out[] = '## Ana bölümler';
         $out[] = '';
         $out[] = $l('Hakkımızda', '/hakkimizda', $site . ' nedir, kim hazırlar, veriler nereden alınır');
-        $out[] = $l('Tüm hesaplama araçları', '/araclar');
+        $out[] = $l('Tüm hesaplama araçları', '/araclar', count($tools) . ' araç');
         foreach (Tools::grouped() as $g) {
-            $out[] = $l((string) $g['category']['name'], '/kategori/' . $g['category']['slug'], count($g['tools']) . ' araç');
+            $n = count(array_filter($g['tools'], [Tools::class, 'hesapAraciMi']));
+            if ($n > 0) {
+                $out[] = $l((string) $g['category']['name'], '/kategori/' . $g['category']['slug'], $n . ' araç');
+            }
         }
         if ((int) (Tools::bySlug('e-arsiv-fatura')['is_active'] ?? 0) === 1) {
             $out[] = $l('e-Arşiv fatura yardımcısı', '/araclar/e-arsiv-fatura');
         }
         $out[] = $l('Beyanname ve ödeme takvimi', '/beyanname-takvimi');
         $out[] = $l('Resmî kurum telefon rehberi', '/kurum-numaralari');
-        foreach (PageController::SECTIONS as $sec => [$title]) {
-            $out[] = $l($title, '/' . $sec);
-        }
         $out[] = $l('Editoryal ilkeler', '/editoryal-ilkeler', 'formül, kaynak ve güncelleme kuralları');
+        $out[] = $l('Hesaplama yöntemi ve kaynaklar', '/hesaplama-yontemi-ve-kaynaklar', 'hesapların nasıl kurulduğu, hangi değerin hangi resmî kaynaktan geldiği');
+        $out[] = $l('Değişiklik günlüğü', '/degisiklik-gunlugu', 'son değişen araçlar, oran sayfaları ve yayına alınan değerler, tarihiyle');
+        // Tekil oran ve rehber sayfaları: başlık (sayfanın H1'i) + panel açıklaması ya da metnin ilk cümleleri
+        foreach (PageController::SECTIONS as $sec => [$title, $desc]) {
+            $bolum = array_values(array_filter($pages, static fn ($p) => $p['section'] === $sec));
+            if (!$bolum) {
+                continue;
+            }
+            $out[] = '';
+            $out[] = '## ' . $title;
+            $out[] = '';
+            $out[] = $l($title, '/' . $sec, $desc);
+            foreach ($bolum as $p) {
+                $out[] = $l((string) $p['title'], PageController::pathOf($p), self::sayfaOzeti($p));
+            }
+        }
+        $out[] = '';
+        $out[] = '## Haberler';
+        $out[] = '';
+        // Kurum adları yalnız gerçekten çekilen kaynaklardan (bağlantı kartıyla gösterilen kurum kaynak sayılmaz)
+        $kurumlar = \App\Core\Duyurular::kurumMetni(false, PHP_INT_MAX);
+        $out[] = $l('Resmî kurum haberleri ve duyuruları', '/haberler', ($kurumlar !== '' ? $kurumlar . ' sitelerinden' : 'Resmî kurumların sitelerinden')
+            . ' derlenen duyuru başlıkları; her kayıt kurumun kendi sayfasına bağlanır');
         $out[] = '';
         $out[] = '## İsteğe bağlı';
         $out[] = '';
-        $out[] = $l('Site haritası', '/sitemap.xml');
+        $out[] = $l('Site haritası', '/sitemap.xml', 'tüm sayfaların tam listesi ve son değişiklik tarihleri');
         return implode("\n", $out) . "\n";
+    }
+
+    /**
+     * Oran/rehber sayfasının tek satırlık açıklaması: panelde girilen meta açıklama (canlı değer yer tutucuları çözülerek), yoksa
+     * sayfa metninin ilk cümleleri (metin yer tutucuları kayıtlı parametreden çözülür). Canlı dış veri çekebilen tablo yer tutucuları
+     * burada açılmaz: llms.txt isteği ağa çıkmaz.
+     */
+    private static function sayfaOzeti(array $p): string
+    {
+        $meta = (string) (Database::instance()->value('SELECT description FROM seo_meta WHERE route_key = ?', ['page:' . $p['slug']]) ?? '');
+        $metin = $meta !== '' ? \App\Core\CardValue::fill($meta) : null;
+        if ($metin === null || $metin === '') {
+            $ham = (string) preg_replace_callback('/\{\{\s*([a-z_]+):([a-z0-9_-]+)\s*\}\}/', static function (array $m): string {
+                try {
+                    return $m[1] === 'tablo' ? '' : (string) \App\Core\RateWidgets::metin($m[1], $m[2]);
+                } catch (\Throwable) {
+                    return '';
+                }
+            }, \App\Core\LegalText::apply((string) $p['content']));
+            $metin = PageController::describe($ham);
+        }
+        return Seo::clip(Seo::fill($metin, 'page:' . $p['slug']), 200);
+    }
+
+    /** Markdown bağlantı metni ve açıklamada köşeli parantez ve satır sonu yapıyı bozmasın. */
+    private static function mdMetin(string $s): string
+    {
+        return trim((string) preg_replace('/\s+/u', ' ', strtr($s, ['[' => '(', ']' => ')'])));
     }
 }

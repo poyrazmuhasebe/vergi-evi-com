@@ -71,9 +71,9 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 94/2-b: serbest meslek işleri dolayısıyla yapılan ödemelerde %20 tevkifat.</li>
-<li>213 sayılı Vergi Usul Kanunu md. 236: serbest meslek makbuzu düzenleme zorunluluğu.</li>
-<li>3065 sayılı Katma Değer Vergisi Kanunu md. 1 ve md. 28: serbest meslek faaliyetlerinin KDV'ye tabi olması ve oranlar.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94/2-b: serbest meslek işleri dolayısıyla yapılan ödemelerde %20 tevkifat.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 236: serbest meslek makbuzu düzenleme zorunluluğu.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 1 ve md. 28: serbest meslek faaliyetlerinin KDV'ye tabi olması ve oranlar.</li>
 </ul>
 HTML,
     'faq' => [

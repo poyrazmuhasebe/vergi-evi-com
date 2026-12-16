@@ -48,7 +48,7 @@ return [
 
 <p>Hareketli bir cari hesabın bakiyesine faiz yürütülecekse <a href="/araclar/adat-hesaplama">adat hesaplama</a> aracını kullanın.</p>
 <h2>Yasal dayanak</h2>
-<p>3065 sayılı Katma Değer Vergisi Kanunu md. 24/c (vade farkının matraha dahil olması) ve md. 28 (oranlar); KDV Genel Uygulama Tebliği III/B-1.2 (sonradan doğan fiyat ve vade farkları; asıl işlemin oranı); Cumhurbaşkanı Kararı ile belirlenen %1, %10 ve %20 oranları (10.07.2023'ten önce %1, %8 ve %18). Vade farkı oranı yasal bir oran değildir; taraflarca belirlenir.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 24/c (vade farkının matraha dahil olması) ve md. 28 (oranlar); KDV Genel Uygulama Tebliği III/B-1.2 (sonradan doğan fiyat ve vade farkları; asıl işlemin oranı); Cumhurbaşkanı Kararı ile belirlenen %1, %10 ve %20 oranları (10.07.2023'ten önce %1, %8 ve %18). Vade farkı oranı yasal bir oran değildir; taraflarca belirlenir.</p>
 HTML,
     'faq' => [
         ['q' => 'Vade farkı nasıl hesaplanır?', 'a' => 'Aylık oranda tutar × oran × gün / 30, yıllık oranda tutar × oran × gün / 365. 100.000 TL için aylık %4 ve 45 gün: 100.000 × 0,04 × 45 / 30 = 6.000 TL.'],

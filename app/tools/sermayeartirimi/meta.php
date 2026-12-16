@@ -45,11 +45,11 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>4054 sayılı Rekabetin Korunması Hakkında Kanun md. 39/1-c (5234 sayılı Kanun ile; RG 21.09.2004); Rekabet Kurumu Tebliğ No: 2017/4 md. 4/1-d (RG 31.03.2017; ayni sermaye ve her türlü iç kaynağın sermayeye eklenmesiyle yapılan artırım dahil)</li>
-<li>492 sayılı Harçlar Kanunu md. 123 son fıkra (5035 sayılı Kanun ile; RG 02.01.2004)</li>
-<li>488 sayılı Damga Vergisi Kanunu (2) sayılı tablo IV-16</li>
-<li>6102 sayılı Türk Ticaret Kanunu md. 332, 344, 459/3, 580, 585; 7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye)</li>
-<li>193 sayılı GVK md. 94/6-b (iç kaynaktan artırım kâr dağıtımı sayılmaz); 5520 sayılı KVK md. 10/1-ı (nakdi sermaye artırımı indirimi)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4054&amp;MevzuatTur=1&amp;MevzuatTertip=5">4054 sayılı Rekabetin Korunması Hakkında Kanun</a> md. 39/1-c (5234 sayılı Kanun ile; <a href="https://www.resmigazete.gov.tr/eskiler/2004/09/20040921.htm">RG 21.09.2004</a>); Rekabet Kurumu Tebliğ No: 2017/4 md. 4/1-d (<a href="https://www.resmigazete.gov.tr/eskiler/2017/03/20170331.htm">RG 31.03.2017</a>; ayni sermaye ve her türlü iç kaynağın sermayeye eklenmesiyle yapılan artırım dahil)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 123 son fıkra (5035 sayılı Kanun ile; <a href="https://www.resmigazete.gov.tr/eskiler/2004/01/20040102.htm">RG 02.01.2004</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> (2) sayılı tablo IV-16</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a> md. 332, 344, 459/3, 580, 585; 7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı GVK</a> md. 94/6-b (iç kaynaktan artırım kâr dağıtımı sayılmaz); 5520 sayılı KVK md. 10/1-ı (nakdi sermaye artırımı indirimi)</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> Son kontrol: 15.12.2026.</p>
 

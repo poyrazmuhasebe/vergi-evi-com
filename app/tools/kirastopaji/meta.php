@@ -65,8 +65,8 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>193 sayılı Gelir Vergisi Kanunu md. 70: gayrimenkul sermaye iradı sayılan kira gelirleri.</li>
-<li>193 sayılı Gelir Vergisi Kanunu md. 94/5-a ve 2009/14592 sayılı Bakanlar Kurulu Kararı (Resmî Gazete 03.02.2009, sayı 27130; md. 1/5-a): GVK md. 70'te yazılı mal ve hakların kiralanması karşılığı yapılan ödemelerde %20 tevkifat. Karar sonradan birçok kez değiştirilmiştir; kira ödemelerine ilişkin %20 oranı yürürlüktedir.</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 70: gayrimenkul sermaye iradı sayılan kira gelirleri.</li>
+<li>193 sayılı Gelir Vergisi Kanunu md. 94/5-a ve 2009/14592 sayılı Bakanlar Kurulu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2009/02/20090203.htm">Resmî Gazete 03.02.2009, sayı 27130</a>; md. 1/5-a): GVK md. 70'te yazılı mal ve hakların kiralanması karşılığı yapılan ödemelerde %20 tevkifat. Karar sonradan birçok kez değiştirilmiştir; kira ödemelerine ilişkin %20 oranı yürürlüktedir.</li>
 <li>193 sayılı Gelir Vergisi Kanunu md. 98: kesilen vergilerin muhtasar beyanname ile beyanı.</li>
 </ul>
 <p>Kaynak ve kontrol tarihi 22.11.2026: 2009/14592 sayılı Kararın Resmî Gazete metni (md. 1/5-a, %20). 2026'da yayımlanan tevkifat kararları (11344, 11444 ve 11734 sayılı Cumhurbaşkanı Kararları) başka ödeme türlerine ilişkindir.</p>

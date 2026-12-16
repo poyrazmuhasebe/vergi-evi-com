@@ -20,4 +20,5 @@ return [
     'fazla-mesai-hesaplama' => ['rehber/resmi-tatiller-2027'],
     'is-gunu-hesaplama' => ['rehber/resmi-tatiller-2027'],
     'yillik-izin-hesaplama' => ['rehber/resmi-tatiller-2027'],
+    'defter-tutma-usulu-tespiti' => ['rehber/bilanco-esasina-gecis-2027', 'oranlar/defter-tutma-hadleri'],
 ];

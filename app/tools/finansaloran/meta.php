@@ -8,7 +8,7 @@ return [
     'name' => 'Finansal Oran Analizi (Cari Oran, Özkaynak, İhale Yeterliği)',
     'category' => 'donem-sonu-ve-degerleme',
     'short_desc' => 'Bilançodan KİK ihale yeterlik kriterleri, vergi ve SGK tecilinde likidite oranı; cari oran, asit-test, devir hızı ve kârlılık oranları.',
-    'intro' => 'Tek ekranda üç analiz: kamu ihalelerinde ekonomik ve mali yeterlik (cari oran, özkaynak oranı, kısa vadeli banka borçları ve iş hacmi), 6183 sayılı Kanuna göre tecilde likidite oranı ve genel finansal oranlar. Tutarları bilanço ve gelir tablosundan girersiniz; sonuç bilgilendirme amaçlıdır.',
+    'intro' => 'Cari oran dönen varlıkların kısa vadeli borçlara, özkaynak oranı özkaynağın toplam aktife bölünmesidir; kamu ihalesinde ekonomik ve mali yeterlik bu oranlarla, 6183 sayılı Kanuna göre tecilde taksit sayısı likidite oranıyla belirlenir. Tutarlar bilanço ve gelir tablosundan girilir.',
     'content' => <<<'HTML'
 <h2>Finansal oran analizi ne işe yarar?</h2>
 <p>Bilanço ve gelir tablosundaki tutarların birbirine oranı, işletmenin kısa vadeli borçlarını ödeme gücünü, borçla mı özkaynakla mı finanse edildiğini ve ne kadar kârlı çalıştığını gösterir. Bazı oranlar mevzuatta sonuç doğurur: kamu ihalelerinde bilanço yeterliği üç orana bağlıdır, vergi ve SGK borcunun tecilinde "çok zor durum" likidite oranıyla ölçülür. Araç bu iki yasal kullanımı ve genel analiz oranlarını ayrı kiplerde hesaplar.</p>
@@ -51,8 +51,8 @@ return [
 
 <h2>Yasal dayanak</h2>
 <ul>
-<li>Yapım İşleri İhaleleri Uygulama Yönetmeliği md. 35–37; Mal Alımı md. 33–35; Hizmet Alımı md. 35–37 (RG 04.03.2009/27159 mük.; son değişiklik RG 09.04.2026/33219); Kamu İhale Genel Tebliği md. 10</li>
-<li>6183 sayılı Kanun md. 48 (7582 sayılı Kanun, RG 04.06.2026/33270); 2014/1 Seri No.lu Tahsilat İç Genelgesi</li>
+<li>Yapım İşleri İhaleleri Uygulama Yönetmeliği md. 35–37; Mal Alımı md. 33–35; Hizmet Alımı md. 35–37 (<a href="https://www.resmigazete.gov.tr/eskiler/2009/03/20090304.htm">RG 04.03.2009/27159</a> mük.; son değişiklik <a href="https://www.resmigazete.gov.tr/eskiler/2026/04/20260409.htm">RG 09.04.2026/33219</a>); Kamu İhale Genel Tebliği md. 10</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Kanun</a> md. 48 (7582 sayılı Kanun, <a href="https://www.resmigazete.gov.tr/eskiler/2026/06/20260604.htm">RG 04.06.2026/33270</a>); 2014/1 Seri No.lu Tahsilat İç Genelgesi</li>
 <li>SGK 2024/12 ve 2026/15 sayılı Genelgeler</li>
 </ul>
 <p><strong>Bilgilendirme amaçlıdır.</strong> KİK yeterliğini ihale komisyonu, tecil süresini vergi dairesi veya SGK belirler; çıkan süre azami süredir. İhale dokümanındaki kriterleri ve belge şartlarını ayrıca kontrol edin. Genel oranlar için verilen yorumlar sektöre göre değişir, yatırım tavsiyesi değildir. Son kontrol: 01.12.2026.</p>

@@ -68,7 +68,7 @@ return [
 
 <p>Satılan malın maliyeti bilinmiyorsa önce <a href="/araclar/stok-maliyeti-hesaplama">stok maliyeti hesaplama</a> aracıyla bulabilirsiniz.</p>
 <h2>Yasal dayanak</h2>
-<p>Kâr marjı ve markup ticari hesap yöntemleridir; doğrudan bir yasal oranı yoktur. KDV ayrıştırmasında 3065 sayılı Katma Değer Vergisi Kanunu md. 28 ve ilgili Cumhurbaşkanı Kararı ile belirlenen %1, %10 ve %20 oranları esas alınır.</p>
+<p>Kâr marjı ve markup ticari hesap yöntemleridir; doğrudan bir yasal oranı yoktur. KDV ayrıştırmasında <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 28 ve ilgili Cumhurbaşkanı Kararı ile belirlenen %1, %10 ve %20 oranları esas alınır.</p>
 HTML,
     'faq' => [
         ['q' => 'Kâr marjı ile kâr oranı (markup) arasındaki fark nedir?', 'a' => 'Marj kârı satış fiyatına, markup ise maliyete böler. 800 TL\'ye alınıp 1.000 TL\'ye satılan üründe kâr 200 TL\'dir; marj %20, markup %25 olur.'],

@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Nöbetçi (App\Core\Nobetci): sunucu ve uygulama sağlığı denetimi; uyarılar panelin Özet ekranında ve e-postayla.
  * Zamanlanmış görev olarak web sunucusu kullanıcısıyla beş dakikada bir çalışır (ziyaretçi isteğine yük bindirmez):
- *   0-59/5 * * * * www-data php /var/www/vergievi/app/cli/nobetci.php >> /var/www/vergievi/storage/logs/nobetci.log 2>&1
+ *   0-59/5 * * * * www-data php /var/www/site/app/cli/nobetci.php >> /var/www/site/storage/logs/nobetci.log 2>&1
  * Yalnız değişiklik olduğunda (yeni uyarı, düzelme, e-posta) ya da hata olduğunda satır yazar; günlük kendiliğinden büyümez.
  *
  * Seçenekler:

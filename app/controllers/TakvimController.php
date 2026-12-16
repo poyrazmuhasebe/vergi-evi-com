@@ -58,9 +58,11 @@ final class TakvimController extends Controller
         $seo->breadcrumbs([['Ana Sayfa', '/'], ['Beyanname Takvimi', '/beyanname-takvimi']]);
         $seo->addSchema([
             '@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $yilMetni . ' Beyanname ve Ödeme Takvimi',
-            'url' => url('/beyanname-takvimi'), 'inLanguage' => 'tr-TR',
+            'description' => $seo->description, 'url' => url('/beyanname-takvimi'), 'inLanguage' => 'tr-TR',
+            'isPartOf' => ['@id' => url('/') . '#website'], 'breadcrumb' => ['@id' => url('/beyanname-takvimi') . '#breadcrumb'],
             'publisher' => \App\Core\Seo::orgRef(),
-        ]);
+        ] + (($d = \App\Core\Database::instance()->value('SELECT MAX(updated_at) FROM takvim WHERE is_active = 1')) && strtotime((string) $d)
+            ? ['dateModified' => date('c', (int) strtotime((string) $d))] : []));
 
         $this->view('pages/takvim', [
             'seo' => $seo, 'f' => $f, 'gruplar' => $gruplar, 'toplam' => count($gelecek), 'say' => count($rows),
