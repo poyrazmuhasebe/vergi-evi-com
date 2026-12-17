@@ -217,6 +217,10 @@ p{margin:0 0 var(--space-4)}
 .prose .table-wrap>table>caption{padding:var(--space-2) var(--space-3)}
 .prose code{font-family:var(--font-mono);font-size:.9em;background:var(--color-surface-2);border:1px solid var(--color-border);padding:0 4px;border-radius:var(--radius-sm)}
 .prose blockquote{margin:0 0 var(--space-4);padding:var(--space-3) var(--space-4);border-left:3px solid var(--color-border-strong);background:var(--color-surface-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+/* İçerik görselleri (rehber gövdesi): kabı aşmaz, oranı korur; ince kenarlık açık ve koyu temada zemin rengine göre ayrışır */
+.prose figure{margin:0 0 var(--space-5)}
+.prose figure img{display:block;width:100%;max-width:100%;height:auto;border-radius:var(--radius-lg);border:1px solid var(--color-border);background:var(--color-surface-2)}
+.prose figcaption{margin-top:var(--space-2);font-size:var(--fs-sm);color:var(--color-text-muted)}
 /* İki yana yaslı uzun metin (resmî yazı düzeni): makale/rehber/yasal gövde, araç açıklaması, SSS cevabı.
    Sayfa başındaki kısa açıklama (.lead) sola hizalıdır: 1–3 satırda tiresiz yaslama kelime arasında delik açar.
    Kısa UI metni, başlık, düğme, etiket, tablo hücresi, kart, sonuç kutusu, breadcrumb ve altbilgi SOLA hizalı kalır.

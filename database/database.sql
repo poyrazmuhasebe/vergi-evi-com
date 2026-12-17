@@ -8920,7 +8920,78 @@ INSERT INTO page_categories (id, section, slug, name, sort_order, created_at, up
 INSERT INTO page_categories (id, section, slug, name, sort_order, created_at, updated_at) VALUES (6, 'rehber', 'sirket-kurulusu', 'Şirket kuruluşu', 20, '2026-11-22 00:00:00', '2026-11-22 00:00:00');
 INSERT INTO page_categories (id, section, slug, name, sort_order, created_at, updated_at) VALUES (7, 'rehber', 'takvim-ve-tatiller', 'Takvim ve tatiller', 30, '2026-11-22 00:00:00', '2026-11-22 00:00:00');
 INSERT INTO page_categories (id, section, slug, name, sort_order, created_at, updated_at) VALUES (8, 'rehber', 'defter-ve-muhasebe', 'Defter ve muhasebe', 40, '2026-11-22 00:00:00', '2026-11-22 00:00:00');
+INSERT INTO page_categories (id, section, slug, name, sort_order, created_at, updated_at) VALUES (9, 'rehber', 'vergi-ve-sgk-borclari', 'Vergi ve SGK borçları', 50, '2026-11-22 00:00:00', '2026-11-22 00:00:00');
 
+INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in_footer, updated_at, category_id, show_in_menu, card_value, is_featured) VALUES ('vergi-sgk-borcu-yuzde-18-tecil', 'Vergi ve SGK Borcuna %18 Tecil Faizi: 72 Ay Taksit 2027', '<p>Evet: 30 Kasım 2026 ve öncesinde vadesi gelmiş vergi borçları ile Kasım 2026 ve öncesine ait SGK prim borçları, yıllık %18 tecil faiziyle 72 aya kadar taksitlendirilebilir. Vergi dairesinde son başvuru günü 5 Şubat 2027, SGK''da ise başvuru ve ilk taksit ödemesi için son gün 1 Şubat 2027''dir.</p>
+<figure><img src="/assets/img/rehber/vergi-sgk-borcu-yuzde-18-tecil-foto-1.webp" alt="Marangoz atölyesinde orta yaşlı usta, gözlüğü elinde, tezgâhtaki kâğıtlara rahatlamış bir ifadeyle bakıyor" width="1200" height="675"></figure>
+<h2>Kısa cevap</h2>
+<p>Genel tecil faizi 27 Kasım 2026''dan beri yıllık %29''dur. Bu orandan ayrı olarak Hazine ve Maliye Bakanlığı, 3 Aralık 2026 tarihli Resmî Gazete''de yayımlanan Tahsilat Genel Tebliği (Seri: B Sıra No: 21) ile eski vergi borçları için süreli bir %18 dönemi açtı. Sosyal Güvenlik Kurumu da aynı gün yayımladığı 2026/24 sayılı Genelge ile prim borçlarına aynı oranı uyguladı. İki düzenleme aynı oranı kullanır ama süreleri, taksit sayıları ve şartları farklıdır:</p>
+<table>
+<thead><tr><th>Konu</th><th>Vergi dairesi (Seri: B Sıra No: 21)</th><th>SGK (2026/24 sayılı Genelge)</th></tr></thead>
+<tbody>
+<tr><td>Kapsam</td><td>30.11.2026 dahil vadesi gelmiş, 03.12.2026''ya kadar ödenmemiş vergi dairesi alacakları</td><td>Kasım 2026 dahil önceki aylara ait sigorta ve işsizlik sigortası primleri, 01.02.2027''ye kadar tebliğ edilip kesinleşmiş idari para cezaları, bunların gecikme cezası ve zamları</td></tr>
+<tr><td>Kapsam dışı</td><td>ÖTV, BSMV, 2026 geçici vergisi, bunlara bağlı ceza, faiz ve zamlar, bu vergilerin beyanname damga vergileri; özel kanunla yapılandırılıp devam eden taksitler</td><td>Aralık 2026 ve sonrasına ait primler, özel kanunla yapılandırılmış ve devam eden borçlar</td></tr>
+<tr><td>Son başvuru</td><td>05.02.2027</td><td>01.02.2027 (31 Ocak pazar gününe denk geliyor)</td></tr>
+<tr><td>İlk taksit</td><td>Şubat 2027</td><td>İlk taksitin tamamı en geç 01.02.2027''de ödenir; tecil bu ödemeyle başlar</td></tr>
+<tr><td>Azami taksit</td><td>Likidite oranı 0,50 ve üzeri 48, 0,30 ile 0,50 arası 60, 0,30 ve altı 72; bu sınıfa girmeyenler 60; KDV 36; belediyeler ve şirketleri 72</td><td>Likidite oranı 0,50''nin üzerinde 48 ay, 0,50 ve altında 72 ay; çok zor durum belgesi sunulmazsa 48 ay</td></tr>
+<tr><td>Faiz</td><td>Yıllık %18</td><td>Yıllık %18</td></tr>
+<tr><td>Teminat</td><td>10 milyon TL''ye kadar yok; aşan kısmın yarısı kadar</td><td>Genelgede ayrı tutar yok; genel kurallar geçerli</td></tr>
+<tr><td>Mevcut teciller</td><td>Kalan taksitlere 03.12.2026''dan itibaren başvurusuz %18; yeni taksit süresi için 05.02.2027''ye kadar başvuru</td><td>03.12.2026''dan itibaren başvurusuz %18; 01.02.2027''ye kadar talep edilirse en fazla 12 ek taksit</td></tr>
+</tbody>
+</table>
+<h2>Kimler yararlanabilir?</h2>
+<ul>
+<li><strong>Vergi borcu olanlar:</strong> Faal olsun olmasın, vergi dairesine kapsamdaki borcu bulunan herkes başvurabilir. Taksit sayısı defter türüne ve likidite oranına bağlıdır: bilanço ya da işletme esasına göre defter tutan ve faal mükellefiyeti olanlar oranlarına göre 48, 60 veya 72 taksit alır; defter tutmayanlar ve terk etmiş mükellefler 60 taksit alır. KDV ve KDV''ye bağlı ceza, faiz ve zamlar her durumda en fazla 36 taksittir. Mirasçılar, kefiller, ortaklar ve kanuni temsilciler sorumlu oldukları tutar için başvurabilir.</li>
+<li><strong>SGK borcu olan işverenler:</strong> Sigortalı çalıştıran işverenlerin (4/1-a) Kasım 2026 dahil önceki prim borçları kapsamdadır.</li>
+<li><strong>Bağ-Kur''lular:</strong> 4/1-b kapsamındaki sigortalılar da yararlanır. Başvuru sigortalı tescil ve hizmet servisine yapılır. Kişi hem Bağ-Kur''lu hem işverense iki borç ayrı değerlendirilir.</li>
+</ul>
+<p>Likidite oranınızı bilançonuzdan <a href="/araclar/finansal-oran-analizi">finansal oran analizi</a> aracıyla hesaplayabilirsiniz. Tebliğ ve genelge daha az taksit istenmesine de izin verir.</p>
+<h2>Başvuru adımları</h2>
+<figure><img src="/assets/img/rehber/vergi-sgk-borcu-yuzde-18-tecil-foto-2.webp" alt="Mali müşavir ile önlüklü atölye sahibi dizüstü bilgisayarda ödeme planına bakıyor; masada takvim, klasörler ve çay" width="1200" height="675" loading="lazy"></figure>
+<ol>
+<li><strong>Borç dökümünü alın.</strong> Vergi borçlarını dijital vergi dairesinden, SGK borçlarını e-Devlet veya işveren sisteminden görün. Hangi kalemin kapsamda olduğunu ayırın.</li>
+<li><strong>Taksit sayısını belirleyin.</strong> Defter tutuyorsanız likidite oranını hesaplayın. SGK''da 48 ayın üzerinde taksit isteyenler Çok Zor Durum Raporu ya da Mali Durum Bildirim Formu da verir.</li>
+<li><strong>Vergi dairesine başvurun.</strong> 5 Şubat 2027''ye kadar dijital.gib.gov.tr, e-Devlet ya da borçlu olunan vergi dairesine dilekçeyle başvurulur. Talep, o dairedeki tüm borçlar için yapılmalıdır. Birden fazla vergi dairesine borç varsa her birine ayrı başvurulur.</li>
+<li><strong>SGK''ya başvurun.</strong> 1 Şubat 2027''ye kadar borcu takip eden üniteye 2024/12 sayılı Genelge ekindeki Tecil Talep Formu ile başvurulur. Postayla gönderimde taahhütlü, APS veya PTT Kargo ile postaya verilen tarih başvuru tarihi sayılır.</li>
+<li><strong>SGK''da ilk taksiti aynı süre içinde ödeyin.</strong> Başvuru yapıp ilk taksiti 1 Şubat 2027''ye kadar tam ödemeyen borçlu %18''den yararlanamaz.</li>
+<li><strong>Ödeme planını alın.</strong> Plan taksit tutarlarını, tecil faizini ve vadeleri gösterir. Vergi dairesinde 10 milyon TL''ye kadar olan talepler sistem üzerinden sonuçlanabilir.</li>
+</ol>
+<h2>Mevcut taksitlendirmesi olanlar</h2>
+<p>3 Aralık 2026''da devam eden ve düzenli ödenen vergi tecillerinde, o tarihten sonraki taksitlere başvuru beklenmeden %18 uygulanır. Daha önce ödenen taksitlerin faizi değişmez. Kalan borcu yeni taksit sayılarına yaymak isteyen 5 Şubat 2027''ye kadar başvurur; yeni plan Şubat 2027''de başlar ama toplam süre ilk başvurudan itibaren kanundaki azami süreyi aşamaz. Tecilli BSMV borçları bu imkândan yararlanamaz.</p>
+<p>SGK''da da devam eden tecillere 03.12.2026''dan itibaren başvurusuz %18 hesaplanır; daha önce yüksek oranla ödenen faiz iade veya mahsup edilmez. Likidite oranı 0,50''nin üzerinde olanlar ile çok zor durum raporu vermeden 36 aya kadar tecil alanlar, 1 Şubat 2027''ye kadar isterse kalan taksitlerine en fazla 12 taksit eklenebilir.</p>
+<h2>Taksit aksarsa</h2>
+<p>Vergi dairesinde bir taksitin vadesinde hiç ya da eksik ödenmemesi tecili bozar. Ancak bir takvim yılında en fazla iki taksit, bir sonraki taksitin süresi içinde ödenirse ihlal sayılmaz; son taksitte bu süre izleyen ayın sonudur. Tecil bozulursa kalan borç için takip başlar.</p>
+<p>SGK''da ilk taksitin ödenmesiyle icra takibi, haciz ve satış işlemleri durur, araçlardaki yakalama şerhleri kalkar; mevcut hacizler ise teminat sayıldığı için kendiliğinden kalkmaz. Vergi dairesinde tecil edilen borcun (faiz hariç) en az %10''u ödenirse borç, borç durumu belgesinde gösterilmez.</p>
+<h2>Örnek hesap: 100.000 TL vergi borcu, 24 taksit</h2>
+<p>Vadesi geçmiş 100.000 TL vergi borcu için 15 Ocak 2027''de başvurulsun ve borç, 28 Şubat 2027''den başlayarak her ayın son günü ödenecek 24 eşit taksite bölünsün. Lira kesirleri ilk taksite eklendiği için ilk taksit 4.182 TL, diğerleri 4.166 TL''dir. Her taksitin faizi ayrı hesaplanır:</p>
+<p><strong>Tecil faizi = taksit × yıllık oran × gün / 36.000</strong></p>
+<p>Gün sayısına başvuru günü ve ödeme günü dahildir. İlk taksit 45 gün, son taksit (31 Ocak 2029) 748 gün faiz yükü taşır.</p>
+<table>
+<thead><tr><th>Yöntem</th><th>İlk taksitin faizi</th><th>Son taksitin faizi</th><th>Toplam faiz veya zam</th></tr></thead>
+<tbody>
+<tr><td>%18 tecil faizi</td><td>94,10 TL</td><td>1.558,08 TL</td><td>19.813,88 TL</td></tr>
+<tr><td>%29 genel tecil faizi</td><td>151,60 TL</td><td>2.510,25 TL</td><td>31.922,33 TL</td></tr>
+<tr><td>Tecilsiz, aylık %3,2 gecikme zammı (yaklaşık)</td><td>191,83 TL</td><td>3.270,61 TL</td><td>yaklaşık 41.643 TL</td></tr>
+</tbody>
+</table>
+<p>Son satır, aynı tutarlar aynı günlerde tecilsiz ödenseydi işleyecek gecikme zammını gösterir; tecil yoksa vergi dairesi takip ve haciz yoluna gidebileceği için yalnız karşılaştırma amaçlıdır. Başvurudan önce işlemiş gecikme zammı borca eklenir ve örneğe dahil değildir. Kesin tutarı vergi dairesinin ödeme planı belirler. Kendi rakamlarınız için <a href="/araclar/tecil-faizi-hesaplama">tecil faizi hesaplama</a> ve <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme hesaplama</a> araçlarında oranı 18 yazabilirsiniz. Güncel oranlar <a href="/oranlar/gecikme-zammi-ve-tecil-faizi-orani">gecikme zammı ve tecil faizi oranı</a> sayfasındadır.</p>
+<h2>Netleşmemiş konular</h2>
+<ul>
+<li><strong>GSS primi:</strong> Genelge kapsamı sigorta ve işsizlik sigortası primi olarak sayıyor. Bağ-Kur''luların veya isteğe bağlı sigortalıların genel sağlık sigortası primlerinin kapsamda olup olmadığı açık değildir; SGK ünitesine sorulmalıdır.</li>
+<li><strong>SGK''da teminat ve gecikme toleransı:</strong> Genelge bu konularda yeni hüküm koymuyor ve 2024/12 sayılı Genelgeye atıf yapıyor. Hangi tutardan sonra teminat isteneceği ve kaç taksit gecikmesinin tecili bozacağı için ünitenin uygulaması esas alınmalıdır.</li>
+<li><strong>Süre uzatımı:</strong> İki düzenlemenin son başvuru tarihlerinin uzatılacağına dair bir karar bulunmuyor.</li>
+<li><strong>Aralık 2026 ve sonrası:</strong> Bu dönemlere ait vergi ve prim borçları için genel oran (%29) geçerlidir; ayrıca tecil istenebilir.</li>
+</ul>
+<h2>Kaynaklar</h2>
+<ul>
+<li>Tahsilat Genel Tebliği (Seri: B Sıra No: 21) (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261203-4.htm">Resmî Gazete 03.12.2026, sayı 33449</a>)</li>
+<li>SGK 2026/24 sayılı Genelge, "%18 Tecil Faiz Oranıyla Uygulanacak Tecil İşlemleri", 03.12.2026 (e-imzalı metin, <a href="https://www.turmob.org.tr/arsiv/mbs/resmigazete/-2026-24.pdf">TÜRMOB arşivi</a>)</li>
+<li>Tahsilat Genel Tebliği (Seri: C Sıra No: 10) (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-22.htm">Resmî Gazete 27.11.2026, sayı 33443</a>)</li>
+<li>Cumhurbaşkanı Kararı 12028 (gecikme zammı aylık %3,2, Resmî Gazete 27.11.2026, sayı 33443)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun</a>, md. 48 ve 51</li>
+<li>Tahsilat Genel Tebliği (Seri: A Sıra No: 1), tecil faizi hesabı</li>
+</ul>
+<p>Son kontrol: 17.12.2026</p>', 3, 'rehber', 1, 0, '2026-11-22 00:00:00', 9, 1, NULL, 0);
 INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in_footer, updated_at, category_id, show_in_menu, card_value, is_featured) VALUES ('zam-ve-oran-tablosu', '2027 Zam ve Oran Tablosu: Açıklananlar ve Bekleyenler', '<p>Ocak 2027 bordrosu, emekli aylığı ya da MTV ödemesi için hangi tutarın kesinleştiğini bilmek gerekiyorsa tek tek kurum duyurusu aramak yerine aşağıdaki tabloya bakın. Her kalem ayrı bir kararla belli olur; açıklanan kalemde 2027 değeri, açıklanmayanda şu an geçerli 2026 değeri yazar.</p>
 <h2>2027''de açıklananlar ve bekleyenler</h2>
 {{tablo:zam-tablosu-2027}}
@@ -9176,7 +9247,7 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 </ul>
 <p>Vergi mükellefi olmayan bir alıcının belge almaması halinde ise 8.700 TL ceza uygulanır (yıllık üst sınır 87.000 TL). 2027 tutarları, 2026 yılı yeniden değerleme oranına göre belirlenip ilan edildiğinde değişecektir.</p>
 <h2>Netleşmemiş konular</h2>
-<p>Perakende satışlarda düzenlenen kâğıt fişlerin de kaldırılacağına ilişkin iddialar resmî bir kaynakla doğrulanamamıştır; bu konu netleşmemiştir. Fatura düzenleme sınırının e-Arşiv zorunluluğuyla birlikte nasıl yorumlanacağı da bu rehberin kapsamında kesin bilgi olarak verilmemiştir.</p>
+<p>598 Sıra No.lu VUK Genel Tebliği ile 1 Ocak 2027''den itibaren e-Belge mevzuatındaki "bilgi fişi" tanımı ve bilgi fişinin e-Arşiv fatura çıktısı ya da sevk irsaliyesi yerine kullanılabildiği haller kaldırılmıştır. Perakende satışlarda verilen yazar kasa (ÖKC) fişi ve perakende satış fişi ise kaldırılmamıştır. Ayrıntılar <a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a> rehberindedir. Fatura düzenleme sınırının e-Arşiv zorunluluğuyla birlikte nasıl yorumlanacağı da bu rehberin kapsamında kesin bilgi olarak verilmemiştir.</p>
 <h2>Kaynaklar</h2>
 <ul>
 <li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
@@ -9186,6 +9257,72 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 <li>TÜRMOB sirküleri, 02.01.2026, sayı 16-1</li>
 </ul>
 <p>Son kontrol: 22.11.2026</p>', 10, 'rehber', 1, 0, '2026-11-22 00:00:00', 5, 1, NULL, 0);
+INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in_footer, updated_at, category_id, show_in_menu, card_value, is_featured) VALUES ('bilgi-fisi-kalkiyor-2027', 'Bilgi Fişi 2027''de Kalkıyor mu? 598 Sıra No.lu Tebliğ', '<p>Kısmen kalkıyor: 1 Ocak 2027''den itibaren e-Belge mevzuatındaki "bilgi fişi" tanımı ve bilgi fişinin e-Arşiv fatura, e-Serbest Meslek Makbuzu, e-Müstahsil Makbuzu, e-Gider Pusulası ve e-Bilet yerine kullanılabildiği haller kalkıyor; ancak perakende satışlarda verilen yazar kasa (ÖKC) fişi ve perakende satış fişi kaldırılmadı.</p>
+<figure><img src="/assets/img/rehber/bilgi-fisi-kalkiyor-2027-foto-1.webp" alt="Mahalle bakkalında esnaf, tezgâhın arkasından müşteriye yazar kasa fişini uzatıyor; tezgâhta yazar kasa ve akıllı telefon" width="1200" height="675"></figure>
+<h2>Kısa cevap</h2>
+<p>598 Sıra No.lu Vergi Usul Kanunu Genel Tebliği gerçekten var. 24 Kasım 2026 tarihli ve 33440 sayılı Resmî Gazete''de yayımlandı ve 1 Ocak 2027''de yürürlüğe giriyor. Tebliğ, e-Belge kurallarını toplayan 509 Sıra No.lu Tebliğ''i değiştiriyor. "Bilgi fişi esaslı yapı sona eriyor" ifadesi tebliğin kendi metninde geçmez; TÜRMOB ve İSMMMO''nun tebliği özetleyen sirkülerlerinde kullanılan bir özettir. Özet doğru bir yöne işaret eder, fakat "yazar kasa fişi kalkıyor" ya da "kâğıt fiş devri bitiyor" şeklinde okunmamalıdır.</p>
+<table>
+<thead><tr><th>Konu</th><th>31.12.2026''ya kadar</th><th>1.1.2027''den itibaren</th></tr></thead>
+<tbody>
+<tr><td>509 Sıra No.lu Tebliğ''deki "Bilgi Fişi" tanımı</td><td>Var</td><td>Yürürlükten kaldırıldı</td></tr>
+<tr><td>e-Arşiv faturalı satışta malın yanında taşınan belge</td><td>e-Arşiv fatura çıktısı ya da ÖKC''den alınan fatura bilgi fişi</td><td>Yalnız e-Arşiv fatura çıktısı</td></tr>
+<tr><td>e-SMM, e-Müstahsil, e-Gider Pusulası yerine YN ÖKC bilgi fişi</td><td>Belirli şartlarla kâğıt nüsha yerine geçebiliyordu</td><td>Bu imkân kaldırıldı</td></tr>
+<tr><td>Sinemalar</td><td>e-Bilet ve YN ÖKC''den e-Bilet bilgi fişi, aylık satış raporu</td><td>Yalnız e-Bilet</td></tr>
+<tr><td>Perakende satışta yazar kasa (ÖKC) fişi</td><td>Veriliyor</td><td>598 Sıra No.lu Tebliğ ile değişmedi</td></tr>
+</tbody>
+</table>
+<h2>Bilgi fişi neydi?</h2>
+<p>509 Sıra No.lu Tebliğ, bilgi fişini ödeme kaydedici cihazlardan (yeni nesil olanlar dahil) 426 Sıra No.lu VUK Genel Tebliği''ne uygun olarak düzenlenen fiş diye tanımlıyordu. Uygulamada bu fiş, satış e-Arşiv fatura ya da başka bir e-Belge ile belgelendirildiğinde kasadan da kayıt alınmasını sağlıyor ve bazı durumlarda e-Belgenin kâğıt çıktısının yerini tutuyordu. Örneğin e-Arşiv faturalı bir satışta, satış anında düzenlenip satıcı tarafından imzalanan bilgi fişi sevk irsaliyesi yerine geçebiliyordu.</p>
+<p>Bilgi fişi tek başına bir fatura değildi. Faturanın yerine değil, faturanın yanında düzenlenen bir kasa kaydıydı. Bu nedenle kalkması, faturanın kalktığı anlamına gelmez.</p>
+<h2>598 Sıra No.lu Tebliğ neleri değiştiriyor?</h2>
+<ol>
+<li><strong>Tanım kaldırıldı.</strong> 509 Sıra No.lu Tebliğ''in tanımlar bölümündeki "Bilgi Fişi" tanımı yürürlükten kalktı.</li>
+<li><strong>İnternet satışları.</strong> e-Arşiv faturalı internet satışlarına ilişkin hükümlerden "ÖKC fatura bilgi fişi" ibareleri çıkarıldı.</li>
+<li><strong>Sevk sırasında belge.</strong> Malın yanında bulunması gereken belge olarak yalnız e-Arşiv fatura kâğıt çıktısı kaldı. ÖKC bilgi fişinin sevk irsaliyesi yerine geçtiği fıkra kaldırıldı.</li>
+<li><strong>e-SMM, e-Müstahsil Makbuzu, e-Gider Pusulası.</strong> YN ÖKC''den alınan bilgi fişinin bu belgelerin kâğıt nüshası yerine geçtiği fıkralar kaldırıldı.</li>
+<li><strong>Sinemalar.</strong> Giriş biletlerini e-Bilet olarak düzenleme zorunluluğu sürüyor; e-Bilet bilgi fişi ve aylık satış raporu uygulaması bitti.</li>
+<li><strong>Cihazdan doğrudan e-Belge.</strong> 593 Sıra No.lu Tebliğ ile izin verilen YN ÖKC''lerden e-Belge düzenlenebiliyordu. 598 Sıra No.lu Tebliğ bu cihazlarla düzenlenen belgelerin cihazın mali sertifikasıyla imzalanacağını, cihaz arızalanır veya çalınırsa kâğıt belge düzenlenebileceğini hükme bağladı.</li>
+<li><strong>Hekimler.</strong> e-SMM düzenleyen ve e-SMM düzenleyebilen YN ÖKC''yi işyerinde bulunduran hekimler, diş hekimleri ve veteriner hekimler ayrıca POS cihazı bulundurmak zorunda değil.</li>
+</ol>
+<h2>e-Arşiv''e dahil olmayanlar ne yapacak?</h2>
+<p>598 Sıra No.lu Tebliğ, e-Arşiv uygulamasına dahil olmayan mükelleflerin 1 Ocak 2027''den itibaren faturalarını şu kanallardan da e-Arşiv olarak düzenleyebileceğini söylüyor:</p>
+<ul>
+<li>Güvenli Mobil Ödeme ve Elektronik Belge Yönetim Sistemi (507 Sıra No.lu Tebliğ),</li>
+<li>Taksi mali cihazları (591 Sıra No.lu Tebliğ),</li>
+<li>e-Belge düzenlemesine izin verilen YN ÖKC''ler (593 Sıra No.lu Tebliğ).</li>
+</ul>
+<p>Bu bir zorunluluk değil, ek bir yol. Asıl zorunluluk başka bir kuraldan geliyor: işletme hesabı esasına göre defter tutanlar ile basit usul mükellefleri için 1 Ocak 2027''den itibaren tutara bakılmaksızın tüm faturalar e-Arşiv olacak. Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde. Kasanız e-Belge izni olan bir YN ÖKC değilse, faturayı e-Arşiv Portal ya da özel entegratör üzerinden düzenlemeye devam edersiniz; portal adımları <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> rehberinde.</p>
+<h2>Yazar kasa fişi kalkıyor mu?</h2>
+<figure><img src="/assets/img/rehber/bilgi-fisi-kalkiyor-2027-foto-2.webp" alt="Dükkân tezgâhında müşteri telefonundaki dijital belgeye bakıyor, yanında kartlı ödeme cihazı; esnafın önünde iple bağlanmış eski kâğıt fiş destesi" width="1200" height="675" loading="lazy"></figure>
+<p>Hayır. 598 Sıra No.lu Tebliğ, perakende satışlarda verilen ÖKC fişini ya da perakende satış fişini kaldırmıyor. Fatura düzenleme sınırının altındaki perakende satışlarda fiş vermeye devam edilir. 2026 yılı için bu sınır vergiler dahil 12.000 TL''dir (<a href="/oranlar/fatura-duzenleme-siniri">fatura düzenleme sınırı</a>); 2027 tutarı henüz ilan edilmedi. Sınırın altındaki satışlarda e-Arşiv fatura, müşteri adı yerine "NİHAİ TÜKETİCİ" yazılarak da düzenlenebilir ve bu durumda fiş yerine kabul edilir. 598 Sıra No.lu Tebliğ bu imkâna taksi mali cihazı kullananları da ekledi.</p>
+<h2>Satıcılar için yapılacaklar</h2>
+<ol>
+<li><strong>Kasanızı kontrol edin.</strong> Yetkili servisinize cihazınızın e-Belge düzenleme izni olan bir YN ÖKC olup olmadığını ve hangi belge türlerini düzenleyebildiğini sorun.</li>
+<li><strong>Sevkiyat akışını değiştirin.</strong> e-Arşiv faturalı satışta malın yanına bilgi fişi koyuyorsanız, 1 Ocak 2027''den itibaren e-Arşiv faturanın kâğıt çıktısını koyun ya da sevk irsaliyesi veya e-İrsaliye düzenleyin.</li>
+<li><strong>e-SMM, e-Müstahsil ve e-Gider Pusulası çıktısını hazırlayın.</strong> Bilgi fişini bu belgelerin kâğıt nüshası yerine veriyorsanız, belgenin kendi çıktısına ya da elektronik iletimine geçin. Gider pusulası tutarları için <a href="/araclar/gider-pusulasi-hesaplama">gider pusulası hesaplama</a> aracını kullanabilirsiniz.</li>
+<li><strong>Zorunluluğunuzu doğrulayın.</strong> Hangi e-Belgeye tabi olduğunuzu <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracıyla görebilirsiniz. Genel çerçeve <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberinde.</li>
+</ol>
+<h2>Alıcılar için ne değişiyor?</h2>
+<p>Gider yazmak ve KDV indirmek isteyen alıcı için temel belge faturadır. Bilgi fişi zaten faturanın yerine geçmiyordu; bu nedenle işletme adına yapılan alımlarda e-Arşiv faturayı istemeye devam edin. e-Arşiv faturanın e-posta ile ya da kâğıt çıktı olarak teslim edilmesi mümkündür; muhasebecinize hangi yolu kullanacağınızı bildirmeniz yeterlidir.</p>
+<h2>Ceza riski</h2>
+<p>Düzenlenmesi gereken fatura, e-Arşiv fatura ya da diğer belgelerin düzenlenmemesi Vergi Usul Kanunu''nun 353. maddesine göre özel usulsüzlük cezasına yol açabilir. 1 Ocak 2027''den sonra bilgi fişini e-Arşiv faturanın, e-SMM''nin ya da sevk belgesinin yerine kullanmaya devam etmek, belgenin hiç düzenlenmemiş sayılması riskini doğurur. 2026 yılında fatura düzenlenmemesinde ilk tespit için 17.000 TL uygulanıyor; tutarların tamamı <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde. 2027 tutarları henüz ilan edilmedi. Tahmini hesap için <a href="/araclar/vergi-cezasi-hesaplama">vergi cezası hesaplama</a> aracına bakabilirsiniz.</p>
+<h2>Netleşmemiş konular</h2>
+<ul>
+<li>598 Sıra No.lu Tebliğ yalnız 509 Sıra No.lu Tebliğ''i değiştiriyor. Yazar kasa kullanımını düzenleyen 426 Sıra No.lu Tebliğ''de ve cihaz teknik kılavuzlarında, faturalı satışlarda kasadan alınan fiş, yemek kartı veya otopark gibi özel fiş türleri için ayrı bir değişiklik yapılıp yapılmadığı resmî bir kaynakla doğrulanamamıştır.</li>
+<li>Hangi YN ÖKC marka ve modellerinin hangi e-Belgeleri düzenleyebileceği Gelir İdaresi Başkanlığı''nın yayımlayacağı listelere ve kılavuzlara bağlıdır.</li>
+<li>Tebliğde ayrı bir geçiş hükmü bulunmamaktadır; 31 Aralık 2026 ile 1 Ocak 2027 arasındaki işlemler için ayrıca açıklama yapılıp yapılmayacağı belli değildir.</li>
+</ul>
+<h2>Kaynaklar</h2>
+<ul>
+<li>598 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-2.htm">Resmî Gazete 24.11.2026, sayı 33440</a>)</li>
+<li>593 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 08.05.2026, sayı 33247)</li>
+<li>509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 19.10.2019, sayı 30923, değişiklikleriyle)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 232 ve 353</li>
+<li>588 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (2026 tutarları)</li>
+<li>TÜRMOB sirküleri, 25.11.2026, sayı 127</li>
+<li><a href="https://ismmmo.org.tr/MevzuatSirkulerleri/25112026_mevzuat_sirkuleri_88-1.pdf">İSMMMO mevzuat sirküleri 2026/88-1</a>, 25.11.2026</li>
+</ul>
+<p>Son kontrol: 17.12.2026</p>', 15, 'rehber', 1, 0, '2026-11-22 00:00:00', 5, 1, NULL, 0);
 INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in_footer, updated_at, category_id, show_in_menu, card_value, is_featured) VALUES ('editoryal-ilkeler', 'Editoryal İlkeler', '<p>Bu sayfa, {{site_adi}} sitesindeki hesaplama araçlarının ve bilgi sayfalarının hangi kurallarla hazırlandığını ve nasıl kontrol edildiğini açıklar.</p>
 <h2>Mevzuat dayanağı ve resmî kaynak</h2>
 <ul>
@@ -9749,7 +9886,7 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 <h2>2027''de neler değişiyor?</h2>
 <ul>
 <li><strong>Kâğıt fatura bitiyor:</strong> İşletme defteri ve basit usulde 1.1.2026–31.12.2026 tarihli faturalarda vergiler dahil 3.000 TL''ye kadar kâğıt fatura kullanılabilir. <strong>1.1.2027 ve sonrası</strong> tarihli faturaların tamamı tutarı ne olursa olsun e-Arşiv olarak düzenlenir (509 ve 589 Sıra No.lu VUK Genel Tebliğleri). Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde.</li>
-<li><strong>YN ÖKC ile e-Arşiv:</strong> 598 Sıra No.lu VUK Genel Tebliği''ne göre e-Arşiv uygulamasına dahil olmayanlar 1.1.2027''den itibaren faturalarını yeni nesil ödeme kaydedici cihaz (YN ÖKC), güvenli mobil ödeme ve elektronik belge yönetim sistemi ya da taksi mali cihazı üzerinden e-Arşiv olarak düzenleyebilecek; "bilgi fişi" tanımı kaldırıldı.</li>
+<li><strong>YN ÖKC ile e-Arşiv:</strong> 598 Sıra No.lu VUK Genel Tebliği''ne göre e-Arşiv uygulamasına dahil olmayanlar 1.1.2027''den itibaren faturalarını e-Belge düzenleme izni olan yeni nesil ödeme kaydedici cihaz (YN ÖKC), güvenli mobil ödeme ve elektronik belge yönetim sistemi ya da taksi mali cihazı üzerinden e-Arşiv olarak düzenleyebilecek; "bilgi fişi" tanımı ve bilgi fişinin e-Belge yerine kullanılabildiği haller kaldırıldı. Yazar kasa fişi kalkmıyor; ayrıntılar <a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a> rehberinde.</li>
 <li><strong>Hadler artacak:</strong> 2027''de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. Basit usul ve bilanço hadleri, 2027 için Aralık sonunda yayımlanacak tebliğlerle güncellenecek. Bu rehberdeki tutarlar 2026 tutarlarıdır.</li>
 <li><strong>Bağ-Kur ve genç girişimci tutarı:</strong> Bağ-Kur primi 2027 asgari ücretine, genç girişimci istisnası 2027 gelir vergisi tarifesinin ikinci dilimine göre değişecek.</li>
 </ul>
@@ -10081,7 +10218,7 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 <li><strong>Sermaye uyum süresi:</strong> 50.000 TL''nin altındaki mevcut şirketler için son tarih 31.12.2027.</li>
 <li><strong>Harç ve oda tarifeleri:</strong> 2027''de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. 2027 harç tutarları ve oda tarifeleri Aralık sonu ile Ocak 2027''de yeniden belirlenecek.</li>
 <li><strong>Kâr payı beyan sınırı ve Bağ-Kur:</strong> 2027 gelir vergisi tarifesinin ikinci dilimine ve 2027 asgari ücretine göre değişecek.</li>
-<li><strong>e-Arşiv düzenleme yöntemleri:</strong> 598 Sıra No.lu VUK Genel Tebliği ile 1.1.2027''den itibaren yeni nesil ödeme kaydedici cihazlarla e-Arşiv fatura düzenlenebilecek ve "bilgi fişi" kaldırılıyor. Bilanço esasındaki şirketler için e-Arşiv zorunluluğu zaten 2026''dan beri yürürlükte.</li>
+<li><strong>e-Arşiv düzenleme yöntemleri:</strong> 598 Sıra No.lu VUK Genel Tebliği ile 1.1.2027''den itibaren e-Belge düzenleme izni olan yeni nesil ödeme kaydedici cihazlarla e-Arşiv fatura düzenlenebilecek; "bilgi fişi" tanımı ve bilgi fişinin e-Belge yerine kullanılabildiği haller kaldırılıyor, yazar kasa fişi ise sürüyor (<a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a>). Bilanço esasındaki şirketler için e-Arşiv zorunluluğu zaten 2026''dan beri yürürlükte.</li>
 </ul>
 <h2>Sık yapılan hatalar</h2>
 <ul>
@@ -10297,7 +10434,7 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 <li><strong>Teminat sınırı:</strong> Tahsil dairesi bazında tecil edilen borçların toplamı 10.000.000 TL''yi (dahil) aşmıyorsa teminat aranmaz; uygulanan sınır 11414 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 13.06.2026) ile belirlenmiştir.</li>
 <li><strong>Vergi dairesi alacaklarında geçici %29:</strong> Tahsilat Genel Tebliği (Seri: B Sıra No: 20, Resmî Gazete 16.06.2026) kapsamında, 05.06.2026 dahil vadesi geldiği hâlde ödenmemiş vergi dairesi alacakları için 31.08.2026 tarihine kadar yapılan ve tebliğ şartlarına uyan tecil başvurularında yıllık %29 tecil faizi uygulandı. Tebliğde taksit sayısı likidite oranına göre 36, 48 veya 72; KDV ve BSMV borçlarında en fazla 12 olarak belirlenmişti. Başvuru süresi 31.08.2026''da doldu.</li>
 <li><strong>Genel tecil faizi %29:</strong> Tahsilat Genel Tebliği (Seri: C Sıra No: 10, Resmî Gazete 27.11.2026, sayı 33443) ile vergi dairesi alacaklarında genel tecil faizi 27.11.2026''dan itibaren yıllık %39''dan %29''a indirilmiştir (Tebliğ yayımı tarihinde yürürlüğe girmiştir).</li>
-<li><strong>Yıllık %18 özel tecil:</strong> Tahsilat Genel Tebliği (Seri: B Sıra No: 21, Resmî Gazete 03.12.2026, sayı 33449) 30.11.2026 dahil vadesi gelmiş vergi dairesi alacakları için 05.02.2027''ye kadar yapılan başvurularda yıllık %18 tecil faizi getirdi; ilk taksit Şubat 2027''de, taksit sayısı likidite oranına göre 48, 60 ya da 72, KDV''de 36''dır. ÖTV, BSMV ve 2026 geçici vergisi kapsam dışıdır. O tarihte ödenmekte olan tecillerin kalan taksitlerine de 03.12.2026''dan itibaren %18 uygulanır. SGK aynı oranı 2026/24 sayılı Genelgeyle uygular.</li>
+<li><strong>Yıllık %18 özel tecil:</strong> Tahsilat Genel Tebliği (Seri: B Sıra No: 21, Resmî Gazete 03.12.2026, sayı 33449) 30.11.2026 dahil vadesi gelmiş vergi dairesi alacakları için 05.02.2027''ye kadar yapılan başvurularda yıllık %18 tecil faizi getirdi; ilk taksit Şubat 2027''de, taksit sayısı likidite oranına göre 48, 60 ya da 72, KDV''de 36''dır. ÖTV, BSMV ve 2026 geçici vergisi kapsam dışıdır. O tarihte ödenmekte olan tecillerin kalan taksitlerine de 03.12.2026''dan itibaren %18 uygulanır. SGK aynı oranı 2026/24 sayılı Genelgeyle uygular. Başvuru adımları ve örnek hesap <a href="/rehber/vergi-sgk-borcu-yuzde-18-tecil">%18 tecil faiziyle taksitlendirme</a> rehberindedir.</li>
 <li><strong>Gecikme zammı %3,2:</strong> 12028 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 27.11.2026) ile 6183 md. 51 gecikme zammı oranı aylık %3,7''den %3,2''ye indirilmiştir.</li>
 </ul>
 <h2>Sık yapılan hatalar</h2>
@@ -10792,6 +10929,73 @@ INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in
 <li>Cumhurbaşkanı Kararı 10783 (2026 artış oranı)</li>
 </ul>
 <p>Tablo Resmî Gazete''deki tebliğ ekinden satır satır okunmuştur. Bilgilendirme amaçlıdır. Son kontrol: 02.12.2026</p>', 70, 'oranlar', 1, 0, '2026-11-22 00:00:00', 2, 1, 'binde {{deger:damga_sozlesme_binde}} | sözleşmelerde nispi oran', 0);
+INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in_footer, updated_at, category_id, show_in_menu, card_value, is_featured) VALUES ('mali-musavir-e-donusum-bedeli', 'Mali Müşavirin Yıllık e-Dönüşüm Bedeli Neyi Karşılar?', '<p>Mali müşavirlerin yılda bir kez istediği "e-dönüşüm bedeli", e-Defter ve e-Belge düzeninin getirdiği yazılım, sertifika, entegratör ve takip işlerinin karşılığıdır. Resmî asgari ücret tarifesinde bu adla ayrı bir kalem yoktur; bedel, taraflar arasındaki sözleşmeye dayanır.</p>
+<figure><img src="/assets/img/rehber/mali-musavir-e-donusum-bedeli-foto-1.webp" alt="Muhasebe bürosunda dizüstü bilgisayara takılı e-imza ya da mali mühür USB cihazı; kenarda ciltli kâğıt defter, arkada yazıcı ve klasörler" width="1200" height="675"></figure>
+<h2>Kısa cevap</h2>
+<p>e-Defter tutan bir firmada yevmiye ve kebir defteri için notere ya da ticaret siciline açılış ve kapanış onayı yaptırılmaz. Kâğıt dönemin bu masrafı kalkmış, yerine başka kalemler gelmiştir: GİB''e uyumlu e-Defter yazılımı, defter ve beratları imzalamak için mali mühür ya da e-imza, çoğu firmada e-Fatura ve e-Arşiv için özel entegratör paketi ve bunların süresinde yürümesini sağlayan takip işi. 2026 yılı Serbest Muhasebeci Mali Müşavirlik Asgari Ücret Tarifesi''nde e-Defter ya da e-dönüşüm için ayrı bir satır bulunmaz. Bazı meslek odalarının tavsiye niteliğindeki tarifeleri ise e-Defter mükellefleri için aylık ücrete yüzde ilave öngörür.</p>
+<h2>Kâğıt tasdik neden kalktı?</h2>
+<p>Türk Ticaret Kanunu''nun 64. maddesinin 3. fıkrasına göre ticari defterler elektronik ortamda tutulduğunda açılışta, yevmiye ve yönetim kurulu karar defterinin kapanışında noter ya da ticaret sicili onayı aranmaz. Elektronik Defter Genel Tebliği''ne göre hesap döneminin ilk ayına ait berat açılış onayı, son ayına ait berat kapanış onayı yerine geçer. Berat, defterin özetini içeren ve Gelir İdaresi Başkanlığı''nın mali mührüyle onaylanan elektronik dosyadır.</p>
+<p>Bu, tasdik işinin ortadan kalktığı anlamına gelmez. Tasdikin yerini her ay ya da her geçici vergi döneminde tekrarlanan bir onay süreci almıştır. Kâğıt dönemde yılda bir iki kez notere gidilirken e-Defter''de yılda 4 ila 12 kez berat alınır.</p>
+<h2>e-Dönüşümün getirdiği maliyet kalemleri</h2>
+<table>
+<thead><tr><th>Kalem</th><th>Zorunlu mu?</th><th>Kimden alınır?</th><th>Ne sıklıkla?</th></tr></thead>
+<tbody>
+<tr><td>e-Defter oluşturma yazılımı</td><td>e-Defter''e tabi firmada GİB uyumlu bir yazılım gerekir; hangi yazılımın kullanılacağı tercihe bağlıdır</td><td>Yazılım firması, entegratör ya da mali müşavirin kullandığı muhasebe programı</td><td>Genellikle yıllık lisans veya abonelik</td></tr>
+<tr><td>Berat alma ve yükleme</td><td>Evet, belirlenen sürelerde</td><td>GİB e-Defter uygulaması ya da entegratör</td><td>Aylık veya geçici vergi dönemi bazında</td></tr>
+<tr><td>GİB sisteminde kopya saklama</td><td>Evet; berat ile birlikte yapılır</td><td>GİB (berat ile birlikte yüklenir)</td><td>Her yüklemede</td></tr>
+<tr><td>Ek saklama ve arşiv hizmeti</td><td>Hayır, tercihe bağlı</td><td>Entegratör veya veri merkezi</td><td>Aylık ya da yıllık</td></tr>
+<tr><td>Mali mühür</td><td>Tüzel kişide imza için gerekir; muvafakatname varsa mali müşavir kendi mührüyle de imzalayabilir</td><td>TÜBİTAK Kamu SM</td><td>3 yılda bir</td></tr>
+<tr><td>Nitelikli elektronik sertifika (e-imza)</td><td>Gerçek kişi mükellefler mali mühür yerine kullanabilir</td><td>Elektronik sertifika hizmet sağlayıcıları</td><td>1 ila 3 yılda bir</td></tr>
+<tr><td>e-Fatura, e-Arşiv, e-İrsaliye paketi</td><td>Belge düzenleme zorunluluğu kapsama göre doğar; entegratör kullanmak tercihe bağlıdır, GİB portalı ücretsiz bir seçenektir</td><td>Özel entegratör</td><td>Genellikle yıllık kontör paketi</td></tr>
+<tr><td>Kâğıt tutulan defterlerin onayı</td><td>Kâğıt tutulan envanter, pay, genel kurul ve karar defterleri için sürer</td><td>Noter veya ticaret sicili</td><td>Defter türüne göre</td></tr>
+</tbody>
+</table>
+<p>Fiyat için resmî bir referans mali mühürdür: TÜBİTAK Kamu SM''nin sitesinde 3 yıllık mali mühür sertifikası ve kart okuyucu 2.040 TL (KDV dahil) olarak yer alıyor. Aynı kurumun e-imza fiyatı 1 yıllık için 1.680 TL, 3 yıllık için 2.340 TL''dir (KDV dahil, Aralık 2026). Entegratör ücretleri ise firmadan firmaya çok değişir. Aralık 2026''da yayımlanmış bazı liste fiyatlarında 1.000 kontörlük yıllık e-Fatura paketi için birkaç bin TL görülüyor; bir entegratörün e-Defter paketleri de defter boyutuna göre yaklaşık 900 TL ile 8.000 TL arasında (KDV hariç) fiyatlanıyor. Bu rakamlar yalnızca fikir vermek içindir; güncel teklif alınmadan bütçe yapılmamalıdır.</p>
+<h2>Mali müşavirin üstlendiği ek işler</h2>
+<p>Bedelin bir kısmı satın alınan yazılım ve sertifikaya, bir kısmı da işin kendisine karşılık gelir. e-Defter düzeninde mali müşavirin yaptığı ek işler genellikle şunlardır:</p>
+<ul>
+<li><strong>Yükleme tercihi ve süre takibi:</strong> Berat yükleme aylık ya da geçici vergi dönemi bazında seçilir. Aylık yüklemede süre, ilgili ayı izleyen dördüncü ayın 10''una kadardır. Süresinde yüklenmeyen beratların sonuçları tebliğde ayrıca düzenlenmiştir.</li>
+<li><strong>Defterin hatasız oluşturulması:</strong> Yevmiye sıra numaraları, fiş ve belge bilgileri GİB''in kontrolünden geçmezse berat alınamaz; hatanın bulunup düzeltilmesi zaman alır.</li>
+<li><strong>İmza ve muvafakat:</strong> Firma muvafakatname verirse mali müşavir defteri kendi mali mührü ya da e-imzasıyla imzalayıp yükleyebilir. Bu, imza sorumluluğunun da bir kısmını üstlenmek demektir.</li>
+<li><strong>Saklama kontrolü:</strong> Dosyaların GİB''e yüklenmesi, firmanın kendi sisteminde saklama ve istendiğinde ibraz etme yükümlülüğünü kaldırmaz. Yedeklerin tutulup tutulmadığı izlenir.</li>
+<li><strong>Entegratör ve sertifika takibi:</strong> Kontör bakiyesi, paket yenileme, mali mühür ve e-imza bitiş tarihleri izlenir; süresi dolan bir sertifika berat ve fatura akışını durdurabilir.</li>
+</ul>
+<h2>Bedel neden ayrı ve yılda bir kez isteniyor?</h2>
+<figure><img src="/assets/img/rehber/mali-musavir-e-donusum-bedeli-foto-2.webp" alt="İşletme sahibi ile mali müşavir çay eşliğinde yıllık giderleri konuşuyor; masada tablet, dosyalar ve not defteri" width="1200" height="675" loading="lazy"></figure>
+<p>Mali müşavirlik ücretlerinin alt sınırı her yıl Resmî Gazete''de yayımlanan tarifeyle belirlenir. 2026 tarifesi 17.12.2025 tarihli Resmî Gazete''de yayımlanmıştır; defter tutma ücretleri aylık ve KDV dahildir. Tarifede e-Defter ya da e-dönüşüm için ayrı bir satır ya da ilave oranı yoktur. Kendi durumunuza göre asgari defter tutma ücretini <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracıyla görebilirsiniz.</p>
+<p>Ayrı bir bedelin dayanağı sözleşme serbestisidir. Serbest Muhasebeci Mali Müşavir Ücretlerinin Esasları Hakkında Yönetmelik''e göre ücret sözleşmesi yazılı yapılır ve hangi iş için ne kadar ücret alınacağı açıkça belirtilir. Sözleşmede aksine hüküm yoksa sonradan ortaya çıkan işler ayrıca ücrete tabidir; iş sahibine ait harç ve giderler de iş sahibinin sorumluluğundadır. Sözleşmeye giderlerin sonradan iş sahibinden tahsil edileceğine dair hüküm konulabilir.</p>
+<p>Odaların tavsiye tarifeleri de konuya değinir. Örneğin Tekirdağ SMMM Odası''nın 2026 tarifesi e-Defter''e tabi gelir ve kurumlar vergisi mükelleflerine tarifenin yüzde 20 artırılarak uygulanmasını önerir. İstanbul SMMM Odası''nın 2024 için önerdiği tarifede de e-Defter uygulamalarında yüzde 20 ilave yer alır. Bu tarifeler bağlayıcı değildir ve ilaveyi aylık ücrete ekler. "Yılda bir kez" ödeme ise uygulamada tercih edilen bir yöntemdir. Lisanslar ve kontör paketleri genellikle yıllık satıldığı ve e-Defter hesap dönemiyle açılıp kapandığı için bu yöntem iki taraf için de hesap kolaylığı sağlar.</p>
+<p>Bedel konuşulurken iki ayrım yapmak işi kolaylaştırır. Birincisi, mali müşavirin hizmet ücreti ile firma adına satın alınan yazılım, kontör ve sertifika gibi masrafların ayrı yazılmasıdır. İkincisi, firma adına alınan ürünün faturasının mümkünse doğrudan firma adına düzenlenmesidir.</p>
+<h2>Kâğıt ve kırtasiye masrafları sürüyor</h2>
+<p>e-Defter, büronun kâğıt giderini sıfırlamaz:</p>
+<ul>
+<li>Envanter defterinin e-Defter olarak tutulması isteğe bağlıdır; kâğıt tutuluyorsa noter onayı devam eder. Pay defteri, genel kurul ve karar defterleri de kâğıt tutulabilir.</li>
+<li>Türk Ticaret Kanunu açılış bilançosu ve finansal tabloları, görüntü veya veri taşıyıcıda saklanabilecek belgelerin dışında tutar; bunlar imzalı asıl olarak saklanır. Defter ve belgeler ticaret hukukuna göre 10 yıl, vergi hukukuna göre 5 yıl saklanır.</li>
+<li>e-Belge kapsamı dışından gelen faturalar, fişler, banka dekontları, sözleşmeler ve personel evrakı kâğıt olarak gelmeye devam eder.</li>
+<li>Muhasebe fişleri kâğıtta da tutulabilir. Beyanname ve tahakkuk çıktıları ile firma dosyaları birçok büroda hâlâ basılı arşivlenir.</li>
+</ul>
+<p>Yazıcı, toner, kâğıt, klasör ve arşiv alanı bu yüzden büronun sabit giderleri arasında kalır.</p>
+<h2>Firma sahibi ve mali müşavir için kontrol listesi</h2>
+<ol>
+<li>Firmanın e-Defter ve e-Fatura kapsamında olup olmadığını netleştirin; geçiş şartları <a href="/rehber/bilanco-esasina-gecis-2027">bilanço esasına geçiş</a> ve <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberlerinde anlatılıyor.</li>
+<li>Yazılım, entegratör, mali mühür ve saklama kalemlerinden hangisinin firmaya, hangisinin büroya ait olduğunu yazın.</li>
+<li>Hizmet ücreti ile masraf yansıtmasını sözleşmede ayrı satırlarda gösterin.</li>
+<li>Mali mühür ve e-imza bitiş tarihlerini ve kontör bakiyesini düzenli kontrol edin.</li>
+</ol>
+<h2>Netleşmemiş konular</h2>
+<p>2027 yılı asgari ücret tarifesi bu yazının hazırlandığı 17.12.2026 tarihinde henüz yayımlanmamıştı; yeni tarifede e-Defter ile ilgili bir kalem olup olmayacağı bilinmiyor. e-Defter dosyalarının GİB dışında saklanması için izinli kuruluş listesinin güncel durumu ve hesap döneminin son ayına ait beratların yükleme süresi resmî kaynaktan ayrıca kontrol edilmelidir. Entegratör fiyatları ticari olduğu için sık değişir.</p>
+<h2>Kaynaklar</h2>
+<ul>
+<li>2026 Yılı SM, SMMM ve YMM Asgari Ücret Tarifesi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251217-2-1.pdf">Resmî Gazete 17.12.2025, sayı 33110</a>)</li>
+<li>Serbest Muhasebeci, Serbest Muhasebeci Mali Müşavir ve Yeminli Mali Müşavir Ücretlerinin Esasları Hakkında Yönetmelik, md. 13, 14, 15, 20 (<a href="https://www.turmob.org.tr/Arsiv/FCKEditor/userfiles/file/Yonetmelik_MMKarari_Yasa_10_4_2018/1-Ucretlerin%20Esas_Hak_Yonetmelik.pdf">TÜRMOB metni</a>)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6102.pdf">6102 sayılı Türk Ticaret Kanunu</a>, md. 64 ve 82</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.4.213.pdf">213 sayılı Vergi Usul Kanunu</a>, mükerrer md. 242 ve md. 253</li>
+<li>Elektronik Defter Genel Tebliği (Sıra No: 1)''nde Değişiklik Yapılmasına Dair Tebliğ (Sıra No: 4), Resmî Gazete 21.05.2024, sayı 32552</li>
+<li><a href="https://www.turmob.org.tr/e-donusum/edefter/ibrazi">TÜRMOB e-Dönüşüm: e-Defter dosyalarının muhafaza ve ibrazı</a></li>
+<li><a href="https://www.tekirdagsmmmo.org.tr/upload2019/files/AUT/2026/2026_AUT_TDGx.pdf">Tekirdağ SMMM Odası 2026 tavsiye ücret tarifesi</a>; <a href="https://ismmmo.org.tr/dosya/4592/Uye-Dosya/08012024-tavsiye-edilen-asgari-ucret-tarifesi-2024.pdf">İSMMMO 2024 önerilen asgari ücret tarifesi</a></li>
+<li><a href="https://mm.kamusm.gov.tr/fiyatlandirma.jsp">TÜBİTAK Kamu SM mali mühür fiyatları</a> ve <a href="https://kamusm.bilgem.tubitak.gov.tr/urunler/nitelikli_elektronik_sertifika/fiyatlandirma.jsp">e-imza fiyatları</a></li>
+</ul>
+<p>Son kontrol: 17.12.2026</p>', 70, 'rehber', 1, 0, '2026-11-22 00:00:00', 8, 1, NULL, 0);
 INSERT INTO pages (slug, title, content, sort_order, section, is_active, show_in_footer, updated_at, category_id, show_in_menu, card_value, is_featured) VALUES ('parametre-merkezi', 'Parametre Merkezi: Sitede Kullanılan Oran ve Tutarlar', '<p>Bu sayfa, sitedeki hesaplama araçlarının bugün kullandığı vergi, SGK, harç ve faiz parametrelerini değer, birim, yürürlük ve dayanakla tek tabloda listeler; örneğin aylık gecikme zammı %{{deger:gecikme_zammi_aylik}}, brüt asgari ücret {{deger:asgari_ucret_brut}} TL.</p>
 <h2>Parametre tablosu</h2>
 <p>Tablo, araçların hesapta kullandığı değerlerden her açılışta yeniden üretilir. Bir oran yıl içinde değiştiyse (ör. gecikme zammı) yeni değer yürürlük tarihiyle gösterilir. Parametre adına tıklayarak onu kullanan araca ya da oran sayfasına geçebilirsiniz; tablo biçimindeki değerlerin ayrıntısı o sayfalardadır.</p>
@@ -13298,6 +13502,9 @@ INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:z
 INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:mtv-tutarlari', 'MTV Tarifesi 2027: Motor Hacmine Göre Tutar Tablosu', '2026 ve 2027 otomobil MTV tarifesi yan yana: motor hacmine göre tutar tablosu, yaş ve değer dilimi kuralları, elektrikli araç oranı ve taksit son günleri.', '2026-11-22 00:00:00');
 INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:harc-tutarlari', 'Harç Tutarları Tablosu 2027: 2026 ile Karşılaştırma', 'Pasaport, sürücü belgesi, IMEI kayıt ve yargı harçlarının 2026 tutarları ile 2027 tutarları yan yana; artışın dayanağı ve harç sayılmayan bedeller.', '2026-11-22 00:00:00');
 INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:kagit-fatura-kalkiyor-2027', 'Kâğıt Fatura Kalkıyor mu? 2027 e-Arşiv Zorunluluğu', '1 Ocak 2027 itibarıyla işletme ve basit usul mükellefleri dahil faturaların tutarı ne olursa olsun e-Arşiv olarak düzenlenmesi; kapsam ve geçiş adımları.', '2026-11-22 00:00:00');
+INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:bilgi-fisi-kalkiyor-2027', 'Bilgi Fişi 2027''de Kalkıyor mu? 598 Sıra No.lu Tebliğ', '598 Sıra No.lu VUK Genel Tebliği ile 1 Ocak 2027''de e-Belge mevzuatındaki bilgi fişi kalkıyor. Yazar kasa fişi sürüyor mu, satıcı ve alıcı ne yapmalı?', '2026-11-22 00:00:00');
+INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:vergi-sgk-borcu-yuzde-18-tecil', 'Vergi ve SGK Borcuna %18 Tecil Faizi: 72 Ay Taksit 2027', 'Vergi borcunda 05.02.2027, SGK prim borcunda 01.02.2027 son başvuru: yıllık %18 tecil faiziyle 72 aya kadar taksit. Kapsam, şartlar ve örnek hesap.', '2026-11-22 00:00:00');
+INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:mali-musavir-e-donusum-bedeli', 'Mali Müşavirin Yıllık e-Dönüşüm Bedeli Neyi Karşılar?', 'e-Defter''e geçen firmada noter tasdiki kalktı, yerine yazılım, mali mühür, entegratör ve takip işi geldi. e-Dönüşüm bedelinin karşılığı ve tarifedeki yeri.', '2026-11-22 00:00:00');
 INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:bilanco-esasina-gecis-2027', '2027''de Bilanço Esasına Kimler Geçiyor? 2026 Hadleri', '2026 hadleri: alış 2,5 milyon, satış 3,5 milyon, hizmet 1,2 milyon TL. %20 ve iki yıl kuralı, karma faaliyet örneği, e-Defter ve yıl sonu adımları.', '2026-11-22 00:00:00');
 INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:e-fatura-e-arsiv-zorunlulugu', 'e-Fatura ve e-Arşiv Zorunluluğu {Yıl}: Eşikler ve Tarihler', 'e-Fatura ve e-Arşiv zorunluluğunda genel ve sektörel hasılat eşikleri, geçiş tarihleri, hasılat şartı aranmayan gruplar ve serbest meslekte e-SMM kuralları.', '2026-11-22 00:00:00');
 INSERT INTO seo_meta (route_key, title, description, updated_at) VALUES ('page:e-arsiv-portal-basvurusu', 'e-Arşiv Portal Başvurusu ve İlk Faturanın Kesilmesi', 'GİB e-Belge Portalı başvurusunu kimlerin hangi bilgilerle yapabileceği, kullanıcı kodu ve şifrenin alınması ve ilk e-Arşiv faturanın onaylanması adım adım.', '2026-11-22 00:00:00');
@@ -15298,6 +15505,9 @@ INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0125',
 INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0126', 'Haberler sayfası başlığı: kurum listesi 60 karaktere sığsın diye "Duyurular: {kurumlar}"', '2026-11-22 00:00:00');
 INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0127', 'Kurum sayfası başlık/açıklamaları, defterdarlık açıklaması, HMB birimi belirsiz numaralarının kaldırılması', '2026-11-22 00:00:00');
 INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0128', 'Vergi dairesi kodu giriş metni ve SSS, SMMM il grubu SSS, altı aracın başlık ve açıklaması', '2026-11-22 00:00:00');
+INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0129', 'Bilgi fişi (598 Sıra No.lu Tebliğ) ve mali müşavir e-dönüşüm bedeli rehberleri; üç rehberde bilgi fişi cümlesi düzeltmesi', '2026-11-22 00:00:00');
+INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0130', 'Vergi ve SGK borcunda %18 tecil faiziyle taksitlendirme rehberi (Seri: B Sıra No: 21, SGK 2026/24); oran sayfasına bağlantı', '2026-11-22 00:00:00');
+INSERT INTO schema_migrations (version, description, applied_at) VALUES ('0131', 'Bilgi fişi, e-dönüşüm bedeli ve %18 tecil rehberlerinde çizimler yerine fotoğraf görselleri', '2026-11-22 00:00:00');
 
 
 

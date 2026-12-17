@@ -21,4 +21,6 @@ return [
     'is-gunu-hesaplama' => ['rehber/resmi-tatiller-2027'],
     'yillik-izin-hesaplama' => ['rehber/resmi-tatiller-2027'],
     'defter-tutma-usulu-tespiti' => ['rehber/bilanco-esasina-gecis-2027', 'oranlar/defter-tutma-hadleri'],
+    'tecil-faizi-hesaplama' => ['rehber/vergi-sgk-borcu-yuzde-18-tecil', 'oranlar/gecikme-zammi-ve-tecil-faizi-orani'],
+    'sgk-borcu-taksitlendirme-hesaplama' => ['rehber/vergi-sgk-borcu-yuzde-18-tecil', 'oranlar/gecikme-zammi-ve-tecil-faizi-orani'],
 ];

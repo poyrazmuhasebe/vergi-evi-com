@@ -160,7 +160,7 @@ foreach ($htSonra as $i => $r) {
 $eq('0071: idempotent — panel değerine/öne çıkan tercihine dokunmaz, yalnız boş kart değerini doldurur; rehber konusu çoğalmaz', [
     $htFark, (string) $htDb->value("SELECT card_value FROM pages WHERE slug = 'kidem-tazminati-tavani'") !== '',
     (int) $htDb->value("SELECT COUNT(*) FROM page_categories WHERE section = 'rehber'"),
-], [['kidem-tazminati-tavani'], true, 4]);
+], [['kidem-tazminati-tavani'], true, 5]);
 $htDb->query("UPDATE pages SET card_value = 'Asgari ücret (brüt) | {{asgari:brut}} TL | net {{asgari:net}} TL' WHERE slug = 'asgari-ucret'");
 $htDb->query("UPDATE pages SET is_featured = 1 WHERE slug = 'sgk-taban-tavan'");
 $htTemizle();
@@ -243,7 +243,7 @@ $eq('rehber: her yazıda konu etiketi + okuma süresi + tarih; başlık sırası
 ], [count($htItems), true]);
 $eq('rehber: çipler Tümü + ≥2 yazılı konular, Tümü aria-current', [
     array_map(static fn ($a) => [$htPath($a->getAttribute('href')), $a->getAttribute('aria-current')], iterator_to_array($xp->query('//main//nav[@aria-label="Konular"]//a'))),
-], [[['/rehber', 'page'], ['/rehber?konu=e-fatura-e-arsiv', ''], ['/rehber?konu=sirket-kurulusu', '']]]);
+], [[['/rehber', 'page'], ['/rehber?konu=e-fatura-e-arsiv', ''], ['/rehber?konu=sirket-kurulusu', ''], ['/rehber?konu=defter-ve-muhasebe', '']]]);
 $htList = $htLd($o);
 $eq('rehber: ItemList görünen yazılar; sayfa dizine açık', [$htList['numberOfItems'] ?? null, str_contains($o, 'content="index,follow"')], [count($htRehber), true]);
 $eq('rehber: okuma süresi içerikten (uzun yazı > kısa yazı)', App\Controllers\PageController::readingMinutes(str_repeat('<p>kelime </p>', 2000)) > App\Controllers\PageController::readingMinutes('<p>kısa</p>'), true);
@@ -299,7 +299,7 @@ try {
     $xp = $htXp($o);
     $htMega = $xp->query('//li[contains(@class,"dd-mega")][a[@aria-controls="dd-' . $htMid . '"]]//p[@class="mega-h"]/a');
     $eq('menü: 3 konulu rehber mega; başlıklar /rehber?konu= (sayfası olan konu; Diğer → /rehber)', [$k, array_map(static fn ($a) => $htPath($a->getAttribute('href')), iterator_to_array($htMega))],
-        [200, ['/rehber?konu=e-fatura-e-arsiv', '/rehber?konu=sirket-kurulusu', '/rehber?konu=takvim-ve-tatiller', '/rehber?konu=defter-ve-muhasebe', '/rehber?konu=ht-tek-konu', '/rehber']]);
+        [200, ['/rehber?konu=e-fatura-e-arsiv', '/rehber?konu=sirket-kurulusu', '/rehber?konu=takvim-ve-tatiller', '/rehber?konu=defter-ve-muhasebe', '/rehber?konu=vergi-ve-sgk-borclari', '/rehber?konu=ht-tek-konu', '/rehber']]);
 } finally {
     $htDb->query("DELETE FROM pages WHERE slug LIKE 'ht-rehber-%'");
     $htDb->query('DELETE FROM page_categories WHERE id = ?', [$htCid]);

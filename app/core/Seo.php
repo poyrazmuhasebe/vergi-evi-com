@@ -312,12 +312,15 @@ final class Seo
                     $keys[] = 'page:' . $old;
                 }
             }
+            // Fotoğraflı rehberlerde .jpg (sayfanın ilk fotoğrafından kırpılmış) yazılı karttan önce gelir.
             foreach ($keys as $k) {
-                $file = 'img/og/' . preg_replace('/[^a-z0-9-]+/', '-', strtolower($k)) . '.png';
-                $full = ROOT_PATH . '/assets/' . $file;
-                if (is_file($full)) {
-                    $s->ogImage = url('assets/' . $file) . '?v=' . filemtime($full);
-                    break;
+                foreach (['.jpg', '.png'] as $ext) {
+                    $file = 'img/og/' . preg_replace('/[^a-z0-9-]+/', '-', strtolower($k)) . $ext;
+                    $full = ROOT_PATH . '/assets/' . $file;
+                    if (is_file($full)) {
+                        $s->ogImage = url('assets/' . $file) . '?v=' . filemtime($full);
+                        break 2;
+                    }
                 }
             }
             if ($s->ogImage === '') {
@@ -410,8 +413,10 @@ final class Seo
         }
         if ($this->ogImage !== '') {
             $h[] = '<meta property="og:image" content="' . e($this->ogImage) . '">';
-            if (str_ends_with(strtolower(parse_url($this->ogImage, PHP_URL_PATH) ?? ''), '.png')) {
-                $h[] = '<meta property="og:image:type" content="image/png">';
+            $ogPath = strtolower(parse_url($this->ogImage, PHP_URL_PATH) ?? '');
+            $ogJpg = str_contains($ogPath, '/img/og/') && str_ends_with($ogPath, '.jpg');
+            if (str_ends_with($ogPath, '.png') || $ogJpg) {
+                $h[] = '<meta property="og:image:type" content="' . ($ogJpg ? 'image/jpeg' : 'image/png') . '">';
                 $h[] = '<meta property="og:image:width" content="1200">';
                 $h[] = '<meta property="og:image:height" content="630">';
                 $h[] = '<meta property="og:image:alt" content="' . e($this->ogTitle ?: $title) . '">';

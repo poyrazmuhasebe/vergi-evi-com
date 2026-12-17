@@ -211,7 +211,8 @@ foreach ($items as $key => $it) {
     [$ust, $baslik, $alt] = $it;
     $kat = $it[3] ?? '';
     $file = $out . '/' . preg_replace('/[^a-z0-9-]+/', '-', strtolower($key)) . '.png';
-    if (!$all && is_file($file)) {
+    // Fotoğraftan kırpılmış .jpg paylaşım görseli olan sayfaya yazılı kart üretilmez (Seo önce .jpg'yi kullanır).
+    if (is_file(substr($file, 0, -4) . '.jpg') || (!$all && is_file($file))) {
         continue;
     }
     $draw($file, $ust, $baslik, mb_strlen($alt) > 140 ? mb_substr($alt, 0, 137) . '…' : $alt, $kat !== '' ? __DIR__ . '/og/cizim/' . $kat . '.png' : null);

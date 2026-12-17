@@ -41,9 +41,10 @@ return [
     'one_cikan' => ['asgari-ucret', 'sgk-taban-tavan', 'kira-artis-orani', 'gecikme-zammi-ve-tecil-faizi-orani', 'yeniden-degerleme-orani', 'tufe-endeksi-tablosu'],
     // Biçim: [slug, ad, sıra, [sayfa slug'ları]]
     'rehber_konulari' => [
-        ['e-fatura-e-arsiv', 'e-Fatura ve e-Arşiv', 10, ['kagit-fatura-kalkiyor-2027', 'e-fatura-e-arsiv-zorunlulugu', 'e-arsiv-portal-basvurusu']],
+        ['e-fatura-e-arsiv', 'e-Fatura ve e-Arşiv', 10, ['kagit-fatura-kalkiyor-2027', 'bilgi-fisi-kalkiyor-2027', 'e-fatura-e-arsiv-zorunlulugu', 'e-arsiv-portal-basvurusu']],
         ['sirket-kurulusu', 'Şirket kuruluşu', 20, ['sahis-sirketi-nasil-kurulur', 'limited-sirket-nasil-kurulur']],
         ['takvim-ve-tatiller', 'Takvim ve tatiller', 30, ['resmi-tatiller-2027']],
-        ['defter-ve-muhasebe', 'Defter ve muhasebe', 40, ['bilanco-esasina-gecis-2027']],
+        ['defter-ve-muhasebe', 'Defter ve muhasebe', 40, ['bilanco-esasina-gecis-2027', 'mali-musavir-e-donusum-bedeli']],
+        ['vergi-ve-sgk-borclari', 'Vergi ve SGK borçları', 50, ['vergi-sgk-borcu-yuzde-18-tecil']],
     ],
 ];

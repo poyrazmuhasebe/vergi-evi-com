@@ -433,6 +433,18 @@ return [
         'Kâğıt Fatura Kalkıyor mu? 2027 e-Arşiv Zorunluluğu',
         '1 Ocak 2027 itibarıyla işletme ve basit usul mükellefleri dahil faturaların tutarı ne olursa olsun e-Arşiv olarak düzenlenmesi; kapsam ve geçiş adımları.',
     ],
+    'page:bilgi-fisi-kalkiyor-2027' => [
+        'Bilgi Fişi 2027\'de Kalkıyor mu? 598 Sıra No.lu Tebliğ',
+        '598 Sıra No.lu VUK Genel Tebliği ile 1 Ocak 2027\'de e-Belge mevzuatındaki bilgi fişi kalkıyor. Yazar kasa fişi sürüyor mu, satıcı ve alıcı ne yapmalı?',
+    ],
+    'page:vergi-sgk-borcu-yuzde-18-tecil' => [
+        'Vergi ve SGK Borcuna %18 Tecil Faizi: 72 Ay Taksit 2027',
+        'Vergi borcunda 05.02.2027, SGK prim borcunda 01.02.2027 son başvuru: yıllık %18 tecil faiziyle 72 aya kadar taksit. Kapsam, şartlar ve örnek hesap.',
+    ],
+    'page:mali-musavir-e-donusum-bedeli' => [
+        'Mali Müşavirin Yıllık e-Dönüşüm Bedeli Neyi Karşılar?',
+        'e-Defter\'e geçen firmada noter tasdiki kalktı, yerine yazılım, mali mühür, entegratör ve takip işi geldi. e-Dönüşüm bedelinin karşılığı ve tarifedeki yeri.',
+    ],
     'page:bilanco-esasina-gecis-2027' => [
         '2027\'de Bilanço Esasına Kimler Geçiyor? 2026 Hadleri',
         '2026 hadleri: alış 2,5 milyon, satış 3,5 milyon, hizmet 1,2 milyon TL. %20 ve iki yıl kuralı, karma faaliyet örneği, e-Defter ve yıl sonu adımları.',
