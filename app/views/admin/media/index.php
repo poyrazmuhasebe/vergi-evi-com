@@ -3,7 +3,7 @@
 use App\Core\AdminListe as L;
 
 $this->layout('layouts/admin', ['title' => 'Görseller', 'active' => 'gorseller']);
-$groupLabels = ['marka' => 'Marka (logo, favicon, paylaşım)', 'illustrasyon' => 'İllüstrasyonlar', 'arac' => 'Araç görselleri', 'genel' => 'Genel'];
+$groupLabels = ['marka' => 'Marka (logo, favicon, paylaşım)', 'illustrasyon' => 'İllüstrasyonlar', 'arac' => 'Araç görselleri', 'anasayfa' => 'Ana sayfa fotoğrafları', 'sayfa' => 'Sayfa fotoğrafları (başlık bandı, içerik, kapanış)', 'genel' => 'Genel'];
 ?>
 <div class="page-head"><h1>Görsel yönetimi</h1></div>
 <p class="muted">Sitedeki her görsel burada listelenir. Yeni dosya seçtiğiniz anda yüklenir ve sitede hemen değişir. "Varsayılana dön" sistemin çizdiği özgün SVG'yi geri getirir. Desteklenen: SVG, PNG, JPG, WEBP, GIF, ICO (en fazla 4 MB).</p>

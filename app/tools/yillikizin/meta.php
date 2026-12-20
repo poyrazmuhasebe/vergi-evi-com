@@ -20,7 +20,7 @@ return [
 <tr><td>15 yıl ve üstü</td><td>26 iş günü</td><td>30 iş günü</td></tr>
 </tbody>
 </table>
-<p>18 yaş ve altındaki işçilerle 50 yaş ve üstündeki işçilere verilecek izin 20 günden az olamaz. Yer altı işlerinde çalışanların izin süreleri 4'er gün artırılarak uygulanır. Bu süreler sözleşmeyle artırılabilir, azaltılamaz.</p>
+<p>18 yaş ve altındaki işçilerle 50 yaş ve üstündeki işçilere verilecek izin 20 günden az olamaz. Yer altı işlerinde izin süreleri 4'er gün artırılır. Bu süreler sözleşmeyle artırılabilir, azaltılamaz.</p>
 
 <h2>Kaç gün izin hakkım var?</h2>
 <ol>
@@ -31,17 +31,17 @@ return [
 </ol>
 
 <h2>İzin planında işe dönüş günü</h2>
-<p>İzin süresine denk gelen hafta tatili, ulusal bayram ve genel tatil günleri izin süresinden sayılmaz (md. 56). Araç günleri sırayla sayar, Pazar ve tam gün resmî tatilleri atlar; son izin gününü ve ardından gelen ilk çalışma gününü gösterir. Ramazan ve Kurban Bayramı arifeleri ile 28 Ekim öğleden sonra tatil olduğu için sabahı çalışma günüdür; araç bu günleri izin günü sayar.</p>
-<p>Haftada 5 gün çalışılan işyerlerinde Cumartesinin izinden sayılıp sayılmayacağı tartışmalıdır: kanun yalnızca hafta tatili ile bayram ve genel tatillerin sayılmayacağını söyler; çalışılmayan bir günün izin günü sayılmaması gerektiğini kabul eden görüş de vardır. Araç 5 günlük çalışmada varsayılan olarak Cumartesiyi saymaz; işyerinizde Cumartesi izinden sayılıyorsa "Cumartesi izin gününden sayılsın" seçeneğini işaretleyin.</p>
+<p>İzin süresine denk gelen hafta tatili, ulusal bayram ve genel tatil günleri izin süresinden sayılmaz (md. 56). Araç Pazar ve tam gün resmî tatilleri atlayarak sayar; son izin gününü ve işe dönüş gününü gösterir. Ramazan ve Kurban Bayramı arifeleri ile 28 Ekim öğleden sonra tatil olduğu için sabahı çalışma günüdür; araç bu günleri izin günü sayar.</p>
+<p>Haftada 5 gün çalışılan işyerlerinde Cumartesinin izinden sayılması tartışmalıdır: kanun yalnız hafta tatili ile bayram ve genel tatilleri hariç tutar; çalışılmayan günün izinden sayılmaması gerektiğini savunan görüş de vardır. Araç 5 günlük çalışmada varsayılan olarak Cumartesiyi saymaz; işyerinizde Cumartesi izinden sayılıyorsa "Cumartesi izin gününden sayılsın" seçeneğini işaretleyin.</p>
 
 <h2>Örnek: 250 gün hak, 50 yaş sınırı, bayrama denk gelen izin</h2>
 <p>15.03.2012'de işe giren, 10.06.1977 doğumlu işçi için 23.11.2026 itibarıyla hizmet süresi 14 yıl 8 ay 9 gündür. 1–5. yıllar için 5 × 14 = 70 gün, 6–14. yıllar için 9 × 20 = 180 gün olmak üzere toplam <strong>250 gün</strong> izin hakkı doğmuştur. İşlemekte olan 15. hizmet yılı 14.03.2027'de dolar ve bu yılın izni 26 gündür. İşçi bugüne kadar 180 gün kullandıysa kalan izin <strong>70 gündür</strong>.</p>
 <p>Yaşa bakılan gün, hizmet yılının dolduğu gündür. 01.02.2023'te işe giren, 20.01.1975 doğumlu işçinin 1. hizmet yılı 31.01.2024'te dolar; o gün 49 yaşında olduğu için izni 14 gündür. 2. yıl 31.01.2025'te dolduğunda 50 yaşındadır ve izni 20 gün olur; 3. yıl da 20 gündür. 23.11.2026 itibarıyla toplam hak <strong>54 gündür</strong>.</p>
 <p>İzin bayrama denk gelirse bitiş günü ileri kayar. 5 günlük çalışılan bir işyerinde 25.05.2026 Pazartesi başlayan 10 günlük izinde 26 Mayıs arifesi izin günü sayılır; 27, 28 ve 29 Mayıs Kurban Bayramı günleri izinden sayılmaz, 30 Mayıs Cumartesi ve 31 Mayıs Pazar da atlanır. Son izin günü <strong>10.06.2026 Çarşamba</strong>, işe dönüş <strong>11.06.2026 Perşembe</strong> olur. Aynı izin 6 günlük çalışmada 09.06.2026'da biter ve işçi 10.06.2026'da işe döner.</p>
-<p>Sözleşme bittiğinde kullanılmamış izin varsa ücreti ödenir. Aylık brüt ücreti 45.000 TL olan işçinin sözleşmesi 12 gün kullanılmamış izinle sona eriyor; yıl içi kümülatif gelir vergisi matrahı 344.250 TL. Brüt izin ücreti 45.000 / 30 × 12 = 18.000 TL'dir. SGK işçi payı ve işsizlik sigortası işçi payı (%15) 2.700 TL, gelir vergisi matrahı 15.300 TL'dir. Matrah %20 dilimine girdiğinden gelir vergisi 3.060 TL, damga vergisi (binde 7,59) 136,62 TL'dir. Net izin ücreti <strong>12.103,38 TL</strong> olur.</p>
+<p>Aylık brüt ücreti 45.000 TL olan işçinin sözleşmesi 12 gün kullanılmamış izinle sona eriyor; yıl içi kümülatif gelir vergisi matrahı 344.250 TL. Brüt izin ücreti 45.000 / 30 × 12 = 18.000 TL'dir. SGK işçi payı ve işsizlik sigortası işçi payı (%15) 2.700 TL, gelir vergisi matrahı 15.300 TL'dir. Matrah %20 dilimine girdiğinden gelir vergisi 3.060 TL, damga vergisi (binde 7,59) 136,62 TL'dir. Net izin ücreti <strong>12.103,38 TL</strong> olur.</p>
 
 <h2>Kullanılmayan izin ücreti</h2>
-<p>Sözleşme herhangi bir nedenle sona erdiğinde kullanılmayan izin sürelerinin ücreti, sona erme tarihindeki ücret üzerinden ödenir (md. 59). Günlük ücret, çıplak aylık brüt ücretin 30'da biridir. İzin ücreti prime esas kazanç olarak sona erme ayının kazancına eklenir; SGK kesintisi o ayın üst sınırını aşamaz ve bu sınır günlüktür (5510 md. 82: prim günü × günlük üst sınır; ayın ortasında ayrılışta yalnız çalışılan günler kadar). Prim günü girilmezse tam ay (30 gün) kabul edilir; gelir ve damga vergisine tabidir. Hesap kıdem tazminatı aracıyla aynıdır; asgari ücret istisnalarının çıkış ayının normal ücretinde kullanıldığı varsayılır.</p>
+<p>Sözleşme hangi nedenle sona ererse ersin kullanılmayan izin ücreti, sona erme tarihindeki ücretten ödenir (md. 59). Günlük ücret, çıplak aylık brüt ücretin 30'da biridir. İzin ücreti prime esas kazanç olarak sona erme ayının kazancına eklenir; SGK kesintisi o ayın üst sınırını aşamaz ve bu sınır günlüktür (5510 md. 82: prim günü × günlük üst sınır; ayın ortasında ayrılışta yalnız çalışılan günler kadar). Prim günü girilmezse tam ay (30 gün) kabul edilir; gelir ve damga vergisine tabidir. Hesap kıdem tazminatı aracıyla aynıdır; asgari ücret istisnalarının çıkış ayının normal ücretinde kullanıldığı varsayılır.</p>
 
 <h2>İzni bölme ve izin ücretinde zamanaşımı</h2>
 <ul>

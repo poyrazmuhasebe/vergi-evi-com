@@ -19,7 +19,8 @@ $kid = (int) $k['id'];
 $bina = KR::binaNotu($k);
 $talep = static fn (string $t): string => path('/kurum-numaralari') . '?talep=' . $t . '&kurum=' . $kid . '#numara-talebi';
 $n = count($k['numaralar']);
-$dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string) $x['telefon']) === ''));
+$dahiliSay = count(array_filter($k['numaralar'], static fn ($x) => trim((string) $x['telefon']) === '' && empty($x['eski'])));
+$eskiSay = count(array_filter($k['numaralar'], static fn ($x) => !empty($x['eski'])));
 $kaynaklar = KR::kaynakParcala((string) $k['kaynak']);
 $ilkKaynak = $k['kaynak_turu'] === 'resmi' ? ($kaynaklar[0] ?? null) : null;
 // Kaynak bağlantısı yalnız kamu alanına verilir; diğer adresler bağlantısız ad olarak kalır
@@ -40,6 +41,7 @@ $kaynakHtml = static fn (array $p): string => KR::resmiAdresMi($p['url'])
         <span><?= $n ?> numara</span>
       </p>
       <?php if ($k['aciklama'] !== ''): ?><p class="kr-kurum-not"><?= e($k['aciklama']) ?></p><?php endif; ?>
+      <?php if (!empty($k['ortak_santral'])): ?><p class="kr-kurum-not">Kaynakta bu birimin doğrudan hattı yok; yalnız <?= e($k['il']) ?> Defterdarlığı'nın ortak santrali yazılı. Santrali arayıp birimi isteyin.</p><?php endif; ?>
     </header>
 
     <?php if ($santral): ?>
@@ -87,7 +89,8 @@ $kaynakHtml = static fn (array $p): string => KR::resmiAdresMi($p['url'])
         Kurumlar numaralarını değiştirebilir; önemli işlemlerden önce resmî siteden doğrulayın.
       </p>
       <p class="kr-etiketler">Etiketsiz numaralar resmî kurum listesindendir; <span class="badge badge-warn">Doğrulanmamış</span> kullanıcı derlemesi,
-        <span class="badge badge-info">Ziyaretçi bildirimi, yönetici onaylı</span> ziyaretçi talebiyle eklenip incelenmiş numaradır.</p>
+        <span class="badge badge-info">Ziyaretçi bildirimi, yönetici onaylı</span> ziyaretçi talebiyle eklenip incelenmiş numaradır.<?php if ($eskiSay): ?>
+        <span class="badge kr-eski-rozet">Eski bina</span> etiketli <?= $eskiSay ?> numara, kurumun taşındığı eski hizmet binasından kalmıştır ve güncel resmî listede yoktur; önce yukarıdaki güncel numaraları arayın.<?php endif; ?></p>
     </section>
 
     <section class="kr-talep-kisa" aria-labelledby="kr-talep-bas">
@@ -111,7 +114,7 @@ $kaynakHtml = static fn (array $p): string => KR::resmiAdresMi($p['url'])
 
   <?php if ($yakin): ?>
   <section class="kr-yakin" aria-labelledby="kr-yakin-bas">
-    <h2 id="kr-yakin-bas"><?= e($k['il'] !== '' ? $k['il'] . ' — ' : '') ?>diğer <?= e(['vergi_dairesi' => 'vergi dairesi', 'sgk' => 'SGK merkezi', 'bakanlik' => 'bakanlık ve başkanlık', 'belediye' => 'belediye'][$k['tur']] ?? 'kurum') ?> numaraları</h2>
+    <h2 id="kr-yakin-bas"><?= e($k['il'] !== '' ? $k['il'] . ' — ' : '') ?>diğer <?= e(['vergi_dairesi' => 'vergi dairesi', 'sgk' => 'SGK merkezi', 'bakanlik' => 'bakanlık ve başkanlık', 'belediye' => 'belediye', 'defterdarlik' => 'defterdarlık birimi'][$k['tur']] ?? 'kurum') ?> numaraları</h2>
     <ul class="kr-yakin-liste">
       <?php foreach ($yakin as $y): $yo = KR::oneCikan($y, 1); ?>
       <li>

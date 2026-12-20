@@ -310,8 +310,9 @@ final class PageController extends Controller
         }
         $crumbs[] = [$page['title'], $path];
         $seo->breadcrumbs($crumbs);
-        if ($sec === 'rehber') {
-            // Rehberdeki "Sık sorulan sorular" bölümü (<h2> altında <h3> soru + <p> cevap) FAQPage olur; bölüm yoksa şema eklenmez.
+        if ($sec === 'rehber' || $sec === 'oranlar') {
+            // Rehber ve oran sayfasındaki "Sık sorulan sorular" bölümü (<h2> altında <h3> soru + <p> cevap) FAQPage olur; bölüm yoksa
+            // şema eklenmez. Soru ve cevap görünen metinden okunur; panelde düzenlenen metinle şema ayrışmaz.
             $seo->faq(self::faqFrom($html));
         }
         if ($sec === '' && $slug === 'hakkimizda') {

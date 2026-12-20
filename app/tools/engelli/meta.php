@@ -50,11 +50,11 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li><strong>Asgari ücret istisnası:</strong> Ücreti asgari ücrete yakın olanlarda hesaplanan verginin tamamı istisnayla zaten sıfırlanabilir. Bu durumda engellilik indirimi ek bir avantaj sağlamaz. Örneğin aylık 33.030 TL brüt asgari ücret alan çalışanın vergisi indirim olmadan da sıfırdır.</li>
+<li><strong>Asgari ücret istisnası:</strong> Ücreti asgari ücrete yakın olanlarda vergi istisnayla zaten sıfırlanabilir; indirim ek avantaj sağlamaz. Örneğin aylık 33.030 TL brüt asgari ücret alan çalışanın vergisi indirim olmadan da sıfırdır.</li>
 <li><strong>Başlangıç ayı:</strong> İndirim, engellilik derecesinin belgelendiği ve işverene bildirildiği aydan itibaren uygulanır. Önceki aylar iki senaryoda da aynı kalır, ancak kümülatif matraha dahildir. Aylık ortalama avantaj, indirimin fiilen uygulandığı (indirim tutarı sıfırdan büyük olan) aylara bölünerek bulunur; başlangıçtan önceki aylar ile ücret ödenmeyen (0 yazılan) aylar ortalamaya katılmaz. Yıl içinde değişen ücretler için "12 ay ayrı" seçeneğini kullanın; çalışılmayan aylara 0 yazın.</li>
 <li><strong>Belge:</strong> Ücretliler, engellilik derecesini gösteren sağlık kurulu raporuyla vergi dairesine başvurur; vergi dairesinin verdiği yazı işverene teslim edilir ve indirim bordroda uygulanır.</li>
 <li><strong>Engelli yakına bakanlar:</strong> Bakmakla yükümlü olduğu engelli kişi bulunan ücretliler de bu indirimden yararlanabilir. Kendisi de engelli olan bir çalışan, kendi indirimi ile bakmakla yükümlü olduğu kişinin indirimini birlikte uygulayabilir.</li>
-<li><strong>Serbest meslek erbabı:</strong> Serbest meslek kazancı elde eden engelliler indirimi bordroda değil, yıllık gelir vergisi beyannamesinde uygular. Bu durumda indirilecek tutar aylık tutarın 12 katıdır (2026 için 1. derecede 144.000 TL). Bu araç ücretliler için aylık bordro hesabı yapar; beyannamede indirim, beyan edilen kazanç üzerinden tek seferde düşülür.</li>
+<li><strong>Serbest meslek erbabı:</strong> Serbest meslek kazancı elde eden engelliler indirimi bordroda değil, yıllık gelir vergisi beyannamesinde uygular. Bu durumda indirilecek tutar aylık tutarın 12 katıdır (2026 için 1. derecede 144.000 TL). Araç ücretliler için aylık bordro hesabı yapar.</li>
 <li>Damga vergisi ve SGK primleri engellilik indiriminden etkilenmez. Net ücretteki artış, yalnızca gelir vergisindeki azalış kadardır.</li>
 <li>Ücretin tamamını görmek için <a href="/araclar/maas-hesaplama">maaş hesaplama</a>, dilim geçişlerini incelemek için <a href="/araclar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> araçlarını kullanabilirsiniz.</li>
 </ul>

@@ -9,7 +9,7 @@ return [
     'content' => <<<'HTML'
 <h2>Ortalama vade nasıl hesaplanır?</h2>
 <p>Ortalama vade, farklı tarihlerde ödenecek birden fazla çek, senet ya da fatura alacağının tek bir tarihte ödenmiş sayılması halinde hangi tarihin eşdeğer olacağını gösterir. Basit bir tarih ortalaması değildir; her evrakın vadesi <strong>tutarıyla ağırlıklandırılır</strong>. Büyük tutarlı bir çekin vadesi, küçük tutarlı bir senedin vadesine göre sonucu daha çok etkiler.</p>
-<p>Ticari hayatta ortalama vade; müşteriden alınan çek portföyünün ne zaman nakde döneceğini görmek, tedarikçiye verilecek çeklerin ortalama vadesini pazarlıkta kullanmak, vade farkı faturası düzenlemek ve cari hesap mutabakatı yapmak için hesaplanır.</p>
+<p>Çek portföyünün ne zaman nakde döneceğini görmek, tedarikçiyle vade pazarlığı, vade farkı faturası ve cari hesap mutabakatı için kullanılır.</p>
 
 <h2>Formül</h2>
 <ol>
@@ -41,7 +41,7 @@ return [
 <li>Çek: 30.000 × 60 = 1.800.000</li>
 <li>Ortalama gün = (−200.000 + 1.800.000) / 50.000 = <strong>32 gün</strong>, ortalama vade tarihi <strong>02.01.2027</strong></li>
 </ul>
-<p>Geçmiş vadeli senet listeden çıkarılsaydı ortalama vade doğrudan çekin vadesi olan 30.01.2027'ye kayardı. Bu nedenle tahsil edilmemiş ama vadesi geçmiş evrakları listede bırakmak, alacağın gerçek bekleme süresini daha doğru gösterir.</p>
+<p>Geçmiş vadeli senet listeden çıkarılsaydı ortalama vade doğrudan çekin vadesi olan 30.01.2027'ye kayardı. Vadesi geçmiş ama tahsil edilmemiş evrakı listede bırakmak gerçek bekleme süresini daha doğru gösterir.</p>
 
 <h2>Ortalama vadeden vade farkına</h2>
 <p>Ortalama gün sayısı bulunduktan sonra vade farkı, taraflarca anlaşılan oranla ayrıca hesaplanır. İlk örnekteki 50.000 TL'lik çekler için aylık %3 vade farkı üzerinde anlaşıldığını varsayalım (oran örnek amaçlıdır, mevzuatla belirlenmez):</p>
@@ -55,9 +55,9 @@ return [
 <ul>
 <li>Gün sayısı takvim günüdür; hafta sonu ve resmî tatiller düşülmez. Vadesi tatile denk gelen çekin ödemesi ilk iş gününe kayar; bu fark hesaba katılmak isteniyorsa vade tarihini ilk iş günü olarak girin.</li>
 <li>Para birimleri karıştırılmamalıdır. Döviz cinsinden çekleri ya ayrı hesaplayın ya da aynı kurdan TL'ye çevirerek girin.</li>
-<li>Ortalama vade, vade farkı ya da iskonto hesabının girdisidir; faizin kendisi değildir. Vade farkı için ortalama gün sayısı ile anlaşılan faiz oranı ayrıca uygulanır.</li>
+<li>Ortalama vade, vade farkı ya da iskonto hesabının girdisidir; faizin kendisi değildir.</li>
 <li>Kısmen tahsil edilmiş evraklarda kalan tutarı girin. Karşılıksız çıkan veya iade edilen evraklar listeden çıkarılmalıdır.</li>
-<li>Bir satırda tutar veya vade eksikse araç hangi satır olduğunu belirterek uyarır; tamamen boş satırlar dikkate alınmaz.</li>
+<li>Tutarı veya vadesi eksik satırda araç uyarır; boş satırlar dikkate alınmaz.</li>
 <li>Uygulamada ileri tarihli çeklerin üzerindeki düzenleme tarihi vade olarak kabul edilir. Çekin bankaya ibraz süreleri Türk Ticaret Kanunu md. 796'da düzenlenmiştir; ibraz süresini kaçırmak, cirantalara başvuru hakkını etkileyebilir.</li>
 </ul>
 

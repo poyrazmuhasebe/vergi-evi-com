@@ -22,7 +22,7 @@ return [
 <p>Araç ayrıca iki karşılaştırma oranı verir. <strong>Yıllık net getiri (basit)</strong>, net faizin bir yıla oranlanmış halidir: <code>Net faiz / Anapara × 36.500 / Gün</code>. <strong>Vade yenilenirse yıllık getiri</strong> ise mevduatın yıl boyunca aynı oran ve vadeyle, faiziyle birlikte yenilendiği varsayımıyla hesaplanan bileşik getiridir: <code>(1 + Net faiz / Anapara)<sup>365 / Gün</sup> − 1</code>.</p>
 
 <h2>Mevduat stopaj oranları</h2>
-<p>Mevduat faizinden yapılacak tevkifat Gelir Vergisi Kanunu'nun geçici 67. maddesine dayanır; oranlar 2006/10731 sayılı Bakanlar Kurulu Kararı ve onu değiştiren Cumhurbaşkanı kararlarıyla belirlenir. 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 09.07.2025, sayı 32951) ile Türk lirası cinsinden hesaplarda oranlar artırılmıştır. 10041 sayılı Karar, Bakanlar Kurulu Kararının kalıcı hükmünü (md. 1/d) değiştirmiştir; geçmişteki indirimli oranlardan farklı olarak bir bitiş tarihi yoktur. 11444 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 20.06.2026, sayı 33286) ise yalnızca Devlet tahvili, Hazine bonosu ve kamu kira sertifikalarına ilişkin geçici 4. maddedeki süreyi 31.12.2026'ya uzatmıştır; mevduat oranlarını kapsamaz. Buna göre 09.07.2025 tarihinden itibaren açılan veya vadesi yenilenen hesaplarda uygulanan oranlar şunlardır (son kontrol: 23.11.2026; yeni bir Cumhurbaşkanı Kararı çıkana kadar geçerlidir):</p>
+<p>Mevduat faizinden yapılacak tevkifat Gelir Vergisi Kanunu'nun geçici 67. maddesine dayanır; oranlar 2006/10731 sayılı Bakanlar Kurulu Kararı ve onu değiştiren Cumhurbaşkanı kararlarıyla belirlenir. 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 09.07.2025, sayı 32951) ile Türk lirası cinsinden hesaplarda oranlar artırılmıştır. Değişiklik kalıcı hükümde (md. 1/d) yapıldığı için bitiş tarihi yoktur. 11444 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 20.06.2026, sayı 33286) ise yalnızca Devlet tahvili, Hazine bonosu ve kamu kira sertifikalarına ilişkin geçici 4. maddedeki süreyi 31.12.2026'ya uzatmıştır; mevduat oranlarını kapsamaz. Buna göre 09.07.2025 tarihinden itibaren açılan veya vadesi yenilenen hesaplarda uygulanan oranlar şunlardır (son kontrol: 23.11.2026; yeni bir Cumhurbaşkanı Kararı çıkana kadar geçerlidir):</p>
 <table>
 <thead><tr><th>Hesap türü ve vade</th><th>Stopaj oranı</th></tr></thead>
 <tbody>
@@ -32,7 +32,7 @@ return [
 <tr><td>Döviz tevdiat hesapları (28.06.2023'ten itibaren açılan veya yenilenen, tüm vadeler)</td><td>%25</td></tr>
 </tbody>
 </table>
-<p>Oran, hesabın açıldığı veya vadesinin yenilendiği tarihte yürürlükte olan karara göre belirlenir ve vade boyunca değişmez. Araç vadeyi gün olarak aldığı için dilimi gün sayısına göre seçer: 182 güne kadar "6 aya kadar", 365 güne kadar "1 yıla kadar", daha uzunsa "1 yıldan uzun". Ay olarak açılan hesaplarda banka dilimi takvim ayına göre belirler; sınırdaki vadelerde dilimi "Stopaj ayarları" bölümünden seçebilir veya bankanın uyguladığı oranı elle girebilirsiniz.</p>
+<p>Oran, hesabın açıldığı veya vadesinin yenilendiği tarihte yürürlükte olan karara göre belirlenir ve vade boyunca değişmez. Araç vadeyi gün olarak aldığı için dilimi gün sayısına göre seçer: 182 güne kadar "6 aya kadar", 365 güne kadar "1 yıla kadar", daha uzunsa "1 yıldan uzun". Ay olarak açılan hesaplarda banka takvim ayına bakar; sınırdaki vadelerde dilimi "Stopaj ayarları" bölümünden seçin ya da bankanın oranını elle girin.</p>
 
 <h2>Örnek hesaplama</h2>
 <p><strong>32 günlük TL mevduat:</strong> 500.000 TL, yıllık %40 brüt oranla 32 gün vadeye yatırılsın.</p>
@@ -48,10 +48,10 @@ return [
 <ul>
 <li>Stopaj gerçek kişiler için nihai vergidir; mevduat faizi için ayrıca beyanname verilmez. Ticari işletmeye kayıtlı mevduatta faiz ticari kazanca girer, kesilen stopaj beyan edilen vergiden mahsup edilir.</li>
 <li>Vadesiz hesaplarda faiz genellikle çok düşüktür veya hiç ödenmez; stopaj oranı vadesiz hesaplarda da 6 aya kadar vadeli hesaplarla aynıdır.</li>
-<li>Bankaların ilan ettiği "net getiri" veya "hesaba geçecek tutar" bilgisi kuruş düzeyinde farklı çıkabilir; bazı bankalar faizi farklı yuvarlar veya hafta sonuna denk gelen vadeyi uzatır.</li>
+<li>Bankanın ilan ettiği net tutar kuruş düzeyinde farklı çıkabilir: bazı bankalar farklı yuvarlar ya da hafta sonuna denk gelen vadeyi uzatır.</li>
 <li>Kesirli dönem, kapitalizasyon sıklığı veya stopajsız bileşik faiz senaryoları için <a href="/araclar/faiz-hesaplama">basit ve bileşik faiz hesaplama</a> aracını kullanın.</li>
 <li>Repo, hazine bonosu, tahvil ve yatırım fonu getirisinin stopajı mevduattan farklı oranlara tabidir; bunlar için <a href="/araclar/menkul-kiymet-getiri-hesaplama">menkul kıymet getirisi ve stopaj hesaplama</a> aracını kullanın.</li>
-<li>Oranlar Cumhurbaşkanı Kararı ile sık değiştirilir. Hesabınızı açmadan önce bankanın dekontundaki stopaj oranını kontrol edin; farklıysa oranı elle girin.</li>
+<li>Oranlar Cumhurbaşkanı Kararı ile sık değişir; dekonttaki stopaj oranı farklıysa onu elle girin.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

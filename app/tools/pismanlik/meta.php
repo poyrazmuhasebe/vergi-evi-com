@@ -12,29 +12,29 @@ return [
     'intro' => 'Vergi ziyaını kendiliğinden bildiren mükellefe vergi ziyaı cezası kesilmez; karşılığında geç ödenen vergiye pişmanlık zammı (VUK md. 371) eklenir. İkmalen ya da re\'sen tarhiyatta ise gecikme faizi (VUK md. 112) uygulanır.',
     'content' => <<<'HTML'
 <h2>Pişmanlık zammı nedir?</h2>
-<p>Vergi Usul Kanunu'nun 371. maddesi, beyana dayanan vergilerde vergi ziyaına yol açan mükellefin bu durumu kendiliğinden vergi dairesine bildirmesi halinde vergi ziyaı cezası kesilmemesini düzenler. Buna "pişmanlık ve ıslah" denir. Cezanın kesilmemesinin karşılığında, geç ödenen vergiye <strong>pişmanlık zammı</strong> eklenir. Zammın oranı 6183 sayılı Kanun'un 51. maddesindeki gecikme zammı oranıdır: 27.11.2026'dan itibaren aylık <strong>%3,2</strong> (12028 sayılı Cumhurbaşkanı Kararı), 13.11.2025–26.11.2026 arasında aylık %3,7, 21.05.2024–12.11.2025 arasında aylık %4,5.</p>
+<p>Vergi Usul Kanunu'nun 371. maddesi, beyana dayanan vergilerde vergi ziyaına yol açan mükellefin bu durumu kendiliğinden vergi dairesine bildirmesi halinde vergi ziyaı cezası kesilmemesini düzenler. Buna "pişmanlık ve ıslah" denir. Karşılığında geç ödenen vergiye <strong>pişmanlık zammı</strong> eklenir. Zammın oranı 6183 sayılı Kanun'un 51. maddesindeki gecikme zammı oranıdır: 27.11.2026'dan itibaren aylık <strong>%3,2</strong> (12028 sayılı Cumhurbaşkanı Kararı), 13.11.2025–26.11.2026 arasında aylık %3,7, 21.05.2024–12.11.2025 arasında aylık %4,5.</p>
 <p>Pişmanlık zammı, verginin normal vade tarihinden ödendiği güne kadar geçen her ay için ayrı ayrı hesaplanır. Gecikme zammından farklı olarak <strong>ay kesirleri tam ay sayılır</strong>; bir günlük gecikme bile bir aylık zam doğurur.</p>
 
 <h2>Pişmanlıktan yararlanmanın şartları</h2>
 <ul>
 <li>Pişmanlık dilekçesi, vergi ziyaına ilişkin olarak herhangi bir <strong>ihbarda bulunulmadan önce</strong> verilmelidir.</li>
 <li>Mükellef nezdinde <strong>vergi incelemesine başlanmamış</strong> ve durum <strong>takdir komisyonuna sevk edilmemiş</strong> olmalıdır.</li>
-<li>Pişmanlıkla verilen beyanname üzerine tahakkuk eden vergi ve pişmanlık zammı, dilekçenin verilmesini izleyen <strong>15 gün içinde</strong> ödenmelidir. Bu sürede eksik veya yanlış kayıtlar da düzeltilmelidir.</li>
+<li>Pişmanlıkla verilen beyanname üzerine tahakkuk eden vergi ve pişmanlık zammı, dilekçenin verilmesini izleyen <strong>15 gün içinde</strong> ödenmelidir. Eksik veya yanlış kayıtlar da bu sürede düzeltilir.</li>
 <li>Vergi idaresinin ön tespiti üzerine mükellef izaha davet edilmişse, pişmanlık yolu VUK md. 370'teki izaha davet süresi ve şartlarıyla sınırlıdır; bu süre geçtikten sonra verilen dilekçe kendiliğinden haber verme sayılmaz.</li>
 <li>Emlak vergisinde pişmanlık hükümleri uygulanmaz.</li>
 </ul>
-<p>Pişmanlık yalnızca vergi ziyaı cezasını kaldırır. Beyannamenin süresinde verilmemesi nedeniyle <strong>usulsüzlük cezası kesilir</strong>. Şartlardan biri yerine getirilmezse, örneğin vergi 15 gün içinde ödenmezse, pişmanlık hükümleri uygulanmaz: vergi ikmalen tarh edilir, normal vadeden itibaren <strong>gecikme faizi</strong> hesaplanır ve vergi ziyaı cezası %50 oranında kesilir.</p>
+<p>Pişmanlık yalnızca vergi ziyaı cezasını kaldırır. Beyannamenin süresinde verilmemesi nedeniyle <strong>usulsüzlük cezası kesilir</strong>. Bir şart, örneğin 15 günde ödeme, yerine gelmezse pişmanlık uygulanmaz: vergi ikmalen tarh edilir, normal vadeden itibaren <strong>gecikme faizi</strong> hesaplanır ve vergi ziyaı cezası %50 oranında kesilir.</p>
 
 <h2>Pişmanlık zammı nasıl hesaplanır?</h2>
 <ol>
 <li>Normal vade tarihi, verginin kanuni süresinde ödenmesi gereken son gündür (ör. KDV için beyan ayının 28'i).</li>
 <li>Aylık dönemler vade gününe bağlı takvim aylarıdır: vade 26.08 ise ilk dönem 27.08–26.09, ikincisi 27.09–26.10'dur. Ayda o gün yoksa ayın son günü alınır.</li>
 <li>Ödemenin düştüğü dönem, kaç günü geçmiş olursa olsun tam ay sayılır.</li>
-<li>Her dönemin oranı, o dönemin <strong>ilk gününde</strong> yürürlükte olan aylık orandır. Oran ay içinde değişirse o dönemin tamamına eski oran uygulanır; yeni oran sonraki dönemden başlar.</li>
+<li>Her dönemin oranı, o dönemin <strong>ilk gününde</strong> yürürlükte olan aylık orandır. Oran ay içinde değişirse yeni oran sonraki dönemden başlar.</li>
 <li>Dönem oranları toplanır, toplam oran vergi aslıyla çarpılır ve sonuç kuruşa yuvarlanır.</li>
 </ol>
 <p><code>Pişmanlık zammı = Vergi × (dönem oranlarının toplamı) / 100</code></p>
-<p>Ödeme tarihi girilmezse araç, pişmanlık beyan tarihini izleyen 15. günü (tatile denk gelirse VUK md. 18'e göre ilk iş gününü) son ödeme günü kabul eder ve zammı bu güne göre bulur. Son günden önce bir ay sınırı geçiliyorsa, o sınıra kadar yapılacak ödemenin daha düşük zammı ayrıca gösterilir.</p>
+<p>Ödeme tarihi girilmezse araç, pişmanlık beyan tarihini izleyen 15. günü (tatile denk gelirse VUK md. 18'e göre ilk iş gününü) son ödeme günü kabul eder ve zammı bu güne göre bulur. Son günden önce bir ay sınırı geçiliyorsa, sınırdan önceki ödemenin düşük zammı da gösterilir.</p>
 
 <h2>Örnek: GİB rehberindeki hesap</h2>
 <p>GİB'in Pişmanlıkla Beyan Rehberi'ndeki (Ağustos 2024) örnekte normal vade <strong>26.08.2024</strong>, 15 günlük ödeme süresinin son günü <strong>30.10.2024</strong>'tür. Süre 27.08–26.09, 27.09–26.10 ve 27.10–26.11 dönemlerine düşer; üçüncü dönem kesir olduğu halde tam ay sayılır ve zam <strong>3 × %4,5 = %13,5</strong> olur. Ödeme 24.10.2024'te yapılırsa süre iki ayda kalır ve zam %9'a iner.</p>
@@ -66,10 +66,10 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Danıştay 4. Dairesinin E.2013/5168, K.2017/7036 sayılı kararında, pişmanlık zammının beyannamenin verildiği tarih esas alınarak ve ay kesri için günlük hesapla bulunması gerektiği görüşü yer almıştır. Bu karar yerleşik uygulama hâline gelmemiştir; vergi daireleri GİB rehberindeki yöntemi uygular ve araç da bu yöntemi esas alır.</li>
+<li>Danıştay 4. Dairesinin E.2013/5168, K.2017/7036 sayılı kararında, pişmanlık zammının beyannamenin verildiği tarih esas alınarak ve ay kesri için günlük hesapla bulunması gerektiği görüşü yer almıştır. Karar yerleşik uygulamaya dönüşmemiştir; vergi daireleri ve araç GİB rehberindeki yöntemi uygular.</li>
 <li>Zam ve faiz yalnız vergi aslına uygulanır; usulsüzlük cezası ve diğer fer'i alacaklar matraha eklenmez.</li>
 <li>Normal vade günü tatile denk gelmişse, VUK md. 18'e göre uzayan son günü vade olarak girin.</li>
-<li>Tutarlar kuruşa yuvarlanır; dönem tutarlarının yuvarlama farkı tablonun son satırına eklenir. Kesin tutarı vergi dairesi hesaplar.</li>
+<li>Yuvarlama farkı tablonun son satırına eklenir; kesin tutarı vergi dairesi hesaplar.</li>
 </ul>
 
 <h2>Yasal dayanak ve kaynaklar</h2>

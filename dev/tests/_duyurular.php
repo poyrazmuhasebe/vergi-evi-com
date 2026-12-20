@@ -622,8 +622,9 @@ try {
     $s2 = $t->calistir();
     $eq('resmi duyuru: tekrar kayıt yok', [$s2['sgk']['eklenen'], $s2['hmb']['eklenen'], (int) $db->value('SELECT COUNT(*) FROM resmi_duyurular')], [0, 0, 3]);
     $t->calistir();
-    $eq('resmi duyuru: ardışık hata 3 → uyarı', [Duyurular::durumlar($db)['ticaret']['ardisik_hata'], Duyurular::durumlar($db)['ticaret']['uyari'],
-        Duyurular::durumlar($db)['sgk']['uyari']], [3, true, false]);
+    // Bayatlık eşiği sabit test saatine göre (gerçek saate göre birkaç gün sonra sgk da bayat görünür).
+    $eq('resmi duyuru: ardışık hata 3 → uyarı', [Duyurular::durumlar($db, $simdi)['ticaret']['ardisik_hata'], Duyurular::durumlar($db, $simdi)['ticaret']['uyari'],
+        Duyurular::durumlar($db, $simdi)['sgk']['uyari']], [3, true, false]);
     // Boş liste (yapı değişikliği) hata sayılır; düzelince sayaç sıfırlanır
     $yanitlar[Duyurular::KAYNAKLAR['ticaret']['liste']] = [200, '<html><body>Bakımdayız</body></html>'];
     $s4 = (new Toplayici($sahte($yanitlar), $db, 0.0, $simdi))->kaynak('ticaret');

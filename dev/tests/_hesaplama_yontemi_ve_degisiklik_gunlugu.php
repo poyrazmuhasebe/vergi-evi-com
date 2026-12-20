@@ -211,6 +211,8 @@ $hyM22 = require ROOT_PATH . '/database/migrations/0122_oran_sayfalari_yil_durum
 $hyM23 = require ROOT_PATH . '/database/migrations/0123_hesaplama_yontemi_ve_degisiklik_gunlugu_sayfalari.php';
 $hyGeri = require ROOT_PATH . '/dev/tests/veri/icerik-0121-oncesi.php';
 $hyOran = require ROOT_PATH . '/database/content/oranlar.php';
+// 0150 sadeleştirmesinden önceki metin (dondurulmuş): önceki varsayılan ondan geri kurulur
+$hy0150Oncesi = require ROOT_PATH . '/database/migrations/veri/0150_onceki_metinler.php';
 $hyYasal = require ROOT_PATH . '/database/content/yasal-metinler.php';
 $hyNot = static fn (string $m): int => (int) $hyDb->value("SELECT COUNT(*) FROM audit_log WHERE action = 'veritabani_guncelle_not' AND detail LIKE ?", [$m . ':%']);
 $hySakla = [
@@ -220,7 +222,7 @@ $hySakla = [
     'iletisim' => $hyDb->value("SELECT content FROM pages WHERE slug = 'iletisim' AND section = ''"),
 ];
 // 0122: önceki varsayılan → yeni; panelden düzenlenmiş sayfa: yalnız bağlantı eklenir, not düşer
-$hyDb->query("UPDATE pages SET content = ? WHERE slug = 'asgari-ucret' AND section = 'oranlar'", [strtr($hyOran['asgari-ucret'][1], $hyGeri['oranlar']['asgari-ucret'])]);
+$hyDb->query("UPDATE pages SET content = ? WHERE slug = 'asgari-ucret' AND section = 'oranlar'", [strtr($hy0150Oncesi['asgari-ucret'] ?? $hyOran['asgari-ucret'][1], $hyGeri['oranlar']['asgari-ucret'])]);
 $hyDb->query("UPDATE pages SET content = ? WHERE slug = 'gecikme-zammi-ve-tecil-faizi-orani' AND section = 'oranlar'",
     ['<p>Panelden yazılmış metin.</p><h2>Kaynaklar</h2><ul><li>6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun, md. 51</li></ul>']);
 $hyN22 = $hyNot('0122');

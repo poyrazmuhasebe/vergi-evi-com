@@ -8,8 +8,8 @@ return [
     'intro' => '10 haneli vergi kimlik numarasının son hanesi ilk dokuz haneden türetilen kontrol basamağıdır; yanlış yazılmış bir hane çoğu zaman bu basamakla yakalanır. Doğrulama biçimseldir, GİB mükellef sorgusu değildir.',
     'content' => <<<'HTML'
 <h2>VKN doğrulama ne işe yarar?</h2>
-<p>Vergi kimlik numarası (VKN), Gelir İdaresi Başkanlığı tarafından tüzel kişilere, kurumlara ve TC kimlik numarası kullanmayan mükelleflere verilen 10 haneli numaradır. Son hane, ilk dokuz haneden belirli bir algoritmayla türetilen <strong>kontrol basamağıdır</strong>. Bu sayede fatura, cari kart veya e-Fatura alıcı tanımı girilirken yapılan tek hanelik yazım hatalarının tamamı ve yer değiştirmiş rakamların büyük kısmı daha kayıt aşamasında yakalanır.</p>
-<p>Araç yalnızca <strong>biçimsel doğrulama</strong> yapar: numaranın 10 haneden oluşup oluşmadığını ve son hanenin algoritmaya uyup uymadığını kontrol eder. Numaranın gerçekten verilmiş olduğunu, faal bir mükellefe ait olduğunu veya hangi vergi dairesine bağlı olduğunu göstermez. Bunun için GİB'in İnteraktif Vergi Dairesi üzerindeki vergi kimlik numarası sorgulama ekranı ya da e-Fatura kayıtlı kullanıcı listesi kullanılmalıdır. Araç herhangi bir resmî sisteme bağlanmaz.</p>
+<p>Vergi kimlik numarası (VKN), Gelir İdaresi Başkanlığı tarafından tüzel kişilere, kurumlara ve TC kimlik numarası kullanmayan mükelleflere verilen 10 haneli numaradır. Son hane, ilk dokuz haneden belirli bir algoritmayla türetilen <strong>kontrol basamağıdır</strong>. Böylece fatura, cari kart ya da e-Fatura alıcı tanımında tek hanelik yazım hatalarının tamamı, yer değiştirmiş rakamların çoğu kayıt sırasında yakalanır.</p>
+<p>Araç yalnızca <strong>biçimsel doğrulama</strong> yapar: 10 haneyi ve son hanenin algoritmaya uyumunu denetler, resmî bir sisteme bağlanmaz. Numaranın gerçekten verildiğini, faal bir mükellefe ait olduğunu ya da bağlı olduğu vergi dairesini göstermez; bunlar için GİB İnteraktif Vergi Dairesi'ndeki vergi kimlik numarası sorgulama ekranı ya da e-Fatura kayıtlı kullanıcı listesi kullanılmalıdır.</p>
 
 <h2>Kontrol basamağı nasıl hesaplanır?</h2>
 <p>İlk dokuz hanenin her biri soldan sağa 1'den 9'a kadar sıra numarası alır. Her hane için şu adımlar uygulanır:</p>
@@ -21,7 +21,7 @@ return [
 <p>Dokuz <code>p</code> değeri toplanır. Kontrol basamağı <code>(10 − (Σp mod 10)) mod 10</code> formülüyle bulunur. Bu değer numaranın 10. hanesine eşitse numara biçimsel olarak geçerlidir.</p>
 
 <h2>Örnek hesaplama</h2>
-<p>Örnek olarak <code>9876543217</code> numarasını ele alalım. İlk dokuz hane 9, 8, 7, 6, 5, 4, 3, 2, 1'dir.</p>
+<p><code>9876543217</code> numarasının ilk dokuz hanesi 9, 8, 7, 6, 5, 4, 3, 2, 1'dir.</p>
 <table>
 <thead><tr><th>Sıra</th><th>Rakam</th><th>x</th><th>2<sup>n</sup></th><th>x × 2<sup>n</sup></th><th>p</th></tr></thead>
 <tbody>
@@ -46,12 +46,12 @@ return [
 <p>Uyarıdaki beklenen hane, doğru numarayı tahmin etmek için kullanılmamalıdır. Hatanın hangi hanede olduğu bilinemez; numarayı belgeden yeniden okuyun veya karşı taraftan teyit isteyin.</p>
 
 <h2>Toplu kontrol</h2>
-<p>Cari hesap listesi veya müşteri aktarımı öncesinde çok sayıda numarayı tek seferde denetlemek için "Toplu kontrol" seçeneğini kullanın. Her satıra bir numara yazın ya da bir tablodan sütunu kopyalayıp yapıştırın; numaralar virgül veya noktalı virgülle de ayrılabilir. Boş satırlar atlanır, tek seferde en fazla 200 satır kontrol edilir. Sonuç tablosu kopyalanabilir veya CSV olarak indirilebilir.</p>
+<p>Cari liste ya da müşteri aktarımı öncesinde çok sayıda numara için "Toplu kontrol"ü kullanın: her satıra bir numara yazın ya da tablodan sütunu yapıştırın; virgül ve noktalı virgül de ayırıcıdır. Boş satırlar atlanır, tek seferde en fazla 200 satır kontrol edilir. Sonuç tablosu kopyalanabilir veya CSV olarak indirilebilir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Gerçek kişilerde TC kimlik numarası 1 Temmuz 2006'dan itibaren vergi dairelerince vergi kimlik numarası olarak uygulanmaya başlanmış, 1 Ocak 2007'den itibaren Türk vatandaşı gerçek kişiler için vergi kimlik numarası olarak yalnızca TC kimlik numarası kullanılmaktadır. 11 haneli bir numara VKN değildir; onu TCKN Doğrulama aracıyla kontrol edin.</li>
-<li>Kontrol basamağı tek hanelik yazım hatalarını yakalar; ancak bazı yer değiştirme hatalarını ve algoritmaya tesadüfen uyan rastgele numaraları ayırt edemez. Geçerli sonuç, numaranın size verilen belgeyle tutarlı olduğunu kendiliğinden kanıtlamaz.</li>
+<li>Türk vatandaşı gerçek kişilerin vergi kimlik numarası TC kimlik numarasıdır (bkz. yasal dayanak). 11 haneli bir numara VKN değildir; onu TCKN Doğrulama aracıyla kontrol edin.</li>
+<li>Kontrol basamağı tek hanelik yazım hatalarını yakalar; ancak bazı yer değiştirme hatalarını ve algoritmaya tesadüfen uyan rastgele numaraları ayırt edemez. Geçerli sonuç, numaranın belgeyle tutarlı olduğunu kanıtlamaz.</li>
 <li>Boşluk, nokta ve tire karakterleri kontrol öncesinde kaldırılır. Harf veya başka işaret içeren girdiler geçersiz sayılır.</li>
 <li>Fatura düzenlerken alıcının unvanını ve vergi dairesini mutlaka resmî kayıtlardan teyit edin; e-Fatura mükellefiyeti de ayrıca sorgulanmalıdır.</li>
 </ul>

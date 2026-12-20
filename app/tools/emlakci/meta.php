@@ -12,8 +12,8 @@ return [
     'intro' => 'Emlakçının alabileceği hizmet bedeli Taşınmaz Ticareti Hakkında Yönetmelik\'le sınırlıdır; alıcı ve satıcı için ayrı sözleşme yapılsa da tek bedel alınır. Daha düşük bir oran anlaşıldıysa o girilir, sınırı aşan tutar azamiye çekilir.',
     'content' => <<<'HTML'
 <h2>Emlakçı komisyonu nasıl hesaplanır?</h2>
-<p>Emlakçının (yetki belgeli taşınmaz ticareti işletmesinin) alabileceği hizmet bedeli Taşınmaz Ticareti Hakkında Yönetmelik'in 20. maddesinde sınırlanmıştır. Alım satımda hizmet bedeli, satış bedelinin KDV hariç <strong>%4'ünü</strong>; kiralamada KDV hariç <strong>bir aylık kira</strong> bedelini geçemez. Bu tutarlar toplam sınırdır: alıcı ve satıcı (kiracı ve kiraya veren) için ayrı yetki sözleşmesi yapılsa da tek hizmet bedeli alınır ve aksi kararlaştırılmadıkça taraflarca eşit ödenir. Satışta yaygın olarak söylenen "alıcıdan %2, satıcıdan %2" bu eşit paylaşımın sonucudur.</p>
-<p>Hizmet bedeline %20 KDV eklenir. Sınırlar azamidir; taraflar daha düşük bir oran ya da tutar üzerinde anlaşabilir. Araç anlaşılan bedel sınırı aşıyorsa uyarır ve hesabı yasal azamiyle yapar.</p>
+<p>Emlakçının (yetki belgeli taşınmaz ticareti işletmesinin) alabileceği hizmet bedeli Taşınmaz Ticareti Hakkında Yönetmelik'in 20. maddesinde sınırlanmıştır. Alım satımda hizmet bedeli, satış bedelinin KDV hariç <strong>%4'ünü</strong>; kiralamada KDV hariç <strong>bir aylık kira</strong> bedelini geçemez. Bu tutarlar toplam sınırdır: alıcı ve satıcı (kiracı ve kiraya veren) için ayrı yetki sözleşmesi yapılsa da tek hizmet bedeli alınır ve aksi kararlaştırılmadıkça taraflarca eşit ödenir. Satıştaki "alıcıdan %2, satıcıdan %2" bu eşit paylaşımdan gelir.</p>
+<p>Hizmet bedeline %20 KDV eklenir. Sınırlar azamidir; daha düşüğünde anlaşılabilir. Anlaşılan bedel sınırı aşarsa araç uyarır ve yasal azamiyle hesaplar.</p>
 
 <h2>Formül</h2>
 <table>
@@ -36,7 +36,7 @@ return [
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li>%4 sınırını her iki taraf için ayrı ayrı uygulamak; sınır işlemin toplam hizmet bedelidir.</li>
-<li>Sınırı KDV dahil bedel üzerinden hesaplamak; hem bedel hem sınır KDV hariçtir, KDV hizmet bedelinin üzerine eklenir.</li>
+<li>Sınırı KDV dahil bedelden hesaplamak; bedel de sınır da KDV hariçtir.</li>
 <li>İşyeri kirasında KDV dahil kirayı esas almak; 40.000 TL + KDV kirada sınır 40.000 TL'dir.</li>
 <li>Satışla birlikte verilen ek hizmetler (ekspertiz, tapu takibi) için ayrıca bedel istemek; yönetmelik tek hizmet bedeli öngörür.</li>
 <li>Komisyonu tapu harcıyla karıştırmak; tapu harcı ayrı bir yükümlülüktür.</li>
@@ -48,7 +48,7 @@ return [
 <li>Yönetmeliğin son değişiklikleri (<a href="https://www.resmigazete.gov.tr/eskiler/2026/04/20260429.htm">RG 29.04.2026/33238</a> ve 01.10.2026/33387) güvenli ödeme sistemiyle ilgilidir; hizmet bedeli maddesini değiştirmemiştir.</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 1 ve 28 (aracılık hizmetinde genel oran)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Yönetmelik yetki belgeli işletmelere uygulanır; güvenli ödeme sistemi kullanım bedeli ve emlakçının gelir vergisi hesaba katılmaz. Son kontrol: 15.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> Yönetmelik yetki belgeli işletmeler içindir; güvenli ödeme sistemi bedeli ve emlakçının gelir vergisi hesapta yoktur. Son kontrol: 15.12.2026.</p>
 
 <h2>Alım satım ve kirada öbür masraflar</h2>
 <ul>

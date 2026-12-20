@@ -13,7 +13,7 @@ return [
     'content' => <<<'HTML'
 <h2>Sermaye artırımı masrafı nasıl hesaplanır?</h2>
 <p>Limited ve anonim şirketlerde sermaye artırımının kanundan doğan tek oransal maliyeti <strong>Rekabet Kurumu payıdır</strong>: 4054 sayılı Kanun'un 39. maddesine göre sermaye artırımında artan kısmın on binde dördü Rekabet Kurumu hesabına yatırılır. Sermaye artırımına ilişkin ticaret sicil işlemleri Harçlar Kanunu md. 123'teki istisna nedeniyle harçtan, artırımla ilgili kâğıtlar Damga Vergisi Kanunu'na ekli (2) sayılı tablonun IV-16 fıkrası nedeniyle damga vergisinden müstesnadır.</p>
-<p>Bunların dışında kalan ticaret odası ve sicil ücretleri, Türkiye Ticaret Sicili Gazetesi ilan bedeli ve noter ücretleri odaya, ilanın uzunluğuna ve işlemin şekline göre değişir. Araç bu kalemleri tahmin etmez; makbuz ya da tarifeden girdiğiniz tutarları toplama ekler.</p>
+<p>Diğer oda ve sicil ücretleri, Türkiye Ticaret Sicili Gazetesi ilan bedeli ve noter ücretleri odaya, ilanın uzunluğuna ve işlemin şekline göre değişir. Araç bunları tahmin etmez; makbuzdan girdiğiniz tutarları toplama ekler.</p>
 
 <h2>Formül</h2>
 <table>
@@ -28,18 +28,18 @@ return [
 </table>
 
 <h2>Örnek hesaplama</h2>
-<p><strong>Asgari sermayeye yükseltme:</strong> Sermayesi 10.000 TL olan bir limited şirket sermayesini 50.000 TL'ye nakden artırırsa artan kısım 40.000 TL, Rekabet Kurumu payı 40.000 × 4 / 10.000 = <strong>16,00 TL</strong> olur. Harç ve damga vergisi doğmaz; artırılan sermaye tescilden itibaren 24 ay içinde ödenebilir.</p>
+<p><strong>Asgari sermayeye yükseltme:</strong> Sermayesi 10.000 TL olan bir limited şirket sermayesini 50.000 TL'ye nakden artırırsa artan kısım 40.000 TL, Rekabet Kurumu payı 40.000 × 4 / 10.000 = <strong>16,00 TL</strong> olur. Harç ve damga vergisi doğmaz; sermaye tescilden itibaren 24 ayda ödenebilir.</p>
 <p><strong>Anonim şirket:</strong> 250.000 TL sermayeli anonim şirket sermayesini 1.000.000 TL'ye nakden artırırsa artan kısım 750.000 TL, Rekabet Kurumu payı <strong>300,00 TL</strong>; nakden taahhüt edilen payların en az %25'i olan <strong>187.500,00 TL</strong> tescilden önce ödenir.</p>
 <p><strong>İç kaynaktan artırım:</strong> 100.000 TL sermayeli limited şirket enflasyon düzeltmesi farklarıyla sermayesini 600.000 TL'ye çıkarırsa artan kısım 500.000 TL, Rekabet Kurumu payı 200,00 TL'dir; kâr payı stopajı doğmaz.</p>
 
 <h2>Asgari sermaye ve son tarih</h2>
-<p>7887 sayılı Cumhurbaşkanı Kararı ile asgari sermaye limited şirketlerde 50.000 TL, anonim şirketlerde 250.000 TL (kayıtlı sermaye sistemindeki halka açık olmayan anonim şirketlerde başlangıç sermayesi 500.000 TL) olarak belirlenmiştir. Sermayesi bu tutarların altında kalan eski şirketlerin sermayelerini 31.12.2027'ye kadar asgari tutara yükseltmesi gerekir (RG 17.10.2026 tarihli tebliğ). Yeni sermaye asgari tutarın altında kalırsa araç uyarır.</p>
+<p>7887 sayılı Cumhurbaşkanı Kararı ile asgari sermaye limited şirketlerde 50.000 TL, anonim şirketlerde 250.000 TL (kayıtlı sermaye sistemindeki halka açık olmayan anonim şirketlerde başlangıç sermayesi 500.000 TL) olarak belirlenmiştir. Sermayesi bu tutarların altında kalan eski şirketlerin sermayelerini 31.12.2027'ye kadar asgari tutara yükseltmesi gerekir (RG 17.10.2026 tarihli tebliğ). Yeni sermaye asgari tutarın altındaysa araç uyarır.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
-<li>Rekabet payını yeni sermayenin tamamı üzerinden hesaplamak; artırımda yalnız artan kısım esas alınır.</li>
+<li>Rekabet payını yeni sermayenin tamamından hesaplamak; yalnız artan kısım esas alınır.</li>
 <li>Sermaye artırımında ticaret sicil harcı ve damga vergisi ödeneceğini varsaymak; ikisi de kanunla istisnadır.</li>
-<li>Anonim şirkette tescil öncesi %25 ödeme şartını limited şirkete uygulamak.</li>
+<li>Anonim şirketteki tescil öncesi %25 şartını limitede uygulamak.</li>
 <li>İç kaynaktan (bedelsiz) artırımı kâr dağıtımı sanıp stopaj hesaplamak.</li>
 </ul>
 

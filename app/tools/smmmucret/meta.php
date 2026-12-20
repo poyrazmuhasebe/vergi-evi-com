@@ -15,8 +15,8 @@ return [
     'intro' => 'Serbest muhasebeci mali müşavirlerin alacağı ücretin alt sınırı her yıl yayımlanan tarifeyle belirlenir; 2026 tarifesinde defter tutma ücreti il grubu, mükellef türü ve işçi sayısına göre değişir. Beyanname, kuruluş, rapor ve danışmanlık gibi işlerin ücreti ayrı bir kiptedir.',
     'content' => <<<'HTML'
 <h2>SMMM asgari ücret tarifesi nedir?</h2>
-<p>3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu'nun 46. maddesi, meslek mensuplarının hizmet karşılığı alacakları ücretin asgari sınırlarının her yıl tarifeyle belirlenmesini öngörür. 2026 yılı tarifesi 17.12.2025 tarihli ve 33110 sayılı Resmî Gazete'de yayımlanmış ve 01.01.2026'da yürürlüğe girmiştir. Tarifenin Ek-2 Not 1 hükmüne göre serbest muhasebecilik tarifesindeki ücretler ve notlar, gruplar itibarıyla serbest muhasebeci mali müşavirler için de geçerlidir; bu yüzden defter tutma ücretleri Ek-1-A Tablo I'den alınır.</p>
-<p>Tarife <strong>asgari</strong> ücreti gösterir: taraflar işin niteliğine göre daha yüksek bir ücret kararlaştırabilir, ancak notlarda sayılan indirimler dışında tarifenin altına inilemez. Tarifedeki ücretler <strong>aylık ve KDV dahildir</strong> (Ek-1-C Not 2).</p>
+<p>3568 sayılı Kanun'un 46. maddesine göre meslek mensuplarının asgari ücreti her yıl tarifeyle belirlenir. 2026 yılı tarifesi 17.12.2025 tarihli ve 33110 sayılı Resmî Gazete'de yayımlanmış ve 01.01.2026'da yürürlüğe girmiştir. Tarifenin Ek-2 Not 1 hükmüne göre serbest muhasebecilik tarifesindeki ücretler ve notlar, gruplar itibarıyla serbest muhasebeci mali müşavirler için de geçerlidir; bu yüzden defter tutma ücretleri Ek-1-A Tablo I'den alınır.</p>
+<p>Tarife <strong>asgari</strong> ücreti gösterir: daha yüksek ücret kararlaştırılabilir, notlardaki indirimler dışında altına inilemez. Tarifedeki ücretler <strong>aylık ve KDV dahildir</strong> (Ek-1-C Not 2).</p>
 
 <h2>Ücret nasıl belirlenir?</h2>
 <ol>
@@ -27,7 +27,7 @@ return [
 </ol>
 
 <h2>Örnek hesaplama</h2>
-<p>İstanbul'da faaliyet gösteren, 2 işçi çalıştıran ve hizmet işiyle uğraşan bir limited şirketin aylık asgari defter tutma ücreti 1. grup, "limited — hizmet", 1–3 işçi sütunundan <strong>3.864 TL</strong>'dir (KDV dahil). Bu tutar serbest meslek makbuzunda şöyle ayrışır:</p>
+<p>İstanbul'da faaliyet gösteren, 2 işçi çalıştıran ve hizmet işiyle uğraşan bir limited şirketin aylık asgari defter tutma ücreti 1. grup, "limited — hizmet", 1–3 işçi sütunundan <strong>3.864 TL</strong>'dir (KDV dahil). Tutar serbest meslek makbuzunda şöyle ayrışır:</p>
 <ul>
 <li>KDV hariç brüt ücret = 3.864 / 1,20 = <strong>3.220,00 TL</strong></li>
 <li>KDV (%20) = 644,00 TL</li>
@@ -36,7 +36,7 @@ return [
 </ul>
 <p>Aynı şirketin dış ticaret işlemi (Not 3.5, %10) ve merkez dışında bir şubesi (Not 3.1, %20) varsa ilaveler toplamı %30 olur: 3.864 × 1,30 = <strong>5.023,20 TL</strong>. Bu tutarın KDV hariç karşılığı 4.186 TL, KDV'si ve stopajı 837,20'şer TL'dir.</p>
 <p>Basit usulde işçisiz bir esnafın 1. gruptaki aylık ücreti 313 TL, 2–4. gruplarda 229 TL'dir. Erzurum'da (3. grup) işçisiz alım-satım işiyle uğraşan ve 2026'da ilk kez gerçek usule geçen bir işletme defteri mükellefi için tarife ücreti 887 TL, Not 4.4 indirimiyle <strong>443,50 TL</strong>'dir.</p>
-<p>Kooperatif ücretleri 50 üyeye kadar geçerlidir. İstanbul'da işçisiz, 120 üyeli bir üretim-satış ve yapı kooperatifinde (ihale usulü) aşan üye sayısı 70'tir; 70 / 50 = 1,4 kesri tama yürütülerek 2 dilim, yani %20 ilave uygulanır: 4.436 × 1,20 = <strong>5.323,20 TL</strong>.</p>
+<p>Kooperatif ücretleri 50 üyeye kadardır. İstanbul'da işçisiz, 120 üyeli bir üretim-satış ve yapı kooperatifinde (ihale usulü) aşan üye sayısı 70'tir; 70 / 50 = 1,4 kesri tama yürütülerek 2 dilim, yani %20 ilave uygulanır: 4.436 × 1,20 = <strong>5.323,20 TL</strong>.</p>
 
 <h2>İlaveler ve indirimler</h2>
 <table>
@@ -60,7 +60,7 @@ return [
 <p>Tarife, birden fazla ilave veya indirimin birlikte nasıl uygulanacağını ayrıca düzenlememiştir. Araç ilave oranlarını toplayarak tarife ücretine ekler, indirimleri ise bulunan tutara sırayla uygular. Not 3.1 şube ilavesinin "sözleşmedeki ücretin" %60'ını geçemeyeceğini söyler; araç bu tavanı tarife ücretine uygular. Nüfus artırımında hangi ilin hangi dilime girdiği tarifede sayılmadığından dilimi siz seçersiniz. Enflasyon düzeltmesi ilavesi (Not 3.7) ve gerçek usule geçiş indirimi (Not 4.4) basit usul satırlarında seçilemez. Not 3.10 uyarınca vakıf ve derneklerin iktisadi işletmeleri ticari işletmeler gibi ücretlendirilir; bunlar için faaliyetine uygun işletme defteri veya bilanço satırını seçin. Ayni sermaye artırımı ilavesi (Not 3.9) defter tutma ücretiyle ilgili değildir; sermaye artırımı kalemiyle birlikte "Beyanname ve işlem ücretleri" kipinde uygulanır.</p>
 
 <h2>Beyanname ve işlem ücretleri</h2>
-<p>Aracın ikinci kipi, defter tutma dışındaki hizmetlerin 2026 asgari ücretini hesaplar. Kalemler üç bölümden gelir:</p>
+<p>Aracın ikinci kipi defter tutma dışındaki hizmetlerin 2026 asgari ücretini hesaplar; kalemler üç bölümden gelir:</p>
 <ul>
 <li><strong>Tablo II (Ek-1-B) — beyanname ve bildirimler:</strong> yıllık gelir vergisi, kurumlar vergisi, KDV-ÖTV-muhtasar, banka hesap vaziyeti ve diğer bildirimler, imzalatma zorunluluğu olmayan e-beyannamelerin gönderilmesi. Ücret il grubuna göre değişir.</li>
 <li><strong>Tablo III (Ek-1-B) — işlemler:</strong> şirket ve şube kuruluşu, adres değişikliği, pay devri, ana sözleşme değişikliği, sermaye artırımı, birleşme-bölünme-nevi değişikliği, genel kurul, sermaye ve öz sermaye tespit raporları, barkod-marka-teşvik işlemleri, KOSGEB ve TÜİK işlemleri, vergi iadesi, istisna, tecil-terkin ve düzeltme takibi, vergi ve SGK danışmanlığı, uzlaşma.</li>
@@ -77,23 +77,23 @@ return [
 <tr><td>Kredi tespiti</td><td>A (aktif toplamı) ve B (kredi tutarı) dilimleri; toplam 26.415 TL'yi aşmazsa yüksek olan, aşarsa taraflar seçer; en az 12.914 TL</td></tr>
 </tbody>
 </table>
-<p>Bu kipte uygulanan notlar: ayni sermaye artırımında sermaye artırımı ücretine %50 ilave (Not 3.9); işletme defteri ve serbest meslek kazanç defteri mükelleflerinde yıllık gelir vergisi beyannamesi ücreti %50 indirimli (Not 4.1, mükellef türü seçiminden kendiliğinden); 50.000 nüfusun altındaki ilçelerde maktu ücretler %25 eksik (Not 4.3); ilk kez gerçek usule geçenlerde ve şehir içi yolcu taşımacılığında Tablo II ücretleri %50 / %25 indirimli (Not 4.4, 4.6); engelli müşteride tüm ücretler %25 indirimli (Not 4.5). Seçilen indirim kalemin kapsamında değilse uygulanmaz ve sonuçta belirtilir.</p>
+<p>Bu kipte uygulanan notlar: ayni sermaye artırımında sermaye artırımı ücretine %50 ilave (Not 3.9); işletme defteri ve serbest meslek kazanç defteri mükelleflerinde yıllık gelir vergisi beyannamesi ücreti %50 indirimli (Not 4.1, mükellef türü seçiminden kendiliğinden); 50.000 nüfusun altındaki ilçelerde maktu ücretler %25 eksik (Not 4.3); ilk kez gerçek usule geçenlerde ve şehir içi yolcu taşımacılığında Tablo II ücretleri %50 / %25 indirimli (Not 4.4, 4.6); engelli müşteride tüm ücretler %25 indirimli (Not 4.5). Kapsam dışı indirim uygulanmaz ve sonuçta belirtilir.</p>
 <p><strong>Örnek:</strong> Ankara'da (1. grup) bir limited şirketin kuruluş ücreti (III-1-D) 5.209 TL'dir; KDV hariç 4.340,83 TL, KDV 868,17 TL. Hakkari'de (4. grup) anonim şirketin ayni sermaye artırımı 9.044 × 1,50 = <strong>13.566 TL</strong>; Van'da (3. grup) 3 saatlik vergi ve SGK danışmanlığı 1.774 × 3 = 5.322 TL'dir. 400.000 TL'lik vergi iadesinin takibinde ücret %3 ile 12.000 TL, 100.000 TL'lik iadede 3.000 TL hesaplanır ve en az ücret olan 5.130 TL uygulanır.</p>
-<p>Defterini tutan meslek mensubuna gelir, kurumlar, muhtasar, ÖTV ve KDV beyannamelerini imzalatan mükellef ayrıca beyanname imzalatma ücreti ödemez (Not 1). Tablo II ve III'teki ücretler ve notlar yeminli mali müşavirler için de geçerlidir (Ek-2 Not 2); YMM tasdik ücretleri için <a href="/araclar/ymm-tasdik-ucreti-hesaplama">YMM Tasdik Ücreti Hesaplama</a> aracına bakın.</p>
+<p>Tablo II ve III'teki ücretler ve notlar yeminli mali müşavirler için de geçerlidir (Ek-2 Not 2); YMM tasdik ücretleri için <a href="/araclar/ymm-tasdik-ucreti-hesaplama">YMM Tasdik Ücreti Hesaplama</a> aracına bakın.</p>
 
 <h2>KDV ve stopaj</h2>
-<p>Serbest meslek faaliyeti olarak yürütülen muhasebe hizmeti genel oranda (%20) KDV'ye tabidir. Müşteri Gelir Vergisi Kanunu md. 94 kapsamında tevkifat yapmakla yükümlüyse (şirketler, bilanço veya işletme esasına göre defter tutan gerçek kişiler, serbest meslek erbabı gibi) KDV hariç brüt ücret üzerinden %20 gelir vergisi stopajı keser ve muhtasar beyannameyle öder. Kazancı basit usulde tespit edilenler tevkifat yapmaz. Apartman ve site yönetimi satırında stopaj kutusu varsayılan olarak kapalıdır; yönetimin tevkifat yükümlülüğü olup olmadığını kontrol ederek işaretleyin. Tek bir makbuzun ayrıntılı dökümü için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">Serbest Meslek Makbuzu Hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Muhasebe hizmeti genel oranda (%20) KDV'ye tabidir. Müşteri Gelir Vergisi Kanunu md. 94 kapsamında tevkifat yapmakla yükümlüyse (şirketler, bilanço veya işletme esasına göre defter tutan gerçek kişiler, serbest meslek erbabı gibi) KDV hariç brüt ücret üzerinden %20 gelir vergisi stopajı keser ve muhtasar beyannameyle öder. Basit usuldekiler tevkifat yapmaz. Apartman ve site yönetiminde stopaj kutusu kapalı gelir; yönetim tevkifat yükümlüsüyse işaretleyin. Tek bir makbuzun ayrıntılı dökümü için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">Serbest Meslek Makbuzu Hesaplama</a> aracını kullanabilirsiniz.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Gelir, kurumlar, muhtasar, ÖTV ve KDV beyannamelerini meslek mensubuna imzalatan mükellefler, defter tutma ücreti dışında ayrıca beyanname imzalatma ücreti ödemez (Ek-1-C Not 1). Diğer beyanname ve hizmetlerin ücretleri Tablo II ve III'te ayrıca gösterilir.</li>
+<li>Gelir, kurumlar, muhtasar, ÖTV ve KDV beyannamelerini meslek mensubuna imzalatan mükellefler, defter tutma ücreti dışında ayrıca beyanname imzalatma ücreti ödemez (Ek-1-C Not 1). Diğer hizmetler Tablo II ve III'tedir.</li>
 <li>Asgari ücret uygulamasında hizmetin yapıldığı yılın tarifesi esas alınır.</li>
-<li>Tutarlar resmî tarifeden alınmıştır; son kontrol tarihi 02.12.2026. Yıl içinde değişiklik yapılırsa Resmî Gazete'deki metin esastır.</li>
+<li>Tutarlar resmî tarifeden alınmıştır; son kontrol tarihi 02.12.2026.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3568&amp;MevzuatTur=1&amp;MevzuatTertip=5">3568 sayılı Kanun</a> md. 46 ve tarifenin 1. maddesinde atıf yapılan 2/1/1990 tarihli Yönetmelik; 2026 Yılı Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Asgari Ücret Tarifesi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251217.htm">RG 17.12.2025/33110</a>, Ek-1-A Tablo I, Ek-1-B Tablo II ve III, Ek-1-C Notlar, Ek-2 ve notları).</p>
-<p>Bu sayfa bilgilendirme amaçlıdır; tarifenin uygulanmasında Resmî Gazete'deki metin ve meslek odalarının ücret soru belgesi esastır. KDV: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Kanun</a> md. 28; stopaj: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94/2-b.</p>
+<p>Uygulamada Resmî Gazete'deki metin ve meslek odalarının ücret soru belgesi esastır. KDV: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Kanun</a> md. 28; stopaj: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94/2-b.</p>
 HTML,
     'faq' => [
         ['q' => 'SMMM ücret tarifesindeki tutarlar KDV dahil mi?', 'a' => 'Evet. 2026 tarifesinin Ek-1-C Not 2 hükmüne göre tarifedeki ücretler aylık ve KDV dahildir. 3.864 TL\'lik ücretin KDV hariç karşılığı 3.220 TL\'dir.'],

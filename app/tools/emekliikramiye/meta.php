@@ -12,11 +12,11 @@ return [
     'intro' => 'Memur emekli ikramiyesi, her tam fiili hizmet yılı için emekli aylığına esas tutarın bir aylığı olarak ödenir. Tutar emeklilik tarihindeki katsayılara bağlıdır.',
     'content' => <<<'HTML'
 <h2>Memur emekli ikramiyesi nasıl hesaplanır?</h2>
-<p>Emekli ikramiyesi, 5434 sayılı T.C. Emekli Sandığı Kanunu'nun 89. maddesine göre emekli aylığı bağlanan ya da toptan ödeme yapılan iştirakçiye, <strong>her tam fiili hizmet yılı için</strong> emekli aylığına esas tutarın bir aylığı olarak ödenir. 1 Ekim 2008'den sonra ilk kez kamu görevine başlayan 4/1-c'liler için de aynı yöntem 5434 ek madde 82 ile uygulanır. Hesap iki adımdan oluşur: bir yıllık tutarın bulunması ve tam yıl sayısıyla çarpılması.</p>
+<p>Emekli ikramiyesi, 5434 sayılı T.C. Emekli Sandığı Kanunu'nun 89. maddesine göre emekli aylığı bağlanan ya da toptan ödeme yapılan iştirakçiye, <strong>her tam fiili hizmet yılı için</strong> emekli aylığına esas tutarın bir aylığı olarak ödenir. 1 Ekim 2008'den sonra ilk kez kamu görevine başlayan 4/1-c'liler için de aynı yöntem 5434 ek madde 82 ile uygulanır.</p>
 <ol>
-<li><strong>Katsayılar:</strong> Emeklilik tarihinin düştüğü yarıyılın memur aylık katsayısı ve taban aylık katsayısı alınır. Yan ödeme katsayısı ikramiyede kullanılmaz.</li>
+<li><strong>Katsayılar:</strong> Emeklilik tarihinin düştüğü yarıyılın memur aylık katsayısı ve taban aylık katsayısı alınır.</li>
 <li><strong>Göstergeler:</strong> Derece ve kademeden 657 sayılı Kanun'un 43. maddesindeki I sayılı cetvelle aylık gösterge bulunur (ör. 1. derece 4. kademe 1500). Ek gösterge kadroya göre eklenir. Kıdem aylığı göstergesi her hizmet yılı için 20, en çok 25 yıl için 500'dür.</li>
-<li><strong>Ek madde 70/b tutarı:</strong> En yüksek devlet memuru aylığının (gösterge 1500 + ek gösterge 8000) aylık katsayıyla çarpımı, memurun kendi ek göstergesine göre belirlenen oranla çarpılır.</li>
+<li><strong>Ek madde 70/b tutarı:</strong> En yüksek devlet memuru aylığı (gösterge 1500 + ek gösterge 8000) × aylık katsayı × memurun ek göstergesine göre oran.</li>
 <li><strong>Tam yıl:</strong> Tam yıla ulaşmayan ay ve gün ikramiyeye girmez; daha önce ikramiyesi ödenmiş yıllar düşülür.</li>
 </ol>
 
@@ -40,6 +40,10 @@ return [
 <p><strong>Örnek 2 (öğretmen, 1/4, ek gösterge 3600, 30 yıl, Temmuz 2026):</strong> oran %145; bir yıllık tutar <strong>56.320,46 TL</strong>, ikramiye <strong>1.689.613,80 TL</strong>.</p>
 <p><strong>Örnek 3 (3/5, ek göstergesiz, 22 yıl, Ocak 2026):</strong> gösterge 1210, kıdem göstergesi 440, oran %55; bir yıllık tutar <strong>32.264,41 TL</strong>, ikramiye <strong>709.817,02 TL</strong>.</p>
 <p><strong>Örnek 4 (1/1, ek gösterge 2200, 24 yıl 8 ay, Temmuz 2026):</strong> 8 ay hesaba girmez, 24 yıl esas alınır; bir yıllık tutar 40.329,01 TL, ikramiye <strong>967.896,24 TL</strong>.</p>
+<p>Örnek 5 (30 yılı aşan hizmet; öğretmen 1/4, ek gösterge 3600, 35 tam yıl, Temmuz 2026): bir yıllık tutar Örnek 2'deki gibi 56.320,46 TL'dir. 35 yılın tamamı hesaba girer: 56.320,46 × 35 = 1.971.216,10 TL. Eski 30 yıl sınırıyla 1.689.613,80 TL ödenirdi; aradaki 281.602,30 TL, iptal kararından sonra ödenen beş yılın karşılığıdır.</p>
+
+<h2>SSK ve Bağ-Kur emeklisine ikramiye ödenir mi?</h2>
+<p>Hayır. Emekli ikramiyesi (5434 sayılı Kanun md. 89) yalnız emekli aylığı 4/1-c (memur) statüsünden bağlananlara ödenir; 5510 sayılı Kanun 4/1-a (eski SSK) ve 4/1-b (Bağ-Kur) sigortalılarına ikramiye öngörmez. İşçinin karşılığı kıdem tazminatıdır: emekli aylığı almak amacıyla işten ayrılan ve en az bir yıl kıdemi olan işçiye işveren kıdem tazminatı öder (1475 sayılı İş Kanunu md. 14/1-4). Kıdem tazminatının bir yıllık üst sınırı da yukarıdaki en yüksek devlet memuru tutarına bağlıdır. Bağ-Kur'dan emekli olan kendi adına çalışanın işvereni olmadığı için ikisi de doğmaz.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
@@ -47,7 +51,7 @@ return [
 <li><strong>Küsurat ayları tam yıl saymak:</strong> Kanun "her tam fiili hizmet yılı" der; altı aydan fazla küsuratın tam yıl sayıldığına ilişkin resmî bir düzenleme bulunamadı.</li>
 <li><strong>Yan ödeme katsayısını kullanmak:</strong> İkramiye hesabında yalnız aylık ve taban aylık katsayıları kullanılır.</li>
 <li><strong>İtibari hizmeti eklemek:</strong> 5510 md. 49'daki itibari hizmet süresi ikramiye hesabında dikkate alınmaz. Fiili hizmet süresi zammının durumu için SGK'ya danışın.</li>
-<li><strong>Yanlış dönemi seçmek:</strong> Temmuz'da yapılan katsayı artışı yalnız 1 Temmuz ve sonrasında ilişiği kesilenlere uygulanır.</li>
+<li><strong>Yanlış dönemi seçmek:</strong> Temmuz katsayı artışı yalnız 1 Temmuz ve sonrasında ilişiği kesilenlere uygulanır.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
@@ -69,6 +73,8 @@ HTML,
         ['q' => 'Kıdem tazminatı tavanı ile emekli ikramiyesi arasında ne ilişki var?', 'a' => 'Kıdem tazminatı tavanı, en yüksek devlet memuruna bir hizmet yılı için ödenecek azami emekli ikramiyesidir. Gösterge 1500, ek gösterge 8000 ve 25 yıl kıdemle hesaplanan bir yıllık tutar tavana eşittir.'],
         ['q' => 'Daha önce ikramiye aldıysam yeniden ikramiye alır mıyım?', 'a' => 'Emekli ikramiyesini aldıktan sonra yeniden göreve dönenlere, tekrar emekliye ayrıldıklarında yalnız sonradan geçen hizmetleri için ikramiye ödenir. Daha önce ödenmiş yılları gelişmiş ayarlardaki alana girin.'],
         ['q' => 'Emekli ikramiyesinden vergi kesilir mi?', 'a' => 'Emekli ikramiyesinin gelir vergisinden istisna olduğu kabul edilir ve uygulamada brüt tutar ödenir. Araç brüt tutarı gösterir; kesin ödemeyi SGK belirler.'],
+        ['q' => 'SSK ya da Bağ-Kur\'dan emekli olana emekli ikramiyesi ödenir mi?', 'a' => 'Hayır. Emekli ikramiyesi 5434 sayılı Kanun md. 89\'a dayanır ve emekli aylığı memur (4/1-c) statüsünden bağlananlara ödenir. 4/1-a\'dan emekli olan işçinin karşılık gelen hakkı, emeklilik için işten ayrılırken işverenden aldığı kıdem tazminatıdır (1475 sayılı Kanun md. 14/1-4). Bağ-Kur emeklisine ikramiye ödenmez.'],
+        ['q' => 'Emekli maaşı ile emekli ikramiyesi arasındaki fark nedir?', 'a' => 'İkramiye, emeklilikte bir kez ödenen toplu paradır: bir yıllık tutar tam hizmet yılı sayısıyla çarpılır. Emekli aylığı ise her ay ödenir ve hizmet süresine, aylık bağlama oranına ve hizmetin 2008 öncesine ya da sonrasına düşmesine göre ayrı kurallarla hesaplanır. Aylık tahmini için Emekli Maaşı Hesaplama aracı kullanılabilir.'],
         ['q' => 'Fiili hizmet süresi zammı ikramiyeye eklenir mi?', 'a' => 'İtibari hizmet süresi kanunen hariçtir; fiili hizmet süresi zammının ikramiyeye etkisi kişinin durumuna göre değişir. Araç girdiğiniz süreyi kullanır, zammı kendiliğinden eklemez.'],
     ],
     'settings' => [

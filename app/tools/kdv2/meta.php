@@ -11,7 +11,7 @@ return [
     'intro' => 'Yurt dışındaki bir firmadan alınıp Türkiye\'de yararlanılan hizmetin KDV\'sini yabancı firma değil alıcı öder ve sorumlu sıfatıyla (KDV-2) beyan eder. Çifte vergilendirmeyi önleme anlaşmasındaki stopaj oranını kendiniz girebilirsiniz.',
     'content' => <<<'HTML'
 <h2>KDV-2 nedir?</h2>
-<p>Türkiye'de ikametgâhı, işyeri, kanuni merkezi ve iş merkezi bulunmayan bir yabancı firmadan hizmet aldığınızda ve hizmetten Türkiye'de yararlandığınızda, KDV'yi yabancı firma değil hizmeti alan siz ödersiniz (KDVK md. 9/1). Bu "sorumlu sıfatıyla" ödenen KDV, <strong>2 No.lu KDV beyannamesiyle</strong> beyan edilir; ödendikten sonra aynı tutar 1 No.lu beyannamede indirilecek KDV olarak dikkate alınır. Tevkifat tamdır: KDV'nin tamamı alıcıca beyan edilir.</p>
+<p>Türkiye'de ikametgâhı, işyeri, kanuni merkezi ve iş merkezi bulunmayan bir yabancı firmadan hizmet aldığınızda ve hizmetten Türkiye'de yararlandığınızda, KDV'yi yabancı firma değil hizmeti alan siz ödersiniz (KDVK md. 9/1). Bu "sorumlu sıfatıyla" ödenen KDV, <strong>2 No.lu KDV beyannamesiyle</strong> beyan edilir; ödendikten sonra 1 No.lu beyannamede indirilir. Tevkifat tamdır: KDV'nin tamamı alıcıca beyan edilir.</p>
 <p>Ödeme dar mükellef bir kuruma ya da kişiye yapılıyorsa ve ödemenin niteliği vergi kesintisine konuysa (serbest meslek kazancı, gayrimaddi hak bedeli, internet reklam hizmeti, gayrimenkul kirası gibi) ayrıca stopaj yapılır ve muhtasar beyannameyle beyan edilir.</p>
 
 <h2>Nasıl hesaplanır?</h2>
@@ -59,7 +59,7 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94 ve 2009/14592 sayılı BKK</li>
 <li>11344 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260519.htm">RG 19.05.2026/33258</a>; yalnız nükleer santral istihkakına %1 bendi ekledi)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Ödemenin niteliği ve anlaşma hükümleri her işlemde ayrıca değerlendirilmelidir. Stopaj oranları son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
+<p>Stopaj oranları son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
 
 <h2>Yurt dışı hizmet alımında öbür vergiler</h2>
 <ul>

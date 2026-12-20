@@ -8,7 +8,7 @@ return [
     'intro' => 'Kâr marjı kârı satış fiyatına, kâr oranı (markup) maliyete göre ölçer; bu yüzden aynı ürün için markup her zaman marjdan büyüktür. Tutarlar KDV dahil ya da hariç girilebilir.',
     'content' => <<<'HTML'
 <h2>Kâr marjı nasıl hesaplanır?</h2>
-<p>Kâr marjı, satış fiyatının yüzde kaçının kâr olarak işletmede kaldığını gösterir. Kâr oranı (markup ya da maliyet üzerine kâr) ise maliyetin üzerine yüzde kaç eklendiğini ifade eder. İkisi aynı kârı farklı tabana göre ölçer: marj <strong>satışa</strong>, markup <strong>maliyete</strong> göre hesaplanır. Bu nedenle aynı ürün için markup her zaman marjdan büyüktür ve fiyatlama yaparken hangi oranın kastedildiği açıkça belirtilmelidir.</p>
+<p>Kâr marjı, satış fiyatının yüzde kaçının kâr olarak işletmede kaldığını gösterir. Kâr oranı (markup ya da maliyet üzerine kâr) ise maliyetin üzerine yüzde kaç eklendiğini ifade eder. İkisi aynı kârı farklı tabana göre ölçer: marj <strong>satışa</strong>, markup <strong>maliyete</strong> göre hesaplanır. Bu yüzden markup her zaman marjdan büyüktür; fiyatlamada hangisinin kastedildiği açık yazılmalıdır.</p>
 <p>Araç dört farklı soruyu yanıtlar: maliyet ve satış fiyatı bilindiğinde marj ve markup nedir; maliyet ve hedef marj bilindiğinde satış fiyatı ne olmalıdır; maliyet ve markup bilindiğinde satış fiyatı nedir; satış fiyatı ve hedef marj bilindiğinde ürün en fazla kaça alınabilir.</p>
 
 <h2>Formül</h2>
@@ -21,7 +21,7 @@ return [
 <li>Satış fiyatı ve marjdan azami maliyet = satış fiyatı × (1 − marj / 100)</li>
 <li>Dönüşüm: markup = marj / (1 − marj) · marj = markup / (1 + markup) (oranlar ondalık olarak)</li>
 </ul>
-<p>Tutarları KDV dahil girdiğinizde araç önce KDV'yi ayrıştırır: KDV hariç tutar = KDV dahil tutar / (1 + KDV oranı). KDV işletme için gelir ya da gider değil, devlete aktarılan bir vergidir; bu yüzden kâr ve oranlar her zaman KDV hariç tutarlarla hesaplanır. Sonuçta satış fiyatının KDV dahil karşılığı da gösterilir.</p>
+<p>Tutarları KDV dahil girdiğinizde araç önce KDV'yi ayrıştırır: KDV hariç tutar = KDV dahil tutar / (1 + KDV oranı). KDV işletmenin geliri ya da gideri olmadığından kâr ve oranlar KDV hariç tutarlarla hesaplanır; satış fiyatının KDV dahil karşılığı da gösterilir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>KDV hariç 800 TL'ye alınan bir ürün KDV hariç 1.000 TL'ye satılıyor:</p>
@@ -31,11 +31,11 @@ return [
 <li>Markup = 200 / 800 × 100 = <strong>%25</strong></li>
 <li>%20 KDV ile satış fiyatı = 1.000 × 1,20 = <strong>1.200 TL</strong></li>
 </ul>
-<p>Aynı ürün için %30 marj hedefleniyorsa satış fiyatı 800 / (1 − 0,30) = <strong>1.142,86 TL</strong> olmalıdır. Maliyetin üzerine %30 eklemek ise 800 × 1,30 = 1.040 TL eder ve bu fiyatta marj yalnızca %23,08'dir. Fiyat listelerinde sık yapılan hata, hedef marj yerine maliyete aynı yüzdeyi eklemektir.</p>
+<p>Aynı ürün için %30 marj hedefleniyorsa satış fiyatı 800 / (1 − 0,30) = <strong>1.142,86 TL</strong> olmalıdır. Maliyetin üzerine %30 eklemek ise 800 × 1,30 = 1.040 TL eder ve bu fiyatta marj yalnızca %23,08'dir. Sık hata, hedef marj yerine maliyete aynı yüzdeyi eklemektir.</p>
 <p>Fiyatlar KDV dahil girilirse: %20 KDV dahil 960 TL alış ve 1.200 TL satış, KDV ayrıştırıldığında yine 800 TL ve 1.000 TL'ye karşılık gelir; marj %20, markup %25 olarak bulunur.</p>
 
 <h2>Satış fiyatından azami alış maliyeti</h2>
-<p>Piyasa fiyatı belli olan bir ürün için tedarikçiyle pazarlık yaparken soru tersine döner: hedef marjı korumak için ürün en fazla kaça alınabilir? KDV hariç 1.500 TL'ye satılabilen bir ürün için %25 marj hedefleniyorsa azami maliyet 1.500 × (1 − 0,25) = <strong>1.125 TL</strong> olur. Bu maliyetin %20 KDV dahil karşılığı 1.350 TL, satış fiyatınınki 1.800 TL'dir. Bu fiyatlarda kâr 375 TL, markup %33,33'tür.</p>
+<p>Piyasa fiyatı belli üründe tedarikçi pazarlığında soru tersine döner: hedef marj için ürün en fazla kaça alınabilir? KDV hariç 1.500 TL'ye satılabilen bir ürün için %25 marj hedefleniyorsa azami maliyet 1.500 × (1 − 0,25) = <strong>1.125 TL</strong> olur. Bu maliyetin %20 KDV dahil karşılığı 1.350 TL, satış fiyatınınki 1.800 TL'dir. Bu fiyatlarda kâr 375 TL, markup %33,33'tür.</p>
 
 <h2>Komisyon ve kesintilerin marja etkisi</h2>
 <p>800 TL'ye alınıp 1.000 TL'ye satılan üründe satış kanalı %3 komisyon kesiyorsa işletmeye kalan net satış tutarı 970 TL'dir. Hesap 970 TL üzerinden yapıldığında kâr 170 TL'ye, marj %20'den <strong>%17,53</strong>'e, markup %25'ten %21,25'e düşer. Pazar yeri, kart ödeme ve kargo kesintileri çoğu zaman marjı birkaç puan aşağı çeker; fiyat listesi bu net tutara göre kurulmalıdır.</p>
@@ -52,7 +52,7 @@ return [
 <tr><td>%50</td><td>%100,00</td><td>1.600,00 TL</td></tr>
 </tbody>
 </table>
-<p>Tablo, marj yükseldikçe aynı marjı elde etmek için gereken markup'ın hızla arttığını gösterir.</p>
+<p>Marj yükseldikçe gereken markup hızla artar.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
@@ -60,7 +60,7 @@ return [
 <li>Kâr marjı %100'e ulaşamaz; %100 marj, maliyetin sıfır olduğu anlamına gelir. Markup için böyle bir üst sınır yoktur.</li>
 <li>Alış ve satışta farklı KDV oranı uygulanıyorsa tutarları KDV hariç girin. KDV dahil seçeneğinde seçilen oran hem maliyete hem satış fiyatına uygulanır.</li>
 <li>İskonto, komisyon ve kart ödeme kesintileri satış fiyatını düşürür. Hedef marjı tutturmak için bu kesintileri düştükten sonraki net satış tutarını girin.</li>
-<li>Satış fiyatı maliyetin altındaysa kâr ve oranlar eksi çıkar; bu durum zararlı satışı gösterir.</li>
+<li>Satış fiyatı maliyetin altındaysa kâr ve oranlar eksi çıkar.</li>
 </ul>
 
 <h2>İlgili hesaplamalar</h2>

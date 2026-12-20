@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Resmî tatilde çalışınca ne ödenir?</h2>
 <p>Ulusal bayram ve genel tatil günleri 2429 sayılı Kanun'da sayılır: 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos, 29 Ekim (28 Ekim öğleden sonra), Ramazan Bayramı ile Kurban Bayramı ve bunların arifeleri (öğleden sonra). İş Kanunu'nun 47. maddesine göre işçi bu günlerde çalışmazsa o günün ücreti hiçbir iş karşılığı olmadan ödenir. Tatil yapmayıp çalışırsa, aylık ücretine ek olarak <strong>çalıştığı her gün için bir günlük ücret daha</strong> alır. Uygulamada bu ödemeye "bayram mesaisi" ya da "genel tatil ücreti" denir.</p>
-<p>Aylık ücretli bir çalışanın tatil günü ücreti aylık maaşın içinde zaten ödendiği için bordroya eklenen kalem yalnızca bu ilave bir günlük ücrettir. Bu yüzden tatilde çalışılan gün için toplamda iki günlük ücret alınmış olur. Araç da yalnızca bu ek kalemi hesaplar.</p>
+<p>Aylık ücretlide tatil günü ücreti maaşın içinde ödendiği için bordroya yalnız bu ilave günlük ücret eklenir; çalışılan tatil günü için toplam iki günlük ücret alınmış olur. Araç bu ek kalemi hesaplar.</p>
 
 <h2>Formül</h2>
 <ol>
@@ -21,7 +21,7 @@ return [
 <li><strong>Kısmi çalışma:</strong> tatil gününde yalnızca birkaç saat çalışıldıysa saat ücreti (günlük ücret / 7,5) × çalışılan saat esas alınır.</li>
 <li><strong>Brüt ek ücret:</strong> <code>günlük ücret × gün sayısı + saat ücreti × kısmi saat</code>.</li>
 </ol>
-<p>Ek ücret, ödendiği ayın ücretine eklenir. SGK işçi payı (%14) ve işsizlik sigortası işçi payı (%1) kesilir. Gelir vergisi o ayın kümülatif matrahına göre bulunur. Damga vergisi binde 7,59'dur. Asgari ücret istisnası ayda bir kez uygulanır. Araç bu nedenle o ayın bordrosunu ek ücretle ve ek ücret olmadan iki kez hesaplar. İki bordro arasındaki fark, ek ücretin kesintisidir.</p>
+<p>Ek ücret, ödendiği ayın ücretine eklenir. SGK işçi payı (%14) ve işsizlik sigortası işçi payı (%1) kesilir. Gelir vergisi o ayın kümülatif matrahına göre bulunur. Damga vergisi binde 7,59'dur. Asgari ücret istisnası ayda bir kez uygulanır. Araç bu yüzden o ayın bordrosunu ek ücretli ve ek ücretsiz iki kez hesaplar; fark, ek ücretin kesintisidir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Aylık brüt ücreti 45.000 TL olan bir çalışan Mayıs 2026'da 1 Mayıs, 19 Mayıs, Kurban Bayramı arifesinin öğleden sonrası (26 Mayıs) ve bayramın 1. ve 2. günlerinde (27–28 Mayıs) çalışmıştır. Yıl başından beri her ay aynı ücreti almıştır.</p>
@@ -41,7 +41,7 @@ return [
 <p>Aynı çalışan 29 Ekim'de yalnızca 4 saat çalışmış olsaydı ek ücret 200 TL saat ücreti × 4 = 800,00 TL brüt olurdu.</p>
 
 <h2>2026 yılı resmî tatilleri</h2>
-<p>Araçtaki gün listesi sitenin beyanname takviminde ve iş günü hesabında kullanılan tatil verisinden gelir. Dinî bayram tarihleri Diyanet İşleri Başkanlığı takvimine dayanır. 2026'da Ramazan Bayramı 20–22 Mart (arife 19 Mart), Kurban Bayramı 27–30 Mayıs (arife 26 Mayıs) tarihlerindedir. Hafta sonuna denk gelen tatiller de listede yer alır. Örneğin 30 Ağustos 2026 Pazar gününe denk gelir.</p>
+<p>Araçtaki gün listesi sitenin beyanname takviminde ve iş günü hesabında kullanılan tatil verisinden gelir. Dinî bayram tarihleri Diyanet İşleri Başkanlığı takvimine dayanır. 2026'da Ramazan Bayramı 20–22 Mart (arife 19 Mart), Kurban Bayramı 27–30 Mayıs (arife 26 Mayıs) tarihlerindedir. Hafta sonuna denk gelen tatiller de listededir (ör. 30 Ağustos 2026 Pazar).</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

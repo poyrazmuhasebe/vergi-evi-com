@@ -8,7 +8,7 @@ return [
     'intro' => 'Tutarı yazıya çevirirken rakamlar sağdan üçerli gruplara ayrılır, her grup basamak adıyla okunur ve sonradan ekleme yapılmasın diye başa "Yalnız" yazılır: "Yalnız bin iki yüz otuz dört Türk lirası elli kuruş".',
     'content' => <<<'HTML'
 <h2>Tutar yazıya nasıl çevrilir?</h2>
-<p>Rakamla yazılan bir tutar, sağdan sola üçerli gruplara ayrılır ve her grup kendi basamak adıyla okunur: birler, bin, milyon, milyar, trilyon. Her üçlü grup önce yüzler, sonra onlar, en son birler basamağıyla yazılır. Lira kısmının ardından "Türk lirası", kuruş kısmının ardından "kuruş" eklenir ve metnin başına, sonradan ekleme yapılmasını önlemek için "Yalnız" yazılır.</p>
+<p>Rakamla yazılan bir tutar, sağdan sola üçerli gruplara ayrılır ve her grup kendi basamak adıyla okunur: birler, bin, milyon, milyar, trilyon. Her grup yüzler, onlar, birler sırasıyla yazılır. Lira kısmına "Türk lirası", kuruşa "kuruş" eklenir; sonradan ekleme yapılmasın diye başa "Yalnız" yazılır.</p>
 <ol>
 <li>Tutarı lira ve kuruş olarak ayırın: 1.234,50 TL için 1.234 lira ve 50 kuruş.</li>
 <li>Lira kısmını üçlü gruplara bölün: 1 | 234.</li>
@@ -44,14 +44,14 @@ return [
 <p>Birleşik yazımda kelimeler boşluksuz ve her biri büyük harfle başlayarak yazılır: 1.234,50 TL için <code>YalnızBinİkiYüzOtuzDörtTürkLirasıElliKuruş</code>. Büyük harf seçeneği Türkçe kurala uygun çevirir (i → İ, ı → I): <code>YALNIZ BİN İKİ YÜZ OTUZ DÖRT TÜRK LİRASI ELLİ KURUŞ</code>. Kısa birim seçeneğiyle "TL" ve "Kr." kısaltmaları kullanılır.</p>
 
 <h2>Belgelere göre kullanım</h2>
-<p>Yazıyla tutar en çok fatura, çek, bono (senet), makbuz ve tediye fişlerinde kullanılır. Faturada yazılacak tutar, KDV dahil genel toplamdır. Örneğin KDV hariç 27.525,00 TL'lik bir hizmetin %20 KDV ile genel toplamı 33.030,00 TL olur ve faturaya "Yalnız otuz üç bin otuz Türk lirası" yazılır. Genel toplamı önce <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> aracıyla bulup ardından bu araçla yazıya çevirebilirsiniz. Serbest meslek makbuzunda yazılacak tutar ise stopaj ve KDV hesabından sonra kalan tahsil edilen tutardır; bunun için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">serbest meslek makbuzu hesaplama</a> aracını kullanın.</p>
-<p>Senet ve çekte tutar genellikle hem rakamla hem yazıyla gösterilir. Taksitli satışlarda her senet için ayrı tutar yazıldığından, toplu satışlarda tutarları tek tek kontrol etmek hata riskini azaltır.</p>
+<p>Yazıyla tutar en çok fatura, çek, bono (senet), makbuz ve tediye fişlerinde kullanılır. Faturada yazılacak tutar, KDV dahil genel toplamdır. Örneğin KDV hariç 27.525,00 TL'lik hizmetin %20 KDV ile genel toplamı 33.030,00 TL'dir; faturaya "Yalnız otuz üç bin otuz Türk lirası" yazılır. Genel toplamı <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> aracıyla bulabilirsiniz. Serbest meslek makbuzunda yazılacak tutar ise stopaj ve KDV hesabından sonra kalan tahsil edilen tutardır; bunun için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">serbest meslek makbuzu hesaplama</a> aracını kullanın.</p>
+<p>Senet ve çekte tutar genellikle hem rakamla hem yazıyla gösterilir; taksitli satışta her senedin tutarını ayrı kontrol edin.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Çek ve senette yazıyla tutar, rakamla tutardan önemlidir. İkisi arasında fark varsa yazıyla gösterilen bedel geçerli sayılır; bu yüzden iki tutarın aynı olduğunu mutlaka kontrol edin.</li>
+<li>Çek ve senette yazıyla tutar, rakamla tutardan önemlidir. Fark varsa yazıyla gösterilen bedel geçerlidir; iki tutarın aynı olduğunu mutlaka kontrol edin.</li>
 <li>Elle doldurulan belgelerde birleşik yazım ya da metnin başına ve sonuna konan işaretler, araya kelime eklenmesini zorlaştırır.</li>
-<li>e-Fatura ve e-Arşiv faturada tutarın yazıyla gösterimi genellikle yazılım tarafından otomatik üretilir. Portal üzerinden <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> düzenlerken bu gösterimi faturanın görüntüsünde kontrol edin. Elle düzenlenen faturalarda bu aracın çıktısını kopyalayarak kullanabilirsiniz.</li>
+<li>e-Fatura ve e-Arşiv faturada yazıyla tutarı genellikle yazılım üretir; portaldan <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> düzenlerken görüntüde kontrol edin. Elle düzenlenen faturada bu aracın çıktısını kopyalayabilirsiniz.</li>
 <li>Araç 999 trilyon TL'ye kadar olan tutarları çevirir. Negatif tutarlar ve harf içeren girişler kabul edilmez.</li>
 <li>Yabancı para cinsinden belgelerde para biriminin adını (ör. "Avro", "ABD doları") elle düzeltin; araç yalnızca Türk lirası için yazım üretir.</li>
 </ul>

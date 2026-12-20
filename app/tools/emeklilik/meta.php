@@ -9,7 +9,7 @@ return [
     'intro' => 'Emeklilik için yaş, sigortalılık süresi ve prim günü birlikte aranır; hangisinin ne kadar olduğunu ilk sigortalılık tarihi belirler. Sonuç bir tahmindir.',
     'content' => <<<'HTML'
 <h2>Emeklilik tarihi nasıl hesaplanır?</h2>
-<p>Yaşlılık aylığı için üç şart birlikte aranır: yaş, sigortalılık süresi ve prim ödeme gün sayısı. Hangi şartın ne kadar olduğunu belirleyen bilgi, ilk kez sigortalı olduğunuz tarihtir. Türkiye'de bu tarih üç döneme ayrılır: 08.09.1999 ve öncesi, 09.09.1999 ile 30.04.2008 arası ve 01.05.2008 sonrası. Sınırlar 5510 sayılı Kanun geçici md. 9'da 4/a (SSK), 4/b (Bağ-Kur) ve 4/c (Emekli Sandığı) için aynı tarihlerle yazılıdır. Araç, girdiğiniz başlangıç tarihine göre dönemi bulur, her emeklilik seçeneği için şartların hangi tarihte tamamlanacağını hesaplar ve en erken tarihi gösterir.</p>
+<p>Yaşlılık aylığı için üç şart birlikte aranır: yaş, sigortalılık süresi ve prim ödeme gün sayısı. Şartları ilk kez sigortalı olduğunuz tarih belirler. Türkiye'de bu tarih üç döneme ayrılır: 08.09.1999 ve öncesi, 09.09.1999 ile 30.04.2008 arası ve 01.05.2008 sonrası. Sınırlar 5510 sayılı Kanun geçici md. 9'da 4/a (SSK), 4/b (Bağ-Kur) ve 4/c (Emekli Sandığı) için aynı tarihlerle yazılıdır. Araç başlangıç tarihinden dönemi bulur, her seçenek için şartların tamamlanacağı tarihi hesaplar ve en erkenini gösterir.</p>
 <h2>Dönemlere göre şartlar (4/a)</h2>
 <table>
 <thead><tr><th>İlk sigortalılık</th><th>Tam emeklilik</th><th>Yaştan (kısmi) emeklilik / alternatif şart</th></tr></thead>
@@ -28,7 +28,7 @@ return [
 <tr><td>01.05.2008 ve sonrası</td><td colspan="2">Kadın 58, erkek 60 yaş + 9000 gün; yaştan aylık: yaşın 3 fazlası + 5400 gün (5510 md. 28; 4/c için Tahsis Tebliği md. 8)</td></tr>
 </tbody>
 </table>
-<p>Araç 4/b ve 4/c için 2008 sonrası başlangıçlarda tarih hesaplar; 2008 öncesi başlangıçlarda şartlar hizmet yılı üzerinden tanımlandığından sonucu tarih olarak değil, yukarıdaki şartları gösteren bilgi notu olarak verir. 01.05.2008 – 30.09.2008 arasında 4/c kapsamında başlayanlarda şartlar 5510 md. 28'e göredir; aylık tutarı 5434 sayılı Kanuna göre hesaplanabilir.</p>
+<p>Araç 4/b ve 4/c için 2008 sonrası başlangıçlarda tarih hesaplar; 2008 öncesinde şartlar hizmet yılına bağlı olduğundan sonucu tarih değil, şartları gösteren bilgi notu olarak verir. 01.05.2008 – 30.09.2008 arasında 4/c kapsamında başlayanlarda şartlar 5510 md. 28'e göredir; aylık tutarı 5434 sayılı Kanuna göre hesaplanabilir.</p>
 <h3>1999 öncesi girişlerde prim günü tablosu</h3>
 <p>Tam emeklilikte gereken gün, 506 sayılı Kanun geçici md. 81/B'ye göre 23.05.2002 tarihindeki sigortalılık sürenize ve cinsiyetinize bağlıdır. Tablo ilk giriş tarihine çevrildiğinde:</p>
 <table>
@@ -55,7 +55,7 @@ return [
 <h2>Eksik gün nasıl tahmin edilir?</h2>
 <p>Eksik prim günü <code>şart − mevcut gün</code> olarak bulunur. Tamamlanma tarihi, yılda kaç gün prim ödeneceği varsayımına göre <code>bugün + eksik gün × 365 / yıllık gün</code> formülüyle tahmin edilir. Kesintisiz çalışan biri için yıllık gün 360'tır.</p>
 <h2>Örnek hesaplama</h2>
-<p>10.05.1977 doğumlu, ilk girişi 15.03.1995 olan ve 22.11.2026 itibarıyla 5.200 prim günü bulunan bir kadın 4/a sigortalı düşünelim. 23.05.2002'de sigortalılık süresi 7 yıl 2 ay olduğundan (24.05.1994 – 23.05.1995 girişliler) tam emeklilikte 20 yıl ve 5.750 gün aranır. 20 yıl 15.03.2015'te dolmuştur; eksik 550 gün, kesintisiz çalışmayla 558 takvim gününde, yani 02.06.2028'de tamamlanır. Yaştan emeklilikte 15 yıl ve 3.600 gün şartı sağlanmıştır; şartlar 24.05.2014'ten sonra tamamlandığı için yaş 58'dir ve 10.05.2035'te dolar. Bu sigortalı en erken 02.06.2028'de tam aylıkla emekli olabilir.</p>
+<p>Örnek: 10.05.1977 doğumlu, ilk girişi 15.03.1995, 22.11.2026 itibarıyla 5.200 prim günü olan kadın 4/a sigortalı. 23.05.2002'de sigortalılık süresi 7 yıl 2 ay olduğundan (24.05.1994 – 23.05.1995 girişliler) tam emeklilikte 20 yıl ve 5.750 gün aranır. 20 yıl 15.03.2015'te dolmuştur; eksik 550 gün, kesintisiz çalışmayla 558 takvim gününde, yani 02.06.2028'de tamamlanır. Yaştan emeklilikte 15 yıl ve 3.600 gün şartı sağlanmıştır; şartlar 24.05.2014'ten sonra tamamlandığı için yaş 58'dir ve 10.05.2035'te dolar. Bu sigortalı en erken 02.06.2028'de tam aylıkla emekli olabilir.</p>
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Sonuç bir tahmindir. Kesin emeklilik tarihinizi SGK hizmet dökümünüzle ve SGK'dan alacağınız emeklilik ön değerlendirmesiyle doğrulayın.</li>

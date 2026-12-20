@@ -11,11 +11,11 @@ return [
     'intro' => 'Yabancı kaynakları öz kaynağını aşan işletme, aşan kısma isabet eden finansman giderinin %10\'unu matrahtan indiremez; bu tutar kanunen kabul edilmeyen gider olur.',
     'content' => <<<'HTML'
 <h2>Finansman gider kısıtlaması nedir?</h2>
-<p>Yabancı kaynakları öz kaynaklarını aşan işletmeler, işletmede kullandıkları yabancı kaynaklara ait faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzeri giderlerin, aşan kısma isabet eden tutarının belli bir oranını vergi matrahından indiremez. Kurumlar için dayanak 5520 sayılı Kurumlar Vergisi Kanunu md. 11/1-i, ticari kazanç sahibi gerçek kişiler için 193 sayılı Gelir Vergisi Kanunu md. 41/9'dur. Kanun oranın yabancı kaynak giderlerinin %10'unu aşmamak üzere Cumhurbaşkanınca belirlenmesini öngörür; 3490 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 04.02.2021, sayı 31385) oranı <strong>%10</strong> olarak belirlemiş ve 01.01.2021'den itibaren başlayan dönemlerde uygulanmasını sağlamıştır. Oran bu karardan sonra değiştirilmemiştir.</p>
-<p>Kısıtlama yalnızca aşan kısma uygulanır: yabancı kaynak öz kaynaktan az veya ona eşitse hiçbir gider kısıtlanmaz. Kısıtlanan tutar muhasebede gider olarak kalır, beyannamede kanunen kabul edilmeyen gider (KKEG) olarak kâra eklenir.</p>
+<p>Yabancı kaynakları öz kaynaklarını aşan işletmeler, işletmede kullandıkları yabancı kaynaklara ait faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzeri giderlerin, aşan kısma isabet eden tutarının belli bir oranını vergi matrahından indiremez. Kurumlar için dayanak 5520 sayılı Kurumlar Vergisi Kanunu md. 11/1-i, ticari kazanç sahibi gerçek kişiler için 193 sayılı Gelir Vergisi Kanunu md. 41/9'dur. Kanun oranın yabancı kaynak giderlerinin %10'unu aşmamak üzere Cumhurbaşkanınca belirlenmesini öngörür; 3490 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 04.02.2021, sayı 31385) oranı <strong>%10</strong> olarak belirlemiş ve 01.01.2021'den itibaren başlayan dönemlerde uygulanmasını sağlamıştır. Oran o tarihten beri değişmedi.</p>
+<p>Kısıtlama yalnızca aşan kısma uygulanır: yabancı kaynak öz kaynaktan az veya ona eşitse hiçbir gider kısıtlanmaz. Kısıtlanan tutar muhasebede gider kalır, beyannamede kanunen kabul edilmeyen gider (KKEG) olarak kâra eklenir.</p>
 
 <h2>Kimler kapsam dışında?</h2>
-<p>Kredi kuruluşları, finansal kuruluşlar, finansal kiralama, faktoring ve finansman şirketleri kısıtlamaya tabi değildir. Ayrıca yatırımın maliyetine eklenen finansman giderleri kısıtlamaya konu olmaz; yatırım tamamlandıktan sonra gider yazılan faiz ve kur farkları ise kapsamdadır. Araçta finansman giderlerinin yatırım maliyetine eklenen kısmını ayrıca girerseniz hesaptan düşülür.</p>
+<p>Kredi kuruluşları, finansal kuruluşlar, finansal kiralama, faktoring ve finansman şirketleri kısıtlamaya tabi değildir. Ayrıca yatırımın maliyetine eklenen finansman giderleri kısıtlamaya konu olmaz; yatırım tamamlandıktan sonra gider yazılan faiz ve kur farkları ise kapsamdadır. Yatırım maliyetine eklenen kısmı ayrıca girerseniz hesaptan düşülür.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -27,7 +27,7 @@ return [
 <p>Karşılaştırma dönem sonu bilançosuyla yapılır. İdare görüşüne göre öz kaynak, Vergi Usul Kanunu'na göre düzenlenen bilançoda dönem kâr veya zararı dahil, vergi ve diğer yasal yükümlülük karşılıkları ayrılmadan önceki tutardır. Hesap geçici vergi dönemlerinde de yapılır: her dönem sonunun bilançosu ve o döneme kadar (kümülatif) oluşan finansman giderleri kullanılır.</p>
 
 <h2>Örnek hesaplama</h2>
-<p>Bir şirketin dönem sonu bilançosunda yabancı kaynaklar 85.000.000 TL, öz kaynaklar 34.000.000 TL'dir. Dönemde 12.600.000 TL finansman gideri oluşmuş, bunun 1.600.000 TL'si devam eden bir yatırımın maliyetine eklenmiştir.</p>
+<p>Dönem sonu bilançosunda yabancı kaynaklar 85.000.000 TL, öz kaynaklar 34.000.000 TL'dir. Dönemde 12.600.000 TL finansman gideri oluşmuş, bunun 1.600.000 TL'si devam eden bir yatırımın maliyetine eklenmiştir.</p>
 <table>
 <thead><tr><th>Kalem</th><th>Tutar</th></tr></thead>
 <tbody>

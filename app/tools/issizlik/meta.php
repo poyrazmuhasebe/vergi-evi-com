@@ -12,8 +12,8 @@ return [
     'intro' => 'İş sözleşmesi kendi isteği ve kusuru dışında sona eren sigortalıya İŞKUR işsizlik ödeneği, yani işsizlik maaşı öder. Hak için son 3 yıldaki prim günü, tutar için son 4 ayın brüt kazancı esas alınır.',
     'content' => <<<'HTML'
 <h2>İşsizlik maaşını kimler alabilir?</h2>
-<p>Halk arasında işsizlik maaşı denen ödeme, 4447 sayılı İşsizlik Sigortası Kanunu'ndaki <strong>işsizlik ödeneğidir</strong>. İş sözleşmesi kendi isteği ve kusuru dışında sona eren sigortalıya, yeni bir iş bulana kadar belirli bir süre İŞKUR tarafından ödenir. Kaynağı, çalışırken brüt ücretten kesilen işsizlik sigortası primidir; bu nedenle ödenek bir sosyal yardım değil, sigorta hakkıdır.</p>
-<p>Kanunun 51. maddesine göre ödeneğe hak kazanmak için şu şartların birlikte sağlanması gerekir:</p>
+<p>Halk arasında işsizlik maaşı denen ödeme, 4447 sayılı İşsizlik Sigortası Kanunu'ndaki <strong>işsizlik ödeneğidir</strong>. İş sözleşmesi kendi isteği ve kusuru dışında sona eren sigortalıya, yeni bir iş bulana kadar belirli bir süre İŞKUR tarafından ödenir. Kaynağı brüt ücretten kesilen işsizlik sigortası primidir; ödenek sosyal yardım değil, sigorta hakkıdır.</p>
+<p>Kanunun 51. maddesine göre şu şartlar birlikte aranır:</p>
 <ol>
 <li>İş sözleşmesi işçinin isteği ve kusuru dışında sona ermiş olmalıdır. İşverenin bildirimli veya bildirimsiz feshi (ahlak ve iyiniyet kurallarına aykırılık hariç), işçinin 4857 sayılı Kanun md. 24'e göre haklı nedenle feshi, belirli süreli sözleşmenin süresinin bitmesi, işyerinin kapanması, el değiştirmesi ve özelleştirme bu kapsamdadır.</li>
 <li>Fesihten önceki son 120 gün boyunca kesintisiz hizmet akdine tabi çalışılmış olmalıdır.</li>
@@ -38,7 +38,7 @@ return [
 <ol>
 <li>Fesihten önceki son 4 ayın prime esas brüt kazançları toplanır ve 4'e bölünerek aylık ortalama bulunur. Bu tutarlar hizmet dökümündeki (SGK aylık prim ve hizmet belgesi) prime esas kazançlardır; ikramiye ve fazla mesai o ayın prime esas kazancına girmişse hesaba katılır.</li>
 <li>Aylık ortalamanın <strong>%40'ı</strong> brüt aylık ödenektir. Günlük ödenek bu tutarın 30'da biridir.</li>
-<li>Brüt aylık ödenek, aylık brüt asgari ücretin <strong>%80'ini</strong> aşamaz. 2026 yılında brüt asgari ücret 33.030,00 TL olduğundan üst sınır 26.424,00 TL'dir. Araç üst sınırı her ödemenin tarihindeki asgari ücretten hesaplar; tutarı ayrıca saklamaz.</li>
+<li>Brüt aylık ödenek, aylık brüt asgari ücretin <strong>%80'ini</strong> aşamaz. 2026 yılında brüt asgari ücret 33.030,00 TL olduğundan üst sınır 26.424,00 TL'dir. Araç üst sınırı her ödemenin tarihindeki asgari ücretten hesaplar.</li>
 <li>Ödenekten yalnızca <strong>damga vergisi</strong> (binde 7,59) kesilir. Gelir vergisi ve SGK primi kesilmez; ücretlerdeki asgari ücret damga vergisi istisnası ödenekte uygulanmaz.</li>
 </ol>
 <p><code>Aylık brüt ödenek = min(Son 4 ay brüt toplamı / 4 × %40 ; Brüt asgari ücret × %80)</code><br><code>Net ödenek = Brüt ödenek − Brüt ödenek × 7,59 / 1.000</code></p>
@@ -61,7 +61,7 @@ return [
 
 <h2>Geç başvuru ve ödeme günleri</h2>
 <p>Başvuru, iş sözleşmesinin sona erdiği günden itibaren 30 gün içinde yapılmalıdır. Mücbir sebep olmadan geç kalınan her gün toplam hak süresinden düşülür (md. 48). Örneğin 02.11.2026'da işten çıkarılan ve 180 günlük hakkı olan kişi 12.12.2026'da başvurursa son başvuru günü olan 02.12.2026'dan sonra 10 gün gecikmiş olur ve 170 gün ödenek alır. Aynı örnekte aylık brüt ödenek 22.000 TL ise son ödeme 20 günlük, yani 14.666,67 TL brüt olur.</p>
-<p>İşsizlik ödeneği her ayın 5'inde aylık olarak hak sahibinin kendisine ödenir. İŞKUR başvuruları izleyen ayın sonuna kadar sonuçlandırır; araç ilk ödemenin başvurunun izleyen ayının 5'inde yapılacağını varsayarak takvimi tahmini gösterir. Başvurunun sonuçlanma tarihine ve ilk ayın kısmi ödenmesine göre gerçek takvim bir ay kayabilir. Kesin ödeme günü ve tutarı İŞKUR'un hak sahipliği bildiriminde yer alır.</p>
+<p>İşsizlik ödeneği her ayın 5'inde aylık olarak hak sahibinin kendisine ödenir. İŞKUR başvuruları izleyen ayın sonuna kadar sonuçlandırır; araç ilk ödemeyi başvuruyu izleyen ayın 5'inde varsayar. Gerçek takvim bir ay kayabilir. Kesin ödeme günü ve tutarı İŞKUR'un hak sahipliği bildiriminde yer alır.</p>
 
 <h2>Ödenek hangi durumlarda kesilir?</h2>
 <ul>

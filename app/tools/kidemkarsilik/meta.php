@@ -11,11 +11,11 @@ return [
     'intro' => 'Dönem sonu kapanışında ayrılan kıdem tazminatı karşılığı, işletmenin çalışanlarına ileride ödeyebileceği kıdem tazminatının o günkü tutarıdır; değerleme günündeki tavan esas alınır, istenirse basit bir TMS 19 tahmini de yapılır.',
     'content' => <<<'HTML'
 <h2>Kıdem tazminatı karşılığı nedir?</h2>
-<p>Kıdem tazminatı karşılığı, işletmenin çalışanlarına ileride ödeyebileceği kıdem tazminatı yükümlülüğünün dönem sonundaki tutarıdır. 1475 sayılı İş Kanunu md. 14'e göre en az bir yıl çalışmış ve kanunda sayılan nedenlerle ayrılan işçiye her tam yıl için 30 günlük giydirilmiş brüt ücret tutarında tazminat ödenir; bir yıldan artan süreler oranlanır ve ücret, ayrılma tarihindeki kıdem tazminatı tavanını aşamaz. Karşılık, bu hesabın değerleme gününde bütün çalışanlar için yapılmasıyla bulunur. Ayrılan tek bir işçiye ödenecek tutar için <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı hesaplama</a> sayfasını kullanın.</p>
+<p>Kıdem tazminatı karşılığı, işletmenin çalışanlarına ileride ödeyebileceği kıdem tazminatı yükümlülüğünün dönem sonundaki tutarıdır. 1475 sayılı İş Kanunu md. 14'e göre en az bir yıl çalışmış ve kanunda sayılan nedenlerle ayrılan işçiye her tam yıl için 30 günlük giydirilmiş brüt ücret tutarında tazminat ödenir; bir yıldan artan süreler oranlanır ve ücret, ayrılma tarihindeki kıdem tazminatı tavanını aşamaz. Karşılık, bu hesap değerleme gününde tüm çalışanlar için yapılarak bulunur. Ayrılan tek işçinin tutarı için <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı hesaplama</a> sayfasını kullanın.</p>
 <p>Araç iki tutar hesaplar:</p>
 <ul>
 <li><strong>Kanuni tutar:</strong> Çalışanların tamamı değerleme gününde tazminat hakkı doğuracak şekilde ayrılsaydı ödenecek toplam tutar. Tek düzen hesap planında karşılık genellikle bu tutarla ayrılır.</li>
-<li><strong>TMS 19 basit tahmin:</strong> Türkiye Muhasebe Standardı 19 (Çalışanlara Sağlanan Faydalar) yükümlülüğün bugünkü değerle ölçülmesini ister. Araç, tüm çalışanlara aynı ücret artışı, iskonto oranı, kalan süre ve tazminat alarak ayrılma olasılığını uygulayan basit bir tahmin yapar. Bu tahmin aktüeryal değerleme değildir; finansal raporlamada aktüerya hesabı kullanılmalıdır.</li>
+<li><strong>TMS 19 basit tahmin:</strong> Türkiye Muhasebe Standardı 19 (Çalışanlara Sağlanan Faydalar) yükümlülüğün bugünkü değerle ölçülmesini ister. Araç herkese aynı ücret artışı, iskonto oranı, kalan süre ve tazminatlı ayrılma olasılığını uygular. Bu aktüeryal değerleme değildir; finansal raporlamada aktüerya hesabı kullanılmalıdır.</li>
 </ul>
 
 <h2>Formül</h2>
@@ -39,11 +39,11 @@ return [
 <tr><td colspan="2"><strong>Toplam</strong></td><td><strong>1.287.344,82</strong></td></tr>
 </tbody>
 </table>
-<p>Birinci çalışan için 68.000 × (11 + 10 ÷ 12) = 804.666,67 TL; ikinci çalışanın ücreti tavanı aştığı için 73.729,87 × (6 + 6 ÷ 12 + 17 ÷ 365) = 482.678,15 TL bulunur. Üçüncü çalışan bir yılı doldurmadığı için dahil edilmez. Devreden karşılık 1.000.000 TL olduğundan bu dönem 287.344,82 TL ek karşılık ayrılır: 654 Karşılık Giderleri (veya maliyet hesaplarını 7/A seçeneğiyle izleyenlerde ilgili gider hesabı, ör. 770 Genel Yönetim Giderleri) borç, 472 Kıdem Tazminatı Karşılığı alacak. Bu tutar beyannamede KKEG olarak kâra eklenir.</p>
+<p>Birinci çalışan için 68.000 × (11 + 10 ÷ 12) = 804.666,67 TL; ikinci çalışanın ücreti tavanı aştığı için 73.729,87 × (6 + 6 ÷ 12 + 17 ÷ 365) = 482.678,15 TL bulunur. Bir yılı doldurmayan üçüncü çalışan dahil edilmez. Devreden 1.000.000 TL düşülünce bu dönem 287.344,82 TL ek karşılık ayrılır: 654 Karşılık Giderleri (veya maliyet hesaplarını 7/A seçeneğiyle izleyenlerde ilgili gider hesabı, ör. 770 Genel Yönetim Giderleri) borç, 472 Kıdem Tazminatı Karşılığı alacak. Bu tutar beyannamede KKEG olarak kâra eklenir.</p>
 <p>Aynı çalışanlar için iskonto oranı %28, ücret artışı %24, ayrılmaya kadar beklenen süre 8 yıl ve tazminat alarak ayrılma olasılığı %60 varsayılırsa katsayı (1,24 ÷ 1,28)<sup>8</sup> × 0,60 = 0,4654 olur ve TMS 19 tahmini 599.155,93 TL'ye iner. Bu durumda devreden bakiyenin 400.844,07 TL'si iptal edilir: 472 borç, 644 Konusu Kalmayan Karşılıklar alacak.</p>
 
 <h2>Vergi karşısındaki durum</h2>
-<p>Vergi mevzuatında kıdem tazminatı karşılığının gider yazılmasına izin veren bir hüküm yoktur; Gelir Vergisi Kanunu md. 40 ve Kurumlar Vergisi Kanunu md. 8 ile Vergi Usul Kanunu'nun değerleme hükümleri bu karşılığı indirilecek giderler arasında saymaz. Bu nedenle ayrılan karşılık ticari kârı azaltır ama beyannamede kanunen kabul edilmeyen gider olarak kâra eklenir. Tazminat fiilen ödendiği dönemde gider yazılır; ödeme daha önce KKEG yapılan karşılıktan karşılanıyorsa, uygulamada ödenen tutar o dönemin beyannamesinde indirim olarak dikkate alınır. Karşılık iptali (644) de daha önce vergilendirildiği için beyannamede indirim konusu yapılır.</p>
+<p>Vergi mevzuatında kıdem tazminatı karşılığının gider yazılmasına izin veren bir hüküm yoktur; Gelir Vergisi Kanunu md. 40 ve Kurumlar Vergisi Kanunu md. 8 ile Vergi Usul Kanunu'nun değerleme hükümleri bu karşılığı indirilecek giderler arasında saymaz. Karşılık ticari kârı azaltır ama beyannamede kanunen kabul edilmeyen gider olarak kâra eklenir. Tazminat fiilen ödendiği dönemde gider yazılır; ödeme daha önce KKEG yapılan karşılıktan karşılanıyorsa, uygulamada ödenen tutar o dönemin beyannamesinde indirim olarak dikkate alınır. Daha önce vergilendirilen karşılığın iptali (644) de beyannamede indirilir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

@@ -117,21 +117,23 @@ $eq('Ara düğmesi: tel: bağlantısı, erişilebilir ad, simge gizli; rakamsız
     . '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Ara</a>', true, '']);
 $h = $ktRender([]);
 $s = $ktSonuc($h);
-$ktIdler = array_map(static fn ($k) => (int) $k['id'], $ktAll);
+// Süzgeçsiz dizin İstanbul dışındaki illerin vergi daireleri ve defterdarlık birimlerini göstermez (il sayfalarında; KurumRehberi::dizindeMi)
+$ktDizin = array_values(array_filter($ktAll, [KtKR::class, 'dizindeMi']));
+$ktIdler = array_map(static fn ($k) => (int) $k['id'], $ktDizin);
 $ktEksik = array_values(array_filter($ktIdler, static fn ($id) => !str_contains($s, 'id="kurum-' . $id . '"')));
 preg_match_all('/<([a-z][a-z0-9]*)\b/i', $s, $ktEt);
 $eq('dizin: tüm kurumlar tek sayfada (#kurum-N), türe göre h2, tablo/sayfalama yok', [
-    str_starts_with($h, 'HATA') ? $h : 'ok', $ktEksik, substr_count($s, '<h2 class="kr-grup-bas"') === count(array_unique(array_column($ktAll, 'tur'))),
+    str_starts_with($h, 'HATA') ? $h : 'ok', $ktEksik, substr_count($s, '<h2 class="kr-grup-bas"') === count(array_unique(array_column($ktDizin, 'tur'))),
     str_contains($s, '<table'), str_contains($s, 'class="pager"'),
 ], ['ok', [], true, false, false]);
-$eq('dizin: DOM bütçesi (sonuç bölümü < 18 öğe/kurum, öne çıkan numara başına Ara + simge dahil; tüm numaralar basılsaydı ≈ 12/numara)', count($ktEt[0]) < 18 * count($ktAll), true);
+$eq('dizin: DOM bütçesi (sonuç bölümü < 18 öğe/kurum, öne çıkan numara başına Ara + simge dahil; tüm numaralar basılsaydı ≈ 12/numara)', count($ktEt[0]) < 18 * count($ktDizin), true);
 $eq('dizin: "Tüm numaralar (N)" → kurum sayfası (JS kapalıyken çalışır; JS kartta açar)', (bool) preg_match('#<a class="kr-tumu" href="/kurum-numaralari/[a-z0-9-]+" data-kr-ac="\d+">Tüm numaralar \(\d+\)</a>#', $s), true);
 $eq('dizin: kart başlığı kurum sayfasına bağlı; bina ilçesi farklıysa "Bina:"', [
     (bool) preg_match('#<h3 class="kr-ad" id="kr-ad-(\d+)"><a href="/kurum-numaralari/[a-z0-9-]+">#', $s),
     substr_count($s, '<h3 class="kr-ad"') === substr_count($s, '<h3 class="kr-ad" id="kr-ad-') && !preg_match('#<h3 class="kr-ad"[^>]*>(?!<a )#', $s),
     (bool) preg_match('#id="kurum-' . (int) ($ktBul('Bakırköy Vergi Dairesi')['id'] ?? 0) . '".*?<p class="kr-meta">Bina: Fatih#s', $s),
 ], [true, true, true]);
-$eq('dizin: telefonlar tel: bağlantısı; kopyala düğmesi sunucuda basılmaz (JS ekler)', [substr_count($s, 'href="tel:+90') > count($ktAll), str_contains($h, 'kr-kopyala')], [true, false]);
+$eq('dizin: telefonlar tel: bağlantısı; kopyala düğmesi sunucuda basılmaz (JS ekler)', [substr_count($s, 'href="tel:+90') > count($ktDizin), str_contains($h, 'kr-kopyala')], [true, false]);
 $eq('dizin + kısa hatlar: her numaranın ardında aynı href\'li Ara (sunucuda basılır, JS\'siz çalışır)', $ktAraDenetle($h), [true, true, true]);
 $eq('dizin: başlık sırası h1 > h2 (grup) > h3 (kurum)', [substr_count($h, '<h1'), (bool) preg_match('/<h2 class="kr-grup-bas"[^>]*>.*?<\/h2>\s*<div class="kr-dizin">\s*<article[^>]*>\s*<h3/s', $s)], [1, true]);
 $eq('sayfa: kısa hat şeridi, arama ARIA, tür bölümlü seçim, canlı bölgeler', [
@@ -293,10 +295,11 @@ $eq('kurum sayfası: yakın kurumlar aynı tür ve ilden, kendisi yok, sayfalar�
     str_contains($h, 'class="kr-yakin-ad" href="/kurum-numaralari/besiktas-vergi-dairesi"'),
     array_values(array_unique(array_map(static fn ($y) => $y['tur'] . '|' . $y['il'], KtKR::yakinKurumlar($ktAll, $ktBes)))),
 ], [true, true, false, [$ktBes['tur'] . '|' . $ktBes['il']]]);
-$eq('kurum sayfası JSON-LD: GovernmentOrganization (ad, telefon, adres, contactPoint), BreadcrumbList 3 halka', [
+$eq('kurum sayfası JSON-LD: GovernmentOrganization (ad, telefon, adres, contactPoint), BreadcrumbList 4 halka (il sayfası üzerinden)', [
     $ktOrg['name'] ?? null, isset($ktOrg['telephone']), ($ktOrg['address']['@type'] ?? '') === 'PostalAddress', count($ktOrg['contactPoint'] ?? []) > 1 && count($ktOrg['contactPoint']) <= 10,
     count($ktLd['BreadcrumbList'][0]['itemListElement'] ?? []), ($ktLd['BreadcrumbList'][0]['itemListElement'][2]['name'] ?? ''),
-], ['Beşiktaş Vergi Dairesi', true, true, true, 3, 'Beşiktaş Vergi Dairesi']);
+    ($ktLd['BreadcrumbList'][0]['itemListElement'][2]['item'] ?? ''), ($ktLd['BreadcrumbList'][0]['itemListElement'][3]['name'] ?? ''),
+], ['Beşiktaş Vergi Dairesi', true, true, true, 4, 'İstanbul', url('/kurum-numaralari/il/istanbul'), 'Beşiktaş Vergi Dairesi']);
 $ktDogrulanmamis = array_column(array_filter($ktBes['numaralar'], static fn ($n) => $n['kaynak_turu'] !== 'resmi' && trim((string) $n['telefon']) !== ''), 'telefon');
 $eq('JSON-LD: doğrulanmamış numara şemaya girmez', array_values(array_intersect($ktDogrulanmamis, array_column($ktOrg['contactPoint'] ?? [], 'telephone'))), []);
 $eq('kurum sayfası CSP: satır içi betik/on* yok; sayfa gövdesinde style yok', [(bool) preg_match('/<script(?![^>]*(src=|type="application\/(ld\+)?json"))[^>]*>/i', $h),
@@ -305,23 +308,24 @@ $ktBak = $ktBul('Bakırköy Vergi Dairesi');
 $h = $ktBak ? $ktSayfa($ktBak) : '';
 $eq('bina notu: yalnız adında başka ilçe geçen kurumda (Bakırköy VD → Fatih); adında ilçe yoksa ya da aynıysa yok', [
     str_contains($h, 'Hizmet binası Fatih ilçesindedir (adındaki Bakırköy ilçesinde değil).'), str_contains($h, 'Hizmet binası: Fatih, İstanbul'),
-    KtKR::binaNotu($ktBes), KtKR::binaNotu(['ad' => 'Boğaziçi Kurumlar VD', 'il' => 'İstanbul', 'ilce' => 'Fatih']),
+    KtKR::binaNotu(['ad' => 'Beşiktaş Vergi Dairesi', 'il' => 'İstanbul', 'ilce' => 'Beşiktaş']), KtKR::binaNotu(['ad' => 'Boğaziçi Kurumlar VD', 'il' => 'İstanbul', 'ilce' => 'Fatih']),
     KtKR::binaNotu(['ad' => 'Kadıköy VD', 'il' => 'İstanbul', 'ilce' => 'Kadıköy']),
 ], [true, true, null, null, null]);
 // İnce içerik: < 3 numara ve resmî değil → noindex + sitemap dışı
 $ktInce = array_values(array_filter($ktAll, [KtKR::class, 'inceMi']));
-$ktAz = array_values(array_filter($ktAll, static fn ($k) => count($k['numaralar']) < 3));
-$eq('ince içerik: yalnız <3 numaralı VE resmî olmayan', [count($ktInce) <= count($ktAz), (bool) array_filter($ktInce, static fn ($k) => $k['kaynak_turu'] === 'resmi'),
-    KtKR::inceMi(['numaralar' => [1, 2], 'kaynak_turu' => 'resmi']), KtKR::inceMi(['numaralar' => [1, 2], 'kaynak_turu' => 'derleme']), KtKR::inceMi(['numaralar' => [1, 2, 3], 'kaynak_turu' => 'derleme'])],
-    [true, false, false, true, false]);
+$eq('ince içerik: <3 numaralı VE resmî olmayan ya da yalnız defterdarlığın ortak santralini veren birim', [
+    array_values(array_filter($ktInce, static fn ($k) => !(count($k['numaralar']) < 3 && $k['kaynak_turu'] !== 'resmi') && empty($k['ortak_santral']))),
+    KtKR::inceMi(['numaralar' => [1, 2], 'kaynak_turu' => 'resmi']), KtKR::inceMi(['numaralar' => [1, 2], 'kaynak_turu' => 'derleme']), KtKR::inceMi(['numaralar' => [1, 2, 3], 'kaynak_turu' => 'derleme']),
+    KtKR::inceMi(['numaralar' => [1, 2, 3], 'kaynak_turu' => 'resmi', 'ortak_santral' => true])],
+    [[], false, true, false, true]);
 if ($ktInce) {
     $h = $ktSayfa($ktInce[0]);
     $eq('ince kurum sayfası: noindex,follow; yine de 200 ve numaralar', [str_contains($h, 'content="noindex,follow"'), substr_count($h, 'class="kr-no"') > 0], [true, true]);
 }
 $ktXml = App\Controllers\SeoController::sitemapXml();
 $ktBekl = array_values(array_filter($ktAll, static fn ($k) => !KtKR::inceMi($k)));
-$eq('sitemap: dizinlenen her kurum sayfası (ince olanlar dışında), lastmod ile', [
-    substr_count($ktXml, '/kurum-numaralari/') - substr_count($ktXml, '/kurum-numaralari/numaralar'), str_contains($ktXml, '/kurum-numaralari/besiktas-vergi-dairesi</loc>'),
+$eq('sitemap: dizinlenen her kurum sayfası (ince olanlar ve il sayfaları dışında), lastmod ile', [
+    substr_count($ktXml, '/kurum-numaralari/') - substr_count($ktXml, '/kurum-numaralari/numaralar') - substr_count($ktXml, '/kurum-numaralari/il/'), str_contains($ktXml, '/kurum-numaralari/besiktas-vergi-dairesi</loc>'),
     $ktInce ? str_contains($ktXml, '/kurum-numaralari/' . $ktInce[0]['slug'] . '</loc>') : false,
     (bool) preg_match('#/kurum-numaralari/besiktas-vergi-dairesi</loc>\s*<lastmod>\d{4}-\d{2}-\d{2}#', $ktXml),
 ], [count($ktBekl), true, false, true]);

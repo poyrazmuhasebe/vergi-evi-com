@@ -9,9 +9,9 @@ return [
     'intro' => 'Vadesi geçmiş borç için yapılandırmaya tecilden farklı olarak yalnız bir kanun çıktığında başvurulabilir; borç özel bir kanunla, gecikme zammı gibi fer\'i alacaklardan kısmen vazgeçilerek yeniden hesaplanır. Vergi ve SGK borçlarında senaryolar geçmiş kanunların katsayılarıyla kurulur.',
     'content' => <<<'HTML'
 <h2>Borç yapılandırması nedir?</h2>
-<p>Yapılandırma, vadesi geçmiş vergi, SGK primi ve diğer kamu alacaklarının özel bir kanunla, fer'i alacaklardan (gecikme zammı, gecikme faizi, bazı cezalar) kısmen vazgeçilerek yeniden hesaplanması ve peşin ya da taksitle ödenmesidir. Son yıllarda 6736, 7143, 7256, 7326 ve 7440 sayılı kanunlarla benzer düzenlemeler yapılmıştır. Yapılandırma, her zaman başvurulabilen tecilden farklıdır: yalnızca bir kanun çıktığında ve o kanunun belirlediği süre içinde başvurulabilir.</p>
+<p>Yapılandırma, vadesi geçmiş vergi, SGK primi ve diğer kamu alacaklarının özel bir kanunla, fer'i alacaklardan (gecikme zammı, gecikme faizi, bazı cezalar) kısmen vazgeçilerek yeniden hesaplanması ve peşin ya da taksitle ödenmesidir. Son yıllarda 6736, 7143, 7256, 7326 ve 7440 sayılı kanunlarla benzer düzenlemeler yapılmıştır. Her zaman başvurulabilen tecilden farkı, yalnız bir kanun çıktığında ve o kanunun süresi içinde başvurulabilmesidir.</p>
 <p><strong>Güncel durum:</strong> 15.12.2026 itibarıyla başvurusu açık bir genel yapılandırma kanunu tespit edilmemiştir; araç geçmiş kanunların katsayılarıyla senaryo hesabı yapar. Esnafın borçlarına ilişkin teklif (2/3751, TBMM'ye geliş 26.06.2026) Resmî Gazete'de kanun olarak yayımlanmamıştır; içeriği bu hesaba yansıtılmamıştır. 2026'daki düzenlemeler yapılandırma değil tecil niteliğindedir: 7582 sayılı Kanun ile 72 aya kadar tecil, Seri: B Sıra No: 20 tebliği (başvuru süresi 31.08.2026'da bitti) ve 05.02.2027'ye kadar başvurulabilen yıllık %18 faizli tecil (Seri: B Sıra No: 21, aşağıda).</p>
-<p>2026 yılında basında "yapılandırma" olarak anılan uygulama, Tahsilat Genel Tebliği (Seri: B Sıra No: 20, Resmî Gazete 16.06.2026) ile getirilen düşük faizli tecildir: gecikme zammı silinmez, Yİ-ÜFE güncellemesi yapılmaz; 05.06.2026 dahil vadesi geçmiş vergi dairesi borçları yıllık %29 tecil faiziyle 72 aya kadar taksitlendirilebilmiştir. Başvuru süresi 31.08.2026 tarihinde sona ermiştir. Tahsilat Genel Tebliği (Seri: B Sıra No: 21, Resmî Gazete 03.12.2026) ise 30.11.2026 dahil vadesi gelmiş vergi dairesi borçlarına, 05.02.2027'ye kadar başvurulursa yıllık %18 tecil faiziyle 72 aya kadar taksit imkânı verir; bu da gecikme zammını silmez. SGK prim borçlarında aynı oran 2026/24 sayılı Genelgeyle uygulanır. Bu tür tecil hesabı için vergi borcu tecil faizi aracını kullanın.</p>
+<p>2026 yılında basında "yapılandırma" olarak anılan uygulama, Tahsilat Genel Tebliği (Seri: B Sıra No: 20, Resmî Gazete 16.06.2026) ile getirilen düşük faizli tecildir: gecikme zammı silinmez, Yİ-ÜFE güncellemesi yapılmaz; 05.06.2026 dahil vadesi geçmiş vergi dairesi borçları yıllık %29 tecil faiziyle 72 aya kadar taksitlendirilebilmiştir. Başvuru süresi 31.08.2026 tarihinde sona ermiştir. Tahsilat Genel Tebliği (Seri: B Sıra No: 21, Resmî Gazete 03.12.2026) ise 30.11.2026 dahil vadesi gelmiş vergi dairesi borçlarına, 05.02.2027'ye kadar başvurulursa yıllık %18 tecil faiziyle 72 aya kadar taksit imkânı verir; bu da gecikme zammını silmez. SGK prim borçlarında aynı oran 2026/24 sayılı Genelgeyle uygulanır.</p>
 
 <h2>Hazır senaryolar</h2>
 <p>Araçta iki geçmiş kanunun ödeme hükümleri hazır senaryo olarak bulunur. Her ikisinde de tutarın tamamı ilk taksit süresinde peşin ödenirse katsayı uygulanmaz ve Yİ-ÜFE esasıyla hesaplanan tutarın %90'ından vazgeçilir.</p>
@@ -54,11 +54,22 @@ return [
 <tr><td>48 taksit</td><td>130.000 × 1,36</td><td>176.800,00 TL</td><td>3.683,33 TL</td><td>31.800,00 TL daha fazla</td></tr>
 </tbody>
 </table>
-<p>Aynı borç 7326 sayılı Kanun senaryosunda 6 taksitte 141.700,00 TL (iki ayda bir 23.616,67 TL) tutar; tamamı ilk iki taksit süresinde ödenirse 130.000 − 30.000 × %50 = 115.000,00 TL ödenir. Örnekte görüldüğü gibi uzun vadeli taksit seçeneği, katsayı nedeniyle yapılandırmasız tutarı aşabilir; karar verirken her seçeneği karşılaştırmak gerekir.</p>
+<p>Aynı borç 7326 sayılı Kanun senaryosunda 6 taksitte 141.700,00 TL (iki ayda bir 23.616,67 TL) tutar; tamamı ilk iki taksit süresinde ödenirse 130.000 − 30.000 × %50 = 115.000,00 TL ödenir. Uzun vadeli taksit, katsayı nedeniyle yapılandırmasız tutarı aşabilir.</p>
+
+<h2>Yapılandırma yokken %18 tecil ne kadar tutar?</h2>
+<p>Yapılandırma kanunu yokken aynı 145.000,00 TL'lik borç (asıl 100.000 TL ve gecikme zammı 45.000 TL) için başvurulabilen yol, Seri: B Sıra No: 21 kapsamındaki yıllık %18 faizli tecildir. Gecikme zammı silinmez; tutarın tamamı taksitlenir, her taksite tecil faizi eklenir. 15.01.2027'de başvurup ilk taksiti 15.02.2027'de ödeyen borçlu için <a href="/araclar/tecil-faizi-hesaplama">tecil faizi hesaplama</a> aracının sonucu:</p>
+<table>
+<thead><tr><th>Seçenek</th><th>Toplam faiz</th><th>Toplam ödeme</th><th>Ortalama taksit</th></tr></thead>
+<tbody>
+<tr><td>12 taksit, %18 tecil</td><td>14.348,96 TL</td><td>159.348,96 TL</td><td>13.279,08 TL</td></tr>
+<tr><td>24 taksit, %18 tecil</td><td>27.613,47 TL</td><td>172.613,47 TL</td><td>7.192,23 TL</td></tr>
+</tbody>
+</table>
+<p>Yukarıdaki 7440 senaryosunda (Yİ-ÜFE oranı %30 varsayımıyla) aynı borç 12 taksitte 141.700,00 TL, 24 taksitte 153.400,00 TL tutuyordu. Fark, yapılandırmanın gecikme zammı yerine Yİ-ÜFE güncellemesi uygulamasından gelir. Yeni bir kanun çıkacağı kesin değildir; beklerken borca gecikme zammı işlemeye devam eder.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Her yapılandırma kanunu kapsamı (hangi borçlar, hangi dönemler), oranları, katsayıları ve başvuru sürelerini ayrıca belirler. Yeni bir kanunda katsayılar geçmiş kanunlardan farklı olabilir.</li>
+<li>Her yapılandırma kanunu kapsamı (hangi borçlar, hangi dönemler), oranları, katsayıları ve başvuru sürelerini kendisi belirler; yeni kanunun katsayıları farklı olabilir.</li>
 <li>Yİ-ÜFE oranı vade tarihine göre her borç kalemi için ayrı hesaplanır; farklı vadeli borçlarda kalem kalem hesap yapın.</li>
 <li>Taksitlerin süresinde ödenmemesi yapılandırmanın bozulmasına ve fer'i alacakların yeniden doğmasına yol açabilir. Kanunlarda genellikle sınırlı sayıda gecikmeye izin verilir.</li>
 <li>Vergi cezalarında (vergi ziyaı, usulsüzlük) ve idari para cezalarında indirim kuralları ayrı düzenlenir ve bu hesapta yer almaz. Belediyeler ve spor kulüpleri için kanunlardaki uzun taksit seçenekleri de senaryolara dahil edilmemiştir.</li>
@@ -74,6 +85,8 @@ HTML,
         ['q' => 'Son yapılandırmada taksit katsayıları neydi?', 'a' => '7440 sayılı Kanun md. 9\'a göre aylık taksitlerde 12 taksit için 1,09; 18 için 1,135; 24 için 1,18; 36 için 1,27; 48 için 1,36 katsayısı uygulandı. Peşin ödemede katsayı uygulanmadı ve Yİ-ÜFE tutarının %90\'ından vazgeçildi.'],
         ['q' => 'Yapılandırma ile tecil arasındaki fark nedir?', 'a' => 'Yapılandırma, özel bir kanunla getirilir ve gecikme zammı yerine genellikle daha düşük olan Yİ-ÜFE güncellemesi uygular. Tecil ise 6183 sayılı Kanun md. 48\'e göre her zaman başvurulabilen bir taksitlendirmedir; gecikme zammı silinmez ve tecil faizi eklenir.'],
         ['q' => 'Yİ-ÜFE güncelleme oranını nasıl bulurum?', 'a' => 'Kanunlar genellikle vade tarihinden kanunun yayım tarihine kadar geçen aylardaki Yİ-ÜFE aylık değişim oranlarının toplamını esas alır. Oranlar TÜİK tarafından yayımlanır; kanun yayımlandığında Gelir İdaresi ve SGK uygulama tebliğlerinde ayrıntıyı açıklar.'],
+        ['q' => 'Banka kredisi ya da kredi kartı borcu bu araçla yapılandırılır mı?', 'a' => 'Hayır. Bu hesap vergi ve SGK gibi kamu alacaklarının yapılandırma kanunlarına göre yapılır. Banka borcunun yeniden yapılandırılması bankayla yapılan yeni bir kredi sözleşmesidir; yeni taksit tutarı ve toplam maliyet için Kredi Hesaplama aracı kullanılabilir.'],
+        ['q' => 'Yapılandırmanın faiz oranı nedir?', 'a' => 'Geçmiş yapılandırma kanunlarında faiz yerine taksit sayısına bağlı katsayı uygulandı. 7440 sayılı Kanunda yapılandırılmış tutar 12 taksitte 1,09; 24 taksitte 1,18; 48 taksitte 1,36 ile çarpıldı. Bugün başvurulabilen %18 tecilde ise her taksite gün sayısına göre tecil faizi eklenir.'],
         ['q' => 'Uzun vadeli taksit her zaman avantajlı mı?', 'a' => 'Hayır. Taksit katsayısı yükseldikçe toplam tutar artar ve bazı durumlarda yapılandırmasız borcu bile aşabilir. Araçtaki karşılaştırma sütunu her seçeneğin farkını gösterir.'],
     ],
     'settings' => [

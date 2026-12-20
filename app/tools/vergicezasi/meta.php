@@ -11,7 +11,7 @@ return [
     'intro' => 'Vergi ziyaı cezası ziyaa uğratılan vergiye oranla (1 kat, kaçakçılıkta 3 kat) bulunur; usulsüzlük ve özel usulsüzlük cezaları ise cetveldeki maktu tutarlardır. Tekerrür artırımı, 376. madde indirimi ve uzlaşma sınırı 2026 tutarlarıyla uygulanır.',
     'content' => <<<'HTML'
 <h2>Vergi cezası nasıl hesaplanır?</h2>
-<p>213 sayılı Vergi Usul Kanunu (VUK) vergi cezalarını iki ana gruba ayırır. <strong>Vergi ziyaı cezası</strong>, verginin zamanında veya eksiksiz tahakkuk ettirilmemesi hâlinde ziyaa uğratılan vergi üzerinden oranla hesaplanır. <strong>Usulsüzlük</strong> ve <strong>özel usulsüzlük cezaları</strong> ise şekil ve usul kurallarına uyulmamasının karşılığıdır; tutarları kanuna bağlı cetvellerde maktu olarak yer alır ve her yıl yeniden değerleme oranında artırılır. 2026 tutarları, 2025 yeniden değerleme oranı %25,49 uygulanarak VUK Genel Tebliği (Sıra No: 588) ile belirlenmiştir.</p>
+<p>213 sayılı Vergi Usul Kanunu (VUK) vergi cezalarını iki ana gruba ayırır. <strong>Vergi ziyaı cezası</strong>, verginin zamanında veya eksiksiz tahakkuk ettirilmemesi hâlinde ziyaa uğratılan vergi üzerinden oranla hesaplanır. <strong>Usulsüzlük</strong> ve <strong>özel usulsüzlük cezaları</strong> ise şekil ve usul kurallarına uyulmamasının karşılığıdır; tutarları kanuna bağlı cetvellerde maktudur ve her yıl yeniden değerleme oranında artar. 2026 tutarları, 2025 yeniden değerleme oranı %25,49 uygulanarak VUK Genel Tebliği (Sıra No: 588) ile belirlenmiştir.</p>
 
 <h2>Vergi ziyaı cezası (VUK md. 344)</h2>
 <ul>
@@ -43,7 +43,7 @@ return [
 <li>Vergi mükellefi olmayan kişilerin belge almaması: belge başına 8.700 TL, yıllık en fazla 87.000 TL.</li>
 <li>Defterlerin işyerinde bulundurulmaması, günü gününe kayıt yapılmaması, levha asılmaması: her tespit için 3.000 TL.</li>
 </ul>
-<p>Belgeyi alması gereken kişi, belgenin düzenlenmediğini idarenin bilgisine girmeden önce 5 iş günü içinde bildirirse alıcıya ceza kesilmez, düzenleyene ceza 3 kat uygulanır. VUK kapsamı dışında bir belge düzenlenmişse ceza 2 kat, bu durum da bildirilmişse 6 kat olur. Kanun, katlanmış cezaya tespit başı ve yıllık üst sınırların nasıl uygulanacağını açıkça düzenlemez; araç üst sınırı kat uygulandıktan sonraki tutara uygular (yorum).</p>
+<p>Belgeyi alması gereken kişi, belgenin düzenlenmediğini idarenin bilgisine girmeden önce 5 iş günü içinde bildirirse alıcıya ceza kesilmez, düzenleyene ceza 3 kat uygulanır. VUK kapsamı dışında bir belge düzenlenmişse ceza 2 kat, bu durum da bildirilmişse 6 kat olur. Kanun bu durumda üst sınırların nasıl uygulanacağını açıkça düzenlemez; araç sınırı kat uygulandıktan sonraki tutara uygular (yorum).</p>
 
 <h2>Tekerrür, indirim ve uzlaşma</h2>
 <ul>
@@ -63,8 +63,8 @@ return [
 <ul>
 <li>Aynı fiille hem vergi ziyaı hem usulsüzlük oluşursa yalnız miktarca ağır olan ceza kesilir (md. 336); özel usulsüzlükte bu kural uygulanmaz.</li>
 <li>Vergi aslı için ayrıca gecikme faizi hesaplanır; tutarını <a href="/araclar/pismanlik-zammi-hesaplama">pişmanlık zammı ve gecikme faizi hesaplama</a> aracıyla bulabilirsiniz.</li>
-<li>Ceza ihbarnamesine karşı dava açma, uzlaşma ve indirim başvurusu süreleri tebliğ tarihinden başlar; e-Tebligatla gelen ihbarnamede tebliğ tarihini ve son günleri <a href="/araclar/e-tebligat-sure-hesaplama">e-Tebligat süre hesaplama</a> aracıyla bulabilirsiniz.</li>
-<li>İzaha davet (md. 370) ve pişmanlık (md. 371) kapsamındaki durumlarda ceza kesilmez veya indirimli kesilir; bu araç o hesapları yapmaz.</li>
+<li>Dava, uzlaşma ve indirim başvurusu süreleri tebliğ tarihinden başlar; e-Tebligatla gelen ihbarnamede son günleri <a href="/araclar/e-tebligat-sure-hesaplama">e-Tebligat süre hesaplama</a> aracıyla bulabilirsiniz.</li>
+<li>İzaha davet (md. 370) ve pişmanlık (md. 371) kapsamında ceza kesilmez veya indirimli kesilir; araç bunları hesaplamaz.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

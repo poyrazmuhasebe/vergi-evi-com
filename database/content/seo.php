@@ -31,12 +31,12 @@ return [
         'Duyurular: {kurumlar}',
         'Yalnız resmî kurum sitelerinden toplanan duyurular ({kurumlar_tam}): başlık, tarih ve kurumun kendi sayfasına bağlantı.',
     ],
-    // Kapsam (mevcut kurulumlara migration 0092): kurumların ~%94'ü ve numaraların %99'u İstanbul; Ankara'da yalnız
-    // bakanlık/başkanlık santralleri, ülke geneli iki hat. Başlık arama niyetini (vergi dairesi / SGK telefonu, dahili numara) ve
-    // İstanbul kapsamını söyler (Ankara'daki birkaç santral aramada aranan bilgi değil, açıklamaya alınmadı); H1 ("Resmî Kurum Numaraları") ve sayfa alt başlığı (kurumlar.php, veriden) ayrı. Başka il eklenirse bu ikisi güncellenmeli.
+    // Kapsam (mevcut kurulumlara migration 0137): GİB il rehberiyle 81 ilin vergi daireleri ve defterdarlıkları; SGK yalnız İstanbul.
+    // Başlık arama niyetini (vergi dairesi telefonu, dahili numara) ve il kapsamını söyler; H1 ("Resmî Kurum Numaraları") ve sayfa alt
+    // başlığı (kurumlar.php, veriden) ayrı. SGK başka illere genişlerse ikisi güncellenmeli.
     'page:kurum-numaralari' => [
-        'İstanbul Vergi Dairesi ve SGK Telefonları, Dahili Numaralar',
-        'İstanbul vergi daireleri ve SGK merkezlerinin santral ve servis dahili numaraları; VİMER 189 ve ALO 170. Kurum, ilçe ya da servise göre arayın.',
+        '81 İl Vergi Dairesi Telefonları, SGK ve Dahili Numaralar',
+        '81 ildeki vergi daireleri ve defterdarlıklar, İstanbul SGK merkezleri: santral ve dahili numaralar; VİMER 189 ve ALO 170. İle ya da kuruma göre arayın.',
     ],
     // Oran sayfası açıklaması (migration 0091): ilk paragraftan otomatik açıklama (PageController::describe) bu sayfada
     // tam cümleye sığmıyor. Oran/tutar İÇERMEZ (kurlar her gün değişir; sabit sayı bayatlar). Başlık boş: sayfa başlığı kullanılır.
@@ -49,7 +49,29 @@ return [
     'kurum:istanbul-ii-no-lu-mali-hizmetler-sosyal-guvenlik-merkezi-avrupa-yakasi' => ["İstanbul II No'lu Mali Hizmetler SGM Telefonları (Avrupa)", ''],
     'kurum:gelir-idaresi-baskanligi-e-belge-uygulamalari' => ['e-Fatura ve e-Arşiv Destek Hattı: GİB e-Belge Telefonları', ''],
     'kurum:sosyal-guvenlik-kurumu-baskanligi' => ['SGK Başkanlığı (Sosyal Güvenlik Kurumu) Telefon Numaraları', ''],
-    'kurum:sureyyapasa-saglik-sosyal-guvenlik-merkezi' => ['Süreyyapaşa Sağlık Sosyal Güvenlik Merkezi Telefonları', ''],
+    'kurum:sureyyapasa-saglik-sosyal-guvenlik-merkezi' => ['Süreyyapaşa SGK (Sağlık SGM) Telefonları ve Adresi', ''],
+    // GİB İstanbul rehberinden eklenen Defterdarlık birimleri (migration 0134): ad + " Telefon Numaraları" 60 karakteri aşanlar.
+    'kurum:buyuk-mukellefler-uygulama-denetim-mudurlugu' => ['Büyük Mükellefler Uygulama Denetim Müdürlüğü Telefonları', ''],
+    'kurum:esenler-uygulama-denetim-mudurlugu-buyuk-mukellef' => ['Esenler Uygulama Denetim (Büyük Mükellef) Telefonları', ''],
+    'kurum:ihbar-ve-sikayetleri-degerlendirme-mudurlugu' => ['İhbar ve Şikayetleri Değerlendirme Müdürlüğü Telefonları', ''],
+    'kurum:tahsilat-takip-koordinasyon-ve-degerlendirme-mudurlugu' => ['Tahsilat Takip Koordinasyon Müdürlüğü Telefonları', ''],
+    'kurum:bilgi-islem-ve-elektronik-belge-yonetimi-mudurlugu' => ['Bilgi İşlem ve Elektronik Belge Yönetimi Telefonları', ''],
+    'kurum:adli-tip-kurumu-doner-sermaye-saymanlik-mudurlugu' => ['Adli Tıp Kurumu Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:ataturk-hava-limani-gumruk-saymanlik-mudurlugu' => ['Atatürk Hava Limanı Gümrük Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:bogazici-universitesi-doner-sermaye-saymanlik-mudurlugu' => ['Boğaziçi Üniversitesi Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:darphane-ve-damga-matbaasi-genel-mudurlugu-doner-sermaye-saymanlik-mudurlugu' => ['Darphane Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:darphane-ve-damga-matbaasi-saymanlik-mudurlugu' => ['Darphane ve Damga Matbaası Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:galatasaray-universitesi-doner-sermaye-saymanlik-mudurlugu' => ['Galatasaray Üniversitesi Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:istanbul-bogaz-komutanligi-saymanlik-mudurlugu' => ['İstanbul Boğaz Komutanlığı Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:istanbul-havalimani-gumruk-saymanlik-mudurlugu' => ['İstanbul Havalimanı Gümrük Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:istanbul-teknik-universitesi-doner-sermaye-saymanlik-mudurlugu' => ['İstanbul Teknik Üniversitesi Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:istanbul-universitesi-doner-sermaye-saymanlik-mudurlugu' => ['İstanbul Üniversitesi Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:istanbul-universitesi-cerrahpasa-doner-sermaye-saymanlik-mudurlugu' => ['İÜ-Cerrahpaşa Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:kultur-bakanligi-istanbul-doner-sermaye-saymanlik-mudurlugu' => ['Kültür Bakanlığı Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:kuzey-deniz-saha-komutanligi-saymanlik-mudurlugu' => ['Kuzey Deniz Saha Komutanlığı Saymanlık Müdürlüğü Telefonları', ''],
+    'kurum:marmara-universitesi-doner-sermaye-saymanlik-mudurlugu' => ['Marmara Üniversitesi Döner Sermaye Saymanlığı Telefonları', ''],
+    'kurum:milli-savunma-bakanligi-tedarik-bolge-baskanligi-saymanlik-mudurlugu' => ['MSB Tedarik Bölge Başkanlığı Saymanlığı Telefonları', ''],
+    'kurum:yildiz-teknik-universitesi-doner-sermaye-saymanlik-mudurlugu' => ['Yıldız Teknik Üniversitesi Saymanlık Müdürlüğü Telefonları', ''],
     // En çok aranan kurum sayfaları: başlık aranan sözcüğü öne alır ("iletişim", "nerede", "SGM", "kodu"). Açıklaması boş olanlarda
     // KurumController::aciklamaUret kullanılır; dolu olanlar kurum verisinde bulunan bilgiyi söyler (GİB açıklamasındaki VİMER hattı
     // sayfadaki "Sık aranan ilgili hatlar" bölümünde ve cevap cümlesinde var). Kurumun kendisiymiş gibi konuşulmaz ("resmî site" yok).
@@ -73,10 +95,10 @@ return [
         'İstanbul Ticaret Sicili Müdürlüğü İletişim ve Telefon',
         'İstanbul Ticaret Sicili Müdürlüğü İTO bünyesindedir; işlemler için İTO çağrı merkezi 444 0 486. Ticaret sicili harçları ve kuruluş masrafı hesabı.',
     ],
-    'kurum:topkapi-saglik-sosyal-guvenlik-merkezi' => ['Topkapı Sağlık SGM Telefon ve Adres (Zeytinburnu)', ''],
-    'kurum:fatih-sosyal-guvenlik-merkezi' => ['Fatih SGM (Sosyal Güvenlik Merkezi) Telefon ve Adres', ''],
+    'kurum:topkapi-saglik-sosyal-guvenlik-merkezi' => ['Topkapı SGK (Sağlık SGM) Telefon ve Adresi, Zeytinburnu', ''],
+    'kurum:fatih-sosyal-guvenlik-merkezi' => ['Fatih SGK (Sosyal Güvenlik Merkezi) Telefon ve Adresi', ''],
     // Bu iki dairede servisler dahili değil doğrudan numarayla aranır: başlık "dahili" demez
-    'kurum:rihtim-veraset-ve-harclar-vergi-dairesi' => ['Rıhtım Veraset ve Harçlar VD Telefon, Servisler ve Kodu', ''],
+    'kurum:rihtim-veraset-ve-harclar-vergi-dairesi' => ['Rıhtım Veraset ve Harçlar Vergi Dairesi Telefon ve Kodu', ''],
     'kurum:tuna-vergi-dairesi' => ['Tuna Vergi Dairesi Telefon, Servis Numaraları ve Kodu', ''],
     // Karşılaştırma için eski kalıpta sabit tutulan iki sayfa: başlık ve açıklama, açıklama üreteci değişmeden önceki çıktıdır.
     // Kurumun santrali ya da servisleri değişirse bu metin elle güncellenir (üretece bırakılmaz).

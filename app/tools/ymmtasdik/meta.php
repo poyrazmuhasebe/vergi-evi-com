@@ -16,7 +16,7 @@ return [
     'content' => <<<'HTML'
 <h2>YMM asgari ücret tarifesi nedir?</h2>
 <p>3568 sayılı Kanun'un 46. maddesi uyarınca serbest muhasebeci mali müşavirler ve yeminli mali müşavirler (YMM) için her yıl bir asgari ücret tarifesi yayımlanır. 2026 tarifesi Hazine ve Maliye Bakanlığı (Gelir İdaresi Başkanlığı) tebliği olarak <strong>17.12.2025 tarihli ve 33110 sayılı Resmî Gazete</strong>'de yayımlanmış, 01.01.2026'da yürürlüğe girmiştir. YMM tasdik ücretleri tarifenin <strong>Ek-3</strong> bölümündedir.</p>
-<p>Bu bir <strong>asgari ücret tarifesidir</strong>: taraflar işin niteliğine göre daha yüksek ücret kararlaştırabilir, ancak tarifenin notlarında sayılan indirimler dışında altına inilemez. Ek-3 Not 4'e göre tarifedeki ücretler <strong>KDV dahildir</strong>; araç sonucu KDV dahil verir, KDV hariç tutarı ve KDV'yi ayrıca gösterir.</p>
+<p>Bu bir <strong>asgari ücret tarifesidir</strong>: daha yüksek ücret kararlaştırılabilir, notlardaki indirimler dışında altına inilemez. Ek-3 Not 4'e göre tarifedeki ücretler <strong>KDV dahildir</strong>; araç KDV hariç tutarı ve KDV'yi ayrıca gösterir.</p>
 
 <h2>Tam tasdik ücreti nasıl hesaplanır?</h2>
 <p>Yıllık gelir ve kurumlar vergisi beyannamesi tasdik ücreti, işletmenin önceki yıl gelir tablosundaki "C- Net Satışlar" tutarına artan oranlı dilimler uygulanarak bulunur (Ek-3 I-1, Not 3).</p>
@@ -58,15 +58,15 @@ return [
 </table>
 
 <h2>Örnek hesaplamalar</h2>
-<p><strong>Tam tasdik, kurumlar vergisi mükellefi, net satış 500.000.000 TL:</strong> 143.103.449 × %0,2 = 286.206,90 TL; sonraki 143.103.449 × %0,175 = 250.431,04 TL; kalan 213.793.102 × %0,125 = 267.241,38 TL. Toplam <strong>803.879,31 TL</strong> (KDV dahil). Asgari 186.036 TL'nin üzerinde olduğu için nispi ücret uygulanır.</p>
+<p><strong>Tam tasdik, kurumlar vergisi mükellefi, net satış 500.000.000 TL:</strong> 143.103.449 × %0,2 = 286.206,90 TL; sonraki 143.103.449 × %0,175 = 250.431,04 TL; kalan 213.793.102 × %0,125 = 267.241,38 TL. Toplam <strong>803.879,31 TL</strong> (KDV dahil). Asgarinin üzerinde olduğu için nispi ücret uygulanır.</p>
 <p><strong>Tam tasdik, inşaat şirketi, net satış 60.000.000 TL:</strong> nispi ücret 60.000.000 × %0,2 = 120.000 TL; asgari 186.036 × 1,20 = 223.243,20 TL. Ücret <strong>223.243,20 TL</strong>.</p>
 <p><strong>KDV iadesi 2.000.000 TL:</strong> 772.755 × %7 = 54.092,85 TL; 1.227.245 × %5,5 = 67.498,48 TL; toplam <strong>121.591,33 TL</strong>. Yıllık tasdik sözleşmesi yoksa × 1,20 = 145.909,60 TL; rapor tanzimi gerektirmeyen iadede 121.591,33 × %25 = 30.397,83 TL.</p>
 
 <h2>Tarifenin yorum gerektiren cümleleri ve araçta uygulanan okuma</h2>
 <ul>
 <li><strong>İnşaat ve sanayi artırımı:</strong> Tarifede "Bu suretle hesaplanacak ücret, Kurumlar Vergisi mükellefleri için 186.036 TL'den, Gelir Vergisi mükellefleri için 168.878 TL'den az olamaz. İnşaat ve sanayi işletmelerinde bu rakamlar %20 arttırılarak uygulanır." denir. Araç metnin lafzını uygular: "bu rakamlar" hemen önceki cümlede sayılan iki asgari tutardır; artış asgariye uygulanır (223.243,20 / 202.653,60 TL), nispi ücret artırılmaz.</li>
-<li><strong>KDV iadesinde sıra:</strong> Tarife önce "bu suretle hesaplanacak ücret 17.005 TL'den az olamaz" der, sözleşmesizlik artışını ve %25'i ise "bu tarifeye göre bulunacak ücret" üzerinden tanımlar. Araç önce dilimli ücreti ve asgariyi, sonra %20 artışı, en son %25'i uygular. Bunun sonucu olarak rapor tanzimi gerektirmeyen iadede ücret 17.005 TL'lik asgarinin altına inebilir: 100.000 TL'lik iadede dilimli ücret 7.000 TL, asgari 17.005 TL, bunun %25'i <strong>4.251,25 TL</strong>'dir. Not 12'deki "indirimle bulunan ücret maktu ücretin altına inemez" kuralı "aksi belirtilmedikçe" diye başlar; %25 kuralı bu kayda giren özel hüküm olarak okunmuştur.</li>
-<li><strong>Dilim eşiklerindeki küçük farklar:</strong> Tarifede dilim genişlikleri toplamı ile "… TL'yi aşan kısım" eşiği tam tasdikte 1 TL (4.293.103.465 / 4.293.103.466), KDV iadesinde 20 TL (11.476.877 / 11.476.897) farklıdır. Araç tarifenin yazılı eşiğini esas alır: son dilimden önceki oran yazılı eşiğe kadar uygulanır. Ücrete etkisi 1 TL'nin altındadır.</li>
+<li><strong>KDV iadesinde sıra:</strong> Tarife önce "bu suretle hesaplanacak ücret 17.005 TL'den az olamaz" der, sözleşmesizlik artışını ve %25'i ise "bu tarifeye göre bulunacak ücret" üzerinden tanımlar. Araç önce dilimli ücreti ve asgariyi, sonra %20 artışı, en son %25'i uygular. Bu yüzden rapor tanzimi gerektirmeyen iadede ücret 17.005 TL'lik asgarinin altına inebilir: 100.000 TL'lik iadede dilimli ücret 7.000 TL, asgari 17.005 TL, bunun %25'i <strong>4.251,25 TL</strong>'dir. Not 12'deki "indirimle bulunan ücret maktu ücretin altına inemez" kuralı "aksi belirtilmedikçe" diye başlar; %25 kuralı bu kayda giren özel hüküm olarak okunmuştur.</li>
+<li><strong>Dilim eşiklerindeki küçük farklar:</strong> Tarifede dilim genişlikleri toplamı ile "… TL'yi aşan kısım" eşiği tam tasdikte 1 TL (4.293.103.465 / 4.293.103.466), KDV iadesinde 20 TL (11.476.877 / 11.476.897) farklıdır. Araç yazılı eşiği esas alır; ücrete etkisi 1 TL'nin altındadır.</li>
 <li><strong>İndirimlerin birlikte uygulanması:</strong> Not 12-B'deki il grubu indirimi asgari maktu ücretler dahil tüm ücrete, (a)/(b)/(c) indirimleri yalnız nispi ücrete uygulanır; sonuç Not 12'deki tabanın altına inmez.</li>
 </ul>
 
@@ -83,7 +83,7 @@ return [
 
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3568&amp;MevzuatTur=1&amp;MevzuatTertip=5">3568 sayılı Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Kanunu</a> md. 46; Serbest Muhasebeci, Serbest Muhasebeci Mali Müşavir ve Yeminli Mali Müşavir Ücretlerinin Esasları Hakkında Yönetmelik (RG 02.01.1990/20390); 2026 Yılı Serbest Muhasebecilik, Serbest Muhasebeci Mali Müşavirlik ve Yeminli Mali Müşavirlik Asgari Ücret Tarifesi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251217.htm">RG 17.12.2025/33110</a>), Ek-3 ve "Ücret tespitinde dikkate alınacak hususlar" notları. Tutarlar Resmî Gazete'deki ek tablodan alınmıştır; son kontrol tarihi 02.12.2026.</p>
-<p>Bu sayfa bilgilendirme amaçlıdır; tarifenin uygulanmasında Resmî Gazete'deki metin ve meslek odalarının ücret soru belgesi esastır.</p>
+<p>Uygulamada Resmî Gazete'deki metin ve meslek odalarının ücret soru belgesi esastır.</p>
 HTML,
     'faq' => [
         ['q' => 'YMM tam tasdik ücreti nasıl hesaplanır?', 'a' => 'Önceki yılın net satışlarına Ek-3 I-1\'deki artan oranlı dilimler uygulanır (ilk 143.103.449 TL için binde 2 ile başlar). Sonuç kurumlar vergisi mükellefinde 186.036 TL\'den, gelir vergisi mükellefinde 168.878 TL\'den az olamaz. Gelir vergisi tasdikinde nispi ücrete %10 indirim uygulanır.'],

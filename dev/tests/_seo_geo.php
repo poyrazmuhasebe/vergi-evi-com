@@ -212,7 +212,7 @@ foreach ($sgDb->fetchAll('SELECT * FROM pages WHERE is_active = 1') as $p) {
     $sgEkle('page:' . $p['slug'], $s);
 }
 foreach ($sgKurumlar as $k) {
-    $sgEkle('kurum:' . $k['slug'], Seo::for('kurum:' . $k['slug'], ['title' => $k['ad'] . ' Telefon Numaraları']));
+    $sgEkle('kurum:' . $k['slug'], Seo::for('kurum:' . $k['slug'], ['title' => App\Controllers\KurumController::sayfaBasligi($k)]));
 }
 foreach (['araclar', 'kurum-listesi', 'takvim', 'oranlar', 'rehberler'] as $k) {
     if (preg_match('#<title>(.*?)</title>#s', $sgSayfalar[$k], $m)) {

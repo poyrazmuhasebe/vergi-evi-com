@@ -16,18 +16,35 @@ $sayi = static fn (int $n): string => number_format($n, 0, ',', '.');
 <div class="container kr-sayfa">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
   <header class="kr-bas">
+    <?php $bant = \App\Core\PageImages::banner('genel', 'kurum-numaralari', 'list'); ?>
+    <div<?= $bant !== '' ? ' class="has-bant liste-bant"' : '' ?>><?= $bant ?><div>
     <h1>Resmî Kurum Numaraları</h1>
     <?php
-    // Kapsam cümlesi veriden: bugün kurumlar İstanbul + Ankara'daki merkezler + ülke geneli hatlar (D4 C4). Başka bir il eklenirse
-    // cümle o illerin adlarıyla genel biçime döner; "yalnız İstanbul" iddiası veriyle çelişmez.
-    $ilAdlari = array_values(array_filter($iller, static fn ($ad, $k) => $k !== 'türkiye geneli', ARRAY_FILTER_USE_BOTH));
+    // Kapsam cümlesi veriden: il sayfası olan il sayısı (GİB il rehberiyle 81 il), toplam kurum ve numara. Yalnız İstanbul ve Ankara
+    // varken (il rehberi öncesi kurulum) eski cümle; "yalnız İstanbul" iddiası veriyle çelişmez.
     $yalnizIstanbulAnkara = array_diff(array_keys($iller), ['istanbul', 'ankara', 'türkiye geneli']) === [];
-    $ilListesi = count($ilAdlari) > 1 ? implode(', ', array_slice($ilAdlari, 0, -1)) . ' ve ' . end($ilAdlari) : (string) ($ilAdlari[0] ?? '');
+    $ilSay = count($ilSayfalari ?? []);
     ?>
     <?php if ($yalnizIstanbulAnkara && isset($iller['istanbul'])): ?>
     <p class="lead">İstanbul'daki vergi daireleri, SGK il müdürlükleri ve sosyal güvenlik merkezleri ile Ankara'daki bakanlık, başkanlık ve genel müdürlük santralleri; VİMER 189 ve ALO 170 gibi ülke geneli hatlar dahil <?= $sayi($toplamKurum) ?> kurum, <?= $sayi($toplamNo) ?> numara. Diğer illerin numaraları henüz eklenmedi.</p>
     <?php else: ?>
-    <p class="lead"><?= $ilListesi !== '' ? e($ilListesi) . ' illerindeki vergi daireleri' : 'Vergi daireleri' ?>, SGK merkezleri ve diğer resmî kurumların santral, servis ve dahili numaraları; ülke geneli hatlar dahil <?= $sayi($toplamKurum) ?> kurum, <?= $sayi($toplamNo) ?> numara.</p>
+    <p class="lead">Türkiye'nin <?= $sayi($ilSay) ?> ilindeki vergi daireleri ve defterdarlık birimleri, İstanbul'daki SGK merkezleri ve diğer resmî kurumların santral, servis ve dahili numaraları; ülke geneli hatlar dahil <?= $sayi($toplamKurum) ?> kurum, <?= $sayi($toplamNo) ?> numara.</p>
+    <?php endif; ?>
+    </div></div>
+    <?php
+    // İl bağlantıları kapalı kutuda: açık listede 81 bağlantı telefonda arama kutusunu ilk ekranın çok altına iter. Bağlantılar
+    // HTML'de durur (il sayfalarına iç bağlantı); kutu tek dokunuşla açılır.
+    ?>
+    <?php if (!empty($ilSayfalari)): ?>
+    <details class="kr-il-kap">
+      <summary><?= $sayi($ilSay) ?> ilin kurum listeleri</summary>
+      <nav class="kr-il-baglanti" aria-label="İllere göre kurum listeleri">
+        <ul>
+          <?php foreach ($ilSayfalari as $s => $x): ?><li><a href="<?= e(path('/kurum-numaralari/il/' . $s)) ?>"><?= e($x['ad']) ?> kurumları</a> <span class="kr-grup-say"><?= $sayi($x['say']) ?></span></li><?php endforeach; ?>
+        </ul>
+      </nav>
+      <?php if (!empty($ilSayfasinda)): ?><p class="kr-il-not">Aşağıdaki listede İstanbul kurumları ve ülke geneli hatlar var; diğer illerin <?= $sayi((int) $ilSayfasinda) ?> vergi dairesi ve defterdarlık birimi il sayfalarında, aramada hepsi çıkar.</p><?php endif; ?>
+    </details>
     <?php endif; ?>
     <p class="kr-bas-eylem"><a href="#numara-talebi">Numara öner ya da hata bildir</a></p>
   </header>

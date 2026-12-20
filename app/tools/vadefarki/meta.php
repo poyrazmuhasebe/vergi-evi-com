@@ -13,7 +13,7 @@ return [
     'intro' => 'Vade farkı ekonomik olarak bir faizdir, ama bir satışa bağlı doğduğu için vergide satış bedelinin parçası sayılır; bu yüzden KDV\'si hesaplanır ve fatura kesilir.',
     'content' => <<<'HTML'
 <h2>Vade farkı nedir?</h2>
-<p>Vade farkı, bir alacağın kararlaştırılan tarihten sonra ödenmesi veya satışın baştan vadeli yapılması nedeniyle satıcının talep ettiği ek bedeldir. Ekonomik olarak bir faizdir; ancak bir mal veya hizmet satışına bağlı olarak ortaya çıktığı için vergi mevzuatında satış bedelinin parçası sayılır. Oran, taraflar arasındaki sözleşme, sipariş formu ya da fatura üzerindeki "vadesinde ödenmeyen tutarlara aylık %… vade farkı uygulanır" gibi kayıtlarla belirlenir.</p>
+<p>Vade farkı, bir alacağın kararlaştırılan tarihten sonra ödenmesi veya satışın baştan vadeli yapılması nedeniyle satıcının talep ettiği ek bedeldir. Ekonomik olarak faizdir, ama satışa bağlı doğduğu için vergide satış bedelinin parçası sayılır. Oran, taraflar arasındaki sözleşme, sipariş formu ya da fatura üzerindeki "vadesinde ödenmeyen tutarlara aylık %… vade farkı uygulanır" gibi kayıtlarla belirlenir.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -22,7 +22,7 @@ return [
 <li>Gün sayısı = ödeme tarihi − vade tarihi (vade günü sayılmaz, ödeme günü sayılır)</li>
 <li>Vade farkına KDV = vade farkı × malın KDV oranı / 100</li>
 </ul>
-<p>Araç basit faiz uygular: vade farkı yalnızca anapara üzerinden hesaplanır, önceki dönemlerin vade farkına ayrıca vade farkı işletilmez. Sözleşmenizde bileşik hesap veya farklı bir gün esası (ör. 360 gün) öngörülmüşse sonuç farklılaşır.</p>
+<p>Araç basit faiz uygular: vade farkı yalnızca anapara üzerinden hesaplanır, önceki dönemlerin vade farkına ayrıca vade farkı işletilmez. Sözleşmede bileşik hesap veya başka gün esası (ör. 360 gün) varsa sonuç değişir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>100.000 TL'lik bir fatura vadesinden 45 gün sonra ödeniyor ve sözleşmede aylık %4 vade farkı yazıyor. Satılan mal %20 KDV'ye tabi:</p>
@@ -36,14 +36,14 @@ return [
 
 <h2>Vade farkı ve KDV</h2>
 <p>Katma Değer Vergisi Kanunu md. 24/c'ye göre vade farkı, fiyat farkı ve faiz gibi gelirler KDV matrahına dahildir. KDV Genel Uygulama Tebliği III/B-1.2 bölümüne (sonradan doğan fiyat ve vade farkları) göre vade farkı, asıl teslim veya hizmetin yapıldığı tarihte o işlemin tabi olduğu oranla vergilendirilir ve vade farkı faturasının düzenlendiği döneme ait beyannamede beyan edilir. Bu yüzden %10 KDV'li bir gıda satışının vade farkına %10, %20'lik bir makine satışının vade farkına %20 KDV hesaplanır. 10.07.2023 öncesi yapılan ve o tarihte %8 veya %18 orana tabi olan teslimlerin vade farkı için bu eski oranlar seçilebilir. KDV'den istisna bir teslime bağlı vade farkı için kural olarak asıl işlemin vergilendirme rejimi izlenir; bu durumda %0 seçilir.</p>
-<p>Vade farkı satışla birlikte belli ise (ör. taksitli satış) satış faturasında bedele eklenir. Satıştan sonra ortaya çıkan vade farkı için ayrı bir fatura düzenlenir. Alıcı açısından vade farkı faturasındaki KDV, genel şartlar çerçevesinde indirim konusu yapılır.</p>
+<p>Satışta belli olan vade farkı (ör. taksitli satış) faturada bedele eklenir; sonradan doğan için ayrı fatura düzenlenir. Alıcı açısından vade farkı faturasındaki KDV, genel şartlar çerçevesinde indirim konusu yapılır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Vade farkı talep edebilmek için oranın sözleşme veya fatura gibi bir belgeyle önceden kararlaştırılmış olması gerekir. Anlaşma yoksa ticari işlerde temerrüt faizi 3095 sayılı Kanun'a göre işler; bunun için <a href="/araclar/yasal-faiz-hesaplama">Yasal Faiz Hesaplama</a> aracına bakın.</li>
-<li>Vade farkı hesaplanacak tutar çoğunlukla KDV dahil fatura toplamıdır, çünkü alıcının geciktirdiği borç budur. Sözleşmeniz farklı bir esas öngörüyorsa tutarı ona göre girin.</li>
+<li>Vade farkı hesaplanacak tutar çoğunlukla KDV dahil fatura toplamıdır, çünkü alıcının geciktirdiği borç budur. Sözleşme başka esas öngörüyorsa ona göre girin.</li>
 <li>Kısmi ödemelerde her ödeme için kalan tutar ve gün sayısıyla ayrı hesap yapın. Birden fazla çek veya senedin tek bir vade tarihine indirgenmesi için <a href="/araclar/ortalama-vade-hesaplama">Ortalama Vade Hesaplama</a> aracını kullanabilirsiniz.</li>
-<li>Ödeme vadeden önce yapılırsa vade farkı doğmaz; erken ödeme indirimi bir iskonto konusudur.</li>
+<li>Vadeden önce ödemede vade farkı doğmaz; erken ödeme indirimi iskonto konusudur.</li>
 </ul>
 
 <p>Hareketli bir cari hesabın bakiyesine faiz yürütülecekse <a href="/araclar/adat-hesaplama">adat hesaplama</a> aracını kullanın.</p>

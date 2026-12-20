@@ -26,16 +26,22 @@ $body = preg_replace_callback('~<h2(\s[^>]*)?>(.*?)</h2>~is', static function (a
     return '<h2' . $attrs . '>' . $m[2] . '</h2>';
 }, $body) ?? $body;
 $hasToc = count($toc) >= 3;
+// Sayfa fotoğrafları (App\Core\PageImages): başlık yanında bant, h2 sınırlarında figürler, sonda kapanış; kaydı olmayan yer basılmaz.
+$gorselTuru = App\Core\PageImages::typeOfSection((string) ($page['section'] ?? ''));
+$gorselSlug = (string) $page['slug'];
 ?>
 <div class="container">
   <div class="read<?= $hasToc ? ' has-toc' : '' ?>">
     <div class="read-main">
       <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
       <article class="prose">
+        <?php $bant = App\Core\PageImages::banner($gorselTuru, $gorselSlug, 'read'); if ($bant !== ''): ?><div class="page-head has-bant"><div><?php endif; ?>
         <h1><?= e($page['title']) ?></h1>
         <?php /* Tarih: PageController::modified (metin + yer tutucu verisi; JSON-LD dateModified ve sitemap lastmod ile aynı). */ ?>
         <?php $guncelleme = (string) (($modified ?? null) ?: ($page['updated_at'] ?? '')); if ($guncelleme !== ''): ?><p class="meta-line">Son güncelleme: <?= e(tr_date($guncelleme)) ?></p><?php endif; ?>
-        <?= $this->insert('partials/prose', ['html' => $body]) ?>
+        <?php if ($bant !== ''): ?></div><?= $bant ?></div><?php endif; ?>
+        <?= App\Core\PageImages::withFigures((string) $this->insert('partials/prose', ['html' => $body]), $gorselTuru, $gorselSlug) ?>
+        <?= App\Core\PageImages::closing($gorselTuru, $gorselSlug) ?>
       </article>
     </div>
     <?php if ($hasToc): ?>

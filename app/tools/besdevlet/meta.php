@@ -14,7 +14,7 @@ return [
     'content' => <<<'HTML'
 <h2>BES devlet katkısı nasıl hesaplanır?</h2>
 <p>Bireysel emeklilik sistemine (BES) kendi adına katkı payı ödeyen katılımcının hesabına, ödediği tutarın belirli bir oranında <strong>devlet katkısı</strong> yatırılır. 1 Ocak 2026'dan itibaren ödenen katkı payları için oran <strong>%20</strong>'dir; 2025 yılında oran %30 idi. Devlet katkısı her ödeme için ayrı hesaplanır, ancak bir takvim yılında yatırılabilecek toplam tutar, o yıl uygulanan brüt asgari ücretin yıllık toplamının aynı oranıyla sınırlıdır.</p>
-<p>Hesaplayıcı, seçtiğiniz yıl için her ayın oranını ve brüt asgari ücretini parametrelerden okur; katkı payını ay ay işler ve yıllık sınıra ulaşıldığı aydan sonra o yıl için devlet katkısı yatırmaz; sınırı aşan katkı paylarının sonraki yıla devri aşağıda açıklanmıştır.</p>
+<p>Araç seçtiğiniz yılın her ayı için oranı ve brüt asgari ücreti parametrelerden okur, katkı payını ay ay işler ve yıllık sınıra ulaşılan aydan sonra o yıl devlet katkısı yatırmaz; sınırı aşan payların sonraki yıla devri aşağıdadır.</p>
 
 <h2>Formül</h2>
 <p><code>Aylık devlet katkısı = ödenen katkı payı × devlet katkısı oranı</code></p>
@@ -25,7 +25,7 @@ return [
 <ol>
 <li><strong>Sınırın altında:</strong> 2026'da Ocak'tan Aralık'a her ay 5.000 TL katkı payı ödeyen katılımcının yıllık katkısı 60.000 TL, devlet katkısı 5.000 × %20 × 12 = <strong>12.000 TL</strong>'dir. Sınıra ulaşılmadığı için yıl içinde 67.272 TL daha devlet katkısı hakkı kalır.</li>
 <li><strong>Sınırın üstünde:</strong> Her ay 40.000 TL ödeyen katılımcı için hesaplanan aylık devlet katkısı 8.000 TL'dir. Ocak–Eylül döneminde 72.000 TL yatar; Ekim'de sınıra kalan 7.272 TL yatırılır ve toplam <strong>79.272 TL</strong>'ye ulaşılır. Kasım ve Aralık ödemeleri için bu yıl devlet katkısı yatmaz; sınır nedeniyle 2026'da yatmayan tutar 16.728 TL'dir. Sınırı aşan 83.640 TL katkı payı, sözleşme sürüyorsa 1 Ocak 2027'de ödenmiş sayılır ve 2027 yılının oranı ve sınırı içinde devlet katkısına konu olur (oran değişmezse yine 16.728 TL). Sözleşme yıl sonundan önce sona ererse bu tutar devretmez.</li>
-<li><strong>Yıl ortası başlangıç:</strong> Temmuz'da sözleşme açıp yıl sonuna kadar 6 ay boyunca aylık 70.000 TL ödeyen katılımcı, ilk 5 ayda 14.000'er TL (70.000 TL), Aralık'ta kalan 9.272 TL olmak üzere yine 79.272 TL alır. Sınır yıllık olduğu için yıl ortasında başlayan sözleşmede de oransal olarak azaltılmaz.</li>
+<li><strong>Yıl ortası başlangıç:</strong> Temmuz'da sözleşme açıp yıl sonuna kadar 6 ay boyunca aylık 70.000 TL ödeyen katılımcı, ilk 5 ayda 14.000'er TL (70.000 TL), Aralık'ta kalan 9.272 TL olmak üzere yine 79.272 TL alır. Sınır yıllıktır; yıl ortasında başlayan sözleşmede azaltılmaz.</li>
 </ol>
 
 <h2>Hak ediş kuralları</h2>
@@ -38,7 +38,7 @@ return [
 <tr><td>10 yıl ve üzeri (56 yaş doldurulmadan)</td><td>%60</td></tr>
 <tr><td>En az 10 yıl ve 56 yaş (emekliliğe hak kazanma), vefat veya maluliyet</td><td>%100</td></tr>
 </table>
-<p>Bu tablo bilgi amaçlıdır; araç hak ediş hesabı yapmaz. Sözleşmenizdeki güncel hak ediş durumunu emeklilik şirketinizden ya da e-Devlet üzerinden kontrol edin.</p>
+<p>Tablo bilgi amaçlıdır; araç hak ediş hesaplamaz. Güncel durumunuzu emeklilik şirketinizden ya da e-Devlet'ten kontrol edin.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

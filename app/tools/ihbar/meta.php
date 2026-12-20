@@ -8,8 +8,8 @@ return [
     'intro' => 'Belirsiz süreli iş sözleşmesini bildirim süresine uymadan bitiren taraf, bu sürenin ücreti kadar ihbar tazminatı öder; süre hizmet süresine göre belirlenir ve tazminattan gelir vergisi ile damga vergisi kesilir.',
     'content' => <<<'HTML'
 <h2>İhbar tazminatı nasıl hesaplanır?</h2>
-<p>Belirsiz süreli iş sözleşmesini feshetmek isteyen taraf, karşı tarafa önceden bildirimde bulunmak zorundadır. Bildirim süresine uymadan sözleşmeyi sona erdiren taraf, bu sürenin ücreti tutarında <strong>ihbar tazminatı</strong> öder. Uygulamada en sık karşılaşılan durum, işverenin işçiyi bildirim süresi tanımadan ya da bu sürenin ücretini peşin ödemeden işten çıkarmasıdır.</p>
-<p>Hesap için önce işçinin aynı işverendeki hizmet süresi bulunur, bu süreye karşılık gelen bildirim haftası belirlenir ve haftalar gün sayısına çevrilerek günlük giydirilmiş ücretle çarpılır.</p>
+<p>Belirsiz süreli iş sözleşmesini feshetmek isteyen taraf, karşı tarafa önceden bildirimde bulunmak zorundadır. Bildirim süresine uymadan sözleşmeyi sona erdiren taraf, bu sürenin ücreti tutarında <strong>ihbar tazminatı</strong> öder. En sık durum, işverenin işçiyi bildirim süresi tanımadan ya da bu sürenin ücretini peşin ödemeden çıkarmasıdır.</p>
+<p>Hesapta önce aynı işverendeki hizmet süresi ve buna karşılık gelen bildirim haftası bulunur; haftalar güne çevrilip günlük giydirilmiş ücretle çarpılır.</p>
 
 <h2>İhbar süresi kaç hafta?</h2>
 <table>
@@ -19,12 +19,12 @@ return [
 <tr><td>1,5 yıl – 3 yıl</td><td>6 hafta</td><td>42</td></tr>
 <tr><td>3 yıldan fazla</td><td>8 hafta</td><td>56</td></tr>
 </table>
-<p>Bu süreler asgaridir; iş sözleşmesi veya toplu iş sözleşmesiyle artırılabilir, azaltılamaz. Sözleşmenizde daha uzun bir süre yazıyorsa onu hesaplayıcının gelişmiş ayarlarına hafta olarak girin. Hizmet süresi, işe giriş ve çıkış günleri dahil sayılır.</p>
+<p>Bu süreler asgaridir; iş sözleşmesi veya toplu iş sözleşmesiyle artırılabilir, azaltılamaz. Sözleşmenizdeki daha uzun süreyi gelişmiş ayarlara hafta olarak girin. Hizmet süresi, işe giriş ve çıkış günleri dahil sayılır.</p>
 
 <h2>Brüt ve net tutar formülü</h2>
 <p><code>Brüt ihbar tazminatı = giydirilmiş aylık brüt ücret / 30 × bildirim haftası × 7</code></p>
 <p><code>Net ihbar tazminatı = brüt − gelir vergisi − damga vergisi</code></p>
-<p>Giydirilmiş ücret; son brüt ücrete yemek, yol, düzenli prim ve ikramiyenin aylık karşılığı gibi süreklilik gösteren ödemelerin eklenmesiyle bulunur. Kıdem tazminatından farklı olarak ihbar tazminatında tavan yoktur. İhbar tazminatı ücret niteliğinde sayıldığı için gelir vergisine ve binde 7,59 damga vergisine tabidir; SGK primi kesilmez. Gelir vergisi, çalışanın yıl içinde oluşan kümülatif matrahına eklenerek ücret tarifesinden hesaplanır; bu yüzden aynı tutar, yılın başında ödendiğinde %15, yılın sonunda %27 veya daha yüksek dilimden vergilendirilebilir.</p>
+<p>Giydirilmiş ücret; son brüt ücrete yemek, yol, düzenli prim ve ikramiyenin aylık karşılığı gibi süreklilik gösteren ödemelerin eklenmesiyle bulunur. Kıdem tazminatından farklı olarak ihbar tazminatında tavan yoktur. İhbar tazminatı ücret niteliğinde sayıldığı için gelir vergisine ve binde 7,59 damga vergisine tabidir; SGK primi kesilmez. Gelir vergisi yıl içindeki kümülatif matraha eklenerek ücret tarifesinden hesaplanır; aynı tutar yıl başında %15, yıl sonunda %27 veya daha yüksek dilimden vergilendirilebilir.</p>
 
 <h2>2 yıl 9 ay çalışan işçinin ihbar tazminatı</h2>
 <p>01.02.2024'te işe başlayan ve 31.10.2026'da bildirimsiz olarak işten çıkarılan bir çalışanın brüt ücreti 40.000 TL, düzenli ek ödemeleri aylık 2.000 TL olsun. Ocak–Ekim bordrolarından oluşan kümülatif gelir vergisi matrahı 340.000 TL'dir.</p>

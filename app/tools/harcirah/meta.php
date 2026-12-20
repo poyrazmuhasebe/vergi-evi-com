@@ -11,7 +11,7 @@ return [
     'intro' => 'Geçici görev yolluğu üç kalemden oluşur: gerçek yol gideri, her gün için gündelik ve sınır içinde kalan belgeli konaklama gideri. 2026 gündeliği kadro ve ek gösterge grubuna göre değişir; özel sektörde gündeliğin yalnız bir kısmı gelir vergisinden istisnadır.',
     'content' => <<<'HTML'
 <h2>Harcırah nedir?</h2>
-<p>Harcırah, 6245 sayılı Harcırah Kanunu'na göre görev nedeniyle bulunduğu yerin dışına giden personele ödenen yol gideri, gündelik, aile masrafı ve yer değiştirme masrafının ortak adıdır. Yurt içinde geçici görevle başka bir yere gönderilen memur ve sözleşmeli personele <strong>geçici görev yolluğu</strong> ödenir. Geçici görev yolluğu üç kalemden oluşur: gerçek yol gideri, her gün için gündelik ve belgelenen konaklama giderinin sınır içindeki kısmı.</p>
+<p>Harcırah, 6245 sayılı Harcırah Kanunu'na göre görevle başka yere giden personele ödenen yol gideri, gündelik, aile masrafı ve yer değiştirme masrafının ortak adıdır. Yurt içinde geçici görevle başka bir yere gönderilen memur ve sözleşmeli personele <strong>geçici görev yolluğu</strong> ödenir. Geçici görev yolluğu üç kalemden oluşur: gerçek yol gideri, her gün için gündelik ve belgelenen konaklama giderinin sınır içindeki kısmı.</p>
 
 <h2>2026 yurt içi gündelik tutarları</h2>
 <p>Gündelikler her yıl Merkezi Yönetim Bütçe Kanunu'na ekli (H) cetveliyle belirlenir (Harcırah K. md. 33/a). 2026 tutarları 7567 sayılı Kanun ekindeki (H) cetvelindedir:</p>
@@ -56,9 +56,9 @@ return [
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Teftiş ve denetim elemanlarının gündeliği md. 33/b'ye göre birinci derece gündeliğinin 1,3, 1,1 ya da 0,9 katıdır ve konaklama sınırları farklıdır. Araç bu durumu hesaplamaz.</li>
-<li>Görevlendirme yerinde kurumca ücretsiz konaklama sağlanırsa konaklama ödenmez. Kanunda yemek ve yatacak yerin bedelsiz sağlandığı bazı haller için gündelik indirimleri de öngörülmüştür; araç bu indirimleri hesaba katmaz.</li>
-<li>Yurt dışı gündelikleri ayrı bir Cumhurbaşkanı Kararıyla ülke bazında belirlenir ve bu aracın kapsamı dışındadır.</li>
-<li>Özel sektör basamakları her dönem katsayı değişikliğiyle yeniden belirlenir. Ödeme dönemine ait tabloyu Hazine ve Maliye Bakanlığı genelgesiyle karşılaştırın.</li>
+<li>Görevlendirme yerinde kurumca ücretsiz konaklama sağlanırsa konaklama ödenmez. Yemek ve yatacak yerin bedelsiz sağlandığı bazı hallerdeki kanuni gündelik indirimlerini araç hesaba katmaz.</li>
+<li>Yurt dışı gündelikleri ayrı bir Cumhurbaşkanı Kararıyla ülke bazında belirlenir; kapsam dışıdır.</li>
+<li>Özel sektör basamakları her dönem katsayıyla değişir; ödeme dönemine ait tabloyu Hazine ve Maliye Bakanlığı genelgesiyle karşılaştırın.</li>
 </ul>
 
 <p>Görev yolluğu dışındaki yemek ve yol yardımlarının istisnası için <a href="/araclar/yemek-ve-yol-istisnasi-hesaplama">yemek ve yol istisnası hesaplama</a> aracına bakabilirsiniz. Görevde kalınan otel faturasındaki konaklama vergisini ayrıştırmak için <a href="/araclar/konaklama-vergisi-hesaplama">konaklama vergisi hesaplama</a> aracını kullanabilirsiniz.</p>

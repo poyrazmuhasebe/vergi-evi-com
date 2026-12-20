@@ -8,7 +8,7 @@ return [
     'intro' => 'İşverenin her çalışan için ödediği SGK payının bir kısmını teşvikle devlet ya da İşsizlik Sigortası Fonu üstlenir; Hazine prim indirimi ve asgari ücret desteğinin aylık etkisi çalışan sayısıyla birlikte verilir.',
     'content' => <<<'HTML'
 <h2>SGK teşviki nasıl hesaplanır?</h2>
-<p>İşveren, her çalışan için prime esas kazanç (PEK) üzerinden işveren SGK payı ve işsizlik sigortası işveren payı öder. Teşvikler bu yükün bir kısmını devletin ya da İşsizlik Sigortası Fonu'nun üstlenmesi demektir. Bu araç, kuralı açık olan iki desteği hesaplar: 5510 sayılı Kanun md. 81/1-ı kapsamındaki hazine prim indirimi ve 5510 geçici md. 112 kapsamındaki asgari ücret desteği. Diğer teşvikler, şartları çalışana ve işyerine göre değiştiği için aşağıda bilgi olarak listelenmiştir.</p>
+<p>İşveren, her çalışan için prime esas kazanç (PEK) üzerinden işveren SGK payı ve işsizlik sigortası işveren payı öder. Teşvikler bu yükün bir kısmını devletin ya da İşsizlik Sigortası Fonu'nun üstlenmesi demektir. Araç kuralı açık iki desteği hesaplar: 5510 sayılı Kanun md. 81/1-ı kapsamındaki hazine prim indirimi ve 5510 geçici md. 112 kapsamındaki asgari ücret desteği. Şartları çalışana ve işyerine göre değişen diğer teşvikler aşağıda bilgi olarak listelenir.</p>
 <h2>Formül</h2>
 <ul>
 <li><code>PEK = brüt ücret</code>; gün orantılı tabanın (asgari ücret / 30 × gün) altındaysa tabana, tavanın (taban × 9) üstündeyse tavana çekilir.</li>
@@ -28,9 +28,9 @@ return [
 <tr><td>Aylık toplam teşvik</td><td><strong>19.305,00 TL</strong></td><td><strong>29.214,00 TL</strong></td></tr>
 </tbody>
 </table>
-<p>Teşvik sonrası ödenecek işveren primi, işveren primi toplamından bu teşvik tutarı düşülerek bulunur; araç işveren primini o yıl yürürlükteki işveren SGK ve işsizlik oranlarıyla hesaplar. Örnek, işyerinin 2025'in aynı ayında da 10 kişiyi 30'ar gün günlük 1.300 TL ve altı PEK ile bildirdiğini varsayar.</p>
+<p>Teşvik sonrası işveren primi, toplam işveren priminden teşvik düşülerek bulunur; araç işveren primini o yılın işveren SGK ve işsizlik oranlarıyla hesaplar. Örnek, işyerinin 2025'in aynı ayında da 10 kişiyi 30'ar gün günlük 1.300 TL ve altı PEK ile bildirdiğini varsayar.</p>
 <h2>Bilgi olarak: diğer işveren teşvikleri</h2>
-<p>Aşağıdaki teşvikler bu araçta hesaplanmaz; şartları çalışanın yaşına, işsizlik süresine, kayıtlı olduğu listelere ve işyerinin önceki dönem istihdamına göre değişir.</p>
+<p>Aşağıdakiler araçta hesaplanmaz; şartları çalışanın yaşına, işsizlik süresine, kayıtlı olduğu listelere ve işyerinin önceki istihdamına göre değişir.</p>
 <ul>
 <li><strong>4447 sayılı Kanun geçici md. 10 (6111 teşviki):</strong> genç ve kadın istihdamında, ilave istihdam şartıyla işveren SGK payının tamamı, 12 ile 54 ay arasında değişen sürelerle İşsizlik Sigortası Fonu'ndan karşılanır. Hazine indirimiyle birlikte uygulanmaz. Madde, 7599 sayılı Kanunun 3. maddesiyle (Resmî Gazete 10.12.2026, sayı 33456) 31.12.2028'e kadar uygulanır; Cumhurbaşkanı bu süreyi 31.12.2029'a kadar uzatabilir. Daha önce süre 10769 sayılı Cumhurbaşkanı Kararıyla (Resmî Gazete 25.12.2025) 31.12.2026'ya uzatılmıştı.</li>
 <li><strong>Engelli çalışan teşviki (5510 md. 81 ve 4857 md. 30):</strong> kontenjan dahilinde çalıştırılan engelli sigortalıların işveren payı Hazine tarafından karşılanır.</li>
@@ -40,8 +40,8 @@ return [
 </ul>
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Teşviklerden yararlanmak için kural olarak SGK'ya vadesi geçmiş prim borcu bulunmaması, aylık prim ve hizmet belgelerinin yasal süresinde verilmesi ve kayıt dışı sigortalı çalıştırılmaması gerekir.</li>
-<li>Aynı çalışan için birden fazla teşvikin şartı sağlanıyorsa genellikle yalnızca biri uygulanır; işveren en avantajlı olanı seçer.</li>
+<li>Teşvik için kural olarak SGK'ya vadesi geçmiş prim borcu olmamalı, aylık prim ve hizmet belgeleri süresinde verilmeli, kayıt dışı sigortalı çalıştırılmamalıdır.</li>
+<li>Aynı çalışan için birden fazla teşvikin şartı sağlanıyorsa genellikle yalnız biri uygulanır; işveren en avantajlısını seçer.</li>
 <li>Asgari ücret desteği özel sektör işverenlerine verilir; kamu idareleri yararlanamaz. Destekli gün sayısı 2025'in aynı ayında günlük PEK'i 1.300 TL (TİS'te 2.600 TL) ve altında bildirilenlerin prim gün sayısıyla sınırlıdır ve 2026'daki sigortalı sayısı 2025'te en az sigortalı bildirilen ayın altına düşerse destek uygulanmaz. Araç bu sınırları hesaba katmaz.</li>
 <li>İmalattaki 5 puan (5510 geçici md. 108) ve asgari ücret desteği 31.12.2026'ya kadar uygulanır. Cumhurbaşkanı imalattaki 5 puanı 31.12.2027'ye kadar uzatabilir; uzatma kararı yayımlanmazsa 01.01.2027'den itibaren imalatta da 2 puan uygulanır. Asgari ücret desteğinin 2027'de sürmesi için kanun gerekir. Araç, hesap dönemi 31.12.2026'dan sonraysa asgari ücret desteğini sıfır alır.</li>
 <li>Sektör puanı, SGK sisteminde işyerinin NACE koduna göre otomatik belirlenir; NACE değişikliği izleyen aydan itibaren uygulanır.</li>

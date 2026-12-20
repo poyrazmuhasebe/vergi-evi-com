@@ -13,12 +13,12 @@ return [
     'intro' => 'Gün farkı bitiş tarihinden başlangıç tarihi çıkarılarak bulunur: başlangıç günü sayılmaz, bitiş günü sayılır. Bir tarihe gün, hafta, ay ya da yıl eklenerek vade ve süre sonu da bulunabilir.',
     'content' => <<<'HTML'
 <h2>İki tarih arasındaki gün nasıl hesaplanır?</h2>
-<p>Gün farkı, bitiş tarihinden başlangıç tarihinin çıkarılmasıyla bulunur. Bu yöntemde başlangıç günü sayılmaz, bitiş günü sayılır; 1 Mart ile 2 Mart arası 1 gündür. Faiz, vade farkı ve gecikme hesaplarında kullanılan gün sayısı genellikle budur. Bazı sürelerde ise iki uç günün de sayılması gerekir: bir izin veya görevlendirme 1 Mart'ta başlayıp 2 Mart'ta bitiyorsa kişi 2 gün izin kullanmış olur. Araçtaki "başlangıç ve bitiş günü dahil" seçeneği bu durumda sonuca 1 gün ekler.</p>
-<p>Araç takvim günü sayar; hafta sonları ve resmî tatiller düşülmez. Yalnız çalışılan günlerin sayısı gerekiyorsa <a href="/araclar/is-gunu-hesaplama">İş Günü Hesaplama</a> aracını kullanın.</p>
+<p>Gün farkı, bitiş tarihinden başlangıç tarihinin çıkarılmasıyla bulunur. Bu yöntemde başlangıç günü sayılmaz, bitiş günü sayılır; 1 Mart ile 2 Mart arası 1 gündür. Faiz, vade farkı ve gecikme hesaplarında kullanılan gün sayısı genellikle budur. Bazı sürelerde ise iki uç günün de sayılması gerekir: bir izin veya görevlendirme 1 Mart'ta başlayıp 2 Mart'ta bitiyorsa kişi 2 gün izin kullanmış olur. "Başlangıç ve bitiş günü dahil" seçeneği sonuca 1 gün ekler.</p>
+<p>Araç takvim günü sayar, tatilleri düşmez. Çalışılan günler için <a href="/araclar/is-gunu-hesaplama">İş Günü Hesaplama</a> aracını kullanın.</p>
 
 <h2>Ay ve yıl dökümü nasıl yapılır?</h2>
-<p>Aylar 28 ile 31 gün arasında değiştiği için gün sayısını 30'a bölmek kesin sonuç vermez. Araç, başlangıç tarihine tam aylar ekleyerek bitişi geçmeyen en büyük ay sayısını bulur, kalan günleri ayrıca gösterir. 12 tam ay 1 yıl sayılır. Örneğin 15 Ocak'tan 20 Mart'a 2 ay 5 gün vardır; bu dökümde şubatın 28 gün çekmesi sonucu değiştirmez.</p>
-<p>Ay eklemede gün numarası korunur. Hedef ayda o gün yoksa ayın son günü alınır: 31 Ocak 2026'ya 1 ay eklenirse sonuç 28 Şubat 2026, 29 Şubat 2024'e 1 yıl eklenirse sonuç 28 Şubat 2025 olur. Bu kural, sözleşme ve vade hesaplarında yaygın olarak kullanılan "ayın karşılık gelen günü" yaklaşımıdır.</p>
+<p>Aylar 28 ile 31 gün arasında değiştiği için gün sayısını 30'a bölmek kesin sonuç vermez. Araç başlangıca tam aylar ekleyerek bitişi geçmeyen en büyük ay sayısını bulur, kalanı gün olarak gösterir. 12 tam ay 1 yıl sayılır. Örneğin 15 Ocak'tan 20 Mart'a 2 ay 5 gün vardır; bu dökümde şubatın 28 gün çekmesi sonucu değiştirmez.</p>
+<p>Ay eklemede gün numarası korunur. Hedef ayda o gün yoksa ayın son günü alınır: 31 Ocak 2026'ya 1 ay eklenirse sonuç 28 Şubat 2026, 29 Şubat 2024'e 1 yıl eklenirse sonuç 28 Şubat 2025 olur. Sözleşme ve vade hesaplarında yaygın olan "ayın karşılık gelen günü" yaklaşımı budur.</p>
 
 <h2>Formül</h2>
 <table>
@@ -33,7 +33,7 @@ return [
 
 <h2>Örnek hesaplama</h2>
 <p><strong>İki tarih arası:</strong> 15.03.2026 (Pazar) ile 23.11.2026 (Pazartesi) arasında <strong>253 gün</strong> vardır. Bu süre 36 hafta 1 gün, 8 ay 8 gün eder: 15 Mart'a 8 ay eklenince 15 Kasım bulunur, 15 Kasım'dan 23 Kasım'a 8 gün kalır. Başlangıç ve bitiş günü dahil sayılırsa sonuç 254 gün, yani 36 hafta 2 gün ve 8 ay 9 gün olur.</p>
-<p><strong>Tarihe gün ekleme:</strong> 23.11.2026 tarihine 90 gün eklendiğinde sonuç <strong>21.02.2027 Pazar</strong> olur. Kasım'da 7, aralıkta 31, ocakta 31 ve şubatta 21 gün sayılır (7 + 31 + 31 + 21 = 90). Sonuç hafta sonuna denk geldiği için, son günü tatile rastlayan yasal sürelerde ilk iş gününe uzama kuralının ayrıca kontrol edilmesi gerekir.</p>
+<p><strong>Tarihe gün ekleme:</strong> 23.11.2026 tarihine 90 gün eklendiğinde sonuç <strong>21.02.2027 Pazar</strong> olur. Kasım'da 7, aralıkta 31, ocakta 31 ve şubatta 21 gün sayılır (7 + 31 + 31 + 21 = 90). Sonuç hafta sonuna denk geldiği için yasal sürelerde ilk iş gününe uzama kuralına ayrıca bakılmalıdır.</p>
 <p><strong>Tarihe ay ekleme:</strong> 31.01.2026'ya 1 ay eklenirse sonuç 28.02.2026'dır; aradaki takvim farkı 28 gündür.</p>
 <p><strong>Tam yıl:</strong> 01.01.2026 ile 31.12.2026 arası, uç günler dahil sayıldığında 365 gün ve tam 1 yıldır.</p>
 
@@ -47,7 +47,7 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Kanunlardaki sürelerin hesabında başlangıç günü kural olarak sayılmaz; son gün resmî tatile denk gelirse süre çoğu zaman tatili izleyen ilk iş gününe uzar (ör. Vergi Usul Kanunu md. 18, Hukuk Muhakemeleri Kanunu md. 93). Hangi kuralın uygulanacağı ilgili mevzuata göre değişir.</li>
+<li>Kanunlardaki sürelerin hesabında başlangıç günü kural olarak sayılmaz; son gün resmî tatile denk gelirse süre çoğu zaman tatili izleyen ilk iş gününe uzar (ör. Vergi Usul Kanunu md. 18, Hukuk Muhakemeleri Kanunu md. 93). Kural mevzuata göre değişir.</li>
 <li>Ay ile belirlenen sürelerde sonuç, başlangıç gününe karşılık gelen gündür; o gün yoksa ayın son günüdür. Ayı 30 gün sayan hesaplar (ör. bazı ticari vade uygulamaları) farklı sonuç verebilir.</li>
 <li>Araç 1900–2200 yılları arasındaki tarihleri ve Gregoryen takvimi kullanır; saat ve saat dilimi farkı hesaba katılmaz.</li>
 <li>Gün sayısını bir faiz veya vade farkı hesabında kullanacaksanız <a href="/araclar/faiz-hesaplama">faiz hesaplama</a> ve <a href="/araclar/vade-farki-hesaplama">vade farkı hesaplama</a> araçları tarihlerden gün sayısını kendisi bulur.</li>

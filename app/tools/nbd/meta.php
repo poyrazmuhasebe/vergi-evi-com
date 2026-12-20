@@ -14,8 +14,8 @@ return [
     'intro' => 'Bir yatırımın gelecekteki nakit akışları iskonto oranıyla bugüne indirilip başlangıç yatırımı düşülünce net bugünkü değer (NBD) çıkar; sonuç pozitifse yatırım beklenen getirinin üzerinde değer yaratır. İç verim oranı (İVO) ve geri ödeme süresi de aynı tabloda.',
     'content' => <<<'HTML'
 <h2>Net bugünkü değer ve iç verim oranı nedir?</h2>
-<p>Bir yatırımın getirisi, bugün harcanan paraya karşılık ileride elde edilecek nakit akışlarından oluşur. Bugünkü 1 TL ile beş yıl sonraki 1 TL aynı değerde değildir; aradaki fark, paranın başka bir yerde değerlendirilseydi kazanacağı getiridir. <strong>Net bugünkü değer (NBD)</strong>, gelecekteki nakit akışlarını bu getiri oranıyla (iskonto oranı) bugüne indirger ve başlangıç yatırımını düşer. Sonuç pozitifse yatırım, beklenen getirinin üzerinde değer yaratır.</p>
-<p><strong>İç verim oranı (İVO)</strong> ise NBD'yi tam olarak sıfıra eşitleyen iskonto oranıdır; yatırımın kendi içsel getirisini gösterir. İVO, sermaye maliyetinden ya da beklenen getiriden yüksekse yatırım genellikle cazip kabul edilir. Bu araç ayrıca geri ödeme süresini, iskontolu geri ödeme süresini ve kârlılık endeksini hesaplar.</p>
+<p>Bir yatırımın getirisi, bugün harcanan paraya karşılık ileride elde edilecek nakit akışlarından oluşur. Bugünkü 1 TL beş yıl sonraki 1 TL'ye eşit değildir; fark, paranın başka yerde kazanacağı getiridir. <strong>Net bugünkü değer (NBD)</strong>, gelecekteki nakit akışlarını bu getiri oranıyla (iskonto oranı) bugüne indirger ve başlangıç yatırımını düşer. Pozitif sonuç, beklenen getirinin üzerinde değer demektir.</p>
+<p><strong>İç verim oranı (İVO)</strong> ise NBD'yi tam olarak sıfıra eşitleyen iskonto oranıdır; yatırımın kendi içsel getirisini gösterir. İVO, sermaye maliyetinden ya da beklenen getiriden yüksekse yatırım genellikle cazip kabul edilir. Araç ayrıca geri ödeme süresini, iskontolu geri ödeme süresini ve kârlılık endeksini verir.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -28,7 +28,7 @@ return [
 <p>İVO kapalı bir formülle bulunamaz; araç −%99 ile %10.000 arasındaki oranları tarar, NBD'nin işaret değiştirdiği her aralığı ikiye bölme yöntemiyle daraltır, tarama sonuç vermezse Newton yöntemini dener. Aylık dönemde yıllık iskonto oranı aylık bileşik eşdeğerine çevrilir: <code>(1 + yıllık oran)<sup>1/12</sup> − 1</code>; bulunan aylık İVO da aynı yolla yıllığa çevrilerek gösterilir.</p>
 
 <h2>Örnek hesaplama</h2>
-<p>Bir işletme 40.000 TL'lik bir makine almayı düşünüyor. Makinenin beş yıl boyunca yıl sonlarında sırasıyla 8.000, 9.200, 10.000, 12.000 ve 14.500 TL net nakit girişi sağlaması bekleniyor. İşletmenin beklediği getiri yıllık %8'dir.</p>
+<p>Bir işletme 40.000 TL'lik makine almayı düşünüyor. Makinenin beş yıl boyunca yıl sonlarında sırasıyla 8.000, 9.200, 10.000, 12.000 ve 14.500 TL net nakit girişi sağlaması bekleniyor. İşletmenin beklediği getiri yıllık %8'dir.</p>
 <table>
 <thead><tr><th>Yıl</th><th>Nakit akışı</th><th>İskonto çarpanı</th><th>Bugünkü değer</th><th>Kümülatif bugünkü değer</th></tr></thead>
 <tbody>
@@ -51,17 +51,17 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li><strong>Birden fazla İVO:</strong> Nakit akışlarının işareti birden fazla kez değişiyorsa (ör. yatırım, gelirler, sonra büyük bir söküm ya da yenileme gideri) NBD'yi sıfırlayan birden çok oran olabilir. Örneğin −100, +230, −132 akışlarının hem %10 hem %20 İVO'su vardır. Bu durumda araç bulduğu tüm oranları gösterir ve uyarı verir; karar NBD'ye göre verilmelidir.</li>
+<li><strong>Birden fazla İVO:</strong> Nakit akışlarının işareti birden fazla kez değişiyorsa (ör. yatırım, gelirler, sonra büyük bir söküm ya da yenileme gideri) NBD'yi sıfırlayan birden çok oran olabilir. Örneğin −100, +230, −132 akışlarının hem %10 hem %20 İVO'su vardır. Araç bulduğu tüm oranları gösterip uyarır; karar NBD'ye göre verilir.</li>
 <li><strong>Çözümsüz durum:</strong> Bazı akışlarda NBD hiçbir oranda sıfır olmaz (ör. −100, +300, −250). Tüm akışlar aynı işaretteyse de İVO tanımsızdır.</li>
 <li>Nakit akışları kâr değil, nakittir: amortisman gibi nakit çıkışı olmayan giderleri eklemeyin, vergi ödemelerini ve işletme sermayesi değişimlerini akışa katın. Tutarları KDV hariç girin.</li>
 <li>İskonto oranı akışlarla tutarlı olmalıdır: akışlar enflasyon dahil (nominal) tahmin edildiyse nominal oran, sabit fiyatlarla tahmin edildiyse reel oran kullanılır.</li>
-<li>Farklı büyüklükteki projeleri karşılaştırırken İVO yanıltıcı olabilir; daha yüksek NBD, işletmeye daha fazla değer katan seçenektir. Kârlılık endeksi sınırlı bütçede projeleri sıralamaya yardım eder.</li>
-<li>Geri ödeme süresi riskin ve likiditenin kaba bir göstergesidir; geri ödeme sonrasındaki akışları dikkate almaz.</li>
+<li>Farklı büyüklükteki projeleri karşılaştırırken İVO yanıltıcı olabilir; daha yüksek NBD, işletmeye daha fazla değer katan seçenektir. Kârlılık endeksi sınırlı bütçede sıralamaya yarar.</li>
+<li>Geri ödeme süresi risk ve likiditenin kaba göstergesidir; sonraki akışları görmez.</li>
 </ul>
 <p>Vadeli bir alacağın bugünkü değerini bulmak için <a href="/araclar/iskonto-hesaplama">iskonto hesaplama</a>, satış hedefini belirlemek için <a href="/araclar/basabas-noktasi-hesaplama">başabaş noktası hesaplama</a> aracını kullanabilirsiniz.</p>
 
 <h2>Dayanak</h2>
-<p>NBD ve İVO, yatırım projelerinin değerlendirilmesinde kullanılan finansal yönetim yöntemleridir; yasal bir oran veya parametre içermez. Sonuçlar girilen tahminlere dayanır ve yatırım tavsiyesi niteliği taşımaz.</p>
+<p>NBD ve İVO, yatırım projelerinin değerlendirilmesinde kullanılan finansal yönetim yöntemleridir; yasal bir oran veya parametre içermez. Sonuçlar girilen tahminlere dayanır; yatırım tavsiyesi değildir.</p>
 HTML,
     'faq' => [
         ['q' => 'Net bugünkü değer nasıl hesaplanır?', 'a' => 'Her dönemin nakit akışı (1 + iskonto oranı) üzeri dönem sayısına bölünerek bugüne indirgenir, bu değerler toplanır ve başlangıç yatırımı düşülür. 40.000 TL yatırım, 8.000–14.500 TL arası beş yıllık akış ve %8 oranla NBD 1.922,06 TL çıkar.'],

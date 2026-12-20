@@ -50,7 +50,7 @@ return [
 <tr><td><strong>İade edilebilecek fark</strong></td><td><strong>23.340,00 TL</strong></td></tr>
 </tbody>
 </table>
-<p>Bu örnekte yıl içinde kesilen stopaj hesaplanan vergiyi aştığı için fark iade veya mahsup yoluyla geri alınabilir. Kiralayanın başka gelirleri varsa matrah yükselir ve sonuç değişir. Matrahın vergisini dilim dilim görmek için <a href="/araclar/gelir-vergisi-hesaplama">Gelir Vergisi Hesaplama</a> aracını, kira sözleşmesinin damga vergisi için <a href="/araclar/damga-vergisi-hesaplama">Damga Vergisi Hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Bu örnekte kesilen stopaj hesaplanan vergiyi aştığından fark iade ya da mahsupla geri alınabilir; başka gelir varsa sonuç değişir. Matrahın vergisini dilim dilim görmek için <a href="/araclar/gelir-vergisi-hesaplama">Gelir Vergisi Hesaplama</a> aracını, kira sözleşmesinin damga vergisi için <a href="/araclar/damga-vergisi-hesaplama">Damga Vergisi Hesaplama</a> aracını kullanabilirsiniz.</p>
 
 <h2>Konut kirasında stopaj var mı?</h2>
 <p>Konut kiralarında kiracı çoğunlukla bir gerçek kişidir ve vergi kesintisi yapmakla yükümlü değildir; bu yüzden stopaj yapılmaz. Ev sahibi kira gelirini yıllık gelir vergisi beyannamesiyle beyan eder ve konut kira istisnasından yararlanabilir. Buna karşılık bir şirket, çalışanına lojman olarak konut kiralıyorsa kiracı vergi sorumlusu olduğu için stopaj uygulanır. Belirleyici olan taşınmazın türünden çok, kirayı ödeyenin vergi sorumlusu olup olmadığıdır.</p>
@@ -60,7 +60,7 @@ return [
 <li>Kiralayan bir şirketse (kurumlar vergisi mükellefi) stopaj yapılmaz; şirket KDV'li fatura keser. Bu araç gerçek kişiden yapılan kiralamalar içindir.</li>
 <li>Stopaj yükümlülüğü kiranın nakden ya da hesaben ödendiği ayda doğar. Peşin ödenen yıllık kirada stopajın tamamı ödeme ayında beyan edilir.</li>
 <li>Kira ödemelerinin banka veya PTT aracılığıyla yapılması, belgelendirme açısından önemlidir.</li>
-<li>Kira artışlarında yeni brüt tutar üzerinden hesap yeniden yapılmalıdır; artış ayından sonraki aylar için aracı yeni tutarla çalıştırın.</li>
+<li>Kira artışında, artış ayından itibaren aracı yeni brüt tutarla çalıştırın.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

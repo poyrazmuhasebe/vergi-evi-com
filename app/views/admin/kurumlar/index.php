@@ -2,6 +2,7 @@
 <div class="page-head"><h1>Kurum numaraları</h1>
   <div class="row-gap">
     <a class="btn btn-ghost" href="<?= e(admin_path('kurum-talepleri')) ?>">Numara talepleri</a>
+    <a class="btn btn-ghost" href="<?= e(admin_path('kurum-numaralari/gib-kontrol')) ?>">GİB kontrolü</a>
     <a class="btn btn-ghost" href="<?= e(path('/kurum-numaralari')) ?>" target="_blank" rel="noopener"><?= icon('external') ?> Sayfayı gör</a>
     <a class="btn btn-primary" href="<?= e(admin_path('kurum-numaralari/yeni')) ?>"><?= icon('plus') ?> Yeni kurum</a>
   </div>

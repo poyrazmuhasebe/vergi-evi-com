@@ -1,0 +1,96 @@
+<?php
+declare(strict_types=1);
+// Kaynak: GİB "Adres ve Telefon Bilgileri" rehberi, il Batman (tüm katmanlar). Son kontrol: 19.12.2026.
+// Ham veri ve dönüştürme kuralları: ("Siteye uygulama (0137)"); bu dosya
+// betikler/siteye_aktar.py ile üretildi. Elle düzeltme yapılabilir; migration 0137 kendi dondurulmuş verisini kullanır.
+// 'sonda' => true: kurumlar dizin sırasının sonuna eklenir (mevcut kurulumların sort_order'ı kaymaz; BICIM.md).
+return [
+    [
+        'kurum'        => 'Batman Defterdarlığı',
+        'tur'          => 'vergi_dairesi',
+        'il'           => 'Batman',
+        'ilce'         => '',
+        'kod'          => '',
+        'adres'        => 'Kültür Mahallesi Av. Zekeriya Aydın Caddesi Valilik Hükümet Konağı A/Blok Kat: 3 Batman',
+        'eposta'       => '',
+        'web'          => '',
+        'not'          => '',
+        'kaynak_turu'  => 'resmi',
+        'kaynak'       => 'GİB — Adres ve Telefon Bilgileri: https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=72&katman=Defterdarl%C4%B1k&vdKod=Batman+Defterdarl%C4%B1%C4%9F%C4%B1',
+        'sonda'        => true,
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0488 213 27 81', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Faks', 'telefon' => '0488 213 90 32', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'        => 'Batman Vergi Dairesi',
+        'tur'          => 'vergi_dairesi',
+        'il'           => 'Batman',
+        'ilce'         => '',
+        'kod'          => '072260',
+        'adres'        => 'Ziyagökalp Mahallesi Yaşar Kemal Caddesi No:15 Batman',
+        'eposta'       => 'meis.batmanvd@gelirler.gov.tr',
+        'web'          => '',
+        'not'          => '',
+        'kaynak_turu'  => 'resmi',
+        'kaynak'       => 'GİB — Adres ve Telefon Bilgileri: https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=72&katman=Vergi+Daireleri&vdKod=BATMAN+VERG%C4%B0+DA%C4%B0RES%C4%B0+M%C3%9CD.',
+        'sonda'        => true,
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0488 213 90 48', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'        => 'Kozluk Vergi Dairesi',
+        'tur'          => 'vergi_dairesi',
+        'il'           => 'Batman',
+        'ilce'         => '',
+        'kod'          => '072261',
+        'adres'        => 'İslambey Mahallesi Çetin Emeç Bulvarı Hükümet Konağı Kat:2 Batman',
+        'eposta'       => 'meis.kozlukvd@gelirler.gov.tr',
+        'web'          => '',
+        'not'          => '',
+        'kaynak_turu'  => 'resmi',
+        'kaynak'       => 'GİB — Adres ve Telefon Bilgileri: https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=72&katman=Vergi+Daireleri&vdKod=KOZLUK+VERG%C4%B0+DA%C4%B0RES%C4%B0+M%C3%9CD.',
+        'sonda'        => true,
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0488 411 20 10', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Faks', 'telefon' => '0488 411 21 93', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'        => 'Raman Vergi Dairesi',
+        'tur'          => 'vergi_dairesi',
+        'il'           => 'Batman',
+        'ilce'         => '',
+        'kod'          => '072262',
+        'adres'        => 'Ziyagökalp Mahallesi Yaşar Kemal Caddesi No:15 Batman',
+        'eposta'       => 'meis.ramanvd@gelirler.gov.tr',
+        'web'          => '',
+        'not'          => '',
+        'kaynak_turu'  => 'resmi',
+        'kaynak'       => 'GİB — Adres ve Telefon Bilgileri: https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=72&katman=Vergi+Daireleri&vdKod=RAMAN+VERG%C4%B0+DA%C4%B0RES%C4%B0+M%C3%9CD.',
+        'sonda'        => true,
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0488 213 90 48', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+    [
+        'kurum'        => 'Batman Muhasebe Müdürlüğü',
+        'tur'          => 'defterdarlik',
+        'il'           => 'Batman',
+        'ilce'         => '',
+        'kod'          => '',
+        'adres'        => 'Kültür Mahallesi Av. Zekeriya Aydın Caddesi Valilik Hükümet Konağı C/Blok Kat:1 Batman',
+        'eposta'       => '',
+        'web'          => '',
+        'not'          => '',
+        'kaynak_turu'  => 'resmi',
+        'kaynak'       => 'GİB — Adres ve Telefon Bilgileri: https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=72&katman=Muhasebe+M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC&vdKod=Batman+Muhasebe+M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC',
+        'sonda'        => true,
+        'numaralar' => [
+            ['birim' => 'Santral', 'telefon' => '0488 213 90 43', 'dahili' => '', 'not' => ''],
+            ['birim' => 'Defterdarlık faksı', 'telefon' => '0488 213 90 32', 'dahili' => '', 'not' => ''],
+        ],
+    ],
+];

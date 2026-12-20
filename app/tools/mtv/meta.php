@@ -97,7 +97,7 @@ return [
 <p>Motorlu taşıtlar vergisi (MTV), trafik siciline kayıtlı taşıtın sahibinden her yıl alınan maktu bir vergidir. Tutar bir oranla değil, 197 sayılı Kanun'a ekli tarifelerden okunur. Hangi satırın uygulanacağını taşıtın cinsi, motor silindir hacmi (elektrikli taşıtlarda motor gücü), yaşı ve 2018'den sonra tescil edilen otomobillerde taşıt değeri belirler. Hesap şu sırayla yapılır:</p>
 <ol>
 <li>Önce tarife seçilir. Otomobil, arazi taşıtı ve motosikletler (I) sayılı tarifeye; panelvan, minibüs, otobüs, kamyonet ve kamyonlar (II) sayılı tarifeye tabidir. 31.12.2017 veya öncesinde ilk kez tescil edilen otomobiller için değer dilimi içermeyen (I/A) sayılı tarife uygulanır.</li>
-<li>Sonra yaş bulunur. Kanuna göre yaş, model yılına göre geçen süredir ve takvim yılı itibarıyla tespit edilir; taşıt, tescil belgesindeki model yılında 1 yaşındadır. Yani <code>yaş = vergi yılı − model yılı + 1</code>. 2024 model bir otomobil 2026'da 3 yaşındadır. Satın alma ya da tescil tarihi yaşı değiştirmez.</li>
+<li>Sonra yaş bulunur: taşıt, tescil belgesindeki model yılında 1 yaşındadır, yani <code>yaş = vergi yılı − model yılı + 1</code>. 2024 model bir otomobil 2026'da 3 yaşındadır. Satın alma ya da tescil tarihi yaşı değiştirmez.</li>
 <li>Satır, (I) sayılı tarifede motor grubu ile değer diliminden birlikte bulunur. Değer dilimi, taşıtın <strong>ilk tescil edildiği yılın</strong> sınırlarıyla belirlenir ve sonraki yıllarda değişmez. Taşıt değeri, teslim veya ithalde KDV matrahını oluşturan bedeldir; KDV dahil değildir, ÖTV ise dahildir (vade farkına hesaplanan ÖTV hariç).</li>
 <li>Yıllık vergi Ocak ve Temmuz aylarında iki eşit taksitte ödenir; son gün 31 Ocak ve 31 Temmuz'dur.</li>
 </ol>
@@ -123,12 +123,12 @@ return [
 <tr><td>Ocak ve Temmuz taksiti</td><td>6.014,00 TL + 6.014,00 TL</td></tr>
 </tbody>
 </table>
-<p>Aynı değer 2026 sınırlarıyla değerlendirilseydi 309.100–541.500 TL aralığına, yani 5. satıra (11.023 TL) düşerdi. Satırın ilk tescil yılına göre sabitlenmesi bu nedenle sonucu değiştirir.</p>
+<p>Aynı değer 2026 sınırlarıyla değerlendirilseydi 309.100–541.500 TL aralığına, yani 5. satıra (11.023 TL) düşerdi; satırın ilk tescil yılına göre sabitlenmesi sonucu değiştirir.</p>
 <p>İkinci örnek: 2015 model, 2015'te tescil edilmiş 1.461 cm³ dizel otomobil 2026'da 12 yaşındadır. (I/A) tarifesinde 1301–1600 cm³ satırının 12–15 yaş sütunu 3.077 TL'dir; taksitler 1.538,50 TL'dir.</p>
 <p>Üçüncü örnek: 160 kW gücünde, 2025 model, 2025'te tescil edilmiş ve değeri 1.500.000 TL olan elektrikli otomobil 150–180 kW grubundadır (13–14. satırlar). 2025 sınırı 1.628.900 TL'yi aşmadığı için 13. satır uygulanır: 64.175 TL × %25 = 16.043,75 TL.</p>
 
 <h2>Elektrikli taşıtta motor gücü, hibritte silindir hacmi</h2>
-<p>Sadece elektrik motoru olan otomobillerde silindir hacmi yerine motor gücü esas alınır: 70 kW'a kadar 1300 cm³, 70–85 kW 1301–1600 cm³, 85–105 kW 1601–1800 cm³, 105–120 kW 1801–2000 cm³, 120–150 kW 2001–2500 cm³, 150–180 kW 2501–3000 cm³, 180–210 kW 3001–3500 cm³, 210–240 kW 3501–4000 cm³ ve 240 kW üzeri 4001 cm³ ve üzeri satırlarına karşılık gelir. Bulunan tutarın %25'i ödenir. Elektrikli motosikletlerde 6–15, 15–40, 40–60 ve 60 kW üzeri; elektrikli panelvanlarda 115 kW sınırı kullanılır. Hibrit taşıtlar için ayrı bir MTV kuralı yoktur; benzinli veya dizel gibi motor silindir hacmine göre vergilendirilir.</p>
+<p>Sadece elektrik motoru olan otomobillerde silindir hacmi yerine motor gücü esas alınır: 70 kW'a kadar 1300 cm³, 70–85 kW 1301–1600 cm³, 85–105 kW 1601–1800 cm³, 105–120 kW 1801–2000 cm³, 120–150 kW 2001–2500 cm³, 150–180 kW 2501–3000 cm³, 180–210 kW 3001–3500 cm³, 210–240 kW 3501–4000 cm³ ve 240 kW üzeri 4001 cm³ ve üzeri satırlarına karşılık gelir. Bulunan tutarın %25'i ödenir. Elektrikli motosikletlerde 6–15, 15–40, 40–60 ve 60 kW üzeri; elektrikli panelvanlarda 115 kW sınırı kullanılır. Hibrit taşıtlarda ayrı kural yoktur; silindir hacmine göre vergilendirilir.</p>
 
 <h2>Yıl içinde tescil ya da devirde araç vergisi</h2>
 <ul>

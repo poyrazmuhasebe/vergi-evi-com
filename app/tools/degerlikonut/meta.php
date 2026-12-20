@@ -11,7 +11,7 @@ return [
     'intro' => 'Değerli konut vergisi, bina vergi değeri 2026 için 17.711.000 TL\'yi aşan konutlardan alınır ve belediye değil vergi dairesi tarafından tarh edilir. Vergi binde 3, 6 ve 10 dilimleriyle işler; tek konut ve en düşük değerli konut muafiyetleri ayrıca değerlendirilir.',
     'content' => <<<'HTML'
 <h2>Değerli konut vergisi nedir?</h2>
-<p>Değerli konut vergisi, 1319 sayılı Emlak Vergisi Kanununa 7194 sayılı Kanunla eklenen Dördüncü Kısımda (md. 42–49) düzenlenmiştir. Türkiye'de bulunan mesken nitelikli taşınmazlardan, Kanunun 29. maddesine göre belirlenen <strong>bina vergi değeri</strong> eşiği aşanlar bu vergiye tabidir. Eşik 2026 yılı için <strong>17.711.000 TL</strong>'dir. Vergi belediye yerine Gelir İdaresine bağlı vergi dairesince tarh edilir ve genel bütçeye gelir kaydedilir. Emlak vergisinin ödenmiş olması bu vergiyi ortadan kaldırmaz; iki vergi ayrı ayrı ödenir.</p>
+<p>Değerli konut vergisi, 1319 sayılı Emlak Vergisi Kanununa 7194 sayılı Kanunla eklenen Dördüncü Kısımda (md. 42–49) düzenlenmiştir. Türkiye'de bulunan mesken nitelikli taşınmazlardan, Kanunun 29. maddesine göre belirlenen <strong>bina vergi değeri</strong> eşiği aşanlar bu vergiye tabidir. Eşik 2026 yılı için <strong>17.711.000 TL</strong>'dir. Vergi belediye yerine vergi dairesince tarh edilir; emlak vergisinden ayrı ödenir.</p>
 <p>Taşınmazın mesken niteliği tapudaki kayıtla birlikte fiilî kullanım durumuna göre belirlenir. Birden fazla bağımsız bölümü olan binalarda her bağımsız bölüm ayrı değerlendirilir.</p>
 
 <h2>2026 tarifesi ve hesaplama</h2>
@@ -34,7 +34,7 @@ return [
 </ol>
 
 <h2>Muafiyetler</h2>
-<p>Kanunun 46. maddesinin (b) bendine göre Türkiye'de tek meskeni olanların bu meskeni vergiden muaftır. Birden fazla meskeni olanlarda ise vergiye tabi meskenlerden <strong>değeri en düşük olan tek mesken</strong> muaftır. Muafiyet intifa hakkı ile sahip olunan konutlara ve hisseli konutlarda hisseye düşen kısma da uygulanır. Bu nedenle değerli konut vergisi fiilen, vergiye tabi en az iki konutu olanlardan alınır. Kamu idarelerine, TOKİ'ye ve yabancı devletlerin temsilciliklerine ait konutlar ile müteahhit işletmelerinde kayıtlı ve henüz ilk satışı yapılmamış yeni konutlar da muaftır.</p>
+<p>Kanunun 46. maddesinin (b) bendine göre Türkiye'de tek meskeni olanların bu meskeni vergiden muaftır. Birden fazla meskeni olanlarda ise vergiye tabi meskenlerden <strong>değeri en düşük olan tek mesken</strong> muaftır. Muafiyet intifa hakkı ile sahip olunan konutlara ve hisseli konutlarda hisseye düşen kısma da uygulanır. Bu nedenle vergi fiilen, vergiye tabi en az iki konutu olanlardan alınır. Kamu idarelerine, TOKİ'ye ve yabancı devletlerin temsilciliklerine ait konutlar ile müteahhit işletmelerinde kayıtlı ve henüz ilk satışı yapılmamış yeni konutlar da muaftır.</p>
 <p>Araç, girdiğiniz konutlar arasında vergiye tabi olup değeri en düşük olanı muaf sayar. Muafiyeti listede olmayan başka bir konutunuzda kullanıyorsanız "Uygulama" seçeneğini işaretleyin.</p>
 
 <h2>Beyan ve ödeme</h2>

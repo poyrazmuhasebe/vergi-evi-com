@@ -10,7 +10,7 @@ return [
     'intro' => 'Bir çalışanın işverene maliyeti brüt ücretten fazladır: üstüne SGK ve işsizlik sigortası işveren payları eklenir, işyeri türüne göre Hazine teşviki düşülür; çalışanın kesintileri ise brütün içinden çıkar.',
     'content' => <<<'HTML'
 <h2>İşveren maliyeti nasıl hesaplanır?</h2>
-<p>Bir çalışanın işverene aylık maliyeti, bordrodaki brüt ücretten fazladır. Brüt ücretin üzerine işveren, prime esas kazanç üzerinden SGK işveren payını ve işsizlik sigortası işveren payını öder. Çalışanın SGK ve işsizlik işçi payları, gelir vergisi ve damga vergisi ise brütten kesilir; işverene ek yük oluşturmaz, yalnızca net ücreti belirler. Bu nedenle toplam işveren maliyeti şu şekilde bulunur:</p>
+<p>Bir çalışanın işverene aylık maliyeti, bordrodaki brüt ücretten fazladır. Brüt ücretin üzerine işveren, prime esas kazanç üzerinden SGK işveren payını ve işsizlik sigortası işveren payını öder. Çalışanın SGK ve işsizlik işçi payları, gelir vergisi ve damga vergisi ise brütten kesilir; işverene ek yük değildir, yalnız net ücreti belirler. Toplam işveren maliyeti şöyle bulunur:</p>
 <p><code>Toplam işveren maliyeti = Brüt ücret + İşveren SGK payı (teşvik sonrası) + İşsizlik sigortası işveren payı</code></p>
 <ol>
 <li><strong>SGK matrahı:</strong> brüt ücret; SGK prime esas kazanç üst sınırını (2026'da 297.270,00 TL) aşan kısım prime tabi değildir.</li>
@@ -18,10 +18,10 @@ return [
 <li><strong>Hazine teşviki:</strong> şartları taşıyan özel sektör işverenlerinde işveren payından imalat sektöründe 5 puan, diğer sektörlerde 2 puan düşülür. İmalat sektöründeki 5 puan 5510 sayılı Kanun geçici md. 108 uyarınca 31.12.2026'ya kadar uygulanır; Cumhurbaşkanı 31.12.2027'ye kadar uzatabilir. Uzatma kararı yayımlanmazsa 01.01.2027'den itibaren imalatta da 2 puan düşülür.</li>
 <li><strong>İşsizlik sigortası işveren payı:</strong> SGK matrahının %2'si.</li>
 </ol>
-<p>Net ücretten başlarsanız araç, maaş hesaplama aracındaki bordro motoruyla o nete ulaşan en küçük brüt ücreti kuruş hassasiyetinde arar; ardından aynı adımlarla işveren maliyetini hesaplar. Teşvik puanı net ücreti değiştirmez, yalnızca işveren maliyetini etkiler.</p>
+<p>Net ücretten başlarsanız araç o nete ulaşan en küçük brüt ücreti kuruş hassasiyetinde arar, sonra işveren maliyetini hesaplar. Teşvik puanı net ücreti değiştirmez, yalnızca işveren maliyetini etkiler.</p>
 
 <h2>Ay seçimi ve kümülatif matrah</h2>
-<p>Gelir vergisi yıl başından itibaren biriken matraha göre artan oranlı tarifeyle hesaplanır. Aynı brüt ücrette yılın ilerleyen aylarında vergi dilimi yükseldikçe net ücret azalır; işveren maliyeti ise değişmez. Araç varsayılan olarak Ocak ayını hesaplar. Başka bir ay seçtiğinizde Ocak'tan o aya kadar her ay aynı ücretin ödendiği kabul edilir. Yıl içinde ücret değiştiyse ya da çalışan yıl ortasında işe başladıysa bordrodaki kümülatif vergi matrahını gelişmiş alana yazın. Asgari ücret gelir vergisi istisnası seçilen takvim ayına göre uygulanır.</p>
+<p>Gelir vergisi yıl başından itibaren biriken matraha göre artan oranlı tarifeyle hesaplanır. Aynı brüt ücrette yılın ilerleyen aylarında vergi dilimi yükseldikçe net ücret azalır; işveren maliyeti ise değişmez. Araç varsayılan olarak Ocak ayını hesaplar. Başka bir ay seçtiğinizde Ocak'tan o aya kadar her ay aynı ücretin ödendiği kabul edilir. Ücret değiştiyse ya da çalışan yıl ortasında başladıysa bordrodaki kümülatif matrahı gelişmiş alana yazın. Asgari ücret gelir vergisi istisnası seçilen takvim ayına göre uygulanır.</p>
 
 <h2>Örnek hesaplama: 2026 asgari ücret</h2>
 <p>Brüt asgari ücret 33.030,00 TL, Ocak ayı, imalat dışı işyeri (2 puan):</p>

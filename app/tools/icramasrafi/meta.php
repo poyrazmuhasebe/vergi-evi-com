@@ -19,9 +19,9 @@ return [
 <li><strong>Peşin harç:</strong> yalnız ilamsız takipte takip tutarının binde 5'i (Harçlar Kanunu md. 29). İlamlı takipte alınmaz.</li>
 <li><strong>Vekâletname suret harcı ve baro vekâlet pulu:</strong> avukatla açılan takipte vekâletname başına.</li>
 <li><strong>Tebligat:</strong> her borçluya gönderilen ödeme emrinin PTT ücreti.</li>
-<li><strong>Gider avansı:</strong> icra dairesinin dosya giderleri için istediği tutar. Ülke çapında resmî bir icra gider avansı tarifesi yoktur; araç bu tutarı sizden alır.</li>
+<li><strong>Gider avansı:</strong> icra dairesinin dosya giderleri için istediği tutar. Ülke çapında resmî tarifesi olmadığından araç bu tutarı sizden alır.</li>
 </ul>
-<p>Alacak tahsil edildiğinde <strong>tahsil harcı</strong> alınır ve peşin harç bundan düşülür. Tahsil harcı ve takip giderleri borçluya yükletilir. Ayrıca tahsil edilen paranın %2'si <strong>cezaevi harcı</strong> olarak alacaklının tahsilatından kesilir; bu harç borçluya yükletilemez (2548 sayılı Kanun md. 1).</p>
+<p>Alacak tahsil edildiğinde <strong>tahsil harcı</strong> alınır, peşin harç bundan düşülür; tahsil harcı ve takip giderleri borçluya yükletilir. Tahsil edilen paranın %2'si <strong>cezaevi harcı</strong> olarak alacaklının tahsilatından kesilir; bu harç borçluya yükletilemez (2548 sayılı Kanun md. 1).</p>
 
 <h2>Formül tablosu</h2>
 <table>
@@ -50,7 +50,7 @@ return [
 <tr><td><strong>Açılış toplamı</strong></td><td>gider avansı hariç</td><td><strong>1.765,00 TL</strong></td></tr>
 </tbody>
 </table>
-<p><strong>Tahsil:</strong> borçlu hacizden önce 100.000 TL öderse tahsil harcı 4.550,00 TL olur; peşin harç 500,00 TL düşülünce borçludan 4.050,00 TL istenir. Haciz sonrası ödemede bu tutar 8.600,00 TL, satışla tahsilde 10.880,00 TL'dir. Her durumda 2.000,00 TL cezaevi harcı alacaklının tahsilatından kesilir.</p>
+<p><strong>Tahsil:</strong> borçlu hacizden önce 100.000 TL öderse tahsil harcı 4.550,00 TL olur; peşin harç 500,00 TL düşülünce borçludan 4.050,00 TL istenir. Haciz sonrası ödemede 8.600,00 TL, satışla tahsilde 10.880,00 TL'dir. Her durumda 2.000,00 TL cezaevi harcı alacaklının tahsilatından kesilir.</p>
 <p><strong>İlamlı takip:</strong> peşin harç alınmadığı için aynı takibin açılış toplamı 1.265,00 TL'dir.</p>
 
 <h2>Sık yapılan hatalar</h2>
@@ -63,7 +63,7 @@ return [
 
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 20, 23, 28/b, 29 ve 29/A ile (1) sayılı tarifenin (B) bölümü; tutarlar Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a> (5. mükerrer). Cezaevi harcı: 2548 sayılı Kanun md. 1. İcra vekâlet ücreti: Avukatlık Asgari Ücret Tarifesi md. 11. Son kontrol: 01.12.2026.</p>
-<p>Sonuçlar bilgilendirme amaçlıdır. Kesin tutarı icra dairesi ve UYAP belirler. Tebligat ücreti PTT tarifesine, gider avansı icra dairesine göre değişir. Vekâlet ücretinin ayrıntısı için <a href="/araclar/vekalet-ucreti-hesaplama">vekalet ücreti hesaplama</a>, takip öncesi ve sonrası faiz için <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a>, itirazın iptali davası harçları için <a href="/araclar/dava-harci-hesaplama">dava harcı hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Sonuçlar bilgilendirme amaçlıdır; kesin tutarı icra dairesi ve UYAP belirler. Tebligat ücreti PTT tarifesine, gider avansı icra dairesine göre değişir. Vekâlet ücretinin ayrıntısı için <a href="/araclar/vekalet-ucreti-hesaplama">vekalet ücreti hesaplama</a>, takip öncesi ve sonrası faiz için <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a>, itirazın iptali davası harçları için <a href="/araclar/dava-harci-hesaplama">dava harcı hesaplama</a> aracını kullanabilirsiniz.</p>
 HTML,
     'faq' => [
         ['q' => 'İcra takibi açmak ne kadar tutar?', 'a' => '100.000 TL\'lik ilamsız takipte, avukatlı ve tek borçlu için başvurma harcı, peşin harç, vekâlet suret harcı, vekâlet pulu ve tebligatla birlikte yaklaşık 1.765,00 TL yatırılır. Gider avansı icra dairesine göre eklenir.'],

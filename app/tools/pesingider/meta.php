@@ -14,8 +14,8 @@ return [
     'intro' => 'Peşin ödenen bir yıllık sigorta ya da kira, ödendiği ay tek seferde gider yazılmaz; dönemsellik gereği hizmetten yararlanılan aylara dağıtılır, kalanı bilanço gününde 180/280 (gelirde 380/480) hesaplarında durur.',
     'content' => <<<'HTML'
 <h2>Peşin ödenen gider nasıl dağıtılır?</h2>
-<p>Bir yıllık sigorta poliçesi, iki yıllık kira ya da yıllık yazılım aboneliği gibi bedeli peşin ödenen hizmetlerin tamamı ödendiği ay gider yazılmaz. Dönemsellik kavramı gereği gider, hizmetten yararlanılan dönemlere dağıtılır. Tek Düzen Hesap Planında henüz döneme ait olmayan kısım bilanço gününden itibaren 12 ay içinde gidere dönüşecekse <strong>180 Gelecek Aylara Ait Giderler</strong>, daha sonraki yıllara ait kısım <strong>280 Gelecek Yıllara Ait Giderler</strong> hesabında izlenir. Peşin tahsil edilen gelirlerde aynı ayrım <strong>380 Gelecek Aylara Ait Gelirler</strong> ve <strong>480 Gelecek Yıllara Ait Gelirler</strong> hesaplarıyla yapılır.</p>
-<p>Araç hizmet süresini takvim aylarına böler, her ayın payını bulur, bilanço günü itibarıyla önceki dönem, cari dönem, kısa vadeli (180/380) ve uzun vadeli (280/480) tutarları ayırır ve ödeme, ay sonu ve dönem sonu aktarım kayıtlarını hesap kodlarıyla önerir.</p>
+<p>Bir yıllık sigorta poliçesi, iki yıllık kira ya da yıllık yazılım aboneliği gibi peşin ödenen hizmetler ödendiği ay gider yazılmaz; dönemsellik gereği yararlanılan dönemlere dağıtılır. Tek Düzen Hesap Planında henüz döneme ait olmayan kısım bilanço gününden itibaren 12 ay içinde gidere dönüşecekse <strong>180 Gelecek Aylara Ait Giderler</strong>, daha sonraki yıllara ait kısım <strong>280 Gelecek Yıllara Ait Giderler</strong> hesabında izlenir. Peşin tahsil edilen gelirlerde aynı ayrım <strong>380 Gelecek Aylara Ait Gelirler</strong> ve <strong>480 Gelecek Yıllara Ait Gelirler</strong> hesaplarıyla yapılır.</p>
+<p>Araç süreyi takvim aylarına böler, bilanço gününe göre önceki dönem, cari dönem, kısa vadeli (180/380) ve uzun vadeli (280/480) tutarları ayırır; ödeme, ay sonu ve dönem sonu kayıtlarını önerir.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -46,13 +46,13 @@ return [
 <li>Her ay sonu: ilgili gider hesabı (ör. 770 Genel Yönetim Giderleri) borç, 180 alacak (gelirde 380 borç, 649 veya 600 alacak)</li>
 <li>Dönem sonu: izleyen 12 aya giren tutar 280'den 180'e (480'den 380'e) aktarılır</li>
 </ul>
-<p>Ay sonu kayıtları yapılmayan işletmelerde cari dönem payı dönem sonunda tek kayıtla gidere aktarılabilir; tutar araçtaki "cari dönem" satırıdır.</p>
+<p>Ay sonu kaydı yapılmıyorsa cari dönem payı ("cari dönem" satırı) dönem sonunda tek kayıtla gidere aktarılabilir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Tutar KDV hariç girilmelidir; KDV indirimi faturanın alındığı dönemde yapılır ve dağıtıma girmez.</li>
-<li>Araç tutarın hizmet başlangıç gününde ödendiğini (tahsil edildiğini) varsayar. Bilanço günü başlangıçtan önceyse ödemenin bilanço gününe kadar yapıldığı kabul edilir ve tutarın tamamı 180/280'de görünür. Ödeme kaydında ödeme gününden itibaren 12 ay sınırı bir ayın içine düşerse (ör. 15.03 başlangıçta 14.03 sınırı) o ayın payı gün oranında 180 ile 280 arasında bölünür.</li>
-<li>Bilanço günü ayın son günü olmalıdır. Özel hesap dönemi kullanan işletmeler dönemlerinin son gününü girer; cari dönem bu günde biten 12 aydır. Geçici vergi dönemleri için ay ay tablodaki payları toplayın.</li>
+<li>Araç tutarın hizmet başlangıç gününde ödendiğini (tahsil edildiğini) varsayar. Bilanço günü başlangıçtan önceyse ödeme yapılmış kabul edilir ve tutarın tamamı 180/280'de görünür. Ödeme kaydında ödeme gününden itibaren 12 ay sınırı bir ayın içine düşerse (ör. 15.03 başlangıçta 14.03 sınırı) o ayın payı gün oranında 180 ile 280 arasında bölünür.</li>
+<li>Bilanço günü ayın son günü olmalıdır. Özel hesap dönemi olanlar dönem son gününü girer; cari dönem bu günde biten 12 aydır. Geçici vergi dönemleri için ay ay tablodaki payları toplayın.</li>
 <li>Karşı hesaplar örnektir: giderin niteliğine göre 740, 750, 760 veya 7/A seçeneğinde 7 grubu hesaplar kullanılabilir.</li>
 </ul>
 

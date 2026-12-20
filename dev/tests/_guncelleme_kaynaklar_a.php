@@ -253,11 +253,11 @@ try {
             }
             [$yil, $a] = explode('-', (string) $ay);
             $items[$ay] = ['Tarih' => $yil . '-' . (int) $a, 'TP_TUKFIY2025_GENEL' => number_format((float) $tablolar['enflasyon_tufe_tablosu'][$ay], 2, '.', ''),
-                'TP_TUFE1YI_T1' => isset($tablolar['yiufe_tablosu'][$ay]) ? number_format((float) $tablolar['yiufe_tablosu'][$ay], 2, '.', '') : null];
+                'TP_YURTICIUFE_BE36' => isset($tablolar['yiufe_tablosu'][$ay]) ? number_format((float) $tablolar['yiufe_tablosu'][$ay], 2, '.', '') : null];
         }
         foreach ($ek + $degis as $ay => [$t, $u]) {
             [$yil, $a] = explode('-', $ay);
-            $items[$ay] = ['Tarih' => $yil . '-' . (int) $a, 'TP_TUKFIY2025_GENEL' => $t, 'TP_TUFE1YI_T1' => $u];
+            $items[$ay] = ['Tarih' => $yil . '-' . (int) $a, 'TP_TUKFIY2025_GENEL' => $t, 'TP_YURTICIUFE_BE36' => $u];
         }
         ksort($items);
         return ['totalCount' => count($items), 'items' => array_values($items)];

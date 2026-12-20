@@ -11,16 +11,14 @@ return [
 <ol>
 <li>GİB e-Arşiv Portal kullanıcı kodunuz ve şifrenizle giriş yapın. Bilgileriniz yalnızca bu oturumda kullanılır, kaydedilmez.</li>
 <li>"Fatura oluştur" ekranında alıcının VKN veya TCKN'sini yazın; unvan ve vergi dairesi GİB kayıtlarından otomatik gelir.</li>
-<li>Mal/hizmet kalemlerini, KDV oranını ve gerekiyorsa tevkifat kodunu girin. Toplamlar anında hesaplanır.</li>
-<li>"Oluştur" dediğinizde fatura GİB'de <strong>taslak</strong> olarak açılır. Taslak imzalanmadıkça hukuki sonuç doğurmaz; düzenleyebilir veya silebilirsiniz.</li>
+<li>Mal/hizmet kalemlerini, KDV oranını ve gerekiyorsa tevkifat kodunu girin; toplamlar anında hesaplanır.</li>
+<li>"Oluştur" dediğinizde fatura GİB'de <strong>taslak</strong> olarak açılır. İmzalanmayan taslak hukuki sonuç doğurmaz; düzenlenebilir ya da silinebilir.</li>
 <li>"Belgeler" listesinde taslağı seçip <strong>SMS ile onaylayın</strong>. GİB'de kayıtlı cep telefonunuza gelen şifreyle fatura kesinleşir.</li>
 </ol>
-<p>Fatura kesinleştikten sonra "Görüntüle" ekranından yazdırabilir ya da PDF olarak kaydedebilirsiniz. Alıcıların düzenlediğiniz faturalar için gönderdiği iptal ve itiraz talepleri "Gelen talepler" bölümünde, başka mükelleflerin sizin adınıza düzenlediği e-Arşiv faturaları "Adıma düzenlenen" bölümünde listelenir.</p>
-
-<p>Kesinleşen fatura alıcıya PDF olarak e-postayla iletilebilir; alıcı isterse kâğıt çıktısı da verilebilir. Kâğıda basılması, faturanın e-Arşiv fatura niteliğini değiştirmez ve aynı fatura ayrıca kâğıt fatura olarak düzenlenmez.</p>
+<p>Kesinleşen fatura "Görüntüle" ekranından yazdırılır ya da PDF olarak kaydedilip alıcıya e-postayla iletilir. Kâğıt çıktısı faturanın e-Arşiv niteliğini değiştirmez; aynı fatura ayrıca kâğıt fatura olarak düzenlenmez. Alıcıların iptal ve itiraz talepleri "Gelen talepler", başkalarının adınıza düzenlediği e-Arşiv faturaları "Adıma düzenlenen" bölümündedir.</p>
 
 <h2>Örnek fatura</h2>
-<p>Bir işletme, e-Fatura mükellefi olmayan bir müşterisine 3 adet × 1.500,00 TL mal ve 2.000,00 TL montaj hizmeti satıyor; iki kalem de %20 KDV'ye tabi.</p>
+<p>e-Fatura mükellefi olmayan bir müşteriye 3 adet × 1.500,00 TL mal ve 2.000,00 TL montaj hizmeti satılıyor; iki kalem de %20 KDV'ye tabi.</p>
 <table>
 <thead><tr><th>Kalem</th><th>Matrah</th><th>KDV (%20)</th></tr></thead>
 <tbody>
@@ -32,7 +30,7 @@ return [
 <p>Ödenecek tutar 7.800,00 TL'dir. Vergiler dahil tutar 3.000 TL'yi aştığı için bu fatura, defter türü ne olursa olsun bugün de e-Arşiv olarak düzenlenmek zorundadır. Kalem bazında KDV'yi önceden kontrol etmek için <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> aracını kullanabilirsiniz.</p>
 
 <h2>Kimler e-Arşiv fatura düzenler?</h2>
-<p>e-Fatura sistemine kayıtlı olmayan alıcılara (nihai tüketiciler ve e-Fatura mükellefi olmayan işletmeler) düzenlenen faturalar e-Arşiv fatura olarak düzenlenir. e-Fatura mükellefi bir alıcıya ise e-Fatura düzenlenir. Portal üzerinden fatura kesebilmek için GİB'den e-Arşiv Portal kullanıcısı olmanız gerekir; başvuru adımları <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> sayfasında anlatılmıştır.</p>
+<p>e-Fatura sistemine kayıtlı olmayan alıcılara (nihai tüketiciler ve e-Fatura mükellefi olmayan işletmeler) düzenlenen faturalar e-Arşiv fatura olarak düzenlenir. e-Fatura mükellefi alıcıya e-Fatura düzenlenir. Portaldan fatura kesmek için e-Arşiv Portal kullanıcısı olmak gerekir; başvuru adımları <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> sayfasında anlatılmıştır.</p>
 <p>e-Fatura ve e-Arşiv sistemine dahil olmak zorunda olmayan mükellefler için kâğıt fatura dönemi 589 Sıra No.lu VUK Genel Tebliği ile sona erdirildi:</p>
 <table>
 <thead><tr><th>Mükellef</th><th>1.1.2026–31.12.2026</th><th>1.1.2027'den itibaren</th></tr></thead>
@@ -41,7 +39,7 @@ return [
 <tr><td>İşletme hesabı esasına göre defter tutanlar ve basit usul mükellefleri</td><td>Vergiler dahil 3.000 TL'yi aşan faturalar e-Arşiv; 3.000 TL'ye kadar olanlar kâğıt olabilir</td><td>Tutara bakılmaksızın tüm faturalar e-Arşiv</td></tr>
 </tbody>
 </table>
-<p>Örneğin işletme hesabı esasına göre defter tutan bir esnafın vergiler dahil 2.900 TL'lik satışında fatura tarihi 15.12.2026 ise kâğıt fatura kullanılabilir; aynı satışın fatura tarihi 5.1.2027 ise e-Arşiv fatura gerekir. Geçiş takvimi <a href="/rehber/kagit-fatura-kalkiyor-2027">Kâğıt fatura kalkıyor: 2027</a> sayfasında, kendi durumunuz ise hasılat ve faaliyet bilgilerinizle <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracında değerlendirilebilir.</p>
+<p>Örneğin işletme hesabı esasına göre defter tutan bir esnafın vergiler dahil 2.900 TL'lik satışında fatura tarihi 15.12.2026 ise kâğıt fatura kullanılabilir; aynı satışın fatura tarihi 5.1.2027 ise e-Arşiv fatura gerekir. Geçiş takvimi <a href="/rehber/kagit-fatura-kalkiyor-2027">Kâğıt fatura kalkıyor: 2027</a> sayfasında; kendi durumunuzu <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracıyla değerlendirebilirsiniz.</p>
 
 <h2>Güvenlik</h2>
 <p>Tarayıcılar GİB portalına doğrudan bağlanamadığı için istekler sunucumuz üzerinden iletilir. <strong>GİB kullanıcı kodunuz ve şifreniz veritabanına, dosyaya, çereze veya kayıtlara yazılmaz</strong>; yalnızca giriş isteğini GİB'e iletmek için kullanılır. GİB'in verdiği oturum anahtarı yalnızca şifrelenmiş olarak oturumunuzda tutulur ve çıkış yaptığınızda ya da {{earsiv_dakika}} dakika işlem yapmadığınızda silinir. Fatura içerikleri sunucuda saklanmaz; alıcı ve mal/hizmet defterleri yalnızca kendi tarayıcınızda tutulur. Ayrıntılar <a href="/gizlilik-politikasi">gizlilik politikasında</a> yer alır.</p>
@@ -52,7 +50,7 @@ return [
 <li>Fatura, malın teslimi veya hizmetin yapıldığı tarihten itibaren en geç 7 gün içinde düzenlenmelidir (VUK md. 231/5).</li>
 <li>Onaylanmış fatura silinemez; hatalı faturada alıcıya iptal talebi gönderilir ya da düzeltme için yeni belge düzenlenir.</li>
 <li>Tevkifatlı işlemlerde tevkifat kodunu ve oranını faturaya doğru girin; tutarları önceden <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplamasıyla</a> kontrol edebilirsiniz.</li>
-<li>Belge listesinde tek sorguda en fazla 7 günlük ve aynı ay içindeki aralık sorgulanabilir. Daha eski bir faturayı bulmak için tarih aralığını o faturanın düzenlendiği haftaya göre seçin; portalda kesilen faturalar bu araçta değil GİB sisteminde tutulur.</li>
+<li>Belge listesinde tek sorguda en fazla 7 günlük ve aynı ay içindeki aralık sorgulanabilir. Eski bir fatura için aralığı düzenlendiği haftaya göre seçin; portalda kesilen faturalar bu araçta değil GİB sisteminde tutulur.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

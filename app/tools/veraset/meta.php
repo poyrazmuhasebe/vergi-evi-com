@@ -11,7 +11,7 @@ return [
     'intro' => 'Veraset ve intikal vergisini mirası ya da bağışı alan kişi öder ve her mirasçı kendi hissesi için ayrı hesap yapar. 2026\'da eş ve çocuklara 2.907.136 TL, bağışta 66.935 TL istisna düşüldükten sonra artan oranlı tarife uygulanır; vergi 6 taksitte ödenebilir.',
     'content' => <<<'HTML'
 <h2>Veraset ve intikal vergisi nasıl hesaplanır?</h2>
-<p>Veraset ve intikal vergisi, 7338 sayılı Kanuna göre ölüm yoluyla (veraset) ya da bağış gibi karşılıksız bir şekilde (ivazsız intikal) mal edinen kişiden alınır. Mükellef mirası veya bağışı alan kişidir; her mirasçı kendi hissesi için ayrı hesap yapar. Hesap dört adımda ilerler:</p>
+<p>Veraset ve intikal vergisi, 7338 sayılı Kanuna göre ölüm yoluyla (veraset) ya da bağış gibi karşılıksız bir şekilde (ivazsız intikal) mal edinen kişiden alınır. Mükellef mirası veya bağışı alan kişidir; her mirasçı kendi hissesi için ayrı hesap yapar:</p>
 <ol>
 <li>Size geçen malların değeri bulunur (md. 10). Taşınmazlar emlak vergi değeriyle, araç ve diğer menkuller rayiç bedelle, mevduat ve alacaklar kayıtlı değeriyle, borsada işlem gören hisseler son işlem değeriyle değerlenir.</li>
 <li>Belgeli miras borçları, murisin vergi borçları ve cenaze masrafları düşülür (md. 12).</li>
@@ -39,7 +39,7 @@ return [
 <tr><td>55.000.000 TL'yi aşan kısım</td><td>%10</td><td>%30</td></tr>
 </tbody>
 </table>
-<p>Ana, baba, eş ve çocuklardan yapılan ivazsız intikallerde ivazsız tarifenin oranları <strong>yarısı</strong> uygulanarak hesaplanır (%5, %7,5, %10, %12,5, %15). Bu indirim evlatlıktan evlat edinene yapılan bağışlarda uygulanmaz ve veraset tarifesine ayrıca bir indirim yoktur. 7582 sayılı Kanunla eklenen hükme göre, Türkiye'ye yerleşen ve Gelir Vergisi Kanununun mükerrer 20/D maddesindeki yurt dışı kazanç istisnasından yararlanan kişinin (miras bırakanın) 20 yıllık istisna süresi içinde ölümü hâlinde, bu kişiden veraset yoluyla gerçekleşen intikallerde oran tek ve %1 olarak uygulanır. Belirleyici olan mirasçının değil, ölen kişinin istisna kapsamında olmasıdır.</p>
+<p>Ana, baba, eş ve çocuklardan yapılan ivazsız intikallerde ivazsız tarifenin oranları <strong>yarısı</strong> uygulanarak hesaplanır (%5, %7,5, %10, %12,5, %15). Bu indirim evlatlıktan evlat edinene yapılan bağışlarda uygulanmaz ve veraset tarifesine ayrıca bir indirim yoktur. 7582 sayılı Kanunla eklenen hükme göre, Türkiye'ye yerleşen ve Gelir Vergisi Kanununun mükerrer 20/D maddesindeki yurt dışı kazanç istisnasından yararlanan kişinin (miras bırakanın) 20 yıllık istisna süresi içinde ölümü hâlinde, bu kişiden veraset yoluyla gerçekleşen intikallerde oran tek ve %1 olarak uygulanır. Belirleyici olan ölen kişinin istisna kapsamında olmasıdır.</p>
 
 <h2>Örnek hesaplamalar</h2>
 <ol>
@@ -61,7 +61,7 @@ return [
 <ul>
 <li>Miras istisnası her mirasçının kendi hissesine ayrı ayrı uygulanır; toplam tereke üzerinden tek istisna düşülmez.</li>
 <li>Değeri istisna altında kalan mirasta vergi çıkmasa da beyanname verilmesi gerekir.</li>
-<li>Hayat sigortası ödemeleri, kamu kurumlarınca bağlanan dul ve yetim aylıkları ve kuru mülkiyet hâlinde geçen mallar gibi özel istisnalar bu araçta ayrıca dikkate alınmaz; ilgili tutarları değere eklemeyin.</li>
+<li>Hayat sigortası ödemeleri, kamu kurumlarınca bağlanan dul ve yetim aylıkları ve kuru mülkiyet hâlinde geçen mallar gibi özel istisnaları değere eklemeyin.</li>
 </ul>
 
 <p>Mirasla edinilen taşınmaz daha sonra satılırsa alıcı ve satıcının ödeyeceği harcı <a href="/araclar/tapu-harci-hesaplama">tapu harcı hesaplama</a> aracıyla bulabilirsiniz.</p>

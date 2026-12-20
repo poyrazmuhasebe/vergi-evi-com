@@ -54,19 +54,19 @@ return [
 
 <h2>Cari giderler</h2>
 <p>Yakıt, bakım-onarım, sigorta ve kasko, otopark, köprü ve otoyol geçişleri ve gider yazılan kredi faizi gibi giderlerin en fazla %70'i indirilebilir; %30'u KKEG'dir. Motorlu taşıtlar vergisi binek otomobillerde hiç gider yazılamaz (197 sayılı Kanun md. 14). Rehberin Örnek 8'inde iki aracın 716.000 TL'lik giderinden 30.000 TL MTV tamamen, kalan 686.000 TL'nin %30'u olan 205.800 TL KKEG'e alınmış; 480.200 TL gider, 235.800 TL KKEG bulunmuştur.</p>
-<p><strong>KDV:</strong> Gelir ve kurumlar vergisi matrahının tespitinde indirimi kabul edilmeyen giderlere ait KDV indirilemez (KDV Kanunu md. 30/d). Cari giderlerin KKEG olan %30'una isabet eden KDV de bu nedenle indirim konusu yapılamaz ve gider olarak da yazılamaz. Örneğin KDV hariç 10.000 TL'lik yakıtın 3.000 TL'si KKEG ise, 600 TL'lik KDV'si (%20) indirilemez. Araç cari giderleri KDV hariç tutarlarla hesaplar.</p>
+<p><strong>KDV:</strong> Gelir ve kurumlar vergisi matrahının tespitinde indirimi kabul edilmeyen giderlere ait KDV indirilemez (KDV Kanunu md. 30/d). Cari giderlerin KKEG olan %30'una isabet eden KDV bu nedenle ne indirilir ne gider yazılır. Örneğin KDV hariç 10.000 TL'lik yakıtın 3.000 TL'si KKEG ise, 600 TL'lik KDV'si (%20) indirilemez. Araç cari giderleri KDV hariç tutarlarla hesaplar.</p>
 
 <h2>Kısıtlama uygulanmayanlar</h2>
-<p>Faaliyeti kısmen veya tamamen binek otomobil kiralamak ya da çeşitli şekillerde işletmek olanların bu amaçla kullandıkları araçlarda (rent a car, taksi, sürücü kursu gibi) Gelir Vergisi Kanunu'ndaki kira, ÖTV-KDV, amortisman ve %70 kısıtlamaları uygulanmaz; kıst amortisman da yoktur. Bu durumda araçtaki ilgili seçeneği işaretleyin. Bu araçlarda alışta ödenen KDV indirilebileceği için KDV alanını boş bırakın.</p>
-<p>Motorlu taşıtlar vergisi bu istisnanın dışındadır. 197 sayılı Kanun'un 14. maddesine göre MTV gider yazılamaz; tek istisna, taşıt kiralama işiyle uğraşan işletmelerin kiraya verdikleri araçlardır. Taksi, sürücü kursu gibi kısıtlama dışı faaliyetlerde MTV yine KKEG'dir. Kiraya verilen araç için "Araç kiralama işinde kiraya veriliyor (rent a car)" seçeneğini işaretleyin; araç yalnız bu durumda MTV'yi gider yazar.</p>
+<p>Faaliyeti kısmen veya tamamen binek otomobil kiralamak ya da çeşitli şekillerde işletmek olanların bu amaçla kullandıkları araçlarda (rent a car, taksi, sürücü kursu gibi) Gelir Vergisi Kanunu'ndaki kira, ÖTV-KDV, amortisman ve %70 kısıtlamaları uygulanmaz; kıst amortisman da yoktur. Bu durumda ilgili seçeneği işaretleyin; bu araçlarda alışta ödenen KDV indirilebileceği için KDV alanını boş bırakın.</p>
+<p>Motorlu taşıtlar vergisi bu istisnanın dışındadır; MTV'de tek istisna taşıt kiralama işiyle uğraşan işletmelerin kiraya verdikleri araçlardır. Taksi, sürücü kursu gibi kısıtlama dışı faaliyetlerde MTV yine KKEG'dir. Kiraya verilen araç için "Araç kiralama işinde kiraya veriliyor (rent a car)" seçeneğini işaretleyin; araç yalnız bu durumda MTV'yi gider yazar.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Serbest meslek kazancında KKEG kavramı yoktur; sınırı aşan tutar hiç gider yazılmaz. Peşin ödenen yıllık kirada ödeme yılının sınırı uygulanır (Örnek 6: 37.000 × 12 = 444.000 TL).</li>
-<li>Birden fazla yıla yayılan kiralamada her takvim yılına isabet eden kira için o yılın sınırı uygulanır (Örnek 4). Her yılı ayrı hesaplayın.</li>
+<li>Birden fazla yıla yayılan kiralamada her takvim yılına o yılın sınırı uygulanır (Örnek 4).</li>
 <li>Finansal kiralamada aylık kira sınırı uygulanmaz; araç "Haklar" hesabında izlenir ve amortisman sınırı uygulanır.</li>
 <li>Aktife alındığı yıla ait kredi faizi maliyete eklenir; sonraki yıllarda gider yazılan faiz %70 kuralına tabidir.</li>
-<li>Sınırlar araç başınadır; birden fazla araçta her biri için ayrı hesaplanır.</li>
+<li>Sınırlar araç başınadır.</li>
 </ul>
 
 <p>Aracın yıllık amortisman tutarını <a href="/araclar/amortisman-hesaplama">amortisman hesaplama</a> aracıyla bulup buradaki sınırla karşılaştırabilirsiniz.</p>

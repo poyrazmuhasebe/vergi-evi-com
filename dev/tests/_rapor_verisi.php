@@ -656,7 +656,12 @@ foreach ($rvB1Db->fetchAll("SELECT TABLE_NAME t, COLUMN_NAME c FROM information_
         $rvB1Metin .= ' ' . strip_tags((string) $rvB1R['v']);
     }
 }
-$rvB1Sozcuk = array_unique(preg_split('/[^\p{L}]+/u', App\Core\TextMatch::lower($rvB1Metin), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+// Yerleşik ifadeler (adlar.php 'ifadeler': "hasan tahsin", "süleyman demirel" kurum adları) sorgu denetimindeki gibi önce çıkarılır
+$rvB1Duz = ' ' . trim((string) preg_replace('/[^\p{L}]+/u', ' ', App\Core\TextMatch::lower($rvB1Metin))) . ' ';
+foreach ((require ROOT_PATH . '/app/data/rapor/adlar.php')['ifadeler'] as $rvB1If) {
+    $rvB1Duz = (string) preg_replace('/(?<= )' . preg_quote(App\Core\TextMatch::lower($rvB1If), '/') . '(?= )/u', ' ', $rvB1Duz);
+}
+$rvB1Sozcuk = array_unique(preg_split('/[^\p{L}]+/u', $rvB1Duz, -1, PREG_SPLIT_NO_EMPTY) ?: []);
 $rvB1AdOlan = array_values(array_filter($rvB1Sozcuk, static fn (string $w): bool => mb_strlen($w) >= 3 && Gizlilik::sorguNedeni($w) === 'ad'));
 $eq('B1 n1: site içeriği sözcükleri (≥ 1.000 farklı) tek başına ad sayılmaz', [count($rvB1Sozcuk) >= 1000, $rvB1AdOlan], [true, []]);
 // m6: arama raporu yöntem metni yeni kayıt kuralını doğru anlatır

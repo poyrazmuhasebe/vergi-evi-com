@@ -11,8 +11,8 @@ return [
     'intro' => 'Esnaf muafından ya da mükellef olmayandan mal veya hizmet alındığında belgeyi satıcı değil alıcı düzenler: gider pusulası. Alıcı ödemeden alım türüne göre GVK 94 stopajını keser.',
     'content' => <<<'HTML'
 <h2>Gider pusulası nedir, ne zaman düzenlenir?</h2>
-<p>Gider pusulası, Vergi Usul Kanunu'nun 234. maddesine göre birinci ve ikinci sınıf tüccarlar, serbest meslek erbabı ve defter tutan çiftçiler tarafından, <strong>vergiden muaf esnafa</strong> yaptırılan işler ve onlardan satın alınan mallar ile vergi mükellefi olmayanlardan alınan mal ve hizmetler için düzenlenir. Belge iki nüsha düzenlenir, işi yapan veya malı satan tarafından imzalanır ve bir nüshası ona verilir. Satıcı fatura düzenleyemeyen biri olduğu için gider pusulası, alıcının fatura yerine geçen gider belgesidir.</p>
-<p>Gelir Vergisi Kanunu'nun 94. maddesinde sayılan kurumlar, şirketler ve gerçek usulde vergilendirilen tüccar ve serbest meslek erbabı, bu ödemeler sırasında <strong>gelir vergisi stopajı</strong> keser. Kesilen vergi, ödemenin yapıldığı ayı izleyen ayın 26'sına kadar muhtasar ve prim hizmet beyannamesiyle beyan edilir.</p>
+<p>Gider pusulası, Vergi Usul Kanunu'nun 234. maddesine göre birinci ve ikinci sınıf tüccarlar, serbest meslek erbabı ve defter tutan çiftçiler tarafından, <strong>vergiden muaf esnafa</strong> yaptırılan işler ve onlardan satın alınan mallar ile vergi mükellefi olmayanlardan alınan mal ve hizmetler için düzenlenir. İki nüsha düzenlenir, işi yapan ya da malı satan imzalar ve bir nüsha ona verilir. Satıcı fatura düzenleyemediği için gider pusulası alıcının fatura yerine geçen gider belgesidir.</p>
+<p>Gelir Vergisi Kanunu'nun 94. maddesinde sayılan kurumlar, şirketler ve gerçek usulde vergilendirilen tüccar ve serbest meslek erbabı, bu ödemeler sırasında <strong>gelir vergisi stopajı</strong> keser. Kesinti, ödeme ayını izleyen ayın 26'sına kadar muhtasar ve prim hizmet beyannamesiyle beyan edilir.</p>
 
 <h2>Stopaj oranları</h2>
 <table>
@@ -35,7 +35,7 @@ return [
 <li>Brütten nete: <code>stopaj = brüt × oran</code>, <code>net = brüt − stopaj</code></li>
 <li>Netten brüte: <code>brüt = net ÷ (1 − oran)</code></li>
 </ul>
-<p>Gider pusulasının toplamı her zaman brüt tutardır; gider olarak bu tutar kaydedilir, satıcıya net tutar ödenir ve stopaj vergi dairesine yatırılır.</p>
+<p>Gider pusulasının toplamı brüt tutardır ve gider olarak bu kaydedilir; satıcıya net ödenir, stopaj vergi dairesine yatırılır.</p>
 
 <h2>Örnek hesaplamalar</h2>
 <ol>
@@ -49,8 +49,8 @@ return [
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Satıcı vergi mükellefiyse fatura veya serbest meslek makbuzu düzenlemesi gerekir; gider pusulası bunun yerine kullanılmaz. Serbest meslek ödemeleri için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">serbest meslek makbuzu hesaplama</a> aracını kullanın.</li>
-<li>Esnaf muaflığından yararlanan kişinin muafiyet belgesinin fotokopisini gider pusulasına eklemek ve belgede kimlik bilgilerine yer vermek ispat bakımından önemlidir.</li>
-<li>Mükellef olmayan bir kişiden kullanılmış kişisel eşya (zati eşya) alınmasında stopaj yapılmaz; gider pusulası yine düzenlenir. Bu durumda "Diğer" seçeneğinde oranı 0 girin.</li>
+<li>Esnaf muafının muafiyet belgesi fotokopisini eklemek ve kimlik bilgilerini yazmak ispat için önemlidir.</li>
+<li>Mükellef olmayan kişiden kullanılmış kişisel eşya (zati eşya) alımında stopaj yapılmaz ama gider pusulası düzenlenir; "Diğer" seçeneğinde oranı 0 girin.</li>
 <li>Gider pusulasında KDV gösterilmez. Gider pusulasının satıcıya verilen nüshası damga vergisinden istisnadır (488 sayılı Kanun (2) sayılı tablo IV-14); müstahsil makbuzunun müstahsile verilen nüshası da IV-13 uyarınca istisnadır.</li>
 <li>Ücret niteliğindeki ödemeler (işçiye yapılan ödemeler) gider pusulasıyla değil bordroyla belgelendirilir.</li>
 </ul>

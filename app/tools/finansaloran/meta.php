@@ -11,7 +11,7 @@ return [
     'intro' => 'Cari oran dönen varlıkların kısa vadeli borçlara, özkaynak oranı özkaynağın toplam aktife bölünmesidir; kamu ihalesinde ekonomik ve mali yeterlik bu oranlarla, 6183 sayılı Kanuna göre tecilde taksit sayısı likidite oranıyla belirlenir. Tutarlar bilanço ve gelir tablosundan girilir.',
     'content' => <<<'HTML'
 <h2>Finansal oran analizi ne işe yarar?</h2>
-<p>Bilanço ve gelir tablosundaki tutarların birbirine oranı, işletmenin kısa vadeli borçlarını ödeme gücünü, borçla mı özkaynakla mı finanse edildiğini ve ne kadar kârlı çalıştığını gösterir. Bazı oranlar mevzuatta sonuç doğurur: kamu ihalelerinde bilanço yeterliği üç orana bağlıdır, vergi ve SGK borcunun tecilinde "çok zor durum" likidite oranıyla ölçülür. Araç bu iki yasal kullanımı ve genel analiz oranlarını ayrı kiplerde hesaplar.</p>
+<p>Bilanço ve gelir tablosundaki tutarların birbirine oranı, işletmenin kısa vadeli borçlarını ödeme gücünü, borçla mı özkaynakla mı finanse edildiğini ve ne kadar kârlı çalıştığını gösterir. Kamu ihalelerinde bilanço yeterliği üç orana bağlıdır; vergi ve SGK borcunun tecilinde "çok zor durum" likidite oranıyla ölçülür. Araç bu iki kullanımı ve genel oranları ayrı kiplerde hesaplar.</p>
 
 <h2>Kamu ihalesinde bilanço yeterliği (KİK)</h2>
 <p>Yapım, mal ve hizmet alımı ihalelerinde bilanço istendiğinde üç kriterin <strong>birlikte</strong> sağlanması gerekir (YİİUY md. 35, MAİUY md. 33, HAİUY md. 35):</p>
@@ -25,13 +25,13 @@ return [
 </table>
 <p>Son yılın bilançosu kriterleri sağlamazsa yapım işlerinde son üç yıla kadar, mal ve hizmet alımında son iki yılın belgeleri sunulur ve <strong>parasal tutarların ortalaması</strong> üzerinden yeniden hesaplanır; oranların ortalaması alınmaz. 09.05.2026'dan beri ilanı yapılan ihalelerde, yılın ilk dört ayında yapılan ihalede iki önceki yılın bilançosu esas alınır (RG 09.04.2026/33219). Oranlar yuvarlanmadan değerlendirilir: 0,7499 cari oran yeterli değildir.</p>
 <p><strong>İş hacmi:</strong> açık ihalede toplam ciro teklif bedelinin %25'inden ya da işle ilgili ciro %15'inden az olmamalıdır; ikisinden biri yeter. Yıllara yaygın hizmet alımlarında oranlar iş süresine göre 4/5, 3/5 ya da 2/5 ile çarpılır.</p>
-<p><strong>Ciro güncellemesi:</strong> belgelerdeki tutarlar Yİ-ÜFE ile güncellenir (YİİUY md. 37, MAİUY md. 35, HAİUY md. 37). Toplam ciro, gelirin elde edildiği yılın Haziran endeksinin ilk ilan veya davet ayından önceki ayın endeksine oranıyla; işle ilgili ciro, fatura ayından önceki ayın endeksiyle güncellenir. Örneğin 2025 cirosu Kasım 2026 ilanında Ekim 2026 / Haziran 2025 endeks oranıyla (yaklaşık 1,38) çarpılır. Araç endeksleri Yİ-ÜFE tablosundan alır; gelir yılını ve isteğe bağlı fatura tarihini girmeniz yeterlidir. Yapımda iş hacmi sağlanamazsa birbirini izleyen son altı yıla kadar cirolar ortalanabilir (md. 36/4).</p>
+<p><strong>Ciro güncellemesi:</strong> belgelerdeki tutarlar Yİ-ÜFE ile güncellenir (YİİUY md. 37, MAİUY md. 35, HAİUY md. 37). Toplam ciro, gelirin elde edildiği yılın Haziran endeksinin ilk ilan veya davet ayından önceki ayın endeksine oranıyla; işle ilgili ciro, fatura ayından önceki ayın endeksiyle güncellenir. Örneğin 2025 cirosu Kasım 2026 ilanında Ekim 2026 / Haziran 2025 endeks oranıyla (yaklaşık 1,38) çarpılır. Endeksler Yİ-ÜFE tablosundan alınır; gelir yılını ve isteğe bağlı fatura tarihini girmeniz yeter. Yapımda iş hacmi sağlanamazsa birbirini izleyen son altı yıla kadar cirolar ortalanabilir (md. 36/4).</p>
 
 <h2>Tecilde likidite oranı</h2>
 <p>6183 sayılı Kanunun 48. maddesine göre tecil için borçlunun "çok zor durumda" olması gerekir. Bilanço esasında likidite oranı (Dönen varlıklar − Stoklar) / Kısa vadeli yabancı kaynaklar, işletme hesabı esasında (Kasa + Banka + Kısa vadeli alacaklar) / Kısa vadeli borçlar formülüyle bulunur. Vergi dairesine ve SGK'ya olan borçlar kısa vadeli borçlara dahil edilmelidir.</p>
 <ul>
 <li><strong>SGK</strong> (2024/12 ve 2026/15 Genelgeleri): oran virgülden sonra iki haneye yuvarlamadan kesilir; 1,01 ve üzeri ise çok zor durum yoktur, 0,51–1,00 arasında en fazla 36 ay, 0,50 ve altında en fazla 72 ay.</li>
-<li><strong>Vergi dairesi</strong> (2014/1 Tahsilat İç Genelgesi): oran 1'i aşarsa tecil yapılmaz, 0,50–1 arasında 18 aya, 0,50 ve altında 36 aya kadar. Kanundaki azami sürenin 72 aya çıkmasından (7582 sayılı Kanun) sonra bu sürelerin güncellenip güncellenmediği doğrulanamadığından eşikler araçta değiştirilebilir girdi olarak verilir.</li>
+<li><strong>Vergi dairesi</strong> (2014/1 Tahsilat İç Genelgesi): oran 1'i aşarsa tecil yapılmaz, 0,50–1 arasında 18 aya, 0,50 ve altında 36 aya kadar. Kanundaki azami süre 72 aya çıktıktan (7582 sayılı Kanun) sonra bu sürelerin güncellendiği doğrulanamadığından eşikler araçta değiştirilebilir.</li>
 </ul>
 
 <h2>Örnek hesaplama</h2>
@@ -55,7 +55,7 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Kanun</a> md. 48 (7582 sayılı Kanun, <a href="https://www.resmigazete.gov.tr/eskiler/2026/06/20260604.htm">RG 04.06.2026/33270</a>); 2014/1 Seri No.lu Tahsilat İç Genelgesi</li>
 <li>SGK 2024/12 ve 2026/15 sayılı Genelgeler</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> KİK yeterliğini ihale komisyonu, tecil süresini vergi dairesi veya SGK belirler; çıkan süre azami süredir. İhale dokümanındaki kriterleri ve belge şartlarını ayrıca kontrol edin. Genel oranlar için verilen yorumlar sektöre göre değişir, yatırım tavsiyesi değildir. Son kontrol: 01.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> KİK yeterliğini ihale komisyonu, tecil süresini vergi dairesi veya SGK belirler; çıkan süre azami süredir. İhale dokümanındaki kriter ve belge şartlarını ayrıca kontrol edin. Genel oran yorumları sektöre göre değişir, yatırım tavsiyesi değildir. Son kontrol: 01.12.2026.</p>
 
 <h2>Oranlara giren kalemler için hesaplar</h2>
 <ul>

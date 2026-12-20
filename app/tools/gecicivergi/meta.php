@@ -37,7 +37,7 @@ return [
 <tr><td>Yurt içi asgari kurumlar vergisi</td><td>%10</td><td>KVK md. 32/C</td></tr>
 </tbody>
 </table>
-<p>Gerçek kişilerin geçici vergi matrahı ne kadar yüksek olursa olsun oran %15'tir. Yıllık beyannamede ise artan oranlı tarife uygulanır ve yıl içinde ödenen geçici vergi hesaplanan gelir vergisinden mahsup edilir.</p>
+<p>Gerçek kişilerin yıllık beyannamesinde artan oranlı tarife uygulanır; yıl içinde ödenen geçici vergi hesaplanan gelir vergisinden mahsup edilir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Genel orana (%25) tabi bir şirketin 2026 yılında kümülatif geçici vergi matrahları sırasıyla 1.000.000 TL, 2.500.000 TL, 2.000.000 TL ve 4.000.000 TL olsun. KKEG, istisna, geçmiş yıl zararı ve stopaj yoktur; asgari kurumlar vergisi (%10) her dönem hesaplanan verginin altında kalır.</p>
@@ -60,12 +60,12 @@ return [
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Yanılma payı: geçici vergi %10'u aşan oranda eksik beyan edilirse eksik beyan edilen kısım için vergi ziyaı cezası ve gecikme faizi uygulanır; %10'a kadar eksiklik için ceza yoktur. Uygulamada oran beyan edilmesi gereken matrah üzerinden değerlendirilir. 4. dönem matrahı ile yıllık beyan arasındaki farkları da bu açıdan kontrol edin.</li>
-<li>Dönem zararı geçici vergide bir sonraki döneme devretmez; dönemler kümülatif olduğu için zarar sonraki dönemin kümülatif kazancında kendiliğinden yer alır. Geçmiş yıl zararları geçici vergi matrahından indirilebilir.</li>
+<li>Dönem zararı ayrıca devretmez; kümülatif hesapta sonraki dönemin kazancında kendiliğinden yer alır. Geçmiş yıl zararları geçici vergi matrahından indirilebilir.</li>
 <li>Asgari kurumlar vergisinde geçmiş yıl zararının asgari matrahtan düşülmemesine ilişkin tebliğ hükümleri Danıştay 3. Dairesinin 25.11.2025 tarihli, E.2024/5700 K.2025/4831 sayılı kararıyla iptal edildi. Araç varsayılan olarak o dönem mahsup edilen zararı asgari matrahtan da düşer; tebliğ görüşüyle hesap için seçenek kaldırılabilir.</li>
 <li>Faaliyete başlanan ilk üç hesap dönemi ve hasılat esaslı kazanç tespiti gibi istisnalarda asgari vergi uygulanmaz; araçta bu durum ayrıca seçilir.</li>
 <li>İndirimli oranların (ihracat, üretim, halka arz) geçici vergi dönemlerinde uygulanması tebliğ ve idari görüşlerle şekillenmiştir; uygulamayı beyan öncesi teyit edin.</li>
 <li>Geçici vergi beyannamesinde mahsup edilemeyen stopaj ve geçici vergi iade edilmez; yıllık gelir veya kurumlar vergisi beyannamesinde mahsup edilir, kalan tutar talep üzerine iade edilir. Mahsup süresi geçmiş geçici vergi kesinleşirse terkin edilir.</li>
-<li>Yatırım teşvik belgeli indirimli vergi, yurt dışı vergi mahsubu, özel hesap dönemi ve gerçek kişilerde istisnalı kazançlar ayrıca değerlendirilmelidir. Sonuç tahminidir; beyan öncesi mali müşavirinizle kontrol edin.</li>
+<li>Yatırım teşvik belgeli indirimli vergi, yurt dışı vergi mahsubu, özel hesap dönemi ve gerçek kişilerde istisnalı kazançlar ayrıca değerlendirilmelidir. Sonuç tahminidir.</li>
 </ul>
 
 <p>Yıl sonundaki vergi ve ödenen geçici verginin mahsubu için <a href="/araclar/kurumlar-vergisi-hesaplama">kurumlar vergisi hesaplama</a> aracını kullanabilirsiniz.</p>

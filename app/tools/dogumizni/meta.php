@@ -18,7 +18,7 @@ return [
 <ol>
 <li><strong>Başlangıç:</strong> tahmini doğum tarihinden 56 gün (çoğulda 70 gün) önce. Doktor onayıyla daha geç başlanabilir, ancak doğuma en az 14 gün kalmalıdır.</li>
 <li><strong>Doğum öncesi kullanılan gün:</strong> izin başlangıcından gerçek doğum gününe kadar geçen gün.</li>
-<li><strong>Aktarılan gün:</strong> 56 (çoğulda 70) gün ile kullanılan gün arasındaki fark. Erken doğumda ve doktor onayıyla geç çıkışta bu günler doğum sonrasına eklenir; böylece toplam süre değişmez.</li>
+<li><strong>Aktarılan gün:</strong> 56 (çoğulda 70) gün ile kullanılan gün arasındaki fark. Erken doğumda ve doktor onayıyla geç çıkışta bu günler doğum sonrasına eklenir; toplam süre değişmez.</li>
 <li><strong>Bitiş:</strong> doğum günü doğum sonrası iznin ilk günü sayılır. Bitiş = doğum + (112 + aktarılan) − 1 gün; ertesi gün işe dönüş günüdür.</li>
 <li><strong>Geç doğum:</strong> doğum tahminden sonra olursa doğum öncesi süre uzar; doğum sonrası 16 hafta kısalmaz.</li>
 </ol>
@@ -43,6 +43,12 @@ return [
 <p><strong>Örnek 3 (doğuma 2 hafta kalana kadar çalışma):</strong> İzne 01.03.2027'de çıkılırsa 42 gün aktarılır; doğum sonrası 154 gün, bitiş 15.08.2027, işe dönüş 16.08.2027.</p>
 <p><strong>Örnek 4 (çoğul gebelik):</strong> Doğum 15.03.2027 ise izin 04.01.2027'de başlar, 04.07.2027'de biter (182 gün); ilk doğumda yarım çalışma 90 gün.</p>
 <p><strong>Örnek 5 (analık ödeneği):</strong> Son 12 ayda 360 gün, toplam 396.360 TL prime esas kazanç: günlük kazanç 1.101,00 TL, günlük ödenek 734,00 TL, 168 gün için <strong>123.312,00 TL</strong> (çoğulda 133.588,00 TL). İlk doğumda yarım çalışma ödeneği 30 gün × 1.101,00 = 33.030,00 TL, damga vergisi düşülünce <strong>32.779,30 TL</strong>.</p>
+<p>Örnek 6 (asgari ücretin üzerinde kazanç): Son 12 ayda her ay 60.000 TL prime esas kazanç ve 360 prim günü varsa toplam 720.000 TL'dir. Günlük kazanç 720.000 / 360 = 2.000,00 TL, günlük ödenek 1.333,33 TL, 168 günlük analık ödeneği 223.999,44 TL olur.</p>
+<p>Örnek 7 (üst sınır): Günlük kazanç, 2026 üst sınırı olan 9.909,00 TL'yi aşamaz. Bu sınırdaki bir çalışana günlük 6.606,00 TL, 168 gün için 1.109.808,00 TL ödenir; ücret bundan yüksek olsa da ödenek artmaz.</p>
+
+<h2>Doğum izninde maaşı kim öder?</h2>
+<p>İş Kanunu md. 74, analık izni süresi için işverene ücret ödeme yükümlülüğü yüklemez; ücretli izin olarak yalnız hamilelikteki periyodik kontrolleri sayar. Bu dönemde kadın işçinin geliri SGK'nın analık ödeneğidir: 5510 sayılı Kanun md. 18/1-c ödeneği doğumdan önceki 8 ve sonraki 16 haftada çalışmadığı her gün için verir. İş sözleşmesi ya da toplu sözleşme ücretin işverence de ödenmesini öngörebilir.</p>
+<p>Bağ-Kur (4/1-b) sigortalısı kadın da analık ödeneği alır. Md. 18'in ikinci fıkrasına göre genel sağlık sigortası primi dahil tüm prim borçlarının ödenmiş olması gerekir. En az 90 gün kısa vadeli prim şartı 4/1-b için de geçerlidir.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
@@ -59,7 +65,7 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> ek md. 5 (yarım çalışma ödeneği).</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 104 (memurlarda analık izni).</li>
 </ul>
-<p>Hesaplama bilgilendirme amaçlıdır; tarihler hekim raporuna, ödenek tutarı SGK ve İŞKUR kayıtlarına göre kesinleşir. Hekim raporuyla süre uzatılması, kısmi süreli çalışma, toplu sözleşmeyle işverence ödenen ücret ve memurlara özgü ek haklar bu hesabın kapsamı dışındadır. Son kontrol: 01.12.2026.</p>
+<p>Hesaplama bilgilendirme amaçlıdır; tarihler hekim raporuna, ödenek tutarı SGK ve İŞKUR kayıtlarına göre kesinleşir. Hekim raporuyla süre uzatılması, kısmi süreli çalışma, toplu sözleşmeyle işverence ödenen ücret ve memurlara özgü ek haklar kapsam dışıdır. Son kontrol: 01.12.2026.</p>
 <p>İlgili araçlar: <a href="/araclar/rapor-parasi-hesaplama">Rapor Parası Hesaplama</a> (aynı ödenek kuralı), <a href="/araclar/asgari-ucret-hesaplama">Asgari Ücret Hesaplama</a>, <a href="/araclar/is-gunu-hesaplama">İş Günü Hesaplama</a>, <a href="/araclar/gun-hesaplama">Gün Hesaplama</a>, <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a>. Babalık, evlilik ve ölüm izninin kaç gün olduğunu ve işe dönüş tarihini <a href="/araclar/mazeret-izni-hesaplama">Mazeret İzni Hesaplama</a> aracıyla bulabilirsiniz.</p>
 HTML,
     'faq' => [
@@ -67,6 +73,9 @@ HTML,
         ['q' => 'Doğuma kadar çalışabilir miyim?', 'a' => 'Sağlık durumu uygunsa doktor onayıyla doğuma 2 hafta kalana kadar çalışılabilir. Bu durumda çalışılan süre doğum sonrası izne eklenir.'],
         ['q' => 'Erken doğumda izin kısalır mı?', 'a' => 'Hayır. Doğumdan önce kullanılamayan günler doğum sonrası süreye eklenir; toplam izin 24 hafta (çoğulda 26 hafta) olarak kalır.'],
         ['q' => 'Doğum parası (analık ödeneği) nasıl hesaplanır?', 'a' => 'Son 12 aydaki prime esas kazançlar toplamı prim gün sayısına bölünerek günlük kazanç bulunur; alt ve üst sınır uygulanır. Günlük ödenek, günlük kazancın üçte ikisidir ve tekil gebelikte 168 gün için ödenir. Doğumdan önceki 1 yılda en az 90 gün prim gerekir.'],
+        ['q' => 'Doğum izninde işveren maaş öder mi?', 'a' => 'İş Kanunu md. 74 analık izni süresi için işverene ücret ödeme yükümlülüğü getirmez. Bu sürede SGK, doğumdan önceki 8 ve sonraki 16 haftada çalışılmayan her gün için analık ödeneği öder. İş sözleşmesi ya da toplu sözleşmede ücretin ödenmesi kararlaştırılmışsa sözleşme uygulanır.'],
+        ['q' => 'Bağ-Kur\'lu kadın doğum parası alabilir mi?', 'a' => 'Evet. 5510 sayılı Kanun md. 18/1-c 4/1-b sigortalısı kadınları da kapsar; doğumdan önceki bir yılda en az 90 gün prim ve genel sağlık sigortası primi dahil tüm prim borçlarının ödenmiş olması gerekir.'],
+        ['q' => 'Doğum parası en fazla ne kadar olur?', 'a' => 'Günlük kazanç üst sınırı aşamaz; 2026\'da sınır 9.909,00 TL olduğundan günlük ödenek en çok 6.606,00 TL, tekil gebelikte 168 gün için 1.109.808,00 TL\'dir. Çoğul gebelikte 182 gün üzerinden hesaplanır.'],
         ['q' => 'Yarım çalışma ne kadar sürer?', 'a' => 'İzin bitiminden itibaren birinci doğumda 60, ikinci doğumda 120, sonraki doğumlarda 180 gün; çoğul doğumda bu sürelere 30 gün eklenir, engelli doğumda 360 gündür. Bu sürede haftalık çalışma süresinin yarısı kadar ücretsiz izin kullanılır.'],
         ['q' => 'Babalık izni kaç gün?', 'a' => '7578 sayılı Kanunla eşi doğum yapan işçiye 10 gün ücretli izin verilir (önceki süre 5 gündü).'],
         ['q' => 'Doğum izninden sonra ücretsiz izin alınabilir mi?', 'a' => 'İsteyen kadın işçiye analık izninin bitiminden sonra 6 aya kadar ücretsiz izin verilir. Bu sürede yıllık izin hakkı hesabında dikkate alınmaz.'],

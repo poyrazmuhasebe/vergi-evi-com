@@ -13,7 +13,7 @@ return [
     'intro' => 'Her satırda KDV hariç tutara oran kadar KDV eklenir, KDV dahil tutardan ise matrah 1 + oran / 100\'e bölünerek ayrılır. Excel\'den yapıştırılan ürün listesi satır satır bu kuralla hesaplanır, kuruş yuvarlaması satırda yapılır ve oranlara göre ayrı ara toplam çıkar.',
     'content' => <<<'HTML'
 <h2>Toplu KDV hesaplama ne işe yarar?</h2>
-<p>Fiyat listesi hazırlarken, tedarikçiden gelen KDV dahil listeyi muhasebe kaydına uygun hâle getirirken ya da bir teklifin KDV'li toplamını kontrol ederken onlarca satırı tek tek hesaplamak hem zaman alır hem de hataya açıktır. Bu araç, Excel'den ya da bir metin dosyasından yapıştırdığınız listenin her satırı için KDV hariç tutarı, KDV'yi ve KDV dahil tutarı hesaplar; altta oranlara göre ara toplamları verir. Satırlar tarayıcınızda hesaplanır, hiçbir yere kaydedilmez.</p>
+<p>Fiyat listesi hazırlarken, tedarikçiden gelen KDV dahil listeyi muhasebe kaydına uygun hâle getirirken ya da bir teklifin KDV'li toplamını kontrol ederken onlarca satırı tek tek hesaplamak hataya açıktır. Bu araç, Excel'den ya da bir metin dosyasından yapıştırdığınız listenin her satırı için KDV hariç tutarı, KDV'yi ve KDV dahil tutarı hesaplar; altta oranlara göre ara toplamları verir. Satırlar tarayıcınızda hesaplanır, hiçbir yere kaydedilmez.</p>
 
 <h2>Liste nasıl yapıştırılır?</h2>
 <ol>
@@ -28,7 +28,7 @@ return [
 <li><strong>KDV hariç tutardan:</strong> <code>KDV = Tutar × Oran</code>, <code>KDV dahil = Tutar + KDV</code></li>
 <li><strong>KDV dahil tutardan:</strong> <code>KDV hariç = Tutar ÷ (1 + Oran)</code>, <code>KDV = Tutar − KDV hariç</code></li>
 </ul>
-<p>Her satır ayrı ayrı kuruşa yuvarlanır; toplamlar yuvarlanmış satırların toplamıdır. KDV dahil listede önce KDV hariç tutar yuvarlanır, KDV ise farkla bulunur. Böylece satırın KDV dahil tutarı listede yazdığı gibi kalır ve toplam hiçbir zaman kuruş kaymaz.</p>
+<p>Her satır ayrı ayrı kuruşa yuvarlanır; toplamlar yuvarlanmış satırların toplamıdır. KDV dahil listede önce KDV hariç tutar yuvarlanır, KDV ise farkla bulunur. Böylece KDV dahil tutar listedeki gibi kalır, toplam kuruş kaymaz.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>KDV hariç fiyatlarla hazırlanmış üç satırlık bir liste; ilk satırda oran yok (varsayılan %20 kullanılır):</p>
@@ -45,7 +45,7 @@ return [
 <p>Ters yönde: KDV dahil 1.199,90 TL'lik bir ürünün %20 oranla KDV hariç tutarı 1.199,90 ÷ 1,20 = 999,9167 → <strong>999,92 TL</strong>, KDV'si 1.199,90 − 999,92 = <strong>199,98 TL</strong>'dir.</p>
 
 <h2>Sonucu kullanma</h2>
-<p>"Tabloyu kopyala" düğmesi satır satır sonucu panoya alır; Excel'e yapıştırdığınızda sütunlar korunur. "CSV indir" dosyası Türkçe Excel ile doğrudan açılır (noktalı virgül ayraçlı, UTF-8). Oranlara göre özet, aynı listedeki farklı oranlı satışların matrahını görmek için kullanılabilir.</p>
+<p>"Tabloyu kopyala" düğmesi satır satır sonucu panoya alır; Excel'e yapıştırdığınızda sütunlar korunur. "CSV indir" dosyası Türkçe Excel ile doğrudan açılır (noktalı virgül ayraçlı, UTF-8). Oranlara göre özet, farklı oranlı satışların matrahını gösterir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

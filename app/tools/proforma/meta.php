@@ -11,8 +11,8 @@ return [
     'intro' => 'Satıştan önce alıcıya teklif olarak verilen proforma fatura malın cinsini, miktarını, fiyatını, iskontosunu ve vergisini gösterir. Belge yazdırılabilir ya da PDF olarak kaydedilebilir; firma ve kişi bilgileri sunucuya gönderilmez.',
     'content' => <<<'HTML'
 <h2>Proforma fatura nedir, ne işe yarar?</h2>
-<p>Proforma fatura, satış gerçekleşmeden önce alıcıya verilen ve malın veya hizmetin cinsini, miktarını, birim fiyatını, iskontosunu, vergisini ve teklifin geçerlilik süresini gösteren bir <strong>teklif belgesidir</strong>. Alıcı bu belgeyle bütçe onayı alır, ön ödeme ya da avans gönderir, ithalatta akreditif açtırır veya kredi başvurusuna ekler. Satıcı açısından ise fiyatın ve koşulların yazılı hâle gelmesini sağlar.</p>
-<p>Proforma fatura, Vergi Usul Kanunu'nun 229. maddesinde tanımlanan fatura değildir. Bu nedenle satışı belgelemez, alıcı bu belgeye dayanarak KDV indirimi yapamaz ve gider kaydı oluşturamaz. Mal teslim edildiğinde veya hizmet yapıldığında, VUK md. 231/5 uyarınca en geç yedi gün içinde fatura (e-Fatura ya da e-Arşiv fatura) düzenlenmesi gerekir. Kendi başına vergiyi doğuran olay da sayılmaz; KDV'de vergiyi doğuran olay teslim, hizmetin yapılması veya bunlardan önce fatura ya da benzeri belge düzenlenmesidir (KDV Kanunu md. 10).</p>
+<p>Proforma fatura, satış gerçekleşmeden önce alıcıya verilen ve malın veya hizmetin cinsini, miktarını, birim fiyatını, iskontosunu, vergisini ve teklifin geçerlilik süresini gösteren bir <strong>teklif belgesidir</strong>. Alıcı bununla bütçe onayı alır, avans gönderir, akreditif açtırır ya da kredi başvurusuna ekler; satıcı için fiyat ve koşullar yazılı hâle gelir.</p>
+<p>Proforma fatura, Vergi Usul Kanunu'nun 229. maddesindeki fatura değildir: satışı belgelemez, alıcı buna dayanarak KDV indirimi ve gider kaydı yapamaz. Mal teslim edildiğinde veya hizmet yapıldığında, VUK md. 231/5 uyarınca en geç yedi gün içinde fatura (e-Fatura ya da e-Arşiv fatura) düzenlenmesi gerekir. Kendi başına vergiyi doğuran olay da sayılmaz; KDV'de vergiyi doğuran olay teslim, hizmetin yapılması veya bunlardan önce fatura ya da benzeri belge düzenlenmesidir (KDV Kanunu md. 10).</p>
 
 <h2>Araç nasıl hesaplar?</h2>
 <ol>
@@ -22,7 +22,7 @@ return [
 <li><strong>KDV</strong> = net tutar × KDV oranı</li>
 <li><strong>Genel toplam</strong> = tüm net tutarlar + tüm KDV tutarları</li>
 </ol>
-<p>Her satırdaki tutar, iskonto ve KDV kuruşa yuvarlanır; alt toplamlar yuvarlanmış satır tutarlarının toplamıdır. Böylece basılan belgede satırları toplayan kişi alt toplamla aynı sonuca ulaşır. KDV dökümü oran bazında verilir: %1, %10 ve %20 oranlı kalemlerin matrahı ve KDV'si ayrı satırlarda görünür. KDV'den istisna bir teslim için %0 seçilebilir; bu durumda istisna gerekçesini notlar alanına yazmanız yerinde olur.</p>
+<p>Her satırdaki tutar, iskonto ve KDV kuruşa yuvarlanır; alt toplamlar yuvarlanmış satır tutarlarının toplamıdır. Böylece satırları toplayan kişi alt toplamla aynı sonuca ulaşır. KDV dökümü oran bazında verilir: %1, %10 ve %20 oranlı kalemlerin matrahı ve KDV'si ayrı satırlarda görünür. KDV'den istisna teslimde %0 seçilebilir; istisna gerekçesini notlar alanına yazın.</p>
 
 <h2>Örnek hesaplama</h2>
 <table>
@@ -48,9 +48,9 @@ return [
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Proforma fatura üzerinden avans alınırsa bu tahsilat fatura düzenleme yükümlülüğünü ortadan kaldırmaz; teslim veya hizmet tamamlandığında fatura düzenlenir.</li>
-<li>Teklifin geçerlilik süresi dolduktan sonra fiyat değişebilir; süre belgeye yazıldığında taraflar için açık bir sınır oluşur.</li>
+<li>Geçerlilik süresi dolunca fiyat değişebilir; belgeye yazılan süre taraflar için açık bir sınırdır.</li>
 <li>Gümrük işlemlerinde veya akreditifte istenen proforma faturada mal tanımı ve teslim şekli, sonraki ticari fatura ile tutarlı olmalıdır.</li>
-<li>Girdiğiniz bilgiler kaydedilmez. Sayfayı yenilediğinizde veya kapattığınızda form temizlenir; belgeyi PDF olarak saklamak için "Yazdır / PDF" düğmesinden "PDF olarak kaydet" hedefini seçin.</li>
+<li>Girdiğiniz bilgiler kaydedilmez; sayfa yenilenince ya da kapanınca form temizlenir. PDF olarak saklamak için "Yazdır / PDF" düğmesinden "PDF olarak kaydet" hedefini seçin.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

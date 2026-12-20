@@ -12,7 +12,7 @@ return [
     'intro' => 'Döviz çevirisi Türkiye Cumhuriyet Merkez Bankasının (TCMB) seçilen güne ait gösterge kuruyla yapılır; iki yabancı para arasında TL üzerinden çapraz çevrilir, hafta sonu ya da tatilde önceki iş gününün kuru kullanılır.',
     'content' => <<<'HTML'
 <h2>Döviz çevirici ne yapar?</h2>
-<p>Araç, TCMB'nin her iş günü ilan ettiği <strong>gösterge niteliğindeki kurları</strong> kullanır. Seçtiğiniz tarihin kur dosyası TCMB'nin sitesinden sunucumuzda alınır; tutar bu kurla TL'ye, iki yabancı para arasında ise TL üzerinden (çapraz) çevrilir. Kur alınamazsa hesap yapılmaz, tahmini kur gösterilmez.</p>
+<p>Araç, TCMB'nin her iş günü ilan ettiği <strong>gösterge niteliğindeki kurları</strong> kullanır. Seçtiğiniz tarihin kur dosyası TCMB'nin sitesinden sunucumuzda alınır; tutar bu kurla TL'ye, iki yabancı para arasında ise TL üzerinden (çapraz) çevrilir. Kur alınamazsa hesap yapılmaz.</p>
 <p>TCMB her kur için dört değer yayımlar:</p>
 <table>
 <thead><tr><th>Kur türü</th><th>Anlamı</th><th>Nerede kullanılır?</th></tr></thead>
@@ -35,15 +35,15 @@ return [
 <tr><td>Çapraz kur</td><td>kaynak birim kuru ÷ hedef birim kuru (6 hane)</td></tr>
 </tbody>
 </table>
-<p>Tutarlar kuruşa yuvarlanır. Çapraz çevirmede iki döviz için aynı kur türü kullanılır; TCMB'nin dosyasındaki çapraz kur sütunları kullanılmaz.</p>
+<p>Tutarlar kuruşa yuvarlanır. Çapraz çevirmede iki döviz için aynı kur türü kullanılır, TCMB'nin çapraz kur sütunları kullanılmaz.</p>
 
 <h2>Tarih esası: ilan edilen kur ve geçerli kur</h2>
-<p>TCMB kurları her iş günü saat 15.30 civarında belirler ve ilan eder; bu kurlar ertesi iş günü Resmî Gazete'de yayımlanır. Bu yüzden bir tarihin kuru için iki okuma vardır:</p>
+<p>TCMB kurları her iş günü 15.30 civarında ilan eder, ertesi iş günü Resmî Gazete'de yayımlanır. Bu yüzden bir tarihin kurunun iki okuması vardır:</p>
 <ul>
 <li><strong>O gün ilan edilen:</strong> TCMB'nin o tarihli dosyası. Bugün 15.30'dan önce bakıyorsanız bugünün dosyası henüz yoktur; son ilan edilen kur kullanılır.</li>
 <li><strong>O gün geçerli olan:</strong> önceki iş günü ilan edilen, o gün Resmî Gazete'de yer alan kur. Örneğin 31.12.2025 değerlemesinde kullanılan kurlar (590 Sıra No.lu VUK Genel Tebliği: ABD doları döviz alış 42,8623; euro 50,4532) TCMB'nin 30.12.2025 tarihli dosyasındaki kurlardır.</li>
 </ul>
-<p>Hafta sonu ve resmî tatillerde TCMB kur ilan etmez. Seçtiğiniz gün böyle bir günse önceki iş gününün kuru kullanılır ve sonuçta hangi tarihin kurunun kullanıldığı yazılır.</p>
+<p>Hafta sonu ve resmî tatillerde kur ilan edilmez; önceki iş gününün kuru kullanılır ve sonuçta tarihi yazılır.</p>
 
 <h2>Örnek hesaplama</h2>
 <p><strong>1.000 ABD doları, 02.12.2026, döviz alış:</strong> TCMB döviz alış kuru 50,7677 TL. TL karşılığı 1.000 × 50,7677 = <strong>50.767,70 TL</strong>.</p>
@@ -56,7 +56,7 @@ return [
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
-<li>Bankanın kurunu TCMB kuruyla karıştırmak: bankalar ve döviz büroları kendi kurlarını uygular; TCMB kuru gösterge niteliğindedir.</li>
+<li>Bankanın kurunu TCMB kuruyla karıştırmak: bankalar ve döviz büroları kendi kurlarını uygular.</li>
 <li>Değerlemede 31 Aralık tarihli dosyayı kullanmak: 31 Aralık günü geçerli kur, 30 Aralık'ta ilan edilen kurdur.</li>
 <li>Yıl sonu ile diğer değerleme günlerini karıştırmak: 31 Aralık değerlemesinde Bakanlık tebliğinin listesindeki tek kur (TCMB döviz alış) kasadaki nakit döviz dahil tüm kalemlere uygulanır; efektif alış kuru yalnız Bakanlıkça kur ilan edilmeyen günlerde (ör. geçici vergi dönem sonları) nakit döviz için kullanılır.</li>
 <li>Japon yeni gibi 100 birimle verilen kurları 1 birim sanmak.</li>
@@ -71,7 +71,7 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5083&amp;MevzuatTur=1&amp;MevzuatTertip=5">5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun</a> (1.000.000 TL = 1 YTL, 01.01.2005)</li>
 <li>Kurlar: TCMB gösterge niteliğindeki kurlar, tcmb.gov.tr (tarihli XML dosyaları)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Resmî işlemde kurun tarihini ve türünü ilgili mevzuat ya da sözleşmeden kontrol edin. Son kontrol: 02.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> Resmî işlemde kurun tarihini ve türünü mevzuattan ya da sözleşmeden kontrol edin. Son kontrol: 02.12.2026.</p>
 
 <h2>Kurla yapılan diğer hesaplar</h2>
 <ul>

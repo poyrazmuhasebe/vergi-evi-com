@@ -176,7 +176,8 @@ $eq('kurum parça öneri bağlantısı', [str_contains($h, 'Bunu mu demek istedi
 $rows = array_map(static fn ($k) => array_diff_key($k, ['numaralar' => 1]), $gb['kurumlar']);
 $eq('kurum yönetim araması', [KR::yonetimAra($rows, 'ssk kadıköy')[0]['ad'] ?? null, count(KR::yonetimAra($rows, '')), isset(KR::yonetimAra($rows, 'sgk')[0]['numaralar'])],
     ['Kadıköy Sosyal Güvenlik Merkezi', count($rows), false]);
-// Hız: sorgu başına < 50 ms (1.700+ numara)
+// Hız: sorgu başına < 100 ms (81 il, 1.900+ kurum, 5.400+ numara; tek süreçte en yavaşı ~40 ms: "santral" neredeyse her kurumda
+// numara satırı puanlatır, "vimer"in eş anlamlısı her vergi dairesini aday yapar)
 // Paralel yük altında kararlı: her sorgu 5 kez, en iyi süre (sınır aynı: en yavaş sorgunun en iyisi < 50 ms)
 $en = 0.0;
 foreach (['ssk kadıköy', 'sgk', 'vd beşiktaş', 'vimer', 'santral', 'kadıköy sicil', '0216', '4538200', 'vergilendirme 1', 'bakrköy', '<script>alert(1)</script>', 'kdv iade'] as $sq) {
@@ -188,7 +189,7 @@ foreach (['ssk kadıköy', 'sgk', 'vd beşiktaş', 'vimer', 'santral', 'kadıkö
     }
     $en = max($en, $iyi);
 }
-$eq('kurum hız < 50 ms', $en < 50, true);
+$eq('kurum hız < 100 ms', $en < 100, true);
 
 // --- Doğal sorgular (genel sözcükler: telefon, numara, iletişim…)
 $eq('kurum doğal: "kadıköy vd telefon"', $ilk($ara('kadıköy vd telefon')), 'Kadıköy Vergi Dairesi');
@@ -196,8 +197,8 @@ $eq('kurum doğal: "bakırköy vergi dairesi iletişim"', $ilk($ara('bakırköy 
 $eq('kurum öneri: süzgeç tüm kurumları eliyorsa yok', KC::oneri($gAll, ['q' => 'bşktaş', 'ilce' => 'yokboyleilce'] + $fa), null);
 
 // --- Resmî kaynakla düzeltilmiş kayıtlar: içerik dosyası ve veritabanı aynı değeri taşımalı (yeni kurulum dosyadan, mevcut kurulum
-// migration'la gelir). Başakşehir kodu GİB Defterdarlık ve Vergi Daireleri Listesi'nden; Tuzla kapı numarası GİB İstanbul adres listesinden.
-$vdDuzeltme = ['Başakşehir Vergi Dairesi' => ['kod', '034299'], 'Tuzla Vergi Dairesi' => ['adres', 'Hürriyet Mah.Yakacık D-100 Kuzey Yanyol Cd.No:47/A B Blok Kartal/İstanbul']];
+// migration'la gelir). Başakşehir kodu GİB Defterdarlık ve Vergi Daireleri Listesi'nden; Tuzla adresi GİB İstanbul adres-telefon rehberinden (0132).
+$vdDuzeltme = ['Başakşehir Vergi Dairesi' => ['kod', '034299'], 'Tuzla Vergi Dairesi' => ['adres', 'Hürriyet Mahallesi Yakacık D-100 Kuzey Yanyol Caddesi No: 47/A B Blok Kat: 2-3 Kartal/İstanbul']];
 $vdDosya = array_column($gb['kurumlar'], null, 'ad');
 $vdDb = App\Core\Database::instance();
 foreach ($vdDuzeltme as $vdAd => [$vdAlan, $vdDeger]) {

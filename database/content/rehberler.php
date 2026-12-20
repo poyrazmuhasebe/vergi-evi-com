@@ -27,19 +27,19 @@ return [
 <li>Basit usulde vergilendirilen ve işletme hesabı esasına göre defter tutan mükellefler için bu geçiş dönemi 1.1.2025–31.12.2026 olarak uzatılmıştır. Bu mükellefler 31.12.2026 dahil bu tarihe kadar düzenlenen, vergiler dahil 3.000 TL'ye kadar olan faturaları kâğıt olarak düzenleyebilir; 1.1.2027 ve sonrası tarihli faturaların tamamını e-Arşiv olarak düzenler.</li>
 </ul>
 <h2>Eski 5.000 TL ve 30.000 TL eşikleri</h2>
-<p>İnternette hâlâ "vergi mükellefi olmayana 5.000 TL, mükellefe 30.000 TL'yi aşan faturalar e-Arşiv olur" bilgisi dolaşmaktadır. Bu eşikler eski dönemlere aittir ve <strong>güncel değildir</strong>. 2025 yılı için eşik vergiler dahil 3.000 TL'ye indirilmiş, sonrasında yukarıdaki tarihlerle tamamen kaldırılmıştır. Alıcının vergi mükellefi olup olmaması artık e-Arşiv zorunluluğunu değiştirmez.</p>
+<p>İnternette hâlâ "vergi mükellefi olmayana 5.000 TL, mükellefe 30.000 TL'yi aşan faturalar e-Arşiv olur" bilgisi dolaşmaktadır. Bu eşikler eski dönemlere aittir, <strong>güncel değildir</strong>. 2025 yılı için eşik vergiler dahil 3.000 TL'ye indirilmiş, sonrasında yukarıdaki tarihlerle tamamen kaldırılmıştır. Alıcının vergi mükellefi olup olmaması artık e-Arşiv zorunluluğunu değiştirmez.</p>
 <h2>Kimleri kapsar?</h2>
-<p>Kural, e-Fatura ya da e-Arşiv uygulamasına başka bir nedenle (hasılat eşiği, internet satışı, sektörel zorunluluk gibi) zaten dahil olmamış tüm fatura düzenleyen mükellefleri kapsar. Bu mükelleflerin kendi durumlarına göre e-Fatura'ya da geçmeleri gerekip gerekmediği ayrıca kontrol edilmelidir; ayrıntılar <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberindedir. Yeni işe başlayacak gerçek kişilerin açılış adımları <a href="/rehber/sahis-sirketi-nasil-kurulur">şahıs şirketi nasıl kurulur</a> rehberinde yer alır.</p>
+<p>Kural, e-Fatura ya da e-Arşiv uygulamasına başka bir nedenle (hasılat eşiği, internet satışı, sektörel zorunluluk gibi) zaten dahil olmamış tüm fatura düzenleyen mükellefleri kapsar. e-Fatura'ya da geçip geçmeyecekleri ayrıca kontrol edilmelidir; ayrıntılar <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberindedir. Yeni işe başlayacak gerçek kişilerin açılış adımları <a href="/rehber/sahis-sirketi-nasil-kurulur">şahıs şirketi nasıl kurulur</a> rehberinde yer alır.</p>
 <p>Serbest meslek erbabı ise fatura yerine serbest meslek makbuzu düzenler; vergiden muaf olmayan serbest meslek erbabı için ayrı bir düzenleme olan e-Serbest Meslek Makbuzu (e-SMM) zorunluluğu uygulanır.</p>
 <h2>1 Ocak 2027'den önce ne yapılmalı?</h2>
 <ol>
 <li><strong>Durumunuzu kontrol edin.</strong> Defter türünüzü ve hasılatınızı kullanarak <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracıyla hangi belgeye geçmeniz gerektiğini görebilirsiniz.</li>
-<li><strong>Düzenleme yöntemini seçin.</strong> e-Arşiv Fatura, Gelir İdaresi Başkanlığı'nın ücretsiz e-Belge Portalı (e-Arşiv Portal) üzerinden ya da GİB'den izin almış bir özel entegratör aracılığıyla düzenlenebilir. Fatura sayısı az olan işletmeler için portal yeterli olabilir; yüksek hacim ya da muhasebe programıyla entegrasyon gerekiyorsa özel entegratör tercih edilebilir.</li>
+<li><strong>Düzenleme yöntemini seçin.</strong> e-Arşiv Fatura, Gelir İdaresi Başkanlığı'nın ücretsiz e-Belge Portalı (e-Arşiv Portal) üzerinden ya da GİB'den izin almış bir özel entegratör aracılığıyla düzenlenebilir. Az fatura için portal yeterli olabilir; yüksek hacimde ya da muhasebe programıyla entegrasyonda özel entegratör tercih edilebilir.</li>
 <li><strong>Portal başvurusunu tamamlayın.</strong> Adımlar için <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> rehberine bakabilirsiniz.</li>
 <li><strong>Kâğıt fatura stokunuzu değerlendirin.</strong> 1 Ocak 2027'den sonra elinizde kalan basılı fatura koçanları fatura düzenlemek için kullanılamaz.</li>
 <li><strong>Alıcı bilgilerini hazırlayın.</strong> e-Arşiv faturada alıcının adı soyadı ya da unvanı, adresi ve kimlik ya da vergi kimlik numarası gibi bilgiler girilir.</li>
 </ol>
-<p>e-Arşiv Portal'da düzenlenen faturalar önce taslak olarak oluşur ve onaylandıktan sonra geçerlilik kazanır. Bu sitedeki <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> aracı da portala bağlanarak taslak oluşturma ve onaylama işlemlerini yapar; GİB kullanıcı kodunuz ve şifreniz kaydedilmez.</p>
+<p>Portalda fatura önce taslak olarak oluşur, onaylanınca geçerlilik kazanır. Bu sitedeki <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> aracı da portala bağlanarak taslağı oluşturur ve onaylar; GİB kullanıcı kodunuz ve şifreniz kaydedilmez.</p>
 <h2>Kâğıt fatura düzenlenirse ceza</h2>
 <p>e-Arşiv olarak düzenlenmesi gereken bir faturanın kâğıt olarak düzenlenmesi, fatura hiç düzenlenmemiş sayılabileceği için Vergi Usul Kanunu'nun 353. maddesindeki özel usulsüzlük cezası kapsamında değerlendirilir. 2026 yılında uygulanan tutarlar (588 Sıra No.lu VUK Genel Tebliği):</p>
 <ul>
@@ -65,7 +65,7 @@ HTML, 10],
 <p>Kısmen kalkıyor: 1 Ocak 2027'den itibaren e-Belge mevzuatındaki "bilgi fişi" tanımı ve bilgi fişinin e-Arşiv fatura, e-Serbest Meslek Makbuzu, e-Müstahsil Makbuzu, e-Gider Pusulası ve e-Bilet yerine kullanılabildiği haller kalkıyor; ancak perakende satışlarda verilen yazar kasa (ÖKC) fişi ve perakende satış fişi kaldırılmadı.</p>
 <figure><img src="/assets/img/rehber/bilgi-fisi-kalkiyor-2027-foto-1.webp" alt="Mahalle bakkalında esnaf, tezgâhın arkasından müşteriye yazar kasa fişini uzatıyor; tezgâhta yazar kasa ve akıllı telefon" width="1200" height="675"></figure>
 <h2>Kısa cevap</h2>
-<p>598 Sıra No.lu Vergi Usul Kanunu Genel Tebliği gerçekten var. 24 Kasım 2026 tarihli ve 33440 sayılı Resmî Gazete'de yayımlandı ve 1 Ocak 2027'de yürürlüğe giriyor. Tebliğ, e-Belge kurallarını toplayan 509 Sıra No.lu Tebliğ'i değiştiriyor. "Bilgi fişi esaslı yapı sona eriyor" ifadesi tebliğin kendi metninde geçmez; TÜRMOB ve İSMMMO'nun tebliği özetleyen sirkülerlerinde kullanılan bir özettir. Özet doğru bir yöne işaret eder, fakat "yazar kasa fişi kalkıyor" ya da "kâğıt fiş devri bitiyor" şeklinde okunmamalıdır.</p>
+<p>598 Sıra No.lu Vergi Usul Kanunu Genel Tebliği gerçekten var. 24 Kasım 2026 tarihli ve 33440 sayılı Resmî Gazete'de yayımlandı ve 1 Ocak 2027'de yürürlüğe giriyor. Tebliğ, e-Belge kurallarını toplayan 509 Sıra No.lu Tebliğ'i değiştiriyor. "Bilgi fişi esaslı yapı sona eriyor" ifadesi tebliğin metninde geçmez; TÜRMOB ve İSMMMO sirkülerlerindeki bir özettir. Doğru yöne işaret eder ama "yazar kasa fişi kalkıyor" ya da "kâğıt fiş devri bitiyor" diye okunmamalıdır.</p>
 <table>
 <thead><tr><th>Konu</th><th>31.12.2026'ya kadar</th><th>1.1.2027'den itibaren</th></tr></thead>
 <tbody>
@@ -77,8 +77,8 @@ HTML, 10],
 </tbody>
 </table>
 <h2>Bilgi fişi neydi?</h2>
-<p>509 Sıra No.lu Tebliğ, bilgi fişini ödeme kaydedici cihazlardan (yeni nesil olanlar dahil) 426 Sıra No.lu VUK Genel Tebliği'ne uygun olarak düzenlenen fiş diye tanımlıyordu. Uygulamada bu fiş, satış e-Arşiv fatura ya da başka bir e-Belge ile belgelendirildiğinde kasadan da kayıt alınmasını sağlıyor ve bazı durumlarda e-Belgenin kâğıt çıktısının yerini tutuyordu. Örneğin e-Arşiv faturalı bir satışta, satış anında düzenlenip satıcı tarafından imzalanan bilgi fişi sevk irsaliyesi yerine geçebiliyordu.</p>
-<p>Bilgi fişi tek başına bir fatura değildi. Faturanın yerine değil, faturanın yanında düzenlenen bir kasa kaydıydı. Bu nedenle kalkması, faturanın kalktığı anlamına gelmez.</p>
+<p>509 Sıra No.lu Tebliğ, bilgi fişini ödeme kaydedici cihazlardan (yeni nesil olanlar dahil) 426 Sıra No.lu VUK Genel Tebliği'ne uygun olarak düzenlenen fiş diye tanımlıyordu. Uygulamada satış e-Arşiv fatura ya da başka bir e-Belge ile belgelendirildiğinde kasadan da kayıt alınmasını sağlıyor, bazı durumlarda e-Belgenin kâğıt çıktısının yerini tutuyordu. Örneğin e-Arşiv faturalı bir satışta, satış anında düzenlenip satıcı tarafından imzalanan bilgi fişi sevk irsaliyesi yerine geçebiliyordu.</p>
+<p>Bilgi fişi fatura değildi; faturanın yanında düzenlenen bir kasa kaydıydı. Kalkması faturanın kalktığı anlamına gelmez.</p>
 <h2>598 Sıra No.lu Tebliğ neleri değiştiriyor?</h2>
 <ol>
 <li><strong>Tanım kaldırıldı.</strong> 509 Sıra No.lu Tebliğ'in tanımlar bölümündeki "Bilgi Fişi" tanımı yürürlükten kalktı.</li>
@@ -96,7 +96,7 @@ HTML, 10],
 <li>Taksi mali cihazları (591 Sıra No.lu Tebliğ),</li>
 <li>e-Belge düzenlemesine izin verilen YN ÖKC'ler (593 Sıra No.lu Tebliğ).</li>
 </ul>
-<p>Bu bir zorunluluk değil, ek bir yol. Asıl zorunluluk başka bir kuraldan geliyor: işletme hesabı esasına göre defter tutanlar ile basit usul mükellefleri için 1 Ocak 2027'den itibaren tutara bakılmaksızın tüm faturalar e-Arşiv olacak. Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde. Kasanız e-Belge izni olan bir YN ÖKC değilse, faturayı e-Arşiv Portal ya da özel entegratör üzerinden düzenlemeye devam edersiniz; portal adımları <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> rehberinde.</p>
+<p>Bu zorunluluk değil, ek bir yol. Zorunluluk başka kuraldan geliyor: işletme hesabı esasına göre defter tutanlar ile basit usul mükellefleri için 1 Ocak 2027'den itibaren tutara bakılmaksızın tüm faturalar e-Arşiv olacak. Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde. Kasanız e-Belge izni olan bir YN ÖKC değilse fatura e-Arşiv Portal ya da özel entegratörden düzenlenmeye devam eder; portal adımları <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> rehberinde.</p>
 <h2>Yazar kasa fişi kalkıyor mu?</h2>
 <figure><img src="/assets/img/rehber/bilgi-fisi-kalkiyor-2027-foto-2.webp" alt="Dükkân tezgâhında müşteri telefonundaki dijital belgeye bakıyor, yanında kartlı ödeme cihazı; esnafın önünde iple bağlanmış eski kâğıt fiş destesi" width="1200" height="675" loading="lazy"></figure>
 <p>Hayır. 598 Sıra No.lu Tebliğ, perakende satışlarda verilen ÖKC fişini ya da perakende satış fişini kaldırmıyor. Fatura düzenleme sınırının altındaki perakende satışlarda fiş vermeye devam edilir. 2026 yılı için bu sınır vergiler dahil 12.000 TL'dir (<a href="/oranlar/fatura-duzenleme-siniri">fatura düzenleme sınırı</a>); 2027 tutarı henüz ilan edilmedi. Sınırın altındaki satışlarda e-Arşiv fatura, müşteri adı yerine "NİHAİ TÜKETİCİ" yazılarak da düzenlenebilir ve bu durumda fiş yerine kabul edilir. 598 Sıra No.lu Tebliğ bu imkâna taksi mali cihazı kullananları da ekledi.</p>
@@ -104,18 +104,18 @@ HTML, 10],
 <ol>
 <li><strong>Kasanızı kontrol edin.</strong> Yetkili servisinize cihazınızın e-Belge düzenleme izni olan bir YN ÖKC olup olmadığını ve hangi belge türlerini düzenleyebildiğini sorun.</li>
 <li><strong>Sevkiyat akışını değiştirin.</strong> e-Arşiv faturalı satışta malın yanına bilgi fişi koyuyorsanız, 1 Ocak 2027'den itibaren e-Arşiv faturanın kâğıt çıktısını koyun ya da sevk irsaliyesi veya e-İrsaliye düzenleyin.</li>
-<li><strong>e-SMM, e-Müstahsil ve e-Gider Pusulası çıktısını hazırlayın.</strong> Bilgi fişini bu belgelerin kâğıt nüshası yerine veriyorsanız, belgenin kendi çıktısına ya da elektronik iletimine geçin. Gider pusulası tutarları için <a href="/araclar/gider-pusulasi-hesaplama">gider pusulası hesaplama</a> aracını kullanabilirsiniz.</li>
-<li><strong>Zorunluluğunuzu doğrulayın.</strong> Hangi e-Belgeye tabi olduğunuzu <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracıyla görebilirsiniz. Genel çerçeve <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberinde.</li>
+<li><strong>e-SMM, e-Müstahsil ve e-Gider Pusulası çıktısını hazırlayın.</strong> Bilgi fişini bu belgelerin kâğıt nüshası yerine veriyorsanız, belgenin kendi çıktısına ya da elektronik iletimine geçin. Tutarlar için <a href="/araclar/gider-pusulasi-hesaplama">gider pusulası hesaplama</a>.</li>
+<li><strong>Zorunluluğunuzu doğrulayın.</strong> Hangi e-Belgeye tabi olduğunuzu <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> gösterir. Genel çerçeve <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberinde.</li>
 </ol>
 <h2>Alıcılar için ne değişiyor?</h2>
-<p>Gider yazmak ve KDV indirmek isteyen alıcı için temel belge faturadır. Bilgi fişi zaten faturanın yerine geçmiyordu; bu nedenle işletme adına yapılan alımlarda e-Arşiv faturayı istemeye devam edin. e-Arşiv faturanın e-posta ile ya da kâğıt çıktı olarak teslim edilmesi mümkündür; muhasebecinize hangi yolu kullanacağınızı bildirmeniz yeterlidir.</p>
+<p>Gider yazmak ve KDV indirmek için temel belge faturadır; bilgi fişi zaten faturanın yerine geçmiyordu. İşletme adına alımlarda e-Arşiv faturayı isteyin; e-postayla ya da kâğıt çıktı olarak teslim alınabilir.</p>
 <h2>Ceza riski</h2>
-<p>Düzenlenmesi gereken fatura, e-Arşiv fatura ya da diğer belgelerin düzenlenmemesi Vergi Usul Kanunu'nun 353. maddesine göre özel usulsüzlük cezasına yol açabilir. 1 Ocak 2027'den sonra bilgi fişini e-Arşiv faturanın, e-SMM'nin ya da sevk belgesinin yerine kullanmaya devam etmek, belgenin hiç düzenlenmemiş sayılması riskini doğurur. 2026 yılında fatura düzenlenmemesinde ilk tespit için 17.000 TL uygulanıyor; tutarların tamamı <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde. 2027 tutarları henüz ilan edilmedi. Tahmini hesap için <a href="/araclar/vergi-cezasi-hesaplama">vergi cezası hesaplama</a> aracına bakabilirsiniz.</p>
+<p>Düzenlenmesi gereken fatura, e-Arşiv fatura ya da diğer belgelerin düzenlenmemesi Vergi Usul Kanunu'nun 353. maddesine göre özel usulsüzlük cezasına yol açabilir. 1 Ocak 2027'den sonra bilgi fişini e-Arşiv faturanın, e-SMM'nin ya da sevk belgesinin yerine kullanmak, belgenin hiç düzenlenmemiş sayılması riskini doğurur. 2026 yılında fatura düzenlenmemesinde ilk tespit için 17.000 TL uygulanıyor; tutarların tamamı <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde. 2027 tutarları henüz ilan edilmedi. Tahmini hesap: <a href="/araclar/vergi-cezasi-hesaplama">vergi cezası hesaplama</a>.</p>
 <h2>Netleşmemiş konular</h2>
 <ul>
 <li>598 Sıra No.lu Tebliğ yalnız 509 Sıra No.lu Tebliğ'i değiştiriyor. Yazar kasa kullanımını düzenleyen 426 Sıra No.lu Tebliğ'de ve cihaz teknik kılavuzlarında, faturalı satışlarda kasadan alınan fiş, yemek kartı veya otopark gibi özel fiş türleri için ayrı bir değişiklik yapılıp yapılmadığı resmî bir kaynakla doğrulanamamıştır.</li>
 <li>Hangi YN ÖKC marka ve modellerinin hangi e-Belgeleri düzenleyebileceği Gelir İdaresi Başkanlığı'nın yayımlayacağı listelere ve kılavuzlara bağlıdır.</li>
-<li>Tebliğde ayrı bir geçiş hükmü bulunmamaktadır; 31 Aralık 2026 ile 1 Ocak 2027 arasındaki işlemler için ayrıca açıklama yapılıp yapılmayacağı belli değildir.</li>
+<li>Tebliğde geçiş hükmü yok; 31 Aralık 2026 – 1 Ocak 2027 geçişindeki işlemler için açıklama yapılıp yapılmayacağı belli değil.</li>
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
@@ -133,7 +133,7 @@ HTML, 15],
 <p>Evet: 30 Kasım 2026 ve öncesinde vadesi gelmiş vergi borçları ile Kasım 2026 ve öncesine ait SGK prim borçları, yıllık %18 tecil faiziyle 72 aya kadar taksitlendirilebilir. Vergi dairesinde son başvuru günü 5 Şubat 2027, SGK'da ise başvuru ve ilk taksit ödemesi için son gün 1 Şubat 2027'dir.</p>
 <figure><img src="/assets/img/rehber/vergi-sgk-borcu-yuzde-18-tecil-foto-1.webp" alt="Marangoz atölyesinde orta yaşlı usta, gözlüğü elinde, tezgâhtaki kâğıtlara rahatlamış bir ifadeyle bakıyor" width="1200" height="675"></figure>
 <h2>Kısa cevap</h2>
-<p>Genel tecil faizi 27 Kasım 2026'dan beri yıllık %29'dur. Bu orandan ayrı olarak Hazine ve Maliye Bakanlığı, 3 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Tahsilat Genel Tebliği (Seri: B Sıra No: 21) ile eski vergi borçları için süreli bir %18 dönemi açtı. Sosyal Güvenlik Kurumu da aynı gün yayımladığı 2026/24 sayılı Genelge ile prim borçlarına aynı oranı uyguladı. İki düzenleme aynı oranı kullanır ama süreleri, taksit sayıları ve şartları farklıdır:</p>
+<p>Genel tecil faizi 27 Kasım 2026'dan beri yıllık %29'dur. Hazine ve Maliye Bakanlığı, 3 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Tahsilat Genel Tebliği (Seri: B Sıra No: 21) ile eski vergi borçları için süreli bir %18 dönemi açtı; Sosyal Güvenlik Kurumu da aynı gün 2026/24 sayılı Genelge ile prim borçlarına aynı oranı uyguladı. Oran aynı, süreler, taksit sayıları ve şartlar farklı:</p>
 <table>
 <thead><tr><th>Konu</th><th>Vergi dairesi (Seri: B Sıra No: 21)</th><th>SGK (2026/24 sayılı Genelge)</th></tr></thead>
 <tbody>
@@ -149,19 +149,19 @@ HTML, 15],
 </table>
 <h2>Kimler yararlanabilir?</h2>
 <ul>
-<li><strong>Vergi borcu olanlar:</strong> Faal olsun olmasın, vergi dairesine kapsamdaki borcu bulunan herkes başvurabilir. Taksit sayısı defter türüne ve likidite oranına bağlıdır: bilanço ya da işletme esasına göre defter tutan ve faal mükellefiyeti olanlar oranlarına göre 48, 60 veya 72 taksit alır; defter tutmayanlar ve terk etmiş mükellefler 60 taksit alır. KDV ve KDV'ye bağlı ceza, faiz ve zamlar her durumda en fazla 36 taksittir. Mirasçılar, kefiller, ortaklar ve kanuni temsilciler sorumlu oldukları tutar için başvurabilir.</li>
+<li><strong>Vergi borcu olanlar:</strong> Faal olsun olmasın, vergi dairesine kapsamdaki borcu bulunan herkes başvurabilir. Bilanço ya da işletme esasına göre defter tutan faal mükellefler likidite oranlarına göre 48, 60 veya 72 taksit, defter tutmayanlar ve terk etmiş mükellefler 60 taksit alır; KDV ve KDV'ye bağlı ceza, faiz ve zamlar her durumda en fazla 36 taksittir. Mirasçılar, kefiller, ortaklar ve kanuni temsilciler sorumlu oldukları tutar için başvurabilir.</li>
 <li><strong>SGK borcu olan işverenler:</strong> Sigortalı çalıştıran işverenlerin (4/1-a) Kasım 2026 dahil önceki prim borçları kapsamdadır.</li>
 <li><strong>Bağ-Kur'lular:</strong> 4/1-b kapsamındaki sigortalılar da yararlanır. Başvuru sigortalı tescil ve hizmet servisine yapılır. Kişi hem Bağ-Kur'lu hem işverense iki borç ayrı değerlendirilir.</li>
 </ul>
-<p>Likidite oranınızı bilançonuzdan <a href="/araclar/finansal-oran-analizi">finansal oran analizi</a> aracıyla hesaplayabilirsiniz. Tebliğ ve genelge daha az taksit istenmesine de izin verir.</p>
+<p>Likidite oranı bilançodan <a href="/araclar/finansal-oran-analizi">finansal oran analizi</a> ile hesaplanır. Tebliğ ve genelge daha az taksit istenmesine de izin verir.</p>
 <h2>Başvuru adımları</h2>
 <figure><img src="/assets/img/rehber/vergi-sgk-borcu-yuzde-18-tecil-foto-2.webp" alt="Mali müşavir ile önlüklü atölye sahibi dizüstü bilgisayarda ödeme planına bakıyor; masada takvim, klasörler ve çay" width="1200" height="675" loading="lazy"></figure>
 <ol>
-<li><strong>Borç dökümünü alın.</strong> Vergi borçlarını dijital vergi dairesinden, SGK borçlarını e-Devlet veya işveren sisteminden görün. Hangi kalemin kapsamda olduğunu ayırın.</li>
-<li><strong>Taksit sayısını belirleyin.</strong> Defter tutuyorsanız likidite oranını hesaplayın. SGK'da 48 ayın üzerinde taksit isteyenler Çok Zor Durum Raporu ya da Mali Durum Bildirim Formu da verir.</li>
+<li><strong>Borç dökümünü alın.</strong> Vergi borçları dijital vergi dairesinde, SGK borçları e-Devlet veya işveren sisteminde görünür; kapsamdaki kalemleri ayırın.</li>
+<li><strong>Taksit sayısını belirleyin.</strong> Defter tutuyorsanız likidite oranı belirleyicidir. SGK'da 48 ayın üzerinde taksit isteyenler Çok Zor Durum Raporu ya da Mali Durum Bildirim Formu da verir.</li>
 <li><strong>Vergi dairesine başvurun.</strong> 5 Şubat 2027'ye kadar dijital.gib.gov.tr, e-Devlet ya da borçlu olunan vergi dairesine dilekçeyle başvurulur. Talep, o dairedeki tüm borçlar için yapılmalıdır. Birden fazla vergi dairesine borç varsa her birine ayrı başvurulur.</li>
 <li><strong>SGK'ya başvurun.</strong> 1 Şubat 2027'ye kadar borcu takip eden üniteye 2024/12 sayılı Genelge ekindeki Tecil Talep Formu ile başvurulur. Postayla gönderimde taahhütlü, APS veya PTT Kargo ile postaya verilen tarih başvuru tarihi sayılır.</li>
-<li><strong>SGK'da ilk taksiti aynı süre içinde ödeyin.</strong> Başvuru yapıp ilk taksiti 1 Şubat 2027'ye kadar tam ödemeyen borçlu %18'den yararlanamaz.</li>
+<li><strong>SGK'da ilk taksiti aynı süre içinde ödeyin.</strong> İlk taksiti 1 Şubat 2027'ye kadar tam ödemeyen borçlu %18'den yararlanamaz.</li>
 <li><strong>Ödeme planını alın.</strong> Plan taksit tutarlarını, tecil faizini ve vadeleri gösterir. Vergi dairesinde 10 milyon TL'ye kadar olan talepler sistem üzerinden sonuçlanabilir.</li>
 </ol>
 <h2>Mevcut taksitlendirmesi olanlar</h2>
@@ -182,11 +182,11 @@ HTML, 15],
 <tr><td>Tecilsiz, aylık %3,2 gecikme zammı (yaklaşık)</td><td>191,83 TL</td><td>3.270,61 TL</td><td>yaklaşık 41.643 TL</td></tr>
 </tbody>
 </table>
-<p>Son satır, aynı tutarlar aynı günlerde tecilsiz ödenseydi işleyecek gecikme zammını gösterir; tecil yoksa vergi dairesi takip ve haciz yoluna gidebileceği için yalnız karşılaştırma amaçlıdır. Başvurudan önce işlemiş gecikme zammı borca eklenir ve örneğe dahil değildir. Kesin tutarı vergi dairesinin ödeme planı belirler. Kendi rakamlarınız için <a href="/araclar/tecil-faizi-hesaplama">tecil faizi hesaplama</a> ve <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme hesaplama</a> araçlarında oranı 18 yazabilirsiniz. Güncel oranlar <a href="/oranlar/gecikme-zammi-ve-tecil-faizi-orani">gecikme zammı ve tecil faizi oranı</a> sayfasındadır.</p>
+<p>Son satır, aynı tutarlar aynı günlerde tecilsiz ödenseydi işleyecek gecikme zammını gösterir; tecil yoksa vergi dairesi takip ve haciz yoluna gidebileceği için yalnız karşılaştırma amaçlıdır. Başvurudan önce işlemiş gecikme zammı borca eklenir ve örneğe dahil değildir. Kesin tutarı vergi dairesinin ödeme planı belirler. Kendi rakamlarınız için <a href="/araclar/tecil-faizi-hesaplama">tecil faizi hesaplama</a> ve <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme hesaplama</a> araçlarında oranı 18 girin. Güncel oranlar <a href="/oranlar/gecikme-zammi-ve-tecil-faizi-orani">gecikme zammı ve tecil faizi oranı</a> sayfasındadır.</p>
 <h2>Netleşmemiş konular</h2>
 <ul>
-<li><strong>GSS primi:</strong> Genelge kapsamı sigorta ve işsizlik sigortası primi olarak sayıyor. Bağ-Kur'luların veya isteğe bağlı sigortalıların genel sağlık sigortası primlerinin kapsamda olup olmadığı açık değildir; SGK ünitesine sorulmalıdır.</li>
-<li><strong>SGK'da teminat ve gecikme toleransı:</strong> Genelge bu konularda yeni hüküm koymuyor ve 2024/12 sayılı Genelgeye atıf yapıyor. Hangi tutardan sonra teminat isteneceği ve kaç taksit gecikmesinin tecili bozacağı için ünitenin uygulaması esas alınmalıdır.</li>
+<li><strong>GSS primi:</strong> Genelge kapsamı sigorta ve işsizlik sigortası primi olarak sayıyor; Bağ-Kur'luların veya isteğe bağlı sigortalıların genel sağlık sigortası primlerinin kapsamda olup olmadığı açık değil, SGK ünitesine sorulmalı.</li>
+<li><strong>SGK'da teminat ve gecikme toleransı:</strong> Genelge yeni hüküm koymuyor, 2024/12 sayılı Genelgeye atıf yapıyor; teminat sınırında ve tecili bozan gecikme sayısında ünitenin uygulaması esastır.</li>
 <li><strong>Süre uzatımı:</strong> İki düzenlemenin son başvuru tarihlerinin uzatılacağına dair bir karar bulunmuyor.</li>
 <li><strong>Aralık 2026 ve sonrası:</strong> Bu dönemlere ait vergi ve prim borçları için genel oran (%29) geçerlidir; ayrıca tecil istenebilir.</li>
 </ul>
@@ -210,7 +210,7 @@ HTML, 3],
 <li>2026 iş hacmi, 2026 hadlerini <strong>%20'den fazla</strong> aştıysa (tek yıl yeterli),</li>
 <li>2026 iş hacmi 2026 hadlerini en çok %20 aştıysa ve 2025 iş hacmi de 2025 hadlerini aştıysa (arka arkaya iki yıl).</li>
 </ul>
-<p>2026'da hadleri %20'ye kadar aşan, 2025'te ise aşmayan tüccar 2027'de işletme defterine devam eder. 2027 iş hacmi de 2027 hadlerini aşarsa geçiş 1.1.2028'de olur.</p>
+<p>2026'da hadleri %20'ye kadar aşan, 2025'te aşmayan tüccar 2027'de işletme defterine devam eder; 2027 iş hacmi de 2027 hadlerini aşarsa 1.1.2028'de geçer.</p>
 <table>
 <thead><tr><th>İş hacmi ölçüsü (VUK md. 177)</th><th>2025 haddi</th><th>2026 haddi</th><th>2026'da %20 aşım sınırı</th></tr></thead>
 <tbody>
@@ -229,37 +229,37 @@ HTML, 3],
 </ul>
 <p>Kanun "aşanlar" der; hadde eşit tutar haddi aşmış sayılmaz. Aynı şekilde tam %20 fazlalık "%20'yi aşan" sayılmaz: 2026 satışları tam 4.200.000 TL olan tüccar için tek yıl kuralı işlemez, iki yıl kuralına bakılır. Her yılın iş hacmi o yılın hadleriyle karşılaştırılır; 2025 tutarları 2025 hadleriyle, 2026 tutarları 2026 hadleriyle.</p>
 <h2>Hadlere bakılmadan bilanço esasında olanlar</h2>
-<p>Her türlü ticaret şirketi (limited, anonim, kollektif, komandit) ve kurumlar vergisine tabi diğer tüzel kişiler iş hacminden bağımsız olarak birinci sınıf tüccardır (VUK md. 177/4 ve 177/5). Bu nedenle şirketler için "hadleri aştım mı?" sorusu doğmaz; işletme hesabına da geçemezler. Kurumlar vergisine tabi diğer tüzel kişilerden işin gereği bilanço tutması gerekmeyenlere Bakanlık izniyle işletme hesabı tutturulabilir; bu izin istisnadır. Adi ortaklıklar ise yaptıkları işe göre 177/1, 177/2 ya da 177/3'teki hadlere tabidir.</p>
+<p>Her türlü ticaret şirketi (limited, anonim, kollektif, komandit) ve kurumlar vergisine tabi diğer tüzel kişiler iş hacminden bağımsız olarak birinci sınıf tüccardır (VUK md. 177/4 ve 177/5). Şirketler için "hadleri aştım mı?" sorusu doğmaz; işletme hesabına da geçemezler. Kurumlar vergisine tabi diğer tüzel kişilerden işin gereği bilanço tutması gerekmeyenlere Bakanlık izniyle işletme hesabı tutturulabilir. Adi ortaklıklar ise yaptıkları işe göre 177/1, 177/2 ya da 177/3'teki hadlere tabidir.</p>
 <p>Basit usulde vergilendirilenler ve serbest meslek erbabı bu sınıflandırmanın dışındadır. Basit usul şartları için <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muaflığı ve basit usul kontrolü</a> aracına bakılabilir.</p>
 <h2>Örnek hesaplar</h2>
 <h3>Alım satım: tek yılda %20'den fazla aşım</h3>
-<p>Bir hırdavatçının 2026 alışları 3.000.000 TL, satışları 4.400.000 TL. Alışlar haddin tam 1,20 katı, yani %20'yi aşmıyor. Satışlar ise 4.400.000 / 3.500.000 = 1,257; had %25,7 aşılmış. Tek yıl kuralı işler: <strong>1.1.2027'den bilanço esası</strong>, 2025'e bakılmaz.</p>
+<p>Bir hırdavatçının 2026 alışları 3.000.000 TL, satışları 4.400.000 TL. Alışlar haddin tam 1,20 katı; %20'yi aşmıyor. Satışlar ise 4.400.000 / 3.500.000 = 1,257; had %25,7 aşılmış. Tek yıl kuralı işler: <strong>1.1.2027'den bilanço esası</strong>, 2025'e bakılmaz.</p>
 <p>Aynı işletmenin 2026 satışları 3.900.000 TL (aşım %11,4), alışları 3.000.000 TL (aşım tam %20) olsaydı tek yıl kuralı işlemezdi. Bu durumda 2025'e bakılır: 2025 alışları 1.900.000 TL (had 2.000.000 TL) ve satışları 2.600.000 TL (had 2.800.000 TL) ise 2025'te aşım yoktur ve 2027'de işletme defteri devam eder. 2025'te alış ya da satıştan biri haddi aşmış olsaydı 1.1.2027'den bilanço esasına geçilirdi.</p>
 <h3>Hizmet: arka arkaya iki yıl aşım</h3>
 <p>Bir oto tamircisinin gayrisafi iş hasılatı 2025'te 1.050.000 TL (990.000 TL'lik haddi %6,1 aşıyor), 2026'da 1.300.000 TL (1.200.000 TL'lik haddi %8,3 aşıyor). İki yıl üst üste aşım var, ikisi de %20'nin altında. Sonuç: <strong>1.1.2027'den bilanço esası</strong>.</p>
 <h3>Karma faaliyet</h3>
 <p>Hem parça satan hem montaj hizmeti veren bir işletme düşünün. 2026'da iş hasılatı 400.000 TL, satışlar 800.000 TL: 400.000 × 5 + 800.000 = 2.800.000 TL. Karma had 2.500.000 TL, aşım %12. 2025'te iş hasılatı 330.000 TL, satışlar 500.000 TL: 330.000 × 5 + 500.000 = 2.150.000 TL; 2025 karma haddi 2.000.000 TL, aşım %7,5. İki yıl üst üste aşım olduğu için 1.1.2027'den bilanço esasına geçilir. 2025 toplamı 2.000.000 TL'yi aşmasaydı 2027'de işletme defteri sürerdi.</p>
-<p>Kendi rakamlarınızı <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü ve sınıf tespiti</a> aracına girerek aynı karşılaştırmayı yıl yıl görebilirsiniz.</p>
+<p>Kendi rakamlarınızı <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü ve sınıf tespiti</a> aracında aynı karşılaştırmayı yıl yıl görebilirsiniz.</p>
 <h2>Kendi isteğiyle bilanço esasına geçmek</h2>
-<p>Hadleri aşmayan ikinci sınıf tüccar da dilerse bilanço esasına göre defter tutabilir (VUK md. 177/6 ve 181). Madde 181'e göre bu yolla birinci sınıfa geçenler hakkında "evvelki maddenin hükümleri" uygulanır; kanunda isteğe bağlı geçişten sonra dilendiği yıl işletme defterine dönmeye izin veren ayrı bir hüküm yoktur. Uygulamada dönüş, hadlere göre birinci sınıfta olanlar için konan md. 179 şartlarına (bir yılda hadlerin %20'sinden fazla altında kalmak ya da arka arkaya üç yıl altında kalmak) bağlı tutulur. Kanun bunu isteğe bağlı geçenler için açıkça yazmadığından karar vermeden önce vergi dairesine sorulmalıdır. İsteğe bağlı geçen de e-Defter tutmak zorundadır (aşağıya bakın).</p>
+<p>Hadleri aşmayan ikinci sınıf tüccar da dilerse bilanço esasına göre defter tutabilir (VUK md. 177/6 ve 181). Madde 181'e göre bu yolla birinci sınıfa geçenler hakkında "evvelki maddenin hükümleri" uygulanır; kanunda isteğe bağlı geçişten sonra dilendiği yıl işletme defterine dönmeye izin veren ayrı bir hüküm yoktur. Uygulamada dönüş, hadlere göre birinci sınıfta olanlar için konan md. 179 şartlarına (bir yılda hadlerin %20'sinden fazla altında kalmak ya da arka arkaya üç yıl altında kalmak) bağlı tutulur. Kanun bunu isteğe bağlı geçenler için açıkça yazmadığından önce vergi dairesine sorulmalıdır. İsteğe bağlı geçen de e-Defter tutmak zorundadır.</p>
 <h2>Geçişle birlikte ne değişir?</h2>
 <ul>
 <li>Defterler: işletme defteri yerine yevmiye defteri, defterikebir ve envanter defteri tutulur (VUK md. 182).</li>
-<li>e-Defter: 1.1.2025'ten itibaren bilanço esasına göre defter tutan herkes (zorunlu ya da isteğe bağlı) e-Defter tutar; sınıf değiştirerek geçenler sınıf değiştirme tarihinden itibaren (Elektronik Defter Genel Tebliği Sıra No: 1, 3.2.1/3 ve 3.2.6/3; Sıra No: 5 ile eklendi). 2027'de geçen tüccar için bu tarih 1.1.2027'dir. Yevmiye ve defterikebir elektronik tutulur; envanter defterinin e-Defter olarak tutulması isteğe bağlıdır; isteyen, Dijital Vergi Dairesi'ndeki "Envanter Defteri Başvuru Dilekçesi" ile başvurur. Başvurmayan mükellefin e-Defter hesabı Gelir İdaresi tarafından zorunluluk tarihinden itibaren re'sen açılır ve bu tarihten sonra kâğıda tutulan defterler hiç tutulmamış sayılır.</li>
-<li>Açılış envanteri ve bilançosu: bilanço esasında ticari kazanç, dönem sonu ve dönem başı özsermayesi arasındaki farktan bulunur. Bu yüzden 1.1.2027 itibarıyla işletmedeki mallar, alacaklar ve borçlar sayılıp ölçülerek değerlenir (envanter, VUK md. 186) ve açılış bilançosu çıkarılır. Envanter ve bilançolar envanter defterine kaydedilir (VUK md. 185).</li>
+<li>e-Defter: 1.1.2025'ten itibaren bilanço esasına göre defter tutan herkes (zorunlu ya da isteğe bağlı) e-Defter tutar; sınıf değiştirerek geçenler sınıf değiştirme tarihinden itibaren (Elektronik Defter Genel Tebliği Sıra No: 1, 3.2.1/3 ve 3.2.6/3; Sıra No: 5 ile eklendi). 2027'de geçen tüccar için bu tarih 1.1.2027'dir. Yevmiye ve defterikebir elektronik tutulur; envanter defterini e-Defter olarak tutmak isteğe bağlıdır; isteyen, Dijital Vergi Dairesi'ndeki "Envanter Defteri Başvuru Dilekçesi" ile başvurur. Başvurmayan mükellefin e-Defter hesabı Gelir İdaresi tarafından zorunluluk tarihinden itibaren re'sen açılır ve bu tarihten sonra kâğıda tutulan defterler hiç tutulmamış sayılır.</li>
+<li>Açılış envanteri ve bilançosu: bilanço esasında ticari kazanç, dönem sonu ve dönem başı özsermayesi arasındaki farktan bulunur. 1.1.2027 itibarıyla işletmedeki mallar, alacaklar ve borçlar sayılıp ölçülerek değerlenir (envanter, VUK md. 186) ve açılış bilançosu çıkarılır. Envanter ve bilançolar envanter defterine kaydedilir (VUK md. 185).</li>
 <li>e-Fatura: bilanço esasına geçmek tek başına e-Fatura zorunluluğu doğurmaz. Zorunluluk brüt satış hasılatına bağlıdır: 2026 hasılatı 3 milyon TL ve üzerindeyse 1 Temmuz 2027'ye kadar e-Fatura'ya geçilir. Ayrıntılar <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberinde. Kâğıt fatura ise 1.1.2027'den itibaren işletme defteri tutanlar için de kalkıyor (<a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a>).</li>
 </ul>
 <h2>31 Aralık'tan önce ne yapılmalı?</h2>
 <ol>
-<li><strong>2026 iş hacmini yıl sonu tahminiyle hesaplayın.</strong> Kesin rakam 31 Aralık'ta belli olur, ama defter işlemleri yeni yıldan önce bitmelidir. 1 Ocak–15 Aralık arasındaki alış, satış ve hasılata yılın kalan günleri için tahmininizi ekleyin.</li>
+<li><strong>2026 iş hacmini yıl sonu tahminiyle hesaplayın.</strong> Kesin rakam 31 Aralık'ta belli olur; defter işlemleri ise yeni yıldan önce bitmelidir. 1 Ocak–15 Aralık arasındaki alış, satış ve hasılata yılın kalan günleri için tahmininizi ekleyin.</li>
 <li><strong>2025 iş hacmini de 2025 hadleriyle karşılaştırın.</strong> 2026 aşımı %20'yi geçmiyorsa sonucu 2025 belirler.</li>
 <li><strong>Geçiş gerekiyorsa e-Defter düzenini kurun.</strong> e-Defter başvurusu edefter.gov.tr üzerinden yapılır; başvuruda nitelikli elektronik sertifika (e-imza), mali mühür ya da Dijital Vergi Dairesi / e-Devlet şifresi kullanılabilir. Defter ve berat dosyaları e-imza ya da mali mühürle imzalanır ve Gelir İdaresinden uyumluluk onayı almış bir yazılım gerekir. Mükellef muvafakatname verirse defter ve berat dosyalarını yetkili meslek mensubu kendi mali mührü ya da e-imzasıyla da onaylayabilir.</li>
 <li><strong>Envanter defterine karar verin.</strong> Envanter defterini e-Defter olarak tutmayacaksanız kâğıt envanter defterini sınıf değiştirme tarihinden, yani 1.1.2027'den önce notere tasdik ettirin (VUK md. 220 ve 221/3).</li>
 <li><strong>Açılış envanterine hazırlanın.</strong> 31.12.2026 akşamı ya da 1.1.2027 sabahı stok sayımı yapın; cari hesap bakiyelerini, banka, kasa ve borç dökümlerini mutabakatla hazırlayın.</li>
-<li><strong>Muhasebe ücretini yeniden konuşun.</strong> Bilanço esasında defter yükü artar; mesleki ücret tarifesindeki fark için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracına bakılabilir.</li>
+<li><strong>Muhasebe ücretini yeniden konuşun.</strong> Bilanço esasında defter yükü artar; tarifedeki fark için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracına bakılabilir.</li>
 </ol>
 <h2>2027 hadleri ne olacak?</h2>
-<p>2027 hadleri 15.12.2026 itibarıyla yayımlanmadı. Hadler her yıl, önceki yılın yeniden değerleme oranında artırılarak VUK genel tebliğiyle ilan edilir (VUK mük. md. 414; 2026 için oran %27,83, 599 Sıra No.lu VUK Genel Tebliği). Hesaplanan tutarın %5'ini aşmayan kesirler dikkate alınmadığı için 2027 tutarları basit çarpımla kesin olarak bulunamaz; bu sayfada tahmin verilmez. 2027 hadleri 1.1.2028 geçişini belirler: 2027 iş hacmi 2027 hadleriyle karşılaştırılır. Tebliğ yayımlandığında <a href="/oranlar/defter-tutma-hadleri">defter tutma hadleri</a> tablosuna eklenir.</p>
+<p>2027 hadleri 15.12.2026 itibarıyla yayımlanmadı. Hadler her yıl, önceki yılın yeniden değerleme oranında artırılarak VUK genel tebliğiyle ilan edilir (VUK mük. md. 414; 2026 için oran %27,83, 599 Sıra No.lu VUK Genel Tebliği). Hesaplanan tutarın %5'ini aşmayan kesirler dikkate alınmadığından 2027 tutarları basit çarpımla bulunamaz; burada tahmin verilmez. 2027 hadleri 1.1.2028 geçişini belirler: 2027 iş hacmi 2027 hadleriyle karşılaştırılır. Tebliğ yayımlandığında <a href="/oranlar/defter-tutma-hadleri">defter tutma hadleri</a> tablosuna eklenir.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>2026'da hadleri aştım, 2027'de bilanço esasına geçmek zorunda mıyım?</h3>
 <p>Aşım %20'yi geçtiyse evet. Geçmediyse 2025 iş hacmine bakılır: 2025'te de 2025 hadleri aşıldıysa evet, aşılmadıysa 2027'de işletme defteri sürer.</p>
@@ -274,7 +274,7 @@ HTML, 3],
 <h3>Bilanço esasına geçince e-Defter zorunlu mu?</h3>
 <p>Evet. 1.1.2025'ten itibaren sınıf değiştirerek bilanço esasına geçen mükellefler sınıf değiştirme tarihinden itibaren e-Defter tutar. İsteğe bağlı olarak bilanço esasına geçenler için de aynı kural geçerlidir. Envanter defterinin elektronik tutulması ise isteğe bağlıdır.</p>
 <h2>Netleşmemiş konular</h2>
-<p>Alış, satış ve hasılat tutarlarının KDV dahil mi hariç mi ölçüleceği VUK md. 177'nin metninde açıkça yazmaz; bu sayfa bu konuda kesin bilgi vermez. Yıl içinde işe başlayanların ilk yıl iş hacminin yıllığa çevrilip çevrilmeyeceği de kanun metninden çıkmaz. Bu iki durumda karar vermeden önce muhasebecinizle ya da vergi dairesiyle teyit edin; gerekirse Gelir İdaresinden özelge istenebilir.</p>
+<p>Alış, satış ve hasılat tutarlarının KDV dahil mi hariç mi ölçüleceği VUK md. 177'nin metninde açıkça yazmaz. Yıl içinde işe başlayanların ilk yıl iş hacminin yıllığa çevrilip çevrilmeyeceği de kanun metninden çıkmaz. Bu iki durumu muhasebecinizle ya da vergi dairesiyle teyit edin; gerekirse Gelir İdaresinden özelge istenebilir.</p>
 <h2>Kaynaklar</h2>
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 176–182, 185, 186, 220, 221 ve mük. 414</li>
@@ -316,7 +316,6 @@ HTML, 5],
 </ul>
 
 <h2>Hasılat şartı aranmayan gruplar</h2>
-<p>Bazı mükellefler için hasılat eşiği aranmaz:</p>
 <ul>
 <li><strong>Belgeli oteller:</strong> hasılattan bağımsız olarak e-Fatura ve e-Arşiv'e geçer; yeni başlayanlar, işe başladıkları ayı izleyen 4. ayın başına kadar.</li>
 <li><strong>EPDK'dan lisans almış mükellefler</strong> ile <strong>ÖTV (I) ve (III) sayılı listelerdeki mallarla ilgili mükellefler:</strong> ilgili işlem ayını izleyen 4. ay.</li>
@@ -327,11 +326,11 @@ HTML, 5],
 <h2>e-Arşiv Fatura zorunluluğu</h2>
 <p>e-Fatura uygulamasına geçen mükellefler, e-Fatura mükellefi olmayan alıcılara düzenledikleri faturalar için e-Arşiv Fatura uygulamasına da dahil olur. Ayrıca:</p>
 <ul>
-<li><strong>İnternet satışı:</strong> internet üzerinden satış yapan ve brüt satış hasılatı 2022 ve sonrası için 500 bin TL ve üzeri olanlar, izleyen yılın 1 Temmuz'undan itibaren e-Arşiv'e geçer. Bu faturalarda internet sitesinin adresi, ödeme şekli ve tarihi ile "Bu satış internet üzerinden yapılmıştır" ibaresi yer alır.</li>
+<li><strong>İnternet satışı:</strong> internet üzerinden satış yapan ve brüt satış hasılatı 2022 ve sonrası için 500 bin TL ve üzeri olanlar, izleyen yılın 1 Temmuz'undan itibaren e-Arşiv'e geçer. Bu faturalarda site adresi, ödeme şekli ve tarihi ile "Bu satış internet üzerinden yapılmıştır" ibaresi yer alır.</li>
 <li><strong>Diğer tüm mükellefler:</strong> hiçbir eşiğe girmeyenler için de kâğıt fatura kaldırılmaktadır. Bilanço esasında 1.1.2026'dan, işletme hesabı ve basit usulde 1.1.2027'den itibaren tüm faturalar e-Arşiv olarak düzenlenir. Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura</a> rehberindedir.</li>
 </ul>
 <h2>Serbest meslek erbabı: e-SMM</h2>
-<p>Vergiden muaf olmayan serbest meslek erbabı, serbest meslek makbuzlarını elektronik ortamda e-Serbest Meslek Makbuzu (e-SMM) olarak düzenler. Yeni işe başlayanlar, işe başladıkları ayı izleyen 3. ayın sonuna kadar e-SMM uygulamasına geçer. Serbest meslek erbabının ayrıca e-Fatura'ya geçmesinin gerekip gerekmediği konusu bu rehberde kesin bilgi olarak verilmemiştir.</p>
+<p>Vergiden muaf olmayan serbest meslek erbabı, serbest meslek makbuzlarını elektronik ortamda e-Serbest Meslek Makbuzu (e-SMM) olarak düzenler. Yeni işe başlayanlar, işe başladıkları ayı izleyen 3. ayın sonuna kadar e-SMM uygulamasına geçer. Serbest meslek erbabının ayrıca e-Fatura'ya geçmesi gerekip gerekmediği bu rehberde kesin olarak yanıtlanmamıştır.</p>
 <h2>Örnek durumlar</h2>
 <table>
 <thead><tr><th>Mükellef</th><th>Sonuç</th></tr></thead>
@@ -345,14 +344,14 @@ HTML, 5],
 <h2>Sık yapılan hatalar ve özel durumlar</h2>
 <ul>
 <li><strong>Hasılat düşünce çıkılabileceğini düşünmek:</strong> Uygulamaya bir kez dahil olduktan sonra sonraki yıllarda hasılatın eşiğin altına düşmesi çıkış nedeni değildir.</li>
-<li><strong>Sektörel eşiği yalnızca internet satışına uygulamak:</strong> 500 bin TL eşiği internet satış tutarına değil, mükellefin toplam brüt satış hasılatına uygulanır.</li>
+<li><strong>Sektörel eşiği yalnızca internet satışına uygulamak:</strong> 500 bin TL eşiği internet satış tutarına değil, toplam brüt satış hasılatına uygulanır.</li>
 <li><strong>Yazılı bildirimi gözden kaçırmak:</strong> Gelir İdaresi, riskli bulduğu mükelleflere yazılı bildirimle ciro ve sektörden bağımsız zorunluluk getirebilir.</li>
 <li><strong>Şirket dönüşümlerinde süreyi kaçırmak:</strong> Bölünme, birleşme, nev'i değişikliği ya da ferdi işletmenin sermaye şirketine dönüşmesinde yeni şirket, tescili izleyen ayın başından itibaren en geç 3 ay içinde geçer. İşi bırakıp yeniden başlayan gerçek kişiler işe başladıkları tarihte geçer. Şirket kuruluşunun diğer adımları <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket nasıl kurulur</a> rehberindedir.</li>
 <li><strong>Eski sınırları kullanmak:</strong> Geçmişte uygulanan 5.000 TL ve 30.000 TL e-Arşiv sınırları artık geçerli değildir.</li>
 </ul>
 <p>e-Belge olarak düzenlenmesi gerekirken kâğıt düzenlenen faturalar için VUK 353. maddesindeki özel usulsüzlük cezası uygulanır; 2026 tutarları <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura</a> rehberinde yer alır.</p>
 <h2>Durumunuzu kontrol edin</h2>
-<p><a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracı, defter türünüzü, faaliyetlerinizi ve yıllara göre hasılatınızı girerek hangi uygulamaya hangi tarihte geçmeniz gerektiğini gösterir. Fatura düzenlemek için GİB e-Arşiv Portal'ı kullanacaksanız <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> aracından da yararlanabilirsiniz. Sonuçlar bilgilendirme amaçlıdır; özel durumlarda tebliğin güncel metni esas alınmalıdır.</p>
+<p><a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracı, defter türünüz, faaliyetleriniz ve yıllık hasılatınızla hangi uygulamaya hangi tarihte geçeceğinizi gösterir. Fatura düzenlemek için GİB e-Arşiv Portal'ı kullanacaksanız <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> aracından da yararlanabilirsiniz. Özel durumlarda tebliğin güncel metni esas alınır.</p>
 <h2>Kaynaklar</h2>
 <ul>
 <li>509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, bölüm IV.1.4, IV.1.5, IV.2.4 (güncel metin, mevzuat.gov.tr)</li>
@@ -376,7 +375,7 @@ HTML, 20],
 </ul>
 <h2>Adım adım</h2>
 <ol>
-<li><strong>Başvuru kılavuzunu inceleyin.</strong> Başvuru yöntemleri ve güncel şartlar GİB'in e-Belge sitesindeki (ebelge.gib.gov.tr) "Başvuru Kılavuzları" bölümünde yer alır. Başvuru şekli mükellef türüne göre farklılık gösterebileceğinden işlem öncesinde güncel kılavuz esas alınmalıdır.</li>
+<li><strong>Başvuru kılavuzunu inceleyin.</strong> Başvuru yöntemleri ve güncel şartlar GİB'in e-Belge sitesindeki (ebelge.gib.gov.tr) "Başvuru Kılavuzları" bölümünde yer alır. Başvuru şekli mükellef türüne göre değişebildiğinden güncel kılavuz esas alınmalıdır.</li>
 <li><strong>Kullanıcı hesabınızın tanımlanmasını sağlayın.</strong> Portal kullanıcı hesabı GİB tarafından tanımlanır. Hesap tanımlanmadan portal üzerinden fatura düzenlenemez.</li>
 <li><strong>Portala giriş yapın.</strong> Gerçek kişi mükellefler, İnteraktif ya da Dijital Vergi Dairesi kullanıcı kodu ve şifreleriyle portala giriş yapabilir. Bu giriş için mali mühür ya da elektronik imza gerekmez.</li>
 <li><strong>Kullanıcı bilgilerinizi kontrol edin.</strong> Unvan, adres, vergi dairesi ve iletişim bilgilerinizin faturada doğru görünmesi için portaldaki kullanıcı bilgilerini ilk girişte gözden geçirin.</li>
@@ -385,7 +384,7 @@ HTML, 20],
 <li><strong>Faturayı alıcıya iletin.</strong> Onaylanan faturanın görüntüsü alınarak alıcıya elektronik ortamda iletilebilir ya da kâğıda basılarak verilebilir.</li>
 </ol>
 <h2>Tüzel kişiler</h2>
-<p>Yukarıdaki kullanıcı kodu ve şifreyle, mali mühür veya e-imza olmadan giriş imkânı gerçek kişi mükellefler için geçerlidir. Tüzel kişilerin (şirketlerin) portala hangi yöntemle başvuracağı ve giriş yapacağı bu rehberin hazırlandığı tarih itibarıyla doğrulanmamış, netleşmemiştir. Tüzel kişiler için GİB'in güncel başvuru kılavuzu esas alınmalıdır.</p>
+<p>Yukarıdaki kullanıcı kodu ve şifreyle, mali mühür veya e-imza olmadan giriş imkânı gerçek kişi mükellefler için geçerlidir. Tüzel kişilerin (şirketlerin) portala hangi yöntemle başvuracağı ve giriş yapacağı bu rehberde doğrulanmamıştır; onlar için GİB'in güncel başvuru kılavuzu esas alınmalıdır.</p>
 <h2>Portala bu sitedeki araç üzerinden giriş</h2>
 <p>Bu sitedeki <a href="/araclar/e-arsiv-fatura">e-Arşiv fatura</a> aracı, GİB e-Arşiv Portal'a sizin kullanıcı bilgilerinizle bağlanır ve şu işlemleri yapar: fatura taslağı oluşturma, taslakları görüntüleme ve SMS ile onaylama. Fatura doğrudan GİB sisteminde oluşturulur ve orada saklanır.</p>
 <ul>
@@ -404,7 +403,7 @@ HTML, 20],
 <h3>Örnek fatura</h3>
 <p>e-Fatura mükellefi olmayan bir müşteriye 3 adet × 1.500,00 TL mal ve 2.000,00 TL montaj hizmeti satılıyor; iki kalem de %20 KDV'ye tabi. Matrah 4.500,00 + 2.000,00 = 6.500,00 TL, KDV 900,00 + 400,00 = 1.300,00 TL, ödenecek tutar 7.800,00 TL'dir. Vergiler dahil tutar 3.000 TL'yi aştığı için bu fatura defter türü ne olursa olsun bugün de e-Arşiv olarak düzenlenmelidir. Kalem bazında KDV'yi <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> aracıyla önceden kontrol edebilirsiniz.</p>
 <h2>Portal mı, özel entegratör mü?</h2>
-<p>Portal ücretsizdir ve az sayıda fatura düzenleyen işletmeler için çoğu zaman yeterlidir. Faturalar tek tek elle girilir ve her biri SMS ile onaylanır; muhasebe veya satış programına otomatik aktarım yoktur. Günlük fatura sayısı yüksekse, faturaların bir yazılımdan toplu oluşturulması gerekiyorsa ya da e-Fatura ve e-Arşiv birlikte kullanılacaksa GİB'den izinli bir özel entegratörün hizmeti daha uygun olabilir. Seçim, işlem hacmi ve mevcut yazılım altyapısına göre yapılmalıdır.</p>
+<p>Portal ücretsizdir ve az sayıda fatura düzenleyen işletmeler için çoğu zaman yeterlidir. Faturalar tek tek elle girilir ve her biri SMS ile onaylanır; muhasebe veya satış programına otomatik aktarım yoktur. Günlük fatura sayısı yüksekse, faturaların bir yazılımdan toplu oluşturulması gerekiyorsa ya da e-Fatura ve e-Arşiv birlikte kullanılacaksa GİB'den izinli bir özel entegratörün hizmeti daha uygun olabilir.</p>
 <h2>Sık karşılaşılan durumlar</h2>
 <ul>
 <li><strong>Taslak oluşturdum ama alıcı faturayı görmüyor:</strong> Taslak onaylanmadan fatura düzenlenmiş sayılmaz. Belgeler listesinden taslağı bulup SMS ile onaylayın.</li>
@@ -424,7 +423,7 @@ HTML, 30],
     // (D tabloları). [DOĞRULA] maddeleri (oda aidatı, KDV-muhtasar-geçici vergi uygulama günleri, yoklama süresi vb.) kesin yazılmadı. Ticaret sicili harçları
     // HKGT Seri No 98 ekiyle resmî olarak doğrulandı; TTSG ve oda tutarları "İstanbul Ticaret Odası 2026 tablosuna göre" kaydıyla.
     'sahis-sirketi-nasil-kurulur' => ['Şahıs Şirketi (Şahıs İşletmesi) Nasıl Kurulur?', <<<'HTML'
-<p>Şahıs şirketi (şahıs işletmesi) kurmak için işe başladığınız tarihten itibaren 10 gün içinde vergi dairesine işe başlama bildiriminde bulunursunuz. Bildirimi Dijital Vergi Dairesi, e-Devlet ya da vergi dairesi üzerinden kendiniz veya bir mali müşavir aracılığıyla yapabilirsiniz. Ardından faaliyetinize göre esnaf siciline ya da ticaret siciline kaydolur, gerekiyorsa belediyeden işyeri ruhsatı alırsınız. Bağ-Kur sigortalılığı vergi mükellefiyetiyle birlikte kendiliğinden başlar.</p>
+<p>Şahıs şirketi (şahıs işletmesi) kurmak için işe başladığınız tarihten itibaren 10 gün içinde vergi dairesine işe başlama bildiriminde bulunursunuz. Bildirimi Dijital Vergi Dairesi, e-Devlet ya da vergi dairesinden kendiniz veya mali müşaviriniz yapabilir. Ardından faaliyetinize göre esnaf siciline ya da ticaret siciline kaydolur, gerekiyorsa belediyeden işyeri ruhsatı alırsınız. Bağ-Kur sigortalılığı vergi mükellefiyetiyle birlikte kendiliğinden başlar.</p>
 <h2>Kısa cevap</h2>
 <ol>
 <li><strong>Faaliyeti ve adresi netleştirin:</strong> ne iş yapacağınızı, nerede çalışacağınızı ve işyeri kirası ödeyip ödemeyeceğinizi belirleyin.</li>
@@ -436,7 +435,7 @@ HTML, 30],
 </ol>
 <h2>Şahıs şirketi (şahıs işletmesi) nedir?</h2>
 <p>Günlük dilde "şahıs şirketi" denen yapı, hukuken bir gerçek kişinin kendi adına işlettiği <strong>şahıs işletmesidir</strong> (ferdi işletme). Ayrı bir tüzel kişiliği yoktur: işletmenin borçlarından sahibi bütün malvarlığıyla sorumludur, vergiyi de işletme değil sahibi gelir vergisi mükellefi olarak öder. Ticaret siciline kaydolan gerçek kişi tacirin ticaret unvanı, kısaltılmadan yazılan adı ve soyadıdır (TTK md. 41); işin türünü gösteren ekler bu ada eklenebilir.</p>
-<p>Türk Ticaret Kanunu'nda "şahıs şirketi" terimi ayrıca kollektif ve komandit şirketleri ifade eder. Bu rehber, tek bir gerçek kişinin açtığı işletmeyi anlatır. Birden fazla kişiyle ortak iş yapacaksanız adi ortaklık ya da bir sermaye şirketi gündeme gelir. Limited şirket için <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket nasıl kurulur</a> rehberine bakabilirsiniz.</p>
+<p>Türk Ticaret Kanunu'nda "şahıs şirketi" terimi ayrıca kollektif ve komandit şirketleri ifade eder. Bu rehber, tek bir gerçek kişinin açtığı işletmeyi anlatır. Ortaklı işte adi ortaklık ya da sermaye şirketi gündeme gelir. Limited şirket için <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket nasıl kurulur</a> rehberine bakabilirsiniz.</p>
 <h2>Önce karar verin: esnaf mısınız, tacir mi?</h2>
 <p>Hangi sicile ve hangi odaya kaydolacağınızı bu ayrım belirler. İnternette sık görülen "her işletme ticaret odasına kaydolmak zorundadır" bilgisi doğru değildir.</p>
 <h3>Esnaf ve sanatkâr</h3>
@@ -444,7 +443,7 @@ HTML, 30],
 <h3>Tacir</h3>
 <p>Esnaf işletmesi sınırını aşan, gelir sağlamayı hedefleyen, devamlı ve bağımsız faaliyet ticari işletmedir; bunu işleten gerçek kişi tacirdir (TTK md. 11–12). Tacir, işletmenin açıldığı günden itibaren <strong>15 gün</strong> içinde işletme merkezinin bulunduğu ticaret siciline tescil ve ilan ettirir (TTK md. 40/1). 2007/12362 sayılı Karara göre bilanço esasına göre defter tutanlar tacir sayılır.</p>
 <h3>İkisine birden kaydolunmaz</h3>
-<p>Esnaf odasına kayıtlı olan kişi ticaret veya sanayi odasına, ticaret veya sanayi odasına kayıtlı olan kişi esnaf odasına kaydedilemez (5362 md. 6). Esnaf ile tacirin ayrımında Bakanlar Kurulu'nun 2007/12362 sayılı Kararı esas alınır. Bu Karar, meslek kolu listesini ve VUK'taki defter tutma hadlerine bağlı ölçüleri birlikte kullanır. Sınırda kalan işlerde hangi odaya kaydolacağınızı ilgili odadan teyit edin.</p>
+<p>Esnaf odasına kayıtlı olan kişi ticaret veya sanayi odasına, ticaret veya sanayi odasına kayıtlı olan kişi esnaf odasına kaydedilemez (5362 md. 6). Ayrımda esas alınan Bakanlar Kurulu'nun 2007/12362 sayılı Kararı, meslek kolu listesini ve VUK'taki defter tutma hadlerine bağlı ölçüleri birlikte kullanır. Sınırda kalan işlerde odayı ilgili odadan teyit edin.</p>
 <h2>Vergilendirme türü: basit usul, işletme defteri, bilanço</h2>
 <p>Şahıs işletmesinin kazancı üç yoldan biriyle vergilendirilir. Seçim yalnız vergi tutarını değil; KDV, kira stopajı, e-Tebligat ve defter yükümlülüklerini de değiştirir.</p>
 <table>
@@ -455,7 +454,7 @@ HTML, 30],
 <tr><td>Bilanço (1. sınıf)</td><td>Yıllık alım 2.500.000 TL veya satış 3.500.000 TL; diğer işlerde hasılat 1.200.000 TL; birlikte hesapta 2.500.000 TL (VUK md. 177)</td><td>Bilanço esasında defter; kâğıt fatura 1.1.2026'dan beri yok</td></tr>
 </tbody>
 </table>
-<p>Yeni işe başlayan, birinci veya ikinci sınıfa ayrılıncaya kadar işletme hesabı esasında defter tutabilir (VUK md. 178). Basit usul şartlarını taşıyan biri yazılı talepte bulunarak gerçek usulü seçebilir. Basit usulden yazılı talebiyle çıkan mükellef gerçek usulde vergilendirilir. Basit usule dönebilmek için arka arkaya iki yılın iş hacminin basit usul hadlerinin altında kalması ve yazılı talepte bulunması gerekir. Basit usul şartını yıl içinde kaybeden mükellef, izleyen yılın başından itibaren gerçek usule geçer (GVK md. 46). Yıllık alış, satış ya da hasılatınıza göre işletme hesabında mı bilanço esasında mı kalacağınızı <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracıyla kontrol edebilirsiniz.</p>
+<p>Yeni işe başlayan, birinci veya ikinci sınıfa ayrılıncaya kadar işletme hesabı esasında defter tutabilir (VUK md. 178). Basit usul şartlarını taşıyan biri yazılı talepte bulunarak gerçek usulü seçebilir. Basit usule dönebilmek için arka arkaya iki yılın iş hacminin basit usul hadlerinin altında kalması ve yazılı talepte bulunması gerekir. Basit usul şartını yıl içinde kaybeden mükellef, izleyen yılın başından itibaren gerçek usule geçer (GVK md. 46). Yıllık alış, satış ya da hasılatınıza göre işletme hesabında mı bilanço esasında mı kalacağınızı <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracıyla kontrol edebilirsiniz.</p>
 <h3>Basit usulün genel şartları</h3>
 <ul>
 <li>İşte bilfiil (bizzat) çalışmak,</li>
@@ -474,19 +473,19 @@ HTML, 30],
 <li>lokanta ve benzeri yerler, eğlence ve dinlenme yerleri,</li>
 <li>şehir içi yolcu taşımacılığı.</li>
 </ul>
-<p>Kural yeni işe başlayanlara da uygulanır. Bu ilçelerde mahalleye dönüşen ve nüfusu 2.000'i geçmeyen eski köy ve beldeler (şehir içi yolcu taşımacılığı hariç) kapsam dışında bırakılmıştır. Nüfus, önceki yılın son günü itibarıyla TÜİK'in yayımladığı son veriye göre belirlenir. İlçenizin ve faaliyetinizin durumunu <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti ve basit usul kontrolü</a> aracıyla görebilir, kesin sonucu vergi dairenizden teyit edebilirsiniz.</p>
+<p>Kural yeni işe başlayanlara da uygulanır; bu ilçelerde mahalleye dönüşen ve nüfusu 2.000'i geçmeyen eski köy ve beldeler (şehir içi yolcu taşımacılığı hariç) kapsam dışında bırakılmıştır. Nüfus, önceki yılın son günü itibarıyla TÜİK'in yayımladığı son veriye göre belirlenir. İlçenizin ve faaliyetinizin durumunu <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti ve basit usul kontrolü</a> aracıyla görebilir, kesin sonucu vergi dairenizden teyit edebilirsiniz.</p>
 <h3>Kazançtan muaf esnaf</h3>
 <p>Gezici satış, evde üretim ve 50 kW'a kadar çatı tipi güneş enerjisi gibi GVK md. 9'da sayılan işler gelir vergisinden muaf tutulabilir; muafiyet belgesini vergi dairesinden alabilirsiniz. Evden internet üzerinden satışta (md. 9/10) vergi dairesinden Esnaf Vergi Muafiyeti Belgesi almak ve bir bankada ticari hesap açmak zorunludur. Banka tahsilatlardan %4 (işçi çalıştırılıyorsa %2) gelir vergisi keser; 2026 hasılat sınırı 1.900.000 TL'dir. Esnaf siciline kayıtlı muaf esnaf kural olarak Bağ-Kur'lu olur; aylık net geliri asgari ücretin altında kaldığını belgeleyen muaf esnaf ise sigortalı sayılmaz (5510 md. 4/1-b, 6/1-k).</p>
 <h2>Adım adım açılış</h2>
 <ol>
 <li><strong>İşyeri ve kira sözleşmesi.</strong> İşyerini kiralayacaksanız sözleşmeyi işletme adına değil kendi adınıza yaparsınız. Gerçek usulde (işletme defteri veya bilanço) şahıs işletmesi, ödediği işyeri kirasından %20 stopaj keser ve muhtasar beyannameyle öder (GVK md. 94). Basit usulde stopaj yapılmaz; kirayı mal sahibi kendisi beyan eder. Stopajlı kira tutarlarını <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a> aracıyla bulabilirsiniz. Yalnız yer kiralamak veya tesisat yapmak tek başına "işe başlama" sayılmaz (VUK md. 154).</li>
 <li><strong>İşe başlama bildirimi.</strong> İşyeri açtığınız, sicile ya da meslek odasına kaydolduğunuz veya basit usulde işle fiilen uğraşmaya başladığınız tarih işe başlama sayılır. Bu tarihten itibaren <strong>10 gün</strong> içinde bildirimi yapın (VUK md. 153, 154, 168). Kanallar: Dijital Vergi Dairesi, e-Devlet'teki "Gerçek Kişiler İçin Vergi Dairelerince Mükellefiyet Tesis Edilmesi (İşe Başlama Bildirim Talebi)" hizmeti, vergi dairesine şahsen başvuru ya da posta. Bildirimi kendiniz, avukatınız veya 3568 sayılı Kanun kapsamındaki bir meslek mensubu (mali müşavir) yapabilir. Bağlı olacağınız vergi dairesinin kodunu <a href="/araclar/vergi-dairesi-kodlari">vergi dairesi kodları</a> sayfasında bulabilirsiniz.</li>
-<li><strong>Yoklama ve vergi levhası.</strong> Vergi dairesi yoklamayı her zaman, önceden haber vermeden yapabilir; sonuç yoklama fişine yazılır (VUK md. 127–131). İşyerinizin bildirdiğiniz adreste gerçekten faaliyete hazır olması bu yüzden önemlidir. Mükellefiyet açıldıktan sonra işe başlama tarihinizi gösteren vergi levhası düzenlenir.</li>
-<li><strong>Sicil ve oda kaydı.</strong> Esnaf 30 gün içinde esnaf siciline ve esnaf odasına, tacir 15 gün içinde ticaret siciline ve ticaret ya da sanayi odasına kaydolur. Gerçek kişi tacirin imzası kamu kurumlarının veri tabanlarından elektronik olarak alınır (TTK md. 40/2). Bu nedenle ticaret sicili için notere imza beyannamesi yaptırmak kural olarak gerekmez. Ticaret sicili harçları tüm Türkiye'de aynıdır: 2026'da gerçek kişi tescil harcı 5.466,10 TL, sicil tasdiknamesi harcı 895,80 TL'dir (Harçlar Kanunu (1) sayılı tarife C). İlan ve oda ücretleriyle tahmini toplamı <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracıyla bulabilirsiniz. Esnaf sicili ücretleri ile oda aidatı odaya göre değişir; güncel tutarı ilgili odadan öğrenin.</li>
-<li><strong>İşyeri açma ve çalışma ruhsatı.</strong> Sıhhi işyerleri için belediyeye (yetkili idareye) başvuru ve beyan formuyla başvurulur; işyeri kriterlere uygunsa ruhsat <strong>aynı gün</strong> verilir. İdare, ruhsat tarihinden itibaren en geç 1 ay içinde işyerini kontrol eder. Eksiklik varsa bir defaya mahsus 15 gün süre verilir; giderilmezse ruhsat iptal edilir. Yönetmelikte sayılanlar dışında belge istenemez ve ruhsat işyerinde asılı tutulur (İşyeri Açma ve Çalışma Ruhsatlarına İlişkin Yönetmelik md. 11–13). Harç ve ek şartları belediyenizden öğrenin.</li>
-<li><strong>Bağ-Kur.</strong> Ticari kazanç nedeniyle basit veya gerçek usulde gelir vergisi mükellefi olan herkes 4/b (Bağ-Kur) sigortalısıdır. Sigortalılık vergi mükellefiyetinin başladığı tarihte kendiliğinden başlar; vergi dairesi bilgiyi SGK'ya iletir, ayrıca başvurmanız gerekmez (5510 md. 4, 7, 8). Prim tutarı aşağıda.</li>
+<li><strong>Yoklama ve vergi levhası.</strong> Vergi dairesi yoklamayı her zaman, önceden haber vermeden yapabilir; sonuç yoklama fişine yazılır (VUK md. 127–131). Bu yüzden işyeri bildirilen adreste faaliyete hazır olmalıdır. Mükellefiyet açıldıktan sonra işe başlama tarihinizi gösteren vergi levhası düzenlenir.</li>
+<li><strong>Sicil ve oda kaydı.</strong> Esnaf siciline 30, ticaret siciline 15 gün içinde kaydolunur. Gerçek kişi tacirin imzası kamu kurumlarının veri tabanlarından elektronik olarak alınır (TTK md. 40/2). Bu nedenle ticaret sicili için notere imza beyannamesi yaptırmak kural olarak gerekmez. Ticaret sicili harçları tüm Türkiye'de aynıdır: 2026'da gerçek kişi tescil harcı 5.466,10 TL, sicil tasdiknamesi harcı 895,80 TL'dir (Harçlar Kanunu (1) sayılı tarife C). İlan ve oda ücretleriyle tahmini toplamı <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracıyla bulabilirsiniz. Esnaf sicili ücretleri ile oda aidatı odaya göre değişir; güncel tutarı ilgili odadan öğrenin.</li>
+<li><strong>İşyeri açma ve çalışma ruhsatı.</strong> Sıhhi işyerleri için belediyeye (yetkili idareye) başvuru ve beyan formuyla başvurulur; işyeri kriterlere uygunsa ruhsat <strong>aynı gün</strong> verilir. İdare, ruhsat tarihinden itibaren en geç 1 ay içinde işyerini kontrol eder. Eksiklik varsa bir defaya mahsus 15 gün süre verilir; giderilmezse ruhsat iptal edilir. Yönetmelikteki belgeler dışında belge istenemez, ruhsat işyerinde asılı tutulur (İşyeri Açma ve Çalışma Ruhsatlarına İlişkin Yönetmelik md. 11–13). Harç ve ek şartları belediyenizden öğrenin.</li>
+<li><strong>Bağ-Kur.</strong> Ticari kazanç nedeniyle basit veya gerçek usulde gelir vergisi mükellefi olan herkes 4/b (Bağ-Kur) sigortalısıdır. Sigortalılık vergi mükellefiyetinin başladığı tarihte kendiliğinden başlar; vergi dairesi bilgiyi SGK'ya iletir, ayrıca başvurmanız gerekmez (5510 md. 4, 7, 8).</li>
 <li><strong>e-Tebligat.</strong> Gerçek usulde vergilendirilen ticari kazanç mükellefleri, işe başlamayı izleyen <strong>15 gün</strong> içinde e-Tebligat sistemine dahil olmak zorundadır. Başvuru Dijital Vergi Dairesi'nden ya da vergi dairesine form vererek yapılır. Sisteme gelen tebligat, ulaştığı günü izleyen 5. günün sonunda yapılmış sayılır (VUK md. 107/A; 596 Sıra No.lu VUK Genel Tebliği). Basit usul ve muaf esnaf için zorunluluk yoktur, isterlerse katılabilirler.</li>
-<li><strong>Defter ve fatura.</strong> Kanuna göre tasdike tabi defterler işe başlamadan önce tasdik ettirilir (VUK md. 221). Defterinizi hangi sistemde tutacağınızı ve tasdik işlemini işe başlarken vergi dairenizle ya da mali müşavirinizle netleştirin. Basit usul dahil tüm şahıs işletmeleri fatura düzenlemek ve almak zorundadır (VUK md. 232). 1 Ocak 2027'den itibaren işletme defteri ve basit usulde de faturaların tamamı e-Arşiv olur; ücretsiz GİB e-Arşiv Portal başvurusu için <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> rehberine bakın. Perakende satış yapacaksanız ödeme kaydedici cihaz yükümlülüğünüzü vergi dairesinden öğrenin.</li>
+<li><strong>Defter ve fatura.</strong> Kanuna göre tasdike tabi defterler işe başlamadan önce tasdik ettirilir (VUK md. 221). Defter sistemini ve tasdiki işe başlarken vergi dairenizle ya da mali müşavirinizle netleştirin. Basit usul dahil tüm şahıs işletmeleri fatura düzenlemek ve almak zorundadır (VUK md. 232). 2027'den itibaren faturaların tamamı e-Arşiv olacağından ücretsiz GİB e-Arşiv Portal başvurusu için <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal başvurusu</a> rehberine bakın. Perakende satış yapacaksanız ödeme kaydedici cihaz yükümlülüğünüzü vergi dairesinden öğrenin.</li>
 </ol>
 <h2>Gerekli belgeler ve bilgiler</h2>
 <ul>
@@ -509,7 +508,7 @@ HTML, 30],
 </table>
 <p>2027 tutarları yeni asgari ücretle birlikte değişecektir. Seçtiğiniz kazanca göre primi <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a> aracıyla hesaplayabilirsiniz. Birikmiş prim borcu için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme</a> aracı kullanılabilir.</p>
 <h3>Genç girişimcinin Bağ-Kur desteği kaldırıldı</h3>
-<p>İlk kez işe başlayan genç girişimcinin Bağ-Kur primini bir yıl süreyle Hazine'nin karşıladığı düzenleme (5510 md. 81/1-k), 19.12.2025 tarihli Resmî Gazete'de yayımlanan 7566 sayılı Kanunun 23. maddesiyle yürürlükten kaldırıldı. Bu nedenle bugün işe başlayan genç girişimci Bağ-Kur primini ilk aydan itibaren kendisi öder. İnternette hâlâ "Bağ-Kur'u 1 yıl devlet öder" yazan içerikler eskimiştir. Kaldırılmadan önce desteğe hak kazanmış olanların kalan süresine ilişkin uygulamayı SGK'dan teyit edin. Aşağıdaki gelir vergisi istisnası ise devam etmektedir.</p>
+<p>İlk kez işe başlayan genç girişimcinin Bağ-Kur primini bir yıl süreyle Hazine'nin karşıladığı düzenleme (5510 md. 81/1-k), 19.12.2025 tarihli Resmî Gazete'de yayımlanan 7566 sayılı Kanunun 23. maddesiyle yürürlükten kaldırıldı. Bugün işe başlayan genç girişimci Bağ-Kur primini ilk aydan itibaren kendisi öder; internette hâlâ "Bağ-Kur'u 1 yıl devlet öder" yazan içerikler eskimiştir. Kaldırılmadan önce desteğe hak kazanmış olanların kalan süresine ilişkin uygulamayı SGK'dan teyit edin. Aşağıdaki gelir vergisi istisnası ise sürüyor.</p>
 <h3>Sigortalı (4/a) çalışırken şahıs şirketi açmak</h3>
 <p>Bir işverene bağlı çalışırken aynı anda vergi mükellefi olursanız hem 4/a hem 4/b şartları oluşur. Bu durumda <strong>4/a sigortalılığı esas alınır</strong> ve kural olarak ayrıca Bağ-Kur primi ödenmez (5510 md. 53). Yazılı talep halinde 4/b primi de ödenebilir. Vergi mükellefiyeti ise her durumda doğar; beyanname yükümlülükleri aynen devam eder.</p>
 <h2>Genç girişimci kazanç istisnası</h2>
@@ -535,7 +534,7 @@ HTML, 30],
 <tr><td>Fatura</td><td colspan="2">1.1.2027'den itibaren tüm faturalar e-Arşiv; hasılat eşiğini aşanlar e-Fatura</td></tr>
 </tbody>
 </table>
-<p>Beyanname ve ödeme son günleri tatiller ve idari düzenlemelerle kanundaki tarihten farklılaşabilir. Kesin son günler için <a href="/beyanname-takvimi">beyanname ve ödeme takvimine</a> bakın. Hesaplamalarda <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a> ve <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> araçları, aylık beyannamede ödenecek ya da devreden KDV için <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a> aracı yardımcı olur.</p>
+<p>Son günler tatil ve idari uzatmalarla kayabileceğinden kesin tarihler için <a href="/beyanname-takvimi">beyanname ve ödeme takvimine</a> bakın. Hesaplamalarda <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a> ve <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> araçları, aylık beyannamede ödenecek ya da devreden KDV için <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a> aracı yardımcı olur.</p>
 <h2>2027'de neler değişiyor?</h2>
 <ul>
 <li><strong>Kâğıt fatura bitiyor:</strong> İşletme defteri ve basit usulde 1.1.2026–31.12.2026 tarihli faturalarda vergiler dahil 3.000 TL'ye kadar kâğıt fatura kullanılabilir. <strong>1.1.2027 ve sonrası</strong> tarihli faturaların tamamı tutarı ne olursa olsun e-Arşiv olarak düzenlenir (509 ve 589 Sıra No.lu VUK Genel Tebliğleri). Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde.</li>
@@ -571,7 +570,7 @@ HTML, 30],
 <tr><td>Defter</td><td>Basit usul, işletme defteri veya bilanço</td><td>Her zaman bilanço esası ve e-Defter</td></tr>
 </tbody>
 </table>
-<p>Kâr arttıkça gelir vergisinin üst dilimleri devreye girer ve şirketleşme değerlendirilebilir. Ayrıntılar <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket nasıl kurulur</a> rehberinde; kurumlar vergisi tarafını <a href="/araclar/kurumlar-vergisi-hesaplama">kurumlar vergisi hesaplama</a> aracıyla karşılaştırabilirsiniz. İki yapının toplam vergi yükünü aynı kâr, ortak sayısı ve dağıtım oranıyla yan yana görmek için <a href="/araclar/sahis-limited-karsilastirma">şahıs mı limited mi vergi yükü karşılaştırma</a> aracını kullanın.</p>
+<p>Kâr arttıkça gelir vergisinin üst dilimleri devreye girer ve şirketleşme değerlendirilebilir. Ayrıntılar <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket nasıl kurulur</a> rehberinde; kurumlar vergisi tarafını <a href="/araclar/kurumlar-vergisi-hesaplama">kurumlar vergisi hesaplama</a> aracıyla karşılaştırabilirsiniz. İki yapının toplam vergi yükünü yan yana görmek için <a href="/araclar/sahis-limited-karsilastirma">şahıs mı limited mi vergi yükü karşılaştırma</a> aracını kullanın.</p>
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li><strong>Bildirimi geciktirmek:</strong> 10 günlük süre kaçarsa vergi cezası riski doğar ve genç girişimci istisnası için gereken "kanuni süresinde bildirim" şartı kaybedilir. Ceza tutarları için <a href="/araclar/vergi-cezasi-hesaplama">vergi cezası hesaplama</a> aracına bakabilirsiniz.</li>
@@ -583,7 +582,7 @@ HTML, 30],
 <li><strong>e-Tebligat'ı geciktirmek:</strong> Gerçek usulde 15 günlük süre vardır. Sisteme gelen tebligat okunmasa da 5. günün sonunda yapılmış sayılır.</li>
 </ul>
 <h2>İşi bırakma (kapanış)</h2>
-<p>İşi bıraktığınızda bunu olay tarihinden itibaren <strong>1 ay</strong> içinde vergi dairesine bildirirsiniz; adres veya faaliyet değişiklikleri için de aynı süre geçerlidir (VUK md. 160, 168). Bağ-Kur sigortalılığı faaliyetin sona erdiği tarihte, muaf esnafta ise esnaf sicil kaydının silindiği tarihte biter (5510 md. 9). Esnaf sicilindeki değişiklikler de 30 gün içinde bildirilir (5362 md. 68). Ticaret siciline kayıtlıysanız kayıt silme (terkin) harcı 2026'da 1.053,00 TL'dir; işin bırakılmasına ilişkin ilan TTSG'de ücretsiz yayımlanır (5174 md. 10). Kapanıştan önce ödenmemiş prim ve vergi borçlarını kontrol edin; gecikmiş borçlar için <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a> aracı kullanılabilir.</p>
+<p>İşi bıraktığınızda bunu olay tarihinden itibaren <strong>1 ay</strong> içinde vergi dairesine bildirirsiniz; adres veya faaliyet değişiklikleri için de aynı süre geçerlidir (VUK md. 160, 168). Bağ-Kur sigortalılığı faaliyetin sona erdiği tarihte, muaf esnafta ise esnaf sicil kaydının silindiği tarihte biter (5510 md. 9). Esnaf sicilindeki değişiklikler de 30 gün içinde bildirilir (5362 md. 68). Ticaret siciline kayıtlıysanız kayıt silme (terkin) harcı 2026'da 1.053,00 TL'dir; işin bırakılmasına ilişkin ilan TTSG'de ücretsiz yayımlanır (5174 md. 10). Kapanıştan önce prim ve vergi borçlarını kontrol edin; gecikmiş borçlar için <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a> aracı kullanılabilir.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>İşe başlama bildirimi kaç gün içinde yapılır?</h3>
 <p>İşe başlama tarihinden itibaren 10 gün içinde (VUK md. 168). İşyeri açmak, sicile ya da meslek odasına kaydolmak veya basit usulde işle fiilen uğraşmaya başlamak işe başlama sayılır.</p>
@@ -641,13 +640,13 @@ HTML, 40],
 <h2>Limited şirketin temel kuralları</h2>
 <h3>En az sermaye: 50.000 TL</h3>
 <p>Türk Ticaret Kanunu'nda 10.000 TL olarak yazan en az esas sermaye, 7887 sayılı Cumhurbaşkanı Kararı ile <strong>50.000 TL</strong>'ye çıkarılmıştır (TTK md. 580). Bazı internet sayfalarında geçen "2026'da 100.000 TL'ye çıkarıldı" bilgisinin resmî bir dayanağı yoktur. Karşılaştırma için anonim şirkette en az sermaye 250.000 TL, kayıtlı sermaye sisteminde başlangıç sermayesi 500.000 TL'dir.</p>
-<p>Sermaye bir masraf değildir; şirketin varlığıdır ve şirketin faaliyetinde kullanılır. Nakit dışında; üzerinde haciz, tedbir ya da sınırlı ayni hak bulunmayan ve devredilebilen varlıklar da ayni sermaye olarak konabilir. Hizmet, emek, ticari itibar ve vadesi gelmemiş alacaklar sermaye olamaz (TTK md. 581).</p>
+<p>Sermaye masraf değil, şirketin faaliyetinde kullanılan varlığıdır. Nakit dışında; üzerinde haciz, tedbir ya da sınırlı ayni hak bulunmayan ve devredilebilen varlıklar da ayni sermaye olarak konabilir. Hizmet, emek, ticari itibar ve vadesi gelmemiş alacaklar sermaye olamaz (TTK md. 581).</p>
 <h3>Mevcut şirketler için uyum süresi: 31.12.2027</h3>
 <p>Sermayesi 50.000 TL'nin altında kalan eski limited şirketlerin sermayelerini yükseltmesi gerekir. Kanunda 31.12.2026 olan son tarih, 17.10.2026 tarihli Resmî Gazete'de yayımlanan Ticaret Bakanlığı tebliğiyle <strong>31.12.2027</strong>'ye uzatıldı. Bu tarihe kadar sermayesini yükseltmeyen şirket infisah etmiş (kendiliğinden sona ermiş) sayılır (TTK geçici md. 15). Bakanlık süreyi bir kez daha uzatabilir; "son tarih 31.12.2026" diyen kaynaklar eskimiştir.</p>
 <h3>Sermaye ne zaman ödenir?</h3>
-<p>Anonim şirkette nakdi payların %25'i tescilden önce ödenir. Limited şirkette bu şart <strong>2018'den beri uygulanmaz</strong> (TTK md. 585/1). Kuruluş için bankada bloke hesap açmanız gerekmez. Taahhüt edilen sermaye, tescili izleyen <strong>24 ay</strong> içinde ödenir (TTK md. 585 ve 344).</p>
+<p>Anonim şirkette nakdi payların %25'i tescilden önce ödenir. Limited şirkette bu şart <strong>2018'den beri uygulanmaz</strong> (TTK md. 585/1); bloke hesap gerekmez. Taahhüt edilen sermaye, tescili izleyen <strong>24 ay</strong> içinde ödenir (TTK md. 585 ve 344).</p>
 <h3>Tek ortaklı limited şirket</h3>
-<p>Limited şirket tek ortakla kurulabilir. Tek ortaklı olma durumu, kuruluşta da müdürlerce tescil ve ilan ettirilir (TTK md. 574/2). Ortak sayısı 50'yi aşamaz.</p>
+<p>Limited şirket tek ortakla kurulabilir. Tek ortaklı olma durumu, kuruluşta da müdürlerce tescil ve ilan ettirilir (TTK md. 574/2).</p>
 <h3>Müdür</h3>
 <p>Şirketin yönetimi ve temsili, sözleşmeyle bir veya birden fazla ortağa ya da ortak olmayan üçüncü kişilere verilebilir. Ancak <strong>en az bir ortağın</strong> yönetim hakkı ve temsil yetkisi bulunmalıdır. Müdür tüzel kişi ise onun adına görev yapacak bir gerçek kişi belirlenir (TTK md. 623).</p>
 <h2>Adım adım kuruluş</h2>
@@ -655,7 +654,7 @@ HTML, 40],
 <li><strong>Unvan, işletme konusu ve adres.</strong> Unvanda "limited şirket" ibaresi bulunur. Sözleşmede şunlar zorunludur: unvan ve merkez, işletme konusu, esas sermaye ile pay sayısı ve itibari değerleri, müdürlerin adı ve vatandaşlığı, ilanların nasıl yapılacağı (TTK md. 576). Merkez adresi için kira sözleşmesi şirket adına düzenlenecekse, şirket kiracı olarak işyeri kirasından %20 stopaj keser. Tutarları <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a> aracıyla bulabilirsiniz.</li>
 <li><strong>MERSİS'te başvuru.</strong> Ticaret Bakanlığı'nın Merkezi Sicil Kayıt Sistemi'nde (MERSİS) şirket sözleşmesi ve kuruluş başvurusu hazırlanır. Ortakların, müdürlerin ve sermaye paylarının bilgileri bu aşamada girilir.</li>
 <li><strong>Sicil müdürlüğünde imza.</strong> Sözleşme, kurucular tarafından <strong>ticaret sicili müdürlüğünde yetkili personel huzurunda</strong> imzalanır. Noterde imza seçeneği 2018'de kaldırıldı (TTK md. 575). Sözleşme kâğıtlarından değerli kâğıt bedeli alınmaz. Müdürlerin imzaları kamu kurumlarının veri tabanlarından elektronik olarak alınır; kayıt bulunmazsa imza beyanı sicil müdürlüğüne verilir (TTK md. 40/2). Bu nedenle kuruluş için notere imza beyannamesi yaptırmak gerekmez.</li>
-<li><strong>Tescil ve ilan.</strong> Şirket, sözleşmenin imzalandığı tarihten itibaren <strong>30 gün</strong> içinde merkezinin bulunduğu ticaret siciline tescil ettirilir ve Türkiye Ticaret Sicili Gazetesi'nde ilan edilir (TTK md. 586–587). Tescil başvurusunu müdürlerin tümü imzalar. Kâğıt ortamda tutulacak defterlerin açılış onayı da tescil sırasında sicil müdürlüğünce yapılır; elektronik defterlerde açılış onayı aranmaz (TTK md. 64/3). Kuruluşun kaç günde tamamlanacağı kanunda belirlenmemiştir; randevu ve belge durumuna göre odadan odaya değişir.</li>
+<li><strong>Tescil ve ilan.</strong> Şirket, sözleşmenin imzalandığı tarihten itibaren <strong>30 gün</strong> içinde merkezinin bulunduğu ticaret siciline tescil ettirilir ve Türkiye Ticaret Sicili Gazetesi'nde ilan edilir (TTK md. 586–587). Tescil başvurusunu müdürlerin tümü imzalar. Kâğıt defterlerin açılış onayı da tescilde sicil müdürlüğünce yapılır; elektronik defterlerde açılış onayı aranmaz (TTK md. 64/3). Kuruluşun kaç günde tamamlanacağı kanunda belirlenmemiştir; randevu ve belge durumuna göre odadan odaya değişir.</li>
 <li><strong>Oda kaydı.</strong> Şirket, ticaret sicili müdürlüğünün bağlı olduğu ticaret veya ticaret ve sanayi odasına kaydolur. Kayıt ücreti ve yıllık aidat odaya ve sermayeye göre değişir; güncel tutarı ilgili odadan öğrenin.</li>
 <li><strong>Vergi dairesi.</strong> Sicil müdürlüğü tescil evrakının suretini vergi dairesine elektronik olarak gönderir ve şirketin işe başlama bildirimi yapılmış sayılır (VUK md. 153). Vergi dairesi yoklama yapabilir; mükellefiyet açılınca vergi levhası düzenlenir. Şirketin bağlı olduğu vergi dairesini <a href="/araclar/vergi-dairesi-kodlari">vergi dairesi kodları</a> sayfasında bulabilirsiniz.</li>
 <li><strong>İlk ay yapılacaklar.</strong> e-Defter ve e-Arşiv için mali mühür veya elektronik imza temin edilir; e-Arşiv düzeni kurulur; şirket banka hesabı açılır. İşçi çalıştırılacaksa SGK işyeri kaydı yapılır. Şirket kurumlar vergisi mükellefi olduğu için e-Tebligat sistemine dahil olmak zorundadır; başvuru, işe başlama tarihini izleyen 15 gün içinde Dijital Vergi Dairesi'nden yapılır (VUK md. 107/A; 596 Sıra No.lu VUK Genel Tebliği). Sisteme gelen tebligat, ulaştığı günü izleyen 5. günün sonunda yapılmış sayılır.</li>
@@ -674,7 +673,7 @@ HTML, 40],
 <tr><td>Tüzel kişi ortağın yetkili organ kararı, vekâletname</td><td>Ortak bir şirketse ya da işlem vekille yapılıyorsa</td></tr>
 </tbody>
 </table>
-<p>Odalar başvuru sırasında ek belge isteyebilir; listenin güncel hâlini işlemi yapacağınız sicil müdürlüğünden kontrol edin. Vekâletname gibi noter işlemlerinin ücretini <a href="/araclar/noter-ucreti-hesaplama">noter ücreti hesaplama</a> aracıyla tahmin edebilirsiniz.</p>
+<p>Odalar ek belge isteyebilir; güncel listeyi sicil müdürlüğünden kontrol edin. Vekâletname gibi noter işlemlerinin ücretini <a href="/araclar/noter-ucreti-hesaplama">noter ücreti hesaplama</a> aracıyla tahmin edebilirsiniz.</p>
 <h2>Kuruluş masrafları</h2>
 <p>İnternetteki içeriklerde en sık yapılan hata, sermayeyi ve kirayı "kuruluş maliyeti"ne katmaktır. Kanuni kuruluş giderleri aslında düşüktür:</p>
 <table>
@@ -693,7 +692,7 @@ HTML, 40],
 <tr><td>Muhasebe hizmeti</td><td>Sözleşmeye göre</td><td>Asgari tarife için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a></td></tr>
 </tbody>
 </table>
-<p>Kuruluşta ticaret sicili harcı alınmaz (HK md. 123/2); İstanbul Ticaret Odası 2026 tablosuna göre kuruluşta müdür tescili için de ayrıca harç alınmaz. Ödenen tutarlar TTSG ilan bedeli ile odanın kuruluş tasdik, defter tasdik ve ilan gideri ücretleridir: İstanbul'da 50.000 TL sermaye ve 1.500 kelimelik ilanla Rekabet Kurumu payı dahil toplam 8.910 TL eder (oda kayıt ücreti hariç). Diğer odaların hizmet ücretleri farklıdır; kendi tutarlarınızla <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracını kullanabilirsiniz. Harç tutarları her yıl Aralık sonunda, oda tarifeleri Ocak ayında güncellenir.</p>
+<p>Kuruluşta ticaret sicili harcı alınmaz (HK md. 123/2); İstanbul Ticaret Odası 2026 tablosuna göre kuruluşta müdür tescili için de ayrıca harç alınmaz. Ödenen tutarlar TTSG ilan bedeli ile odanın kuruluş tasdik, defter tasdik ve ilan gideri ücretleridir: İstanbul'da 50.000 TL sermaye ve 1.500 kelimelik ilanla Rekabet Kurumu payı dahil toplam 8.910 TL eder (oda kayıt ücreti hariç). Diğer odaların hizmet ücretleri farklıdır; kendi tutarlarınızla <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Limited şirketin vergileri ve beyannameleri</h2>
 <h3>Kurumlar vergisi ve asgari kurumlar vergisi</h3>
 <p>Limited şirketin kazancı <strong>%25</strong> oranında kurumlar vergisine tabidir. Bankalar, finans ve sigorta şirketleri gibi bazı kurumlar için oran %30'dur (KVK md. 32). Hesaplanan vergi, indirim ve istisnalardan önceki kazancın <strong>%10'undan</strong> az olamaz; bu asgari kurumlar vergisi geçici vergi dönemlerinde de uygulanır (KVK md. 32/C).</p>
@@ -709,9 +708,9 @@ HTML, 40],
 <tr><td>e-Defter beratları</td><td>Aylık / geçici vergi dönemi</td><td>Aylık ya da geçici vergi dönemi bazında yüklenir; yükleme süreleri için beyanname takvimine bakın</td></tr>
 </tbody>
 </table>
-<p>Kanundaki son günler ile uygulamadaki son günler, tatiller ve idari düzenlemeler nedeniyle farklılaşabilir. Kesin tarihler için <a href="/beyanname-takvimi">beyanname ve ödeme takvimine</a> bakın. Geçici vergiyi <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a>, KDV'yi <a href="/araclar/kdv-hesaplama">KDV hesaplama</a>, beyannamede ödenecek ya da devreden KDV'yi <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a> aracıyla kontrol edebilirsiniz.</p>
+<p>Son günler tatil ve idari uzatmalarla kayabileceğinden kesin tarihler için <a href="/beyanname-takvimi">beyanname ve ödeme takvimine</a> bakın. Geçici vergiyi <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a>, KDV'yi <a href="/araclar/kdv-hesaplama">KDV hesaplama</a>, beyannamede ödenecek ya da devreden KDV'yi <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a> aracıyla kontrol edebilirsiniz.</p>
 <h3>Bilanço esası, e-Defter ve e-Arşiv</h3>
-<p>Her ticaret şirketi birinci sınıf tüccardır ve defterini bilanço esasına göre tutar (VUK md. 177). 1.1.2025'ten sonra işe başlayan bilanço esası mükellefleri <strong>işe başlama tarihinden itibaren e-Defter</strong> tutar (e-Defter Genel Tebliği, Sıra No: 5). Bilanço esasında kâğıt fatura 1.1.2026'dan beri yoktur. Bu yüzden yeni limited şirket, e-Fatura mükellefi olmayan alıcılara tüm faturalarını e-Arşiv olarak düzenler (509 ve 589 Sıra No.lu VUK Genel Tebliğleri).</p>
+<p>Her ticaret şirketi birinci sınıf tüccardır ve defterini bilanço esasına göre tutar (VUK md. 177). 1.1.2025'ten sonra işe başlayan bilanço esası mükellefleri <strong>işe başlama tarihinden itibaren e-Defter</strong> tutar (e-Defter Genel Tebliği, Sıra No: 5). Bilanço esasında kâğıt fatura 1.1.2026'dan beri olmadığından yeni limited şirket, e-Fatura mükellefi olmayan alıcılara tüm faturalarını e-Arşiv olarak düzenler (509 ve 589 Sıra No.lu VUK Genel Tebliğleri).</p>
 <p>e-Fatura zorunluluğu ise ayrıca değerlendirilir. Brüt satış hasılatı bir yılda 3 milyon TL'ye ulaşırsa izleyen yılın 1 Temmuz'undan itibaren zorunluluk başlar. İnternet satışı ile gayrimenkul ve taşıt alım-satımı ve kiralaması yapanlarda eşik 500 bin TL'dir. Pazaryeri işletmecileri, ilan siteleri, belgeli oteller, EPDK lisanslıları gibi bazı gruplarda ise hasılat şartı aranmaz. e-Fatura kapsamındaki bir şahıs işletmesi sermaye şirketine dönüşürse yeni şirket de e-Fatura'ya geçer. Ayrıntılar için <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberine, kendi durumunuz için <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracına bakın.</p>
 <h2>Ortak ve müdürün SGK durumu</h2>
 <p>Limited şirketin <strong>tüm ortakları</strong>, yönetimde görev alsın ya da almasın, 4/b (Bağ-Kur) kapsamında sigortalıdır (5510 md. 4/1-b). Sigortalılık şirketin ticaret siciline tescil edildiği tarihte başlar. Hisselerinin tamamını devreden ortağın sigortalılığı, devrin ortaklar kurulunca karara bağlandığı tarihte sona erer (md. 7, 9). Bağ-Kur primi 2026'da asgari ücret üzerinden aylık 11.808,23 TL, süresinde ödeyenler için indirimli 10.156,73 TL'dir. Seçilen kazanca göre <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a> aracıyla hesaplayabilirsiniz.</p>
@@ -722,12 +721,12 @@ HTML, 40],
 <li><strong>Ortak (6183 sayılı Kanun md. 35):</strong> Şirketten tahsil edilemeyen vergi ve SGK gibi kamu alacaklarından ortak, <strong>sermaye payı oranında</strong> doğrudan sorumludur. Payı devreden ve devralan, devirden önceki borçlardan birlikte (müteselsilen) sorumludur.</li>
 <li><strong>Müdür (6183 md. 35 mükerrer, VUK md. 10):</strong> Tüzel kişiden alınamayan kamu alacağı, kanuni temsilci olarak müdürün şahsi malvarlığından alınabilir. Şirketin tasfiye edilmesi bu sorumluluğu kaldırmaz.</li>
 </ul>
-<p>Pay devri yazılı yapılır ve imzalar <strong>noterce onaylanır</strong>; sözleşmede aksi yoksa genel kurulun onayı gerekir (TTK md. 595). Bir şirkete ortak olmadan önce birikmiş borçları sorgulamak bu nedenle önemlidir.</p>
+<p>Pay devri yazılı yapılır ve imzalar <strong>noterce onaylanır</strong>; sözleşmede aksi yoksa genel kurulun onayı gerekir (TTK md. 595). Bu yüzden ortak olmadan önce birikmiş borçları sorgulayın.</p>
 <h2>Şirketten para çekmek: kâr dağıtımı ve stopaj</h2>
 <p>Kâr payı yalnız net dönem kârından ve bu amaçla ayrılmış yedeklerden dağıtılabilir; önce kanuni yedek akçeler ayrılır (TTK md. 608, 610). Genel kanuni yedek akçe, yıllık kârın %5'i olarak ve ödenmiş sermayenin %20'sine ulaşıncaya kadar ayrılır (TTK md. 519).</p>
 <p>Gerçek kişi ortağa dağıtılan kâr paylarından <strong>%15</strong> stopaj yapılır. Kârın sermayeye eklenmesi dağıtım sayılmaz (GVK md. 94/6-b-i). Ortağın elde ettiği kâr payının <strong>yarısı</strong> gelir vergisinden istisnadır (GVK md. 22/3). Kalan yarı, diğer stopajlı gelirlerle birlikte gelir vergisi tarifesinin ikinci dilimini aşarsa yıllık beyannameyle beyan edilir. 2026 için bu sınır 400.000 TL'dir; yalnız kâr payı geliri olan ortak için bu, 800.000 TL brüt kâr payına denk gelir.</p>
 <p><strong>Basit örnek:</strong> Şirketin 100.000 TL vergi öncesi kârı olsun. %25 kurumlar vergisi 25.000 TL'dir; dağıtılabilir 75.000 TL'den %15 stopaj 11.250 TL kesilir ve ortağın eline 63.750 TL geçer. Toplam vergi yükü %36,25'tir (beyan sınırı altında, indirim ve istisnalar yok sayılarak). Kendi rakamlarınızla <a href="/araclar/kar-dagitimi-hesaplama">kâr dağıtımı hesaplama</a> aracını kullanabilirsiniz.</p>
-<p>Kâr dağıtımı yerine "ortaklar cari hesabı" üzerinden şirketten para çekmek vergi açısından ayrı sonuçlar doğurabilir; örneğin bu hesaba faiz (adat) hesaplanması gündeme gelebilir. Bu tür işlemleri bir mali müşavirle birlikte değerlendirin; hesap için <a href="/araclar/adat-hesaplama">adat hesaplama</a> aracı kullanılabilir.</p>
+<p>Kâr dağıtımı yerine "ortaklar cari hesabı" üzerinden şirketten para çekmek vergi açısından ayrı sonuçlar doğurabilir; örneğin bu hesaba faiz (adat) hesaplanması gündeme gelebilir. Bu işlemleri bir mali müşavirle değerlendirin; hesap için <a href="/araclar/adat-hesaplama">adat hesaplama</a> aracı kullanılabilir.</p>
 <h2>Şahıs işletmesi mi, limited şirket mi?</h2>
 <table>
 <thead><tr><th></th><th>Şahıs işletmesi</th><th>Limited şirket</th></tr></thead>
@@ -740,7 +739,7 @@ HTML, 40],
 <tr><td>Kuruluş</td><td>Vergi dairesine bildirim ve sicil kaydı</td><td>MERSİS, sicilde imza ve tescil, en az 50.000 TL sermaye</td></tr>
 </tbody>
 </table>
-<p>Tek bir geçiş eşiği yoktur. Aynı kâr için gelir vergisi yükünü <a href="/araclar/gelir-vergisi-hesaplama">gelir vergisi hesaplama</a>, şirket tarafını yukarıdaki kurumlar vergisi ve kâr dağıtımı araçlarıyla karşılaştırarak karar verebilirsiniz; iki yapının toplam yükünü tek hesapta görmek için <a href="/araclar/sahis-limited-karsilastirma">şahıs mı limited mi vergi yükü karşılaştırma</a> aracı kullanılabilir. Şahıs işletmesinin kuruluş adımları için <a href="/rehber/sahis-sirketi-nasil-kurulur">şahıs şirketi nasıl kurulur</a> rehberine bakın.</p>
+<p>Tek bir geçiş eşiği yoktur. Aynı kâr için gelir vergisi yükünü <a href="/araclar/gelir-vergisi-hesaplama">gelir vergisi hesaplama</a>, şirket tarafını yukarıdaki kurumlar vergisi ve kâr dağıtımı araçlarıyla karşılaştırabilirsiniz; iki yapının toplam yükünü tek hesapta görmek için <a href="/araclar/sahis-limited-karsilastirma">şahıs mı limited mi vergi yükü karşılaştırma</a> aracı kullanılabilir. Şahıs işletmesinin kuruluş adımları için <a href="/rehber/sahis-sirketi-nasil-kurulur">şahıs şirketi nasıl kurulur</a> rehberine bakın.</p>
 <h2>Limited mi, anonim mi?</h2>
 <table>
 <thead><tr><th></th><th>Limited şirket</th><th>Anonim şirket</th></tr></thead>
@@ -765,7 +764,7 @@ HTML, 40],
 <li><strong>Sermaye uyum süresi:</strong> 50.000 TL'nin altındaki mevcut şirketler için son tarih 31.12.2027.</li>
 <li><strong>Harç ve oda tarifeleri:</strong> 2027'de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. 2027 harç tutarları ve oda tarifeleri Aralık sonu ile Ocak 2027'de yeniden belirlenecek.</li>
 <li><strong>Kâr payı beyan sınırı ve Bağ-Kur:</strong> 2027 gelir vergisi tarifesinin ikinci dilimine ve 2027 asgari ücretine göre değişecek.</li>
-<li><strong>e-Arşiv düzenleme yöntemleri:</strong> 598 Sıra No.lu VUK Genel Tebliği ile 1.1.2027'den itibaren e-Belge düzenleme izni olan yeni nesil ödeme kaydedici cihazlarla e-Arşiv fatura düzenlenebilecek; "bilgi fişi" tanımı ve bilgi fişinin e-Belge yerine kullanılabildiği haller kaldırılıyor, yazar kasa fişi ise sürüyor (<a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a>). Bilanço esasındaki şirketler için e-Arşiv zorunluluğu zaten 2026'dan beri yürürlükte.</li>
+<li><strong>e-Arşiv düzenleme yöntemleri:</strong> 598 Sıra No.lu VUK Genel Tebliği ile 1.1.2027'den itibaren e-Belge düzenleme izni olan yeni nesil ödeme kaydedici cihazlarla e-Arşiv fatura düzenlenebilecek; "bilgi fişi" tanımı ve bilgi fişinin e-Belge yerine kullanılabildiği haller kaldırılıyor, yazar kasa fişi ise sürüyor (<a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a>).</li>
 </ul>
 <h2>Sık yapılan hatalar</h2>
 <ul>
@@ -774,8 +773,8 @@ HTML, 40],
 <li><strong>Sermaye blokesi yaptırmak:</strong> %25 ön ödeme şartı yalnız anonim şirket içindir.</li>
 <li><strong>Tescilden önce sözleşme imzalamak:</strong> Şirket 3 ay içinde kabul etmezse imzalayanlar şahsen sorumlu olur.</li>
 <li><strong>Ortağın Bağ-Kur'unu gözden kaçırmak:</strong> Müdür olmayan ortak da tescil tarihinden itibaren 4/b sigortalıdır.</li>
-<li><strong>Kâğıt fatura düzenlemek:</strong> Bilanço esasında 2026'dan beri tüm faturalar elektronik. Kâğıt fatura VUK md. 353'teki özel usulsüzlük cezasına yol açabilir; 2026 tutarları <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura</a> rehberinde.</li>
-<li><strong>Asgari kurumlar vergisini ilk yıl hesaplamak:</strong> Yeni şirket ilk 3 hesap döneminde asgari kurumlar vergisine tabi değildir; ancak birleşme, devir, nev'i değişikliği ya da bölünmeyle kurulan şirket için bu istisna uygulanmaz.</li>
+<li><strong>Kâğıt fatura düzenlemek:</strong> Kâğıt fatura VUK md. 353'teki özel usulsüzlük cezasına yol açabilir; 2026 tutarları <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura</a> rehberinde.</li>
+<li><strong>Asgari kurumlar vergisini ilk yıl hesaplamak:</strong> Yeni şirket ilk 3 hesap döneminde asgari kurumlar vergisine tabi değildir; birleşme, devir, nev'i değişikliği ya da bölünmeyle kurulan şirket ise tabidir.</li>
 </ul>
 <h2>Sık sorulan sorular</h2>
 <h3>Limited şirket kurmak için en az ne kadar sermaye gerekir?</h3>
@@ -816,7 +815,7 @@ HTML, 40],
 HTML, 50],
 
     'resmi-tatiller-2027' => ['2027 Resmî Tatiller: Bayramlar, Arife ve Hafta Sonları', <<<'HTML'
-<p>2027'de izin planı, vardiya çizelgesi ya da bordrodaki tatil mesaisi için hangi günlerin resmî tatil olduğunu aşağıdaki tablo gösterir. Sabit günler 2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun'dan, Ramazan ve Kurban Bayramı tarihleri Diyanet İşleri Başkanlığının 2027 takviminden alındı.</p>
+<p>2027'de izin planı, vardiya çizelgesi ya da bordrodaki tatil mesaisi için resmî tatil günleri aşağıdaki tabloda. Sabit günler 2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun'dan, Ramazan ve Kurban Bayramı tarihleri Diyanet İşleri Başkanlığının 2027 takviminden alındı.</p>
 <h2>2027 resmî tatil günleri</h2>
 {{tablo:resmi-tatiller-2027}}
 <h2>Ramazan ve Kurban Bayramı 2027</h2>
@@ -829,13 +828,13 @@ HTML, 50],
 <ul>
 <li>1 Mayıs Emek ve Dayanışma Günü Cumartesi'ye denk geliyor.</li>
 <li>Kurban Bayramı arifesi Cumartesi, bayramın ilk günü Pazar'a denk geliyor; hafta içine düşen bayram günleri 17, 18 ve 19 Mayıs.</li>
-<li>19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı, Kurban Bayramı'nın 4. günüyle aynı gün. Aynı gün iki kez tatil sayılmaz; tabloda tek satırdır.</li>
+<li>19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı, Kurban Bayramı'nın 4. günüyle aynı gün. Aynı gün iki kez tatil sayılmaz.</li>
 </ul>
 <p>Hafta sonuna denk gelen resmî tatil başka bir güne kaydırılmaz.</p>
 <h2>Köprü gün (idari izin)</h2>
-<p>2027 için idari izin kararı henüz yayımlanmadı. Bayramla hafta sonu arasında kalan günlerin izinli sayılması kamu kurumlarında Cumhurbaşkanlığı genelgesiyle belirlenir ve yalnız kamu personelini bağlar; bu günler resmî tatil sayılmaz. Özel sektörde işverenin kararına bağlıdır. Karar yayımlanırsa bu bölüme eklenir.</p>
+<p>2027 için idari izin kararı henüz yayımlanmadı. Bayramla hafta sonu arasında kalan günlerin izinli sayılması kamu kurumlarında Cumhurbaşkanlığı genelgesiyle belirlenir ve yalnız kamu personelini bağlar; bu günler resmî tatil sayılmaz. Özel sektörde işverenin kararına bağlıdır. Karar yayımlanırsa buraya eklenir.</p>
 <h2>Resmî tatilde çalışma ve ücret</h2>
-<p>4857 sayılı İş Kanunu'nun 47. maddesine göre resmî tatilde çalışmayan işçiye o günün ücreti tam ödenir; çalışan işçiye ayrıca çalıştığı her gün için bir günlük ücret daha ödenir. Tatil günlerinde çalışılıp çalışılmayacağı toplu ya da bireysel iş sözleşmesiyle kararlaştırılır (md. 44). Arife günlerinde tatil 13.00'te başladığından öğleden sonraki çalışma yarım gün olarak değerlendirilir.</p>
+<p>4857 sayılı İş Kanunu'nun 47. maddesine göre resmî tatilde çalışmayan işçiye o günün ücreti tam ödenir; çalışan işçiye ayrıca çalıştığı her gün için bir günlük ücret daha ödenir. Tatilde çalışılıp çalışılmayacağı toplu ya da bireysel iş sözleşmesiyle kararlaştırılır (md. 44). Arife günlerinde tatil 13.00'te başladığından öğleden sonraki çalışma yarım gün olarak değerlendirilir.</p>
 <ul>
 <li><a href="/araclar/resmi-tatil-mesaisi-hesaplama">Resmî tatil mesaisi hesaplama</a>: bayramda ve genel tatilde çalışılan günün ek ücreti.</li>
 <li><a href="/araclar/fazla-mesai-hesaplama">Fazla mesai hesaplama</a>: haftalık 45 saati aşan çalışmanın ücreti.</li>
@@ -843,7 +842,7 @@ HTML, 50],
 <li><a href="/araclar/yillik-izin-hesaplama">Yıllık izin hesaplama</a>: izin süresine denk gelen resmî tatiller izinden sayılmaz.</li>
 </ul>
 <h2>Vergi ve SGK son günlerine etkisi</h2>
-<p>Bir beyanname ya da ödemenin son günü resmî tatile ya da hafta sonuna denk gelirse süre izleyen ilk iş gününe uzar (VUK md. 18). Yarım gün tatil olan arife günü süreyi uzatmaz. 2027'deki kaymış son günler <a href="/beyanname-takvimi">beyanname ve ödeme takviminde</a> görülür. Asgari ücret, emekli zammı ve diğer yeni yıl tutarları için <a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a>.</p>
+<p>Bir beyanname ya da ödemenin son günü resmî tatile ya da hafta sonuna denk gelirse süre izleyen ilk iş gününe uzar (VUK md. 18). Yarım gün tatil olan arife günü süreyi uzatmaz. 2027'deki kaymış son günler <a href="/beyanname-takvimi">beyanname ve ödeme takviminde</a> görülür. Yeni yıl tutarları: <a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a>.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>2027'de kaç gün resmî tatil var?</h3>
 <p>13 tam gün ve 3 yarım gün (Ramazan Bayramı arifesi, Kurban Bayramı arifesi ve 28 Ekim). 19 Mayıs, Kurban Bayramı'nın 4. günüyle çakıştığı için tam gün sayısı 14 değil 13'tür. Tam günlerden 11'i, yarım günlerden 2'si hafta içine denk geliyor.</p>
@@ -869,7 +868,7 @@ HTML, 60],
 <p>e-Defter tutan bir firmada yevmiye ve kebir defteri için notere ya da ticaret siciline açılış ve kapanış onayı yaptırılmaz. Kâğıt dönemin bu masrafı kalkmış, yerine başka kalemler gelmiştir: GİB'e uyumlu e-Defter yazılımı, defter ve beratları imzalamak için mali mühür ya da e-imza, çoğu firmada e-Fatura ve e-Arşiv için özel entegratör paketi ve bunların süresinde yürümesini sağlayan takip işi. 2026 yılı Serbest Muhasebeci Mali Müşavirlik Asgari Ücret Tarifesi'nde e-Defter ya da e-dönüşüm için ayrı bir satır bulunmaz. Bazı meslek odalarının tavsiye niteliğindeki tarifeleri ise e-Defter mükellefleri için aylık ücrete yüzde ilave öngörür.</p>
 <h2>Kâğıt tasdik neden kalktı?</h2>
 <p>Türk Ticaret Kanunu'nun 64. maddesinin 3. fıkrasına göre ticari defterler elektronik ortamda tutulduğunda açılışta, yevmiye ve yönetim kurulu karar defterinin kapanışında noter ya da ticaret sicili onayı aranmaz. Elektronik Defter Genel Tebliği'ne göre hesap döneminin ilk ayına ait berat açılış onayı, son ayına ait berat kapanış onayı yerine geçer. Berat, defterin özetini içeren ve Gelir İdaresi Başkanlığı'nın mali mührüyle onaylanan elektronik dosyadır.</p>
-<p>Bu, tasdik işinin ortadan kalktığı anlamına gelmez. Tasdikin yerini her ay ya da her geçici vergi döneminde tekrarlanan bir onay süreci almıştır. Kâğıt dönemde yılda bir iki kez notere gidilirken e-Defter'de yılda 4 ila 12 kez berat alınır.</p>
+<p>Tasdik işi ortadan kalkmamış, yerini her ay ya da her geçici vergi döneminde tekrarlanan bir onay süreci almıştır. Kâğıt dönemde yılda bir iki kez notere gidilirken e-Defter'de yılda 4 ila 12 kez berat alınır.</p>
 <h2>e-Dönüşümün getirdiği maliyet kalemleri</h2>
 <table>
 <thead><tr><th>Kalem</th><th>Zorunlu mu?</th><th>Kimden alınır?</th><th>Ne sıklıkla?</th></tr></thead>
@@ -884,7 +883,7 @@ HTML, 60],
 <tr><td>Kâğıt tutulan defterlerin onayı</td><td>Kâğıt tutulan envanter, pay, genel kurul ve karar defterleri için sürer</td><td>Noter veya ticaret sicili</td><td>Defter türüne göre</td></tr>
 </tbody>
 </table>
-<p>Fiyat için resmî bir referans mali mühürdür: TÜBİTAK Kamu SM'nin sitesinde 3 yıllık mali mühür sertifikası ve kart okuyucu 2.040 TL (KDV dahil) olarak yer alıyor. Aynı kurumun e-imza fiyatı 1 yıllık için 1.680 TL, 3 yıllık için 2.340 TL'dir (KDV dahil, Aralık 2026). Entegratör ücretleri ise firmadan firmaya çok değişir. Aralık 2026'da yayımlanmış bazı liste fiyatlarında 1.000 kontörlük yıllık e-Fatura paketi için birkaç bin TL görülüyor; bir entegratörün e-Defter paketleri de defter boyutuna göre yaklaşık 900 TL ile 8.000 TL arasında (KDV hariç) fiyatlanıyor. Bu rakamlar yalnızca fikir vermek içindir; güncel teklif alınmadan bütçe yapılmamalıdır.</p>
+<p>Fiyat için resmî bir referans mali mühürdür: TÜBİTAK Kamu SM'nin sitesinde 3 yıllık mali mühür sertifikası ve kart okuyucu 2.040 TL (KDV dahil) olarak yer alıyor. Aynı kurumun e-imza fiyatı 1 yıllık için 1.680 TL, 3 yıllık için 2.340 TL'dir (KDV dahil, Aralık 2026). Entegratör ücretleri ise firmadan firmaya çok değişir. Aralık 2026'da yayımlanmış bazı liste fiyatlarında 1.000 kontörlük yıllık e-Fatura paketi için birkaç bin TL görülüyor; bir entegratörün e-Defter paketleri de defter boyutuna göre yaklaşık 900 TL ile 8.000 TL arasında (KDV hariç) fiyatlanıyor. Bu rakamlar yalnızca fikir verir; bütçe için güncel teklif alın.</p>
 <h2>Mali müşavirin üstlendiği ek işler</h2>
 <p>Bedelin bir kısmı satın alınan yazılım ve sertifikaya, bir kısmı da işin kendisine karşılık gelir. e-Defter düzeninde mali müşavirin yaptığı ek işler genellikle şunlardır:</p>
 <ul>
@@ -896,10 +895,10 @@ HTML, 60],
 </ul>
 <h2>Bedel neden ayrı ve yılda bir kez isteniyor?</h2>
 <figure><img src="/assets/img/rehber/mali-musavir-e-donusum-bedeli-foto-2.webp" alt="İşletme sahibi ile mali müşavir çay eşliğinde yıllık giderleri konuşuyor; masada tablet, dosyalar ve not defteri" width="1200" height="675" loading="lazy"></figure>
-<p>Mali müşavirlik ücretlerinin alt sınırı her yıl Resmî Gazete'de yayımlanan tarifeyle belirlenir. 2026 tarifesi 17.12.2025 tarihli Resmî Gazete'de yayımlanmıştır; defter tutma ücretleri aylık ve KDV dahildir. Tarifede e-Defter ya da e-dönüşüm için ayrı bir satır ya da ilave oranı yoktur. Kendi durumunuza göre asgari defter tutma ücretini <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracıyla görebilirsiniz.</p>
+<p>Mali müşavirlik ücretlerinin alt sınırı her yıl Resmî Gazete'de yayımlanan tarifeyle belirlenir. 2026 tarifesi 17.12.2025 tarihli Resmî Gazete'de yayımlanmıştır; defter tutma ücretleri aylık ve KDV dahildir. Kendi durumunuza göre asgari defter tutma ücretini <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracıyla görebilirsiniz.</p>
 <p>Ayrı bir bedelin dayanağı sözleşme serbestisidir. Serbest Muhasebeci Mali Müşavir Ücretlerinin Esasları Hakkında Yönetmelik'e göre ücret sözleşmesi yazılı yapılır ve hangi iş için ne kadar ücret alınacağı açıkça belirtilir. Sözleşmede aksine hüküm yoksa sonradan ortaya çıkan işler ayrıca ücrete tabidir; iş sahibine ait harç ve giderler de iş sahibinin sorumluluğundadır. Sözleşmeye giderlerin sonradan iş sahibinden tahsil edileceğine dair hüküm konulabilir.</p>
 <p>Odaların tavsiye tarifeleri de konuya değinir. Örneğin Tekirdağ SMMM Odası'nın 2026 tarifesi e-Defter'e tabi gelir ve kurumlar vergisi mükelleflerine tarifenin yüzde 20 artırılarak uygulanmasını önerir. İstanbul SMMM Odası'nın 2024 için önerdiği tarifede de e-Defter uygulamalarında yüzde 20 ilave yer alır. Bu tarifeler bağlayıcı değildir ve ilaveyi aylık ücrete ekler. "Yılda bir kez" ödeme ise uygulamada tercih edilen bir yöntemdir. Lisanslar ve kontör paketleri genellikle yıllık satıldığı ve e-Defter hesap dönemiyle açılıp kapandığı için bu yöntem iki taraf için de hesap kolaylığı sağlar.</p>
-<p>Bedel konuşulurken iki ayrım yapmak işi kolaylaştırır. Birincisi, mali müşavirin hizmet ücreti ile firma adına satın alınan yazılım, kontör ve sertifika gibi masrafların ayrı yazılmasıdır. İkincisi, firma adına alınan ürünün faturasının mümkünse doğrudan firma adına düzenlenmesidir.</p>
+<p>Bedel konuşulurken iki ayrım işi kolaylaştırır. Birincisi, mali müşavirin hizmet ücreti ile firma adına satın alınan yazılım, kontör ve sertifika gibi masrafların ayrı yazılmasıdır. İkincisi, firma adına alınan ürünün faturasının mümkünse doğrudan firma adına düzenlenmesidir.</p>
 <h2>Kâğıt ve kırtasiye masrafları sürüyor</h2>
 <p>e-Defter, büronun kâğıt giderini sıfırlamaz:</p>
 <ul>
@@ -917,7 +916,7 @@ HTML, 60],
 <li>Mali mühür ve e-imza bitiş tarihlerini ve kontör bakiyesini düzenli kontrol edin.</li>
 </ol>
 <h2>Netleşmemiş konular</h2>
-<p>2027 yılı asgari ücret tarifesi bu yazının hazırlandığı 17.12.2026 tarihinde henüz yayımlanmamıştı; yeni tarifede e-Defter ile ilgili bir kalem olup olmayacağı bilinmiyor. e-Defter dosyalarının GİB dışında saklanması için izinli kuruluş listesinin güncel durumu ve hesap döneminin son ayına ait beratların yükleme süresi resmî kaynaktan ayrıca kontrol edilmelidir. Entegratör fiyatları ticari olduğu için sık değişir.</p>
+<p>2027 yılı asgari ücret tarifesi bu yazının hazırlandığı 17.12.2026 tarihinde henüz yayımlanmamıştı; yeni tarifede e-Defter ile ilgili bir kalem olup olmayacağı bilinmiyor. e-Defter dosyalarının GİB dışında saklanması için izinli kuruluş listesinin güncel durumu ve hesap döneminin son ayına ait beratların yükleme süresi resmî kaynaktan ayrıca kontrol edilmelidir. </p>
 <h2>Kaynaklar</h2>
 <ul>
 <li>2026 Yılı SM, SMMM ve YMM Asgari Ücret Tarifesi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251217-2-1.pdf">Resmî Gazete 17.12.2025, sayı 33110</a>)</li>

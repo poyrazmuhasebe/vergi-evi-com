@@ -20,10 +20,10 @@ return [
 <li><strong>Birden fazla işveren:</strong> birinci işveren dışındaki işverenlerden alınan ücretlerin toplamı tarifenin ikinci gelir dilimindeki tutarı (2026 için 400.000 TL) aşarsa.</li>
 <li><strong>Birden fazla işveren, toplam sınır:</strong> birinci işveren dahil tüm ücretlerin toplamı dördüncü gelir dilimindeki tutarı (2026 için 5.300.000 TL) aşarsa.</li>
 </ul>
-<p>Sınırlardan biri aşıldığında ücretin yalnız aşan kısmı değil, birinci işverenden alınan dahil <strong>tamamı</strong> beyan edilir. Hangi işverenin "birinci" sayılacağını ücretli serbestçe seçer. Diğerlerinin toplamını en düşük tutan seçim, en yüksek ücretin alındığı işverenin birinci kabul edilmesidir; araç varsayılan olarak bunu yapar.</p>
+<p>Sınırlardan biri aşıldığında ücretin yalnız aşan kısmı değil, birinci işverenden alınan dahil <strong>tamamı</strong> beyan edilir. Hangi işverenin "birinci" sayılacağını ücretli seçer; araç, diğerlerinin toplamını en düşük tutan seçimle en yüksek ücretli işvereni birinci kabul eder.</p>
 
 <h2>Sınırla hangi tutar karşılaştırılır?</h2>
-<p>Karşılaştırma brüt ücretle değil, <strong>vergi matrahıyla</strong> yapılır. Gelir İdaresi Başkanlığının ücret gelirleri rehberine göre brüt ücretten GVK 63. maddedeki indirimler (SGK primi %14 ve işsizlik sigortası primi %1 işçi payı, şahıs sigorta primleri, sendika aidatı vb.) ve varsa engellilik indirimi düşülür; kalan tutar sınırla karşılaştırılır. Bordrodaki "gelir vergisi matrahı" satırının yıllık toplamı bu tutardır. Araçta sınırlar sitedeki yürürlükteki ücret tarifesinden okunur; tarife güncellendiğinde sınırlar da kendiliğinden güncellenir.</p>
+<p>Karşılaştırma brüt ücretle değil, <strong>vergi matrahıyla</strong> yapılır. Gelir İdaresi Başkanlığının ücret gelirleri rehberine göre brüt ücretten GVK 63. maddedeki indirimler (SGK primi %14 ve işsizlik sigortası primi %1 işçi payı, şahıs sigorta primleri, sendika aidatı vb.) ve varsa engellilik indirimi düşülür; kalan tutar sınırla karşılaştırılır. Bordrodaki "gelir vergisi matrahı" satırının yıllık toplamı bu tutardır. Araç sınırları yürürlükteki ücret tarifesinden okur.</p>
 
 <h2>Beyannamede vergi nasıl hesaplanır?</h2>
 <ol>
@@ -58,7 +58,7 @@ return [
 <li>Beyannamede eğitim ve sağlık harcamaları, bağışlar, şahıs sigorta primleri gibi indirimler matrahı azaltabilir; araç bunları dikkate almaz. Beyanname ayrıca maktu damga vergisine tabidir.</li>
 <li>Kesintiye tabi tutulmamış ücretler (ör. yabancı ülkedeki işverenden doğrudan alınan ücret), sporcu ücretleri ve kamuda nakil gibi tek işveren sayılan durumlar ayrı kurallara tabidir. Kamu idareleri arasında nakil veya aynı yıl içinde birden çok kamu kurumundan ücret alınması tek işveren sayılabilir.</li>
 <li>Ücret dışında beyana tabi başka geliriniz varsa (serbest meslek, kira vb.) ücretin beyana dahil edilip edilmeyeceği yine bu sınırlara göre ayrıca değerlendirilir; tarife hesabı da değişir.</li>
-<li>Sonuç tahminidir. Bordro ve muhtasar kayıtlarınızla, beyan öncesinde mali müşavirinizle kontrol edin.</li>
+<li>Sonuç tahminidir; beyan öncesinde bordro kayıtlarınızla kontrol edin.</li>
 </ul>
 
 <p>Matrahın hangi gelir vergisi dilimine düştüğünü <a href="/araclar/gelir-vergisi-dilimleri">vergi dilimi hesaplama</a> aracında görebilirsiniz.</p>

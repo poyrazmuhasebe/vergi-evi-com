@@ -10,7 +10,7 @@ return [
     'intro' => 'Bağ-Kur primi, sigortalının alt ve üst sınır arasında kendi seçtiği prime esas kazanç üzerinden hesaplanır; zorunlu Bağ-Kur (4/b) ya da isteğe bağlı sigorta primi kalem kalem, 5 puanlık Hazine indirimiyle birlikte dökülür.',
     'content' => <<<'HTML'
 <h2>Bağ-Kur primi nasıl hesaplanır?</h2>
-<p>Kendi adına ve hesabına bağımsız çalışanlar (şahıs işletmesi sahipleri, şirket ortakları, serbest meslek erbabı, esnaf ve sanatkârlar) 5510 sayılı Kanun'un 4/1-b maddesi kapsamında sigortalıdır ve halk arasında bu sigortalılık Bağ-Kur olarak bilinir. Bağ-Kur primi, sigortalının kendi belirlediği aylık prime esas kazanç üzerinden hesaplanır. Kazanç, kanundaki alt ve üst sınırlar arasında serbestçe seçilir; seçilen kazanç arttıkça ödenen prim ve ileride bağlanacak aylık da artar.</p>
+<p>Kendi adına ve hesabına bağımsız çalışanlar (şahıs işletmesi sahipleri, şirket ortakları, serbest meslek erbabı, esnaf ve sanatkârlar) 5510 sayılı Kanun'un 4/1-b maddesi kapsamında sigortalıdır ve halk arasında bu sigortalılık Bağ-Kur olarak bilinir. Bağ-Kur primi, sigortalının kendi belirlediği aylık prime esas kazanç üzerinden hesaplanır. Kazanç alt ve üst sınır arasında serbestçe seçilir; kazanç arttıkça prim ve ileride bağlanacak aylık da artar.</p>
 <p>Hesap üç adımdır:</p>
 <ol>
 <li>Prime esas kazanç belirlenir. Alt sınırın altındaki beyan alt sınıra, üst sınırın üzerindeki beyan üst sınıra çekilir.</li>
@@ -26,7 +26,7 @@ return [
 <li><code>Aylık ödenecek = Toplam prim − Hazine indirimi</code></li>
 <li><code>Dönem toplamı = Aylık ödenecek × Ay sayısı</code></li>
 </ul>
-<p>İsteğe bağlı sigortada oran %33'tür (%21 MYÖ, %12 GSS); kısa vadeli sigorta primi ve 5 puanlık indirim yoktur. Araç her kalemi ayrı ayrı kuruşa yuvarlar; toplam prim kazanç ile toplam oranın çarpımından bulunur.</p>
+<p>İsteğe bağlı sigortada oran %33'tür (%21 MYÖ, %12 GSS); kısa vadeli sigorta primi ve 5 puanlık indirim yoktur. Araç her kalemi ayrı kuruşa yuvarlar; toplam prim kazanç ile toplam oranın çarpımından bulunur.</p>
 
 <h2>2026 sınırları</h2>
 <p>Prime esas kazancın alt sınırı asgari ücretin brüt tutarı, üst sınırı alt sınırın 9 katıdır. 2026 yılında taban 33.030,00 TL, tavan 297.270,00 TL'dir. Bu sınırlar asgari ücret değiştiğinde yeniden belirlenir; 2027 tutarları asgari ücret açıklandıktan sonra geçerli olur.</p>
@@ -59,8 +59,8 @@ return [
 <ul>
 <li>5 puanlık indirim için sigortalının kendi 4/b sigortalılığından doğan vadesi geçmiş prim, idari para cezası ve gecikme borcu bulunmamalı, indirim sonrası kalan prim ait olduğu ayı izleyen ayın son gününe kadar ödenmelidir. Yapılandırma ya da taksitlendirme ödemeleri düzenli sürüyorsa borç engel sayılmaz.</li>
 <li>İndirim isteğe bağlı sigortalılara, muhtarlara, borçlanma ve ihya primlerine uygulanmaz.</li>
-<li>Bağ-Kur primi ilgili ayı izleyen ayın sonuna kadar ödenir. Süresinde ödenmeyen prime gecikme cezası ve gecikme zammı uygulanır ve indirim hakkı o ay için kaybedilir.</li>
-<li>Prime esas kazanç yalnızca prim tutarını değil, emeklilikte hesaplanacak aylığı da etkiler. Kazanç değişikliği SGK'ya bildirilerek yapılır.</li>
+<li>Bağ-Kur primi izleyen ayın sonuna kadar ödenir; geç ödenen prime gecikme cezası ve zammı uygulanır, o ayın indirimi kaybedilir.</li>
+<li>Kazanç değişikliği SGK'ya bildirilerek yapılır.</li>
 <li>Asgari ücret yıl içinde değişirse taban ve tavan da değişir; araç seçilen dönemin parametrelerini kullanır.</li>
 </ul>
 

@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>İşten çıkış kodu nedir?</h2>
 <p>İş sözleşmesi sona eren her sigortalı için işveren, ayrılış tarihinden itibaren 10 gün içinde SGK'ya <strong>Sigortalı İşten Ayrılış Bildirgesi</strong> verir (e-Bildirge üzerinden). Bildirgede ayrılışın nedeni iki haneli bir kodla gösterilir. Kod listesi SGK'nın 2013/11 sayılı Genelgesi ekindeki tabloya dayanır; 01.04.2021 tarihli 2021/9 sayılı Genelge ile eski 29 kodu ("işçinin ahlak ve iyi niyet kurallarına aykırı davranışı") kaldırılmış, yerine İş Kanunu'nun 25/II maddesinin her bendi için ayrı kod (42–50) getirilmiştir. Listede 06 ve 07 numaralı kod yoktur.</p>
-<p>Kod en çok işsizlik ödeneği başvurusunda önem taşır: İŞKUR başvuruyu öncelikle bildirgedeki koda göre değerlendirir. Kıdem ve ihbar tazminatında ise belirleyici olan kod değil, iş sözleşmesinin gerçekte hangi nedenle ve nasıl sona erdiğidir.</p>
+<p>Kod en çok işsizlik ödeneği başvurusunda önem taşır: İŞKUR başvuruyu öncelikle bildirgedeki koda göre değerlendirir. Kıdem ve ihbar tazminatında ise belirleyici olan kod değil, sözleşmenin gerçekte nasıl sona erdiğidir.</p>
 
 <h2>Araç nasıl kullanılır?</h2>
 <ol>
@@ -29,7 +29,7 @@ return [
 </ul>
 
 <h2>Örnek</h2>
-<p>Üç yıl iki aydır çalışan bir işçinin sözleşmesi, işveren tarafından gerekçe gösterilmeden ve bildirim süresi verilmeden sona erdiriliyor. Doğru kod <strong>04</strong>'tür; aramaya "4" yazıldığında kodun kıdem tazminatı, ihbar tazminatı ve işsizlik ödeneği için "Var" olduğu görülür. İşçi 3 tam yıl için kıdem tazminatı, 3 yıldan fazla kıdemi olduğu için 8 haftalık ihbar tazminatı alır; prim şartlarını sağlıyorsa 30 gün içinde İŞKUR'a başvurarak işsizlik ödeneği de alabilir. Aynı işçi kendi isteğiyle ayrılsaydı kod <strong>03</strong> olur ve üç hakkın da genel kuralda doğmadığı görülürdü.</p>
+<p>Üç yıl iki aydır çalışan işçinin sözleşmesini işveren gerekçesiz ve bildirimsiz sona erdiriyor. Doğru kod <strong>04</strong>'tür; aramaya "4" yazıldığında kodun kıdem tazminatı, ihbar tazminatı ve işsizlik ödeneği için "Var" olduğu görülür. İşçi 3 tam yıl için kıdem tazminatı, 3 yıldan fazla kıdemi olduğu için 8 haftalık ihbar tazminatı alır; prim şartlarını sağlıyorsa 30 gün içinde İŞKUR'a başvurarak işsizlik ödeneği de alabilir. Aynı işçi kendi isteğiyle ayrılsaydı kod <strong>03</strong> olur ve üç hakkın da genel kuralda doğmadığı görülürdü.</p>
 
 <h2>Yanlış kod bildirilirse</h2>
 <ul>
@@ -38,7 +38,7 @@ return [
 <li>42–50 kodları (25/II halleri) kıdem, ihbar ve işsizlik ödeneği haklarının hiçbirini doğurmaz; bu nedenle işveren bu kodları kullanırken olayı tutanak ve savunma ile belgelemelidir.</li>
 <li>Hukuk yayınlarında yer alan karar metnine göre Danıştay 10. Dairesi 14.10.2024 tarihli, E. 2020/2598, K. 2024/3991 sayılı kararıyla Sosyal Sigorta İşlemleri Yönetmeliği ekindeki ayrılış bildirgesinde 29 kodunu ve açıklamasını iptal etmiştir (karar Danıştay'ın resmî yayınından ayrıca doğrulanamamıştır). Basına yansıyan bilgilere göre bu karar sonrasında, 2026 başından itibaren işverenlerin gördüğü hizmet dökümü belgesinde önceki işyerlerindeki çıkış kodu ve açıklaması gösterilmemektedir; çalışan kendi kodunu e-Devlet'ten görmeye devam eder. Bu konuda SGK'nın yayımlanmış bir duyurusuna ulaşılamamıştır. Kod listesi ve ayrılış bildirgesinde doğru kodu bildirme yükümlülüğü değişmemiştir.</li>
 </ul>
-<p>"Duruma bağlı" gösterilen kodlarda (ör. 21 statü değişikliği, 22 diğer nedenler, 26 disiplin kurulu kararı, KHK kodları) sonuç olayın ayrıntısına göre değişir; bu kodlarda tablo genel bir yön gösterir, somut durum için sözleşme, toplu sözleşme ve ilgili düzenleme birlikte incelenmelidir.</p>
+<p>"Duruma bağlı" gösterilen kodlarda (ör. 21 statü değişikliği, 22 diğer nedenler, 26 disiplin kurulu kararı, KHK kodları) sonuç olayın ayrıntısına göre değişir; tablo genel yön gösterir; somut durumda sözleşme, toplu sözleşme ve ilgili düzenleme birlikte incelenmelidir.</p>
 
 <p>Kodun kıdem tazminatı hakkı verdiği durumlarda tutarı <a href="/araclar/kidem-tazminati-hesaplama">kıdem tazminatı hesaplama</a> aracıyla bulabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynak</h2>

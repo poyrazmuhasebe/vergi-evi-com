@@ -8,7 +8,7 @@ return [
     'intro' => 'Yasal haftalık süreyi aşan her saat için normal saat ücretinin %50 fazlası, sözleşmedeki daha kısa haftayı aşıp yasal sınırı geçmeyen saatler için %25 fazlası ödenir; saat ücreti aylık brüt ücretten çıkar.',
     'content' => <<<'HTML'
 <h2>Fazla mesai nasıl hesaplanır?</h2>
-<p>4857 sayılı İş Kanunu'na göre haftalık çalışma süresi en çok 45 saattir. Bu sürenin üzerindeki çalışmalar <strong>fazla çalışma</strong> sayılır ve her saati için normal saat ücretinin <strong>%50</strong> fazlası ödenir. Sözleşmede haftalık süre 45 saatin altında belirlenmişse (örneğin 40 saat), sözleşme süresini aşan ama 45 saati geçmeyen çalışmalar <strong>fazla sürelerle çalışma</strong>dır ve saat ücretinin <strong>%25</strong> fazlasıyla ödenir.</p>
+<p>4857 sayılı İş Kanunu'na göre haftalık çalışma süresi en çok 45 saattir. Bu sürenin üstü <strong>fazla çalışma</strong>dır; her saatine normal saat ücretinin <strong>%50</strong> fazlası ödenir. Sözleşmede haftalık süre 45 saatin altında belirlenmişse (örneğin 40 saat), sözleşme süresini aşan ama 45 saati geçmeyen çalışmalar <strong>fazla sürelerle çalışma</strong>dır ve saat ücretinin <strong>%25</strong> fazlasıyla ödenir.</p>
 <ol>
 <li><strong>Saatlik ücret:</strong> aylık brüt ücret 225 saate bölünür. 225, ayın 30 gün ve günlük ortalama 7,5 saat (haftalık 45 saat / 6 gün) kabul edilmesinden gelir.</li>
 <li><strong>Zamlı saat ücreti:</strong> fazla çalışmada saatlik × 1,50; fazla sürelerle çalışmada saatlik × 1,25.</li>
@@ -19,7 +19,7 @@ return [
 <h2>Formül</h2>
 <p><code>Fazla çalışma ücreti = Aylık brüt / 225 × 1,5 × saat</code></p>
 <p><code>Fazla sürelerle çalışma ücreti = Aylık brüt / 225 × 1,25 × saat</code></p>
-<p>Gelir vergisi, fazla mesai ödenen aydaki kümülatif matraha göre bulunur: <code>tarife(K + FM matrahı) − tarife(K)</code>. Burada K, aynı ayın maaşı dâhil yıl başından bu yana biriken gelir vergisi matrahıdır. Asgari ücret istisnası maaşta kullanıldığı için fazla mesaiye ayrıca uygulanmaz. SGK primi, aylık maaş ile fazla mesainin toplamı SGK tavanını (2026'da 297.270 TL) aşmayan kısım için kesilir.</p>
+<p>Gelir vergisi, fazla mesai ödenen aydaki kümülatif matraha göre bulunur: <code>tarife(K + FM matrahı) − tarife(K)</code>. K, aynı ayın maaşı dâhil yıl başından beri biriken matrahtır. Asgari ücret istisnası maaşta kullanıldığı için fazla mesaiye ayrıca uygulanmaz. SGK primi, maaş ve fazla mesai toplamının SGK tavanını (2026'da 297.270 TL) aşmayan kısmından kesilir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Aylık brüt ücreti 45.000 TL olan bir çalışan Ocak ayında 10 saat fazla çalışma ve 4 saat fazla sürelerle çalışma yapmıştır.</p>

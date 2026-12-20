@@ -13,7 +13,7 @@ return [
     'intro' => 'Basit faizde faiz yalnız başlangıçtaki anaparaya işler; bileşik faizde dönem sonunda tahakkuk eden faiz anaparaya eklenir ve sonraki dönemin faizi büyümüş tutar üzerinden hesaplanır.',
     'content' => <<<'HTML'
 <h2>Basit faiz ile bileşik faiz arasındaki fark</h2>
-<p>Basit faizde faiz yalnızca başlangıçtaki anaparaya işler; süre uzasa da her günün faizi aynı tutar üzerinden hesaplanır. Bileşik faizde ise belirli aralıklarla (ayda bir, üç ayda bir veya yılda bir) tahakkuk eden faiz anaparaya eklenir ve sonraki dönemin faizi bu büyümüş tutar üzerinden hesaplanır. Bu eklemeye <strong>kapitalizasyon</strong> denir. Aynı yıllık oranda kapitalizasyon sıklaştıkça vade sonunda elde edilen tutar artar.</p>
+<p>Basit faizde faiz yalnızca başlangıçtaki anaparaya işler; süre uzasa da her günün faizi aynı tutar üzerinden hesaplanır. Bileşik faizde ise belirli aralıklarla (ayda bir, üç ayda bir veya yılda bir) tahakkuk eden faiz anaparaya eklenir ve sonraki dönemin faizi bu büyümüş tutar üzerinden hesaplanır. Bu eklemeye <strong>kapitalizasyon</strong> denir; aynı oranda kapitalizasyon sıklaştıkça vade sonu tutarı artar.</p>
 <p>Uygulamada vadesi dolduğunda faiziyle birlikte yenilenen mevduat bileşik faiz mantığıyla büyür. Tek vadeli bir mevduatın, gecikmiş bir alacağın veya kısa vadeli bir borcun faizi ise genellikle basit faizle hesaplanır. Kanuni faiz ve temerrüt faizinde faizin faizi yürütülmez (3095 sayılı Kanun md. 3); bu tür alacaklar için değişen yasal oranları dönem dönem uygulayan <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a> aracını kullanın.</p>
 
 <h2>Formüller</h2>
@@ -40,16 +40,16 @@ return [
 <tr><td>Aylık</td><td>55.545,42 TL</td><td>155.545,42 TL</td><td>%55,55</td></tr>
 </tbody>
 </table>
-<p>Aylık kapitalizasyonda her ay %17,5 stopaj kesilip yalnız net faiz anaparaya eklenirse yıl sonundaki net faiz 44.141,20 TL'ye düşer. Araç bileşik hesapta stopajı her dönemin brüt faizinden keser; dönem tablosunda brüt faiz, stopaj ve net faiz ayrı sütunlarda görünür.</p>
+<p>Aylık kapitalizasyonda her ay %17,5 stopaj kesilip yalnız net faiz anaparaya eklenirse yıl sonundaki net faiz 44.141,20 TL'ye düşer. Araç stopajı her dönemin brüt faizinden keser; tabloda brüt faiz, stopaj ve net faiz ayrı sütunlardadır.</p>
 
 <h2>Mevduat stopajı</h2>
 <p>Bankaların mevduat hesaplarına ödediği faizden, Gelir Vergisi Kanunu'nun geçici 67. maddesi uyarınca gelir vergisi tevkifatı (stopaj) yapılır. Oranlar Cumhurbaşkanı Kararı ile belirlenir ve vadeye ve hesabın türüne (TL, döviz, katılım hesabı) göre farklıdır. 10041 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 09.07.2025, sayı 32951) ile Türk lirası cinsinden vadesiz ve 6 aya kadar vadeli hesaplarda %17,5, 1 yıla kadar vadeli hesaplarda %15, 1 yıldan uzun vadeli hesaplarda %10 oranı belirlenmiştir. Bu oranlar 09.07.2025'ten itibaren açılan veya vadesi yenilenen TL hesaplara uygulanır; kararda bir bitiş tarihi yoktur, yeni bir kararla değiştirilene kadar geçerlidir. Döviz tevdiat hesaplarında oran %25'tir (7332 sayılı Cumhurbaşkanı Kararı). 11444 sayılı Cumhurbaşkanı Kararı (Resmî Gazete 20.06.2026, sayı 33286) yalnızca Devlet tahvili, Hazine bonosu ve kamu kira sertifikalarına ilişkin oranların uygulama süresini 31.12.2026'ya uzatmıştır; mevduat oranlarını değiştirmez. Bu araçta varsayılan stopaj oranı yoktur; hesabınıza uygulanan oranı banka dekontundan kontrol ederek girin. Vadeye ve hesap türüne göre stopajı kendiliğinden uygulayan hesap için <a href="/araclar/mevduat-faizi-hesaplama">mevduat faizi hesaplama</a> aracını kullanın (son kontrol: 24.11.2026).</p>
-<p>Mevduat faizinden yapılan tevkifat, gerçek kişiler için kural olarak nihai vergidir; bu gelir için ayrıca yıllık beyanname verilmez. Ticari işletmeye kayıtlı mevduatta ise faiz ticari kazanca dahil edilir ve kesilen stopaj beyan edilen vergiden mahsup edilir.</p>
+<p>Mevduat stopajı gerçek kişiler için kural olarak nihai vergidir, ayrıca beyanname verilmez. Ticari işletmeye kayıtlı mevduatta faiz ticari kazanca girer, stopaj beyan edilen vergiden mahsup edilir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Bankaların ilan ettiği oran çoğunlukla brüt yıllık orandır. Net getiri, stopaj düşüldükten sonra kalan tutardır.</li>
-<li>Bankalar mevduat faizini genellikle 365 gün esasıyla, gün gün hesaplar. Vade gün sayısını banka ekstresindeki değerle girin.</li>
+<li>Bankaların ilan ettiği oran çoğunlukla brüt yıllık orandır; net getiri stopaj sonrası kalandır.</li>
+<li>Bankalar mevduat faizini genellikle 365 gün esasıyla hesaplar; gün sayısını ekstredeki değerle girin.</li>
 <li>Kredi faizinde ayrıca BSMV ve KKDF gibi yükler bulunur; bu araç yalnızca faiz tutarını hesaplar.</li>
 <li>Araç, bankalarda olduğu gibi her faiz tahakkukunda brüt faizi ve stopajı kuruşa yuvarlar. Bu yüzden bileşik faiz sonucu, formülün tek seferde verdiği tutardan birkaç kuruş farklı olabilir (örnekte aylık kapitalizasyonda 55.545,43 yerine 55.545,42 TL).</li>
 <li>Vadesi gelmemiş senetlerin dönem sonu değerlemesi için <a href="/araclar/reeskont-hesaplama">reeskont hesaplama</a> aracını kullanın.</li>

@@ -13,7 +13,7 @@ return [
     'intro' => 'Ödenecek KDV, dönemin satışları üzerinden hesaplanan KDV\'den indirilecek KDV düşülerek bulunur; fark eksiye düşerse ödeme çıkmaz, tutar sonraki döneme devreder. Kısmi tevkifatlı satışlar da beyannamedeki sırayla hesaba katılır.',
     'content' => <<<'HTML'
 <h2>Ödenecek KDV nasıl hesaplanır?</h2>
-<p>1 No.lu KDV beyannamesinde önce dönemin satışları üzerinden hesaplanan KDV bulunur, ardından aynı dönemde indirilebilecek KDV toplamı düşülür (3065 sayılı KDV Kanunu md. 29). Fark pozitifse o ay ödenir; negatifse ödeme çıkmaz ve fark <strong>sonraki döneme devreden KDV</strong> olarak bir sonraki beyannameye taşınır.</p>
+<p>1 No.lu KDV beyannamesinde önce dönemin satışları üzerinden hesaplanan KDV bulunur, ardından aynı dönemde indirilebilecek KDV toplamı düşülür (3065 sayılı KDV Kanunu md. 29). Fark pozitifse o ay ödenir; negatifse ödeme çıkmaz, fark <strong>sonraki döneme devreden KDV</strong> olur.</p>
 <ol>
 <li>Tevkifat uygulanmayan satışlarda her oran için KDV = matrah × oran ÷ 100 bulunur ve satır bazında kuruşa yuvarlanır.</li>
 <li>Kısmi tevkifatlı satışlarda KDV hesaplanır, alıcının tevkif edeceği kısım (KDV × pay ÷ 10) düşülür; satıcı yalnız kalan kısmı beyan eder.</li>
@@ -36,7 +36,7 @@ return [
 
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Ödenecek KDV:</strong> %20 oranlı satış matrahı 500.000 TL (KDV 100.000 TL), %10 oranlı satış matrahı 100.000 TL (KDV 10.000 TL); hesaplanan KDV 110.000 TL. Önceki dönemden devreden 15.000 TL ve bu döneme ait indirilecek 70.000 TL ile indirimler 85.000 TL olur. Ödenecek KDV = 110.000 − 85.000 = <strong>25.000,00 TL</strong>.</p>
-<p><strong>Devreden KDV:</strong> %20 oranlı satış matrahı 200.000 TL (KDV 40.000 TL); devreden 25.000 TL, indirilecek 30.000 TL. İndirimler 55.000 TL hesaplanan KDV'yi aştığı için ödeme çıkmaz; <strong>15.000,00 TL</strong> sonraki döneme devreder.</p>
+<p><strong>Devreden KDV:</strong> %20 oranlı satış matrahı 200.000 TL (KDV 40.000 TL); devreden 25.000 TL, indirilecek 30.000 TL. İndirimler (55.000 TL) KDV'yi aştığından ödeme çıkmaz; <strong>15.000,00 TL</strong> sonraki döneme devreder.</p>
 <p><strong>Kısmi tevkifatlı satış:</strong> 200.000 TL matrahlı yapım işinde (%20, 4/10 tevkifat) KDV 40.000 TL, alıcının tevkif edeceği 16.000 TL, satıcının beyan edeceği 24.000 TL'dir. Ayrıca 50.000 TL tevkifatsız satış (KDV 10.000 TL) ve 20.000 TL indirilecek KDV varsa ödenecek KDV 34.000 − 20.000 = <strong>14.000,00 TL</strong> olur.</p>
 
 <h2>Sık yapılan hatalar</h2>
@@ -48,9 +48,9 @@ return [
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 1 (vergiyi doğuran olay), 20–28 (matrah ve oranlar), 29 (indirim), 30 (indirilemeyecek KDV), 9 (sorumluluk) ve 41 (beyan); KDV Genel Uygulama Tebliği I/C-2.1 (tevkifat) ve III/A (indirim). KDV oranları %1, %10 ve %20'dir (KDVK md. 28; genel oran 10.07.2023'ten beri %20). Tevkifat oranlarını iş türüne göre <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplama</a> aracında bulabilirsiniz; tek bir tutarın KDV'si için <a href="/araclar/kdv-hesaplama">KDV hesaplama</a>, fiyat listesi için <a href="/araclar/toplu-kdv-hesaplama">toplu KDV hesaplama</a> aracını kullanın.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı Katma Değer Vergisi Kanunu</a> md. 1 (vergiyi doğuran olay), 20–28 (matrah ve oranlar), 29 (indirim), 30 (indirilemeyecek KDV), 9 (sorumluluk) ve 41 (beyan); KDV Genel Uygulama Tebliği I/C-2.1 (tevkifat) ve III/A (indirim). KDV oranları %1, %10 ve %20'dir (KDVK md. 28; genel oran 10.07.2023'ten beri %20). İş türüne göre tevkifat oranını <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplama</a> aracında bulun; tek bir tutarın KDV'si için <a href="/araclar/kdv-hesaplama">KDV hesaplama</a>, fiyat listesi için <a href="/araclar/toplu-kdv-hesaplama">toplu KDV hesaplama</a> aracını kullanın.</p>
 <p>Basit usulde ya da esnaf muaflığında vergilendirilenler KDV beyannamesi vermez; durumunuzu <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti kontrolü</a> ile, işletme hesabı ya da bilanço esasını <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> ile görebilirsiniz. Süresinde ödenmeyen KDV için <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a> aracına bakın.</p>
-<p>Hesaplama bilgilendirme amaçlıdır. Beyanname e-Beyanname sisteminde düzenlenir; iade, kısmi istisna oranlaması, indirimli oran mahsubu ve indirim hakkının koşulları (belge, süre, KDVK 30) bu araçta denetlenmez.</p>
+<p>Beyanname e-Beyanname sisteminde düzenlenir; iade, kısmi istisna oranlaması, indirimli oran mahsubu ve indirim hakkının koşulları (belge, süre, KDVK 30) bu araçta denetlenmez.</p>
 HTML,
     'faq' => [
         ['q' => 'Ödenecek KDV nasıl hesaplanır?', 'a' => 'Dönemin satışları üzerinden hesaplanan KDV\'ye varsa ilave edilecek KDV eklenir, toplamdan devreden ve indirilecek KDV gibi indirimler düşülür. Sonuç pozitifse ödenecek KDV\'dir, negatifse ödeme çıkmaz ve fark sonraki döneme devreder.'],

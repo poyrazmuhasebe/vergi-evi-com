@@ -13,14 +13,14 @@ return [
     'intro' => 'Eşit taksitli kredide her ay aynı tutar ödenir; ilk taksitlerde faiz payı yüksek, anapara payı düşüktür. KKDF ve BSMV faize eklenir, ödeme planında her taksitin faiz, vergi ve anapara payı ayrı görünür.',
     'content' => <<<'HTML'
 <h2>Kredi taksiti nasıl hesaplanır?</h2>
-<p>Bankaların ihtiyaç, taşıt, konut ve çoğu ticari kredide kullandığı yöntem eşit taksitli (anüite) ödeme planıdır. Her ay aynı tutar ödenir; ilk taksitlerde faiz payı yüksek, anapara payı düşüktür, vade ilerledikçe bu oran tersine döner.</p>
-<p>Krediden alınan vergiler, Kaynak Kullanımını Destekleme Fonu (KKDF) kesintisi ve Banka ve Sigorta Muameleleri Vergisi (BSMV), faiz tutarı üzerinden hesaplanır. Bu nedenle bankalar taksiti, akdi faiz oranını vergi oranlarıyla büyüterek bulur:</p>
+<p>Bankaların ihtiyaç, taşıt, konut ve çoğu ticari kredide kullandığı yöntem eşit taksitli (anüite) ödeme planıdır. Her ay aynı tutar ödenir; ilk taksitlerde faiz payı yüksektir, vade ilerledikçe anapara payı büyür.</p>
+<p>Krediden alınan vergiler, Kaynak Kullanımını Destekleme Fonu (KKDF) kesintisi ve Banka ve Sigorta Muameleleri Vergisi (BSMV), faiz tutarı üzerinden hesaplanır; bu yüzden bankalar taksiti, akdi faizi vergi oranlarıyla büyüterek bulur:</p>
 <ol>
 <li><code>Vergili aylık oran i = Aylık faiz × (1 + KKDF oranı + BSMV oranı)</code></li>
 <li><code>Taksit = Kredi tutarı × i / (1 − (1 + i)<sup>−n</sup>)</code>, n ay sayısı</li>
 <li>Her ay: <code>Faiz = Kalan anapara × aylık faiz</code>, <code>KKDF = Faiz × KKDF oranı</code>, <code>BSMV = Faiz × BSMV oranı</code>, <code>Anapara = Taksit − Faiz − KKDF − BSMV</code></li>
 </ol>
-<p>Tutarlar her ay kuruşa yuvarlandığı için oluşan küçük fark son taksitte kapatılır; son taksit diğerlerinden birkaç kuruş farklı olabilir.</p>
+<p>Her ay kuruşa yuvarlamadan doğan küçük fark son taksitte kapatılır.</p>
 
 <h2>Kredi türüne göre KKDF ve BSMV</h2>
 <table>
@@ -46,7 +46,7 @@ return [
 <p><strong>Ticari kredi:</strong> 500.000 TL, aylık %3, 24 ay; yalnızca %5 BSMV ile vergili oran %3,15, taksit 30.002,80 TL, toplam BSMV 10.479,40 TL ve toplam geri ödeme 720.067,25 TL'dir.</p>
 
 <h2>Eşit anaparalı ve balon ödemeli plan</h2>
-<p>Araçta eşit taksitli plana ek olarak iki ödeme planı türü seçilebilir. Her ikisinde de faiz kalan anapara üzerinden işler, KKDF ve BSMV yine <strong>faiz tutarı üzerinden</strong> alınır; yalnız anaparanın vadeye dağılımı değişir.</p>
+<p>Araçta iki ödeme planı daha seçilebilir. İkisinde de faiz kalan anapara üzerinden işler, KKDF ve BSMV yine <strong>faiz tutarı üzerinden</strong> alınır; yalnız anaparanın vadeye dağılımı değişir.</p>
 <table>
 <thead><tr><th>Plan türü</th><th>Anapara</th><th>Taksit</th></tr></thead>
 <tbody>
@@ -55,24 +55,24 @@ return [
 <tr><td>Balon ödemeli</td><td>Taksit − faiz − KKDF − BSMV; son ayda kalanın tamamı</td><td>(tutar − B / (1 + i)<sup>n</sup>) × i / (1 − (1 + i)<sup>−n</sup>); son taksit ≈ taksit + B</td></tr>
 </tbody>
 </table>
-<p><strong>Eşit anapara örneği:</strong> 100.000 TL, aylık %3, 12 ay, tüketici kredisi (KKDF ve BSMV %15). Her ay 8.333,33 TL anapara ödenir. 1. ay faiz 3.000,00 TL, KKDF 450,00 TL, BSMV 450,00 TL olduğundan ilk taksit <strong>12.233,33 TL</strong>; 2. taksit 11.908,33 TL; son ay anapara 8.333,37 TL, faiz 250,00 TL ve son taksit <strong>8.658,37 TL</strong>. Toplam faiz 100.000 × 0,03 × 13 / 2 = 19.500 TL, vergiler 5.850 TL, toplam geri ödeme <strong>125.350,00 TL</strong>. Aynı kredi eşit taksitle daha fazla faiz öder, çünkü anapara daha yavaş azalır.</p>
-<p><strong>Balon örneği:</strong> 100.000 TL, aylık %3, 12 ay, tüketici kredisi, son taksite 40.000 TL balon. Vergili oran %3,9; aylık taksit <strong>7.916,09 TL</strong>, son taksit balon dahil <strong>47.916,13 TL</strong>, toplam geri ödeme 134.993,12 TL. Taksit düşer, ancak balon tutarı vade boyunca faiz yürüttüğü için toplam maliyet eşit taksitli plandan yüksektir; araç farkı "toplam ödeme farkı" satırında gösterir.</p>
-<p>Balon tutarı 0 ile kredi tutarı arasında olmalı ve vade en az 2 ay olmalıdır; 0 girilirse plan eşit taksitliyle aynıdır. Balon ödemeli yapı mevzuatta tanımlanmış bir yöntem değil, piyasa uygulamasıdır. Her banka ve her tüketici kredisi bu yapıyı sunmaz; taşıt kredilerinde vade ve kredi/değer sınırları BDDK düzenlemeleriyle belirlenir. Ticari kredilerde ödeme planı bankayla serbestçe kararlaştırılır. Muhasebe kaydında her taksitteki faiz, KKDF ve BSMV ayrı ayrı gider yazılır; ödeme planı tablosu bu ayrımı ay ay verir.</p>
+<p><strong>Eşit anapara örneği:</strong> 100.000 TL, aylık %3, 12 ay, tüketici kredisi (KKDF ve BSMV %15). Her ay 8.333,33 TL anapara ödenir. 1. ay faiz 3.000,00 TL, KKDF 450,00 TL, BSMV 450,00 TL olduğundan ilk taksit <strong>12.233,33 TL</strong>; 2. taksit 11.908,33 TL; son ay anapara 8.333,37 TL, faiz 250,00 TL ve son taksit <strong>8.658,37 TL</strong>. Toplam faiz 100.000 × 0,03 × 13 / 2 = 19.500 TL, vergiler 5.850 TL, toplam geri ödeme <strong>125.350,00 TL</strong>. Eşit taksitte anapara daha yavaş azaldığı için faiz daha fazladır.</p>
+<p><strong>Balon örneği:</strong> 100.000 TL, aylık %3, 12 ay, tüketici kredisi, son taksite 40.000 TL balon. Vergili oran %3,9; aylık taksit <strong>7.916,09 TL</strong>, son taksit balon dahil <strong>47.916,13 TL</strong>, toplam geri ödeme 134.993,12 TL. Taksit düşer, ama balon tutarı vade boyunca faiz yürüttüğü için toplam maliyet eşit taksitli plandan yüksektir (araçta "toplam ödeme farkı" satırı).</p>
+<p>Balon tutarı 0 ile kredi tutarı arasında, vade en az 2 ay olmalıdır; 0 girilirse plan eşit taksitlidir. Balon ödeme mevzuatta tanımlı bir yöntem değil, piyasa uygulamasıdır ve her bankada yoktur; taşıt kredilerinde vade ve kredi/değer sınırları BDDK düzenlemeleriyle belirlenir. Ticari kredilerde ödeme planı bankayla serbestçe kararlaştırılır. Muhasebede her taksitteki faiz, KKDF ve BSMV ayrı gider yazılır; plan tablosu bu ayrımı ay ay verir.</p>
 
 <h2>Tahsis ücreti ve maliyet oranı</h2>
 <p>Bankalar kredi kullandırımında tahsis ücreti alabilir. Tüketici ve konut kredilerinde bu ücret, Finansal Tüketicilerden Alınacak Ücretlere İlişkin Usul ve Esaslar Hakkında Tebliğ (Sayı: 2020/7) md. 10/1 uyarınca kullandırılan kredi anaparasının <strong>binde 5'ini (BSMV hariç)</strong> geçemez. TCMB'nin 13.01.2026 tarihli Uygulama Talimatı md. 3(e) de sınırlanan ücretlere BSMV'nin dahil olmadığını belirtir; banka ücrete ayrıca BSMV ekler. BSMV oranı tüketici kredisinde <strong>%15</strong>'tir (98/11591 sayılı BKK eki Karar md. 1/1-ğ, 7345 sayılı CK: tüketici kredisi kapsamında lehe alınan paraların tamamı; tahsis ücreti de buna dahildir), ticari kredide %5'tir; üzerine kayıtlı konutu olmayan tüketicinin konut kredisinde ise tahsis ücretine de BSMV eklenmez (md. 29/1-y). Örneğin 100.000 TL'lik ihtiyaç kredisinde 500 TL ücret ve 75 TL BSMV, toplam 575 TL ödeme sınır içindedir. Araçta tahsis ücretini BSMV dahil (ödediğiniz tutar) ya da BSMV hariç girebilirsiniz; sınır kontrolü her durumda BSMV hariç tutarla yapılır ve aşım varsa uyarı verilir. Toplam maliyete BSMV dahil ödenen tutar girer. Tahsis ücreti peşin ödendiği için elinize geçen tutar azalır; araçtaki <strong>yıllık maliyet oranı</strong> bu net tutar ile taksitler arasındaki iç verim oranının yıllık bileşik karşılığıdır ve faiz, vergiler ile tahsis ücretinin toplam etkisini gösterir. Bankanın sözleşme öncesi bilgi formundaki yıllık maliyet oranı; sigorta, ekspertiz ve ipotek gibi ek masrafları da içerebileceği için farklı çıkabilir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Bankaların ilan ettiği oran genellikle vergiler hariç aylık akdi faizdir; araca bu oranı girin. Vergiler dahil oranı girerseniz vergiler iki kez sayılır.</li>
-<li>Tüketici kredilerinde vade üst sınırları BDDK düzenlemeleriyle tutara göre belirlenir; araç bu sınırları denetlemez.</li>
+<li>Bankaların ilan ettiği oran genellikle vergiler hariç aylık akdi faizdir; araca bu oranı girin, vergili oran girilirse vergiler iki kez sayılır.</li>
+<li>Tüketici kredisi vade sınırlarını BDDK belirler; araç bunları denetlemez.</li>
 <li>Erken kapamada kalan anapara ve o güne kadar işleyen faiz ödenir; tüketici kredilerinde erken ödeme indirimi 6502 sayılı Kanun md. 27'ye göre hesaplanır (konut finansmanında md. 37).</li>
-<li>Araç her ayı eşit dönem sayar; bankanın gün sayısına göre faiz hesabı ve ilk taksit tarihindeki kaymalar plana yansımaz. Sonuçlar bilgilendirme amaçlıdır; bankanın ödeme planı esastır.</li>
-<li>Taksit dışında hayat ve konut sigortası, ekspertiz, ipotek tesis ücreti gibi masraflar olabilir; bunlar plana dahil değildir.</li>
+<li>Araç her ayı eşit dönem sayar; bankanın gün esaslı faiz hesabı ve ilk taksit kaymaları plana yansımaz. Esas olan bankanın ödeme planıdır.</li>
+<li>Hayat ve konut sigortası, ekspertiz, ipotek tesis ücreti gibi masraflar plana dahil değildir.</li>
 <li>Faiz oranının tek başına etkisini görmek için <a href="/araclar/faiz-hesaplama">basit ve bileşik faiz</a> aracını kullanabilirsiniz.</li>
 </ul>
 
-<p>Krediyi vadesinden önce kapatmak için <a href="/araclar/kredi-erken-kapama-hesaplama">kredi erken kapama hesaplama</a>, kart borcu için <a href="/araclar/kredi-karti-gecikme-faizi-hesaplama">kredi kartı gecikme faizi hesaplama</a> aracını kullanabilirsiniz. Taşıt ya da makine alımında banka kredisini finansal kiralama teklifiyle karşılaştırmak için <a href="/araclar/leasing-kredi-karsilastirma">leasing mi kredi mi karşılaştırma</a> aracına bakın.</p>
+<p>Krediyi vadesinden önce kapatmak için <a href="/araclar/kredi-erken-kapama-hesaplama">kredi erken kapama hesaplama</a>, kart borcu için <a href="/araclar/kredi-karti-gecikme-faizi-hesaplama">kredi kartı gecikme faizi hesaplama</a> aracını kullanabilirsiniz. Krediyi finansal kiralamayla karşılaştırmak için <a href="/araclar/leasing-kredi-karsilastirma">leasing mi kredi mi karşılaştırma</a> aracına bakın.</p>
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6802&amp;MevzuatTur=1&amp;MevzuatTertip=3">6802 sayılı Gider Vergileri Kanunu</a> md. 28–33 (BSMV) ve md. 29/1-(y) (konut kredisi istisnası, 7491 sayılı Kanun md. 6 ile değişik; konut finansmanı kuruluşları <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6362&amp;MevzuatTur=1&amp;MevzuatTertip=5">6362 sayılı Kanun</a> md. 57/2) ve 98/11591 sayılı BKK eki Karar (7345 sayılı CK ile değişik); 88/12944 sayılı Kaynak Kullanımını Destekleme Fonu Hakkında Karar; tüketici kredilerinde %15 KKDF için 2010/974 sayılı BKK (KKDF Tebliği No: 6); ticari TL kredilerde KKDF oranını belirleyen 10094 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/07/20250718.htm">RG 18.07.2025, sayı 32959</a>; döviz ve altın kredilerinde %1); <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&amp;MevzuatTur=1&amp;MevzuatTertip=5">6502 sayılı Tüketicinin Korunması Hakkında Kanun</a> md. 22 ve devamı (tüketici kredisi ve konut finansmanı sözleşmeleri); TCMB 2020/7 sayılı Tebliğ md. 10/1 (tahsis ücreti sınırı, BSMV hariç) ve 13.01.2026 tarihli Uygulama Talimatı md. 3(e). Oranlar son kontrol tarihi 02.12.2026 itibarıyla yazılmıştır; kredi kullanmadan önce bankanızın sözleşme öncesi bilgi formunu esas alın.</p>
 HTML,

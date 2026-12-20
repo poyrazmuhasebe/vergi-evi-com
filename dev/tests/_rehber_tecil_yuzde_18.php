@@ -122,7 +122,9 @@ $eq('oran sayfası: %18 rehberine tek bağlantı, kurulumdaki içerik varsayıla
 // 0130: eski varsayılanı taşıyan oran sayfası güncellenir; panelden düzenlenmiş sayfaya dokunulmaz ve not düşülür; ikinci koşu bir şey değiştirmez
 $tcMig = require ROOT_PATH . '/database/migrations/0130_yuzde_18_tecil_rehberi.php';
 $tcSakla = $tcDb->fetch("SELECT id, content, updated_at FROM pages WHERE section = 'oranlar' AND slug = ?", [$tcOranSlug]);
-$tcEski = str_replace(' Başvuru adımları ve örnek hesap ' . $tcBag . ' rehberindedir.', '', $tcOranVars);
+// 0150 sadeleştirmesinden önceki dondurulmuş metinden geri kurulur
+$tc0150Oncesi = require ROOT_PATH . '/database/migrations/veri/0150_onceki_metinler.php';
+$tcEski = str_replace(' Başvuru adımları ve örnek hesap ' . $tcBag . ' rehberindedir.', '', (string) ($tc0150Oncesi[$tcOranSlug] ?? $tcOranVars));
 $eq('0130: geri kurulan eski oran sayfası metni göçteki özetle aynı', hash('sha256', rtrim($tcEski)),
     '820db8b7de79b8559a99461efbcc0b9291f96bbd95515dee545a76b459ae9a33');
 $tcKos = static function () use ($tcMig, $tcDb): void {
@@ -187,12 +189,13 @@ $fgOzet = [
     'mali-musavir-e-donusum-bedeli' => '7e4fb0b3772659d77921297d315bb37ea3269cb74ce2c2176e52ae7679938fb6',
     $tcSlug => '0ab91ceb74a5c7eaafe5b52307b71eb977c4f7c507b5d1259b9d4f7a5f054d30',
 ];
-// Yeni varsayılandan eski varsayılanı geri kur: fotoğraf etiketleri eski çizim etiketlerine döner
+// Yeni varsayılandan eski varsayılanı geri kur: fotoğraf etiketleri eski çizim etiketlerine döner (0143 ve 0150 sadeleştirmelerinden önceki dondurulmuş metinlerden)
+$tc0143Oncesi = require ROOT_PATH . '/database/migrations/veri/0143_onceki_metinler.php';
 $fgEski = [];
 foreach ($fgEskiAlt as $slug => $altlar) {
     $fgEski[$slug] = preg_replace_callback('#<img src="/assets/img/rehber/' . preg_quote($slug, '#') . '-foto-([12])\.webp" alt="[^"]+" width="1200" height="675"#u',
         static fn (array $m): string => '<img src="/assets/img/rehber/' . $slug . '-' . $m[1] . '.webp" alt="' . $altlar[(int) $m[1] - 1]
-            . '" width="1200" height="671"', (string) $tcRehber[$slug][1]);
+            . '" width="1200" height="671"', (string) ($tc0143Oncesi[$slug] ?? $tc0150Oncesi[$slug] ?? $tcRehber[$slug][1]));
 }
 $eq('0131: geri kurulan eski rehber metinleri göçteki özetlerle aynı',
     array_map(static fn (string $t): string => hash('sha256', rtrim($t)), $fgEski), $fgOzet);

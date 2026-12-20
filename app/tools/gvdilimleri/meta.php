@@ -62,7 +62,6 @@ return [
 <li>Dilimler yıllık matraha uygulanır. Aylık bordroda yıl başından itibaren kümülatif matrah izlenir; çalışan yıl içinde üst dilime geçtikçe kesinti artar.</li>
 <li>Bir üst dilime geçmek tüm gelirin yüksek oranla vergilenmesi demek değildir; yalnızca sınırı aşan kısım yüksek oranla vergilenir.</li>
 <li>Asgari ücrete isabet eden gelir vergisi ücretlerde istisnadır; bu tablo istisna uygulanmadan önceki tarifeyi gösterir.</li>
-<li>Tarife her yıl yeniden değerleme oranına göre güncellenir. Geçmiş yılların beyanında o yılın tarifesi kullanılır.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

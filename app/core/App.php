@@ -192,6 +192,7 @@ final class App
         $r->get('/kurum-numaralari', [\App\Controllers\KurumController::class, 'index']);
         $r->get('/kurum-numaralari/numaralar', [\App\Controllers\KurumController::class, 'numaralar']); // JSON; oturumsuz
         $r->post('/kurum-numaralari/talep', [\App\Controllers\KurumController::class, 'talep'], [$csrf]);
+        $r->get('/kurum-numaralari/il/{il}', [\App\Controllers\KurumController::class, 'il']); // il sayfası; kurumu olmayan il 404
         $r->get('/kurum-numaralari/{slug}', [\App\Controllers\KurumController::class, 'goster']); // kurum sayfası; numaralar/talep ayrılmış (KurumRehberi::AYRILMIS_SLUGLAR)
         $r->get('/beyanname-takvimi', [\App\Controllers\TakvimController::class, 'index']);
         $r->get('/haberler', [\App\Controllers\HaberController::class, 'index']);
@@ -252,6 +253,7 @@ final class App
                 $r->post('/kurum-talepleri/temizle', [\App\Controllers\Admin\KurumTalepleriController::class, 'cleanup']);
                 $r->match(['GET', 'POST'], '/kurum-talepleri/{id}', [\App\Controllers\Admin\KurumTalepleriController::class, 'show']);
                 $r->get('/kurum-numaralari', [\App\Controllers\Admin\KurumlarController::class, 'index']);
+                $r->get('/kurum-numaralari/gib-kontrol', [\App\Controllers\Admin\KurumlarController::class, 'gibKontrol']);
                 $r->match(['GET', 'POST'], '/kurum-numaralari/yeni', [\App\Controllers\Admin\KurumlarController::class, 'edit']);
                 $r->match(['GET', 'POST'], '/kurum-numaralari/{id}', [\App\Controllers\Admin\KurumlarController::class, 'edit']);
                 $r->get('/beyanname-takvimi', [\App\Controllers\Admin\TakvimController::class, 'index']);

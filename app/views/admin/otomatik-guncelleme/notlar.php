@@ -35,7 +35,7 @@ $turAd = [
     'uygulandi' => 'Otomatik uygulandı', 'onay_bekliyor' => 'Onay bekliyor', 'karantina' => 'Karantina', 'golge_alarm' => 'Gölge alarmı',
     'golge_yapilamadi' => 'Gölge yapılamadı', 'hata' => 'Kaynak hatası', 'eksik' => 'Eksik veri', 'okunamadi' => 'Okunamadı',
     'ardisik_hata' => 'Art arda hata', 'duzeldi' => 'Kaynak düzeldi', 'oneri_eskidi' => 'Eskimiş öneri', 'metin_tutarsiz' => 'Metin tutarsızlığı',
-    'ozet' => 'Gece özeti', 'on_deneme' => 'Ön deneme',
+    'ozet' => 'Gece özeti', 'on_deneme' => 'Ön deneme', 'kurum_rehberi' => 'Kurum rehberi kontrolü',
 ];
 $kategoriAd = ['A' => 'kaynak okunamadı / yapı değişti', 'B' => 'biçim bozuk ya da birim/ölçek hatası', 'C' => 'süreklilik bozuk', 'D' => 'makul aralık dışı',
     'E' => 'kaynaklar çelişiyor', 'F' => 'gölge denetimi başarısız (bir araç bozuldu)', 'H' => 'yayımlanmış ama alınamadı'];

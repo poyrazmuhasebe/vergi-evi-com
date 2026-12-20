@@ -113,8 +113,10 @@ $rbMig = require ROOT_PATH . '/database/migrations/0129_bilgi_fisi_ve_e_donusum_
 $rbSakla = $rbDb->fetchAll("SELECT id, slug, content, updated_at FROM pages WHERE section = 'rehber'
     AND slug IN ('kagit-fatura-kalkiyor-2027', 'sahis-sirketi-nasil-kurulur', 'limited-sirket-nasil-kurulur')");
 $rbEskiCumle = '<p>598 Sıra No.lu VUK Genel Tebliği ile 1 Ocak 2027\'den itibaren e-Belge mevzuatındaki "bilgi fişi" tanımı ve bilgi fişinin e-Arşiv fatura çıktısı ya da sevk irsaliyesi yerine kullanılabildiği haller kaldırılmıştır. Perakende satışlarda verilen yazar kasa (ÖKC) fişi ve perakende satış fişi ise kaldırılmamıştır. Ayrıntılar <a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a> rehberindedir. Fatura';
-// Eski varsayılan: yeni cümle geri alınır (sha256 özeti 0129'daki ile tutmalı)
-$rbKagitEski = str_replace($rbEskiCumle, '<p>Perakende satışlarda düzenlenen kâğıt fişlerin de kaldırılacağına ilişkin iddialar resmî bir kaynakla doğrulanamamıştır; bu konu netleşmemiştir. Fatura', $rbKagit);
+// Eski varsayılan: yeni cümle geri alınır (sha256 özeti 0129'daki ile tutmalı); 0150 sadeleştirmesinden önceki dondurulmuş metinden kurulur
+$rb0150Oncesi = require ROOT_PATH . '/database/migrations/veri/0150_onceki_metinler.php';
+$rbKagitEski = str_replace($rbEskiCumle, '<p>Perakende satışlarda düzenlenen kâğıt fişlerin de kaldırılacağına ilişkin iddialar resmî bir kaynakla doğrulanamamıştır; bu konu netleşmemiştir. Fatura',
+    (string) ($rb0150Oncesi['kagit-fatura-kalkiyor-2027'] ?? $rbKagit));
 $eq('0129: geri kurulan eski kâğıt fatura metni göçteki özetle aynı', hash('sha256', rtrim($rbKagitEski)),
     '04b97b125b32141238e942a4e63d68ca57c310037f0a29155f3ab84bee3a2586');
 $rbDb->query("UPDATE pages SET content = ? WHERE section = 'rehber' AND slug = 'kagit-fatura-kalkiyor-2027'", [$rbKagitEski]);

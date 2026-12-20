@@ -16,7 +16,7 @@ use App\Core\Tax;
  * TÜFE (2025=100) ve Yİ-ÜFE (2003=100) aylık endeks düzeyleri → enflasyon_tufe_tablosu, yiufe_tablosu {"YYYY-AA": endeks}.
  *
  * Kaynak: TCMB EVDS resmî web servisi (belgelenmiş uç): GET https://evds3.tcmb.gov.tr/igmevdsms-dis/series=A-B&startDate=GG-AA-YYYY
- * &endDate=GG-AA-YYYY&type=json, API anahtarı İSTEK BAŞLIĞINDA "key". Seriler: TP.TUKFIY2025.GENEL, TP.TUFE1YI.T1.
+ * &endDate=GG-AA-YYYY&type=json, API anahtarı İSTEK BAŞLIĞINDA "key". Seriler: TP.TUKFIY2025.GENEL, TP.YURTICIUFE.BE36.
  * Belgesiz iç uçlar (ör. /igmevdsms-dis/fe) KULLANILMAZ.
  * Anahtar: Site Ayarları `evds_api_anahtari` (yoksa config `evds_api_anahtari`). Anahtar ASLA mesaja/günlüğe/geçmişe yazılmaz.
  * Anahtar boşsa: TÜİK bülten listesine bakar; tablolar güncelse "güncel", yeni ay yayımlanıp tabloda yoksa ya da liste okunamazsa
@@ -34,7 +34,7 @@ final class TcmbEvdsEndeks implements Kaynak
     /** param => [EVDS seri kodu, yanıt alanı, TÜİK bülten başlığı] */
     public const SERILER = [
         'enflasyon_tufe_tablosu' => ['TP.TUKFIY2025.GENEL', 'TP_TUKFIY2025_GENEL', TuikBulten::TUFE],
-        'yiufe_tablosu' => ['TP.TUFE1YI.T1', 'TP_TUFE1YI_T1', TuikBulten::YIUFE],
+        'yiufe_tablosu' => ['TP.YURTICIUFE.BE36', 'TP_YURTICIUFE_BE36', TuikBulten::YIUFE],
     ];
     public const KIRA = 'kira_artis_tablosu';
     /** TÜİK çapraz denetimi yalnız EVDS isteğinden sonra bu kadar süre kaldıysa yapılır (kaynak başına ≤ 10 sn). */

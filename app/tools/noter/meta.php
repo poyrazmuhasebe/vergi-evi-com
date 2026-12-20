@@ -36,7 +36,7 @@ return [
 </tbody>
 </table>
 <p>* İhtarname harcı: Harçlar Kanunu Genel Tebliği (Seri No: 98, Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) ekindeki (2) sayılı tarifenin II-2 sırası, "her nevi tebliğ … ihbar, ihtar ve protestolardan muhataba tebliğ edilecek beher nüsha" için 2026 tutarı 411,60 TL'dir.</p>
-<p>Taşınmaz satış sözleşmesini noter düzenlediğinde ücret farklıdır: satış değerinin binde 1'i, en az 500 TL en çok 4.000 TL. Noter bu işlemde başka ücret alamaz; tapu harcı ve döner sermaye ücreti ayrıca ödenir.</p>
+<p>Taşınmaz satış sözleşmesini noter düzenlediğinde ücret farklıdır: satış değerinin binde 1'i, en az 500 TL en çok 4.000 TL. Başka noter ücreti alınmaz; tapu harcı ve döner sermaye ücreti ayrıca ödenir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p><strong>Araç satışı:</strong> 750.000 TL'lik bir otomobil, satış sözleşmesi tek sayfa.</p>
@@ -56,10 +56,10 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Sayfa sayısı, noterin yazdığı belgenin tüm nüshalarındaki sayfaların toplamıdır (asıl, dairede kalan, taraflara verilen örnekler). Noterler çoğu işlemde birden fazla nüsha düzenler; kesin sayı için noterliğe sorun.</li>
+<li>Sayfa sayısı, noterin yazdığı belgenin tüm nüshalarındaki sayfaların toplamıdır (asıl, dairede kalan, taraflara verilen örnekler). Kesin sayıyı noterlik söyler.</li>
 <li>Vekâletnamede ve araç satışında damga vergisi ayrıca alınabilir; araç bu işlemlerde damga vergisini hesaplamaz.</li>
 <li>Noterlik dairesi dışında yapılan işlemlerde gerekli yol giderleri ve yol ödeneği (2026'da her iş için günlük 319,60 TL); mahkeme, sulh ceza hâkimliği veya Cumhuriyet başsavcılığının istediği evrak aslının fiziken teslimi gerektiğinde ise 26.08.2026 tarihli değişiklikle her bir teslim görevi için en çok 750 TL yol masrafı; çeviri gereken belgelerde çevirme ücreti (sayfa başına 667,67 TL) eklenir.</li>
-<li>Tarife tutarları her yıl yeniden belirlenir. 2026 harç tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile %18,95 artırılmıştır. 01.01.2027'den itibaren 2027 Noterlik Ücret Tarifesi ve yeni Harçlar Kanunu Genel Tebliği uygulanacağından bu sayfadaki tutarlar o tarihte güncellenmelidir; 2027 tarifeleri yayımlanana kadar sayfa 2026 tutarlarını gösterir.</li>
+<li>Tarife tutarları her yıl yeniden belirlenir. 2026 harç tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile %18,95 artırılmıştır. 01.01.2027'den itibaren 2027 tarifeleri uygulanır; yayımlanana kadar sayfa 2026 tutarlarını gösterir.</li>
 <li>Gayrimenkul satışındaki tapu harcı için <a href="/araclar/tapu-harci-hesaplama">tapu harcı hesaplamasını</a>, sözleşmelerdeki damga vergisi için <a href="/araclar/damga-vergisi-hesaplama">damga vergisi hesaplamasını</a> kullanabilirsiniz.</li>
 </ul>
 

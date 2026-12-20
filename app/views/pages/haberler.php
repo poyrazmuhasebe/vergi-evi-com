@@ -14,11 +14,12 @@ $notBelirsiz = false;
 ?>
 <div class="container">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <header class="section-head liste-bas">
+  <?php $bant = \App\Core\PageImages::banner('genel', 'haberler', 'list'); ?>
+  <header class="section-head liste-bas<?= $bant !== '' ? ' has-bant liste-bant' : '' ?>"><?= $bant ?><div>
     <h1>Resmî kurum haberleri ve duyuruları</h1>
     <p class="lead">Asıl metin ve bağlayıcı hâli kurumun sitesindedir; burada yalnız başlık, tarih ve kurumun sayfasına bağlantı yer alır.
     Liste her gece şu kurumların kendi sitelerinden (gov.tr) derlenir: <?= e($kurumlarTam ?? '') ?>.</p>
-  </header>
+  </div></header>
 
   <?php if (!empty($kartlar)): ?>
   <aside class="rdy-kartlar" aria-label="Kurumların kendi duyuru sayfaları">

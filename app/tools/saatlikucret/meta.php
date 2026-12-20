@@ -13,7 +13,7 @@ return [
     'intro' => 'Aylık ücret hafta tatili dahil bütün ayı karşıladığı için saatlik ücret, aylığın ayda düşen normal çalışma saatlerine bölünmesiyle bulunur; brüt girişte kesintilerden sonraki net saatlik ücret de görünür.',
     'content' => <<<'HTML'
 <h2>Saatlik ücret nasıl hesaplanır?</h2>
-<p>Aylık ücret, hafta tatili dahil ayın 30 gününü karşılar (4857 sayılı İş Kanunu md. 46, 49). Haftalık en çok 45 saatlik normal çalışma (md. 63) haftanın 6 iş gününe bölündüğünde günlük çalışma 7,5 saat olur. Aylık ücret bu yüzden <strong>30 × 7,5 = 225</strong> saate bölünerek saatlik ücrete çevrilir.</p>
+<p>Aylık ücret, hafta tatili dahil ayın 30 gününü karşılar (4857 sayılı İş Kanunu md. 46, 49). Haftalık en çok 45 saatlik normal çalışma (md. 63) haftanın 6 iş gününe bölündüğünde günlük çalışma 7,5 saat olur. Bu yüzden aylık ücret <strong>30 × 7,5 = 225</strong> saate bölünür.</p>
 <p>225 sayısı kanunda yazmaz; Yargıtay 9. Hukuk Dairesi kararlarında aylık ücretin 225'e, günlük ücretin 7,5'e bölünmesi yerleşik uygulamadır. Saat ücretiyle çalışan işçinin hafta tatili ücreti de saat ücretinin 7,5 katıdır (md. 49/3).</p>
 
 <h2>Formül</h2>
@@ -31,7 +31,7 @@ return [
 
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Asgari ücret (2026):</strong> 33.030 TL brüt ücretin günlük karşılığı 33.030 ÷ 30 = <strong>1.101,00 TL</strong>, saatlik karşılığı 33.030 ÷ 225 = <strong>146,80 TL</strong>'dir. Net asgari ücret 28.075,50 TL'nin saatlik karşılığı 124,78 TL'dir.</p>
-<p><strong>Brüt 45.000 TL:</strong> Günlük 1.500,00 TL, saatlik 200,00 TL, haftalık 10.500,00 TL. Ocak ayında SGK ve işsizlik primi, gelir vergisi ve damga vergisi düşüldükten sonra net ücret 36.632,98 TL olduğundan net saatlik ücret 36.632,98 ÷ 225 = <strong>162,81 TL</strong> olur.</p>
+<p><strong>Brüt 45.000 TL:</strong> Günlük 1.500,00 TL, saatlik 200,00 TL, haftalık 10.500,00 TL. Ocak ayında kesintiler sonrası net ücret 36.632,98 TL olduğundan net saatlik ücret 36.632,98 ÷ 225 = <strong>162,81 TL</strong> olur.</p>
 <p><strong>Yer altı maden işçisi:</strong> Haftalık süre 37,5 saat, günlük 6,25 saattir; bölen 6,25 × 30 = 187,5. Brüt 60.000 TL ücretin saatlik karşılığı 320,00 TL, günlük karşılığı 2.000,00 TL'dir.</p>
 <p><strong>Ters yön:</strong> Saat ücreti 250 TL olan tam süreli işçinin aylık karşılığı 250 × 225 = 56.250,00 TL'dir.</p>
 

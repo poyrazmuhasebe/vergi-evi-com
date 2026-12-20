@@ -17,10 +17,11 @@ $meta = static function (array $p, bool $topic = true) use ($dt): string {
 ?>
 <div class="container">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <header class="section-head liste-bas">
+  <?php $bant = \App\Core\PageImages::banner('genel', 'rehber', 'list'); ?>
+  <header class="section-head liste-bas<?= $bant !== '' ? ' has-bant liste-bant' : '' ?>"><?= $bant ?><div>
     <h1><?= e($konu !== '' ? $konuAdi . ' rehberleri' : $title) ?></h1>
     <p class="lead"><?= e($desc) ?></p>
-  </header>
+  </div></header>
   <?php if ($total === 0): ?>
     <p class="muted">Bu bölümde henüz yayımlanmış sayfa yok.</p>
   <?php else: ?>

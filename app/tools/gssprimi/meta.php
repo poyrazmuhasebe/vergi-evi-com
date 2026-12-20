@@ -37,7 +37,7 @@ return [
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Aralık 2026:</strong> 33.030 × %6 = <strong>1.981,80 TL</strong> aylık prim. 2026 yılının tamamı için 12 × 1.981,80 = <strong>23.781,60 TL</strong>.</p>
 <p><strong>Geçmiş dönem:</strong> 2025 yılında brüt asgari ücret 26.005,50 TL'dir. Kasım 2025 primi 26.005,50 × %3 = <strong>780,17 TL</strong>, Aralık 2025 primi 26.005,50 × %6 = <strong>1.560,33 TL</strong>'dir.</p>
-<p><strong>Gelir testi:</strong> Hanenin aylık toplam geliri 30.000 TL ve hanede 3 kişi varsa kişi başı gelir 10.000 TL'dir. 2026 eşiği 33.030 ÷ 3 = 11.010 TL olduğundan kişi başı gelir eşiğin altında kalır ve prim devletçe ödenir. Aynı hesapta gelir 45.000 TL ve hane 4 kişi olsaydı kişi başı gelir 11.250 TL ile eşiği aştığı için aylık prim 1.981,80 TL olurdu.</p>
+<p><strong>Gelir testi:</strong> Hanenin aylık toplam geliri 30.000 TL ve hanede 3 kişi varsa kişi başı gelir 10.000 TL'dir. 2026 eşiği 33.030 ÷ 3 = 11.010 TL olduğundan prim devletçe ödenir. Gelir 45.000 TL, hane 4 kişi olsaydı kişi başı 11.250 TL eşiği aşar, aylık prim 1.981,80 TL olurdu.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>

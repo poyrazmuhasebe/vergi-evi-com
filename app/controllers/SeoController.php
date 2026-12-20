@@ -64,6 +64,10 @@ final class SeoController extends Controller
         $add('page:kurum-numaralari', '/kurum-numaralari', $max([
             $value('SELECT MAX(updated_at) FROM kurumlar WHERE is_active = 1'), $value('SELECT MAX(updated_at) FROM kurum_numaralari'),
         ]));
+        // İl sayfaları (/kurum-numaralari/il/{il}): yalnız yayımlanan kurumu olan iller; lastmod ilin kurumlarının en yenisi
+        foreach (\App\Core\KurumRehberi::iller(\App\Core\KurumRehberi::publicData()) as $ilSlug => $ilVeri) {
+            $add('kurum-il:' . $ilSlug, '/kurum-numaralari/il/' . $ilSlug, $max(array_map([\App\Core\KurumRehberi::class, 'sonGuncelleme'], $ilVeri['kurumlar'])));
+        }
         // Kurum sayfaları (/kurum-numaralari/{slug}): ince içerik (KurumRehberi::inceMi, noindex) dışarıda; lastmod kurum + numaraları
         foreach (\App\Core\KurumRehberi::publicData() as $k) {
             if (($k['slug'] ?? '') !== '' && !\App\Core\KurumRehberi::inceMi($k)) {

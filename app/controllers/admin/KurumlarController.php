@@ -139,4 +139,37 @@ final class KurumlarController extends AdminController
         $nums = !empty($k['id']) ? $db->fetchAll('SELECT * FROM kurum_numaralari WHERE kurum_id = ? ORDER BY sort_order, id', [(int) $k['id']]) : [];
         $this->view('admin/kurumlar/edit', ['k' => $k, 'nums' => $nums, 'error' => $error]);
     }
+
+    /**
+     * GET /kurum-numaralari/gib-kontrol[?kosu=ID]: aylık GİB rehberi kontrolünün son koşuları ve seçili koşunun farkları (uygulanan,
+     * onay bekleyen, bilgi). Salt okunur: onay bekleyen değişiklikler kurum düzenleme ekranından elle işlenir.
+     */
+    public function gibKontrol(Request $req): void
+    {
+        $this->requirePermission('icerik');
+        $db = Database::instance();
+        $kosular = [];
+        $secili = null;
+        if (\App\Core\KurumKontrol\Kontrol::tabloHazir($db)) {
+            $kosular = $db->fetchAll('SELECT id, donem, kapsam, kuru, baslangic, bitis, durum, mesaj, istek, uygulanan, bekleyen, geri_alindi
+                FROM kurum_rehberi_kosu ORDER BY id DESC LIMIT 24');
+            $id = $req->int('kosu');
+            if ($id <= 0) {
+                foreach ($kosular as $k) {
+                    if ($k['durum'] !== 'suruyor') {
+                        $id = (int) $k['id'];
+                        break;
+                    }
+                }
+            }
+            if ($id > 0) {
+                $secili = $db->fetch('SELECT * FROM kurum_rehberi_kosu WHERE id = ?', [$id]);
+                if ($secili) {
+                    $a = json_decode((string) $secili['ayrinti'], true);
+                    $secili['ayrinti'] = is_array($a) ? $a : [];
+                }
+            }
+        }
+        $this->view('admin/kurumlar/gib-kontrol', ['kosular' => $kosular, 'secili' => $secili]);
+    }
 }

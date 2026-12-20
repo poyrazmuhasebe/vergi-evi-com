@@ -13,13 +13,13 @@ return [
     'intro' => 'Hukuk davasında harç tek seferde ödenmez: açılışta başvurma ve peşin harç, değer artırılırsa ıslah harcı, kararda kalan harç, kanun yolunda ayrıca istinaf ya da temyiz harcı yatırılır. Tutarlar 492 sayılı Harçlar Kanunu\'na bağlı (1) sayılı tarifenin 2026 değerleridir.',
     'content' => <<<'HTML'
 <h2>Dava harcı nasıl hesaplanır?</h2>
-<p>Hukuk davalarında harç tek seferde ödenmez. Dava açılırken <strong>başvurma harcı</strong> ve <strong>peşin karar ve ilam harcı</strong> yatırılır, avukatla açılan davada vekâletname suret harcı eklenir. Bunlara ek olarak Hukuk Muhakemeleri Kanunu'nun 120. maddesine göre <strong>gider avansı</strong> istenir. Dava değeri sonradan artırılırsa ıslah (tamamlama) harcı, karar verildiğinde ise karar ve ilam harcının kalan kısmı ödenir.</p>
+<p>Hukuk davalarında harç tek seferde ödenmez. Dava açılırken <strong>başvurma harcı</strong> ve <strong>peşin karar ve ilam harcı</strong> yatırılır, avukatla açılan davada vekâletname suret harcı eklenir; ayrıca HMK md. 120'ye göre <strong>gider avansı</strong> istenir. Dava değeri sonradan artırılırsa ıslah (tamamlama) harcı, karar verildiğinde ise karar ve ilam harcının kalan kısmı ödenir.</p>
 <ol>
-<li><strong>Nispi harç:</strong> dava değeri × binde 68,31. Bu tutar 732,00 TL'den az olamaz.</li>
+<li><strong>Nispi harç:</strong> dava değeri × binde 68,31, en az 732,00 TL.</li>
 <li><strong>Peşin harç:</strong> nispi harcın dörtte biri. Ölüm ve cismani zarar nedeniyle açılan tazminat davalarında yirmide biridir (Harçlar Kanunu md. 28/a).</li>
 <li><strong>Başvurma harcı:</strong> mahkemeye göre maktu tutardır.</li>
 <li><strong>Gider avansı:</strong> 5 × taraf sayısı × tebligat ücreti + 530 TL (HMK Gider Avansı Tarifesi md. 4).</li>
-<li><strong>Karar harcı:</strong> hükmedilen tutar üzerinden nispi harç hesaplanır, ödenen peşin harç düşülür ve kalan bakiye bulunur.</li>
+<li><strong>Karar harcı:</strong> hükmedilen tutarın nispi harcından ödenen peşin harç düşülür, kalan bakiyedir.</li>
 </ol>
 
 <h2>Formüller</h2>
@@ -55,13 +55,13 @@ return [
 <ul>
 <li><strong>Harcın tamamını peşin ödemek:</strong> açılışta nispi harcın yalnız dörtte biri ödenir; kalanı karar sonrasında istenir.</li>
 <li><strong>Islah harcını yeni değerin tamamı üzerinden hesaplamak:</strong> yalnız artırılan kısım harca tabidir.</li>
-<li><strong>Baro pulunu harç saymak:</strong> vekâlet pulu baroya ödenir, harç değildir; açılışta yatırılan toplama girer ama harç toplamında yer almaz.</li>
-<li><strong>Yılı karıştırmak:</strong> harç, ödendiği yılın tarifesiyle alınır. Islah ya da karar ertesi yıla kalırsa yeni yılın tutarları uygulanır.</li>
+<li><strong>Baro pulunu harç saymak:</strong> vekâlet pulu baroya ödenir; açılış toplamına girer, harç toplamına girmez.</li>
+<li><strong>Yılı karıştırmak:</strong> harç, ödendiği yılın tarifesiyle alınır; ertesi yıla kalan ıslah ya da kararda yeni yılın tutarları uygulanır.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=492&amp;MevzuatTur=1&amp;MevzuatTertip=5">492 sayılı Harçlar Kanunu</a> md. 16, 22, 27, 28, 30 ve 31 ile kanuna bağlı (1) sayılı tarifenin (A) bölümü; tutarlar Harçlar Kanunu Genel Tebliği (Seri No: 98), <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">Resmî Gazete 31.12.2025, sayı 33124</a> (5. mükerrer). Gider avansı: 6100 sayılı HMK md. 120 ve HMK Gider Avansı Tarifesi md. 4 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/10/20251028.htm">Resmî Gazete 28.10.2025, sayı 33061</a>; 2026'da yeni tarife yayımlanmadı). Son kontrol: 02.12.2026.</p>
-<p>Sonuçlar bilgilendirme amaçlıdır. Kesin tutarı mahkeme veznesi ve UYAP belirler. Harç muafiyetleri, adli yardım ile idari ve ceza yargısı harçları bu araçta hesaplanmaz. Avukatlık ücreti için <a href="/araclar/vekalet-ucreti-hesaplama">vekalet ücreti hesaplama</a>, icra takibi giderleri için <a href="/araclar/icra-masrafi-hesaplama">icra masrafı hesaplama</a>, dava öncesi faiz için <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Sonuçlar bilgilendirme amaçlıdır. Kesin tutarı mahkeme veznesi ve UYAP belirler. Harç muafiyetleri, adli yardım, idari ve ceza yargısı harçları hesaplanmaz. Avukatlık ücreti için <a href="/araclar/vekalet-ucreti-hesaplama">vekalet ücreti hesaplama</a>, icra takibi giderleri için <a href="/araclar/icra-masrafi-hesaplama">icra masrafı hesaplama</a>, dava öncesi faiz için <a href="/araclar/yasal-faiz-hesaplama">yasal faiz hesaplama</a> aracını kullanabilirsiniz.</p>
 HTML,
     'faq' => [
         ['q' => 'Dava açarken ne kadar harç yatırılır?', 'a' => 'Başvurma harcı, nispi harcın dörtte biri olan peşin harç ve avukatlı davada vekâletname suret harcı yatırılır. Bunlara gider avansı eklenir. 100.000 TL\'lik bir alacak davasında asliye mahkemesinde toplam yaklaşık 5.887,75 TL\'dir (baro vekâlet pulu dahil).'],

@@ -14,11 +14,11 @@ return [
     'intro' => 'Cari hesaba faiz işletirken faiz doğrudan tutardan değil adattan hesaplanır: adat, cari hesaptaki bakiyenin hesapta kaldığı gün sayısıyla çarpımıdır. Hareketler Excel\'den yapıştırılabilir.',
     'content' => <<<'HTML'
 <h2>Adat nedir, nasıl hesaplanır?</h2>
-<p>Adat, bir cari hesapta bakiyenin tutarı ile o bakiyenin hesapta kaldığı gün sayısının çarpımıdır. Ortaklarla, grup şirketleriyle ya da vadesi belirlenmemiş ticari ilişkilerde cari hesap bakiyesine faiz yürütülecekse faiz doğrudan tutar üzerinden değil, adat üzerinden hesaplanır. Böylece her gün değişen bakiye, kaldığı süre kadar faize katılmış olur. Uygulamada bu işleme <strong>adatlandırma</strong>, hesap dökümüne de <strong>adat cetveli</strong> denir.</p>
+<p>Adat, bir cari hesapta bakiyenin tutarı ile o bakiyenin hesapta kaldığı gün sayısının çarpımıdır. Ortaklarla, grup şirketleriyle ya da vadesi belirlenmemiş ticari ilişkilerde cari hesap bakiyesine faiz yürütülecekse faiz doğrudan tutar üzerinden değil, adat üzerinden hesaplanır. Uygulamada bu işleme <strong>adatlandırma</strong>, hesap dökümüne de <strong>adat cetveli</strong> denir.</p>
 <p>Araç hareketleri tarih sırasına dizer, her hareketten sonra oluşan bakiyeyi bulur ve bu bakiyenin bir sonraki harekete (son bakiye için kapanış tarihine) kadar kaç gün kaldığını sayar. Bakiye borç yönündeyse çarpım <strong>borç adatına</strong>, alacak yönündeyse <strong>alacak adatına</strong> yazılır. İki toplamın farkı net adattır.</p>
 
 <h2>Gün sayımı kuralı</h2>
-<p>Bir bakiyenin gün sayısı, iki tarih arasındaki takvim günü farkıdır: <strong>bakiyenin oluştuğu hareket günü sayılır, bir sonraki hareket günü sayılmaz</strong> (o gün yeni bakiyenin ilk günüdür). Son bakiye kapanış tarihine kadar, kapanış günü hariç sayılır. Örneğin 01.03 ile 31.03 arası 30 gündür. Kapanış gününü de faize katmak isterseniz kapanış tarihini bir gün ileri girin. Aynı gün birden fazla hareket varsa önceki bakiyeler 0 gün sayılır; yalnız günün son bakiyesi adat üretir.</p>
+<p>Bir bakiyenin gün sayısı, iki tarih arasındaki takvim günü farkıdır: <strong>bakiyenin oluştuğu hareket günü sayılır, bir sonraki hareket günü sayılmaz</strong> (o gün yeni bakiyenin ilk günüdür). Son bakiye kapanış tarihine kadar, kapanış günü hariç sayılır. Örneğin 01.03 ile 31.03 arası 30 gündür. Kapanış gününü katmak için tarihi bir gün ileri girin. Aynı gün birden fazla hareket varsa önceki bakiyeler 0 gün sayılır; yalnız günün son bakiyesi adat üretir.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -27,7 +27,7 @@ return [
 <li><code>faiz = net adat × yıllık oran / (gün esası × 100)</code></li>
 </ul>
 <p>Gün esası 365 seçildiğinde payda 36.500, 360 seçildiğinde 36.000 olur; 365 esasında artık yıl da 365 gün sayılır. Net adat borç yönündeyse faizi hesabın borçlusu öder ve faturayı hesabı tutan taraf düzenler; alacak yönündeyse tersi geçerlidir. Fatura özetinde faiz kuruşa yuvarlanarak matrah alınır, KDV bu matrah üzerinden hesaplanır.</p>
-<p>Aynı sonuç, her hareketin tutarını kapanış tarihine kalan günle çarpıp (borç artı, alacak eksi) toplayarak da bulunur. Bu yol adatı elle kontrol etmek için kullanılabilir.</p>
+<p>Aynı sonuç, her hareketin tutarını kapanış tarihine kalan günle çarpıp (borç artı, alacak eksi) toplayarak da bulunur. Elle kontrol için bu yol kullanılabilir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Kapanış tarihi 31.03.2026, yıllık oran %36, gün esası 365 olan bir ortak cari hesabı:</p>
@@ -53,7 +53,7 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Ortaklar ve ilişkili kişilerle cari hesaplarda uygulanacak faiz oranı emsallere uygun olmalıdır (KVK md. 13, transfer fiyatlandırması; ortaklara borç verilmesinde örtülü kazanç değerlendirmesi). Araç oran önermez, girilen oranla hesaplar.</li>
+<li>Ortaklar ve ilişkili kişilerle cari hesaplarda uygulanacak faiz oranı emsallere uygun olmalıdır (KVK md. 13, transfer fiyatlandırması; ortaklara borç verilmesinde örtülü kazanç değerlendirmesi). Araç oran önermez.</li>
 <li>Faiz geliri için düzenlenen faturada KDV doğar; oran genellikle genel orandır. Faiz bir mal teslimine bağlı vade farkı niteliğindeyse teslimin oranı uygulanır (KDVK md. 24/c).</li>
 <li>Bankaların kredili hesaplarındaki faiz hesabı farklı kurallara (valör günleri, BSMV, KKDF) tabi olabilir; bu araç ticari cari hesap adatı içindir.</li>
 </ul>

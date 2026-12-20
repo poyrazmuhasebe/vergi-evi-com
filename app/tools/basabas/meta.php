@@ -42,7 +42,7 @@ return [
 <tr><td>100.000 TL kâr için miktar</td><td>(300.000 + 100.000) ÷ 100</td><td>4.000 adet (1.000.000 TL)</td></tr>
 </tbody>
 </table>
-<p>Atölye ayda 5.000 adet satmayı planlıyorsa güvenlik marjı (5.000 − 3.000) ÷ 5.000 = <strong>%40</strong>'tır: satışlar %40'a kadar düşse bile zarar edilmez. Planlanan satışta kâr 5.000 × 100 − 300.000 = 200.000 TL, faaliyet kaldıracı 500.000 ÷ 200.000 = 2,5'tir. Bu, satışlardaki %10'luk bir artışın kârı yaklaşık %25 artıracağı anlamına gelir.</p>
+<p>Atölye ayda 5.000 adet satmayı planlıyorsa güvenlik marjı (5.000 − 3.000) ÷ 5.000 = <strong>%40</strong>'tır: satışlar %40'a kadar düşse bile zarar edilmez. Planlanan satışta kâr 5.000 × 100 − 300.000 = 200.000 TL, faaliyet kaldıracı 500.000 ÷ 200.000 = 2,5'tir. Yani satışlardaki %10'luk artış, kârı yaklaşık %25 artırır.</p>
 <p>Sonuç tam sayı çıkmadığında başabaş miktarı yukarı yuvarlanır. Örneğin sabit gider 100.000 TL, fiyat 75 TL ve değişken maliyet 42 TL ise başabaş miktarı 100.000 ÷ 33 = 3.030,30'dur; zarar etmemek için en az <strong>3.031 adet</strong> satılmalıdır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>

@@ -45,7 +45,7 @@ return [
 <li>Ödenecek = Tahakkuk eden vergi − geçici vergi − stopajlar</li>
 </ul>
 <p>İndirimli oranlar en fazla matrah kadar uygulanır: geçmiş yıl zararları matrahı küçülttüyse ihracat kazancının matrahı aşan kısmına indirim uygulanmaz. Asgari vergiden düşülen "alınmayan vergi" de bu sınırla hesaplanan tutardır.</p>
-<p>İhracat ve üretim alanlarına kazancın kendisi değil, <strong>matrah içindeki payı</strong> yazılır. Bu pay uygulamada oranlamayla bulunur: İndirimli orana tabi matrah = Kurumlar vergisi matrahı × (İhracat kazancı ÷ Ticari bilanço kârı); üretim kazancı için de aynı oranlama yapılır. Örneğin ticari bilanço kârı 10.000.000 TL, bunun 4.000.000 TL'si ihracat kazancı ve matrahı 7.500.000 TL olan şirkette ihracat alanına 7.500.000 × (4.000.000 ÷ 10.000.000) = 3.000.000 TL yazılır.</p>
+<p>İhracat ve üretim alanlarına kazancın kendisi değil, <strong>matrah içindeki payı</strong> yazılır. Bu pay, formüldeki oranlamayla bulunur. Örneğin ticari bilanço kârı 10.000.000 TL, bunun 4.000.000 TL'si ihracat kazancı ve matrahı 7.500.000 TL olan şirkette ihracat alanına 7.500.000 × (4.000.000 ÷ 10.000.000) = 3.000.000 TL yazılır.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>2026 hesap döneminde ticari bilanço kârı 10.000.000 TL, KKEG 500.000 TL, geçmiş yıl zararı 2.000.000 TL ve asgari matrahtan düşülemeyen istisna ve indirimleri 6.000.000 TL olan, genel orana tabi bir şirket yıl içinde 600.000 TL geçici vergi ödemiştir. Tabloda geçmiş yıl zararının asgari matrahtan düşüldüğü (Danıştay iptal kararı) ve düşülmediği (tebliğ görüşü) iki hesap yan yanadır.</p>
@@ -78,7 +78,7 @@ return [
 <li>2027 ve sonraki dönemlerde sanayi sicil belgeli ve fiilen üretim yapan kurumların münhasıran üretim faaliyetinden (zirai üretim yapan kurumların münhasıran zirai üretimden) elde ettikleri kazançlara %12,5 oran uygulanır ve bu kazanca ihracat indirimi ayrıca uygulanmaz (KVK md. 32/8, 7582 sayılı Kanun). 26 Seri No.lu tebliğ bunu genel orandan 12,5 puan indirim olarak uygular; halka arz indirimi önce uygulandığından halka arz edilen kurumda oran %10,5'tir. Ticari kârın yalnız bir kısmı üretimden geliyorsa indirim, matrahın üretim kazancı ÷ ticari bilanço kârı oranındaki kısmına uygulanır; birden fazla üretim faaliyetinin kâr ve zararları birlikte değerlendirilir, toplamı zararsa indirim yoktur.</li>
 <li>7599 sayılı Kanunun 11. maddesi (Resmî Gazete 10.12.2026, sayı 33456) kıymetli maden rafinerileri, petrol rafinerileri, tütün mamulleri ve alkollü içki üreticilerini md. 32/8'deki %12,5 oranın kapsamı dışına çıkardı. Değişiklik 2027 ve sonraki dönem kazançlarına uygulanır (özel hesap döneminde 2027'de başlayan dönem). Araç sektör ayrımı yapmaz; bu kurumlarda üretim kazancı alanını boş bırakın.</li>
 <li>%30 oranlı kurumların (finansal kurumlar, tasarruf finansman ve YİD/KÖİ şirketleri) 2027 ve sonrası üretim kazancına uygulanacak oran netleşmemiştir: kanun oranı %12,5 olarak belirlerken tebliğ 12,5 puan indirimden söz eder ve yalnız %25 oranlı örnek verir. Araç bu durumda hesap yapmaz.</li>
-<li>Yatırım teşvik belgeli indirimli vergi (KVK md. 32/A), yurt dışı vergi mahsubu ve özel hesap dönemleri hesaba katılmaz; sonuç tahminidir. Beyanname öncesi sonucu mali müşavirinizle kontrol edin.</li>
+<li>Yatırım teşvik belgeli indirimli vergi (KVK md. 32/A), yurt dışı vergi mahsubu ve özel hesap dönemleri hesaba katılmaz; sonuç tahminidir.</li>
 <li>Beyanname, hesap dönemini izleyen dördüncü ayın sonuna kadar verilir ve vergi aynı süre içinde ödenir; takvim yılında son gün 30 Nisan'dır.</li>
 </ul>
 

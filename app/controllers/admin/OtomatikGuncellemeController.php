@@ -305,6 +305,8 @@ final class OtomatikGuncellemeController extends AdminController
         foreach ($this->y()->kaynaklar() as $k) {
             $kaynakAdi[$k->kod()] = $k->ad();
         }
+        // Otomatik güncelleme kaynağı olmayan ama notlara yazan aylık kurum rehberi kontrolü
+        $kaynakAdi[\App\Core\KurumKontrol\Kontrol::KOD] = 'GİB kurum rehberi (aylık)';
         asort($kaynakAdi);
         $this->view('admin/otomatik-guncelleme/notlar', [
             'hazir' => $hazir, 'notlar' => $liste['kayitlar'], 'sayfa' => $liste['sayfa'], 'sayfaSayisi' => $liste['sayfa_sayisi'], 'toplam' => $liste['toplam'],

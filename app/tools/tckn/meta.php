@@ -8,7 +8,7 @@ return [
     'intro' => 'TC kimlik numarasının son iki hanesi ilk dokuz haneden türetilir; 11 haneli numara 10. ve 11. hane kurallarına uymuyorsa geçerli değildir. Numara yalnızca tarayıcınızda denetlenir, sunucuya gönderilmez.',
     'content' => <<<'HTML'
 <h2>TCKN doğrulama ne işe yarar?</h2>
-<p>TC kimlik numarası (TCKN), Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü tarafından her Türk vatandaşına verilen 11 haneli numaradır. Numaranın son iki hanesi, ilk dokuz haneden türetilen kontrol haneleridir. Bu yapı sayesinde bordro, fatura, sözleşme veya e-Arşiv faturası düzenlerken yazılan numaradaki tek hanelik hatalar ve yer değiştiren rakamlar büyük ölçüde yakalanır.</p>
+<p>TC kimlik numarası (TCKN), Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü tarafından her Türk vatandaşına verilen 11 haneli numaradır. Numaranın son iki hanesi, ilk dokuz haneden türetilen kontrol haneleridir. Böylece bordro, fatura, sözleşme ya da e-Arşiv faturasında tek hanelik hatalar ve yer değiştiren rakamlar büyük ölçüde yakalanır.</p>
 <p>Araç yalnızca <strong>algoritma kontrolü</strong> yapar. Sonucun "uygun" çıkması numaranın gerçekten verilmiş olduğunu, kime ait olduğunu veya kişinin sağ olduğunu göstermez. Kimlik doğrulaması gereken işlemlerde yetkili kurumların resmî sorgulama hizmetleri kullanılmalıdır.</p>
 
 <h2>Kişisel veri: numara sunucuya gönderilmez</h2>
@@ -24,7 +24,7 @@ return [
 <p>Formül olarak: <code>h10 = ((h1 + h3 + h5 + h7 + h9) × 7 − (h2 + h4 + h6 + h8)) mod 10</code> ve <code>h11 = (h1 + h2 + … + h10) mod 10</code>.</p>
 
 <h2>Örnek hesaplama</h2>
-<p>Yazılım testlerinde sık kullanılan, kurallara uyan örnek numara <code>10000000146</code> üzerinden adımlar şöyledir:</p>
+<p>Kurallara uyan örnek numara <code>10000000146</code> için adımlar:</p>
 <table>
 <thead><tr><th>Adım</th><th>Hesap</th><th>Sonuç</th></tr></thead>
 <tbody>
@@ -34,15 +34,15 @@ return [
 <tr><td>11. hane</td><td>(1 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 1 + 4) mod 10 = 6 mod 10</td><td>6</td></tr>
 </tbody>
 </table>
-<p>Hesaplanan 10. hane (4) ve 11. hane (6), numaranın son iki hanesiyle aynı olduğu için numara algoritmaya uygundur. Son haneyi 7 yaparak yazılan <code>10000000147</code> ise 11. hane kuralına takılır ve araç "11. hane 6 olmalıydı, 7 girildi" uyarısını verir.</p>
+<p>Hesaplanan 10. hane (4) ve 11. hane (6) son iki haneyle aynı olduğundan numara algoritmaya uygundur. Son haneyi 7 yaparak yazılan <code>10000000147</code> ise 11. hane kuralına takılır ve araç "11. hane 6 olmalıydı, 7 girildi" uyarısını verir.</p>
 <p>Son iki hane yer değiştirip <code>10000000164</code> yazılırsa bu kez 10. hane kuralı tutmaz: 10. hane 4 olmalıyken 6 girilmiştir. Araç ilk bozulan kuralı bildirir; hatanın hangi hanede olduğunu göstermez, numarayı belgeden yeniden okumak gerekir.</p>
-<p>Negatif fark örneği: tek sıradaki hanelerin toplamı 3, çift sıradakilerin toplamı 30 olsun. 3 × 7 − 30 = −9 bulunur. −9'un 10'a bölümünden pozitif kalan 1'dir; dolayısıyla 10. hane 1 olmalıdır.</p>
+<p>Negatif fark örneği: tek sıradaki hanelerin toplamı 3, çift sıradakilerin toplamı 30 olsun. 3 × 7 − 30 = −9 bulunur. −9'un 10'a bölümünden pozitif kalan 1'dir; 10. hane 1 olmalıdır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Gerçek kişilerde TCKN vergi kimlik numarası yerine de kullanılır. 10 haneli bir numara TCKN değil VKN'dir; onu VKN Doğrulama aracıyla kontrol edin.</li>
-<li>Yabancılara verilen ve 99 ile başlayan yabancı kimlik numaraları da 11 hanedir ve araç bunları da aynı kurallarla denetler. Ancak bu numaraların aynı kontrol kurallarına göre üretildiğini açıklayan resmî bir kaynak bulunamamıştır; yabancı kimlik numarasında "uygun değil" sonucu çıkarsa numarayı ikamet izni veya ilgili belgeden teyit edin.</li>
-<li>Kurallar rastgele hataların çoğunu yakalar, ancak tümünü yakalamaz. Kimlik bilgisi gerektiren işlemlerde nüfus cüzdanı veya resmî sorgu ile teyit edin.</li>
+<li>99 ile başlayan yabancı kimlik numaraları da 11 hanedir ve aynı kurallarla denetlenir; ancak bu kurallarla üretildiklerini açıklayan resmî bir kaynak bulunamamıştır. "Uygun değil" sonucu çıkarsa numarayı ikamet izni veya ilgili belgeden teyit edin.</li>
+<li>Kurallar rastgele hataların çoğunu yakalar, tümünü değil. Kimlik bilgisi gerektiren işlemlerde nüfus cüzdanı veya resmî sorgu ile teyit edin.</li>
 <li>Başkasına ait numarayı yalnızca hukuki bir dayanakla ve amaçla sınırlı olarak işleyin; listeleri e-posta veya açık tablolarla paylaşmaktan kaçının.</li>
 <li>GİB e-Arşiv Fatura Uygulaması Kılavuzu, TCKN'sini paylaşmak istemeyen veya TCKN'si olmayan nihai tüketiciye düzenlenen e-Arşiv faturada alıcı kimlik alanına <code>11111111111</code> yazılabileceğini belirtir. Bu gerçek bir kimlik numarası değildir ve kontrol kurallarına uymaz; araç bu numara için "uygun değil" sonucu verir.</li>
 </ul>

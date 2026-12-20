@@ -58,7 +58,6 @@ return [
 <li>Araç yıllık matrah üzerinden çalışır. Aylık bordroda gelir vergisi kümülatif matrahla hesaplanır ve asgari ücrete isabet eden vergi istisna edilir; bunun için <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a> aracını kullanın.</li>
 <li>Matrahınızın hangi dilime düştüğünü ve dilim başı birikimli vergiyi tablo hâlinde görmek için <a href="/araclar/gelir-vergisi-dilimleri">Gelir Vergisi Dilimleri</a> sayfasına, sonraki yılın tarifesi için <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri oran sayfasına</a> bakabilirsiniz.</li>
 <li>Ücret tarifesi, yalnızca ücret gelirinin vergilendirilmesinde kullanılır. Beyannamede ücret dışı gelirler de varsa genel tarife esas alınır.</li>
-<li>Hesaplanan vergiden yıl içinde kesilen stopajlar ve ödenen geçici vergiler mahsup edilir; ödenecek vergi bu mahsuptan sonra kalan tutardır.</li>
 <li>Beyan sırası şöyledir: önce yıl içindeki tüm beyana tabi gelirler toplanır, indirimler (bağış, sağlık, eğitim harcamaları, sigorta primleri vb.) düşülerek matrah bulunur. Bu araçla matrahın vergisi hesaplanır. Ardından kaynakta kesilen vergiler ve geçici vergiler düşülür. Mahsup sonrası kalan tutar ödenir, fazla kesilen tutar ise iade veya mahsup yoluyla geri alınır.</li>
 <li>Efektif oran, matrahın ne kadarının vergiye gittiğini gösterir; marjinal oran ise ek bir liralık gelirin hangi oranla vergileneceğini gösterir.</li>
 <li>Beyanname üzerinden ayrıca damga vergisi hesaplanır; bu araca dahil değildir.</li>

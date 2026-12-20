@@ -135,7 +135,7 @@ return [
         'ziya', 'aslı', 'duran', 'demirbaş', 'eren', 'fahri', 'aslan', 'burcu', 'bilgin', 'kalkan', 'erbaş', 'öner',
     ],
     // Kök + ek biçiminde ama olağan sözcük (kök listesi yerine sözcük listesine indirildi: "yasinin maaşı" addır)
-    'ekliSozcuk' => ['arife', 'tarhana'],
+    'ekliSozcuk' => ['arife', 'tarhana', 'alpu'],
     // Ad içeren yerleşik ifadeler (kişi değil): ad kontrolünden önce sorgudan çıkarılır.
     'ifadeler' => [
         'yunus emre', 'mimar sinan', 'fatih sultan mehmet', 'mustafa kemal', 'kemal paşa', 'mustafa kemal paşa', 'gazi osman paşa',
@@ -144,6 +144,9 @@ return [
         // vergi dairesi adları (kişi adı taşıyan ya da ad + ek gibi görünen; app/tools/vergidairesi/data.php ile tarandı)
         'yahya galip', 'muhammet karagüzel', 'koca seyit', 'süleyman nazif', 'cahit sıtkı tarancı', 'asım gündüz', 'hasan tahsin',
         'adil oral', 'şehit cihan güneş', 'ali fuat cebesoy', 'namık kemal', 'topçu meydanı', 'tunceli', 'kürtün',
+        // il vergi daireleri, üniversite ve saymanlık adları (GİB il rehberi; dev/tests/_rapor_verisi.php kurum adlarını tarar)
+        'y galip', 'süleyman demirel', 'necmettin erbakan', 'celal bayar', 'ömer halisdemir', 'bülent ecevit', 'izzet baysal', 'şerife bacı',
+        'topçu alay', 'topçu füze',
         // bitişik ad + soyad gibi görünen yer adları (bitişik ad-soyad kuralı; site içeriği ve vergi dairesi listesiyle tarandı)
         'çankaya',
     ],

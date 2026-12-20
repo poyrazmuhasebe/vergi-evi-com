@@ -12,8 +12,8 @@ return [
     'intro' => 'Repo, bono, tahvil ve fon getirisinden banka ya da aracı kurum GVK geçici 67. madde kapsamında stopaj keser; kesilen vergi nihaidir, ayrıca beyan gerekmez. Oran türe ve alış tarihine göre önerilir; aracı kurumunuz farklı uyguluyorsa onu girebilirsiniz.',
     'content' => <<<'HTML'
 <h2>Menkul kıymet getirisi ve stopajı nasıl hesaplanır?</h2>
-<p>Gerçek kişilerin repo, hazine bonosu, devlet tahvili, özel sektör tahvili, yatırım fonu gibi menkul kıymetlerden elde ettiği getiri, Gelir Vergisi Kanunu'nun geçici 67. maddesine göre banka ya da aracı kurum tarafından kaynakta vergilendirilir (stopaj). Kesilen vergi nihai vergidir; bu gelirler için ayrıca yıllık beyanname verilmez. Oran, menkul kıymetin türüne ve <strong>iktisap (alış) tarihine</strong> göre Cumhurbaşkanı kararlarıyla belirlenir ve son yıllarda sık değişmiştir.</p>
-<p>Repoda getiri anapara, yıllık oran ve gün sayısından; diğer kıymetlerde satış ya da itfa bedeli ile alış bedeli arasındaki farktan bulunur. Stopaj bu getiri üzerinden hesaplanır, zararda stopaj çıkmaz. Döviz cinsi ve dövize endeksli kıymetlerde matrah, alış ve satış bedellerinin TL karşılıkları arasındaki farktır; araçta TL tutarları girin.</p>
+<p>Gerçek kişilerin repo, hazine bonosu, devlet tahvili, özel sektör tahvili, yatırım fonu gibi menkul kıymetlerden elde ettiği getiri, Gelir Vergisi Kanunu'nun geçici 67. maddesine göre banka ya da aracı kurum tarafından kaynakta vergilendirilir (stopaj). Kesilen vergi nihaidir; ayrıca beyanname verilmez. Oran, menkul kıymetin türüne ve <strong>iktisap (alış) tarihine</strong> göre Cumhurbaşkanı kararlarıyla belirlenir.</p>
+<p>Repoda getiri anapara, yıllık oran ve gün sayısından; diğer kıymetlerde satış ya da itfa bedeli ile alış bedeli arasındaki farktan bulunur. Zararda stopaj çıkmaz. Döviz cinsi ve dövize endeksli kıymetlerde matrah, alış ve satış bedellerinin TL karşılıkları arasındaki farktır; araçta TL tutarları girin.</p>
 
 <h2>Formül</h2>
 <table>
@@ -64,7 +64,7 @@ return [
 <li>4936 sayılı CK (DİBS %0, 22.12.2021'den itibaren iktisap); 11444 sayılı CK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/06/20260620.htm">RG 20.06.2026/33286</a>; DİBS ve kamu kira sertifikalarında %0 oranın 31.12.2026'ya uzatılması)</li>
 <li>GİB, GVK Geçici 67. Madde Uygulaması Gerçek Kişilere Yönelik Vergi Rehberi (Şubat 2026, Yayın No 598)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Önerilen oranlar yürürlükteki stopaj oranlarıdır; aracı kurumun uyguladığı oran esastır. Son kontrol: 15.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</strong> Esas olan aracı kurumun uyguladığı orandır. Son kontrol: 15.12.2026.</p>
 
 <h2>Faiz getirisi ve kâr payında vergi</h2>
 <ul>

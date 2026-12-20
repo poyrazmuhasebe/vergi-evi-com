@@ -11,8 +11,8 @@ return [
     'intro' => 'Enflasyon düzeltmesinde parasal olmayan her kalemin tutarı, bilanço ayı Yİ-ÜFE endeksinin kayıt ayı endeksine bölünmesiyle bulunan katsayıyla çarpılır; düzeltme farkı 698 hesaba aktarılır.',
     'content' => <<<'HTML'
 <h2>Enflasyon düzeltmesi katsayısı nedir?</h2>
-<p>Enflasyon düzeltmesi, Vergi Usul Kanunu'nun mükerrer 298. maddesinin (A) fıkrasına göre parasal olmayan kıymetlerin (stoklar, maddi ve maddi olmayan duran varlıklar, sermaye, yedekler, verilen sipariş avansları gibi) kayıtlı değerlerinin, mali tablonun ait olduğu tarihteki satın alma gücüne getirilmesidir. Bunun için her kalemin düzeltmeye esas tutarı bir <strong>düzeltme katsayısı</strong> ile çarpılır. Katsayı, Türkiye İstatistik Kurumu'nun açıkladığı Yurt İçi Üretici Fiyat Endeksi'ne (Yİ-ÜFE) göre bulunur.</p>
-<p>Parasal kıymetler (kasa, banka, alacak ve borçlar, yabancı paralar) düzeltilmez. Bu araç, düzeltilecek kalemlerin katsayısını ve düzeltme farkını hesaplar; parasal–parasal olmayan ayrımını ve kalemlerin düzeltmeye esas tarihlerini sizin belirlemeniz gerekir.</p>
+<p>Enflasyon düzeltmesi, Vergi Usul Kanunu'nun mükerrer 298. maddesinin (A) fıkrasına göre parasal olmayan kıymetlerin (stoklar, maddi ve maddi olmayan duran varlıklar, sermaye, yedekler, verilen sipariş avansları gibi) kayıtlı değerlerinin, mali tablonun ait olduğu tarihteki satın alma gücüne getirilmesidir. Her kalemin düzeltmeye esas tutarı, TÜİK'in Yurt İçi Üretici Fiyat Endeksi'nden (Yİ-ÜFE) bulunan <strong>düzeltme katsayısı</strong> ile çarpılır.</p>
+<p>Parasal kıymetler (kasa, banka, alacak ve borçlar, yabancı paralar) düzeltilmez. Araç katsayıyı ve düzeltme farkını hesaplar; parasal–parasal olmayan ayrımını ve düzeltmeye esas tarihleri siz belirlersiniz.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -20,7 +20,7 @@ return [
 <li><code>Düzeltilmiş tutar = düzeltmeye esas tutar × katsayı</code></li>
 <li><code>Düzeltme farkı = düzeltilmiş tutar − düzeltmeye esas tutar</code></li>
 </ul>
-<p>555 Sıra No.lu VUK Genel Tebliği'nin 17. maddesine göre katsayının kesirli kısmı <strong>5 hane</strong> olarak dikkate alınır (altıncı haneye bakılarak beşinci hane yuvarlanır). Katsayı Yİ-ÜFE'deki dalgalanma nedeniyle 1'in altında çıkabilir; bu durumda da formülle bulunan değer kullanılır. Parasal olmayan kalemlerin düzeltilmesinden doğan farklar <strong>698 Enflasyon Düzeltme Hesabı</strong>'na kaydedilir.</p>
+<p>555 Sıra No.lu VUK Genel Tebliği'nin 17. maddesine göre katsayının kesirli kısmı <strong>5 hane</strong> olarak dikkate alınır (altıncı haneye bakılarak beşinci hane yuvarlanır). Katsayı 1'in altında çıksa da formüldeki değer kullanılır. Parasal olmayan kalemlerin düzeltilmesinden doğan farklar <strong>698 Enflasyon Düzeltme Hesabı</strong>'na kaydedilir.</p>
 <p>Daha önce düzeltilmiş bir bilançoda yer alan kalemler için aynı formül <strong>taşıma katsayısını</strong> verir: işlem ayı olarak önceki düzeltilmiş bilançonun ayı girilir (555 VUK GT md. 35). Örneğin 31.12.2023 düzeltilmiş bilançosunda bulunan bir arsanın 31.12.2024'e taşınmasında katsayı Aralık 2024 / Aralık 2023 endeksidir.</p>
 
 <h2>Örnek hesaplama</h2>
@@ -33,17 +33,17 @@ return [
 <tr><td>Ticari mal (Haziran 2024 alışı)</td><td>Haziran 2024 / 3.483,25</td><td>1,07558</td><td>300.000,00</td><td>322.674,00</td><td>22.674,00</td></tr>
 </tbody>
 </table>
-<p>Makinenin katsayısı 3.746,52 ÷ 3.252,79 = 1,1517866… olup beş haneye yuvarlanınca 1,15179'dur. Üç kalemin toplam düzeltme farkı 744.964 TL'dir ve 698 hesabın alacağına kaydedilir. Aynı örnek, 555 VUK GT'nin 36. maddesindeki "Mart 2024'te deftere kaydedilen makine" açıklamasıyla aynı yöntemi izler.</p>
+<p>Makinenin katsayısı 3.746,52 ÷ 3.252,79 = 1,1517866… olup beş haneye yuvarlanınca 1,15179'dur. Toplam düzeltme farkı 744.964 TL'dir ve 698 hesabın alacağına kaydedilir. Yöntem, 555 VUK GT'nin 36. maddesindeki "Mart 2024'te deftere kaydedilen makine" açıklamasıyla aynıdır.</p>
 
 <h2>2025–2027 döneminde enflasyon düzeltmesi yapılmayacak</h2>
 <p>25.12.2025 tarihli ve 33118 sayılı Resmî Gazete'de yayımlanan 7571 sayılı Kanun'un 34. maddesiyle VUK'a eklenen <strong>geçici 37. madde</strong>ye göre 2025 hesap dönemi ile 2026 ve 2027 hesap dönemlerinde (geçici vergi dönemleri dahil; özel hesap dönemi olanlarda 2026, 2027 ve 2028'de biten dönemlerde) mükerrer 298. maddedeki şartların oluşup oluşmadığına bakılmaksızın mali tablolar enflasyon düzeltmesine tabi tutulmaz. Cumhurbaşkanı bu süreyi üç hesap dönemine kadar uzatabilir. Hüküm, mükerrer 298. maddenin (A) fıkrasının (9) numaralı bendi kapsamındaki mükellefler için uygulanmaz.</p>
-<p>Bu nedenle 2025 ve sonrasına ait bilanço ayları için araçtaki sonuç vergisel bir yükümlülük doğurmaz; bilgi, yönetim raporlaması veya TFRS/BOBİ FRS kapsamındaki ayrı hesaplamalar için kullanılabilir. Son yasal enflasyon düzeltmesi 31.12.2024 tarihli bilançoya uygulanmıştır.</p>
+<p>2025 ve sonrasındaki bilanço ayları için sonuç vergisel yükümlülük doğurmaz; bilgi, yönetim raporlaması ya da TFRS/BOBİ FRS hesapları için kullanılabilir. Son yasal enflasyon düzeltmesi 31.12.2024 tarihli bilançoya uygulanmıştır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>İşlem ayı, kıymetin <strong>yasal deftere kaydedildiği</strong> aydır; fatura veya sözleşme tarihi farklıysa kayıt tarihi esas alınır.</li>
 <li>Birikmiş amortismanlar, ait oldukları kıymetin değerindeki artış oranıyla düzeltilir (555 VUK GT md. 19); ayrı bir katsayıyla hesaplanmaz.</li>
-<li>Yapılmakta olan yatırımlarda her ayın harcaması kendi ayının endeksiyle ayrı ayrı düzeltilir. Bu harcamaları ayrı satırlar halinde girebilirsiniz.</li>
+<li>Yapılmakta olan yatırımlarda her ayın harcaması kendi endeksiyle düzeltilir; harcamaları ayrı satırlara girin.</li>
 <li>Stoklarda toplulaştırılmış yöntemler (basit ortalama, hareketli ağırlıklı ortalama) seçilmişse katsayı farklı hesaplanır; bu araç gerçek yöntemi uygular.</li>
 <li>En eski düzeltmeye esas tarih 31.12.2004'tür: mükerrer 298/A'ya göre düzeltilen son bilançodaki kalemler için Aralık 2004 kullanılır (555 VUK GT md. 17/6-a); daha eski bir ay girilemez. Tablo 2006 öncesini içermediğinden Aralık 2004 gibi aylar için endeksi satırdaki alana elle girin.</li>
 </ul>

@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Asgari kurumlar vergisi nedir?</h2>
 <p>7524 sayılı Kanunla 5520 sayılı Kurumlar Vergisi Kanunu'na eklenen 32/C maddesine göre, 2025 ve sonraki hesap dönemlerinde hesaplanan kurumlar vergisi, <strong>indirim ve istisnalar düşülmeden önceki kurum kazancının %10'undan</strong> az olamaz. İndirim ve istisnalar düşülmeden önceki kurum kazancı, dönem sonu ticari bilanço kârına kanunen kabul edilmeyen giderlerin (KKEG) eklenmesiyle bulunur (md. 32/C-6). Hesaplanan vergi bu tutarın altında kalırsa aradaki fark eklenir ve asgari vergi tahakkuk eder. Hüküm geçici vergi dönemlerinde de uygulanır (md. 32/C-4).</p>
-<p>Bu araç, beyannamenin tamamını değil, yalnızca karşılaştırmayı yapar: asgari vergi devrede mi, fark ne kadar ve matrah hangi tutarın altına inerse asgari vergi uygulanır. Oranlar, sitedeki kurumlar vergisi hesaplama aracının kullandığı güncel oranlardır.</p>
+<p>Bu araç, beyannamenin tamamını değil, yalnızca karşılaştırmayı yapar: asgari vergi devrede mi, fark ne kadar ve matrah hangi tutarın altına inerse asgari vergi uygulanır. Oranlar kurumlar vergisi aracıyla aynıdır.</p>
 
 <h2>Asgari matrahtan düşülebilen ve düşülemeyen kalemler</h2>
 <p>Asgari matrah hesabında kurum kazancından yalnızca 32/C-2'de sayılan istisna ve indirimler düşülür:</p>
@@ -23,7 +23,7 @@ return [
 <li>Teknoloji geliştirme bölgesi kazanç istisnası (4691 sayılı Kanun) ile Ar-Ge ve tasarım indirimleri.</li>
 <li>7582 sayılı Kanunla eklenen, 7412 sayılı Kanun md. 6/1-a kapsamındaki kazanç indirimi.</li>
 </ul>
-<p>Bağış ve yardımlar, sponsorluk harcamaları, yatırım indirimi, nakdi sermaye artışı faiz indirimi, yurt dışı şube ve yurt dışı inşaat kazançları gibi kalemler normal matrahı azaltır ama asgari matrahtan düşülemez. Yurt dışı iştirak kazançlarında tebliğ, yurt dışında ödenen vergi yüküne bağlı ayrı bir uygulama öngörür; bu kalemleri hangi alana gireceğinizi tebliğe göre belirleyin. İndirimli oran (ihracat 5 puan; üretim 2026'ya kadar 1 puan, 2027'den itibaren 12,5 puan) nedeniyle alınmayan vergi ise asgari vergiden düşülür (md. 32/C-3). 2027'den itibaren kıymetli maden rafinerileri, petrol rafinerileri, tütün mamulleri ve alkollü içki üreticileri üretim indiriminden yararlanamaz (7599 sayılı Kanun md. 11).</p>
+<p>Bağış ve yardımlar, sponsorluk harcamaları, yatırım indirimi, nakdi sermaye artışı faiz indirimi, yurt dışı şube ve yurt dışı inşaat kazançları gibi kalemler normal matrahı azaltır ama asgari matrahtan düşülemez. Yurt dışı iştirak kazançlarında tebliğ, yurt dışında ödenen vergi yüküne bağlı ayrı bir uygulama öngörür; bu kalemlerin alanını tebliğe göre seçin. İndirimli oran (ihracat 5 puan; üretim 2026'ya kadar 1 puan, 2027'den itibaren 12,5 puan) nedeniyle alınmayan vergi ise asgari vergiden düşülür (md. 32/C-3). 2027'den itibaren kıymetli maden rafinerileri, petrol rafinerileri, tütün mamulleri ve alkollü içki üreticileri üretim indiriminden yararlanamaz (7599 sayılı Kanun md. 11).</p>
 
 <h2>Formül</h2>
 <ul>
@@ -66,7 +66,6 @@ return [
 <ul>
 <li>Eski teşvik belgelerinden kaynaklanan ve asgari vergiden düşülen indirimli vergi (32/C-3) araçta hesaplanmaz.</li>
 <li>Asgari vergi kontrolü her geçici vergi döneminde kümülatif tutarlarla yeniden yapılır; bir dönemde devrede olması yıl sonunda da devrede olacağı anlamına gelmez.</li>
-<li>Geçici vergi ve stopaj mahsubuyla ödenecek tutarı kurumlar vergisi ve geçici vergi araçlarında hesaplayın.</li>
 </ul>
 
 <p>Yıl içinde ödenen ve yıllık vergiden mahsup edilen tutarlar için <a href="/araclar/gecici-vergi-hesaplama">geçici vergi hesaplama</a>, hesaplanan kurumlar vergisinin bulunmasında önceki yıl zararlarının nasıl düşüldüğü için <a href="/araclar/gecmis-yil-zarari-mahsubu">geçmiş yıl zararı mahsubu</a> aracına bakabilirsiniz.</p>

@@ -8,7 +8,7 @@ return [
     'intro' => 'İki tarih arasındaki takvim günlerinden hafta tatili, resmî tatiller ve dinî bayramlar çıkarılınca iş günü sayısı kalır. Cumartesi çalışılan işyerleri ve yarım gün arifeler için ayrı seçenek vardır.',
     'content' => <<<'HTML'
 <h2>İş günü nasıl hesaplanır?</h2>
-<p>İş günü sayısı, iki tarih arasındaki takvim günlerinden hafta tatili ve resmî tatil günleri çıkarılarak bulunur. Sözleşmelerde "iş günü" olarak belirlenen teslim ve ödeme süreleri, proje planları, puantaj ve fazla mesai kontrolleri ile kurum içi işlem sürelerinin takibinde bu sayıya ihtiyaç duyulur.</p>
+<p>İş günü sayısı, iki tarih arasındaki takvim günlerinden hafta tatili ve resmî tatil günleri çıkarılarak bulunur. Sözleşmedeki iş günü süreleri, proje planları, puantaj ve fazla mesai kontrolleri bu sayıya dayanır.</p>
 <p>Araç başlangıç ve bitiş gününü sayıma dahil eder ve her günü sırayla şu kurallara göre değerlendirir:</p>
 <ol>
 <li>Pazar her zaman tatildir. Cumartesi, "Cumartesi iş günü sayılsın" seçeneği işaretliyse iş günü, değilse tatil kabul edilir.</li>
@@ -31,7 +31,7 @@ return [
 <tr><td>Kurban Bayramı</td><td>2026: 27–30 Mayıs · 2027: 16–19 Mayıs (arifeler 26 Mayıs 2026, 15 Mayıs 2027)</td><td>Arife yarım + 4 gün</td></tr>
 </tbody>
 </table>
-<p>Sabit tarihli tatiller her yıl için otomatik üretilir. Dinî bayramlar ay takvimine göre her yıl yaklaşık 11 gün öne kaydığından tarihleri yıllık parametre olarak tutulur. Bayram tarihleri tanımlı olmayan bir yıl aralığa girerse araç uyarı verir ve o yıl için yalnızca sabit tatilleri düşer. Bayram tarihleri Diyanet İşleri Başkanlığının resmî Dinî Günler takviminden (vakithesaplama.diyanet.gov.tr) alınmıştır; son kontrol tarihi 05.12.2026. Araçta {{bayram_yillari}} yıllarının bayram tarihleri tanımlıdır; sonraki yıllar Diyanet takvimi yayımlandığında eklenir.</p>
+<p>Sabit tarihli tatiller her yıl için otomatik üretilir. Dinî bayramlar ay takvimine göre her yıl yaklaşık 11 gün öne kaydığından tarihleri yıllık parametre olarak tutulur. Bayramları tanımlı olmayan bir yılda araç uyarır ve yalnız sabit tatilleri düşer. Bayram tarihleri Diyanet İşleri Başkanlığının resmî Dinî Günler takviminden (vakithesaplama.diyanet.gov.tr) alınmıştır; son kontrol tarihi 05.12.2026. Araçta {{bayram_yillari}} yıllarının bayram tarihleri tanımlıdır; sonraki yıllar Diyanet takvimi yayımlandığında eklenir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>01.05.2026 – 31.05.2026 aralığı, Cumartesi tatil, resmî tatiller düşülüyor ve arife yarım gün sayılıyor:</p>
@@ -47,7 +47,7 @@ return [
 <ul>
 <li>Bayram tatillerinin hafta içi günlerle birleştirilmesi için verilen idari izinler resmî tatil değildir; kamu kurumları için Cumhurbaşkanlığı genelgesiyle ilan edilir ve özel sektörde işvereni bağlamaz. Bu günleri araç düşmez.</li>
 <li>Yasal sürelerde (vergi beyannamesi, itiraz, dava açma) sürenin son günü tatile denk gelirse süre ilk iş gününe uzar; bu kural iş günü sayımından farklıdır ve ilgili mevzuatına göre ayrıca kontrol edilmelidir.</li>
-<li>İşyerinizde Cumartesi yarım gün çalışılıyorsa sonucu yorumlarken bunu dikkate alın; araç Cumartesiyi ya tam iş günü ya da tatil sayar.</li>
+<li>Araç Cumartesiyi tam iş günü ya da tatil sayar; yarım gün çalışılıyorsa sonucu buna göre yorumlayın.</li>
 <li>Arife günlerinin yarım gün olması resmî daireler için geçerlidir. Özel sektörde arife günü öğleden sonra çalışma iş sözleşmesine ve işyeri uygulamasına bağlıdır.</li>
 </ul>
 

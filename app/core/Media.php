@@ -82,6 +82,52 @@ final class Media
         return $html . '>';
     }
 
+    /**
+     * Varsayılan görselin aynı klasördeki boy kardeşi (ör. hero-gunduz-genis.webp → hero-gunduz-dar.webp). Panelden dosya
+     * yüklenmişse kardeşi yoktur: yüklenen dosyanın adresi döner, tek dosya her boyda kullanılır.
+     */
+    public static function variantUrl(string $key, string $suffix, string $variantSuffix): string
+    {
+        $m = self::find($key);
+        $rel = self::relPath($key);
+        if ($m && $rel === $m['default_path'] && str_ends_with($rel, $suffix)) {
+            $alt = substr($rel, 0, -strlen($suffix)) . $variantSuffix;
+            if (is_file(ROOT_PATH . '/' . $alt)) {
+                return path($alt) . '?v=' . filemtime(ROOT_PATH . '/' . $alt);
+            }
+        }
+        return self::url($key);
+    }
+
+    /**
+     * srcset'li <img>. Varsayılan dosya adı en geniş boyla biter (…-1120.webp) ve diğer boylar aynı adla yanında durur
+     * (…-560.webp). Panelden dosya yüklenmişse ya da bir boy eksikse srcset basılmaz, tek dosya kullanılır.
+     * @param list<int> $widths küçükten büyüğe
+     */
+    public static function imgSrcset(string $key, array $widths, array $attrs = []): string
+    {
+        $m = self::find($key);
+        $rel = self::relPath($key);
+        if ($m && $rel === $m['default_path'] && preg_match('/-\d+\.webp$/', $rel)) {
+            $set = [];
+            foreach ($widths as $w) {
+                $alt = (string) preg_replace('/-\d+\.webp$/', '-' . $w . '.webp', $rel);
+                if (!is_file(ROOT_PATH . '/' . $alt)) {
+                    $set = [];
+                    break;
+                }
+                $set[$w] = path($alt) . '?v=' . filemtime(ROOT_PATH . '/' . $alt);
+            }
+            if ($set) {
+                $attrs = ['src' => reset($set), 'srcset' => implode(', ', array_map(static fn ($w, $u) => $u . ' ' . $w . 'w', array_keys($set), $set))] + $attrs;
+            }
+        }
+        if (!isset($attrs['srcset'])) {
+            unset($attrs['sizes']);
+        }
+        return self::img($key, $attrs);
+    }
+
     public static function flush(): void
     {
         self::$items = null;

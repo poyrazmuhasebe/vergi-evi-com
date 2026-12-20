@@ -27,7 +27,7 @@ return [
 <li>Netten brüte: Brüt = Net ÷ (1 − s)</li>
 <li>Tahsil edilecekten brüte: Brüt = Tahsil ÷ (1 − s + k)</li>
 </ul>
-<p>Stopaj ve KDV oranlarının ikisi de %20 olduğunda <code>1 − s + k = 1</code> olur; yani tahsil edilecek toplam brüt ücrete eşittir. Bu, uygulamada en çok karıştırılan noktadır: müşteri brüt ücret kadar öder, ancak bunun bir kısmını stopaj olarak vergi dairesine, kalanını serbest meslek erbabına öder. Araç her tutarı kuruşa yuvarlar; net ücret, yuvarlanmış brüt ile yuvarlanmış stopaj farkı olarak bulunduğu için makbuz satırları her zaman birbirini tutar.</p>
+<p>Stopaj ve KDV oranlarının ikisi de %20 olduğunda <code>1 − s + k = 1</code> olur; yani tahsil edilecek toplam brüt ücrete eşittir. En çok karıştırılan nokta budur: müşteri brüt ücret kadar öder, ancak bir kısmını stopaj olarak vergi dairesine, kalanını serbest meslek erbabına öder. Araç her tutarı kuruşa yuvarlar; net ücret, yuvarlanmış brüt ile yuvarlanmış stopaj farkı olarak bulunduğu için makbuz satırları her zaman birbirini tutar.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Bir mali müşavir, anonim şirket müşterisine aylık danışmanlık hizmeti veriyor ve brüt ücret 10.000 TL.</p>
@@ -65,7 +65,6 @@ return [
 <li>Stopaj yalnızca ödemeyi yapan taraf vergi kesintisi yapmakla yükümlüyse (şirketler, ticari kazanç sahipleri, kamu idareleri, diğer serbest meslek erbabı gibi) uygulanır. Son tüketiciye kesilen makbuzda stopaj satırı boş kalır.</li>
 <li>KDV mükellefi olmayan ya da KDV'den istisna bir hizmet sunanlar için KDV oranını %0 seçin.</li>
 <li>Bazı alıcılara verilen bazı hizmetlerde KDV tevkifatı da uygulanabilir. Bu araç KDV tevkifatını hesaba katmaz; tevkifat söz konusuysa <a href="/araclar/kdv-tevkifat-hesaplama">KDV Tevkifatı Hesaplama</a> aracıyla ayrıca kontrol edin.</li>
-<li>Kesilen stopaj, serbest meslek erbabının yıllık gelir vergisi beyannamesinde hesaplanan vergiden mahsup edilir; kaybolan bir tutar değildir.</li>
 <li>e-SMM kapsamındaysanız makbuz kâğıt yerine elektronik ortamda düzenlenmelidir. Hesap kuralları aynıdır.</li>
 </ul>
 

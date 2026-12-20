@@ -235,7 +235,7 @@ try {
 preg_match('/<p class="lead">(.*?)<\/p>/s', $idKurum, $idLead);
 $idLeadMetin = $idDuz($idLead[1] ?? '');
 $eq('C4: alt başlık kapsamı söyler', [
-    str_starts_with($idLeadMetin, "İstanbul'daki vergi daireleri") || str_contains($idLeadMetin, ' illerindeki vergi daireleri'),
+    str_starts_with($idLeadMetin, "İstanbul'daki vergi daireleri") || (bool) preg_match("/^Türkiye'nin \d+ ilindeki vergi daireleri/u", $idLeadMetin),
     (bool) preg_match('/\d kurum, [\d.]+ numara\./u', $idLeadMetin),
 ], [true, true]);
 
@@ -345,7 +345,7 @@ $eq('C1-B: işlenmiş oran ve kategori sayfalarında iç sistem dili yok (0092 s
 $idSeo = require ROOT_PATH . '/database/content/seo.php';
 [$idKT, $idKD] = $idSeo['page:kurum-numaralari'];
 $eq('C4: kurum numaraları başlığı ≤ 60 ve kapsamı söyler; açıklama 140–160', [
-    mb_strlen($idKT) <= 60, str_contains($idKT, 'İstanbul'), mb_strlen($idKD) >= 140 && mb_strlen($idKD) <= 160,
+    mb_strlen($idKT) <= 60, str_contains($idKT, '81 İl'), mb_strlen($idKD) >= 140 && mb_strlen($idKD) <= 160,
     str_contains($idKD, 'İstanbul') && str_contains($idKD, 'dahili') && str_contains($idKD, 'VİMER 189') && str_contains($idKD, 'ALO 170'),
     $idDb->fetch('SELECT title, description FROM seo_meta WHERE route_key = ?', ['page:kurum-numaralari']),
 ], [true, true, true, true, ['title' => $idKT, 'description' => $idKD]]);
@@ -385,9 +385,14 @@ $idOranIcerik = require ROOT_PATH . '/database/content/oranlar.php';
 // 0092'nin yazdığı metin: içerik dosyası sonraki migration'ların eklemeleri geri alınarak bulunur (0097: kıdem tavanı sayfasına
 // dönem tablosu bölümü ve "Kaynaklar" listesinde resmî kaynak bağlantıları; 0105: kira artışı sayfasından çıkan özel gösterge rakamı).
 $id0121Oncesi = require ROOT_PATH . '/dev/tests/veri/icerik-0121-oncesi.php';
-$id92Metin = static function (string $slug) use ($idOranIcerik, $id0121Oncesi): string {
+$id0139Oncesi = require ROOT_PATH . '/dev/tests/veri/icerik-0139-oncesi.php';
+$id0143Oncesi = require ROOT_PATH . '/database/migrations/veri/0143_onceki_metinler.php';
+$id0150Oncesi = require ROOT_PATH . '/database/migrations/veri/0150_onceki_metinler.php';
+$id92Metin = static function (string $slug) use ($idOranIcerik, $id0121Oncesi, $id0139Oncesi, $id0143Oncesi, $id0150Oncesi): string {
+    // 0143 ve 0150 sadeleştirmelerinden önceki metin (dondurulmuş), sonra 0139: örnek, SSS ve dayanak eklemeleri
+    $m = rtrim(substr(strtr("\n" . rtrim(str_replace("\r\n", "\n", (string) ($id0143Oncesi[$slug] ?? $id0150Oncesi[$slug] ?? $idOranIcerik[$slug][1]))) . "\n", $id0139Oncesi[$slug] ?? []), 1));
     // 0122: yıl durumu cümlesi ve kaynaklardaki resmî metin bağlantıları
-    $m = strtr(rtrim(str_replace("\r\n", "\n", (string) $idOranIcerik[$slug][1])), $id0121Oncesi['oranlar'][$slug] ?? []);
+    $m = strtr($m, $id0121Oncesi['oranlar'][$slug] ?? []);
     if ($slug === 'kira-artis-orani') {
         $m = str_replace('Bazı haberlerde bu değerler kira artış oranı gibi verilebilir. Kira artışında',
             "Bazı haberlerde bu değerler kira artış oranı gibi verilebilir; örneğin Ekim 2026 için özel kapsamlı B göstergesinin 12 aylık ortalaması %30,45'tir. Kira artışında", $m);

@@ -11,8 +11,8 @@ return [
     'intro' => 'Pazaryeri kârı KDV hariç tutarlarla hesaplanır: KDV işletmenin geliri değildir, satışta tahsil edilen KDV\'den alış, komisyon ve kargo KDV\'si indirilip kalanı ödenir. Komisyon oranlarını platformun güncel tarifesinden kendiniz girersiniz.',
     'content' => <<<'HTML'
 <h2>Pazaryeri kârı nasıl hesaplanır?</h2>
-<p>Pazaryerinde satılan bir ürünün kârı, KDV hariç satış tutarından alış maliyeti, komisyon, kargo, platform hizmet bedeli ve diğer giderler düşülerek bulunur. KDV işletmenin geliri değildir: satışta tahsil edilen KDV'den alış, komisyon ve kargo faturalarındaki KDV indirilir, kalan fark devlete ödenir. Bu yüzden kâr KDV hariç tutarlarla hesaplanır. Komisyon oranları platforma, kategoriye ve sözleşmeye göre değiştiği için araç bir oran önermez; oranı satıcı panelinizdeki tarifeden girersiniz.</p>
-<p>1 Ocak 2025'ten beri aracı hizmet sağlayıcılar, gerçek usulde vergilendirilen satıcılara yaptıkları ödemelerden KDV hariç satış tutarının %1'i oranında e-ticaret stopajı keser. Bu stopaj gider değildir; geçici vergi ve yıllık beyannamede hesaplanan vergiden mahsup edilir. Bu nedenle kârı azaltmaz, yalnız hesaba geçen nakdi azaltır.</p>
+<p>Pazaryerinde satılan bir ürünün kârı, KDV hariç satış tutarından alış maliyeti, komisyon, kargo, platform hizmet bedeli ve diğer giderler düşülerek bulunur. KDV işletmenin geliri değildir: satışta tahsil edilen KDV'den alış, komisyon ve kargo faturalarındaki KDV indirilir, kalan fark devlete ödenir. Bu yüzden kâr KDV hariç hesaplanır. Komisyon oranı platforma, kategoriye ve sözleşmeye göre değiştiği için araç oran önermez; satıcı panelinizdeki oranı girin.</p>
+<p>1 Ocak 2025'ten beri aracı hizmet sağlayıcılar, gerçek usulde vergilendirilen satıcılara yaptıkları ödemelerden KDV hariç satış tutarının %1'i oranında e-ticaret stopajı keser. Bu stopaj gider değildir; geçici vergi ve yıllık beyannamede hesaplanan vergiden mahsup edilir. Kârı değil, hesaba geçen nakdi azaltır.</p>
 
 <h2>Formül</h2>
 <table>
@@ -43,15 +43,15 @@ return [
 <p>Gelir Vergisi Genel Tebliği (Seri No: 330) örneğinde %10 KDV'li, KDV dahil 440.000 TL'lik satışta stopaj matrahı 400.000 TL, stopaj 4.000 TL'dir; komisyon mahsubu matrahı değiştirmez.</p>
 
 <h2>Esnaf muafiyeti ve basit usul</h2>
-<p>Basit usuldeki, GVK 9/1-10 kapsamında esnaf muafiyetindeki ve 20/B kazanç istisnasındaki satıcılardan e-ticaret stopajı kesilmez. Esnaf muafiyetindeki satıcı KDV mükellefi değildir: satış KDV'siz değerlendirilir, alış, komisyon ve kargo faturalarındaki KDV indirilemediği için maliyete eklenir. Araç bu durumu "Esnaf muafiyeti / 20/B" seçeneğiyle ayrı hesaplar.</p>
+<p>Basit usuldeki, GVK 9/1-10 kapsamında esnaf muafiyetindeki ve 20/B kazanç istisnasındaki satıcılardan e-ticaret stopajı kesilmez. Esnaf muafiyetindeki satıcı KDV mükellefi değildir: satış KDV'siz değerlendirilir, alış, komisyon ve kargo faturalarındaki KDV indirilemediği için maliyete eklenir. Araçta bunun için "Esnaf muafiyeti / 20/B" seçeneği var.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li>Kârı KDV dahil satış fiyatından hesaplamak; KDV gelir değildir.</li>
 <li>%1 stopajı gider gibi kârdan düşmek; stopaj beyannamede mahsup edilen peşin vergidir.</li>
-<li>Komisyon faturasındaki KDV'yi unutmak; KDV mükellefi bunu indirebilir, muaf satıcı için maliyettir.</li>
-<li>Hedef marjı maliyetin üzerine eklemek; komisyon fiyat üzerinden alındığından fiyat ters hesapla bulunmalıdır.</li>
-<li>İndirimli oranlı (%1, %10) ürünlerde ödenecek KDV'nin negatif çıkabileceğini (devreden KDV) hesaba katmamak.</li>
+<li>Komisyon faturasının KDV'sini unutmak; mükellef indirir, muaf satıcı için maliyettir.</li>
+<li>Hedef marjı maliyete eklemek; komisyon fiyattan alındığı için fiyat ters hesapla bulunur.</li>
+<li>İndirimli oranlı (%1, %10) üründe ödenecek KDV'nin negatif (devreden) çıkabileceğini unutmak.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
@@ -61,7 +61,7 @@ return [
 <li>Gelir Vergisi Genel Tebliği Seri No: 330 (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241230.htm">RG 30.12.2024</a>) md. 5–7</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">3065 sayılı KDV Kanunu</a> md. 28 ve 29</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Gelir veya kurumlar vergisi, iade ve kampanya indirimleri hesaba katılmaz; platform adları yalnız arama terimi olarak geçer. Son kontrol: 01.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> Gelir veya kurumlar vergisi, iade ve kampanya indirimleri hesaba katılmaz. Son kontrol: 01.12.2026.</p>
 
 <h2>Fiyat, vergi ve maliyet tarafı</h2>
 <ul>

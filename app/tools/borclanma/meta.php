@@ -8,8 +8,8 @@ return [
     'intro' => 'Borçlanma, çalışılmayan doğum ya da askerlik süresinin primini sonradan ödeyip bu süreyi hizmete ekletmektir. Ödenecek tutar üç bilgiye dayanır: borçlanılan gün sayısı, seçtiğiniz günlük kazanç ve prim oranı.',
     'content' => <<<'HTML'
 <h2>Doğum ve askerlik borçlanması nasıl hesaplanır?</h2>
-<p>Borçlanma, çalışmadığınız bazı sürelerin primini sonradan ödeyerek bu süreleri hizmet sürenize ekletmenizi sağlar. 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu'nun 41. maddesi, doğum ve askerlik dahil borçlanılabilecek süreleri sayar. Ödenecek tutar üç bilgiye dayanır: borçlanılan gün sayısı, bu günler için sizin seçtiğiniz günlük kazanç ve kanundaki prim oranı.</p>
-<p>Günlük kazancı başvuru sahibi belirler; ancak seçilen tutar, başvuru tarihinde geçerli prime esas günlük kazancın alt ve üst sınırı arasında olmalıdır. Alt sınır brüt asgari ücretin 30'da biridir; üst sınır alt sınırın tavan katsayısı kadar katıdır. 2026 için alt sınır 1.101,00 TL, üst sınır (9 kat) 9.909,00 TL'dir. Daha yüksek günlük kazanç seçmek borçlanma tutarını artırır, buna karşılık ileride aylık hesabında kullanılan kazancı da yükseltir.</p>
+<p>Borçlanma, çalışmadığınız bazı sürelerin primini sonradan ödeyip bunları hizmet sürenize eklemektir. 5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu'nun 41. maddesi, doğum ve askerlik dahil borçlanılabilecek süreleri sayar. Tutar üç bilgiye dayanır: gün sayısı, seçtiğiniz günlük kazanç ve kanundaki prim oranı.</p>
+<p>Günlük kazancı başvuru sahibi seçer; tutar, başvuru tarihindeki prime esas günlük kazancın alt ve üst sınırı arasında olmalıdır. Alt sınır brüt asgari ücretin 30'da biridir; üst sınır alt sınırın tavan katsayısı kadar katıdır. 2026 için alt sınır 1.101,00 TL, üst sınır (9 kat) 9.909,00 TL'dir. Yüksek günlük kazanç tutarı artırır, aylık hesabındaki kazancı da yükseltir.</p>
 <h2>Formül</h2>
 <p><code>Borçlanma tutarı = borçlanılan gün × seçilen günlük kazanç × prim oranı</code></p>
 <ul>
@@ -37,7 +37,7 @@ return [
 <tr><td>1.800 gün, günlük 2.000,00 TL</td><td>1.800 × 900,00</td><td>1.620.000,00 TL</td></tr>
 </tbody>
 </table>
-<p>Borçlanılan yurt dışı süreleri 4/b (Bağ-Kur) kapsamında sayılır; aylık bağlanması için Türkiye'ye kesin dönüş ve yazılı talep gerekir (3201 s.K. md. 5–6). Vazgeçen ya da aylık şartlarını sağlayamayan kişiye ödenen tutar talep hâlinde faizsiz iade edilir. İkili sosyal güvenlik sözleşmeleriyle hizmet birleştirme bu aracın kapsamı dışındadır. Bağ-Kur aylığının tahmini için <a href="/araclar/emekli-maasi-hesaplama">Emekli Maaşı Hesaplama</a> aracında 4/b seçeneğini kullanabilirsiniz.</p>
+<p>Borçlanılan yurt dışı süreleri 4/b (Bağ-Kur) kapsamında sayılır; aylık bağlanması için Türkiye'ye kesin dönüş ve yazılı talep gerekir (3201 s.K. md. 5–6). Vazgeçen ya da aylık şartlarını sağlayamayan kişiye ödenen tutar talep hâlinde faizsiz iade edilir. İkili sosyal güvenlik sözleşmeleriyle hizmet birleştirme kapsam dışıdır. Bağ-Kur aylığının tahmini için <a href="/araclar/emekli-maasi-hesaplama">Emekli Maaşı Hesaplama</a> aracında 4/b seçeneğini kullanabilirsiniz.</p>
 <h2>5510 md. 41'deki diğer borçlanma türleri</h2>
 <table>
 <thead><tr><th>Tür</th><th>Dayanak</th><th>Oran</th><th>Araçtaki gün sınırı</th></tr></thead>
@@ -50,8 +50,8 @@ return [
 </table>
 <p>Örnekler: 1.440 günlük doktora süresi alt sınırdan 1.440 × 495,45 = 713.448,00 TL; 360 günlük avukatlık stajı 178.362,00 TL; genel sağlık sigortası primi ödenmiş 100 günlük kısmi süre 100 × 429,39 = 42.939,00 TL'dir (primi ödenmemişse %45 ile 49.545,00 TL). Bu türlerde ödeme süresi tebliğden 1 aydır. Araç yalnızca tutarı hesaplar; sürenin borçlanılabilir olup olmadığına SGK karar verir.</p>
 <h2>Eksik gün kadar borçlanma ve günlük kazanç seçimi</h2>
-<p>Borçlanmanın amacı çoğunlukla emeklilik için eksik kalan prim gününü tamamlamaktır. Bu durumda borçlanılabilir sürenin tamamı yerine yalnızca eksik gün kadar başvuru yapmak maliyeti düşürür. Örneğin 540 günlük askerlik süresi olan ve emekliliğe 400 günü eksik kalan bir sigortalı, 2026'da alt sınırdan yalnızca 400 gün borçlanırsa 400 × 495,45 = <strong>198.180,00 TL</strong> öder. Sürenin tamamını alt sınırdan borçlanması 267.543,00 TL tutardı.</p>
-<p>Günlük kazanç seçimi tutarı doğrudan etkiler. Aynı 540 gün, günlük 2.000,00 TL kazanç üzerinden borçlanılırsa günlük prim 900,00 TL, toplam 486.000,00 TL olur. Yüksek kazanç seçmek yalnızca borçlanılan günlerin ortalama kazanca katkısını artırır; bağlanacak aylığa etkisi toplam prim gününüz içindeki payla sınırlıdır. Bu nedenle karar verirken eksik gün sayısını ve aylığa olası etkisini birlikte değerlendirin. Eksik gün sayısını <a href="/araclar/emeklilik-hesaplama">Emeklilik Hesaplama</a>, aylığa etkisini <a href="/araclar/emekli-maasi-hesaplama">Emekli Maaşı Hesaplama</a> aracıyla tahmin edebilirsiniz.</p>
+<p>Borçlanmanın amacı çoğunlukla emeklilik için eksik kalan prim gününü tamamlamaktır. Bu durumda yalnız eksik gün kadar borçlanmak maliyeti düşürür. Örneğin 540 günlük askerlik süresi olan ve emekliliğe 400 günü eksik kalan bir sigortalı, 2026'da alt sınırdan yalnızca 400 gün borçlanırsa 400 × 495,45 = <strong>198.180,00 TL</strong> öder. Sürenin tamamını alt sınırdan borçlanması 267.543,00 TL tutardı.</p>
+<p>Günlük kazanç seçimi tutarı doğrudan etkiler. Aynı 540 gün, günlük 2.000,00 TL kazanç üzerinden borçlanılırsa günlük prim 900,00 TL, toplam 486.000,00 TL olur. Yüksek kazanç seçmek yalnızca borçlanılan günlerin ortalama kazanca katkısını artırır; bağlanacak aylığa etkisi toplam prim gününüz içindeki payla sınırlıdır. Karar verirken eksik gün sayısını ve aylığa etkisini birlikte değerlendirin. Eksik gün sayısını <a href="/araclar/emeklilik-hesaplama">Emeklilik Hesaplama</a>, aylığa etkisini <a href="/araclar/emekli-maasi-hesaplama">Emekli Maaşı Hesaplama</a> aracıyla tahmin edebilirsiniz.</p>
 <h2>Başvuru ve ödeme adımları</h2>
 <ol>
 <li>Borçlanılacak süreyi belgeleyin: askerlikte terhis belgesi veya askerlik şubesi yazısı, doğumda nüfus kayıtları esas alınır.</li>

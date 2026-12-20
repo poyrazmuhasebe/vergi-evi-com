@@ -16,7 +16,8 @@ $settings = [
     ['home_title', 'Site Adı – Ücretsiz Vergi, Muhasebe ve Maaş Hesaplama Araçları', 'genel', 'Ana sayfa başlığı (title)', 'text', 3],
     ['home_description', 'Site Adı (alanadi.com): ücretsiz vergi, muhasebe ve bordro hesaplama araçları, e-Arşiv yardımcısı ve beyanname takvimi. Resmî kurum değildir.', 'genel', 'Ana sayfa açıklaması (meta description)', 'textarea', 4],
     ['home_h1', 'KDV, kıdem tazminatı ve maaş hesaplama, formülü ve dayanağıyla', 'genel', 'Ana sayfa ana başlık (H1)', 'text', 5],
-    ['home_lead', 'Tevkifat, stopaj, gecikme zammı, amortisman ve harç hesapları da var; üyelik gerekmez.', 'genel', 'Ana sayfa giriş metni', 'textarea', 6],
+    // Giriş metni ve hızlı bağlantılar: mevcut kurulumlara migration 0142 ile ortak liste
+    ...(require dirname(__DIR__) . '/database/migrations/0142_ana_sayfa_fotograflari_ve_hizli_baglantilar.php')['ayarlar'](),
     // İçerik SEO 2026-12 (migration 0036 mevcut kurulumlara yalnız eksikse ekler)
     ['home_tanim', 'Site Adı (alanadi.com), vergi, muhasebe, bordro ve SGK hesapları için ücretsiz hesaplama araçları sunan bağımsız bir sitedir. Resmî bir kurum ya da vergi dairesi değildir; Gelir İdaresi Başkanlığı, Sosyal Güvenlik Kurumu (SGK) ya da e-Devlet ile bir bağlantısı yoktur.', 'genel', 'Ana sayfa "Site Adı nedir" paragrafı (düz metin; Hakkımızda ilk paragrafıyla aynı tanım)', 'textarea', 7],
     ['home_facts_not', 'Resmî kaynakta yayımlandıktan sonra güncellenir', 'genel', 'Ana sayfa "Güncel temel değerler" kutusunun notu', 'text', 9],
@@ -432,6 +433,7 @@ $menu = [
     [12, 'footer', 10, 'Editoryal ilkeler', '/editoryal-ilkeler', 'link', 20],
     [14, 'footer', 10, 'Hesaplama yöntemi ve kaynaklar', '/hesaplama-yontemi-ve-kaynaklar', 'link', 24],
     [15, 'footer', 10, 'Değişiklik günlüğü', '/degisiklik-gunlugu', 'link', 26],
+    [37, 'footer', 10, 'Site Adı Portal (mali müşavirler için)', 'https://portal.alanadi.com/', 'link', 28],
     [13, 'footer', 10, 'İletişim', '/iletisim', 'link', 30],
     [20, 'footer', 0, 'Yasal', '', 'link', 20],
     [21, 'footer', 20, 'Gizlilik politikası', '/gizlilik-politikasi', 'link', 10],
@@ -473,6 +475,10 @@ $media = [
     ['duyuru-bayram', 'Duyuru: hilal ve yıldız', 'illustrasyon', 'assets/img/duyuru/bayram.svg', '', 96, 96, 'Bayram temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 71],
     ['duyuru-desen', 'Duyuru: zemin deseni', 'illustrasyon', 'assets/img/duyuru/desen.svg', '', 48, 48, 'Kandil ve bayram şeridinin zemininde döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil önemli, renk CSS\'ten gelir.', 72],
 ];
+// Ana sayfa fotoğrafları: liste mevcut kurulumlara giden migration ile ortak.
+array_push($media, ...(require dirname(__DIR__) . '/database/migrations/0142_ana_sayfa_fotograflari_ve_hizli_baglantilar.php')['kayitlar']());
+// Sayfa fotoğrafları (başlık bandı, içerik figürleri, kapanış): liste dev/sayfa-gorselleri.php ile üretilir, mevcut kurulumlara migration ile gider.
+array_push($media, ...(require dirname(__DIR__) . '/database/content/sayfa-gorselleri.php'));
 
 // Yasal sayfalar ortak dosyadan (database/content/yasal-metinler.php; mevcut kurulumlara migration 0002 ile gider).
 foreach ((require dirname(__DIR__) . '/database/content/yasal-metinler.php') + (require dirname(__DIR__) . '/database/content/kurumsal-sayfalar.php') as $slug => [$title, $html, $order]) {

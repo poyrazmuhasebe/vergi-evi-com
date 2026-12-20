@@ -8,7 +8,7 @@ return [
     'intro' => 'Asgari ücretin netini bulmak için brütten yalnız SGK ve işsizlik sigortası işçi payları düşülür; gelir ve damga vergisi istisnadır. 2026 tutarları günlük ve saatlik karşılıklarıyla, işveren maliyeti de teşvikli ve teşviksiz olarak verilir.',
     'content' => <<<'HTML'
 <h2>Asgari ücret nasıl hesaplanır?</h2>
-<p>Asgari ücret, Asgari Ücret Tespit Komisyonu tarafından brüt olarak belirlenir ve Resmî Gazete'de yayımlanır. 2026 yılı için aylık brüt asgari ücret <strong>33.030,00 TL</strong>'dir ve yıl boyunca geçerlidir. Çalışanın eline geçen net tutar, brütten yalnızca SGK ve işsizlik sigortası işçi paylarının düşülmesiyle bulunur; çünkü asgari ücretin gelir vergisi ve damga vergisi 2022'den bu yana istisna kapsamındadır.</p>
+<p>Asgari ücret, Asgari Ücret Tespit Komisyonu tarafından brüt olarak belirlenir ve Resmî Gazete'de yayımlanır. 2026 yılı için aylık brüt asgari ücret <strong>33.030,00 TL</strong>'dir ve yıl boyunca geçerlidir. Net tutar, brütten yalnız SGK ve işsizlik sigortası işçi payları düşülerek bulunur; asgari ücretin gelir ve damga vergisi 2022'den bu yana istisnadır.</p>
 <table>
 <thead><tr><th>Brütten nete adım</th><th>Hesap</th></tr></thead>
 <tbody>
@@ -34,10 +34,10 @@ return [
 <tr><td><strong>Toplam maliyet</strong></td><td><strong>39.223,13</strong></td><td><strong>40.214,03</strong></td><td><strong>40.874,63</strong></td></tr>
 </table>
 <p>Günlük brüt asgari ücret 1.101,00 TL, saatlik brüt 146,80 TL'dir. Net karşılıkları günlük 935,85 TL, saatlik 124,78 TL olur. Saatlik ücret, haftalık 45 saatlik çalışmanın aylık karşılığı olan 225 saate bölünerek bulunur. Yıllık işveren maliyeti imalat sektöründe 470.677,56 TL, imalat dışı sektörlerde 482.568,36 TL'dir.</p>
-<p>Ay ortasında işe girilirse ücret çalışılan gün sayısıyla orantılanır. Ayın 16'sında işe başlayan ve Ocak ayında 15 gün çalışan bir asgari ücretlinin brüt ücreti 33.030,00 / 30 × 15 = 16.515,00 TL'dir. SGK işçi payı 2.312,10 TL, işsizlik işçi payı 165,15 TL kesilir; hesaplanan 2.105,66 TL gelir vergisi ve 125,35 TL damga vergisi istisnayla silinir, net ücret 14.037,75 TL olur. Kıst ücretlerde istisna tam uygulanır, ancak o ay hesaplanan vergiyi aşamaz. İmalat dışı bir işyerinde (2 puan) işveren SGK payı 3.261,71 TL, işsizlik işveren payı 330,30 TL, toplam maliyet 20.107,01 TL'dir.</p>
+<p>Ay ortasında işe girişte ücret çalışılan günle orantılanır. Ayın 16'sında işe başlayan ve Ocak ayında 15 gün çalışan bir asgari ücretlinin brüt ücreti 33.030,00 / 30 × 15 = 16.515,00 TL'dir. SGK işçi payı 2.312,10 TL, işsizlik işçi payı 165,15 TL kesilir; hesaplanan 2.105,66 TL gelir vergisi ve 125,35 TL damga vergisi istisnayla silinir, net ücret 14.037,75 TL olur. Kıst ücretlerde istisna tam uygulanır, ancak o ay hesaplanan vergiyi aşamaz. İmalat dışı bir işyerinde (2 puan) işveren SGK payı 3.261,71 TL, işsizlik işveren payı 330,30 TL, toplam maliyet 20.107,01 TL'dir.</p>
 
 <h2>Asgari ücret istisnası neden her ay farklı?</h2>
-<p>Asgari ücretin vergisi, asgari ücretin kendi kümülatif matrahı üzerinden hesaplanır. 28.075,50 TL'lik aylık matrah altı ay sonunda 168.453 TL'ye ulaşır; Temmuz'da 190.000 TL'lik ilk dilim sınırı aşıldığı için istisna tutarı artar. Bu yüzden asgari ücretin üzerinde ücret alan çalışanların vergisinden düşülen istisna Ocak–Haziran 4.211,33 TL, Temmuz 4.537,75 TL, Ağustos–Aralık 5.615,10 TL'dir. Damga vergisi istisnası her ay 250,70 TL'dir. Aylık tablo aracın altında yer alır.</p>
+<p>Asgari ücretin vergisi kendi kümülatif matrahı üzerinden hesaplanır. 28.075,50 TL'lik aylık matrah altı ay sonunda 168.453 TL'ye ulaşır; Temmuz'da 190.000 TL'lik ilk dilim sınırı aşıldığı için istisna tutarı artar. Bu yüzden asgari ücretin üzerinde kazananların vergisinden düşülen istisna Ocak–Haziran 4.211,33 TL, Temmuz 4.537,75 TL, Ağustos–Aralık 5.615,10 TL'dir. Damga vergisi istisnası her ay 250,70 TL'dir. Aylık tablo aracın altında yer alır.</p>
 
 <h2>Hesaba girmeyen teşvikler</h2>
 <ul>

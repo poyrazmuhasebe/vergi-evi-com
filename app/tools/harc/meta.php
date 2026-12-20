@@ -13,7 +13,7 @@ return [
     'intro' => 'Pasaport, sürücü belgesi ya da kimlik kartı için ödenen paranın tamamı harç değildir; defter, kart ve hizmet bedelleri ayrı kalemlerdir. Yurt dışından getirilen telefonun IMEI kaydı ve yurt dışı çıkış harcı da 2026 tutarlarıyla aynı listede.',
     'content' => <<<'HTML'
 <h2>Harç ve değerli kâğıt bedeli farkı</h2>
-<p>Pasaport, sürücü belgesi ve kimlik kartı başvurusunda ödenen tutarın tamamı harç değildir. <strong>Harç</strong>, 492 sayılı Harçlar Kanunu'na bağlı tarifelerde gösterilen ve her yıl yeniden değerlemeyle güncellenen kamu alacağıdır. Pasaport defteri, sürücü belgesi kartı ve kimlik kartı ise Hazine'nin bastırdığı <strong>değerli kâğıtlardır</strong>; bunların bedeli harç sayılmaz, ayrı kalem olarak ödenir. Sürücü belgesinde ayrıca vakıf hizmet bedeli alınır. Araç, ödemenin bu üç parçasını ayrı gösterir.</p>
+<p>Pasaport, sürücü belgesi ve kimlik kartı başvurusunda ödenen tutarın tamamı harç değildir. <strong>Harç</strong>, 492 sayılı Harçlar Kanunu'na bağlı tarifelerde gösterilen ve her yıl yeniden değerlemeyle güncellenen kamu alacağıdır. Pasaport defteri, sürücü belgesi kartı ve kimlik kartı ise Hazine'nin bastırdığı <strong>değerli kâğıtlardır</strong>; bunların bedeli harç sayılmaz, ayrı kalem olarak ödenir. Sürücü belgesinde ayrıca vakıf hizmet bedeli alınır.</p>
 
 <h2>2026 tutarları</h2>
 <h3>Pasaport ((6) sayılı tarife)</h3>
@@ -47,7 +47,7 @@ return [
 <li>2026 tutarı: <strong>54.258,00 TL</strong> (2025'te 45.614,00 TL; Seri No: 98 Harçlar Kanunu Genel Tebliği, artış %18,95).</li>
 <li>İki cihaz için: 2 × 54.258,00 = <strong>108.516,00 TL</strong>.</li>
 <li>Harç ödenmeden kaydı yapılan ya da kaydı yapılmayan cihaz, Bilgi Teknolojileri ve İletişim Kurumu (BTK) tarafından hatlarla kullanıma kapatılır. Tarife dipnotuna göre süresinde ödenmeyen harcın fazlasıyla ve gecikme zammıyla tahsil edileceği ikincil kaynaklarda aktarılmaktadır; bu oran araçta hesaplanmaz, kesin tutarı vergi dairesinden öğrenin. Geç ödemenin gecikme zammı için <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı</a> aracını kullanabilirsiniz.</li>
-<li>Kayıt için tanınan süre ve pasaport başına cihaz sınırı BTK ve gümrük düzenlemeleriyle belirlenir; başvurudan önce güncel koşulları kontrol edin. Ticari amaçla getirilen cihazlar bu harca değil gümrük vergilerine tabidir.</li>
+<li>Kayıt için tanınan süre ve pasaport başına cihaz sınırı BTK ve gümrük düzenlemeleriyle belirlenir. Ticari amaçla getirilen cihazlar bu harca değil gümrük vergilerine tabidir.</li>
 </ul>
 
 <h2>Yurt dışı çıkış harcı</h2>
@@ -72,8 +72,8 @@ return [
 <li>Harçtan müstesna pasaportlar Harçlar Kanunu md. 85'te sayılmıştır (ör. diplomatik, hususi ve hizmet pasaportları, yurt dışında öğrenim görecekler, tahsilde olup 25 yaşını doldurmamış olanlar). Muafiyet yalnız harç içindir; defter bedeli ödenir.</li>
 <li>Pasaport süresi uzatımı da aynı tutarda harca tabidir.</li>
 <li>Sürücü belgesinin vize işlemlerinde sınıf harcının dörtte biri alınır; uluslararası sürücü belgesi harcı ayrıdır. Bu işlemler araçta yer almaz.</li>
-<li>Ödeme randevudan önce yapılmalı ve dekont başvuruda yanınızda bulunmalıdır. Tutarlar her yıl ocak ayında değişir; ödeme tarihindeki tutar geçerlidir.</li>
-<li>Kalan süreler, kişi sayıları ve muafiyetler beyana dayanır; araç, girdiğiniz bilgilere göre bilgilendirme amaçlı hesap yapar. Kesin tutar ödeme kanalında (vergi dairesi, banka, e-Devlet ya da Dijital Vergi Dairesi) görünür.</li>
+<li>Ödemeyi randevudan önce yapın, dekontu başvuruya götürün. Tutarlar her ocakta değişir; ödeme tarihindeki tutar geçerlidir.</li>
+<li>Kişi sayıları ve muafiyetler beyana dayanır; kesin tutar ödeme kanalında (vergi dairesi, banka, e-Devlet ya da Dijital Vergi Dairesi) görünür.</li>
 <li>Diğer harç ve vergiler için <a href="/araclar/tapu-harci-hesaplama">tapu harcı</a> ve <a href="/araclar/noter-ucreti-hesaplama">noter ücreti</a> araçlarını kullanabilirsiniz.</li>
 </ul>
 

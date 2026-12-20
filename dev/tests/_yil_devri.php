@@ -24,6 +24,20 @@ $ydTemizle = static function (): void {
     Tax::flush();
 };
 $ydTaban = Tax::baseYear();
+// Başlangıç verisinde gerçek 2027 taslak dönemi (ve ilgili satırlar) bulunabilir; test aynı anahtarlara yazdığı için bunları
+// kenara alır, her bölümün sonunda geri koyar (tek başına koşuda yinelenen anahtar hatası, tam koşuda sonraki testlere veri kaybı olmasın).
+$ydKosul = "valid_from IN ('2026-12-01', '2027-01-01') OR skey IN ('emeklizam_tufe_2026_1', 'kdv_genel')";
+$ydSeedAl = static function () use ($ydDb, $ydKosul): array {
+    $rows = $ydDb->fetchAll('SELECT * FROM param_values WHERE ' . $ydKosul);
+    $ydDb->delete('param_values', $ydKosul);
+    return $rows;
+};
+$ydSeedGeri = static function (array $rows) use ($ydDb, $ydKosul): void {
+    $ydDb->delete('param_values', $ydKosul);
+    foreach ($rows as $r) {
+        $ydDb->insert('param_values', $r);
+    }
+};
 $eq('yıl devri: test temel yılı 2026', $ydTaban, 2026);
 if ($ydTaban !== 2026) {
     return;
@@ -31,6 +45,7 @@ if ($ydTaban !== 2026) {
 
 // ---------- Birim (değişen satırlar sonunda geri yüklenir)
 $ydSakla = $ydDb->fetchAll("SELECT skey, svalue FROM settings WHERE skey IN ('parametre_yili', 'emeklizam_tufe_2026_1', 'kdv_genel')");
+$ydSeed = $ydSeedAl();
 try {
     $ydTemizle();
     $ydDepo = new Depo();
@@ -112,8 +127,7 @@ try {
     foreach ($ydSakla as $r) {
         $ydDb->update('settings', ['svalue' => $r['svalue']], 'skey = :k', ['k' => $r['skey']]);
     }
-    $ydDb->delete('param_values', "valid_from IN ('2026-12-01', '2027-01-01')");
-    $ydDb->delete('param_values', "skey IN ('emeklizam_tufe_2026_1', 'kdv_genel')");
+    $ydSeedGeri($ydSeed);
     $ydDb->delete('audit_log', "action = 'parametre_yil_devri'");
     Settings::flush();
     Tax::flush();
@@ -148,6 +162,7 @@ $ydIstek = static function (string $yil) use ($ydBetik, $ydAdmin, $ydPanel): arr
     $kod = preg_match('/@@KOD:(\d+)\s*$/', $out, $m) ? (int) $m[1] : 0;
     return [$kod, (array) json_decode(trim((string) preg_replace('/\n@@KOD:\d+\s*$/', '', $out)), true)];
 };
+$ydSeed2 = $ydSeedAl();
 try {
     $ydDb->insert('param_values', ['skey' => 'parametre_yili', 'valid_from' => '2027-01-01', 'svalue' => '2027', 'status' => 'taslak', 'note' => 'test', 'updated_at' => Database::now()]);
     [$k, $j] = $ydIstek('2027');
@@ -162,7 +177,7 @@ try {
         [200, '2027', true, '3.2', '29', '39']);
 } finally {
     $ydDb->update('settings', ['svalue' => '2026'], 'skey = :k', ['k' => 'parametre_yili']);
-    $ydDb->delete('param_values', 'valid_from = ?', ['2027-01-01']);
+    $ydSeedGeri($ydSeed2);
     $ydDb->delete('admins', 'id = ?', [$ydAdmin]);
     @unlink($ydBetik);
     Settings::flush();

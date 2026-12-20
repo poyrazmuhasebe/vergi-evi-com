@@ -13,8 +13,8 @@ return [
     'intro' => 'Kolinin kargo ücreti desi ile gerçek ağırlıktan hangisi büyükse onun üzerinden hesaplanır; desi, kolinin kapladığı hacmi ağırlığa çeviren ticari bir ölçüdür. Desi için resmî bir standart yoktur, faturanızdaki değer esastır.',
     'content' => <<<'HTML'
 <h2>Desi nedir?</h2>
-<p>Desi, bir gönderinin kapladığı hacmi ağırlık birimine çeviren ticari bir ölçüdür. Hafif ama büyük bir koli araçta ağır ama küçük bir paket kadar yer kapladığı için kargo şirketleri ücreti yalnız teraziye göre değil, hacme göre de hesaplar. Uluslararası taşımada aynı kavram <strong>hacimsel ağırlık</strong> (boyutsal ağırlık) adıyla kilogram cinsinden kullanılır.</p>
-<p><strong>Önemli:</strong> Türkiye'de desi hesabını düzenleyen bir kanun, yönetmelik ya da resmî standart yoktur. Bölen ve yuvarlama kuralı kargo şirketinin tarifesine ve sizinle yaptığı sözleşmeye göre değişir. Bu araç yaygın uygulamayı hesaplar; kesin tutar için kargo faturanızdaki ya da anlaşmanızdaki değer esastır.</p>
+<p>Desi, bir gönderinin kapladığı hacmi ağırlık birimine çeviren ticari bir ölçüdür. Hafif ama büyük koli araçta ağır ama küçük paket kadar yer kapladığı için kargo ücreti hacme göre de hesaplanır. Uluslararası taşımada aynı kavram <strong>hacimsel ağırlık</strong> (boyutsal ağırlık) adıyla kilogram cinsinden kullanılır.</p>
+<p><strong>Önemli:</strong> Türkiye'de desi hesabını düzenleyen bir kanun, yönetmelik ya da resmî standart yoktur. Bölen ve yuvarlama kuralı kargo şirketinin tarifesine ve sizinle yaptığı sözleşmeye göre değişir. Araç yaygın uygulamayı hesaplar; esas olan faturanız ya da anlaşmanızdır.</p>
 
 <h2>Desi nasıl hesaplanır?</h2>
 <ol>
@@ -47,13 +47,13 @@ return [
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li><strong>Ölçüyü ürüne göre almak:</strong> desi ürünün değil, ambalajlı kolinin dış ölçüsüyle hesaplanır. Köpük, karton payı ve şişkinlik ölçüyü büyütür.</li>
-<li><strong>Yuvarlamayı toplamda yapmak:</strong> firmalar genellikle her koliyi ayrı yuvarlar; kolilerin hacmini toplayıp tek seferde bölmek daha düşük sonuç verebilir.</li>
+<li><strong>Yuvarlamayı toplamda yapmak:</strong> firmalar genellikle her koliyi ayrı yuvarlar; hacmi toplayıp bir kez bölmek daha düşük çıkabilir.</li>
 <li><strong>Yanlış bölen:</strong> yurt içi tarifeyle uluslararası tarife aynı böleni kullanmaz. Pazaryeri anlaşmalı kargolarında da kendi desi tabloları uygulanır.</li>
 <li><strong>Yalnız ağırlığa bakmak:</strong> hafif ama hacimli ürünlerde (yastık, oyuncak, ambalaj malzemesi) ücreti desi belirler.</li>
 </ul>
 
 <h2>Dayanak ve uyarı</h2>
-<p>Desi hesabı kanunla belirlenmiş bir hesap değildir; kargo şirketlerinin tarifelerinde ve hizmet sözleşmelerinde yer alan ticari bir uygulamadır. Posta mevzuatı ücretleri ve hizmet kalitesini düzenler, hacimsel ağırlık formülünü belirlemez. Araçtaki yaygın bölenler kargo firmalarının yayımladığı tarifelere göre güncellenir; firmanız farklı bir bölen kullanıyorsa "Özel bölen" seçeneğiyle kendi değerinizi girin. Hesaplama bilgilendirme amaçlıdır.</p>
+<p>Desi kanuni değil, kargo tarifelerinde ve sözleşmelerinde yer alan ticari bir uygulamadır. Posta mevzuatı ücretleri ve hizmet kalitesini düzenler, hacimsel ağırlık formülünü belirlemez. Araçtaki yaygın bölenler kargo firmalarının yayımladığı tarifelere göre güncellenir; firmanız farklı bir bölen kullanıyorsa "Özel bölen" seçeneğiyle kendi değerinizi girin.</p>
 <h3>Bölen ve yuvarlama neden sizin seçiminiz?</h3>
 <p>Türkiye'de desi bölenini ya da yuvarlamasını belirleyen bir kanun, yönetmelik veya resmî standart yoktur; bölen ve yuvarlama taşıyıcıya ve tarifeye göre değişir. Bu yüzden araçta ikisini de siz seçersiniz. Varsayılan bölen (3000) ve yukarı tam sayıya yuvarlama yurt içi uygulamada sık görülür; firmanızın tarifesiyle karşılaştırın. PTT'nin kargo ücret tarifesi ücreti 0,5, 1, 2 … 30 "kg/desi" basamaklarıyla verir; yani ağırlık ile desi aynı ölçekte karşılaştırılır, ancak tarife bölen belirtmez (<a href="https://medya.barobirlik.org.tr/BaroWebSite/uploads/15/SMS%2F009977%20ptt%20tarife%2FPosta_ve_Telgraf_Ucret_Tarifesi.pdf" rel="noopener">PTT Posta ve Telgraf Ücret Tarifesi, 2025</a>). Kaynağı belli olan tek kural hava kargoya ilişkindir: IATA TACT Rules 3.9.4'e göre hacimsel ağırlık 6000 cm³/kg ile bulunur, ölçüler en yakın tam santimetreye yuvarlanır ve sonuç bir üst 0,5 kg'a tamamlanır (<a href="https://asean.org/wp-content/uploads/2023/02/Air-Freight-C5.-Calculation-of-Air-Freight-PPT-Trainer-V2.pdf" rel="noopener">ASEAN Sekreteryası hava kargo eğitim belgesi</a>). Araç "Hava kargo (IATA)" seçeneğinde bu kuralı uygular. Son kontrol: 02.12.2026.</p>
 <p>Kargo maliyetini satış kârınıza yansıtmak için <a href="/araclar/pazaryeri-kar-hesaplama">pazaryeri kâr hesaplama</a>, yurt dışından gelen gönderilerin vergileri için <a href="/araclar/gumruk-vergisi-hesaplama">gümrük vergisi hesaplama</a>, fiyatlamada kâr oranı için <a href="/araclar/kar-marji-hesaplama">kâr marjı hesaplama</a> araçlarına bakabilirsiniz.</p>

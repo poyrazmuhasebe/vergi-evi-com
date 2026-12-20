@@ -17,6 +17,9 @@ final class KurumRehberi
         'bakanlik' => 'Bakanlık / başkanlık',
         'belediye' => 'Belediye',
         'diger' => 'Diğer',
+        // Defterdarlığa bağlı vergi dairesi dışı birimler (uygulama denetim, takdir komisyonu, muhasebe, saymanlık, grup müdürlükleri).
+        // Sonda: içerik dosyalarının dizin sırası türe göre kurulur; araya giren tür mevcut kurulumların sort_order'ını kaydırırdı.
+        'defterdarlik' => 'Defterdarlık birimi',
     ];
 
     /** Servis filtresi: anahtar => [etiket, birim adında aranacak sözcükler] */
@@ -78,8 +81,13 @@ final class KurumRehberi
      */
     public static function build(?string $dir = null): array
     {
+        // Kök dosyalar ada göre, ardından il dosyaları (iller/<il>.php, GİB il rehberi) ada göre: il dosyalarının 'sonda' kurumları
+        // kök dosyalardaki 'sonda' kurumlarından sonra gelir (dosya adı sırası sort_order'ı belirler; BICIM.md)
         $files = glob(($dir ?? self::dir()) . '/*.php') ?: [];
         sort($files);
+        $ilDosyalari = glob(($dir ?? self::dir()) . '/iller/*.php') ?: [];
+        sort($ilDosyalari);
+        $files = [...$files, ...$ilDosyalari];
         $byKey = [];
         foreach ($files as $f) {
             if (str_starts_with(basename($f), '_')) {
@@ -123,8 +131,31 @@ final class KurumRehberi
                 }
             }
         }
+        // 'birlesti' => 'Hedef kurum adı': kayıt aynı birimin resmî kaydıyla birleşmiştir; numaraları hedefin listesine eklenir (kaynak türü
+        // korunur: derleme numarası "doğrulanmamış" kalır), kurum yayımlanmaz ama dizin sırasındaki yeri boş tutulur (aşağıda): mevcut
+        // kurulumlarda migration kurumu siler, sonraki kurumların sort_order'ı iki kurulumda aynı kalır.
+        foreach ($byKey as $key => $item) {
+            $hedefAd = trim((string) ($item['k']['birlesti'] ?? ''));
+            if ($hedefAd === '') {
+                continue;
+            }
+            $hedef = self::kurumKey($hedefAd) . '|' . self::norm((string) ($item['k']['il'] ?? ''));
+            if (!isset($byKey[$hedef]) || $hedef === $key) {
+                throw new \RuntimeException('Kurum içerik dosyası: "' . $item['k']['kurum'] . '" birleştiği kurumu (' . $hedefAd . ') bulamadı.');
+            }
+            foreach ($item['n'] as $sig => $n) {
+                $byKey[$hedef]['n'][$sig] ??= $n;
+            }
+            $byKey[$key]['n'] = [];
+        }
         $order = array_keys(self::TURLER);
+        // 'sonda' => true: sonradan eklenen kurum dizinin sonuna, dosya sırasıyla gelir (mevcut kurulumların sort_order'ı kaymaz; BICIM.md)
         uasort($byKey, static function ($a, $b) use ($order): int {
+            $sa = !empty($a['k']['sonda']);
+            $sb = !empty($b['k']['sonda']);
+            if ($sa || $sb) {
+                return $sa <=> $sb; // ikisi de sondaysa 0: uasort kararlı, dosya sırası korunur
+            }
             $ta = array_search($a['k']['tur'] ?? 'diger', $order, true);
             $tb = array_search($b['k']['tur'] ?? 'diger', $order, true);
             return [$ta === false ? 99 : $ta, self::norm((string) $a['k']['kurum'])] <=> [$tb === false ? 99 : $tb, self::norm((string) $b['k']['kurum'])];
@@ -137,6 +168,9 @@ final class KurumRehberi
         foreach ($byKey as $item) {
             $k = $item['k'];
             $kid++;
+            if (trim((string) ($k['birlesti'] ?? '')) !== '') {
+                continue; // birleşen kurum: kimlik ve sıra numarası boş geçer
+            }
             $tur = isset(self::TURLER[$k['tur'] ?? '']) ? $k['tur'] : 'diger';
             $kurumlar[] = [
                 'id' => $kid, 'ad' => mb_substr(trim((string) $k['kurum']), 0, 200), 'tur' => $tur,
@@ -209,8 +243,14 @@ final class KurumRehberi
             $by = [];
             foreach ($nums as $n) {
                 $n['servis'] = self::servisleri((string) $n['birim']);
+                $n['eski'] = self::eskiBinaMi($n);
                 $by[(int) $n['kurum_id']][] = $n;
             }
+            // Eski bina hatları kurumun listesinin sonunda (kendi aralarında kayıt sırasıyla): güncel numaralar önce okunur
+            foreach ($by as &$liste) {
+                usort($liste, static fn (array $a, array $b): int => (int) $a['eski'] <=> (int) $b['eski']);
+            }
+            unset($liste);
             $out = [];
             foreach ($kurumlar as $k) {
                 $k['numaralar'] = $by[(int) $k['id']] ?? [];
@@ -218,8 +258,73 @@ final class KurumRehberi
                     $out[] = $k;
                 }
             }
-            return $out;
+            return self::isaretle($out);
         });
+    }
+
+    /**
+     * Sayfa kuralları için kurum işaretleri (publicData biçiminde liste):
+     *  - ortak_santral: defterdarlık birimi (tür defterdarlik) ilin defterdarlığının santral/faks numaralarından başka hiçbir numara vermiyor
+     *    (dahilisiz). Böyle birimin sayfası ince içeriktir (noindex, site haritası dışı; il sayfasında listelenir).
+     *  - ad_tekrar: aynı ad başka bir ilde de var ("Kale Vergi Dairesi" Denizli/Sivas): sayfa başlığına il eklenir.
+     * @param list<array> $all
+     * @return list<array>
+     */
+    public static function isaretle(array $all): array
+    {
+        $rakam = static fn (string $s): string => (string) preg_replace('/\D+/', '', $s);
+        $defNo = [];
+        $adIl = [];
+        foreach ($all as $k) {
+            $il = self::norm((string) $k['il']);
+            $adIl[self::norm((string) $k['ad'])][$il] = true;
+            if (self::defterdarlikMi($k)) {
+                foreach ($k['numaralar'] as $n) {
+                    foreach (self::telParcala((string) $n['telefon']) as $t) {
+                        $defNo[$il][$rakam($t)] = true;
+                    }
+                }
+            }
+        }
+        foreach ($all as &$k) {
+            $il = self::norm((string) $k['il']);
+            $ortak = $k['tur'] === 'defterdarlik' && isset($defNo[$il]) && $k['numaralar'] !== [];
+            foreach ($ortak ? $k['numaralar'] : [] as $n) {
+                $tel = self::telParcala((string) $n['telefon']);
+                if (trim((string) $n['dahili']) !== '' || $tel === [] || array_filter($tel, static fn ($t) => !isset($defNo[$il][$rakam($t)]))) {
+                    $ortak = false;
+                    break;
+                }
+            }
+            $k['ortak_santral'] = $ortak;
+            // Arama ön süzgeci (araDerlenmis): kurumun ve numaralarının aranan alanları tek metinde ve token kümesi olarak
+            $k['_metin'] = implode(' ¦ ', [$k['ad'], $k['ilce'], $k['kod'], $k['il'], $k['aciklama'],
+                ...array_map(static fn (array $n): string => $n['birim'] . ' ¦ ' . $n['telefon'] . ' ¦ ' . $n['dahili'] . ' ¦ ' . $n['aciklama'], $k['numaralar'])]);
+            $k['_tok'] = array_fill_keys(TextMatch::tokens($k['_metin']), true);
+            $k['ad_tekrar'] = count($adIl[self::norm((string) $k['ad'])] ?? []) > 1;
+        }
+        unset($k);
+        return $all;
+    }
+
+    /** İlin defterdarlığı mı (ad "… Defterdarlığı" ile biter; rozet "Defterdarlık", tür vergi_dairesi). */
+    public static function defterdarlikMi(array $k): bool
+    {
+        return str_ends_with(self::norm((string) ($k['ad'] ?? '')), 'defterdarlığı');
+    }
+
+    /**
+     * Ana rehber sayfasının (/kurum-numaralari) süzgeçsiz dizininde gösterilir mi: İstanbul dışındaki illerin vergi daireleri ve
+     * defterdarlık birimleri (GİB il rehberi; 1.700+ kurum) yalnız il sayfalarında ve aramada listelenir, dizinde il bağlantıları
+     * yeterlidir (dizin sayfası ve DOM'u 200 kurum düzeyinde kalır). İstanbul, ülke geneli hatlar ve diğer türler dizinde kalır.
+     */
+    public static function dizindeMi(array $k): bool
+    {
+        if (!in_array($k['tur'] ?? '', ['vergi_dairesi', 'defterdarlik'], true)) {
+            return true;
+        }
+        $il = self::ilSlug((string) ($k['il'] ?? ''));
+        return $il === null || $il === 'istanbul';
     }
 
     // ---------------------------------------------------------------- arama (App\Core\TextMatch)
@@ -337,6 +442,8 @@ final class KurumRehberi
     private bool $typo = false;
     /** @var array<string, array<string, bool>> sözcük → token → eşleşebilir mi */
     private array $aday = [];
+    /** @var array<string, list<string>> sözcük → sözlükte aday olduğu tokenlar (ön süzgeç) */
+    private array $eslesen = [];
     /** @var array<string, array<string, true>> metin → token kümesi */
     private array $tok = [];
     /** @var array<string, float> birim|tür|metin → tek alan puanı (ağırlık 1) */
@@ -356,8 +463,42 @@ final class KurumRehberi
             // Harfli terim telefon/dahili alanında eşleşemez; yalnız rakam içeren birimler tel alanına bakar
             $alfa[$ui] = !array_filter($u['alts'], static fn (array $a): bool => (bool) array_filter($a[0], static fn ($w): bool => ctype_digit((string) $w)));
         }
+        // Ön süzgeç için sözcük → aday tokenlar (tüm kurumların token kümesi bir kez taranır; kurum başına tarama yerine üyelik)
+        $this->eslesen = [];
+        if (isset($hazir[0]['_tok'])) {
+            $sozluk = [];
+            foreach ($hazir as $k) {
+                $sozluk += $k['_tok'];
+            }
+            foreach ($req as $ui) {
+                foreach ($units[$ui]['alts'] as [$words]) {
+                    foreach ($words as $w) {
+                        $w = (string) $w;
+                        if (!ctype_digit($w) && !isset($this->eslesen[$w])) {
+                            $this->eslesen[$w] = [];
+                            foreach ($sozluk as $t => $_) {
+                                if ($this->aday[$w][(string) $t] ??= self::tokenAday($w, (string) $t, $typo)) {
+                                    $this->eslesen[$w][] = (string) $t;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         $sonuc = [];
         foreach ($hazir as $i => $k) {
+            // Ucuz ön süzgeç (publicData'da hazır _tok/_metin): zorunlu bir terim kurumun ve numaralarının birleşik metninde aday
+            // değilse kurum puanlanmaz; 2.000 kurum, 5.000+ numarada aramanın çoğu kurumu burada elenir. Birleşik metin alan alan
+            // kuralın üst kümesidir (rakamda 'tel' kuralı metin alanlarını da kapsar; kurum kodu kendi kuralıyla), sonuç değişmez.
+            if (isset($k['_tok'])) {
+                foreach ($req as $ui) {
+                    if (!$this->tokAday($units[$ui], $k['_tok'], $k['_metin'], 'tel')
+                        && ((string) $k['kod'] === '' || !$this->alanAday($units[$ui], (string) $k['kod'], 'kod'))) {
+                        continue 2;
+                    }
+                }
+            }
             $kAlan = self::kurumAlanlari($k);
             $ks = [];
             $taban = 0.0;
@@ -448,7 +589,12 @@ final class KurumRehberi
     /** Birimin seçeneklerinden birinin tüm sözcükleri bu metinde eşleşebilir mi (üst küme). */
     private function alanAday(array $u, string $metin, string $tur): bool
     {
-        $tok = $this->tok[$metin] ??= array_fill_keys(TextMatch::tokens($metin), true);
+        return $this->tokAday($u, $this->tok[$metin] ??= array_fill_keys(TextMatch::tokens($metin), true), $metin, $tur);
+    }
+
+    /** alanAday'ın hazır token kümesiyle biçimi. @param array<string, true> $tok */
+    private function tokAday(array $u, array $tok, string $metin, string $tur = 'kod'): bool
+    {
         foreach ($u['alts'] as [$words]) {
             foreach ($words as $w) {
                 $w = (string) $w;
@@ -457,6 +603,14 @@ final class KurumRehberi
                         continue 2;
                     }
                     continue;
+                }
+                if (isset($this->eslesen[$w]) && count($this->eslesen[$w]) < count($tok)) {
+                    foreach ($this->eslesen[$w] as $t) {
+                        if (isset($tok[$t])) {
+                            continue 2;
+                        }
+                    }
+                    continue 2;
                 }
                 $var = false;
                 foreach ($tok as $t => $_) {
@@ -617,14 +771,14 @@ final class KurumRehberi
     }
 
     /**
-     * Dizin kartında gösterilen öne çıkan numaralar (en çok $max): santral/çağrı merkezi önce, faks hiç; yoksa telefonu olan
+     * Dizin kartında gösterilen öne çıkan numaralar (en çok $max): santral/çağrı merkezi önce, faks ve eski bina hattı hiç; yoksa telefonu olan
      * ilk numaralar. Her öğe tek telefon taşır. @return list<array{birim:string, telefon:string}>
      */
     public static function oneCikan(array $k, int $max = 2): array
     {
         $aday = [[], []];
         foreach ($k['numaralar'] ?? [] as $n) {
-            if (trim((string) $n['telefon']) === '' || in_array('faks', $n['servis'] ?? self::servisleri((string) $n['birim']), true)) {
+            if (trim((string) $n['telefon']) === '' || in_array('faks', $n['servis'] ?? self::servisleri((string) $n['birim']), true) || self::eskiBinaMi($n)) {
                 continue;
             }
             $santral = in_array('santral', $n['servis'] ?? self::servisleri((string) $n['birim']), true);
@@ -638,7 +792,76 @@ final class KurumRehberi
     // ---------------------------------------------------------------- kurum sayfası (/kurum-numaralari/{slug})
 
     /** Rotada sabit alt yollar: slug olamaz. */
-    public const AYRILMIS_SLUGLAR = ['numaralar', 'talep'];
+    public const AYRILMIS_SLUGLAR = ['numaralar', 'talep', 'il'];
+
+    /**
+     * Hizmet binası taşınmış dairede eski binadan kalan, güncel resmî listede (GİB il rehberi) bulunmayan hat. Satır silinmez (numara
+     * hâlâ çalışıyor olabilir); notu bu ifadeyle başlar, sayfada soluk ve "Eski bina" etiketli, listenin sonunda gösterilir, öne çıkan
+     * numara ve yapılandırılmış veri dışında kalır.
+     */
+    public const ESKI_BINA_NOTU = 'Eski hizmet binası hattı; daire taşındı, güncelliği doğrulanmadı';
+
+    public static function eskiBinaMi(array $n): bool
+    {
+        return str_starts_with(trim((string) ($n['aciklama'] ?? $n['not'] ?? '')), 'Eski hizmet binası hattı');
+    }
+
+    /** 81 il: il sayfası (/kurum-numaralari/il/{il}) yalnız bunlar için; "Türkiye geneli" gibi il olmayan değerler sayfa almaz. */
+    public const IL_ADLARI = ['Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Aksaray', 'Amasya', 'Ankara', 'Antalya', 'Ardahan', 'Artvin', 'Aydın',
+        'Balıkesir', 'Bartın', 'Batman', 'Bayburt', 'Bilecik', 'Bingöl', 'Bitlis', 'Bolu', 'Burdur', 'Bursa', 'Çanakkale', 'Çankırı', 'Çorum',
+        'Denizli', 'Diyarbakır', 'Düzce', 'Edirne', 'Elazığ', 'Erzincan', 'Erzurum', 'Eskişehir', 'Gaziantep', 'Giresun', 'Gümüşhane', 'Hakkari',
+        'Hatay', 'Iğdır', 'Isparta', 'İstanbul', 'İzmir', 'Kahramanmaraş', 'Karabük', 'Karaman', 'Kars', 'Kastamonu', 'Kayseri', 'Kilis',
+        'Kırıkkale', 'Kırklareli', 'Kırşehir', 'Kocaeli', 'Konya', 'Kütahya', 'Malatya', 'Manisa', 'Mardin', 'Mersin', 'Muğla', 'Muş', 'Nevşehir',
+        'Niğde', 'Ordu', 'Osmaniye', 'Rize', 'Sakarya', 'Samsun', 'Şanlıurfa', 'Siirt', 'Sinop', 'Sivas', 'Şırnak', 'Tekirdağ', 'Tokat', 'Trabzon',
+        'Tunceli', 'Uşak', 'Van', 'Yalova', 'Yozgat', 'Zonguldak'];
+
+    /** Kurumun il değeri 81 ilden biriyse il sayfası adresi parçası (ör. "istanbul"), değilse null. */
+    public static function ilSlug(string $il): ?string
+    {
+        $n = self::norm($il);
+        foreach (self::IL_ADLARI as $ad) {
+            if (self::norm($ad) === $n) {
+                return slugify($ad);
+            }
+        }
+        return null;
+    }
+
+    /** Adres parçasından il adı ("istanbul" → "İstanbul"); 81 ilden biri değilse null. */
+    public static function ilAdi(string $slug): ?string
+    {
+        foreach (self::IL_ADLARI as $ad) {
+            if (slugify($ad) === $slug) {
+                return $ad;
+            }
+        }
+        return null;
+    }
+
+    public static function ilYolu(string $il): ?string
+    {
+        $s = self::ilSlug($il);
+        return $s !== null ? '/kurum-numaralari/il/' . $s : null;
+    }
+
+    /**
+     * Yayımlanan kurumu olan iller: slug => ['ad' => il, 'kurumlar' => dizin sırasında kurumlar]; il adına göre sıralı.
+     * @return array<string, array{ad:string, kurumlar:list<array>}>
+     */
+    public static function iller(array $all): array
+    {
+        $out = [];
+        foreach ($all as $k) {
+            $s = self::ilSlug((string) $k['il']);
+            if ($s === null) {
+                continue;
+            }
+            $out[$s]['ad'] ??= (string) self::ilAdi($s);
+            $out[$s]['kurumlar'][] = $k;
+        }
+        uasort($out, static fn ($a, $b): int => strcmp(self::norm($a['ad']), self::norm($b['ad'])));
+        return $out;
+    }
 
     /** İstanbul ilçeleri: kurum adındaki ilçe ile hizmet binası ilçesi farklıysa açık not yazmak için (KurumRehberi::binaNotu). */
     public const ISTANBUL_ILCELERI = ['Adalar', 'Arnavutköy', 'Ataşehir', 'Avcılar', 'Bağcılar', 'Bahçelievler', 'Bakırköy', 'Başakşehir', 'Bayrampaşa',
@@ -671,6 +894,12 @@ final class KurumRehberi
         }
         $alinan = array_fill_keys(self::AYRILMIS_SLUGLAR, -1);
         $plan = [];
+        // Aynı taban slug'ı birden çok ilde (aynı adlı vergi daireleri): yeni slug doğrudan il ekiyle verilir ("kale-vergi-dairesi-sivas"),
+        // ilk eklenen kurum tabanı kapmaz. Var olan slug'lar aşağıdaki koruma kuralıyla değişmez.
+        $tabanIl = [];
+        foreach ($rows as $r) {
+            $tabanIl[self::slugUret((string) $r['ad'])][slugify((string) $r['il'])] = true;
+        }
         foreach ($rows as $r) {
             $id = (int) $r['id'];
             $base = self::slugUret((string) $r['ad']);
@@ -685,7 +914,11 @@ final class KurumRehberi
             }
             $aday = [$base];
             if ($il !== '' && !str_ends_with($base, '-' . $il)) {
-                $aday[] = $base . '-' . $il;
+                if (count($tabanIl[$base] ?? []) > 1) {
+                    array_unshift($aday, $base . '-' . $il);
+                } else {
+                    $aday[] = $base . '-' . $il;
+                }
             }
             for ($i = 2; $i < 1000; $i++) {
                 $aday[] = $base . '-' . $i;
@@ -776,7 +1009,8 @@ final class KurumRehberi
      */
     public static function inceMi(array $k): bool
     {
-        return count($k['numaralar'] ?? []) < 3 && ($k['kaynak_turu'] ?? '') !== 'resmi';
+        // Yalnız defterdarlığın ortak santralini veren birim (KurumRehberi::isaretle): sayfa il sayfasındaki satırdan fazlasını söylemez
+        return !empty($k['ortak_santral']) || (count($k['numaralar'] ?? []) < 3 && ($k['kaynak_turu'] ?? '') !== 'resmi');
     }
 
     /** Aynı tür ve ildeki yakın kurumlar: önce aynı hizmet binası ilçesi, sonra dizin sırası; en çok $max. */
@@ -921,7 +1155,7 @@ final class KurumRehberi
         $sluglar = [];
         if (str_starts_with($ad, self::norm('Gelir İdaresi Başkanlığı'))) {
             $sluglar = ['vergi-iletisim-merkezi-vimer', 'gelir-idaresi-baskanligi-e-belge-uygulamalari'];
-        } elseif ($k['tur'] === 'vergi_dairesi') {
+        } elseif ($k['tur'] === 'vergi_dairesi' || $k['tur'] === 'defterdarlik') {
             $sluglar = ['vergi-iletisim-merkezi-vimer'];
         } elseif ($k['tur'] === 'sgk') {
             $sluglar = ['alo-170-sgk-iletisim-merkezi'];

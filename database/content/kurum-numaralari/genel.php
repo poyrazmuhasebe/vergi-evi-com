@@ -11,7 +11,7 @@ declare(strict_types=1);
 //  - İTO İletişim Bilgileri: https://www.ito.org.tr/tr/iletisim · İTO Müdürlükler: https://www.ito.org.tr/tr/iletisim/mudurlukler
 //  - KOSGEB web sitesi alt bilgi (iletişim bloğu): https://www.kosgeb.gov.tr
 // Kısa numaralar (189, 170) telefon alanına olduğu gibi yazıldı. Birim yöneticisi adları alınmadı.
-// Son kontrol: 23.11.2026
+// Son kontrol: 23.11.2026 (İstanbul Defterdarlığı: 19.12.2026, istanbul.gib.gov.tr rehberinde santral, faks ve adres aynı)
 return [
     [
         'kurum'  => 'Vergi İletişim Merkezi (VİMER)',
@@ -74,7 +74,7 @@ return [
         'web'    => '',
         'not'    => "Hazine ve Maliye Bakanlığının İstanbul'daki taşra birimi. Vergi beyanı, borç ve sicil işleri için bağlı olduğunuz vergi dairesini arayın.",
         'kaynak_turu' => 'resmi',
-        'kaynak' => 'GİB — Adres ve Telefon Bilgileri (İstanbul › Defterdarlık › İstanbul Defterdarlığı): https://www.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=34&katman=Defterdarl%C4%B1k&vdKod=%C4%B0stanbul+Defterdarl%C4%B1%C4%9F%C4%B1',
+        'kaynak' => 'GİB — Adres ve Telefon Bilgileri (İstanbul › Defterdarlık › İstanbul Defterdarlığı): https://istanbul.gib.gov.tr/iletisim/adres-ve-telefon-bilgileri?il=34&katman=Defterdarl%C4%B1k&vdKod=%C4%B0stanbul+Defterdarl%C4%B1%C4%9F%C4%B1',
         'numaralar' => [
             ['birim' => 'Santral', 'telefon' => '0212 453 82 00', 'dahili' => '', 'not' => ''],
             ['birim' => 'Faks', 'telefon' => '0212 523 60 66', 'dahili' => '', 'not' => 'faks'],

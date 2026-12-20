@@ -19,10 +19,10 @@ return [
 <tr><td>Basit usul</td><td>1.1.2025'ten itibaren e-Arşiv</td><td>1.1.2027'den itibaren e-Arşiv</td></tr>
 </tbody>
 </table>
-<p>Aynı gün aynı kişiye düzenlenen faturalar birlikte değerlendirilir; toplamları 3.000 TL'yi aşıyorsa hepsi e-Arşiv olmalıdır. e-Arşiv faturayı GİB'in ücretsiz e-Belge Portalı (e-Arşiv Portal) üzerinden ya da özel entegratör aracılığıyla düzenleyebilirsiniz. Portal üzerinden fatura hazırlamak için sitedeki <a href="/araclar/e-arsiv-fatura">e-Arşiv Fatura</a> aracını kullanabilirsiniz.</p>
+<p>Aynı gün aynı kişiye düzenlenen faturalar birlikte değerlendirilir; toplamları 3.000 TL'yi aşıyorsa hepsi e-Arşiv olmalıdır. e-Arşiv fatura GİB'in ücretsiz e-Belge Portalı (e-Arşiv Portal) ya da özel entegratör üzerinden düzenlenir; portal için sitedeki <a href="/araclar/e-arsiv-fatura">e-Arşiv Fatura</a> aracını kullanabilirsiniz.</p>
 
 <h2>e-Fatura'ya geçiş eşikleri</h2>
-<p>e-Fatura zorunluluğu hesap dönemi brüt satış hasılatına (veya satışları ile gayrisafi iş hasılatına) bağlıdır. Eşik "ve üzeri" olarak tanımlanır: tam 3.000.000 TL hasılat zorunluluğu doğurur, 2.999.999 TL doğurmaz. Şartı sağladığınız yılı izleyen yılın 1 Temmuz tarihinden itibaren e-Fatura uygulamasına geçmeniz gerekir.</p>
+<p>e-Fatura zorunluluğu hesap dönemi brüt satış hasılatına (veya satışları ile gayrisafi iş hasılatına) bağlıdır. Eşik "ve üzeri" olarak tanımlanır: tam 3.000.000 TL hasılat zorunluluğu doğurur, 2.999.999 TL doğurmaz. Şartın sağlandığı yılı izleyen yılın 1 Temmuzundan itibaren e-Fatura'ya geçilir.</p>
 <table>
 <thead><tr><th>Hesap dönemi</th><th>Genel eşik</th><th>İnternet satışı, gayrimenkul ve motorlu taşıt işlemleri</th><th>Geçiş tarihi</th></tr></thead>
 <tbody>
@@ -32,7 +32,7 @@ return [
 <tr><td>2022 ve sonrası</td><td>3 milyon TL</td><td>500 bin TL</td><td>İzleyen yılın 1 Temmuzu</td></tr>
 </tbody>
 </table>
-<p>Örnek: İşletme defteri tutan bir mükellefin 2025 brüt satış hasılatı 3.250.000 TL ise 1.7.2026'dan itibaren e-Fatura ve e-Arşiv kullanması gerekir. Aynı mükellefin hasılatı 2.800.000 TL olsaydı e-Fatura zorunluluğu doğmazdı; ancak 1.1.2025'ten itibaren 3.000 TL'yi aşan faturalarını e-Arşiv düzenlemesi, 1.1.2027'den itibaren de tüm faturalarını e-Arşiv olarak düzenlemesi gerekirdi. İnternetten satış yapan bir mükellefte 500 bin TL eşiği, internet satışı tutarına değil toplam brüt satış hasılatına uygulanır.</p>
+<p>Örnek: İşletme defteri tutan bir mükellefin 2025 brüt satış hasılatı 3.250.000 TL ise 1.7.2026'dan itibaren e-Fatura ve e-Arşiv kullanması gerekir. Hasılat 2.800.000 TL olsaydı e-Fatura zorunluluğu doğmazdı; ancak 1.1.2025'ten itibaren 3.000 TL'yi aşan, 1.1.2027'den itibaren tüm faturalar e-Arşiv olurdu. İnternetten satış yapan bir mükellefte 500 bin TL eşiği, internet satışı tutarına değil toplam brüt satış hasılatına uygulanır.</p>
 
 <h2>Hasılat şartı aranmayan gruplar</h2>
 <ul>
@@ -43,7 +43,7 @@ return [
 <li>SGK ile sözleşmeli sağlık hizmeti sunucuları, ilaç ve medikal malzeme tedarikçileri: Kuruma fatura düzenlemeye başlamadan önce.</li>
 <li>EPDK şarj ağı işletmecileri ve bunların sertifikalandırdığı şarj istasyonu işletmecileri: faaliyete başlanan tarihte.</li>
 </ul>
-<p>e-Fatura uygulamasına dahil olan mükellefler aynı süre içinde e-Arşiv uygulamasına da geçer (IV.2.4.1). Bu durumda e-Fatura kullanıcısı alıcılara e-Fatura, diğer alıcılara e-Arşiv fatura düzenlenir. Uygulamaya bir kez dahil olduktan sonra hasılatın düşmesi çıkış nedeni değildir.</p>
+<p>e-Fatura uygulamasına dahil olan mükellefler aynı süre içinde e-Arşiv uygulamasına da geçer (IV.2.4.1). e-Fatura kullanıcısı alıcılara e-Fatura, diğerlerine e-Arşiv fatura düzenlenir. Bir kez dahil olduktan sonra hasılatın düşmesi çıkış nedeni değildir.</p>
 
 <h2>Serbest meslek erbabı ve e-SMM</h2>
 <p>Vergiden muaf olmayan serbest meslek erbabı serbest meslek makbuzlarını e-Serbest Meslek Makbuzu (e-SMM) olarak düzenler. 1.2.2020'den önce faaliyette olanlar için zorunluluk 1.6.2020'de başladı; sonradan işe başlayanlar başladıkları ayı izleyen 3. ayın sonuna kadar e-SMM'ye geçer (509 IV.4.4 ve IV.4.5). Mart 2026'da işe başlayan bir avukat için son gün 30.6.2026'dır.</p>
@@ -53,7 +53,7 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Araç girdiğiniz bilgilere göre çalışır; Gelir İdaresi riskli bulduğu mükelleflere yazılı bildirimle ciro ve sektörden bağımsız zorunluluk getirebilir.</li>
+<li>Araç girdiğiniz bilgilerle çalışır; Gelir İdaresi riskli bulduğu mükellefe yazılı bildirimle ciro ve sektörden bağımsız zorunluluk getirebilir.</li>
 <li>Bölünme, birleşme, nev'i değişikliği ya da ferdi işletmenin sermaye şirketine dönüşmesinde yeni şirket, tescili izleyen ayın başından itibaren en geç 3 ay içinde geçer. İşi bırakıp yeniden başlayan gerçek kişiler işe başladıkları tarihte geçer.</li>
 <li>2018 öncesi dönemlere ait eski eşikler ve geçmişteki 5.000 TL / 30.000 TL e-Arşiv sınırları artık uygulanmaz.</li>
 <li>Bilanço esasına göre defter tutan mükellefler için 1.1.2026'dan beri kâğıt fatura düzenlenemez.</li>

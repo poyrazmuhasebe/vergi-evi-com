@@ -10,6 +10,8 @@ declare(strict_types=1);
 return [
     [
         'kurum'        => 'Avcılar Grup Müdürlüğü',
+        // Aynı birim (Avcılar Hükümet Konağı, 0212 422 00 3x santrali): numarası GİB kaydının altında doğrulanmamış olarak durur
+        'birlesti'     => 'Avcılar Uygulama Denetim Müdürlüğü',
         'tur'          => 'diger',
         'il'           => 'İstanbul',
         'ilce'         => 'Avcılar',
@@ -98,6 +100,8 @@ return [
     ],
     [
         'kurum'        => 'Esenler Uygulama Grup Müdürlüğü',
+        // Aynı birim (Esenler Tekstilciler Caddesi maliye binası, 0212 440 79 xx hatları): numarası GİB kaydının altında doğrulanmamış
+        'birlesti'     => 'Esenler Uygulama Denetim Müdürlüğü Büyük Mükellef',
         'tur'          => 'diger',
         'il'           => 'İstanbul',
         'ilce'         => 'Esenler',

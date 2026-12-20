@@ -17,10 +17,10 @@ return [
 <h2>Güncel asgari ücret tablosu</h2>
 <p>Aşağıdaki tablo, bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2026 değerleri yürürlüktedir; 2027 sütunu, yeni asgari ücret Resmî Gazete'de yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür. Tablo bekâr, tam ay çalışan ve herhangi bir teşvikten yararlanmayan bir işçi için hazırlanmıştır.</p>
 {{tablo:asgari-ucret}}
-<p>2026 yılında brüt asgari ücret aylık 33.030,00 TL, net asgari ücret 28.075,50 TL'dir. Bu tutarlar 1 Ocak 2026 ile 31 Aralık 2026 arasında geçerlidir. Brüt ile net arasındaki fark yalnızca SGK işçi payı ve işsizlik sigortası işçi payından oluşur; asgari ücrete isabet eden gelir vergisi ve damga vergisi istisna kapsamında olduğu için kesilmez.</p>
+<p>2026 yılında brüt asgari ücret aylık 33.030,00 TL, net asgari ücret 28.075,50 TL'dir. Bu tutarlar 1 Ocak 2026 ile 31 Aralık 2026 arasında geçerlidir. Brüt ile net arasındaki fark SGK işçi payı ve işsizlik sigortası işçi payından oluşur.</p>
 <h2>2027 asgari ücreti ne zaman belli olur?</h2>
 <p>Asgari ücret, işçi, işveren ve hükümet temsilcilerinden oluşan Asgari Ücret Tespit Komisyonu tarafından belirlenir. Son yıllarda yeni yıl tutarı Aralık ayında açıklanmaktadır; 2026 asgari ücreti 23 Aralık 2025'te açıklanmıştır. 2027 tutarı bu sayfanın son kontrol tarihi itibarıyla açıklanmamıştır. Komisyon kararı Resmî Gazete'de yayımlandığında tablo 2027 değerleriyle dolar.</p>
-<p>Asgari ücretin belirlenmesi yalnızca bordroyu etkilemez. Birçok tutar asgari ücrete bağlıdır:</p>
+<p>Bordro dışında birçok tutar da asgari ücrete bağlıdır:</p>
 <ul>
 <li><strong>SGK prime esas kazanç alt sınırı</strong> brüt asgari ücrete eşittir; üst sınır bunun 9 katıdır (bkz. <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a>).</li>
 <li><strong>Bağ-Kur primleri</strong> aynı kazanç sınırları üzerinden hesaplanır.</li>
@@ -38,7 +38,7 @@ return [
 <p>Asgari ücretlinin kümülatif matrahı yıl içinde bir üst dilime geçtiğinde, istisna tutarı da aynı dilim oranıyla hesaplandığından asgari ücretlinin neti yıl boyunca değişmez. Asgari ücretin üzerinde ücret alanlarda ise yıl ilerledikçe kümülatif matrah üst dilimlere geçer ve net ücret azalabilir; istisna bu düşüşün yalnızca asgari ücrete karşılık gelen kısmını karşılar.</p>
 <h2>İşveren maliyeti</h2>
 <p>İşverenin asgari ücretli bir çalışan için katlandığı maliyet, brüt ücrete işveren SGK payı ve işveren işsizlik sigortası payının eklenmesiyle bulunur. 7566 sayılı Kanun ile 2026'dan itibaren işveren SGK payı %21,75'tir. Yukarıdaki tabloda gösterilen maliyet teşviksiz tutardır.</p>
-<p>Hazine teşvikinden yararlanan işverenlerde işveren payı imalat sanayiinde 5 puan, diğer sektörlerde 2 puan indirimli uygulanır. Bu nedenle aynı brüt ücret için işveren maliyeti, işyerinin imalat sanayiinde olup olmamasına göre farklılaşır. Diğer istihdam teşvikleri maliyeti ayrıca etkileyebilir; teşvik koşulları her işyeri için ayrı değerlendirilmelidir.</p>
+<p>Hazine teşvikinden yararlanan işverenlerde işveren payı imalat sanayiinde 5 puan, diğer sektörlerde 2 puan indirimli uygulanır. Diğer istihdam teşvikleri maliyeti ayrıca etkileyebilir; teşvik koşulları her işyeri için ayrı değerlendirilmelidir.</p>
 <h2>Örnek: istisnanın bordroya etkisi (2026)</h2>
 <p>Tablodaki sıfır tutarlar, verginin hiç hesaplanmadığı anlamına gelmez; vergi hesaplanır ve aynı tutarda istisna düşülür. Asgari ücretlide gelir vergisi matrahı 33.030,00 − 4.624,20 − 330,30 = 28.075,50 TL'dir. Bu matrahın %15'i olan 4.211,33 TL hesaplanan vergidir ve tamamı istisna olarak düşülür. Damga vergisinde de 33.030,00 × binde 7,59 = 250,70 TL hesaplanır ve tamamı istisnadır.</p>
 <p>Brüt ücreti 50.000 TL olan bir çalışanda ise Ocak ayında hesap şöyledir:</p>
@@ -107,7 +107,7 @@ HTML, 10],
 <p>Beyannamede ücretle birlikte başka gelir de beyan ediliyorsa, toplam gelir ücret dışı tarifeye göre vergilendirilir. Bu durumda ücret dışı gelirin eklenmesiyle oluşan vergi farkı yalnızca eklenen gelirden kaynaklanmaz; tarife farkı da hesaba girer. Beyan edilecek tutar her mükellefin durumuna göre ayrıca hesaplanmalıdır.</p>
 <h2>Kümülatif matrah ve dilim geçişi</h2>
 <p>Ücretlerde gelir vergisi her ay ayrı ayrı değil, yılbaşından itibaren biriken matrah üzerinden hesaplanır. Ocak ayında matrah ilk dilimde kalırken yıl ilerledikçe toplam matrah 190.000 TL'yi aştığında o ayın ücretinin aşan kısmı %20 oranıyla vergilendirilir. Bu nedenle brüt ücret yıl boyunca aynı kalsa bile net ücret yılın ikinci yarısında genellikle düşer.</p>
-<p>Dilim geçişi yalnızca dilim sınırını aşan kısmı etkiler. Matrahın tamamı üst orana göre yeniden vergilendirilmez; yani "bir üst dilime geçtim, tüm maaşım daha çok vergilendirilecek" düşüncesi doğru değildir. Asgari ücret istisnası da aylık hesapta ayrıca düşülür (bkz. <a href="/oranlar/asgari-ucret">asgari ücret</a>).</p>
+<p>Dilim geçişi yalnızca dilim sınırını aşan kısmı etkiler; matrahın tamamı üst orana göre yeniden vergilendirilmez. Asgari ücret istisnası da aylık hesapta ayrıca düşülür (bkz. <a href="/oranlar/asgari-ucret">asgari ücret</a>).</p>
 <h3>Örnek: aylık bordroda dilim geçişi (2026)</h3>
 <p>Brüt ücreti her ay 60.000 TL olan bir çalışanın aylık gelir vergisi matrahı, %15'lik SGK ve işsizlik işçi payları düşüldükten sonra 51.000 TL'dir. Kümülatif matrah Mart sonunda 153.000 TL'ye, Nisan sonunda 204.000 TL'ye ulaşır.</p>
 <table>
@@ -127,7 +127,7 @@ HTML, 10],
 </ul>
 <h2>Dilimler her yıl nasıl güncellenir?</h2>
 <p>Gelir Vergisi Kanunu'nun 123. maddesine göre 103. maddedeki dilim tutarları her yıl, Vergi Usul Kanunu hükümlerine göre belirlenen yeniden değerleme oranında artırılır. Yeni tarife, Gelir Vergisi Genel Tebliği ile Resmî Gazete'de yayımlanır. Geçerli olan, tebliğde ilan edilen tutarlardır; tebliğden önce yeniden değerleme oranıyla yapılan hesaplar yalnızca kanunun genel kuralını yansıtır. 2027 tarifesinin bu yöntemle Aralık sonunda ilan edilmesi beklenmektedir.</p>
-<p>2026 yılı için yeniden değerleme oranı 599 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 24.11.2026) ile %27,83 olarak ilan edilmiştir. 2027 dilim tutarları ise ancak tebliğ yayımlandığında belli olur; bu sayfada tahmini tutar verilmez. Ayrıntılar için <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a> sayfasına bakabilirsiniz.</p>
+<p>2026 yılı için yeniden değerleme oranı 599 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 24.11.2026) ile %27,83 olarak ilan edilmiştir. Ayrıntılar için <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a> sayfasına bakabilirsiniz.</p>
 <h2>Hesaplama araçları</h2>
 <ul>
 <li><a href="/araclar/gelir-vergisi-hesaplama">Gelir vergisi hesaplama</a>: matrah ve gelir türüne göre tarifeden vergiyi hesaplar.</li>
@@ -146,20 +146,20 @@ HTML, 20],
     'sgk-taban-tavan' => ['2027 SGK Taban ve Tavan: Prime Esas Kazanç Sınırları', <<<'HTML'
 <p>{{yeniyil:ozet-sgk-2027}} Prime esas kazancın tabanı brüt asgari ücrete, tavanı tabanın 9 katına eşittir; bu yüzden yeni sınırlar asgari ücretle aynı gün belli olur.</p>
 <h2>Prime esas kazanç sınırları</h2>
-<p>Tablo, SGK ve bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2027 sınırları, 2027 asgari ücreti yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür.</p>
+<p>Tablo, hesaplama araçlarının kullandığı değerlerden üretilir; 2027 sınırları asgari ücret yayımlanıp eklenene kadar "Bekleniyor" görünür.</p>
 {{tablo:sgk-sinirlar}}
-<p>2026 yılında 4/a kapsamındaki sigortalılar için prime esas kazanç alt sınırı (taban) aylık 33.030 TL, üst sınırı (tavan) 297.270 TL'dir. Taban brüt asgari ücrete eşittir; tavan ise tabanın 9 katıdır.</p>
+<p>2026 yılında 4/a kapsamındaki sigortalılar için prime esas kazanç alt sınırı (taban) aylık 33.030 TL, üst sınırı (tavan) 297.270 TL'dir.</p>
 <h2>Taban ve tavan ne anlama gelir?</h2>
-<p>Prime esas kazanç, sigortalının o ay aldığı brüt ücret ve prime tabi diğer ödemelerin toplamıdır. Bu tutar iki sınır arasında tutulur:</p>
+<p>Prime esas kazanç, sigortalının o ay aldığı brüt ücret ve prime tabi diğer ödemelerin toplamıdır ve iki sınır arasında tutulur:</p>
 <ul>
 <li><strong>Taban:</strong> Kazanç asgari ücretten düşük bildirilemez. Kısmi süreli çalışmalarda ve eksik günlerde sınır, gün sayısına göre (günlük taban × gün) uygulanır.</li>
 <li><strong>Tavan:</strong> Tavanı aşan kısım için prim hesaplanmaz. Yüksek ücretlilerde SGK kesintisi tavan tutarı üzerinden yapılır; aşan kısım yalnızca gelir vergisi ve damga vergisine tabi olur.</li>
 </ul>
-<p>Tavanın asgari ücretin 9 katı olarak belirlenmesi 7566 sayılı Kanun ile getirilen düzenlemedir. Bu nedenle 2027 tavanı ayrıca ilan edilmez; 2027 asgari ücreti açıklandığında taban ve tavan birlikte belli olur. Asgari ücretin açıklanma takvimi için <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasına bakabilirsiniz.</p>
+<p>9 kat kuralı 7566 sayılı Kanunla geldi; 2027 tavanı ayrıca ilan edilmez, asgari ücretle birlikte belli olur. Açıklanma takvimi <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasında.</p>
 <h2>Prim oranları</h2>
-<p>4/a sigortalıları için prim, işçi payı ve işveren payı olarak ikiye ayrılır; işsizlik sigortası primi de ayrıca işçi ve işveren payı olarak hesaplanır. Güncel oranlar yukarıdaki tablodadır. 7566 sayılı Kanun ile 2026'dan itibaren teşviksiz işveren SGK payı %21,75'tir.</p>
+<p>4/a sigortalılarında SGK ve işsizlik sigortası primi işçi ve işveren payı olarak hesaplanır; oranlar yukarıdaki tablodadır. 7566 sayılı Kanunla 2026'dan itibaren teşviksiz işveren SGK payı %21,75'tir.</p>
 <h3>Hazine teşviki</h3>
-<p>Prim borcu bulunmayan ve bildirgelerini süresinde veren işverenler, Hazine'nin karşıladığı prim indiriminden yararlanabilir. 2026'dan itibaren bu indirim imalat sanayiinde 5 puan, imalat sanayii dışındaki sektörlerde 2 puandır. Bu yüzden işveren maliyeti hesabında işyerinin imalat sanayiinde olup olmadığının seçilmesi gerekir. Teşvikten yararlanma koşulları ayrıca kontrol edilmelidir.</p>
+<p>Prim borcu olmayan ve bildirgelerini süresinde veren işverenler, Hazine'nin karşıladığı prim indiriminden yararlanabilir: 2026'dan itibaren imalat sanayiinde 5 puan, diğer sektörlerde 2 puan. İşveren maliyeti hesabında bu yüzden işyerinin imalat sanayiinde olup olmadığı seçilir; yararlanma koşulları ayrıca kontrol edilmelidir.</p>
 <h2>Örnekler (2026)</h2>
 <ul>
 <li><strong>Tavanı aşan ücret:</strong> Aylık brüt ücreti 350.000 TL olan bir çalışanda SGK ve işsizlik sigortası kesintileri 297.270 TL üzerinden yapılır. Aradaki 52.730 TL için prim hesaplanmaz; bu tutar gelir vergisi ve damga vergisi matrahına dahil olmaya devam eder.</li>
@@ -178,9 +178,20 @@ HTML, 20],
 <tr><td><strong>İşverene toplam maliyet</strong></td><td>350.000 + 70.601,63</td><td><strong>420.601,63 TL</strong></td></tr>
 </tbody>
 </table>
-<p>İşveren payları da tavan üzerinden hesaplanır. Bu nedenle tavanın üzerindeki her ücret artışı işveren maliyetini yalnızca artış tutarı kadar yükseltir; çalışanın eline geçen tutar ise artışın gelir vergisi ve damga vergisi düşülmüş kısmı kadar artar.</p>
+<p>İşveren payları da tavan üzerinden hesaplanır: tavanın üzerindeki ücret artışı işveren maliyetini yalnız artış kadar yükseltir, net ücret ise artışın gelir ve damga vergisi düşülmüş kısmı kadar artar.</p>
 <h3>Ay ortasında işe giriş</h3>
 <p>Ayın 19'unda işe giren ve o ay 12 gün çalışan bir sigortalıda alt sınır 1.101,00 × 12 = 13.212,00 TL, üst sınır 9.909,00 × 12 = 118.908,00 TL'dir. Bildirilen kazanç bu iki tutar arasında kalmalıdır; aylık 33.030 TL'lik tabanın tamamı aranmaz.</p>
+<h3>Tavanı aşan ikramiye sonraki aylara aktarılır</h3>
+<p>Ücret hak edildiği aya yazılır; ikramiye, prim gibi ücret dışı ödemeler ise ödendiği ayın kazancına eklenir. Bu ödeme yüzünden tavanı aşan kısım kaybolmaz: 5510 sayılı Kanun md. 80/1-d gereği izleyen en çok iki ayın, tavanın altında kalan kazancına eklenir. Aylık brüt ücreti 250.000 TL olan çalışana Ocak 2026'da 100.000 TL ikramiye ödenirse:</p>
+<table>
+<thead><tr><th>Ay</th><th>Ücret + aktarılan</th><th>Prime esas kazanç</th><th>Sonraki aya kalan</th></tr></thead>
+<tbody>
+<tr><td>Ocak</td><td>250.000 + 100.000 = 350.000 TL</td><td>297.270 TL</td><td>52.730 TL</td></tr>
+<tr><td>Şubat</td><td>250.000 + 52.730 = 302.730 TL</td><td>297.270 TL</td><td>5.460 TL</td></tr>
+<tr><td>Mart</td><td>250.000 + 5.460 = 255.460 TL</td><td>255.460 TL</td><td>0 TL</td></tr>
+</tbody>
+</table>
+<p>İkinci ayın sonunda hâlâ aktarılamayan tutar olursa o kısım için prim hesaplanmaz.</p>
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li>Eksik günlü aylarda tabanı ve tavanı gün sayısıyla oranlamamak,</li>
@@ -189,26 +200,28 @@ HTML, 20],
 </ul>
 <h2>Bağ-Kur (4/b) sigortalıları</h2>
 <p>Kendi adına çalışan 4/b sigortalıları da aynı alt ve üst sınırlar arasında, kendi seçtikleri bir kazanç üzerinden prim öder. 2026 yılında 4/b prim oranı %35,75'tir; 5 puanlık indirimden yararlananlar için %30,75 olarak uygulanır. Asgari ücret değiştiğinde ödenebilecek en düşük ve en yüksek Bağ-Kur primi de değişir.</p>
-<h2>Sınırların etkilediği hesaplar</h2>
-<ul>
-<li>Aylık bordroda SGK ve işsizlik sigortası kesintileri,</li>
-<li>Yüksek ücretlerde tavanın aşıldığı aylar ve net ücretin hesabı,</li>
-<li>İşveren maliyeti ve teşvik tutarları,</li>
-<li>Bağ-Kur primi seçenekleri.</li>
-</ul>
 <h2>Hesaplama araçları</h2>
 <ul>
 <li><a href="/araclar/sgk-primi-hesaplama">SGK primi hesaplama</a>: brüt ücrete göre işçi ve işveren paylarını, taban ve tavan kontrolüyle hesaplar.</li>
 <li><a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a>: seçilen kazanca göre aylık 4/b primini verir.</li>
 <li><a href="/araclar/isveren-maliyeti-hesaplama">İşveren maliyeti hesaplama</a>: Hazine teşviki seçimiyle toplam maliyeti gösterir.</li>
 </ul>
+<h2>Sık sorulan sorular</h2>
+<h3>2027 SGK tavanı ne zaman belli olur?</h3>
+<p>2027 brüt asgari ücreti Resmî Gazete'de yayımlandığı gün. Günlük taban brüt asgari ücretin otuzda biri, günlük tavan bunun 9 katı, aylık tavan günlük tavanın 30 katıdır. 2026'da hesap 33.030 / 30 = 1.101,00 TL; 1.101,00 × 9 = 9.909,00 TL; 9.909,00 × 30 = 297.270,00 TL şeklindeydi. 2027 için aynı üç adım yeni asgari ücretle tekrarlanır; ayrıca bir tavan kararı yayımlanmaz.</p>
+<h3>SSK tavanı ile SGK tavanı aynı şey mi?</h3>
+<p>Evet. 5510 sayılı Kanunla SSK, Bağ-Kur ve Emekli Sandığı sigortalıları tek kanunda toplandı; eski SSK'lılar bugün 4/1-a sigortalısıdır ve "SSK tavanı" diye aranan tutar bu sayfadaki prime esas kazanç üst sınırıdır.</p>
+<h3>Tavan ne zamandan beri asgari ücretin 9 katı?</h3>
+<p>01.01.2026'dan beri. 7566 sayılı Kanunun 24. maddesi 5510 sayılı Kanun md. 82'deki "7,5" katı "9" olarak değiştirdi ve bu madde 01.01.2026'da yürürlüğe girdi (7566 s.K. md. 38/b). 2017–2025 arasında tavan 7,5 kattı (6761 sayılı Kanun).</p>
+<h3>Ay içinde eksik gün varsa tavan nasıl uygulanır?</h3>
+<p>Kanun sınırı günlük kazanç üzerinden koyar; ayın tavanı günlük tavanın prim gün sayısıyla çarpımıdır. 2026'da 20 gün çalışılan ayda tavan 9.909,00 × 20 = 198.180,00 TL'dir.</p>
 <h2>Kaynaklar</h2>
 <ul>
-<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a>, md. 82 (prime esas kazanç sınırları)</li>
-<li>7566 sayılı Kanun (tavanın asgari ücretin 9 katı olması, işveren payı)</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a>, md. 80/1-d (ücret dışı ödemelerin aktarılması) ve md. 82 (prime esas kazanç sınırları)</li>
+<li>7566 sayılı Kanun md. 23 (işveren payı), md. 24 (tavanın 9 kat olması) ve md. 38 (yürürlük) (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">Resmî Gazete 19.12.2025, sayı 33112</a>)</li>
 <li>Asgari Ücret Tespit Komisyonu Kararı, 2026 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>)</li>
 </ul>
-<p>Son kontrol: 22.11.2026</p>
+<p>Son kontrol: 19.12.2026</p>
 HTML, 30],
 
     'kidem-tazminati-tavani' => ['2027 Kıdem Tazminatı Tavanı', <<<'HTML'
@@ -222,11 +235,11 @@ HTML, 30],
 {{tablo:kidem-tavan-donem}}
 <h2>Tavan neden vardır, nasıl belirlenir?</h2>
 <p>1475 sayılı İş Kanunu'nun yürürlükte kalan 14. maddesine göre işçiye her tam hizmet yılı için 30 günlük giydirilmiş brüt ücreti tutarında kıdem tazminatı ödenir. Ancak bir yıl için ödenecek tutar, en yüksek devlet memuruna 5434 sayılı Kanun hükümlerine göre bir hizmet yılı için ödenecek emeklilik ikramiyesini geçemez. Bu üst sınıra kıdem tazminatı tavanı denir.</p>
-<p>Emeklilik ikramiyesi memur maaş katsayıları üzerinden hesaplandığı için tavan da bu katsayılara bağlıdır. Katsayılar yılda iki kez, Ocak ve Temmuz'da yeniden belirlenir; bu nedenle tavan da yılda iki kez değişir. Yeni katsayılar Hazine ve Maliye Bakanlığı genelgesiyle duyurulur.</p>
+<p>Emeklilik ikramiyesi memur maaş katsayıları üzerinden hesaplandığı için tavan da Ocak ve Temmuz'da katsayılarla birlikte değişir. Yeni katsayılar Hazine ve Maliye Bakanlığı genelgesiyle duyurulur.</p>
 <p>2026 yılında aylık katsayı ilk yarıda 1,387871, ikinci yarıda 1,575512; taban aylık katsayısı ilk yarıda 22,722793, ikinci yarıda 25,794915 olarak uygulanmıştır.</p>
 <h2>2027 Ocak tavanı ne zaman belli olur?</h2>
 <p>2027 yılının ilk yarısına ait katsayıların Ocak başında yayımlanacak genelgeyle belirlenmesi beklenmektedir. Kamu görevlileri toplu sözleşmesine göre (Hakem Kurulu kararı, Resmî Gazete 27.08.2025) memur maaşlarına 2027'nin ilk yarısında %5, ikinci yarısında %4 artış yapılacaktır. Buna 2026'nın ikinci yarısına ait enflasyon farkı eklenir; enflasyon farkı, altı aylık TÜFE değişiminin %7'yi aşan kısmıdır ve Aralık enflasyonu açıklandıktan sonra belli olur.</p>
-<p>Bu nedenle 2027 Ocak tavanı için kesin tutar Ocak başından önce bilinemez. Bu sayfada tahmini tutar verilmez; genelge yayımlandığında tablo güncellenir.</p>
+<p>Bu nedenle 2027 Ocak tavanı Ocak başından önce kesinleşmez; genelge yayımlandığında tablo güncellenir.</p>
 <h2>Tavan hesapta nasıl uygulanır?</h2>
 <ol>
 <li>İşçinin son brüt ücretine düzenli ödenen yol, yemek, ikramiye gibi para ve parayla ölçülebilen menfaatler eklenerek giydirilmiş ücret bulunur.</li>
@@ -234,7 +247,7 @@ HTML, 30],
 <li>Bu tutar hizmet süresiyle (yıl, ay ve gün oranlanarak) çarpılır.</li>
 <li>Kıdem tazminatından yalnızca damga vergisi kesilir; kanuni sınırlar içinde kalan kıdem tazminatı gelir vergisinden istisnadır.</li>
 </ol>
-<p>Hangi tavanın uygulanacağını sözleşmenin sona erme tarihi belirler. Örneğin 2026 Haziran'da sona eren bir sözleşmede 64.948,77 TL, 2026 Temmuz'da sona eren bir sözleşmede 73.729,87 TL tavanı esas alınır.</p>
+<p>Örneğin 2026 Haziran'da sona eren bir sözleşmede 64.948,77 TL, 2026 Temmuz'da sona eren bir sözleşmede 73.729,87 TL tavanı esas alınır.</p>
 <h3>Örnek</h3>
 <p>Giydirilmiş brüt ücreti aylık 90.000 TL olan ve 5 tam yıl çalışan bir işçinin iş sözleşmesi Ağustos 2026'da sona ererse, ücret tavanı aştığı için hesapta 73.729,87 TL esas alınır. Brüt kıdem tazminatı 73.729,87 × 5 = 368.649,35 TL olur. Bu tutardan binde 7,59 oranında 2.798,05 TL damga vergisi kesilir ve işçiye 365.851,30 TL ödenir. Aynı sözleşme Mayıs 2026'da sona erseydi tavan 64.948,77 TL olacağından brüt tazminat 324.743,85 TL'ye düşerdi.</p>
 <h3>Kısmi yıl içeren örnek</h3>
@@ -285,7 +298,7 @@ HTML, 40],
 </table>
 <p>599 Sıra No.lu Tebliğ'e göre %27,83 oranı, 2026 yılına ait son geçici vergi döneminde de uygulanır. Oranın ilan edilmesi 2027 tutarlarının da ilan edildiği anlamına gelmez: yeni maktu tutarlar ayrı tebliğlerle (VUK hadleri ve cezalar, harçlar, damga vergisi, MTV gibi) genellikle Aralık sonunda yayımlanır. Bu sayfanın son kontrol tarihi itibarıyla bu tebliğler yayımlanmamıştır. Hangi tutarın açıklandığını <a href="/oranlar/zam-ve-oran-tablosu">2027 zam ve oran tablosu</a> gösterir.</p>
 <h2>Hangi tutarları etkiler?</h2>
-<p>Yeniden değerleme oranı tek başına bir vergi değildir; başka kanunlardaki tutarların artırılmasında ölçü olarak kullanılır. Başlıca etkilediği alanlar:</p>
+<p>Oran, başka kanunlardaki tutarların artırılmasında ölçü olarak kullanılır. Başlıca etkilediği alanlar:</p>
 <ul>
 <li><strong>Vergi Usul Kanunu'ndaki maktu had ve tutarlar:</strong> fatura düzenleme sınırı, amortismana tabi olmayacak demirbaş tutarı, defter tutma hadleri gibi tutarlar.</li>
 <li><strong>Vergi cezaları:</strong> özel usulsüzlük (VUK md. 353) ve usulsüzlük cezalarındaki maktu tutarlar. 2026'da uygulanan ceza tutarları 588 Sıra No.lu VUK Genel Tebliği ile ilan edilmiştir.</li>
@@ -296,9 +309,9 @@ HTML, 40],
 </ul>
 <h2>Gelir vergisi dilimleri ile ilişkisi</h2>
 <p>Gelir vergisi tarifesindeki dilim tutarları da her yıl artırılır; ancak bu artışın dayanağı Vergi Usul Kanunu değil, Gelir Vergisi Kanunu'nun 123. maddesidir. Bu madde, 103. maddedeki dilim tutarlarının her yıl, bir önceki yıl için belirlenen yeniden değerleme oranında artırılacağını düzenler. Yeni tarife ayrıca bir Gelir Vergisi Genel Tebliği ile ilan edilir (2026 tarifesi için 332 Seri No.).</p>
-<p>Dolayısıyla yeniden değerleme oranının ilan edilmesi, 2027 gelir vergisi dilimlerinin aynı gün yürürlüğe girdiği anlamına gelmez. Dilimler Aralık sonunda yayımlanması beklenen tebliğle kesinleşir. Ayrıntı için <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> sayfasına bakabilirsiniz.</p>
+<p>Dolayısıyla 2027 gelir vergisi dilimleri oranın ilanıyla değil, Aralık sonunda yayımlanması beklenen tebliğle kesinleşir. Ayrıntı için <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> sayfasına bakabilirsiniz.</p>
 <h2>Oran ilan edildiğinde muhasebe tarafında yapılacaklar</h2>
-<p>Yeniden değerleme oranına bağlı yeni hadler yılbaşından itibaren uygulandığı için Aralık ayında aşağıdaki kontrollerin yapılması yerinde olur:</p>
+<p>Yeni hadler yılbaşından itibaren uygulandığı için Aralık ayında şu kontroller yapılmalıdır:</p>
 <ol>
 <li><strong>Fatura düzenleme sınırı:</strong> VUK 232. maddedeki sınır 2026'da 12.000 TL'dir (588 Sıra No.lu Tebliğ). Yeni yıl tutarı ilan edildiğinde fatura ve gider pusulası uygulamalarında esas alınacak sınır güncellenmelidir.</li>
 <li><strong>Doğrudan gider yazılabilecek demirbaş tutarı:</strong> Amortismana tabi tutulmadan gider yazılabilecek alım sınırı da yeniden değerleme oranıyla artar; yeni tutar ilan edildikten sonra yapılan alımlarda bu tutar esas alınır.</li>
@@ -354,11 +367,11 @@ HTML, 50],
 </tbody>
 </table>
 <h3>Gecikme zammı</h3>
-<p>Vadesinde ödenmeyen bir vergi borcu için vade tarihinden ödeme tarihine kadar her ay için aylık oranda gecikme zammı hesaplanır. Gecikme zammı asıl borca eklenir ve borçla birlikte ödenir.</p>
+<p>Vadesinde ödenmeyen vergi borcu için vade tarihinden ödeme tarihine kadar aylık oranda gecikme zammı hesaplanır. Gecikme zammı asıl borca eklenir ve borçla birlikte ödenir.</p>
 <h3>Gecikme faizi</h3>
 <p>İkmalen, re'sen veya idarece tarh edilen vergilerde, verginin normal vade tarihinden tarhiyatın tahakkuk tarihine (dava açılmışsa yargı kararının tebliğine, davadan vazgeçilmişse vazgeçme dilekçesinin verildiği tarihe) kadar gecikme faizi hesaplanır; ay kesirleri dikkate alınmaz. Oran olarak 6183 sayılı Kanun'daki gecikme zammı oranı kullanılır. Tahakkuktan sonra borç vadesinde ödenmezse bu kez gecikme zammı işler. Hesap için <a href="/araclar/pismanlik-zammi-hesaplama">Pişmanlık Zammı ve Gecikme Faizi Hesaplama</a> aracını kullanabilirsiniz.</p>
 <h3>Tecil faizi</h3>
-<p>Borcunu vadesinde ödeyemeyen mükellef, vergi dairesinden tecil ve taksitlendirme isteyebilir. Tecil kabul edilirse borç için gecikme zammı yerine yıllık oran üzerinden tecil faizi hesaplanır. 27.11.2026'dan itibaren geçerli yıllık %29 oranı, aylık %3,2 gecikme zammının basit yıllık karşılığından (%38,4) düşüktür; bu nedenle ödeme güçlüğü çeken mükellefler için tecil maliyeti daha sınırlı kalabilir. Tecilin teminat gibi koşulları ve taksitlerin aksatılmasının sonuçları ayrıca değerlendirilmelidir.</p>
+<p>Borcunu vadesinde ödeyemeyen mükellef, vergi dairesinden tecil ve taksitlendirme isteyebilir. Tecil kabul edilirse borç için gecikme zammı yerine yıllık oran üzerinden tecil faizi hesaplanır. 27.11.2026'dan itibaren geçerli yıllık %29 oranı, aylık %3,2 gecikme zammının basit yıllık karşılığından (%38,4) düşüktür; bu nedenle tecil maliyeti daha sınırlı kalabilir.</p>
 <h2>Ay kesri nasıl hesaplanır?</h2>
 <p>Gecikme zammı tam aylar için aylık oranla hesaplanır. Bir aydan kısa kalan süre (ay kesri) için ise günlük hesap yapılır: aylık oran 30'a bölünerek günlük oran bulunur; oran kesir olarak virgülden sonra 6 haneye yukarı yuvarlanır (%3,2 için 0,032 / 30 = 0,0010666… → 0,001067, yani günlük %0,1067; önceki %3,7 için %0,1234) ve kalan gün sayısıyla çarpılır. Yukarıdaki tabloda günlük oran bu yöntemle gösterilmiştir.</p>
 <p>Örneğin 10.000 TL'lik bir vergi borcu vadesinden 2 ay 15 gün sonra ödenirse (sürenin tamamında aylık %3,2 oranı geçerli varsayılmıştır):</p>
@@ -367,10 +380,10 @@ HTML, 50],
 <li>Ay kesri için: 10.000 × %0,1067 × 15 = 160,05 TL</li>
 <li>Toplam gecikme zammı: 800,05 TL</li>
 </ul>
-<p>Süre boyunca oran değişmişse, her dönem kendi oranıyla ayrı hesaplanır. Bu nedenle eski tarihli borçlarda tek oranla yapılan hesap yanıltıcı olabilir.</p>
+<p>Süre boyunca oran değişmişse her dönem kendi oranıyla ayrı hesaplanır; eski tarihli borçlarda tek oranlı hesap yanıltıcı olabilir.</p>
 <h2>Tecil faizi için basit örnek</h2>
-<p>Aynı 10.000 TL'lik borç tecil edilir ve 6 ay sonra tek seferde ödenirse, basitleştirilmiş hesapla tecil faizi 10.000 × %29 × 6 / 12 = 1.450,00 TL olur. Aynı süre için gecikme zammı 10.000 × %3,2 × 6 = 1.920,00 TL'dir. Taksitli ödemelerde faiz her taksitin kendi vadesine göre ayrı hesaplanır; bu nedenle gerçek tutar taksit planına bağlıdır.</p>
-<p>Hangi tutarın tecile konu olacağı ve taksit planı vergi dairesinin yapacağı hesaba göre belli olur. Taksitlerden birinin süresinde ödenmemesinin sonuçları da tecil kararında ve ilgili mevzuatta yer alır; bu nedenle tecil talebinden önce koşullar dikkatle incelenmelidir.</p>
+<p>Aynı 10.000 TL'lik borç tecil edilir ve 6 ay sonra tek seferde ödenirse, basitleştirilmiş hesapla tecil faizi 10.000 × %29 × 6 / 12 = 1.450,00 TL olur. Aynı süre için gecikme zammı 10.000 × %3,2 × 6 = 1.920,00 TL'dir. Taksitli ödemelerde faiz her taksitin kendi vadesine göre ayrı hesaplanır; gerçek tutar taksit planına bağlıdır.</p>
+<p>Tecile konu tutar ve taksit planı vergi dairesinin hesabıyla belli olur; teminat ve taksitlerin aksatılmasının sonuçları dahil koşullar tecil talebinden önce incelenmelidir.</p>
 <h2>2026'da tecil ile ilgili değişiklikler</h2>
 <ul>
 <li><strong>Tecil süresi:</strong> 6183 sayılı Kanun'un 48. maddesindeki en fazla 36 aylık tecil süresi, 7582 sayılı Kanun (Resmî Gazete 04.06.2026) ile 72 aya çıkarılmıştır. Vergi dairesi borçlunun mali durumuna göre daha kısa süre belirleyebilir.</li>
@@ -409,7 +422,7 @@ HTML, 60],
     'kira-artis-orani' => ['Kira Artış Oranı: Aylık TÜFE 12 Aylık Ortalama Tablosu', <<<'HTML'
 <p>{{kira:uygulama-ay}} ayında yenilenen kira sözleşmelerinde uygulanacak en yüksek artış oranı: <strong>%{{kira:oran}}</strong> ({{kira:veri-ay}} TÜFE 12 aylık ortalama değişimi, TÜİK açıklama tarihi {{kira:ilan}}). Aşağıdaki tablo her ayın oranını, dayandığı veri ayını ve açıklanma tarihini gösterir.</p>
 <h2>Aylık kira artış oranları</h2>
-<p>Tablo, kira artış hesaplama aracının kullandığı verilerden üretilir ve TÜİK yeni ayın verisini açıkladığında güncellenir. Henüz açıklanmamış ay "Açıklanacak" olarak, beklenen tarihle birlikte görünür; bu satır için tahmin yapılmaz.</p>
+<p>Tablo, kira artış hesaplama aracının kullandığı verilerden üretilir ve TÜİK yeni ayın verisini açıkladığında güncellenir. Henüz açıklanmamış ay "Açıklanacak" olarak, beklenen tarihle birlikte görünür.</p>
 {{tablo:kira-artis}}
 <h2>Kira artış oranı nedir?</h2>
 <p>Konut ve çatılı işyeri kiralarında yenilenen kira yılında kiraya yapılacak artış, 6098 sayılı Türk Borçlar Kanunu'nun 344. maddesine göre bir önceki kira yılında tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranını geçemez. Taraflar sözleşmede daha yüksek bir oran yazmış olsa bile sınırı aşan kısım geçersizdir. Sözleşmede artış oranı yazmıyorsa da bu sınır, kiraya verenin isteyebileceği en yüksek artışı belirler.</p>
@@ -439,7 +452,6 @@ HTML, 60],
 <ul>
 <li><strong>Yenileme ayının verisini beklemek:</strong> Kasım yenilemesinde Kasım verisi değil, Kasım başında açıklanan Ekim verisi kullanılır.</li>
 <li><strong>Yıllık enflasyonu kullanmak:</strong> Bültendeki yıllık değişim oranı farklı bir göstergedir; kira artışında 12 aylık ortalama değişim esas alınır.</li>
-<li><strong>Özel kapsamlı göstergeyi kullanmak:</strong> Haberlerde geçen özel kapsamlı gösterge değerleri genel TÜFE'den farklıdır ve kira artışında kullanılmaz.</li>
 <li><strong>Sözleşmedeki yüksek oranı uygulamak:</strong> Sözleşmede yazan oran yasal sınırı aşıyorsa yalnız sınıra kadar olan kısım geçerlidir.</li>
 <li><strong>Artışı yanlış tutara uygulamak:</strong> Oran, bir önceki kira yılında ödenen aylık kiraya uygulanır; yıl içinde yapılan ek ödemeler veya aidat gibi yan giderler kira bedeline eklenmez.</li>
 </ul>
@@ -468,12 +480,12 @@ HTML, 55],
 <li><strong>Enflasyon düzeltmesi ve amortismana tabi varlıkların yeniden değerlemesi (VUK mük. md. 298/A ve 298/Ç):</strong> Düzeltme katsayıları dönem sonu endeksinin işlem ayı endeksine bölünmesiyle bulunur. 7571 sayılı Kanunla eklenen VUK geçici md. 37 uyarınca 2025, 2026 ve 2027 hesap dönemlerinde enflasyon düzeltmesi yapılmaz; mük. md. 298/Ç kapsamındaki yeniden değerleme ise uygulanabilir.</li>
 </ul>
 <h2>Baz yılı: 2003=100 sürüyor</h2>
-<p>TÜİK 2026'dan itibaren tüketici fiyat endeksinde (TÜFE) baz yılını 2025=100'e taşıdı. Yİ-ÜFE'de böyle bir değişiklik yapılmadı; endeks 2003=100 bazıyla yayımlanmaya devam ediyor. Bu yüzden eski yıllara ait değerler bugünkü değerlerle doğrudan karşılaştırılabilir ve vergi hesaplarında bir dönüşüm katsayısı gerekmez.</p>
+<p>TÜİK 2026'dan itibaren tüketici fiyat endeksinde (TÜFE) baz yılını 2025=100'e taşıdı. Yİ-ÜFE'de böyle bir değişiklik yapılmadı; endeks 2003=100 bazıyla yayımlanmaya devam ediyor. Bu yüzden eski ve yeni değerler doğrudan karşılaştırılabilir; dönüşüm katsayısı gerekmez.</p>
 <h2>Hesaplamalarda dikkat edilecekler</h2>
 <ul>
 <li><strong>Doğru ay:</strong> Değer artış kazancında işlem ayının kendisi değil, bir önceki ayın endeksi kullanılır. Haziran 2026 satışında Mayıs 2026 değeri alınır.</li>
 <li><strong>Endeks düzeyi ile değişim oranı farklıdır:</strong> Tablodaki sayılar endeks düzeyidir. Haberlerde verilen aylık veya yıllık "ÜFE enflasyonu" bu düzeylerden hesaplanan değişim oranıdır.</li>
-<li><strong>Henüz yayımlanmamış ay:</strong> Bir işlemin önceki ayının verisi açıklanmamışsa hesap için verinin yayımlanmasını beklemek gerekir; tahmini değer kullanılmaz.</li>
+<li><strong>Henüz yayımlanmamış ay:</strong> Önceki ayın verisi açıklanmamışsa yayımlanması beklenir; tahmini değer kullanılmaz.</li>
 <li><strong>2006 öncesi:</strong> Tablo Ocak 2006'dan başlar. Daha eski aylar için değerleri TÜİK veri portalından alın.</li>
 </ul>
 <h2>Hesaplama aracı</h2>
@@ -511,15 +523,47 @@ HTML, 57],
 </tbody>
 </table>
 <p>Gaz türbinleri satırı 458 Sıra No.lu Tebliğ ile 15 yıl olarak değiştirilmiştir; bazı eski derlemelerde bu satır 5 yıl %20 olarak geçmektedir.</p>
+<h2>Sık aranan kıymetlerin süreleri</h2>
+<table>
+<thead><tr><th>Kıymet (liste sıra no)</th><th>Faydalı ömür</th><th>Normal oran</th></tr></thead>
+<tbody>
+<tr><td>Fabrika, atölye, garaj binası; beton, kârgir (1.2.1)</td><td>40 yıl</td><td>%2,5</td></tr>
+<tr><td>İşyerinde kullanılan mobilya, masa, dolap ve diğer demirbaşlar (3.1)</td><td>5 yıl</td><td>%20</td></tr>
+<tr><td>Televizyonlar (3.2)</td><td>5 yıl</td><td>%20</td></tr>
+<tr><td>Cep telefonu (3.3)</td><td>3 yıl</td><td>%33,33</td></tr>
+<tr><td>Buzdolabı, derin dondurucu; merkezi mutfak (3.10.4)</td><td>10 yıl</td><td>%10</td></tr>
+<tr><td>Kuzine ve yer ocakları (3.10.7)</td><td>15 yıl</td><td>%6,66</td></tr>
+<tr><td>Çamaşır yıkama ve sıkma makineleri; merkezi çamaşırhane (3.11.1)</td><td>10 yıl</td><td>%10</td></tr>
+<tr><td>Kişisel bilgisayar, sunucu (4.1)</td><td>4 yıl</td><td>%25</td></tr>
+<tr><td>Bilgisayar yazılımları (4.3)</td><td>3 yıl</td><td>%33,33</td></tr>
+<tr><td>Otomobiller ve taksiler (6.1)</td><td>5 yıl</td><td>%20</td></tr>
+<tr><td>Haklar: imtiyaz, patent, lisans, kullanım hakkı ve benzerleri (55)</td><td>15 yıl</td><td>%6,66</td></tr>
+<tr><td>Özel maliyetler, kira süresi belli olmayan (56)</td><td>5 yıl</td><td>%20</td></tr>
+<tr><td>Araştırma-geliştirme harcamaları (57)</td><td>5 yıl</td><td>%20</td></tr>
+</tbody>
+</table>
+<p>Tablet, kahve makinesi gibi bazı kıymetler listede adıyla geçmez; bunlar için kıymetin kullanıldığı faaliyet grubundaki satır ya da grubun "diğer" satırı seçilir.</p>
+<h2>Doğrudan gider yazma sınırı</h2>
+<p>VUK md. 313'e göre işletmede kullanılan ve değeri sınırı aşmayan alet, edevat, mefruşat ve demirbaşlar amortismana tabi tutulmadan doğrudan gider yazılabilir. Sınır 2026 için 12.000 TL'dir (2025'te 9.900 TL); her yıl yeniden değerleme oranıyla güncellenir (tarihçe: <a href="/oranlar/defter-tutma-hadleri">defter tutma hadleri</a>). İktisadi ve teknik bakımdan bütünlük gösteren kıymetlerde sınır tek tek değil topluca uygulanır.</p>
+<p>Örnek: 2026'da 11.500 TL'ye alınan yazıcı doğrudan gider yazılabilir. 100.000 TL'ye alınan bilgisayar ise sınırı aştığı için 4 yıllık ömürle amortismana tabidir: normal yöntemde her yıl 25.000 TL; azalan bakiyeler yönteminde %50 oranla 2026'da 50.000 TL, 2027'de 25.000 TL, 2028'de 12.500 TL ve son yıl kalan 12.500 TL ayrılır. Yıl yıl tablo için <a href="/araclar/amortisman-hesaplama">amortisman hesaplama</a> aracı kullanılabilir.</p>
 <h2>Liste nasıl güncellenir?</h2>
 <p>Vergi Usul Kanunu'nun 315. maddesine göre amortisman oranları, iktisadi kıymetlerin faydalı ömürleri dikkate alınarak Hazine ve Maliye Bakanlığı tarafından ilan edilir. Liste ilk kez 333 Sıra No.lu Tebliğ (Resmî Gazete 28.04.2004, sayı 25446) ile yayımlanmış; 339, 365, 389, 399, 406, 418, 439, 458, 506 ve 576 Sıra No.lu tebliğlerle değiştirilmiştir. Son değişiklik 576 Sıra No.lu Tebliğ'dir (Resmî Gazete 07.12.2024, sayı 32745). Bu sayfanın son kontrol tarihine kadar listeyi değiştiren yeni bir tebliğ yayımlanmamıştır.</p>
 <h2>Dikkat edilecekler</h2>
 <ul>
-<li>Listede adı geçmeyen kıymetler için ilgili grubun "diğer" satırları kullanılır; uygun satırın seçimi mükellefin sorumluluğundadır.</li>
+<li>Listede adı geçmeyen kıymetlerde uygun satırın seçimi mükellefin sorumluluğundadır.</li>
 <li>Binek otomobillerde gider kısıtlaması ve amortisman sınırı ayrı kurallara bağlıdır (GVK md. 40/1-5); bkz. <a href="/araclar/binek-oto-gider-kisitlamasi-hesaplama">binek oto gider kısıtlaması hesaplama</a>.</li>
 <li>Kira süresi belli olan özel maliyetlerde faydalı ömür kira süresidir (VUK md. 327).</li>
-<li>Tablo bilgilendirme amaçlıdır; hesap döneminde yürürlükteki tebliğ metni esas alınır.</li>
+<li>Hesap döneminde yürürlükteki tebliğ metni esas alınır.</li>
 </ul>
+<h2>Sık sorulan sorular</h2>
+<h3>Yıl ortasında alınan kıymete tam yıl amortisman ayrılır mı?</h3>
+<p>Evet. VUK md. 320'ye göre amortisman kıymetin aktife girdiği yıldan başlar ve o yıl için tam ayrılır. İstisna binek otomobillerdir: aktife girdiği yıl için kalan ay kadar (ay kesri tam ay sayılır) amortisman ayrılır, ayrılmayan tutar son yılda gider yazılır. 7338 sayılı Kanunla eklenen fıkraya göre dileyen mükellef, binek otomobiller dışındaki yeni kıymetlerde kullanıma hazır olduğu günden başlayarak gün esasıyla da amortisman ayırabilir; bu yöntem seçildikten sonra vazgeçilemez.</p>
+<h3>Listedeki süreden daha uzun sürede amortisman ayrılabilir mi?</h3>
+<p>Evet. VUK md. 320'nin dördüncü fıkrası, listedeki faydalı ömürden kısa olmamak, bu sürenin iki katını ve 50 yılı aşmamak şartıyla süreyi mükellefin belirlemesine izin verir; her yıl aynı oran uygulanır. Tercih kıymetin envantere alındığı geçici vergi dönemi sonunda yapılır ve sonradan değiştirilemez. Örneğin 4 yıllık bilgisayar en çok 8 yılda (%12,5) itfa edilebilir.</p>
+<h3>Bina amortisman oranı kaçtır?</h3>
+<p>İdare binası, dükkân, yazıhane gibi beton ya da kârgir binalarda 50 yıl, %2'dir (1.1.1). Fabrika, atölye ve garaj gibi binalarda beton ve kârgir yapı için 40 yıl, %2,5'tir (1.2.1). Yarı kârgir ve ahşap binaların süreleri daha kısadır; tabloda "1." ile başlayan satırlar binaları kapsar. Arsa ve arazi amortismana tabi değildir (VUK md. 314).</p>
+<h3>Kiralık işyerine yapılan tadilat hangi oranla amortismana tabi?</h3>
+<p>Kiracının kiralanan binaya yaptığı harcamalar özel maliyet bedelidir. Kira süresi belliyse faydalı ömür kira süresidir (VUK md. 327); süre belli değilse listedeki 56. satıra göre 5 yıl, %20 uygulanır.</p>
 <h2>İlgili araçlar</h2>
 <ul>
 <li><a href="/araclar/amortisman-hesaplama">Amortisman hesaplama</a>: listeden tür seçerek normal veya azalan bakiyeler yöntemiyle yıl yıl amortisman tablosu.</li>
@@ -528,23 +572,23 @@ HTML, 57],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 315 ve mük. md. 315</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 313 (doğrudan gider yazma sınırı), md. 315 ve mük. md. 315, md. 320 (amortisman süresinin başlangıcı, gün esası ve süre seçimi; 7338 sayılı Kanunla değişik), md. 327 (özel maliyet bedelleri)</li>
 <li>333 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2004/04/20040428.htm">Resmî Gazete 28.04.2004, sayı 25446</a>) ve ekli liste</li>
 <li>439 (<a href="https://www.resmigazete.gov.tr/eskiler/2014/08/20140807.htm">RG 07.08.2014, sayı 29081</a>), 458 (<a href="https://www.resmigazete.gov.tr/eskiler/2015/12/20151225.htm">RG 25.12.2015, sayı 29573</a>), 506 (<a href="https://www.resmigazete.gov.tr/eskiler/2019/03/20190309.htm">RG 09.03.2019, sayı 30709</a>) ve 576 (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241207.htm">RG 07.12.2024, sayı 32745</a>) Sıra No.lu VUK Genel Tebliğleri</li>
 </ul>
-<p>389, 439, 458, 506 ve 576 Sıra No.lu tebliğlerle değişen satırlar Resmî Gazete metniyle karşılaştırılmıştır. Son kontrol: 02.12.2026</p>
+<p>389, 439, 458, 506 ve 576 Sıra No.lu tebliğlerle değişen satırlar Resmî Gazete metniyle karşılaştırılmıştır. VUK md. 313 ve 320 metni mevzuat.gov.tr'deki güncel metinden okunmuştur. Son kontrol: 19.12.2026</p>
 HTML, 60],
 
     'tek-duzen-hesap-plani' => ['Tek Düzen Hesap Planı: Tüm Hesap Kodları ve Adları', <<<'HTML'
-<p>Tek Düzen Hesap Planı, Muhasebe Sistemi Uygulama Genel Tebliği (Sıra No 1) ile belirlenen 8 sınıf, 58 grup ve 285 büyük defter hesabından oluşur; örneğin 100 Kasa, 191 İndirilecek KDV, 770 Genel Yönetim Giderleri. Tablonun tamamı aşağıdadır.</p>
+<p>Tek Düzen Hesap Planı, Muhasebe Sistemi Uygulama Genel Tebliği (Sıra No 1) ile belirlenen 8 sınıf, 58 grup ve 285 büyük defter hesabından oluşur; örneğin 100 Kasa, 191 İndirilecek KDV, 770 Genel Yönetim Giderleri.</p>
 <h2>Hesap planı tablosu</h2>
-<p>Kod ya da hesap adıyla arayabilirsiniz (ör. "191", "kasa"). Bir grup kodu yazıldığında (ör. "19") o grubun bütün hesapları listelenir. Dayanak sütunu hesabı açan ya da değiştiren MSUGT Sıra No'sunu gösterir.</p>
+<p>Kod ya da hesap adıyla arayabilirsiniz (ör. "191", "kasa"). Grup kodu (ör. "19") o grubun bütün hesaplarını listeler. Dayanak sütunu hesabı açan ya da değiştiren MSUGT Sıra No'sunu gösterir.</p>
 {{tablo:hesap-plani}}
 <h2>Planın yapısı</h2>
 <ul>
 <li><strong>Sınıf (1 basamak):</strong> 1 Dönen Varlıklar, 2 Duran Varlıklar, 3 Kısa Vadeli Yabancı Kaynaklar, 4 Uzun Vadeli Yabancı Kaynaklar, 5 Öz Kaynaklar, 6 Gelir Tablosu Hesapları, 7 Maliyet Hesapları, 9 Nazım Hesaplar.</li>
 <li><strong>Grup (2 basamak):</strong> ör. 10 Hazır Değerler, 12 Ticari Alacaklar.</li>
-<li><strong>Büyük defter hesabı (3 basamak):</strong> ör. 100 Kasa, 120 Alıcılar. Alt hesaplar (ör. 100.01) işletmeye bırakılmıştır ve tabloda yer almaz.</li>
+<li><strong>Büyük defter hesabı (3 basamak):</strong> ör. 100 Kasa, 120 Alıcılar. Alt hesaplar (ör. 100.01) işletmeye bırakılmıştır, tabloda yoktur.</li>
 </ul>
 <p>Adı verilmemiş kodlar listelenmez: 8. sınıf ve 0 sınıfı ile 14, 16, 20, 21, 31, 41, 45, 46, 51, 53, 55 ve 56 grupları planda boştur. 9. sınıf nazım hesaplar için grup ve hesap adı verilmemiştir. 170–177 ve 350–357 kodları yıllara yaygın inşaat işlerinde her proje için ayrı açılan aynı adlı hesaplardır; tabloda tek satırda gösterilir. 7. sınıfta işletme 7/A (70–78 grupları) ya da 7/B (79 grubu) seçeneklerinden birini kullanır.</p>
 <h2>Hesap planını değiştiren tebliğler</h2>
@@ -561,8 +605,8 @@ HTML, 60],
 <p>555 Sıra No.lu VUK Genel Tebliği (Resmî Gazete 30.12.2023, sayı 32415, 2. mük.) 2023 sonu enflasyon düzeltmesinde bu hesaplara atıf yapar, yeni hesap açmaz.</p>
 <h2>Dikkat edilecekler</h2>
 <ul>
-<li>Hesap planı, bilanço esasına göre defter tutanlar için zorunludur; KGK'nın BOBİ FRS ya da TFRS standartlarını uygulayan işletmeler de yasal defterlerinde bu planı kullanır. BOBİ FRS ve TFRS'ye özgü raporlama sınıflandırmaları bu tabloda yoktur.</li>
-<li>"Teyit bekliyor" notlu satırlarda (524 ve 350–357) adın ya da kod aralığının resmî metindeki karşılığı ayrıca doğrulanmaktadır.</li>
+<li>Hesap planı, bilanço esasına göre defter tutanlar için zorunludur; KGK'nın BOBİ FRS ya da TFRS standartlarını uygulayan işletmeler de yasal defterlerinde bu planı kullanır; bu standartlara özgü raporlama sınıflandırmaları tabloda yoktur.</li>
+<li>"Teyit bekliyor" notlu satırlarda (524 ve 350–357) adın ya da kod aralığının resmî metindeki karşılığı doğrulanmaktadır.</li>
 <li>Bazı hesapların adı kaynaklarda farklı yazılır (ör. 69 grubu "Dönem Net Kârı (Zararı)" ve "Dönem Net Kârı ve Zararı" olarak geçer; 66 grubu "Finansman Giderleri"); tabloda değişiklik tebliğindeki son ad esas alınmıştır.</li>
 </ul>
 <h2>İlgili araçlar</h2>
@@ -587,8 +631,8 @@ HTML, 62],
 <p>Tablo, TÜİK'in açıkladığı TÜFE verilerinden üretilir; <a href="/araclar/enflasyon-hesaplama">enflasyon hesaplama</a> aracı da aynı veriyi kullanır. TÜİK bir ayın verisini izleyen ayın 3'ünde (hafta sonuysa ilk iş günü) yayımlar; {{tufe:sonraki-ay}} verisinin açıklanması beklenen tarih: {{tufe:sonraki-tarih}}.</p>
 {{tablo:tufe}}
 <h2>Baz yılı: 2025=100</h2>
-<p>TÜİK, Ocak 2026 verisiyle TÜFE'nin baz yılını 2003=100'den 2025=100'e taşıdı ve seriyi Ocak 2005'e kadar geriye bağladı; 2025 yılının ortalaması 100'dür. Bu yüzden tablodaki değerler eski 2003=100 bazlı değerlerle doğrudan karşılaştırılamaz: iki ay arasındaki değişim her zaman aynı serinin iki değerinden hesaplanmalıdır. 2003 ve 2004 satırları resmî seride yoktur; 2003=100 serisinden zincirleme yöntemle türetilmiştir ve tabloda işaretlidir.</p>
-<p>Üretici fiyatlarında (Yİ-ÜFE) baz yılı değişmedi; o seri için <a href="/oranlar/yi-ufe-endeksi">Yİ-ÜFE endeksi</a> sayfasına bakabilirsiniz.</p>
+<p>TÜİK, Ocak 2026 verisiyle TÜFE'nin baz yılını 2003=100'den 2025=100'e taşıdı ve seriyi Ocak 2005'e kadar geriye bağladı; 2025 yılının ortalaması 100'dür. Bu yüzden tablodaki değerler eski 2003=100 bazlı değerlerle doğrudan karşılaştırılamaz: iki ay arasındaki değişim aynı serinin iki değerinden hesaplanmalıdır. 2003 ve 2004 satırları resmî seride yoktur; 2003=100 serisinden zincirleme yöntemle türetilmiştir ve tabloda işaretlidir.</p>
+<p>Üretici fiyatlarında (Yİ-ÜFE) baz yılı değişmedi; bkz. <a href="/oranlar/yi-ufe-endeksi">Yİ-ÜFE endeksi</a>.</p>
 <h2>Endeksten değişim oranı nasıl hesaplanır?</h2>
 <p>İki ay arasındaki değişim = (sonraki ayın endeksi ÷ önceki ayın endeksi − 1) × 100.</p>
 <table>
@@ -605,7 +649,7 @@ HTML, 62],
 <li>Tablodaki sayılar endeks düzeyidir; haberlerde verilen aylık ve yıllık enflasyon bu düzeylerden hesaplanan değişim oranlarıdır.</li>
 <li>2005 öncesi tutarlarda 1.000.000 TL = 1 YTL dönüşümü (altı sıfır) ayrıca hesaba katılmalıdır.</li>
 <li>Henüz yayımlanmamış ay için tahmini değer kullanılmaz. TÜFE geçmişe dönük revize edilmeyen bir endekstir.</li>
-<li>Sözleşme ve yargı hesaplarında TÜİK bülteni esas alınır; tablo bilgilendirme amaçlıdır.</li>
+<li>Sözleşme ve yargı hesaplarında TÜİK bülteni esas alınır.</li>
 </ul>
 <h2>İlgili araçlar</h2>
 <ul>
@@ -624,16 +668,16 @@ HTML, 64],
     'defter-tutma-hadleri' => ['Defter Tutma Hadleri: Bilanço Esasına Geçiş Sınırları', <<<'HTML'
 <p>2026 yılında bilanço esasına göre defter tutma hadleri yıllık alışlarda 2.500.000 TL, satışlarda 3.500.000 TL, hizmet işlerinde gayrisafi iş hasılatında 1.200.000 TL'dir (VUK md. 177; 588 Sıra No.lu VUK Genel Tebliği). 2027 hadleri henüz yayımlanmamıştır.</p>
 <h2>Defter tutma hadleri tablosu</h2>
-<p>Tablo, <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracının kullandığı güncel hadlerden üretilir. Yeni yılın hadleri VUK genel tebliği Resmî Gazete'de yayımlandığında tabloya eklenir.</p>
+<p>Tablo, <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracının kullandığı güncel hadlerden üretilir. Yeni yılın hadleri VUK genel tebliği yayımlandığında eklenir.</p>
 {{tablo:defter-hadleri}}
 <h2>Hadler nasıl uygulanır?</h2>
 <ul>
-<li><strong>Alım satım ve imalat (177/1):</strong> yıllık alışlar ya da yıllık satışlar haddi aşarsa iş hacmi haddi aşmış olur; ikisinden birinin aşması yeterlidir.</li>
+<li><strong>Alım satım ve imalat (177/1):</strong> yıllık alışlar ya da yıllık satışlardan birinin haddi aşması yeterlidir.</li>
 <li><strong>Hizmet işleri (177/2):</strong> yıllık gayrisafi iş hasılatına bakılır.</li>
 <li><strong>Karma faaliyet (177/3):</strong> gayrisafi iş hasılatının 5 katı ile yıllık satışların toplamı karşılaştırılır.</li>
 <li><strong>Eşitlik:</strong> kanun "aşanlar" dediği için hadde eşit iş hacmi haddi aşmış sayılmaz.</li>
 </ul>
-<p>Hadler iş hacmine göre sınıf tespitine yarar. İşletme hesabındaki tüccar, bir yılda hadleri %20'den fazla aşarsa ya da arka arkaya iki yıl aşarsa izleyen yılın başından bilanço esasına geçer (VUK md. 180). Bilanço esasındaki tüccar, bir yılda hadlerin %20'sinden fazla altında kalırsa ya da arka arkaya üç yıl altında kalırsa izleyen yıldan işletme hesabına geçebilir (VUK md. 179). Ayrıntı ve örnekler: <a href="/rehber/bilanco-esasina-gecis-2027">2027'de bilanço esasına geçiş</a>. Ticaret şirketleri (md. 177/4) ile kooperatifler dahil kurumlar vergisine tabi diğer tüzel kişiler (md. 177/5) iş hacminden bağımsız olarak birinci sınıf tüccardır.</p>
+<p>İşletme hesabındaki tüccar, bir yılda hadleri %20'den fazla aşarsa ya da arka arkaya iki yıl aşarsa izleyen yılın başından bilanço esasına geçer (VUK md. 180). Bilanço esasındaki tüccar, bir yılda hadlerin %20'sinden fazla altında kalırsa ya da arka arkaya üç yıl altında kalırsa izleyen yıldan işletme hesabına geçebilir (VUK md. 179). Ayrıntı ve örnekler: <a href="/rehber/bilanco-esasina-gecis-2027">2027'de bilanço esasına geçiş</a>. Ticaret şirketleri (md. 177/4) ile kooperatifler dahil kurumlar vergisine tabi diğer tüzel kişiler (md. 177/5) iş hacminden bağımsız olarak birinci sınıf tüccardır.</p>
 <h2>Örnekler (2026 hadleri)</h2>
 <table>
 <thead><tr><th>Durum</th><th>Hesap</th><th>Sonuç</th></tr></thead>
@@ -641,6 +685,16 @@ HTML, 64],
 <tr><td>Alış 2.400.000 TL, satış 3.600.000 TL</td><td>Satış 3.500.000 TL'yi aşıyor</td><td>Had aşıldı</td></tr>
 <tr><td>Hizmet, iş hasılatı 1.200.000 TL</td><td>Hadde eşit</td><td>Had aşılmadı</td></tr>
 <tr><td>Karma: iş hasılatı 300.000 TL, satış 1.200.000 TL</td><td>300.000 × 5 + 1.200.000 = 2.700.000 TL</td><td>2.500.000 TL aşıldı</td></tr>
+</tbody>
+</table>
+<h3>Haddi aşan işletme 2027'de bilanço esasına geçer mi?</h3>
+<p>Geçiş için had aşımı yetmez; VUK md. 180'deki iki durumdan biri gerekir. <a href="/araclar/defter-tutma-usulu-tespiti">Defter tutma usulü tespiti</a> aracının iki örnek için sonucu:</p>
+<table>
+<thead><tr><th>İşletme hesabındaki tüccar</th><th>Hesap</th><th>Sonuç</th></tr></thead>
+<tbody>
+<tr><td>2026 satışı 4.300.000 TL</td><td>4.300.000 / 3.500.000 = 1,229; haddi %20'den fazla aştı</td><td>1.1.2027'de bilanço esası</td></tr>
+<tr><td>2026 satışı 3.800.000 TL, 2025 satışı 3.000.000 TL</td><td>2026'da 3.500.000, 2025'te 2.800.000 TL'lik had iki yıl üst üste aşıldı (%8,6 ve %7,1)</td><td>1.1.2027'de bilanço esası</td></tr>
+<tr><td>2026 satışı 3.800.000 TL, 2025 satışı 2.700.000 TL</td><td>Yalnız 2026'da, %20'nin altında aşım</td><td>İşletme hesabı devam eder</td></tr>
 </tbody>
 </table>
 <h2>Aynı tebliğle belirlenen diğer tutarlar</h2>
@@ -655,6 +709,13 @@ HTML, 64],
 </tbody>
 </table>
 <p>Fatura sınırının yıllara göre tablosu <a href="/oranlar/fatura-duzenleme-siniri">fatura düzenleme sınırı</a> sayfasındadır. 2027 tutarları 2026 yeniden değerleme oranına (%27,83) göre belirlenir ve tebliğle ilan edilir; bkz. <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a>.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>2023 yılında defter tutma hadleri neydi?</h3>
+<p>2023 için alışlarda 890.000 TL, satışlarda 1.270.000 TL, hizmet işlerinde 440.000 TL'dir (544 Sıra No.lu VUK Genel Tebliği, <a href="https://www.resmigazete.gov.tr/eskiler/2022/12/20221230M2.htm">Resmî Gazete 30.12.2022, sayı 32059, 2. mük.</a>). 2022'den bugüne her yılın hadleri yukarıdaki tabloda; 2022 öncesindeki yıllar bu sayfada yer almaz.</p>
+<h3>e-Defter için ayrı bir had var mı?</h3>
+<p>Bilanço esasına göre defter tutanlar 2025'ten itibaren e-Defter tutar; hadleri aşıp sınıf değiştirerek geçen tüccar için zorunluluk geçiş tarihinde başlar (Elektronik Defter Genel Tebliği Sıra No: 1, 3.2.1/3 ve 3.2.6/3; Sıra No: 5 ile eklendi). Bu yüzden 2027'de bilanço esasına geçen tüccarın e-Defter başlangıcı da 1.1.2027'dir. Ayrıntı: <a href="/rehber/bilanco-esasina-gecis-2027">2027'de bilanço esasına geçiş</a>.</p>
+<h3>Hadde eşit iş hacmi bilanço esasını gerektirir mi?</h3>
+<p>Hayır. Kanun hadleri "aşanlar" der; satışı tam 3.500.000 TL olan tüccar 2026 için haddi aşmış sayılmaz.</p>
 <h2>İlgili araçlar</h2>
 <ul>
 <li><a href="/araclar/defter-tutma-usulu-tespiti">Defter tutma usulü tespiti</a>: üç yıllık iş hacmiyle sınıf geçişini kontrol eder.</li>
@@ -671,10 +732,10 @@ HTML, 64],
 HTML, 66],
 
     'fatura-duzenleme-siniri' => ['Fatura Düzenleme Sınırı (VUK 232)', <<<'HTML'
-<p>Bugün yürürlükteki fatura düzenleme sınırı {{deger:kdvtevkifat_alt_sinir}} TL'dir: bedeli bu tutarı aşan satış ve hizmetlerde fatura vermek ve almak zorunludur (VUK md. 232). Sınırın altında da alıcı isterse fatura verilmesi mecburidir. Önceki yılların tutarları aşağıdaki tablodadır.</p>
+<p>Bugün yürürlükteki fatura düzenleme sınırı {{deger:kdvtevkifat_alt_sinir}} TL'dir: bedeli bu tutarı aşan satış ve hizmetlerde fatura vermek ve almak zorunludur (VUK md. 232). Sınırın altında da alıcı isterse fatura verilmesi mecburidir.</p>
 <h2>Yıllara göre fatura düzenleme sınırı</h2>
 {{tablo:fatura-siniri}}
-<p>Tutar her yıl yeniden değerleme oranıyla güncellenir ve VUK genel tebliğiyle ilan edilir. 2026 tutarı 588 Sıra No.lu Tebliğ ile belirlenmiştir. 2026 yeniden değerleme oranı %27,83 olarak ilan edildi (599 Sıra No.lu Tebliğ); 2027 fatura sınırı ise ayrı tebliğle ilan edildiğinde tabloya eklenir.</p>
+<p>Tutar her yıl yeniden değerleme oranıyla güncellenir ve VUK genel tebliğiyle ilan edilir. 2026 tutarı 588 Sıra No.lu Tebliğ ile belirlenmiştir. 2026 yeniden değerleme oranı %27,83 olarak ilan edildi (599 Sıra No.lu Tebliğ); 2027 sınırı ayrı tebliğle ilan edildiğinde tabloya eklenir.</p>
 <h2>Kimler fatura vermek zorundadır?</h2>
 <p>VUK md. 232'ye göre birinci ve ikinci sınıf tüccarlar, kazancı basit usulde tespit edilenler, defter tutmakla yükümlü çiftçiler ve serbest meslek erbabı, sattıkları mal ya da yaptıkları işler için fatura vermek; alıcı da fatura istemek ve almak zorundadır.</p>
 <h2>Örnekler (2026)</h2>
@@ -709,7 +770,7 @@ HTML, 66],
 HTML, 68],
 
     'damga-vergisi-oranlari' => ['Damga Vergisi Oranları ve Tutarları: (1) Sayılı Tablo', <<<'HTML'
-<p>Bugün yürürlükteki damga vergisi oranı sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}} olarak uygulanır. Beyannamelerdeki maktu tutar 2026'da KDV beyannamesinde 791,00 TL, kurumlar vergisi beyannamesinde 1.605,80 TL'dir. 488 sayılı Kanuna ekli (1) sayılı tablonun tamamı aşağıdadır.</p>
+<p>Bugün yürürlükteki damga vergisi oranı sözleşmelerde binde {{deger:damga_sozlesme_binde}}, kira sözleşmelerinde binde {{deger:damga_kira_binde}}, ücret ödemelerinde binde {{deger:damga_ucret_binde}} olarak uygulanır. Beyannamelerdeki maktu tutar 2026'da KDV beyannamesinde 791,00 TL, kurumlar vergisi beyannamesinde 1.605,80 TL'dir. 488 sayılı Kanuna ekli (1) sayılı tablo aşağıdadır.</p>
 <h2>(1) sayılı tablo: oran ve tutarlar</h2>
 <p>Binde oranlı (nispi) satırlar kâğıttaki para tutarına uygulanır; TL yazan (maktu) satırlar kâğıt başına ödenir. Sözleşme, kira, kefalet, ihale ve ücret oranları <a href="/araclar/damga-vergisi-hesaplama">damga vergisi hesaplama</a> aracının kullandığı güncel oranlardan gelir.</p>
 {{tablo:damga-1}}
@@ -725,11 +786,11 @@ HTML, 68],
 </table>
 <h2>Kurallar</h2>
 <ul>
-<li><strong>Kira sözleşmesi:</strong> vergi sözleşme süresine ait toplam kira bedeli üzerinden hesaplanır; süre belirsizse bir yıllık bedel esas alınır.</li>
+<li><strong>Kira sözleşmesi:</strong> vergi sözleşme süresinin toplam kira bedelinden hesaplanır; süre belirsizse yıllık bedel esas alınır.</li>
 <li><strong>Üst sınır:</strong> bir kâğıt için hesaplanan nispi vergi 2026'da 29.115.961,10 TL'yi aşamaz (DVK md. 14/1).</li>
 <li><strong>Ücretler:</strong> asgari ücrete isabet eden kısım damga vergisinden istisnadır; bordrodaki tutar için <a href="/araclar/maas-hesaplama">maaş hesaplama</a> aracını kullanın.</li>
-<li><strong>Elektronik kâğıtlar:</strong> elektronik ortamda düzenlenen sözleşmeler de vergiye tabidir (DVK md. 1).</li>
-<li><strong>İstisnalar:</strong> damga vergisinden istisna kâğıtlar (2) sayılı tabloda yer alır ve bu sayfada listelenmez.</li>
+<li><strong>Elektronik kâğıtlar:</strong> elektronik sözleşmeler de vergiye tabidir (DVK md. 1).</li>
+<li><strong>İstisnalar:</strong> damga vergisinden istisna kâğıtlar (2) sayılı tablodadır, bu sayfada listelenmez.</li>
 </ul>
 <h2>2026 tutarları nasıl belirlendi, 2027 ne zaman?</h2>
 <p>2026 maktu tutarları ve üst sınır, 2025 tutarlarının %18,95 artırılmasıyla belirlenmiştir: 2025 yeniden değerleme oranı %25,49 iken Cumhurbaşkanı Kararı (10783) ile daha düşük artış uygulanmıştır. Tutarlar Damga Vergisi Kanunu Genel Tebliği (Seri No: 71) ile ilan edilmiştir. 2027 tutarları henüz yayımlanmamıştır; 2026 yeniden değerleme oranı %27,83'tür ve Cumhurbaşkanı daha düşük bir oran belirleyebilir.</p>
@@ -751,16 +812,16 @@ HTML, 70],
     'parametre-merkezi' => ['Parametre Merkezi: Sitede Kullanılan Oran ve Tutarlar', <<<'HTML'
 <p>Bu sayfa, sitedeki hesaplama araçlarının bugün kullandığı vergi, SGK, harç ve faiz parametrelerini değer, birim, yürürlük ve dayanakla tek tabloda listeler; örneğin aylık gecikme zammı %{{deger:gecikme_zammi_aylik}}, brüt asgari ücret {{deger:asgari_ucret_brut}} TL.</p>
 <h2>Parametre tablosu</h2>
-<p>Tablo, araçların hesapta kullandığı değerlerden her açılışta yeniden üretilir. Bir oran yıl içinde değiştiyse (ör. gecikme zammı) yeni değer yürürlük tarihiyle gösterilir. Parametre adına tıklayarak onu kullanan araca ya da oran sayfasına geçebilirsiniz; tablo biçimindeki değerlerin ayrıntısı o sayfalardadır.</p>
+<p>Tablo, araçların hesapta kullandığı değerlerden her açılışta yeniden üretilir. Bir oran yıl içinde değiştiyse (ör. gecikme zammı) yeni değer yürürlük tarihiyle gösterilir. Parametre adı, onu kullanan araca ya da oran sayfasına bağlanır; tablo biçimindeki değerlerin ayrıntısı oradadır.</p>
 {{tablo:parametreler}}
 <h2>Sütunlar</h2>
 <ul>
 <li><strong>Yürürlük:</strong> "… yılı" yıllık güncellenen tutarlarda o yılın değeri; "… itibarıyla" yıl içinde değişen oranın yürürlük tarihi; "Güncel" kanun ya da karar değişene kadar geçerli değer.</li>
 <li><strong>Dayanak:</strong> değerin dayandığı kanun maddesi, karar ya da tebliğ; altında resmî kaynak.</li>
-<li><strong>Güncelleme:</strong> değerin hangi sıklıkla değiştiği (yıllık, altı aylık, olay bazlı, kanun değişikliğinde).</li>
+<li><strong>Güncelleme:</strong> değişme sıklığı (yıllık, altı aylık, olay bazlı, kanun değişikliğinde).</li>
 </ul>
 <h2>2027 tutarları</h2>
-<p>2026 yeniden değerleme oranı %27,83 olarak ilan edildi (599 Sıra No.lu VUK Genel Tebliği, Resmî Gazete 24.11.2026). 2027'de geçerli olacak maktu tutarlar (VUK hadleri, harçlar, damga vergisi, MTV, gelir vergisi tarifesi gibi) ayrı tebliğlerle genellikle Aralık sonunda yayımlanır; yayımlandıkları gün bu tabloya işlenir. Tahmini tutar gösterilmez.</p>
+<p>2026 yeniden değerleme oranı %27,83 olarak ilan edildi (599 Sıra No.lu VUK Genel Tebliği, Resmî Gazete 24.11.2026). 2027 maktu tutarları (VUK hadleri, harçlar, damga vergisi, MTV, gelir vergisi tarifesi gibi) ayrı tebliğlerle genellikle Aralık sonunda yayımlanır; yayımlandıkları gün bu tabloya işlenir. Tahmini tutar gösterilmez.</p>
 <h2>Konuya göre oran sayfaları</h2>
 <ul>
 <li><a href="/oranlar/asgari-ucret">Asgari ücret</a>, <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a>, <a href="/oranlar/kidem-tazminati-tavani">kıdem tazminatı tavanı</a></li>
@@ -778,7 +839,7 @@ HTML, 70],
 <p>Tutarlar resmî kaynakta yayımlandıktan sonra güncellenir. Bilgilendirme amaçlıdır; kesin değer için ilgili mevzuat metni esas alınır. Dayanak eşlemesi son kontrol: 02.12.2026</p>
 HTML, 72],
     'ticaret-sicili-harclari' => ['Ticaret Sicili Harçları: Tescil Harcı, TTSG İlanı ve Oda Ücretleri', <<<'HTML'
-<p>Şirket kuruluşunda, adres ve unvan değişikliğinde, şube açılışında ve kapanışta ticaret siciline ödenen harçlar tüm Türkiye'de aynıdır: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümünde yer alır ve 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edilmiştir. Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücreti kelime sayısına göre hesaplanır; oda hizmet ücretleri ise her odanın kendi tarifesine göre değişir. Aşağıdaki tablolar <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracının kullandığı güncel tutarlardan üretilir.</p>
+<p>Şirket kuruluşunda, adres ve unvan değişikliğinde, şube açılışında ve kapanışta ticaret siciline ödenen harçlar tüm Türkiye'de aynıdır: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümündedir ve 2026 tutarları Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edilmiştir. Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücreti kelime sayısına göre hesaplanır; oda hizmet ücretleri ise her odanın kendi tarifesine göre değişir. Aşağıdaki tablolar <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracının kullandığı güncel tutarlardan üretilir.</p>
 <h2>Tescil harçları</h2>
 <p>Anonim, limited şirket ve kooperatiflerin kuruluşu, sermaye artırımı, pay devri, birleşme, bölünme ve tür değişikliği işlemleri harçtan müstesnadır (HK md. 123/2). Kollektif ve adi komandit şirketin kuruluşu ise harca tabidir. Temsilci harcı tescil edilen her kişi için ayrı alınır; şube açılışında şube müdürü için de ödenir.</p>
 {{tablo:ts-harclar}}
@@ -786,10 +847,10 @@ HTML, 72],
 {{tablo:ts-belge}}
 <p>Sicil tasdiknamesi harcı İstanbul Ticaret Odası uygulamasında gerçek kişi, kollektif ve komandit kuruluşunda, her şube açılışında ve merkez naklinde tescil harcına eklenir.</p>
 <h2>TTSG ilan ücretleri</h2>
-<p>TTSG ilan ücretleri 5174 sayılı Kanun md. 71'e göre Türkiye Ticaret Sicili Gazetesi Komitesinin teklifi ve Ticaret Bakanlığının onayıyla belirlenen tarifeyle alınır ve ülke genelinde tektir. Aşağıdaki birim fiyatlar İstanbul Ticaret Odası 2026 tablosundan (1 Ocak 2026 itibarıyla) alınmıştır; Gazete'nin kendi yayımladığı tarifeden ayrıca doğrulanamamıştır. İlan ücreti bir kez alınır, ilan üç kez yayımlanır. İşin bırakılması ve re'sen silme ilanları ücretsizdir (5174 md. 10).</p>
+<p>TTSG ilan ücretleri 5174 sayılı Kanun md. 71'e göre Türkiye Ticaret Sicili Gazetesi Komitesinin teklifi ve Ticaret Bakanlığının onayıyla belirlenen tarifeyle alınır ve ülke genelinde tektir. Aşağıdaki birim fiyatlar İstanbul Ticaret Odası 2026 tablosundan (1 Ocak 2026 itibarıyla) alınmıştır; Gazete'nin kendi tarifesinden doğrulanamamıştır. İlan ücreti bir kez alınır, ilan üç kez yayımlanır. İşin bırakılması ve re'sen silme ilanları ücretsizdir (5174 md. 10).</p>
 {{tablo:ts-ttsg}}
 <h2>Oda hizmet ücretleri (İstanbul)</h2>
-<p>Odaların ticaret sicili hizmetleri karşılığında aldığı ücretler, oda meclisinin onayladığı tarifeyle belirlenir (5174 md. 26). Aşağıdaki tutarlar yalnız İstanbul Ticaret Odası için geçerlidir; başka odalarda farklıdır. Oda kayıt ücreti her odada brüt asgari ücretin %10'u ile %50'si arasındadır ve oda, sermayeye göre belirlediği dereceye göre hesaplar.</p>
+<p>Odaların ticaret sicili hizmet ücretleri oda meclisinin onayladığı tarifeyle belirlenir (5174 md. 26). Tutarlar yalnız İstanbul Ticaret Odası için geçerlidir. Oda kayıt ücreti her odada brüt asgari ücretin %10'u ile %50'si arasındadır; sermayeye göre belirlenen dereceye bağlıdır.</p>
 {{tablo:ts-oda}}
 <h2>Örnek: İstanbul'da hangi işlem ne kadar tutar?</h2>
 <table>
@@ -837,7 +898,7 @@ HTML, 74],
 <p>Katsayılar her yıl Ocak ve Temmuz'da, altı aylık dönemler için belirlenir. 2026 ve 2027 yıllarının artış oranları, Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı ile belirlenmiştir (Resmî Gazete 27.08.2025, sayı 32999): 1 Ocak 2026 %11, 1 Temmuz 2026 %7, 1 Ocak 2027 %5, 1 Temmuz 2027 %4. Önceki altı ayda enflasyon bu oranı aşarsa aradaki fark (enflasyon farkı) da eklenir. Hazine ve Maliye Bakanlığı bu iki unsuru birleştirerek katsayıları genelgeyle ilan eder; genelge Resmî Gazete'de değil, Bakanlığın internet sitesinde yayımlanır.</p>
 <p>Örneğin Temmuz 2026'da toplu sözleşme artışı %7, Ocak–Haziran 2026 enflasyon farkı yaklaşık %6,09 idi; ikisinin birleşimiyle aylık katsayı 1,387871'den 1,575512'ye, yani %13,52 yükseldi. Ocak 2026 döneminde ise Hakem Kurulu kararı gereği taban aylık katsayısına ayrıca "1" eklendiği için taban aylık katsayısı diğer katsayılardan daha fazla arttı.</p>
 <h2>Nasıl hesaplanır?</h2>
-<p>Her kalemin TL karşılığı, gösterge ya da puanın ilgili katsayıyla çarpılmasıyla bulunur. Aşağıdaki örnekler 1 Temmuz – 31 Aralık 2026 katsayılarıyla hesaplanmıştır:</p>
+<p>Aşağıdaki örnekler 1 Temmuz – 31 Aralık 2026 katsayılarıyla hesaplanmıştır:</p>
 <table>
 <thead><tr><th>Kalem</th><th>Hesap</th><th>Aylık tutar</th></tr></thead>
 <tbody>
@@ -855,7 +916,7 @@ HTML, 74],
 <h2>Katsayı artışı maaş artışına eşit mi?</h2>
 <p>Aylık, taban aylık ve yan ödeme katsayıları aynı oranda arttığında, katsayıya bağlı brüt kalemler de aynı oranda artar. Net maaştaki artış ise farklı olabilir: gelir vergisi dilimi yıl içinde yükselir, toplu sözleşme ikramiyesi ve aile yardımı ayrı tutarlarla belirlenir, 375 sayılı KHK'ye göre yapılan ek ödemeler kendi kurallarına tabidir. Bu nedenle katsayı artışı brüt maaş artışını gösterir, net artışı göstermez.</p>
 <h2>Ocak 2027 katsayıları ne zaman belli olur?</h2>
-<p>Ocak 2027 katsayıları, TÜİK'in Aralık 2026 enflasyonunu açıklamasından (beklenen tarih {{tufe:yayim-2026-12}}; TÜİK yayım takvimi yayımlanınca kesinleşir) sonra yayımlanacak genelgeyle belirlenecektir. Toplu sözleşmedeki artış %5'tir; Temmuz–Aralık 2026 enflasyonu %7'yi aşarsa aşan kısım enflasyon farkı olarak eklenir. Bu sayfanın son kontrol tarihi itibarıyla genelge yayımlanmamıştır; tahmini katsayı verilmez. Artış oranını kendi maaşınız üzerinde denemek için <a href="/araclar/memur-maas-zammi-hesaplama">memur maaş zammı hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Ocak 2027 katsayıları, TÜİK'in Aralık 2026 enflasyonunu açıklamasından (beklenen tarih {{tufe:yayim-2026-12}}; TÜİK yayım takvimi yayımlanınca kesinleşir) sonra yayımlanacak genelgeyle belirlenecektir. Toplu sözleşmedeki artış %5'tir; Temmuz–Aralık 2026 enflasyonu %7'yi aşarsa aşan kısım enflasyon farkı olarak eklenir. Artış oranını kendi maaşınız üzerinde denemek için <a href="/araclar/memur-maas-zammi-hesaplama">memur maaş zammı hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>2026 Temmuz memur maaş katsayısı kaç?</h3>
 <p>1 Temmuz – 31 Aralık 2026 döneminde aylık katsayı 1,575512, taban aylık katsayısı 25,794915, yan ödeme katsayısı 0,499649'dur (Hazine ve Maliye Bakanlığı Genelgesi, 02.07.2026, Sıra No: 5).</p>
@@ -894,7 +955,7 @@ HTML, 76],
 <h2>Güncel yasal faiz oranı</h2>
 <p>Sözleşmede faiz oranı kararlaştırılmamış para borçlarında uygulanan kanuni faiz bugün yıllık <strong>%{{yasalfaiz:oran}}</strong>; bir önceki oran yıllık %{{yasalfaiz:onceki-oran}} idi. Ticari iş niteliğindeki borçlarda alacaklı, TCMB avans oranına bağlı ticari temerrüt faizini isteyebilir; bu yarıyıl için oran yıllık <strong>%{{yasalfaiz:ticari}}</strong>. Bir sonraki oranı belirleyecek gün {{yasalfaiz:sonraki-gun}} tarihidir; o günkü TCMB oranı belli olmadan yeni oran tabloya yazılmaz.</p>
 <h2>Kanuni faiz oranları tablosu</h2>
-<p>Tablo sitedeki kanuni faiz tarihçesinden ve TCMB reeskont tarihçesinden üretilir. TCMB oranı değiştiğinde ya da kanun kuralına göre yeni yarıyıl başladığında kendiliğinden güncellenir.</p>
+<p>Tablo sitedeki kanuni faiz ve TCMB reeskont tarihçelerinden üretilir; TCMB oranı değiştiğinde ya da yeni yarıyıl başladığında kendiliğinden güncellenir.</p>
 {{tablo:yasal-faiz}}
 <h2>Ticari temerrüt (avans) faizi tablosu</h2>
 {{tablo:ticari-faiz}}
@@ -906,10 +967,10 @@ HTML, 76],
 <li>Borcun adi mi ticari mi olduğunu belirleyin: ticari işte alacaklı avans faizini, adi işte kanuni faizi isteyebilir.</li>
 <li>Faiz başlangıç gününü (temerrüt tarihi; kesin vadeli borçlarda vade günü, diğerlerinde ihtarın ulaştığı gün) ve bitiş gününü belirleyin.</li>
 <li>Süreyi oranın değiştiği tarihlere göre dönemlere bölün; her dönemin faizini o dönemin oranıyla basit faiz olarak hesaplayın: <code>Faiz = Anapara × Oran × Gün / 36.500</code>.</li>
-<li>Dönemlerin faizlerini toplayın; işlemiş faiz anaparaya eklenip yeniden faize konu edilmez.</li>
+<li>Dönemlerin faizlerini toplayın.</li>
 </ol>
 <h3>2026 ikinci yarı ticari alacak örneği</h3>
-<p>Bu örnek, 2026'nın ikinci yarısında yürürlükte olan oranlarla hazırlanmış sabit bir örnektir. 50.000 TL'lik alacakta temerrüt tarihi 01.09.2026, ödeme tarihi 30.11.2026 olsun (başlangıç günü hariç, bitiş günü dahil 90 gün; 365 gün esası):</p>
+<p>Sabit örnek, 2026'nın ikinci yarısındaki oranlarla hazırlanmıştır. 50.000 TL'lik alacakta temerrüt tarihi 01.09.2026, ödeme tarihi 30.11.2026 olsun (başlangıç günü hariç, bitiş günü dahil 90 gün; 365 gün esası):</p>
 <table>
 <thead><tr><th>Faiz türü</th><th>Hesap</th><th>Faiz</th></tr></thead>
 <tbody>
@@ -957,14 +1018,14 @@ HTML, 61],
 <li><strong>Ticari temerrüt faizi (3095 md. 2):</strong> Ticari işlerde temerrüt faizi önceki yılın 31 Aralık avans oranı üzerinden istenebilir.</li>
 </ul>
 <h2>Nasıl uygulanır?</h2>
-<p>Değerleme ya da faiz başlangıç gününde yürürlükte olan oran kullanılır. TCMB oranı bir yıl içinde birkaç kez değiştirebilir; bu nedenle tarihçede değerleme gününden önceki son satırın oranı esas alınır. Reeskontta dış iskonto formülü <code>Reeskont = Nominal × Oran × Gün / 36.000</code>, iç iskonto formülü <code>Nominal × Oran × Gün / (36.000 + Oran × Gün)</code> şeklindedir.</p>
+<p>Değerleme ya da faiz başlangıç gününde yürürlükte olan oran kullanılır. TCMB oranı yılda birkaç kez değiştirebildiği için tarihçede değerleme gününden önceki son satırın oranı esas alınır. Reeskontta dış iskonto formülü <code>Reeskont = Nominal × Oran × Gün / 36.000</code>, iç iskonto formülü <code>Nominal × Oran × Gün / (36.000 + Oran × Gün)</code> şeklindedir.</p>
 <h3>30.06.2026 geçici dönem değerlemesi örneği</h3>
-<p>Bu örnek, 30.06.2026'da yürürlükte olan %38,75 reeskont oranıyla hazırlanmış sabit bir örnektir. İşletmenin 30.09.2026 vadeli, 100.000 TL nominal değerli, faiz oranı yazılı olmayan bir alacak senedi olsun. Değerleme günü ile vade arasında 92 gün vardır:</p>
+<p>Sabit örnek, 30.06.2026'da yürürlükteki %38,75 reeskont oranıyla hazırlanmıştır. İşletmenin 30.09.2026 vadeli, 100.000 TL nominal değerli, faiz oranı yazılı olmayan bir alacak senedi olsun. Değerleme günü ile vade arasında 92 gün vardır:</p>
 <ul>
 <li>Dış iskontoyla reeskont: 100.000 × 38,75 × 92 / 36.000 = <strong>9.902,78 TL</strong></li>
 <li>Senedin değerlenmiş tutarı: 100.000 − 9.902,78 = 90.097,22 TL</li>
 </ul>
-<p>Değerleme günü farklıysa önce tarihçeden o gün yürürlükte olan oran bulunur; ör. 17.09.2025–19.12.2025 arasındaki bir değerlemede oran %41,25'tir.</p>
+<p>Örneğin 17.09.2025–19.12.2025 arasındaki bir değerlemede oran %41,25'tir.</p>
 <h2>Hesaplama araçları</h2>
 <ul>
 <li><a href="/araclar/reeskont-hesaplama">Reeskont hesaplama</a>: alacak ve borç senetlerini değerleme gününe göre iç veya dış iskontoyla reeskont eder, oranı tarihçeden seçer.</li>
@@ -994,10 +1055,10 @@ HTML, 63],
 <p>Bankalar kredi kartı borçlarında TCMB'nin ilan ettiği azami oranların üzerinde faiz uygulayamaz. Oran ekstredeki dönem borcuna göre üç dilimde belirlenir: {{kredikarti:sinir-1}} TL altı, {{kredikarti:sinir-1}}–{{kredikarti:sinir-2}} TL arası ve {{kredikarti:sinir-2}} TL üzeri. Kurumsal kartlarda borç tutarına bakılmaksızın en üst dilim uygulanır.</p>
 {{tablo:kredikarti}}
 <h2>Azami faiz oranları tarihçesi</h2>
-<p>TCMB oranları her ay ilan eder (genellikle ayın son haftasında, izleyen ayın ilk gününden geçerli). Aşağıdaki tabloda yalnız oranların değiştiği aylar ayrı satırdır; oran değişmeyen aylar önceki satırın süresi içindedir.</p>
+<p>TCMB oranları her ay ilan eder (genellikle ayın son haftasında, izleyen ayın ilk gününden geçerli). Tabloda yalnız oranın değiştiği aylar ayrı satırdır.</p>
 {{tablo:kredikarti-tarihce}}
 <h2>Dayanak</h2>
-<p>5464 sayılı Banka Kartları ve Kredi Kartları Kanunu'nun 26. maddesi, kredi kartı işlemlerinde uygulanacak azami akdi ve gecikme faiz oranlarının TCMB tarafından belirlenmesini öngörür ve kart borçlarında bileşik faizi yasaklar. TCMB, Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranlarına İlişkin Tebliğ (Sayı: 2020/16) çerçevesinde oranları aylık olarak ilan eder. TCMB tablosunda ayrıca nakit çekim ve kredili mevduat hesabı ile yabancı para kartlar için ayrı oranlar yer alır; bu sayfadaki tablolar Türk lirası alışveriş borcuna ilişkindir. Asgari ödeme oranları ise BDDK kararıyla kart limitine göre belirlenir.</p>
+<p>5464 sayılı Banka Kartları ve Kredi Kartları Kanunu'nun 26. maddesi, kredi kartı işlemlerinde uygulanacak azami akdi ve gecikme faiz oranlarının TCMB tarafından belirlenmesini öngörür ve kart borçlarında bileşik faizi yasaklar. TCMB, Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranlarına İlişkin Tebliğ (Sayı: 2020/16) çerçevesinde ilan eder. TCMB tablosunda nakit çekim, kredili mevduat hesabı ve yabancı para kartlar için ayrı oranlar da vardır; bu sayfadaki tablolar Türk lirası alışveriş borcuna ilişkindir. Asgari ödeme oranları ise BDDK kararıyla kart limitine göre belirlenir.</p>
 <h2>Nasıl uygulanır?</h2>
 <ul>
 <li><strong>Akdi faiz:</strong> Dönem borcunun ödenmeyen kısmına, hesap kesim tarihinden son ödeme tarihine kadar; son ödeme tarihinden sonra ise asgari ödeme tutarını aşan ödenmeyen kısma işler.</li>
@@ -1005,7 +1066,7 @@ HTML, 63],
 <li>Oran, ekstrenin hesap kesim tarihinde yürürlükte olan TCMB oranıdır; faiz tutarı üzerinden KKDF ve BSMV ayrıca alınır.</li>
 </ul>
 <h3>Aralık 2026 ekstresi örneği</h3>
-<p>Bu örnek, 01.12.2026'dan itibaren geçerli oranlarla hazırlanmış sabit bir örnektir: hesap kesim tarihi 05.12.2026, dönem borcu 20.000 TL (birinci dilim: akdi %3,08, gecikme %3,38), kart limiti 40.000 TL (asgari ödeme %20), son ödeme tarihine kadar ödenen 1.000 TL; kesim ile son ödeme arası 10 gün, son ödeme ile sonraki kesim arası 20 gün.</p>
+<p>Sabit örnek, 01.12.2026'dan itibaren geçerli oranlarla: hesap kesim tarihi 05.12.2026, dönem borcu 20.000 TL (birinci dilim: akdi %3,08, gecikme %3,38), kart limiti 40.000 TL (asgari ödeme %20), son ödeme tarihine kadar ödenen 1.000 TL; kesim ile son ödeme arası 10 gün, son ödeme ile sonraki kesim arası 20 gün.</p>
 <table>
 <thead><tr><th>Adım</th><th>Hesap</th><th>Sonuç</th></tr></thead>
 <tbody>
@@ -1041,20 +1102,20 @@ HTML, 65],
     'tcmb-doviz-kurlari' => ['TCMB Döviz Kurları: Bugünkü Döviz ve Efektif Kurlar', <<<'HTML'
 <p>TCMB'nin bugün ilan ettiği gösterge niteliğindeki döviz kurları: ABD doları, euro, sterlin ve diğer para birimleri için döviz alış, döviz satış, efektif alış ve efektif satış kurları. Kurlar her iş günü saat 15.30 civarında ilan edilir; ilan saatinden önce ve tatil günlerinde son iş gününün kurları gösterilir.</p>
 <h2>Bugünkü TCMB kurları</h2>
-<p>Tablo, TCMB'nin günlük kur dosyasından alınır ve sitede önbelleğe alınır; sayfa her açıldığında TCMB'ye istek gönderilmez. TCMB'ye ulaşılamazsa son başarılı tablo, tarihiyle ve uyarıyla gösterilir; kur hiçbir zaman tahmin edilmez.</p>
+<p>Tablo, TCMB'nin günlük kur dosyasından alınıp sitede önbelleğe alınır. TCMB'ye ulaşılamazsa son başarılı tablo, tarihiyle ve uyarıyla gösterilir; kur hiçbir zaman tahmin edilmez.</p>
 {{tablo:doviz-kurlari}}
 <h2>Döviz ve efektif kur farkı</h2>
 <ul>
 <li><strong>Döviz kuru:</strong> Hesaplar arası (kaydi) işlemlerde, havale ve döviz cinsinden borç-alacak çevriminde kullanılır.</li>
 <li><strong>Efektif kuru:</strong> Nakit (banknot) yabancı para alım satımında kullanılır.</li>
-<li><strong>Alış ve satış:</strong> Alış kuru TCMB'nin yabancı parayı aldığı, satış kuru sattığı kurdur. Bankalar ve döviz büroları kendi kurlarını belirler; TCMB kurları gösterge niteliğindedir.</li>
+<li><strong>Alış ve satış:</strong> Alış kuru TCMB'nin yabancı parayı aldığı, satış kuru sattığı kurdur. Bankalar ve döviz büroları kendi kurlarını belirler.</li>
 </ul>
 <h2>Dayanak: vergide hangi kur kullanılır?</h2>
 <p>213 sayılı Vergi Usul Kanunu'nun 280. maddesine göre yabancı paralar borsa rayici ile değerlenir; rayici olmayan paralar için Hazine ve Maliye Bakanlığı kur belirler. Bakanlığın yıl sonu değerleme tebliğlerinde kur ilan edilmeyen durumlarda TCMB kurlarının esas alınacağı; döviz cinsi yabancı paralarda döviz alış, efektif yabancı paralarda efektif alış (yoksa döviz alış) kurunun kullanılacağı belirtilir. Faturadaki yabancı para tutarı ise uygulamada fatura tarihindeki TCMB döviz satış kuruyla TL'ye çevrilir. Bir günün "geçerli" kuru, bir önceki iş günü TCMB'nin ilan ettiği ve o gün Resmî Gazete'de yayımlanan kurdur.</p>
 <h2>Nasıl uygulanır?</h2>
 <p>Yabancı para tutarı, ilgili kurla çarpılarak TL'ye çevrilir. Birimi 100 olan para birimlerinde (ör. Japon yeni) kur 100 birim içindir; tutar önce 100'e bölünür.</p>
 <h3>02.12.2026 kurları örneği</h3>
-<p>Bu örnek, TCMB'nin 02.12.2026 tarihli (bülten 2026/227) kurlarıyla hazırlanmış sabit bir örnektir:</p>
+<p>TCMB'nin 02.12.2026 tarihli (bülten 2026/227) kurlarıyla sabit örnek:</p>
 <ul>
 <li>1.000 ABD doları alacak, döviz alış kuruyla: 1.000 × 50,7677 = <strong>50.767,70 TL</strong></li>
 <li>2.500 euro tutarlı fatura, döviz satış kuruyla: 2.500 × 55,2432 = <strong>138.108,00 TL</strong></li>
@@ -1084,7 +1145,7 @@ HTML, 65],
 HTML, 67],
 
     'memur-ve-emekli-zam-oranlari' => ['Memur ve Emekli Zam Oranları: Ocak ve Temmuz Dönemleri', <<<'HTML'
-<p>{{zam:son-donem}} döneminde SSK ve Bağ-Kur emeklileri %{{zam:ssk-oran}}, memurlar ve memur emeklileri %{{zam:memur-oran}} zam aldı. Sıradaki artış {{zam:sonraki-donem}} döneminde; {{zam:sonraki-veri-ay}} enflasyonu açıklanınca belli olur. 2024'ten bu yana tüm dönemler, hesap yöntemi ve örnek aşağıdadır.</p>
+<p>{{zam:son-donem}} döneminde SSK ve Bağ-Kur emeklileri %{{zam:ssk-oran}}, memurlar ve memur emeklileri %{{zam:memur-oran}} zam aldı. Sıradaki artış {{zam:sonraki-donem}} döneminde; {{zam:sonraki-veri-ay}} enflasyonu açıklanınca belli olur. 2024'ten bu yana tüm dönemler aşağıdadır.</p>
 <h2>Son zam oranları</h2>
 <p>{{zam:son-donem}} artışı: SSK (4/a) ve Bağ-Kur (4/b) emeklilerinin aylıkları önceki altı ayın TÜFE değişimi kadar, yani <strong>%{{zam:ssk-oran}}</strong> artırıldı. Memur aylıkları ve memur emeklilerinin aylıkları, %{{zam:memur-tsz}} toplu sözleşme artışı ve %{{zam:memur-fark}} enflasyon farkıyla toplam <strong>%{{zam:memur-oran}}</strong> arttı. En düşük emekli aylığı {{zam:en-dusuk-donem}} döneminden itibaren {{zam:en-dusuk}} TL'dir.</p>
 <p>Sıradaki dönem: {{zam:sonraki-donem}}. SSK ve Bağ-Kur emeklisinin artışı, {{zam:sonraki-veri-ay}} TÜFE verisiyle (beklenen açıklama tarihi {{zam:sonraki-tarih}}) belli olacak altı aylık enflasyon kadardır. Memurlar için toplu sözleşme artışı %{{zam:sonraki-tsz}}; önceki altı ayın enflasyonu %{{zam:sonraki-esik}} toplu sözleşme oranını aşarsa aşan kısım enflasyon farkı olarak eklenir. Oran açıklanmadan tahmin yazılmaz.</p>
@@ -1093,10 +1154,10 @@ HTML, 67],
 {{tablo:zam-tarihce}}
 <h2>Dayanak</h2>
 <ul>
-<li><strong>SSK ve Bağ-Kur emeklileri:</strong> 5510 sayılı Kanun'un 55. maddesinin ikinci fıkrasına göre gelir ve aylıklar her yıl Ocak ve Temmuz ödeme dönemlerinde, önceki altı aylık dönemdeki TÜFE değişimi oranında artırılır. Değişim negatifse aylık düşürülmez.</li>
-<li><strong>Memurlar:</strong> 657 sayılı Devlet Memurları Kanunu'nun 154. maddesine göre aylıklar katsayılarla belirlenir; artış oranları toplu sözleşmeyle (2026–2027 için Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı) belirlenir ve enflasyon toplu sözleşme oranını aşarsa fark eklenir.</li>
+<li><strong>SSK ve Bağ-Kur emeklileri:</strong> 5510 sayılı Kanun'un 55. maddesinin ikinci fıkrasına göre gelir ve aylıklar Ocak ve Temmuz ödeme dönemlerinde, önceki altı ayın TÜFE değişimi oranında artırılır. Değişim negatifse aylık düşürülmez.</li>
+<li><strong>Memurlar:</strong> 657 sayılı Devlet Memurları Kanunu'nun 154. maddesine göre aylıklar katsayılarla belirlenir; artış oranları toplu sözleşmeyle (2026–2027 için Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı) belirlenir, enflasyon bu oranı aşarsa fark eklenir.</li>
 <li><strong>Memur emeklileri:</strong> 5434 sayılı Kanun kapsamındaki emeklilerin aylıkları memur katsayılarına bağlı olduğundan çalışan memurla aynı oranda artar.</li>
-<li><strong>En düşük emekli aylığı:</strong> TÜFE ile kendiliğinden artmaz; her dönem için kanunla belirlenir.</li>
+<li><strong>En düşük emekli aylığı:</strong> TÜFE ile kendiliğinden artmaz; her dönem kanunla belirlenir.</li>
 </ul>
 <h2>Nasıl hesaplanır?</h2>
 <ul>
@@ -1104,7 +1165,7 @@ HTML, 67],
 <li>Memur ve memur emeklisi: <code>Enflasyon farkı = (1 + 6 aylık TÜFE) / (1 + önceki dönem toplu sözleşme oranı) − 1</code> (negatifse 0); <code>Yeni aylık = Mevcut aylık × (1 + enflasyon farkı) × (1 + yeni dönem toplu sözleşme oranı)</code>.</li>
 </ul>
 <h3>Temmuz 2026 zammı örneği</h3>
-<p>Bu örnek, Temmuz 2026 oranlarıyla hazırlanmış sabit bir örnektir (Ocak–Haziran 2026 TÜFE değişimi %17,76; toplu sözleşme %7, enflasyon farkı %6,09):</p>
+<p>Temmuz 2026 oranlarıyla sabit örnek (Ocak–Haziran 2026 TÜFE değişimi %17,76; toplu sözleşme %7, enflasyon farkı %6,09):</p>
 <table>
 <thead><tr><th>Durum</th><th>Hesap</th><th>Yeni aylık</th></tr></thead>
 <tbody>
@@ -1138,7 +1199,7 @@ HTML, 67],
 HTML, 77],
 
     'zam-ve-oran-tablosu' => ['2027 Zam ve Oran Tablosu: Açıklananlar ve Bekleyenler', <<<'HTML'
-<p>Ocak 2027 bordrosu, emekli aylığı ya da MTV ödemesi için hangi tutarın kesinleştiğini bilmek gerekiyorsa tek tek kurum duyurusu aramak yerine aşağıdaki tabloya bakın. Her kalem ayrı bir kararla belli olur; açıklanan kalemde 2027 değeri, açıklanmayanda şu an geçerli 2026 değeri yazar.</p>
+<p>Ocak 2027 bordrosu, emekli aylığı ya da MTV ödemesi için hangi tutarın kesinleştiğini aşağıdaki tablo gösterir. Her kalem ayrı bir kararla belli olur; açıklanan kalemde 2027 değeri, açıklanmayanda şu an geçerli 2026 değeri yazar.</p>
 <h2>2027'de açıklananlar ve bekleyenler</h2>
 {{tablo:zam-tablosu-2027}}
 <h2>Hangi tutar ne zaman belli olur?</h2>
@@ -1153,7 +1214,7 @@ HTML, 77],
 <p>Bir 2027 değeri resmî kaynakta yayımlanıp siteye işlendiğinde tarih ve saatiyle aşağıya eklenir; bağlı oran sayfaları ve hesaplama araçları aynı anda yeni değeri kullanmaya başlar. Sonradan yapılan düzeltme ayrı satır olarak görünür.</p>
 {{tablo:zam-gunlugu-2027}}
 <h2>Tablo nasıl dolduruluyor?</h2>
-<p>Bir değer ancak resmî metin yayımlandıktan sonra girilir: Resmî Gazete, TÜİK bülteni ya da Hazine ve Maliye Bakanlığı genelgesi. Haberlerde dolaşan beklenti ve senaryo rakamları kullanılmaz; açıklanmamış bir yıl için tahmini tutar yazılmaz. Süreç <a href="/editoryal-ilkeler#oranlar-nasil-guncellenir">Editoryal İlkeler</a> sayfasında anlatılıyor.</p>
+<p>Bir değer ancak resmî metin yayımlandıktan sonra girilir: Resmî Gazete, TÜİK bülteni ya da Hazine ve Maliye Bakanlığı genelgesi. Haberlerdeki beklenti ve senaryo rakamları ya da tahmini tutar kullanılmaz. Süreç <a href="/editoryal-ilkeler#oranlar-nasil-guncellenir">Editoryal İlkeler</a> sayfasında anlatılıyor.</p>
 <h2>Kalemlerin ayrıntılı sayfaları</h2>
 <ul>
 <li><a href="/oranlar/asgari-ucret">Asgari ücret</a>, <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a>, <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a></li>
@@ -1190,12 +1251,12 @@ HTML, 5],
 <li><strong>Elektrikli taşıt:</strong> sadece elektrik motorlu taşıtta MTV, tarife tutarının %25'idir.</li>
 </ul>
 <h2>2027 tarifesi nasıl belirlenir?</h2>
-<p>MTV tarifesindeki tutarlar her yıl yeniden değerleme oranında artar; Cumhurbaşkanı artışı farklı belirleyebilir. 2026 tutarları, 10783 sayılı Cumhurbaşkanı Kararı ile belirlenen %18,95 artışa göre Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58) ile ilan edildi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). 2026 yeniden değerleme oranı %27,83'tür; 2027 tutarları tebliğ yayımlanınca kesinleşir ve bu sayfada tahmini tutar gösterilmez.</p>
+<p>MTV tarifesindeki tutarlar her yıl yeniden değerleme oranında artar; Cumhurbaşkanı artışı farklı belirleyebilir. 2026 tutarları, 10783 sayılı Cumhurbaşkanı Kararı ile belirlenen %18,95 artışa göre Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58) ile ilan edildi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). 2026 yeniden değerleme oranı %27,83'tür; 2027 tutarları tebliğ yayımlanınca kesinleşir.</p>
 <h2>2027'de ödeme günleri</h2>
 <p>Yıllık vergi Ocak ve Temmuz'da iki eşit taksitle ödenir. 31 Ocak 2027 Pazar'a denk geldiği için ilk taksitin son günü 1 Şubat 2027 Pazartesi, 31 Temmuz 2027 Cumartesi olduğu için ikinci taksitin son günü 2 Ağustos 2027 Pazartesi'dir (VUK md. 18). Diğer son günler <a href="/beyanname-takvimi">beyanname ve ödeme takviminde</a>.</p>
 <h2>Hesaplama araçları</h2>
 <ul>
-<li><a href="/araclar/mtv-hesaplama">MTV hesaplama</a>: taşıt türü, yaş, motor hacmi ve değerle yıllık vergi ve taksitler; tüm tarife satırları.</li>
+<li><a href="/araclar/mtv-hesaplama">MTV hesaplama</a>: taşıt türü, yaş, motor hacmi ve değerle yıllık vergi ve taksitler.</li>
 <li><a href="/araclar/otv-hesaplama">ÖTV hesaplama</a>: taşıt değerini oluşturan ÖTV matrahı ve tutarı.</li>
 <li><a href="/araclar/binek-oto-gider-kisitlamasi-hesaplama">Binek oto gider kısıtlaması</a>: şirket aracında MTV'nin gider yazılabilecek kısmı.</li>
 </ul>
@@ -1217,7 +1278,7 @@ HTML, 78],
 <h2>Sık ödenen harçlar</h2>
 {{tablo:harc-2027}}
 <h2>2027 harçları nasıl belirlenir?</h2>
-<p>492 sayılı Harçlar Kanunu'na bağlı tarifelerdeki maktu tutarlar her yıl yeniden değerleme oranında artar; Cumhurbaşkanı farklı bir oran belirleyebilir. 2026 tutarları, 2025 tutarlarının 10783 sayılı Cumhurbaşkanı Kararı ile %18,95 artırılmasıyla bulundu ve Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edildi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). 2026 yeniden değerleme oranı %27,83'tür; 2027 tutarları tebliğle kesinleşir, burada tahmini tutar yazılmaz.</p>
+<p>492 sayılı Harçlar Kanunu'na bağlı tarifelerdeki maktu tutarlar her yıl yeniden değerleme oranında artar; Cumhurbaşkanı farklı oran belirleyebilir. 2026 tutarları, 2025 tutarlarının 10783 sayılı Cumhurbaşkanı Kararı ile %18,95 artırılmasıyla bulundu ve Harçlar Kanunu Genel Tebliği (Seri No: 98) ile ilan edildi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, 5. mükerrer</a>). 2026 yeniden değerleme oranı %27,83'tür; 2027 tutarları tebliğle kesinleşir.</p>
 <h2>Harç olmayan bedeller</h2>
 <p>Pasaport defteri, sürücü belgesi kartı ve kimlik kartı bedelleri Hazine'nin değerli kâğıt bedelleridir; harç değildir ve ayrı ödenir. Sürücü belgesinde ayrıca vakıf hizmet bedeli alınır. Bu kalemler <a href="/araclar/harc-hesaplama">harç hesaplama</a> aracında harçtan ayrı gösterilir.</p>
 <h2>Hesaplama araçları</h2>

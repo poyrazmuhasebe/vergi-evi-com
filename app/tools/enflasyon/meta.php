@@ -14,7 +14,7 @@ return [
     'content' => <<<'HTML'
 <h2>Enflasyon hesaplama nasıl yapılır?</h2>
 <p>Bir tutarın başka bir tarihteki karşılığı, aynı fiyat endeksinin iki aydaki düzeyi oranlanarak bulunur. Türkiye Cumhuriyet Merkez Bankası'nın (TCMB) enflasyon hesaplayıcısı da bu yöntemi kullanır. Araç, TÜİK'in tüketici fiyat endeksini (TÜFE, 2025=100) ve yurt içi üretici fiyat endeksini (Yİ-ÜFE, 2003=100) aylık düzey olarak saklar.</p>
-<p>Aylık yüzde değişimler zincirlenmez. TÜİK bülteni aylık oranları iki haneye yuvarladığı için çarpım sapar: Ocak–Ekim 2026 aylık oranları çarpılırsa %27,51 bulunur, resmî "Aralık ayına göre" değişim ise %27,52'dir. Endeks düzeyleriyle hesap bu farkı önler.</p>
+<p>Aylık yüzde değişimler zincirlenmez. TÜİK bülteni aylık oranları iki haneye yuvarladığı için çarpım sapar: Ocak–Ekim 2026 aylık oranları çarpılırsa %27,51 bulunur, resmî "Aralık ayına göre" değişim ise %27,52'dir. Endeks düzeyleri bu farkı önler.</p>
 
 <h2>Paranın bugünkü değeri için katsayı formülü</h2>
 <table>
@@ -31,23 +31,23 @@ return [
 
 <h2>TÜFE ile hesaplama: 100.000 TL, reel getiri ve Yİ-ÜFE</h2>
 <p>Aralık 2025'te 100.000 TL olan bir tutarın Ekim 2026 karşılığı: TÜFE Aralık 2025'te 110,386963, Ekim 2026'da 140,77'dir. k = 140,77 ÷ 110,386963 = 1,275241; güncel tutar 127.524,12 TL, dönem enflasyonu %27,52, alım gücü kaybı %21,58 olur.</p>
-<p>Reel getiri için Ekim 2025'te yıllık net %40 getirili bir yatırım Ekim 2026'da sonuçlanmış olsun. Aynı dönemde TÜFE %29,77 arttı (k = 1,297687). Reel getiri = 1,40 ÷ 1,297687 − 1 = <strong>%7,88</strong>. "40 − 29,77 = 10,23" şeklindeki kaba çıkarma yanlış sonuç verir.</p>
+<p>Reel getiri için Ekim 2025'te yıllık net %40 getirili bir yatırım Ekim 2026'da sonuçlanmış olsun. Aynı dönemde TÜFE %29,77 arttı (k = 1,297687). Reel getiri = 1,40 ÷ 1,297687 − 1 = <strong>%7,88</strong>. "40 − 29,77 = 10,23" gibi kaba çıkarma yanlıştır.</p>
 <p>Yİ-ÜFE kullanılırsa Ekim 2025 → Ekim 2026 arasında 1.000 TL, 5.998,51 ÷ 4.708,20 katsayısıyla 1.274,06 TL olur (%27,41).</p>
 
 <h2>Enflasyon oranları neden toplanmaz?</h2>
 <ul>
-<li>Yıllık oranlar toplanmaz, aylık oranlar da çarpılmaz; doğru sonuç yalnız endeks düzeylerinin oranıyla bulunur.</li>
+<li>Yıllık oranlar toplanmaz, aylık oranlar çarpılmaz; doğrusu endeks düzeylerini oranlamaktır.</li>
 <li>Kira artışı bu hesap değildir: konut kirasında yasal sınır 12 aylık TÜFE ortalamasıdır; bunun için <a href="/araclar/kira-artis-orani-hesaplama">kira artış oranı hesaplama</a> aracını kullanın.</li>
-<li>TÜİK, Ocak 2026 verisiyle TÜFE'nin baz yılını 2003=100'den 2025=100'e taşıdı. Oranlar değişmedi; yalnız düzeyler farklıdır. İki seriden birer değer alıp oranlamak hatalı sonuç verir.</li>
+<li>TÜİK, Ocak 2026 verisiyle TÜFE'nin baz yılını 2003=100'den 2025=100'e taşıdı. Oranlar aynı, düzeyler farklıdır; iki seriden birer değer oranlanamaz.</li>
 <li>1 Ocak 2005'te altı sıfır atıldı; 2005 öncesi tutarlar bugünkü TL cinsine çevrilerek girilmelidir (1.000.000 TL = 1 TL).</li>
 </ul>
 
 <h2>Endeks düzeyleri nereden alınıyor?</h2>
-<p>TÜFE düzeyleri TCMB Elektronik Veri Dağıtım Sistemi'ndeki (EVDS) "Tüketici Fiyat Endeksi (2025=100)" genel endeksinden alınmıştır. TÜİK bu seriyi Ocak 2005'e kadar geriye bağlamıştır; 2003–2004 ayları 2003=100 serisinin Ocak 2005'te zincirlenmesiyle eklenmiştir. Yİ-ÜFE düzeyleri <a href="/oranlar/yi-ufe-endeksi">Yİ-ÜFE endeksi</a> sayfasındaki tablodur. TÜİK her ayın 3'ünde bir önceki ayın verisini yayımlar; yeni ay yayımlanana kadar seçilemez.</p>
+<p>TÜFE düzeyleri TCMB Elektronik Veri Dağıtım Sistemi'ndeki (EVDS) "Tüketici Fiyat Endeksi (2025=100)" genel endeksinden alınmıştır. TÜİK bu seriyi Ocak 2005'e kadar geriye bağlamıştır; 2003–2004 ayları 2003=100 serisinin Ocak 2005'te zincirlenmesiyle eklenmiştir. Yİ-ÜFE düzeyleri <a href="/oranlar/yi-ufe-endeksi">Yİ-ÜFE endeksi</a> sayfasındaki tablodur. TÜİK her ayın 3'ünde önceki ayın verisini yayımlar; yeni ay o zamana kadar seçilemez.</p>
 
 <h2>Yasal dayanak</h2>
 <p>Endeksler <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5429&amp;MevzuatTur=1&amp;MevzuatTertip=5">5429 sayılı Türkiye İstatistik Kanunu</a> kapsamında TÜİK tarafından derlenir. Nafaka, sözleşme bedeli ve tazminat güncellemesinde hangi endeksin uygulanacağı sözleşmeye ya da mahkeme kararına bağlıdır. Memur ve emekli aylıklarındaki enflasyon farkı kendi kuralıyla hesaplanır: <a href="/araclar/memur-maas-zammi-hesaplama">memur maaş zammı</a> ve <a href="/araclar/emekli-zammi-hesaplama">emekli zammı</a> araçlarına bakın. Maaşın saatlik ve günlük karşılığı <a href="/araclar/saatlik-ucret-hesaplama">saatlik ücret hesaplama</a>, mevduat getirisi <a href="/araclar/mevduat-faizi-hesaplama">mevduat faizi hesaplama</a>, işletme kıymetlerinin katsayısı <a href="/araclar/enflasyon-duzeltmesi-katsayisi">enflasyon düzeltmesi katsayısı</a> sayfasındadır.</p>
-<p>Hesaplama bilgilendirme amaçlıdır; genel TÜFE'ye dayanır, kişisel ya da bölgesel enflasyonu yansıtmaz.</p>
+<p>Hesap genel TÜFE'ye dayanır; kişisel ya da bölgesel enflasyonu yansıtmaz.</p>
 HTML,
     'faq' => [
         ['q' => '2020\'deki 10.000 TL bugün kaç TL eder?', 'a' => 'TÜFE Ocak 2020\'de 14,025066, Ekim 2026\'da 140,77\'dir. Katsayı 10,037029 olduğundan Ocak 2020\'deki 10.000 TL, Ekim 2026 fiyatlarıyla 100.370,29 TL\'ye karşılık gelir (Ekim 2026 verisiyle hazırlanmış örnek; tablodaki son veri ayı {{tufe:son-ay}}, güncel karşılık için aracı kullanın).'],

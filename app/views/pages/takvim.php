@@ -8,12 +8,13 @@ $sirId = $siradaki ? (int) $siradaki['id'] : 0;
 ?>
 <div class="container">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <header class="section-head">
+  <?php $bant = \App\Core\PageImages::banner('genel', 'beyanname-takvimi', 'list'); ?>
+  <header class="section-head<?= $bant !== '' ? ' has-bant liste-bant' : '' ?>"><?= $bant ?><div>
     <h1><?= e($yil) ?> Beyanname ve Ödeme Takvimi</h1>
     <p class="lead">KDV, muhtasar ve prim hizmet, damga vergisi, geçici vergi, yıllık gelir ve kurumlar vergisi, SGK primleri ve e-Defter berat yüklemelerinin son günleri;
     ÖTV, BSMV, KKDF, özel iletişim, dijital hizmet, konaklama, turizm payı ve şans oyunları gibi sektörel yükümlülükler için “Kimi ilgilendiriyor” süzgecini kullanın.
     Hafta sonuna ya da resmî tatile denk gelen son günler izleyen ilk iş gününe kaydırılmıştır (VUK md. 18).</p>
-  </header>
+  </div></header>
 
   <?php /* Ana uyarı her zaman görünür (summary); ayrıntılar katlanır — telefonda sayfa kısalır. */ ?>
   <details class="alert alert-warning takvim-uyari">

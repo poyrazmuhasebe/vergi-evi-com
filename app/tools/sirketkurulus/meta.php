@@ -14,7 +14,7 @@ return [
     'content' => <<<'HTML'
 <h2>Şirket kuruluş masrafı nasıl hesaplanır?</h2>
 <p>Ticaret siciline yapılan her tescilde ödenen tutar üç parçadan oluşur. Birincisi <strong>ticaret sicili harçlarıdır</strong>: 492 sayılı Harçlar Kanunu'na ekli (1) sayılı tarifenin C bölümünde yer alır, tutarları her yıl Harçlar Kanunu Genel Tebliği ile ilan edilir ve tüm Türkiye'de aynıdır. İkincisi <strong>Türkiye Ticaret Sicili Gazetesi (TTSG) ilan ücretidir</strong>: ilanın kelime sayısıyla birim fiyatın çarpımıdır. Üçüncüsü <strong>odanın hizmet ücretleridir</strong>: kuruluş tasdik, defter tasdik, ilan gideri gibi kalemler her odanın kendi tarifesine göre değişir. Limited ve anonim şirket kuruluşunda ve sermaye artırımında bunlara sermayenin on binde dördü olan <strong>Rekabet Kurumu payı</strong> eklenir.</p>
-<p>Anonim, limited şirket ve kooperatiflerin kuruluşu, sermaye artırımı ve pay devri işlemleri Harçlar Kanunu md. 123/2 uyarınca harçtan müstesnadır. Bu yüzden 50.000 TL sermayeli bir limited şirketin kuruluşunda tescil harcı ödenmez; masrafın büyük kısmı ilan ve oda ücretleridir. Şahıs işletmesi, kollektif ve adi komandit şirket ise kuruluş harcını öder.</p>
+<p>Anonim, limited şirket ve kooperatiflerin kuruluşu, sermaye artırımı ve pay devri işlemleri Harçlar Kanunu md. 123/2 uyarınca harçtan müstesnadır. 50.000 TL sermayeli limited şirket kuruluşunda tescil harcı ödenmez; masrafın çoğu ilan ve oda ücretidir. Şahıs işletmesi, kollektif ve adi komandit şirket ise kuruluş harcını öder.</p>
 
 <h2>Formül</h2>
 <table>
@@ -38,7 +38,7 @@ return [
 <p><strong>Limited şirketin kapanışı (terkin):</strong> 150 kelimelik ilanla terkin harcı 2.707,50 TL + ilan 829,50 TL + ilan gideri 250 TL = <strong>3.787,00 TL</strong>.</p>
 
 <h2>Oda kayıt ücreti</h2>
-<p>Şirket kuruluşta bağlı olduğu ticaret veya sanayi odasına kaydolur ve kayıt ücreti öder. Kayıt ücreti, 5174 sayılı Kanun md. 24/2 gereği brüt asgari ücretin %10'undan az, yarısından fazla olamaz; 2026'da 3.303 TL ile 16.515 TL arasıdır. Tutarı oda, işletmenin sermayesine göre belirlediği dereceye göre hesaplar. Bu tutar odaya göre değiştiği için araçta isteğe bağlı bir alandır.</p>
+<p>Şirket kuruluşta bağlı olduğu ticaret veya sanayi odasına kaydolur ve kayıt ücreti öder. Kayıt ücreti, 5174 sayılı Kanun md. 24/2 gereği brüt asgari ücretin %10'undan az, yarısından fazla olamaz; 2026'da 3.303 TL ile 16.515 TL arasıdır. Tutarı oda, sermayeye göre belirlediği dereceden hesaplar; bu yüzden araçta isteğe bağlı alandır.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
@@ -46,7 +46,7 @@ return [
 <li>Limited şirket kuruluşunda 35.354,50 TL harç ödeneceğini varsaymak: kuruluş harçtan müstesnadır; bu tutar şube açılışında ve merkez naklinde ödenir.</li>
 <li>Temsilci harcını tek seferlik sanmak: harç tescil edilen her temsilci için ayrı alınır.</li>
 <li>Kuruluş ilanına diğer ilanların birim fiyatını uygulamak: şirket kuruluş ilanının kelime ücreti daha düşüktür.</li>
-<li>Başka bir ildeki odanın ücretini İstanbul tutarlarıyla aynı sanmak: oda hizmet ücretleri her odada farklıdır.</li>
+<li>Başka ildeki odanın ücretini İstanbul'la aynı sanmak: her odanın tarifesi farklıdır.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
@@ -58,7 +58,7 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">6102 sayılı Türk Ticaret Kanunu</a> md. 40, 64, 575, 580, 586–587, 598; 7887 sayılı Cumhurbaşkanı Kararı (asgari sermaye)</li>
 <li>İstanbul Ticaret Odası, 2026 Yılı Ticaret Sicili Harçları – TTSG İlan Ücretleri – Hizmet Bedelleri tablosu</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Sonuç tahminidir; kesin tutarı başvuru sırasında sicil müdürlüğü belirler. TTSG kelime ücretleri ve oda ücretleri İstanbul Ticaret Odası 2026 tablosuna dayanır. 2027 harç tutarları ve oda tarifeleri henüz yayımlanmamıştır; Aralık sonu ile Ocak 2027'de yeniden belirlenecektir. Son kontrol: 02.12.2026.</p>
+<p><strong>Bilgilendirme amaçlıdır.</strong> Sonuç tahminidir; kesin tutarı başvuru sırasında sicil müdürlüğü belirler. 2027 harç tutarları ve oda tarifeleri henüz yayımlanmamıştır; Aralık sonu ile Ocak 2027'de belirlenecektir. Son kontrol: 02.12.2026.</p>
 
 <h2>İlgili sayfalar</h2>
 <ul>

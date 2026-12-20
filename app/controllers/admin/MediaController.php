@@ -84,7 +84,12 @@ final class MediaController extends AdminController
         $m = $db->fetch('SELECT * FROM media WHERE id = ?', [(int) $id]);
         if ($m) {
             $this->removeOld($m);
-            $size = is_file(ROOT_PATH . '/' . $m['default_path']) ? Upload::svgSize((string) file_get_contents(ROOT_PATH . '/' . $m['default_path'])) : [null, null];
+            // Varsayılan fotoğraf (WEBP/PNG) da olabilir: boyutu yüklenen dosyanınkinde kalmasın, <img width/height> oranı bozulmasın.
+            $def = ROOT_PATH . '/' . $m['default_path'];
+            $size = [null, null];
+            if (is_file($def)) {
+                $size = str_ends_with($def, '.svg') ? Upload::svgSize((string) file_get_contents($def)) : array_slice(getimagesize($def) ?: [null, null], 0, 2);
+            }
             $db->update('media', ['file_path' => '', 'width' => $size[0] ?? $m['width'], 'height' => $size[1] ?? $m['height'], 'updated_at' => Database::now()], 'id = :id', ['id' => $m['id']]);
             Media::flush();
             Audit::log('gorsel_varsayilan', $m['mkey']);

@@ -9,7 +9,7 @@ return [
     'intro' => 'Aynı brüt ücretle net maaş yılın ikinci yarısında genellikle azalır, çünkü gelir vergisi yıl başından biriken matraha göre hesaplanır. Bu yüzden SGK ve vergi kesintileri tek ay için değil 12 ay için izlenir; işveren maliyeti teşvikli ve teşviksiz ayrıca verilir.',
     'content' => <<<'HTML'
 <h2>Brütten nete maaş nasıl hesaplanır?</h2>
-<p>Net ücret, iş sözleşmesindeki brüt ücretten yasal kesintiler düşülerek bulunur. Kesintilerin bir kısmı her ay aynı kalırken gelir vergisi yıl başından itibaren biriken (kümülatif) matraha göre hesaplandığı için aynı brüt ücrete rağmen net maaş yılın ikinci yarısında genellikle azalır. Bu nedenle araç tek bir ay yerine Ocak–Aralık arasındaki 12 ayın bordrosunu birlikte gösterir.</p>
+<p>Net ücret, iş sözleşmesindeki brüt ücretten yasal kesintiler düşülerek bulunur. Gelir vergisi yıl başından biriken (kümülatif) matraha göre hesaplandığı için aynı brüt ücretle net maaş yılın ikinci yarısında genellikle azalır; bu yüzden Ocak–Aralık 12 ayın bordrosu birlikte gösterilir.</p>
 <table>
 <thead><tr><th>Bordro kalemi</th><th>Nasıl bulunur?</th></tr></thead>
 <tbody>
@@ -24,7 +24,7 @@ return [
 
 <h2>Net ücret ve işveren maliyeti formülü</h2>
 <p><code>Net = Brüt − SGK işçi − İşsizlik işçi − (Hesaplanan GV − GV istisnası) − (Brüt × 0,00759 − Asgari ücret × 0,00759)</code></p>
-<p>İşveren maliyeti: <code>Brüt + SGK matrahı × (%21,75 − teşvik puanı) + SGK matrahı × %2</code>. 2026'da işveren SGK payı %21,75'tir (MYÖ %12, GSS %7,5, kısa vadeli sigorta kolları %2,25); 7566 sayılı Kanunla MYÖ işveren payı 1 Ocak 2026'dan itibaren 1 puan artırılmıştır. Her kesinti bordro uygulamasına uygun olarak kuruşa yuvarlanır.</p>
+<p>İşveren maliyeti: <code>Brüt + SGK matrahı × (%21,75 − teşvik puanı) + SGK matrahı × %2</code>. 2026'da işveren SGK payı %21,75'tir (MYÖ %12, GSS %7,5, kısa vadeli sigorta kolları %2,25); 7566 sayılı Kanunla MYÖ işveren payı 1 Ocak 2026'dan itibaren 1 puan artırılmıştır. Her kesinti kuruşa yuvarlanır.</p>
 
 <h2>Asgari ücretten 60.000 TL brüte net maaş örnekleri</h2>
 <p>2026 brüt asgari ücreti 33.030,00 TL'dir. SGK işçi payı 4.624,20 TL, işsizlik işçi payı 330,30 TL'dir; gelir vergisi matrahı 28.075,50 TL olur. Ocak ayında hesaplanan gelir vergisi 4.211,33 TL, damga vergisi 250,70 TL'dir ve ikisi de asgari ücret istisnasıyla tamamen silinir. Net ücret <strong>28.075,50 TL</strong> olur.</p>
@@ -46,7 +46,7 @@ return [
 <p>Aynı brüt ücretle kümülatif matrah Nisan ayında 190.000 TL'yi aşar ve vergi %20 dilimine geçer; net ücret Nisan'da 46.656,63 TL'ye, Eylül'den itibaren (%27 dilimi) 42.640,40 TL'ye iner.</p>
 
 <h2>Maaş zammı hesaplama: brüt zam netinize ne kadar yansır?</h2>
-<p>Brüt maaşa yapılan zam nete aynı oranda yansımaz: zamlı kısımdan SGK ve işsizlik primi, gelir vergisi ve damga vergisi kesilir ve gelir vergisi yıl başından biriken matraha uygulandığı için zamlı kısım daha yüksek dilime girebilir. "Maaş zammı" bölümünde zammı oran (%), tutar (TL) ya da zamlı brüt olarak girin ve zammın geçerli olduğu ayı seçin; araç aynı yıl için zamsız ve zamlı iki bordro hesaplayıp zam ayındaki net farkı, net zam oranını, işveren maliyeti farkını ve yıllık farkı gösterir. Yeni brüt <code>brüt × (1 + oran / 100)</code> ile bulunup kuruşa yuvarlanır.</p>
+<p>Brüt zam nete aynı oranda yansımaz: zamlı kısımdan SGK ve işsizlik primi, gelir ve damga vergisi kesilir; kümülatif matrah yüzünden zamlı kısım daha yüksek dilime de girebilir. "Maaş zammı" bölümünde zammı oran (%), tutar (TL) ya da zamlı brüt olarak girip ayını seçin; zamsız ve zamlı iki bordro hesaplanır, zam ayındaki net fark, net zam oranı, işveren maliyeti farkı ve yıllık fark gösterilir. Yeni brüt <code>brüt × (1 + oran / 100)</code> ile bulunup kuruşa yuvarlanır.</p>
 <table>
 <thead><tr><th>Örnek (2026, teşviksiz)</th><th>Zamsız net</th><th>Zamlı net</th><th>Net fark</th></tr></thead>
 <tbody>
@@ -56,14 +56,14 @@ return [
 <tr><td>100.000 TL brüt, %25 zam, Ocak</td><td>—</td><td>—</td><td>Ocak 17.872,75 TL; Aralık 15.322,75 TL</td></tr>
 </tbody>
 </table>
-<p>Ocak'taki %10 zamda 5.000 TL'lik brüt artışın 3.574,55 TL'si nete, 1.425,45 TL'si kesintilere gider; yıllık net fark 36.774,60 TL, işverenin aylık maliyet farkı 6.187,50 TL'dir. Aynı zam Temmuz'da yapılırsa net fark daha küçüktür, çünkü yıl ortasında kümülatif matrah daha yüksek dilimdedir. Bu yüzden araç tek bir sayı yerine aylık fark tablosu da verir. Asgari ücretli çalışanın zammında asgari ücret kadar kısım vergiden istisna kalır, yalnız zamlı kısım vergilenir. Fiyat ve tutarlara genel yüzde zam <a href="/araclar/zam-hesaplama">Zam Hesaplama</a> ile, hedeflenen netin brütü <a href="/araclar/netten-brute-maas-hesaplama">netten brüte</a> hesabıyla bulunur.</p>
+<p>Ocak'taki %10 zamda 5.000 TL'lik brüt artışın 3.574,55 TL'si nete, 1.425,45 TL'si kesintilere gider; yıllık net fark 36.774,60 TL, işverenin aylık maliyet farkı 6.187,50 TL'dir. Temmuz'da yapılan aynı zamda net fark daha küçüktür, çünkü kümülatif matrah daha yüksek dilimdedir; bu yüzden aylık fark tablosu da verilir. Asgari ücretli çalışanın zammında asgari ücret kadar kısım vergiden istisna kalır, yalnız zamlı kısım vergilenir. Fiyat ve tutarlara genel yüzde zam <a href="/araclar/zam-hesaplama">Zam Hesaplama</a> ile, hedeflenen netin brütü <a href="/araclar/netten-brute-maas-hesaplama">netten brüte</a> hesabıyla bulunur.</p>
 <h2>Hesap hangi varsayımlarla yapılır?</h2>
 <ul>
-<li>Hesap, çalışanın yıl başından itibaren aynı işyerinde tam ay çalıştığını varsayar. Yıl içinde işe girenlerde önceki işverendeki matrah bilinmiyorsa kümülatif sıfırdan başlar.</li>
+<li>Hesap, yıl başından itibaren aynı işyerinde tam ay çalışmayı varsayar. Yıl içinde işe girenlerde önceki işverendeki matrah bilinmiyorsa kümülatif sıfırdan başlar.</li>
 <li>Asgari ücret istisnası ayın sırasına göre değişir: asgari ücretin kendi kümülatif matrahı Temmuz'da %20 dilimine geçtiği için istisna Ocak–Haziran 4.211,33 TL, Temmuz 4.537,75 TL, Ağustos–Aralık 5.615,10 TL'dir.</li>
 <li>Eksik gün, fazla mesai, prim, yemek ve yol yardımı, engellilik indirimi ve bireysel emeklilik kesintisi bu hesaba dâhil değildir.</li>
-<li>İşveren SGK payındaki hazine indirimi (5510 md. 81/ı) borçsuzluk gibi şartlara bağlıdır ve 2026'da sektöre göre ayrılır: imalat sektöründeki işyerlerinde 5 puan, imalat dışı sektörlerde 2 puan. Araç varsayılan olarak imalat dışı (2 puan) hesaplar; işyeri türünü (imalat, imalat dışı ya da teşviksiz) formdan seçin.</li>
-<li>Brüt ücret asgari ücretin altındaysa hesap kısmi ay (eksik gün ya da kısmi süreli çalışma) varsayımıyla yapılır. Tam ay çalışan bir sigortalı için SGK prime esas kazanç tabandan, yani brüt asgari ücretten (33.030,00 TL) aşağı olamaz; araç bu durumda uyarı gösterir.</li>
+<li>İşveren SGK payındaki hazine indirimi (5510 md. 81/ı) borçsuzluk gibi şartlara bağlıdır; 2026'da imalat işyerlerinde 5, imalat dışında 2 puandır. Varsayılan imalat dışıdır (2 puan); işyeri türünü (imalat, imalat dışı ya da teşviksiz) formdan seçin.</li>
+<li>Brüt ücret asgari ücretin altındaysa hesap kısmi ay (eksik gün ya da kısmi süreli çalışma) sayılır ve uyarı gösterilir: tam ay çalışan sigortalının prime esas kazancı tabandan, yani brüt asgari ücretten (33.030,00 TL) aşağı olamaz.</li>
 </ul>
 
 <p>Net ücret belliyse brütü <a href="/araclar/netten-brute-maas-hesaplama">netten brüte maaş hesaplama</a> verir. Engellilik indiriminden yararlanan çalışanın vergisi <a href="/araclar/engellilik-indirimi-hesaplama">engelli vergi indirimi hesaplama</a> sayfasında ayrıca düşülür.</p>

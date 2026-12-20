@@ -14,7 +14,7 @@ return [
     'content' => <<<'HTML'
 <h2>Zam nasıl hesaplanır?</h2>
 <p>Zamlı tutar, eski tutarın zam oranı kadar artırılmasıyla bulunur: <code>Zamlı tutar = Eski tutar × (1 + Oran / 100)</code>. 45.000 TL'lik bir maaşa %10 zam yapıldığında yeni maaş 45.000 × 1,10 = 49.500 TL olur. İndirimde aynı hesap ters yönde yapılır: <code>İndirimli tutar = Tutar × (1 − Oran / 100)</code>.</p>
-<p>Bu araç zam ve indirim senaryolarına odaklanır: ardışık zamlar, zam oranının bulunması ve zamlı fiyattan geriye gidilmesi. Bir sayının yüzdesini almak veya iki sayının birbirine oranını bulmak gibi genel yüzde işlemleri için <a href="/araclar/yuzde-hesaplama">yüzde hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Bu araç ardışık zamlara, zam oranını bulmaya ve zamlı fiyattan geriye gitmeye odaklanır. Bir sayının yüzdesini almak veya iki sayının birbirine oranını bulmak gibi genel yüzde işlemleri için <a href="/araclar/yuzde-hesaplama">yüzde hesaplama</a> aracını kullanabilirsiniz.</p>
 
 <h2>Ardışık zamlar neden toplanmaz?</h2>
 <p>Yılda iki kez zam alan bir çalışanın veya iki ayrı fiyat artışı yapılan bir ürünün toplam artışı, oranların toplamından büyüktür. Çünkü ikinci zam, ilk zamla büyümüş tutarın üzerine uygulanır. Toplam oran şu formülle bulunur:</p>
@@ -22,7 +22,7 @@ return [
 <p>Ardışık indirimlerde ise toplam indirim oranı, oranların toplamından küçüktür. %20 ve ardından %10 indirim %30 değil, %28 indirim eder. Ticari faturada liste fiyatına uygulanan zincir iskontolar ve KDV etkisi için <a href="/araclar/iskonto-hesaplama">iskonto hesaplama</a> aracı daha uygundur.</p>
 
 <h2>Zam oranı ve eski fiyat nasıl bulunur?</h2>
-<p>İki fiyat arasındaki zam oranı, farkın eski fiyata bölünmesiyle bulunur: <code>Zam oranı = (Yeni − Eski) / Eski × 100</code>. Oran her zaman eski fiyata göre hesaplanır; yeni fiyata bölmek hatalı sonuç verir.</p>
+<p>İki fiyat arasındaki zam oranı, farkın eski fiyata bölünmesiyle bulunur: <code>Zam oranı = (Yeni − Eski) / Eski × 100</code>. Oran her zaman eski fiyata göre hesaplanır.</p>
 <p>Zamlı fiyattan eski fiyatı bulmak için zamlı fiyat <code>(1 + Oran / 100)</code> değerine bölünür. Sık yapılan hata, zamlı fiyattan zam oranı kadar indirim yapmaktır: 1.380 TL'den %15 düşmek 1.173 TL verir, oysa doğru eski fiyat 1.200 TL'dir.</p>
 
 <h2>Örnek hesaplamalar</h2>
@@ -41,10 +41,10 @@ return [
 
 <h2>Maaş zammında dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Zam oranı genellikle brüt ücrete uygulanır. Net ücretteki artış, gelir vergisi dilimi ve kümülatif matrah nedeniyle yıl içinde farklı çıkabilir. Brüt zammın nete etkisini görmek için <a href="/araclar/maas-hesaplama">maaş hesaplama</a> aracını kullanın.</li>
+<li>Zam oranı genellikle brüt ücrete uygulanır. Net ücretteki artış gelir vergisi dilimi nedeniyle yıl içinde farklı çıkabilir. Brüt zammın nete etkisini görmek için <a href="/araclar/maas-hesaplama">maaş hesaplama</a> aracını kullanın.</li>
 <li>Toplu iş sözleşmelerinde ve kamu personeli zamlarında dönemsel zam oranına enflasyon farkı eklenebilir; iki oran da ardışık olarak uygulanır. Memur maaş artışları için <a href="/araclar/memur-maas-zammi-hesaplama">memur maaş zammı hesaplama</a> aracı ayrıca bulunur.</li>
 <li>Kira artışında yasal sınır (TÜFE on iki aylık ortalaması) vardır; konut ve işyeri kiraları için <a href="/araclar/kira-artis-orani-hesaplama">kira artış oranı hesaplama</a> aracını kullanın.</li>
-<li>Araç ara adımlarda yuvarlama yapmaz; sonuçlar yalnızca gösterimde kuruşa yuvarlanır. Her adımda kuruşa yuvarlayan bordro veya fatura hesaplarıyla birkaç kuruşluk fark oluşabilir.</li>
+<li>Araç ara adımlarda yuvarlamaz, yalnız gösterimde kuruşa yuvarlar; her adımda yuvarlayan bordro veya faturayla kuruş farkı çıkabilir.</li>
 </ul>
 
 <p>Maaş zammının brüt değil net maaşa etkisini (prim ve vergi kesintileri sonrası net fark, net zam oranı, işveren maliyeti) görmek için <a href="/araclar/maas-hesaplama">Maaş Hesaplama</a> aracının "Maaş zammı" bölümünü kullanabilirsiniz.</p>

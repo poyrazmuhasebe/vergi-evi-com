@@ -14,17 +14,17 @@ return [
     'intro' => 'Aynı mal farklı fiyatlarla alındıysa satılan birimlere hangi alış fiyatının yükleneceğini seçilen yöntem belirler: toplam giriş değişmez, yalnız satılan malın maliyeti ile kalan stok arasındaki bölüşüm değişir. FIFO ve iki ağırlıklı ortalama yöntemi yan yana durur.',
     'content' => <<<'HTML'
 <h2>Stok maliyeti neden önemlidir?</h2>
-<p>Ticari işletmede dönem kârı, satış hasılatından <strong>satılan malın maliyetinin (SMM)</strong> düşülmesiyle bulunur. Aynı mal dönem içinde farklı fiyatlarla alınmışsa, satılan birimlere hangi alış fiyatının yükleneceği bir yöntem seçimi gerektirir. Seçilen yöntem hem SMM'yi hem de bilançodaki dönem sonu stok değerini belirler. Toplam giriş tutarı değişmez; yöntem yalnızca bu tutarın SMM ile kalan stok arasında nasıl bölüneceğini belirler: <code>SMM + dönem sonu stok = dönem başı stok + dönem içi alışlar</code>.</p>
+<p>Ticari işletmede dönem kârı, satış hasılatından <strong>satılan malın maliyetinin (SMM)</strong> düşülmesiyle bulunur. Mal farklı fiyatlarla alınmışsa satılan birimlere hangi fiyatın yükleneceğini seçilen yöntem belirler. Toplam giriş tutarı değişmez; yöntem yalnız bu tutarı SMM ile dönem sonu stok arasında böler: <code>SMM + dönem sonu stok = dönem başı stok + dönem içi alışlar</code>.</p>
 
 <h2>Yöntemler</h2>
 <ul>
-<li><strong>Hareketli ağırlıklı ortalama:</strong> Her girişten sonra yeni ortalama birim maliyet hesaplanır (<code>stok tutarı / stok miktarı</code>). Çıkışlar, çıkış anındaki ortalama ile maliyetlenir. Sürekli envanter tutan işletmelerde yaygındır.</li>
-<li><strong>Dönem sonu ağırlıklı ortalama:</strong> Dönem başı stok ile dönem içindeki tüm girişlerin toplam tutarı toplam miktara bölünür; dönemin bütün çıkışları bu tek ortalama ile maliyetlenir. Aralıklı envanter yönteminde kullanılır.</li>
+<li><strong>Hareketli ağırlıklı ortalama:</strong> Her girişten sonra yeni ortalama birim maliyet hesaplanır (<code>stok tutarı / stok miktarı</code>). Çıkışlar o anki ortalama ile maliyetlenir; sürekli envanterde yaygındır.</li>
+<li><strong>Dönem sonu ağırlıklı ortalama:</strong> Dönem başı stok ile dönem içindeki tüm girişlerin toplam tutarı toplam miktara bölünür; tüm çıkışlar bu tek ortalama ile maliyetlenir; aralıklı envanterde kullanılır.</li>
 <li><strong>FIFO (ilk giren ilk çıkar):</strong> Çıkan malın en eski girişten geldiği varsayılır. Dönem sonu stok en son alışların fiyatlarıyla kalır.</li>
 </ul>
 
 <h2>Örnek hesaplama</h2>
-<p>Bir ticari mala ait ocak ayı hareketleri şöyle olsun:</p>
+<p>Bir ticari malın ocak hareketleri:</p>
 <table>
 <thead><tr><th>Tarih</th><th>Hareket</th><th>Miktar</th><th>Birim maliyet</th><th>Tutar</th></tr></thead>
 <tbody>
@@ -44,12 +44,12 @@ return [
 <p>Fiyatların yükseldiği dönemde FIFO en düşük SMM'yi (dolayısıyla en yüksek kârı ve en yüksek stok değerini) verir; ortalama yöntemler arada kalır. Üç yöntemde de SMM + kalan stok 5.350,00 TL'dir.</p>
 
 <h2>Kuruş yuvarlama kuralı</h2>
-<p>Giriş tutarı <code>miktar × birim maliyet</code> kuruşa yuvarlanarak bulunur. Her çıkışın maliyeti de kuruşa yuvarlanır (yarım kuruş yukarı). Ortalama birim maliyet yuvarlanmadan kullanılır; tabloda dört haneyle gösterilir. Kalan stok değeri, girişlerden çıkış maliyetleri düşülerek bulunur. Stoğun tamamen çıktığı hareket ya da biten bir FIFO katmanı, kalan kuruş artığını üzerine alır; dönem sonu ortalamada artık son çıkışa yazılır. Bu sayede her yöntemde SMM ile kalan stok toplamı, toplam giriş tutarına kuruşu kuruşuna eşittir.</p>
+<p>Giriş tutarı <code>miktar × birim maliyet</code> kuruşa yuvarlanarak bulunur. Her çıkışın maliyeti de kuruşa yuvarlanır (yarım kuruş yukarı). Ortalama birim maliyet yuvarlanmadan kullanılır; tabloda dört haneyle gösterilir. Kalan stok, girişlerden çıkış maliyetleri düşülerek bulunur. Kuruş artığını stoğun tamamen çıktığı hareket ya da biten FIFO katmanı, dönem sonu ortalamada son çıkış alır; böylece SMM ile kalan stok toplamı giriş tutarına kuruşu kuruşuna eşittir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Hareketleri tarih sırasıyla girin. Bir çıkış, o ana kadar girilen stoktan fazlaysa araç hata verir: stok eksiye düşemez. Genellikle eksik bir alış kaydına ya da sıralama hatasına işaret eder.</li>
-<li>Alıştan iade ve satıştan iade bu araçta ayrı hareket türü değildir. Alış iadesini ilgili alışın miktarından düşerek, satış iadesini çıkış miktarından düşerek girebilirsiniz.</li>
+<li>Hareketleri tarih sırasıyla girin. Çıkış o ana kadarki stoktan fazlaysa araç hata verir (stok eksiye düşemez); bu genellikle eksik alış kaydı ya da sıralama hatasıdır.</li>
+<li>İadeler ayrı hareket türü değildir: alış iadesini alış miktarından, satış iadesini çıkış miktarından düşün.</li>
 <li>Birim maliyete, malın alış bedeline ek olarak taşıma, sigorta, gümrük gibi edinme giderleri dahil edilir; indirilecek KDV maliyete eklenmez.</li>
 <li>Seçilen yöntem dönemler arasında tutarlı uygulanmalıdır (tutarlılık ilkesi). Yöntem değişikliği öncesinde vergi idaresinden görüş alınması uygulamada yaygındır.</li>
 <li>Sonuç, değerleme günündeki satış fiyatlarının maliyetin en az %10 altına düştüğü durumdaki emsal bedel değerlemesini içermez.</li>

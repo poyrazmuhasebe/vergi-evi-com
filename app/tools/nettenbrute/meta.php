@@ -8,7 +8,7 @@ return [
     'intro' => 'Net ücretten brüte giden kapalı bir formül yoktur; gelir vergisi dilimli ve kümülatif olduğu için istenen netin brüt karşılığı ve işveren maliyeti 12 aylık kümülatif bordroda her ay ayrı bulunur.',
     'content' => <<<'HTML'
 <h2>Netten brüte maaş nasıl hesaplanır?</h2>
-<p>İş ilanlarında ve pazarlıklarda çoğu zaman net ücret konuşulur; ancak bordro, SGK bildirgesi ve iş sözleşmesi brüt ücret üzerinden düzenlenir. Brüt ücretten net ücrete giden yol tek yönlü bir formüldür; tersine çevirmek için kapalı bir denklem yoktur, çünkü gelir vergisi dilimli ve kümülatiftir, SGK primi tavanla sınırlıdır, asgari ücret istisnası da ayın sırasına göre değişir. Bu araç her ay için brüt ücreti deneme yoluyla, kuruş hassasiyetinde bulur.</p>
+<p>İş ilanlarında ve pazarlıkta çoğu zaman net ücret konuşulur; bordro, SGK bildirgesi ve iş sözleşmesi ise brüt üzerinden düzenlenir. Brütten nete giden formül tek yönlüdür; tersi için kapalı bir denklem yoktur, çünkü gelir vergisi dilimli ve kümülatiftir, SGK primi tavanla sınırlıdır, asgari ücret istisnası da ayın sırasına göre değişir. Araç her ayın brüt ücretini deneme yoluyla, kuruş hassasiyetinde bulur.</p>
 <ol>
 <li>Ocak ayı için brüt ücretin alt sınırı net ücret, üst sınırı ise netin 2,2 katı kabul edilir.</li>
 <li>Aralığın ortasındaki brüt ücretle bordro hesaplanır (SGK %14, işsizlik %1, kümülatif gelir vergisi, asgari ücret istisnası, damga vergisi).</li>
@@ -35,8 +35,8 @@ return [
 <tr><td>İşveren maliyeti (imalat dışı, 2 puan teşvikle)</td><td>77.551,68</td></tr>
 <tr><td>İşveren maliyeti (teşviksiz)</td><td>78.825,63</td></tr>
 </table>
-<p>Kümülatif matrah yıl içinde vergi dilimlerini aştıkça aynı net için gereken brüt yükselir: Aralık ayında 50.000 TL net için 72.007,64 TL brüt gerekir. Yıllık toplam brüt 818.407,85 TL; 5 puan teşvikle toplam işveren maliyeti 971.859,33 TL, 2 puan teşvikle 996.411,56 TL'dir. İşveren maliyeti 2026 işveren SGK payı %21,75 ve işsizlik işveren payı %2 ile hesaplanmıştır.</p>
-<p>Net ücret yüksekse SGK tavanı da devreye girer. Her ay 250.000 TL net isteyen bir yönetici için Ocak ayında gereken brüt <strong>342.891,14 TL</strong>'dir. Bu brüt, 297.270,00 TL'lik SGK tavanını aştığı için SGK işçi payı 41.617,80 TL ve işsizlik işçi payı 2.972,70 TL ile sabitlenir; tavanı aşan 45.621,14 TL'den prim kesilmez. Gelir vergisi matrahı 298.300,64 TL, hesaplanan vergi 50.160,13 TL, istisna sonrası gelir vergisi 45.948,80 TL, damga vergisi 2.351,84 TL olur. Kümülatif matrah hızla üst dilimlere çıktığından aynı net için gereken brüt Haziran'da 427.331,13 TL'ye yükselir ve yılın geri kalanında 425.000 TL civarında kalır.</p>
+<p>Kümülatif matrah yıl içinde vergi dilimlerini aştıkça aynı net için gereken brüt yükselir: Aralık ayında 50.000 TL net için 72.007,64 TL brüt gerekir. Yıllık toplam brüt 818.407,85 TL; 5 puan teşvikle toplam işveren maliyeti 971.859,33 TL, 2 puan teşvikle 996.411,56 TL'dir. İşveren maliyetinde 2026 işveren SGK payı %21,75, işsizlik işveren payı %2'dir.</p>
+<p>Net ücret yüksekse SGK tavanı da devreye girer. Her ay 250.000 TL net isteyen bir yönetici için Ocak ayında gereken brüt <strong>342.891,14 TL</strong>'dir. Bu brüt, 297.270,00 TL'lik SGK tavanını aştığı için SGK işçi payı 41.617,80 TL ve işsizlik işçi payı 2.972,70 TL ile sabitlenir; tavanı aşan 45.621,14 TL'den prim kesilmez. Gelir vergisi matrahı 298.300,64 TL, hesaplanan vergi 50.160,13 TL, istisna sonrası gelir vergisi 45.948,80 TL, damga vergisi 2.351,84 TL olur. Matrah hızla üst dilimlere çıktığından gereken brüt Haziran'da 427.331,13 TL'ye yükselir ve yılın geri kalanında 425.000 TL civarında kalır.</p>
 
 <h2>Sözleşmede net ücret yazılırsa brüt neden her ay değişir?</h2>
 <ul>

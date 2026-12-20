@@ -25,7 +25,7 @@ return [
 <li>Yeni kira = Mevcut kira + Artış tutarı</li>
 <li>Yıllık fark = Artış tutarı × 12</li>
 </ul>
-<p>Araç tutarları kuruşa yuvarlar. Sözleşmede artış oranı yazmıyorsa yasal sınır, istenebilecek en yüksek artışı gösterir; taraflar daha düşük bir oranda anlaşabilir.</p>
+<p>Araç tutarları kuruşa yuvarlar. Yasal sınır en yüksek artıştır; taraflar daha düşük oranda anlaşabilir.</p>
 
 <h2>Örnek: 20.000 TL kiranın Kasım 2026 yenilemesi</h2>
 <p>Kasım 2026 yenilemesi örneği (Ekim 2026 verisiyle hazırlanmış sabit örnektir; güncel oranla hesap için yukarıdaki aracı kullanın): Aylık kirası 20.000 TL olan bir konutun kira yılı Kasım 2026'da yenilenmiş olsun. O ayda açıklanmış en son oran Ekim 2026 verisi olan %31,23'tür.</p>
@@ -42,9 +42,9 @@ return [
 
 <h2>Kira artışında hangi TÜFE oranı geçerli?</h2>
 <ul>
-<li>Kira artışında yalnız genel TÜFE'nin 12 aylık ortalamalara göre değişimi kullanılır. Haberlerde zaman zaman yer alan özel kapsamlı TÜFE göstergeleri kira artışında kullanılmaz. Yıllık enflasyon (bir önceki yılın aynı ayına göre değişim) de kira artış oranı değildir.</li>
+<li>Kira artışında yalnız genel TÜFE'nin 12 aylık ortalamalara göre değişimi kullanılır. Özel kapsamlı TÜFE göstergeleri kira artışında kullanılmaz. Yıllık enflasyon da kira artış oranı değildir.</li>
 <li>Konut kiralarında 11.06.2022 ile 01.07.2024 arasında uygulanan %25 sınırı uzatılmamıştır; bugün konutta ve çatılı işyerinde aynı TÜFE sınırı geçerlidir.</li>
-<li>Beş yıldan uzun süreli veya beş yıldan sonra yenilenen sözleşmelerde, yeni kira yılının bedeli dava açılırsa hâkim tarafından TÜFE değişimi, kiralananın durumu ve emsal kiralar dikkate alınarak hakkaniyete göre belirlenir (TBK md. 344/3). Bu tutar bir formülle hesaplanamaz; araç yalnızca bilgi notu verir.</li>
+<li>Beş yıldan uzun süreli veya beş yıldan sonra yenilenen sözleşmelerde, yeni kira yılının bedeli dava açılırsa hâkim tarafından TÜFE değişimi, kiralananın durumu ve emsal kiralar dikkate alınarak hakkaniyete göre belirlenir (TBK md. 344/3). Bu tutar formülle hesaplanamaz; araç bilgi notu verir.</li>
 <li>Kira bedeli yabancı para olarak kararlaştırılmışsa TBK md. 344'teki ayrı kural uygulanır; bu araç Türk lirası kiralar içindir.</li>
 <li>Yenileme ayının oranı henüz açıklanmadıysa araç beklenen açıklanma tarihini gösterir. TÜİK veriyi genellikle ayın 3'ünde yayımlar; hafta sonuna veya resmî tatile denk gelirse tarih kayabilir.</li>
 </ul>
@@ -53,13 +53,13 @@ return [
 <ul>
 <li>Bülten başlığında öne çıkan yıllık değişim (bir önceki yılın aynı ayına göre) kira artış oranı değildir. Kullanılacak oran, aynı bültendeki "12 aylık ortalamalara göre değişim" satırıdır.</li>
 <li>Yenileme ayından sonra açıklanan veri alınmaz: Kasım yenilemesinde Kasım verisi henüz açıklanmamıştır; Kasım ayında açıklanmış Ekim verisi kullanılır.</li>
-<li>Atlanan yılların artışı birleştirilemez. Sınır her yenilenen kira yılı için ayrı ayrı geçerlidir ve bir önceki kira yılının bedeline uygulanır. Önceki yıllarda artış yapılmadıysa o yılların oranları toplanarak tek seferde istenemez.</li>
+<li>Atlanan yılların artışı birleştirilemez. Sınır her kira yılı için ayrıdır ve bir önceki yılın bedeline uygulanır; yapılmayan artışlar toplanıp tek seferde istenemez.</li>
 <li>Oran, sözleşmede kararlaştırılan aylık kira bedeline uygulanır. İşyeri kiralarında bedel brüt mü net mi yazıldıysa artış da o tutar üzerinden hesaplanır. Stopaj ayrı bir kesintidir: <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a>.</li>
 <li>Beş yıl sonrası TÜFE ile sınırlı değildir. Beşinci yılın sonunda bedel, taraflar anlaşamazsa kira tespit davasıyla hakkaniyete göre belirlenebilir; hâkim bu belirlemede TÜFE sınırıyla bağlı değildir.</li>
 </ul>
 
 <h2>Beş yıllık süreden sonra örnek (TBK md. 344/3)</h2>
-<p>Kasım 2020'de başlayan bir konut sözleşmesinde beşinci kira yılı Kasım 2025'te dolmuş olsun. Taraflar anlaşamadığı için kira tespit davası açılmış ve hâkim, Kasım 2025'ten başlayan kira yılı için bedeli örneğin 30.000 TL olarak belirlemiş olsun (tutar yalnız anlatım içindir). Kanuna göre her beş yıldan sonraki kira yılında bu biçimde belirlenen bedel, sonraki yıllarda yeniden TÜFE kuralına göre değiştirilebilir. Kasım 2026 yenilemesinde Ekim 2026 verisi (%31,23) uygulanır: artış 30.000 × %31,23 = 9.369,00 TL, yeni kira en fazla 39.369,00 TL olur. Bir sonraki beş yıllık dönem sonunda (Kasım 2030) hakkaniyet incelemesi yeniden gündeme gelebilir.</p>
+<p>Kasım 2020'de başlayan bir konut sözleşmesinde beşinci kira yılı Kasım 2025'te dolmuş olsun. Taraflar anlaşamadığı için kira tespit davası açılmış ve hâkim, Kasım 2025'ten başlayan kira yılı için bedeli örneğin 30.000 TL olarak belirlemiş olsun (tutar yalnız anlatım içindir). Kanuna göre her beş yıldan sonraki kira yılında bu biçimde belirlenen bedel, sonraki yıllarda yeniden TÜFE kuralına göre değiştirilebilir. Kasım 2026 yenilemesinde Ekim 2026 verisi (%31,23) uygulanır: artış 30.000 × %31,23 = 9.369,00 TL, yeni kira en fazla 39.369,00 TL olur. Hakkaniyet incelemesi Kasım 2030'da yeniden gündeme gelebilir.</p>
 
 <p>Kira artışının uygulanması ve uyuşmazlıklar için sözleşme hükümleri ile güncel yargı kararları ayrıca değerlendirilmelidir. Aylık oranların tamamı <a href="/oranlar/kira-artis-orani">kira artış oranı</a> sayfasında listelenir.</p>
 

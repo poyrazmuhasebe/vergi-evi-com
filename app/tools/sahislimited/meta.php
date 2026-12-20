@@ -13,7 +13,7 @@ return [
     'content' => <<<'HTML'
 <h2>Şahıs mı limited mi: vergi yükü nasıl karşılaştırılır?</h2>
 <p>Şahıs işletmesinde ticari kazanç, sahibinin gelir vergisi beyannamesinde Gelir Vergisi Kanunu'nun 103. maddesindeki artan oranlı tarifeyle (%15–%40) vergilendirilir. Limited şirkette ise kazanç önce %25 kurumlar vergisine tabidir; vergi sonrası kâr ortaklara dağıtıldığında şirket %15 kâr payı stopajı keser. Gerçek kişi ortak, aldığı kâr payının yarısını istisna olarak düşer (GVK md. 22/3); kalan tutar tarifenin ikinci dilim tutarını (2026'da 400.000 TL) aşarsa beyan eder ve kesilen stopajın tamamını beyannamede hesaplanan vergiden mahsup eder.</p>
-<p>Bu yüzden iki yapı arasında tek bir "geçiş eşiği" yoktur: sonuç kârın büyüklüğüne, ne kadarının dağıtıldığına ve ortak sayısına bağlıdır. Araç bu üç değişkeni girdi olarak alır. Bağ-Kur primi şahıs işletmesinin sahibi ve limited şirketin her ortağı için ödenir; vergi hesabını değiştirmez, ayrı satırda gösterilir.</p>
+<p>Bu yüzden iki yapı arasında tek bir "geçiş eşiği" yoktur: sonuç kârın büyüklüğüne, ne kadarının dağıtıldığına ve ortak sayısına bağlıdır. Bağ-Kur primi şahıs işletmesinin sahibi ve limited şirketin her ortağı için ödenir; vergi hesabını değiştirmez, ayrı satırda gösterilir.</p>
 
 <h2>Formül</h2>
 <table>
@@ -57,7 +57,7 @@ return [
 <li>5520 sayılı KVK md. 32/1 (%25) ve md. 32/C (asgari kurumlar vergisi; bu sade modelde %25'in altında kalmaz)</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 4/1-b (şahıs işletmesi sahibi ve limited şirket ortaklarının sigortalılığı)</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Model sadedir: genç girişimci istisnası, ihracat ve üretim indirimleri, Ar-Ge, geçmiş yıl zararları, ortağa ödenen ücret veya huzur hakkı, örtülü kazanç ve ortakların başka gelirleri hesaba katılmaz; TTK'ya göre ayrılması gereken yedek akçeler düşülmeden dağıtım varsayılır. Şirketleşme kararı için bir uzmana danışın. Son kontrol: 02.12.2026.</p>
+<p>Model sadedir: genç girişimci istisnası, ihracat ve üretim indirimleri, Ar-Ge, geçmiş yıl zararları, ortağa ödenen ücret veya huzur hakkı, örtülü kazanç ve ortakların başka gelirleri hesaba katılmaz; TTK'ya göre ayrılması gereken yedek akçeler düşülmeden dağıtım varsayılır. Şirketleşme kararı için bir uzmana danışın. Son kontrol: 02.12.2026.</p>
 
 <h2>İlgili sayfalar</h2>
 <ul>

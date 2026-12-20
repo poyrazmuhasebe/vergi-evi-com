@@ -6,10 +6,11 @@ $dt = static fn (?string $d): string => $d ? '<time datetime="' . e(date('Y-m-d'
 ?>
 <div class="container">
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <header class="section-head liste-bas">
+  <?php $bant = \App\Core\PageImages::banner('genel', (string) $section, 'list'); ?>
+  <header class="section-head liste-bas<?= $bant !== '' ? ' has-bant liste-bant' : '' ?>"><?= $bant ?><div>
     <h1><?= e($title) ?></h1>
     <p class="lead"><?= e($desc) ?></p>
-  </header>
+  </div></header>
   <?php if (!$pages): ?>
     <p class="muted">Bu bölümde henüz yayımlanmış sayfa yok.</p>
   <?php else: ?>

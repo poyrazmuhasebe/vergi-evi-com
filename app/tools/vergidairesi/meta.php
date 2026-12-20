@@ -13,31 +13,31 @@ return [
     'content' => <<<'HTML'
 <h2>Vergi dairesi kodu nedir?</h2>
 <p>Gelir İdaresi Başkanlığı (GİB) her vergi dairesine altı haneli bir kod verir. Kodun ilk üç hanesi dairenin bulunduğu ilin plaka numarasıdır: Adana'daki daireler <code>001</code>, Ankara'dakiler <code>006</code>, İstanbul'dakiler <code>034</code> ile başlar. Son üç hane aynı ildeki daireleri birbirinden ayırır. Örneğin Kadıköy Vergi Dairesinin kodu <strong>034272</strong>, Çankaya Vergi Dairesininki <strong>006257</strong>'dir.</p>
-<p>Kod; e-Beyanname'de mükellefin bağlı olduğu dairenin seçilmesinde, muhasebe ve bordro programlarındaki mükellef kartlarında, banka veya aracı kurum aracılığıyla yapılan vergi ödemelerinde ve vergi dairesine verilen dilekçe ve bildirimlerde kullanılır. Vergi levhasında ve GİB İnteraktif Vergi Dairesi'ndeki mükellef bilgilerinde dairenin adı ile birlikte yer alır.</p>
+<p>Kod; e-Beyanname'de bağlı dairenin seçiminde, muhasebe ve bordro programlarındaki mükellef kartlarında, banka ya da aracı kurumla yapılan vergi ödemelerinde, dilekçe ve bildirimlerde kullanılır. Vergi levhasında ve GİB İnteraktif Vergi Dairesi'nde dairenin adıyla birlikte yer alır.</p>
 
 <h2>Araç nasıl kullanılır?</h2>
 <ol>
-<li><strong>Ad, kod ya da il yazın.</strong> "kadıköy", "Çankaya", "034272" ya da yalnız "272" yazabilirsiniz. Türkçe karakter ve büyük-küçük harf farkı aranmaz; "CANKAYA", "çankaya" ve "Cankaya" aynı sonucu verir. Birden çok sözcük yazarsanız hepsini içeren kayıtlar listelenir ("ihtisas izmir" gibi).</li>
-<li><strong>İl seçin.</strong> İl kutusu sonuçları tek ile daraltır; arama kutusuyla birlikte kullanılabilir.</li>
-<li><strong>Sonuçlar sayfa sayfa gelir.</strong> Her sayfada en fazla 50 daire gösterilir; sayfa bağlantılarıyla ilerleyebilirsiniz. Tarayıcınızda JavaScript kapalıysa "Ara" düğmesi aynı aramayı sunucuda yapar.</li>
+<li><strong>Ad, kod ya da il yazın.</strong> "kadıköy", "Çankaya", "034272" ya da yalnız "272" yazabilirsiniz. Türkçe karakter ve büyük-küçük harf farkı aranmaz ("CANKAYA" = "çankaya"). Birden çok sözcük yazarsanız hepsini içeren kayıtlar listelenir ("ihtisas izmir" gibi).</li>
+<li><strong>İl seçin.</strong> İl kutusu sonuçları tek ile daraltır, aramayla birlikte de çalışır.</li>
+<li><strong>Sonuçlar sayfa sayfa gelir.</strong> Her sayfada en fazla 50 daire gösterilir. JavaScript kapalıysa "Ara" düğmesi aynı aramayı sunucuda yapar.</li>
 </ol>
-<p>Kodun yalnız ilk üç hanesini (ör. <code>035</code>) ya da plaka numarasını (ör. 35) yazmak, o ildeki tüm daireleri kod sırasıyla getirir. Üç haneli bir sayı kodun başında veya sonunda aranır; kodun ortasındaki rakamlar eşleşme sayılmaz. Sözcükler kelime başından eşleşir: "kadı" Kadıköy'ü bulur, kelimenin ortasındaki harfler eşleşme sayılmaz.</p>
+<p>Kodun yalnız ilk üç hanesini (ör. <code>035</code>) ya da plaka numarasını (ör. 35) yazmak, o ildeki tüm daireleri kod sırasıyla getirir. Üç haneli bir sayı kodun başında veya sonunda aranır; kodun ortasındaki rakamlar eşleşme sayılmaz. Sözcükler kelime başından eşleşir: "kadı" Kadıköy'ü bulur.</p>
 
 <h2>Liste neyi kapsar?</h2>
-<p>Listede GİB'in 859 vergi dairesi müdürlüğü (ihtisas, kurumlar, veraset ve harçlar, nakil vasıtaları gibi özel görevli daireler dahil) ile vergi dairesi ve tahsil dairesi sıfatı bulunan Eskişehir Defterdarlığı yer alır; 81 ilin tamamı listededir. Adlar kısaltılarak "… Vergi Dairesi" biçiminde yazılmıştır (resmî adı "… Vergi Dairesi Müdürlüğü"). Bazı ilçelerdeki işlemler vergi dairesi müdürlüğüne ya da Eskişehir'de defterdarlığa bağlı şubelerce yürütülür. Şubeler ayrı kod taşımaz, bağlı oldukları müdürlüğün koduyla işlem görür; bu yüzden listede ayrıca yer almazlar.</p>
+<p>Listede GİB'in 859 vergi dairesi müdürlüğü (ihtisas, kurumlar, veraset ve harçlar, nakil vasıtaları gibi özel görevli daireler dahil) ile vergi dairesi ve tahsil dairesi sıfatı bulunan Eskişehir Defterdarlığı yer alır; 81 ilin tamamı listededir. Adlar kısaltılarak "… Vergi Dairesi" biçiminde yazılmıştır (resmî adı "… Vergi Dairesi Müdürlüğü"). Bazı ilçelerdeki işlemleri müdürlüğe (Eskişehir'de defterdarlığa) bağlı şubeler yürütür; şubeler ayrı kod taşımadığından listede yer almaz, bağlı oldukları müdürlüğün koduyla işlem görür.</p>
 <ul>
 <li><strong>Kapanmış ya da birleşmiş daireler:</strong> Kapatılan bir dairenin mükellefleri başka bir daireye devredilir ve yeni beyanlar devralan dairenin koduyla verilir. Adalar ve Kocamustafapaşa vergi daireleri GİB listesinde müdürlük olarak yer alır, ama İstanbul'daki resmî listelerde tasfiye sürecinde görünür; tabloda bu iki satırda not vardır.</li>
 <li><strong>Aynı adlı daireler:</strong> Selçuk (İzmir ve Konya) ile Ereğli (Konya ve Zonguldak) gibi aynı adı taşıyan dairelerde il sütununa ve satırdaki nota bakın.</li>
 </ul>
 
 <h2>Örnek</h2>
-<p>İstanbul Kadıköy'de faaliyet gösteren bir şirketin muhtasar ve prim hizmet beyannamesi hazırlanırken mükellef kartındaki daire kodu boş bırakılmış olsun. Arama kutusuna "kadikoy" yazıldığında <strong>034272 – Kadıköy Vergi Dairesi (İstanbul)</strong> çıkar. Şirket kurumlar vergisi mükellefi olarak Anadolu Kurumlar Vergi Dairesine kayıtlıysa doğru kod o dairenin kodudur; il kutusunda İstanbul seçilip "kurumlar" yazıldığında İstanbul'daki kurumlar vergi daireleri ve kodları listelenir. Hangi daireye bağlı olduğunuzu kodla değil, vergi levhanızdaki daire adıyla belirleyin; kod yalnızca o adın karşılığıdır.</p>
+<p>Kadıköy'deki bir şirketin muhtasar ve prim hizmet beyannamesinde mükellef kartındaki daire kodu boş olsun. Arama kutusuna "kadikoy" yazıldığında <strong>034272 – Kadıköy Vergi Dairesi (İstanbul)</strong> çıkar. Şirket kurumlar vergisi mükellefi olarak Anadolu Kurumlar Vergi Dairesine kayıtlıysa doğru kod o dairenin kodudur; il kutusunda İstanbul seçilip "kurumlar" yazıldığında İstanbul'daki kurumlar vergi daireleri ve kodları listelenir. Hangi daireye bağlı olduğunuzu kodla değil, vergi levhanızdaki daire adıyla belirleyin; kod yalnızca o adın karşılığıdır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Mükellefin bağlı olduğu daire, adresine ve mükellefiyet türüne göre belirlenir. Aynı ilçede birden çok daire bulunabilir; ilçe adını taşıyan daire her zaman sizin daireniz değildir.</li>
 <li>Adres değişikliğiyle başka bir daireye nakil yapıldığında yeni beyanlar yeni dairenin koduyla verilir. Eski dönemlere ait düzeltme beyannamelerinde hangi dairenin yetkili olduğunu nakil tarihine göre kontrol edin.</li>
-<li>Vergi dairesi kodu ile vergi kimlik numarası (VKN) farklı şeylerdir. VKN mükellefe, kod daireye aittir. VKN'nin biçim kontrolü için <a href="/araclar/vkn-dogrulama">VKN doğrulama</a> aracını kullanabilirsiniz.</li>
+<li>Vergi kimlik numarası (VKN) mükellefe, vergi dairesi kodu daireye aittir. VKN'nin biçim kontrolü için <a href="/araclar/vkn-dogrulama">VKN doğrulama</a> aracını kullanabilirsiniz.</li>
 <li>Dairelerin telefon ve servis numaraları için <a href="/kurum-numaralari">kurum numaraları</a> sayfasına bakabilirsiniz.</li>
 </ul>
 

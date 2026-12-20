@@ -6,20 +6,54 @@ use App\Core\Theme;
 $this->layout('layouts/main', ['seo' => $seo]);
 $earsiv = App\Core\Tools::byModule('earsiv');
 $toolCount = count(App\Core\Tools::active());
-// Hızlı erişim: öne çıkan ilk 4 aracın kısa adı (menü etiketi) — arama kutusunun hemen altında.
-$quick = array_slice($featured ?? [], 0, 4);
+// Başlık altı hızlı bağlantılar (home_cipler): satır başına araç ya da kategori slug'ı, isteğe bağlı "|kısa etiket|simge"; pasif ya da
+// bulunamayan slug atlanır. Liste boşsa öne çıkan ilk 4 araç. Tek satır: eski "Sık kullanılanlar" satırı ayrıca basılmaz.
+$cipler = [];
+foreach (preg_split('/\R/', setting('home_cipler')) ?: [] as $satir) {
+    [$slug, $etiket, $simge] = array_map('trim', explode('|', $satir, 3)) + [1 => '', 2 => ''];
+    $simge = preg_match('/^[a-z-]{2,30}$/', $simge) ? $simge : '';
+    if ($slug === '') {
+        continue;
+    }
+    $t = App\Core\Tools::bySlug($slug);
+    if ($t && (int) $t['is_active'] === 1) {
+        $cipler[] = ['href' => path('/araclar/' . $t['slug']), 'label' => $etiket ?: ($t['menu_label'] ?: $t['name']), 'icon' => $simge ?: ($t['icon'] ?: 'calc')];
+        continue;
+    }
+    $k = $t ? null : App\Core\Tools::categoryBySlug($slug);
+    if ($k && (int) $k['is_active'] === 1) {
+        $cipler[] = ['href' => path('/kategori/' . $k['slug']), 'label' => $etiket ?: $k['name'], 'icon' => $simge ?: ($k['icon'] ?: 'calc')];
+    }
+}
+if (!$cipler) {
+    foreach (array_slice($featured ?? [], 0, 4) as $t) {
+        $cipler[] = ['href' => path('/araclar/' . $t['slug']), 'label' => $t['menu_label'] ?: $t['name'], 'icon' => $t['icon'] ?: 'calc'];
+    }
+}
+// Hero fotoğrafı CSS arka planıdır: tema (data-theme ya da sistem tercihi) ve ekran genişliği CSS'te seçilir, yalnız
+// uygulanan kuralın görseli iner. Adresler ?v= sürümüyle burada CSS değişkeni olarak verilir; panelden yüklenen dosya her boyda.
+$heroFoto = App\Core\Media::find('anasayfa-hero') !== null;
+if ($heroFoto) {
+    $hv = static fn (string $key, string $tema, string $boy): string => App\Core\Media::variantUrl($key, '-' . $tema . '-genis.webp', '-' . $tema . '-' . $boy . '.webp');
+    [$koyuKey, $koyuTema] = App\Core\Media::find('anasayfa-hero_koyu') ? ['anasayfa-hero_koyu', 'gece'] : ['anasayfa-hero', 'gunduz'];
+    $this->start('head');
+    echo '<style>.hero-foto{--hf-gunduz-genis:url("' . e($hv('anasayfa-hero', 'gunduz', 'genis')) . '");--hf-gunduz-dar:url("' . e($hv('anasayfa-hero', 'gunduz', 'dar'))
+        . '");--hf-gece-genis:url("' . e($hv($koyuKey, $koyuTema, 'genis')) . '");--hf-gece-dar:url("' . e($hv($koyuKey, $koyuTema, 'dar')) . '")}</style>' . "\n";
+    $this->end();
+}
 ?>
+<?php if ($heroFoto): ?><div class="hero-foto"><?php endif; ?>
 <section class="container hero<?= !empty($yaklasan) ? ' hero-yan' : '' ?>">
   <div>
     <h1><?= e(setting('home_h1', 'KDV, kıdem tazminatı ve maaş hesaplama, formülü ve dayanağıyla')) ?></h1>
-    <p class="lead"><?= e(setting('home_lead', 'Tevkifat, stopaj, gecikme zammı, amortisman ve harç hesapları da var; üyelik gerekmez.')) ?></p>
+    <?php if ($cipler): ?>
+    <ul class="hero-cipler" aria-label="Sık aranan hesaplar">
+      <?php foreach ($cipler as $c): ?><li><a href="<?= e($c['href']) ?>"><?= icon($c['icon']) ?><?= e($c['label']) ?></a></li><?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+    <?php if (setting('home_lead') !== ''): ?><p class="lead"><?= e(setting('home_lead')) ?></p><?php endif; ?>
     <?php if (setting('home_tanim') !== ''): ?><p class="home-tanim"><?= e(setting('home_tanim')) ?></p><?php endif; ?>
     <?= $this->insert('partials/arama-kutusu', ['sinif' => 'hero-search', 'ornek' => 'Araç veya konu ara', 'simgeli' => true]) ?>
-    <?php if ($quick): ?>
-    <p class="hero-quick"><span class="hero-quick-h">Sık kullanılanlar:</span>
-      <?php foreach ($quick as $i => $t): ?><?= $i ? ', ' : '' ?><a href="<?= e(path('/araclar/' . $t['slug'])) ?>"><?= e($t['menu_label'] ?: $t['name']) ?></a><?php endforeach; ?>
-    </p>
-    <?php endif; ?>
     <div class="hero-cta">
       <?php if ($earsiv && (int) $earsiv['is_active'] === 1): ?><a class="btn btn-ghost" href="<?= e(path('/araclar/' . $earsiv['slug'])) ?>"><?= icon('invoice') ?> e-Arşiv fatura kes</a><?php endif; ?>
       <a class="more" href="<?= e(path('/araclar')) ?>">Tüm araçlar (<?= $toolCount ?>)</a>
@@ -27,6 +61,8 @@ $quick = array_slice($featured ?? [], 0, 4);
   </div>
   <?php if (!empty($yaklasan)): ?>
   <aside class="yaklasan" aria-labelledby="yaklasan-h">
+    <?php if (App\Core\Media::find('anasayfa-takvim')): ?><?= App\Core\Media::imgSrcset('anasayfa-takvim', [560, 1120], ['class' => 'yaklasan-foto', 'alt' => '',
+      'sizes' => '(min-width:1024px) 400px, (min-width:768px) calc(100vw - 64px), calc(100vw - 44px)', 'fetchpriority' => 'low']) ?><?php endif; ?>
     <h2 id="yaklasan-h">Yaklaşan son günler</h2>
     <ol>
       <?php foreach ($yaklasan as $r): $d = new DateTimeImmutable((string) $r['tarih']); ?>
@@ -40,6 +76,7 @@ $quick = array_slice($featured ?? [], 0, 4);
   </aside>
   <?php endif; ?>
 </section>
+<?php if ($heroFoto): ?></div><?php endif; ?>
 
 <section class="container" aria-labelledby="facts-h">
   <div class="facts-band">
@@ -55,7 +92,7 @@ $quick = array_slice($featured ?? [], 0, 4);
 <?php if ($featured): ?>
 <section class="container section">
   <div class="section-h"><h2>Sık kullanılan araçlar</h2><a href="<?= e(path('/araclar')) ?>">Tüm araçlar</a></div>
-  <div class="grid grid-feat liste-sade"><?php foreach (array_slice($featured, 0, 9) as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t, 'ikon' => true]) ?><?php endforeach; ?></div>
+  <div class="grid grid-feat liste-sade"><?php foreach (array_slice($featured, 0, 9) as $t): ?><?= $this->insert('partials/tool-card', ['t' => $t, 'karo' => true]) ?><?php endforeach; ?></div>
 </section>
 <?php endif; ?>
 
@@ -63,9 +100,10 @@ $quick = array_slice($featured ?? [], 0, 4);
   <div class="container">
     <div class="section-h"><h2>Kategoriler</h2></div>
     <div class="grid liste-sade">
-      <?php foreach ($groups as $g): $c = $g['category']; ?>
-        <a class="ccard" href="<?= e(path('/kategori/' . $c['slug'])) ?>">
-          <span class="ico-box"><?= icon($c['icon'] ?: 'calc') ?></span>
+      <?php foreach ($groups as $g): $c = $g['category']; $cFoto = App\Core\Media::find('kategori-' . $c['slug']) !== null; ?>
+        <a class="ccard<?= $cFoto ? ' ccard-fotolu' : '' ?>" href="<?= e(path('/kategori/' . $c['slug'])) ?>">
+          <?php if ($cFoto): ?><?= App\Core\Media::imgSrcset('kategori-' . $c['slug'], [320, 480], ['class' => 'ccard-foto', 'alt' => '', 'sizes' => '(min-width:1024px) 112px, 72px']) ?>
+          <?php else: ?><span class="ico-box"><?= icon($c['icon'] ?: 'calc') ?></span><?php endif; ?>
           <span class="ccard-body"><h3><?= e($c['name']) ?></h3><p><?= e($c['short_desc']) ?></p></span>
           <span class="ccard-n"><?= count($g['tools']) ?> araç</span>
         </a>

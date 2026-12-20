@@ -12,7 +12,7 @@ return [
     'intro' => 'Asgari işçilik, bir inşaat ya da ihale işinin yapılabilmesi için SGK\'ya bildirilmesi gereken en az işçilik tutarıdır; bildirilen kazanç bunun altında kalırsa fark için prim istenir. İnşaat maliyeti ÇŞB yapı yaklaşık birim maliyetinden, ihale işlerinde hakediş tutarından yola çıkar.',
     'content' => <<<'HTML'
 <h2>Asgari işçilik nedir?</h2>
-<p>Asgari işçilik, bir inşaat ya da ihale işinin yapılabilmesi için gereken en az işçilik tutarıdır. 5510 sayılı Kanun'un 85. maddesine göre özel nitelikteki inşaatlarda ve kamu ihalesiyle yaptırılan işlerde SGK, yeterli işçilik bildirilip bildirilmediğini araştırır. Bildirilen prime esas kazançlar asgari işçilikten azsa aradaki fark için prim, gecikme cezası ve gecikme zammıyla birlikte tahakkuk ettirilir. İlişiksizlik belgesi de bu araştırmanın sonucuna bağlıdır.</p>
+<p>Asgari işçilik, bir inşaat ya da ihale işi için gereken en az işçilik tutarıdır. 5510 sayılı Kanun'un 85. maddesine göre özel nitelikteki inşaatlarda ve kamu ihalesiyle yaptırılan işlerde SGK, yeterli işçilik bildirilip bildirilmediğini araştırır. Bildirilen kazanç asgari işçilikten azsa fark için prim, gecikme cezası ve zammıyla tahakkuk ettirilir. İlişiksizlik belgesi de bu araştırmanın sonucuna bağlıdır.</p>
 
 <h2>Asgari işçilik nasıl hesaplanır?</h2>
 <ol>
@@ -35,7 +35,7 @@ return [
 <tr><td>Fark prim</td><td>fark × %38,75</td></tr>
 </tbody>
 </table>
-<p>2026 birim maliyetlerinden bazıları (RG 03.02.2026/33157): II-A 8.100 TL, III-A 19.800 TL, III-B 21.050 TL, III-C 23.400 TL, IV-A 26.450 TL, IV-C 40.500 TL, V-E 103.500 TL/m². Araçtaki tablo 2021–2026 tebliğlerinin tüm sınıflarını içerir; bir yılda birden çok tebliğ yayımlandıysa yılın son tebliği alınır: 2025 (RG 31.01.2025/32799), 2024 (RG 20.02.2024/32466), 2023/2 (RG 12.08.2023/32277), 2022/3 (RG 13.09.2022/31952), 2021 (RG 24.03.2021/31433). 2024 ve önceki tebliğlerde I-C, I-D, III-C ve V-E grupları yoktur; bu sınıflarla 2025'ten önce başlayan işlerde ve 2021'den önceki yıllarda birim maliyeti satırda elle girin. 2022 ya da 2023 içinde başlayıp 1 Temmuz'dan önce biten işlerde o yılın ilk tebliği geçerlidir; bu durumda da birim maliyeti elle girin. Tablo, iş türü oranları ve eksiltme oranı yeni tebliğ ve genelgeler yayımlandığında güncellenir.</p>
+<p>2026 birim maliyetlerinden bazıları (RG 03.02.2026/33157): II-A 8.100 TL, III-A 19.800 TL, III-B 21.050 TL, III-C 23.400 TL, IV-A 26.450 TL, IV-C 40.500 TL, V-E 103.500 TL/m². Araçtaki tablo 2021–2026 tebliğlerinin tüm sınıflarını içerir; bir yılda birden çok tebliğ yayımlandıysa yılın son tebliği alınır: 2025 (RG 31.01.2025/32799), 2024 (RG 20.02.2024/32466), 2023/2 (RG 12.08.2023/32277), 2022/3 (RG 13.09.2022/31952), 2021 (RG 24.03.2021/31433). 2024 ve önceki tebliğlerde I-C, I-D, III-C ve V-E grupları yoktur; bu sınıflarla 2025'ten önce başlayan işlerde ve 2021'den önceki yıllarda birim maliyeti satırda elle girin. 2022 ya da 2023 içinde başlayıp 1 Temmuz'dan önce biten işlerde o yılın ilk tebliği geçerlidir; bu durumda da birim maliyeti elle girin. Tablo ve oranlar yeni tebliğ ve genelgelerle güncellenir.</p>
 
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Örnek 1 (SGK Genelgesi 2026/16, iki ruhsat):</strong> 500 m² II-A iksa ruhsatı (oran %6 → %4,5): 500 × 8.100 = 4.050.000 TL × %4,5 = 182.250 TL. 4.000 m² III-C ruhsatı (%9 → %6,75): 93.600.000 × %6,75 = 6.318.000 TL. Gereken toplam 6.500.250 TL; bildirilen 6.000.000 TL olduğundan <strong>fark işçilik 500.250 TL</strong>, fark prim 500.250 × %38,75 = 193.846,88 TL. İş 2026'da başlayıp 22.04.2027'de bittiği için yalnız 2026 bedeli kullanılır.</p>
@@ -59,7 +59,7 @@ return [
 <li>2026 Yılı Yapı Yaklaşık Birim Maliyetleri Hakkında Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2026/02/20260203.htm">RG 03.02.2026/33157</a>).</li>
 <li>SGK Genelgesi 2011/13 ve değişiklikleri (2026/3, 2026/16).</li>
 </ul>
-<p>Hesaplama bilgilendirme amaçlıdır; kesin tutarı SGK ünitesi ya da inceleme raporu belirler. Kısmi ilişiksizlik, safha araştırması, tadilat ve yıkım işleri, faturalı işçilik mahsubu, gecikme cezası ve zammı, idari para cezası bu hesabın kapsamı dışındadır. 2027 birim maliyetleri yayımlanmadan 2027 içinde başlayıp biten iş için tablo değeri yoktur. Sınıf tanımları 2025 tebliğinde yeniden düzenlendi; çok yıllı ortalamada her yılın aynı adlı grubu kullanılır (tebliğ md. 2/2). Son kontrol: 01.12.2026.</p>
+<p>Sonuç bilgi amaçlıdır; kesin tutarı SGK ünitesi ya da inceleme raporu belirler. Kısmi ilişiksizlik, safha araştırması, tadilat ve yıkım işleri, faturalı işçilik mahsubu, gecikme cezası ve zammı, idari para cezası kapsam dışıdır. 2027 birim maliyetleri yayımlanmadan 2027 içinde başlayıp biten iş için tablo değeri yoktur. Sınıf tanımları 2025 tebliğinde yeniden düzenlendi; çok yıllı ortalamada her yılın aynı adlı grubu kullanılır (tebliğ md. 2/2). Son kontrol: 01.12.2026.</p>
 <p>İlgili araçlar: <a href="/araclar/sgk-primi-hesaplama">SGK Primi Hesaplama</a>, <a href="/araclar/gecikme-zammi-hesaplama">Gecikme Zammı Hesaplama</a>, <a href="/araclar/isveren-maliyeti-hesaplama">İşveren Maliyeti Hesaplama</a>, <a href="/araclar/emlak-vergisi-hesaplama">Emlak Vergisi Hesaplama</a>.</p>
 HTML,
     'faq' => [

@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Emlak vergisi nasıl hesaplanır?</h2>
 <p>Emlak vergisi, 1319 sayılı Emlak Vergisi Kanunu'na göre Türkiye sınırları içindeki bina, arsa ve araziler için her yıl malik adına belediyece tahakkuk ettirilir. Matrah, taşınmazın <strong>emlak vergi değeridir</strong>. Arsa ve arazide bu değer, takdir komisyonlarının belirlediği asgari metrekare birim değeri ile yüzölçümünün çarpımıdır; binada ise bina metrekare normal inşaat maliyeti ile arsa payı değerinin toplamıdır. Vergi değerinin hesabında bin liraya, verginin hesabında bir liraya kadar kesirler dikkate alınmaz (md. 29).</p>
-<p>Formül kısaca şöyledir:</p>
+<p>Formül:</p>
 <p><code>Emlak vergisi = vergi değeri × hisse oranı × vergi oranı (binde)</code></p>
 
 <h2>2026 emlak vergisi oranları</h2>
@@ -25,7 +25,7 @@ return [
 <tr><td>Arazi</td><td>Binde 1</td><td>Binde 2</td></tr>
 </tbody>
 </table>
-<p>Bina oranları Kanunun 8., arsa ve arazi oranları 18. maddesinde yer alır. Bu oranlar, 5216 sayılı Kanunun uygulandığı büyükşehir belediye sınırları ve mücavir alanlar içinde %100 artırımlı uygulanır. Taşınmazınız büyükşehir olan bir ilin herhangi bir ilçesindeyse "Büyükşehir: Evet" seçeneğini kullanın.</p>
+<p>Bina oranları Kanunun 8., arsa ve arazi oranları 18. maddesinde yer alır. Bu oranlar, 5216 sayılı Kanunun uygulandığı büyükşehir belediye sınırları ve mücavir alanlar içinde %100 artırımlı uygulanır. Büyükşehir olan bir ilin her ilçesi için "Büyükşehir: Evet" seçeneğini kullanın.</p>
 
 <h2>Konut, dükkân ve arsa: yıllık vergi ne kadar tutar?</h2>
 <table>
@@ -43,13 +43,13 @@ return [
 <p>Aynı kanunla Kanunun 29. maddesindeki "yeniden değerleme oranının yarısı" ifadesi "yeniden değerleme oranı" olarak değiştirildi. 2027, 2028 ve 2029 yıllarında vergi değerleri, bir önceki yılın vergi değerinin yeniden değerleme oranının tamamı kadar artırılmasıyla bulunur; geçici 23. maddedeki üç kat sınırı bu yıllarda uygulanmaz. 2026 yeniden değerleme oranı %27,83'tür (VUK Genel Tebliği Sıra No: 599, Resmî Gazete 24.11.2026). Örneğin 2026 vergi değeri 3.250.000 TL olan konutun 2027 değeri 3.250.000 × 1,2783 = 4.154.475 TL, bin liraya kadar kesirler atılınca 4.154.000 TL'dir; büyükşehirde 2027 vergisi 4.154.000 × binde 2 = 8.308 TL olur.</p>
 
 <h2>Tek konut muafiyeti</h2>
-<p>Kanunun 8. maddesinin ikinci fıkrası; hiçbir geliri olmadığını belgeleyenler, geliri yalnızca sosyal güvenlik kurumundan aldığı aylıktan ibaret olanlar (emekliler), gaziler, engelliler ile şehitlerin dul ve yetimleri için Türkiye'deki <strong>brüt 200 m²'yi geçmeyen tek konutlarında</strong> vergi oranının sıfıra indirilmesine imkân tanır. Hisseli sahiplikte hisseye düşen kısım için de uygulanır; yazlık gibi dönemsel dinlenme amaçlı konutlar kapsam dışındadır. Muafiyet kendiliğinden uygulanmaz; belgelerle belediyeye başvurmak gerekir. Kira veya faiz gibi ek geliri olan emekli bu muafiyetten yararlanamaz.</p>
+<p>Kanunun 8. maddesinin ikinci fıkrası; hiçbir geliri olmadığını belgeleyenler, geliri yalnızca sosyal güvenlik kurumundan aldığı aylıktan ibaret olanlar (emekliler), gaziler, engelliler ile şehitlerin dul ve yetimleri için Türkiye'deki <strong>brüt 200 m²'yi geçmeyen tek konutlarında</strong> vergi oranının sıfıra indirilmesine imkân tanır. Hisseli sahiplikte hisseye düşen kısım için de uygulanır; yazlık gibi dönemsel dinlenme amaçlı konutlar kapsam dışındadır. Muafiyet için belgelerle belediyeye başvurulur. Kira veya faiz gibi ek geliri olan emekli bu muafiyetten yararlanamaz.</p>
 
 <h2>Kesin vergi değeri nereden öğrenilir?</h2>
 <ul>
-<li>Vergi değeri, tapu harcı ve değer artış kazancı gibi başka hesaplarda da kullanılır. Kesin değer için belediyenin e-belediye ekranına veya e-Devlet'teki emlak vergisi bilgilerine bakın.</li>
+<li>Vergi değeri tapu harcı ve değer artış kazancında da kullanılır; kesin değer belediyenin e-belediye ekranında ya da e-Devlet'teki emlak vergisi bilgilerindedir.</li>
 <li>Yeni inşa edilen binaların vergisi, inşaatın bittiği yılı izleyen dört yıl boyunca arsasının vergisinden az olamaz.</li>
-<li>Değeri 2026 için 17.711.000 TL'yi aşan konutlarda ayrıca değerli konut vergisi doğabilir; bu araç onu hesaplamaz, <a href="/araclar/degerli-konut-vergisi-hesaplama">değerli konut vergisi hesaplama</a> aracını kullanın.</li>
+<li>Değeri 2026 için 17.711.000 TL'yi aşan konutlarda ayrıca değerli konut vergisi doğabilir; onun için <a href="/araclar/degerli-konut-vergisi-hesaplama">değerli konut vergisi hesaplama</a> aracını kullanın.</li>
 <li>Taksitler süresinde ödenmezse 6183 sayılı Kanuna göre gecikme zammı işler; tutarı <a href="/araclar/gecikme-zammi-hesaplama">gecikme zammı hesaplama</a> oran dönemlerine bölerek bulur.</li>
 </ul>
 

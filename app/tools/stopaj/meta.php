@@ -41,7 +41,7 @@ return [
 <ul>
 <li>Brütten nete: <code>stopaj = brüt × oran</code>, <code>net = brüt − stopaj</code></li>
 <li>Netten brüte: <code>brüt = net ÷ (1 − oran)</code></li>
-<li>KDV'li ödemede: <code>KDV = brüt × KDV oranı</code>, <code>ödenecek = net + KDV</code> (gerçek kişiden GMSİ kapsamındaki işyeri kiralamasında KDV kiracıca tevkif edildiğinden kiraya verene yalnız net ödenir)</li>
+<li>KDV'li ödemede: <code>KDV = brüt × KDV oranı</code>, <code>ödenecek = net + KDV</code> (gerçek kişiden işyeri kiralamasında aşağıdaki nota bakın)</li>
 </ul>
 <p>Netten brüte hesapta net tutara oran eklenmez. Net 8.000 TL'ye %20 eklenirse 9.600 TL bulunur; doğru brüt 8.000 ÷ 0,80 = 10.000 TL'dir.</p>
 
@@ -55,7 +55,7 @@ return [
 <tr><td>Kâr payı, netten brüte, %15</td><td>100.000,00 TL</td><td>15.000,00 TL</td><td>85.000,00 TL</td></tr>
 </tbody>
 </table>
-<p>İlk örnekte KDV'li serbest meslek makbuzunda müşteri avukata 8.000 TL net ücret ile 2.000 TL KDV'yi, toplam 10.000 TL'yi öder; 2.000 TL stopajı muhtasar beyannameyle vergi dairesine yatırır. Ayrıntılı makbuz için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">Serbest Meslek Makbuzu Hesaplama</a>, aylık kira dökümü için <a href="/araclar/kira-stopaji-hesaplama">Kira Stopajı Hesaplama</a>, kâr dağıtım tablosu için <a href="/araclar/kar-dagitimi-hesaplama">Kâr Dağıtımı Hesaplama</a> araçlarını kullanabilirsiniz.</p>
+<p>İlk örnekte müşteri avukata 8.000 TL net ücret ile 2.000 TL KDV'yi, toplam 10.000 TL'yi öder; 2.000 TL stopajı muhtasar beyannameyle yatırır. Ayrıntılı makbuz için <a href="/araclar/serbest-meslek-makbuzu-hesaplama">Serbest Meslek Makbuzu Hesaplama</a>, aylık kira dökümü için <a href="/araclar/kira-stopaji-hesaplama">Kira Stopajı Hesaplama</a>, kâr dağıtım tablosu için <a href="/araclar/kar-dagitimi-hesaplama">Kâr Dağıtımı Hesaplama</a> araçlarını kullanabilirsiniz.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

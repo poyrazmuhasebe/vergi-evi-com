@@ -190,6 +190,14 @@ final class KurumController extends Controller
             \App\Core\Response::redirect($yeni, 301);
         }
         $sonuc = self::filter($all, $f);
+        // Süzgeçsiz dizin (il seçilmemiş): İstanbul dışındaki illerin vergi daireleri ve defterdarlık birimleri il sayfalarında
+        // (KurumRehberi::dizindeMi); arama, servis ve il süzgeci hepsini kapsar
+        $ilSayfasinda = 0;
+        if (!$f['detay'] && $f['il'] === '') {
+            $tum = count($sonuc);
+            $sonuc = array_values(array_filter($sonuc, [KurumRehberi::class, 'dizindeMi']));
+            $ilSayfasinda = $tum - count($sonuc);
+        }
         $boyut = $f['detay'] ? self::SAYFA_BOYUTU : max(1, count($sonuc));
         $toplamSayfa = max(1, (int) ceil(count($sonuc) / $boyut));
         $sayfa = is_string($req->query('sayfa')) && ctype_digit((string) $req->query('sayfa')) ? (int) $req->query('sayfa') : 1;
@@ -211,7 +219,8 @@ final class KurumController extends Controller
         $iller = [];
         $turSay = [];
         foreach ($all as $k) {
-            if ($k['ilce'] !== '') {
+            // İlçe seçenekleri: il seçiliyse o ilin, değilse dizinde listelenen kurumların ilçeleri (81 ilin 600+ ilçesi tek listede olmaz)
+            if ($k['ilce'] !== '' && ($f['il'] !== '' ? KurumRehberi::norm((string) $k['il']) === $f['il'] : KurumRehberi::dizindeMi($k))) {
                 $ilceler[KurumRehberi::norm($k['ilce'])] = $k['ilce'];
             }
             if ($k['il'] !== '') {
@@ -246,7 +255,7 @@ final class KurumController extends Controller
             }
             $tel = '';
             foreach ($k['numaralar'] as $n) {
-                if ($n['kaynak_turu'] === 'resmi' && $n['telefon'] !== '' && in_array('santral', $n['servis'], true)) {
+                if ($n['kaynak_turu'] === 'resmi' && $n['telefon'] !== '' && in_array('santral', $n['servis'], true) && empty($n['eski'])) {
                     $tel = (string) preg_split('/\s*[,\/–-]\s+/u', $n['telefon'])[0];
                     break;
                 }
@@ -266,7 +275,8 @@ final class KurumController extends Controller
 
         $this->view('pages/kurumlar', $sonucData + [
             'seo' => $seo, 'ilceler' => $ilceler, 'iller' => $iller, 'turSay' => $turSay, 'kisaHatlar' => KurumRehberi::kisaHatlar($all),
-            'toplamKurum' => count($all), 'toplamNo' => $toplamNo, 'talep' => $talep,
+            'toplamKurum' => count($all), 'toplamNo' => $toplamNo, 'talep' => $talep, 'ilSayfasinda' => $ilSayfasinda,
+            'ilSayfalari' => array_map(static fn ($x) => ['ad' => $x['ad'], 'say' => count($x['kurumlar'])], KurumRehberi::iller($all)),
         ], $status);
     }
 
@@ -329,6 +339,117 @@ final class KurumController extends Controller
             \App\Core\Response::redirect(path('/kurum-numaralari'), 301);
         }
         \App\Core\App::notFound();
+    }
+
+    /** İl sayfasındaki grup sırası ve başlıkları: vergi daireleri ve onlara bağlı birimler önce. */
+    public const IL_GRUPLARI = [
+        'vergi_dairesi' => 'Vergi daireleri ve defterdarlık',
+        'defterdarlik' => 'Defterdarlık birimleri',
+        'sgk' => 'SGK il müdürlükleri ve sosyal güvenlik merkezleri',
+        'bakanlik' => 'Bakanlık, başkanlık ve genel müdürlükler',
+        'belediye' => 'Belediyeler',
+        'diger' => 'Diğer kurumlar',
+    ];
+
+    /**
+     * GET /kurum-numaralari/il/{il}: ilin kurum listesi (türe göre gruplu; ad, adres, santral, kurum sayfası bağlantısı). Yalnız 81 ilden
+     * biri ve yayımlanan kurumu varsa sayfa olur; kurumsuz il ya da il olmayan değer ("Türkiye geneli") 404 (ince sayfa üretilmez).
+     */
+    public function il(Request $req, string $il): void
+    {
+        $all = KurumRehberi::publicData();
+        $iller = KurumRehberi::iller($all);
+        if (!isset($iller[$il])) {
+            \App\Core\App::notFound();
+        }
+        $ad = $iller[$il]['ad'];
+        $gruplar = self::ilGruplari($iller[$il]['kurumlar']);
+        $yol = '/kurum-numaralari/il/' . $il;
+        $sayNo = array_sum(array_map(static fn ($k) => count($k['numaralar']), $iller[$il]['kurumlar']));
+        $seo = Seo::for('kurum-il:' . $il, [
+            'title' => self::ilBaslik($ad, $gruplar),
+            'description' => self::ilAciklama($ad, $gruplar),
+            'canonical' => $yol,
+        ]);
+        $seo->breadcrumbs([['Ana Sayfa', '/'], ['Kurum Numaraları', '/kurum-numaralari'], [$ad, $yol]]);
+        $liste = [];
+        foreach ($gruplar as $ks) {
+            foreach ($ks as $k) {
+                $liste[] = ['@type' => 'ListItem', 'position' => count($liste) + 1, 'name' => $k['ad'], 'url' => url(KurumRehberi::sayfaYolu($k))];
+            }
+        }
+        $seo->addSchema([
+            '@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $seo->title, 'url' => url($yol), 'inLanguage' => 'tr-TR',
+            'isPartOf' => ['@id' => url('/') . '#website'], 'breadcrumb' => ['@id' => url($yol) . '#breadcrumb'],
+            'about' => ['@type' => 'AdministrativeArea', 'name' => $ad, 'containedInPlace' => ['@type' => 'Country', 'name' => 'Türkiye']],
+            'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($liste), 'itemListElement' => $liste],
+            'publisher' => Seo::orgRef(),
+        ]);
+        $sonGuncelleme = null;
+        foreach ($iller[$il]['kurumlar'] as $k) {
+            $d = KurumRehberi::sonGuncelleme($k);
+            $sonGuncelleme = $d !== null && ($sonGuncelleme === null || $d > $sonGuncelleme) ? $d : $sonGuncelleme;
+        }
+        $this->view('pages/kurum-il', ['seo' => $seo, 'h1' => self::ilBaslik($ad, $gruplar), 'il' => $ad, 'ilSlug' => $il, 'gruplar' => $gruplar, 'sayKurum' => count($iller[$il]['kurumlar']),
+            'sayNo' => $sayNo, 'sonGuncelleme' => $sonGuncelleme,
+            'digerIller' => array_map(static fn ($x) => $x['ad'], array_diff_key($iller, [$il => true]))]);
+    }
+
+    /**
+     * İlin kurumları IL_GRUPLARI sırasıyla, grup içinde ada göre (sayılar doğal sırada: "2 No'lu" "10 No'lu"dan önce).
+     * @return array<string, list<array>>
+     */
+    public static function ilGruplari(array $kurumlar): array
+    {
+        $out = [];
+        foreach (array_keys(self::IL_GRUPLARI + KurumRehberi::TURLER) as $t) {
+            $ks = array_values(array_filter($kurumlar, static fn ($k) => $k['tur'] === $t));
+            usort($ks, static fn ($a, $b): int => strnatcmp(slugify((string) $a['ad']), slugify((string) $b['ad'])));
+            if ($ks) {
+                $out[$t] = $ks;
+            }
+        }
+        return $out;
+    }
+
+    /** İl sayfası başlığı (≤ 60 karakter; en uzun il adıyla da): vergi dairesi varsa onu, yoksa genel kurum ifadesini taşır. */
+    public static function ilBaslik(string $il, array $gruplar): string
+    {
+        return isset($gruplar['vergi_dairesi']) ? $il . ' Vergi Daireleri ve Kurum Telefonları' : $il . ' Resmî Kurum Telefon Numaraları';
+    }
+
+    /**
+     * İl sayfası açıklaması (≤ 155 karakter): "{İl} resmî kurumları: 76 vergi dairesi, 91 defterdarlık birimi, 38 SGK birimi ve 6 diğer kurum. …".
+     * Defterdarlığın kendisi vergi dairesi sayısına girmez (toplamda vardır). Sığmazsa küçük gruplar "toplam N kurum" içinde kalır.
+     */
+    public static function ilAciklama(string $il, array $gruplar): string
+    {
+        $ad = ['vergi_dairesi' => 'vergi dairesi', 'defterdarlik' => 'defterdarlık birimi', 'sgk' => 'SGK birimi', 'bakanlik' => 'bakanlık ve başkanlık',
+            'belediye' => 'belediye', 'diger' => 'diğer kurum'];
+        $toplam = array_sum(array_map('count', $gruplar));
+        $parca = [];
+        foreach ($gruplar as $t => $ks) {
+            $n = $t === 'vergi_dairesi' ? count(array_filter($ks, static fn ($k) => !str_contains(KurumRehberi::norm((string) $k['ad']), 'defterdarlığı'))) : count($ks);
+            if ($n > 0) {
+                $parca[] = $n . ' ' . ($ad[$t] ?? 'kurum');
+            }
+        }
+        // Vergi daireleri önde (sayfanın ana konusu), diğer gruplar büyükten küçüğe: kısaltmada küçük gruplar düşer
+        $ilk = isset($parca[0]) && str_ends_with($parca[0], ' ' . $ad['vergi_dairesi']) ? array_shift($parca) : null;
+        usort($parca, static fn (string $a, string $b): int => (int) $b <=> (int) $a);
+        if ($ilk !== null) {
+            array_unshift($parca, $ilk);
+        }
+        $son = ' Adres, santral; servis ve dahili numaralar kurum sayfalarında.';
+        for ($n = count($parca); $n >= 1; $n--) {
+            $l = array_slice($parca, 0, $n);
+            $orta = $n === count($parca) && $n > 1 ? implode(', ', array_slice($l, 0, -1)) . ' ve ' . end($l) : implode(', ', $l) . ($n < count($parca) ? ', toplam ' . $toplam . ' kurum' : '');
+            $metin = $il . ' resmî kurumları: ' . $orta . '.' . $son;
+            if (mb_strlen($metin) <= 155) {
+                return $metin;
+            }
+        }
+        return $il . ' resmî kurumları: ' . $toplam . ' kurum.' . $son;
     }
 
     /** Birim adında cümle içinde küçük yazılan cins sözcükler; geri kalan sözcükler (özel adlar, kısaltmalar) olduğu gibi kalır. */
@@ -515,6 +636,55 @@ final class KurumController extends Controller
         return $out;
     }
 
+    /** Kurum sayfası başlığında kısaltılacak kalıplar (sırayla, başlık 60 karakteri aşmayana kadar). */
+    private const BASLIK_KISALT = [
+        ['/ Döner Sermaye Saymanlık Müdürlüğü(?!\pL)/u', ' Döner Sermaye Saymanlığı'], ['/ Saymanlık Müdürlüğü(?!\pL)/u', ' Saymanlığı'],
+        ['/^(\S+) Defterdarlığı (?=\S)/u', '$1 '], ['/ Sosyal Güvenlik Merkezi(?!\pL)/u', ' SGM'], ['/ Vergi Dairesi(?!\pL)/u', ' VD'],
+        ['/(?<!\pL)Milli Savunma Bakanlığı(?!\pL)/u', 'MSB'], ['/ Üniversitesi(?!\pL)/u', ' Üniv.'], ['/ Döner Sermaye(?!\pL)/u', ' DS'],
+        ['/ Müdürlüğü(?!\pL)/u', ' Md.'], ['/ Koordinatörlüğü(?!\pL)/u', ' Koord.'],
+        ['/ Koordinasyon(?!\pL)/u', ' Koord.'],
+    ];
+
+    /**
+     * Kurum sayfası başlığı (≤ 60 karakter, seo_meta'da panel başlığı yoksa): "Ad Telefon Numaraları"; sığmazsa "Ad Telefonları"; yine sığmazsa
+     * BASLIK_KISALT kalıpları sırayla uygulanır (yüzlerce GİB il birimi için elle başlık yazılmaz); en son sözcük sınırında kısaltılır.
+     * Aynı ad başka ilde de varsa (KurumRehberi::isaretle, ad_tekrar) ada il eklenir: "Kale Vergi Dairesi (Sivas) Telefon Numaraları".
+     */
+    public static function sayfaBasligi(array $k): string
+    {
+        $ad = (string) $k['ad'];
+        if (!empty($k['ad_tekrar']) && trim((string) $k['il']) !== '' && !str_contains(KurumRehberi::norm($ad), KurumRehberi::norm((string) $k['il']))) {
+            $ad .= ' (' . $k['il'] . ')';
+        }
+        // SGK merkezleri "<ilçe> sgk" diye aranır ("bağcılar sgk iletişim", "topkapı sgk telefon numarası");
+        // resmî ad başlıkta parantez içinde kalır.
+        if (($k['tur'] ?? '') === 'sgk' && preg_match('/^(.+?) Sosyal Güvenlik Merkezi$/u', $ad, $m)
+            && !str_contains($m[1], 'Mali Hizmetler')) {
+            $sgk = $m[1] . ' SGK (Sosyal Güvenlik Merkezi) Telefonları';
+            if (mb_strlen($sgk) <= 60) {
+                return $sgk;
+            }
+        }
+        foreach ([' Telefon Numaraları', ' Telefonları'] as $ek) {
+            if (mb_strlen($ad . $ek) <= 60) {
+                return $ad . $ek;
+            }
+        }
+        foreach (self::BASLIK_KISALT as [$desen, $yerine]) {
+            $ad = (string) preg_replace($desen, $yerine, $ad);
+            if (mb_strlen($ad . ' Telefonları') <= 60) {
+                return $ad . ' Telefonları';
+            }
+        }
+        $kisa = mb_substr($ad, 0, 60 - mb_strlen(' Telefonları'));
+        // Sözcük sınırında kes; sonda kalan bağlaç ("… ve") ve noktalama atılır
+        $kisa = (string) preg_replace(['/\s+\S*$/u', '/(?:\s+(?:ve|ile|veya))+$/u'], '', $kisa);
+        if (substr_count($kisa, '(') > substr_count($kisa, ')')) {
+            $kisa = mb_substr($kisa, 0, (int) mb_strrpos($kisa, '('));
+        }
+        return rtrim($kisa, ' ,-(') . ' Telefonları';
+    }
+
     private function kurumSayfasi(array $k, array $all): void
     {
         $yol = KurumRehberi::sayfaYolu($k);
@@ -522,18 +692,21 @@ final class KurumController extends Controller
         $tur = KurumRehberi::turEtiketi($k);
         $desc = self::aciklamaUret($k);
         $seo = Seo::for('kurum:' . $k['slug'], [
-            'title' => $k['ad'] . ' Telefon Numaraları',
+            'title' => self::sayfaBasligi($k),
             'description' => $desc,
             'canonical' => $yol,
         ]);
         if (KurumRehberi::inceMi($k)) {
             $seo->robots = 'noindex,follow';
         }
-        $seo->breadcrumbs([['Ana Sayfa', '/'], ['Kurum Numaraları', '/kurum-numaralari'], [$k['ad'], $yol]]);
-        // Yapılandırılmış veri: doğrulanmamış (derleme) numara şemaya girmez
+        // İl sayfası olan ilde hiyerarşi il üzerinden: Kurum Numaraları > İstanbul > kurum
+        $ilYolu = KurumRehberi::ilYolu((string) $k['il']);
+        $seo->breadcrumbs([['Ana Sayfa', '/'], ['Kurum Numaraları', '/kurum-numaralari'],
+            ...($ilYolu !== null ? [[(string) KurumRehberi::ilAdi(substr($ilYolu, strlen('/kurum-numaralari/il/'))), $ilYolu]] : []), [$k['ad'], $yol]]);
+        // Yapılandırılmış veri: doğrulanmamış (derleme) numara ve eski bina hattı şemaya girmez
         $resmiTel = [];
         foreach ($k['numaralar'] as $x) {
-            if ($x['kaynak_turu'] === 'resmi' && !in_array('faks', $x['servis'] ?? [], true)) {
+            if ($x['kaynak_turu'] === 'resmi' && !in_array('faks', $x['servis'] ?? [], true) && empty($x['eski'])) {
                 foreach (KurumRehberi::telParcala((string) $x['telefon']) as $t) {
                     $resmiTel[] = ['@type' => 'ContactPoint', 'telephone' => $t, 'contactType' => trim((string) $x['birim']) ?: 'Genel'];
                 }

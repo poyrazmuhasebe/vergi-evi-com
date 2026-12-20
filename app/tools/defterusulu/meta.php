@@ -43,7 +43,7 @@ return [
 <tr><td>Bilanço esasında, arka arkaya üç yıl hadlerin altında</td><td>Üçüncü yılı izleyen yıldan işletme hesabına geçebilir</td><td>VUK 179/2</td></tr>
 </tbody>
 </table>
-<p>Her yıl kendi hadleriyle karşılaştırılır. Kanun "aşanlar" dediği için hadde tam eşit tutar aşım sayılmaz.</p>
+<p>Kanun "aşanlar" dediği için hadde tam eşit tutar aşım sayılmaz.</p>
 
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Tek yılda %20 üzeri aşım:</strong> İşletme hesabı tutan bir gerçek kişinin 2026 satışı 4.300.000 TL, alışı 2.400.000 TL'dir. Satış oranı 4.300.000 ÷ 3.500.000 = 1,2286, alış oranı 0,96; büyük olan 1,2286, 1,20'yi aştığı için <strong>2027'den itibaren bilanço esası</strong> zorunludur.</p>
@@ -61,7 +61,7 @@ return [
 <h2>Yasal dayanak</h2>
 <p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 176 (tüccar sınıfları), 177 (birinci sınıf), 178 (ikinci sınıf), 179 (birinciden ikinciye geçiş), 180 (ikinciden birinciye geçiş), 181 (isteğe bağlı bilanço) ve mükerrer 298 (yeniden değerleme); 588 Sıra No.lu VUK Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025, 33124</a> 5. Mük.). Yeni işe başlayanlar yıllık iş hacmine göre sınıflandırılıncaya kadar ikinci sınıf tüccar gibi hareket edebilir (md. 178).</p>
 <p>Basit usul ve esnaf muaflığı için <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti kontrolü</a>, aylık KDV beyannamesi için <a href="/araclar/kdv-beyannamesi-hesaplama">KDV beyannamesi hesaplama</a>, e-Defter ve e-Fatura yükümlülüğü için <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura ve e-Arşiv zorunluluk kontrolü</a>, yeniden değerleme oranı için <a href="/oranlar/yeniden-degerleme-orani">yeniden değerleme oranı</a> sayfasına bakabilirsiniz.</p>
-<p>Sonuç ön değerlendirmedir ve bilgilendirme amaçlıdır. Karma faaliyet, ortaklıklar ve kıst yıl gibi özel durumlarda Gelir İdaresi özelgelerine bakılmalıdır.</p>
+<p>Sonuç ön değerlendirmedir; karma faaliyet, ortaklık ve kıst yıl gibi durumlarda Gelir İdaresi özelgelerine bakın.</p>
 HTML,
     'faq' => [
         ['q' => '2026 defter tutma hadleri nedir?', 'a' => 'Alım satımda yıllık alış 2.500.000 TL ya da satış 3.500.000 TL; hizmette yıllık gayrisafi iş hasılatı 1.200.000 TL; karma faaliyette iş hasılatının beş katı ile satışların toplamı 2.500.000 TL. Bu tutarları aşan gerçek kişiler birinci sınıf tüccardır.'],

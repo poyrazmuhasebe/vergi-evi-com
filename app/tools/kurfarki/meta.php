@@ -13,16 +13,16 @@ return [
     'intro' => 'Faturanın kaydedildiği gündeki kur ile tahsil ya da ödeme günündeki kur farklıysa TL karşılıklar arasında kur farkı doğar: kur artınca döviz alacağı olanın lehine, döviz borcu olanın aleyhine. Gerekiyorsa kur farkı faturası KDV\'siyle birlikte kesilir.',
     'content' => <<<'HTML'
 <h2>Kur farkı ne zaman doğar?</h2>
-<p>Bedeli döviz cinsinden veya dövize endeksli belirlenen bir satış ya da alışta, faturanın kaydedildiği gündeki kur ile alacağın tahsil edildiği veya borcun ödendiği gündeki kur farklıysa TL karşılıklar arasında fark oluşur. Kur artmışsa döviz alacağı olan işletme lehine (kambiyo kârı), döviz borcu olan işletme aleyhine (kambiyo zararı) fark doğar; kur düşmüşse durum tersine döner.</p>
+<p>Bedeli döviz cinsinden veya dövize endeksli belirlenen bir satış ya da alışta, faturanın kaydedildiği gündeki kur ile alacağın tahsil edildiği veya borcun ödendiği gündeki kur farklıysa TL karşılıklar arasında fark oluşur. Kur artarsa döviz alacaklısı kambiyo kârı, döviz borçlusu kambiyo zararı yazar; düşerse tersi olur.</p>
 <p>Kur farkı iki ayrı durumda hesaplanır ve ikisinin vergisel sonucu farklıdır:</p>
 <ul>
 <li><strong>Tahsilat veya ödeme anı:</strong> Gerçekleşen kur farkıdır. Satıcı lehine oluşan farkta satıcı alıcıya, alıcı lehine oluşan farkta alıcı satıcıya kur farkı faturası düzenler ve KDV hesaplanır.</li>
-<li><strong>Dönem sonu değerlemesi:</strong> Vadesi gelmemiş döviz alacak ve borçları bilanço gününde VUK md. 280 uyarınca değerlenir. Bu, gerçekleşmemiş bir farktır; gelir veya gider yazılır ancak fatura düzenlenmez ve KDV hesaplanmaz.</li>
+<li><strong>Dönem sonu değerlemesi:</strong> Vadesi gelmemiş döviz alacak ve borçları bilanço gününde VUK md. 280 uyarınca değerlenir. Bu gerçekleşmemiş farktır: gelir ya da gider yazılır, fatura düzenlenmez, KDV hesaplanmaz.</li>
 </ul>
 
 <h2>Kur farkı faturasında KDV</h2>
 <p>KDV Kanunu md. 24/c, vade farkı ve fiyat farkı gibi kur farkını da matraha dahil eder. KDV Genel Uygulama Tebliği'nin (III/A-5.3) bölümüne göre, bedelin döviz cinsinden veya dövize endekslenerek belirlendiği işlemlerde bedel vergiyi doğuran olaydan sonra ödenirse, satıcı lehine ortaya çıkan kur farkı KDV matrahına dahildir. Matraha yalnızca <strong>mal ve hizmet bedeline isabet eden</strong> kur farkı girer; hesaplanan KDV'ye isabet eden kur farkı matraha dahil edilmez. Kur farkı faturasında asıl teslimin tabi olduğu KDV oranı uygulanır.</p>
-<p>Bu nedenle araçta döviz tutarının neyi kapsadığını seçmeniz gerekir:</p>
+<p>Bu yüzden döviz tutarının neyi kapsadığını seçmelisiniz:</p>
 <table>
 <thead><tr><th>Seçenek</th><th>Matrah</th><th>KDV</th></tr></thead>
 <tbody>
@@ -31,11 +31,11 @@ return [
 <tr><td>KDV yok / istisna (ör. ihracat)</td><td>KDV hesaplanmaz</td><td>—</td></tr>
 </tbody>
 </table>
-<p>Kur alıcı lehine değişmişse (satıcı aleyhine) bu kez <strong>alıcı</strong>, kur farkı tutarı üzerinden satıcıya fatura düzenler ve teslim ve hizmetin yapıldığı tarihteki oran üzerinden KDV hesaplar. Matrah ve KDV yukarıdaki tablodaki kuralla bulunur. Örneğin 1.000 USD bedelli ve KDV'si TL olarak ödenmiş bir satışta kur 40,00 TL'den 38,00 TL'ye düşerse, alıcı satıcıya 2.000,00 TL matrah ve %20 ile 400,00 TL KDV içeren, toplam 2.400,00 TL'lik bir kur farkı faturası düzenler. Satıcı bu faturayı 656 Kambiyo Zararları ve 191 İndirilecek KDV hesaplarına, alıcı ise 646 Kambiyo Kârları ve 391 Hesaplanan KDV hesaplarına kaydeder.</p>
+<p>Kur alıcı lehine değişmişse (satıcı aleyhine) bu kez <strong>alıcı</strong>, kur farkı tutarı üzerinden satıcıya fatura düzenler ve teslim ve hizmetin yapıldığı tarihteki oran üzerinden KDV hesaplar. Matrah ve KDV tablodaki kuralla bulunur. Örneğin 1.000 USD bedelli ve KDV'si TL olarak ödenmiş bir satışta kur 40,00 TL'den 38,00 TL'ye düşerse, alıcı satıcıya 2.000,00 TL matrah ve %20 ile 400,00 TL KDV içeren, toplam 2.400,00 TL'lik bir kur farkı faturası düzenler. Satıcı bu faturayı 656 Kambiyo Zararları ve 191 İndirilecek KDV hesaplarına, alıcı ise 646 Kambiyo Kârları ve 391 Hesaplanan KDV hesaplarına kaydeder.</p>
 
 <h2>Örnek hesaplama</h2>
-<p><strong>KDV TL olarak ayrıca:</strong> 10.000 USD bedelli mal satılmış, KDV faturada TL olarak gösterilip ayrıca tahsil edilmiştir. Fatura günü kur 38,50, tahsil günü 41,20 TL'dir. TL karşılıklar 385.000,00 TL ve 412.000,00 TL, kur farkı 27.000,00 TL'dir. Kur farkı faturasında matrah 27.000,00 TL, %20 KDV 5.400,00 TL, fatura toplamı <strong>32.400,00 TL</strong> olur. Müşteri dövizle 412.000,00 TL öder; 5.400,00 TL KDV'yi ayrıca öder.</p>
-<p><strong>KDV dahil döviz:</strong> Aynı satışta KDV de dövizle belirlenmiş ve alacak 12.000 USD olsun. TL karşılıklar 462.000,00 TL ve 494.400,00 TL, kur farkı 32.400,00 TL'dir. Bu tutar KDV dahil kabul edilir: matrah 32.400 / 1,20 = 27.000,00 TL, KDV 5.400,00 TL. Sonuç ilk örnekle aynıdır; çünkü her iki durumda da yalnız bedele isabet eden kur farkı matraha girer.</p>
+<p><strong>KDV TL olarak ayrıca:</strong> 10.000 USD bedelli mal satılmış, KDV faturada TL olarak gösterilip ayrıca tahsil edilmiştir. Fatura günü kur 38,50, tahsil günü 41,20 TL'dir. TL karşılıklar 385.000,00 TL ve 412.000,00 TL, kur farkı 27.000,00 TL'dir. Kur farkı faturasında matrah 27.000,00 TL, %20 KDV 5.400,00 TL, fatura toplamı <strong>32.400,00 TL</strong> olur. Müşteri dövizle 412.000,00 TL, KDV olarak ayrıca 5.400,00 TL öder.</p>
+<p><strong>KDV dahil döviz:</strong> Aynı satışta KDV de dövizle belirlenmiş ve alacak 12.000 USD olsun. TL karşılıklar 462.000,00 TL ve 494.400,00 TL, kur farkı 32.400,00 TL'dir. Bu tutar KDV dahil kabul edilir: matrah 32.400 / 1,20 = 27.000,00 TL, KDV 5.400,00 TL. Sonuç aynıdır; iki durumda da yalnız bedele isabet eden kur farkı matraha girer.</p>
 <p><strong>Dönem sonu değerlemesi:</strong> 5.000 EUR'luk bir satıcı borcu 44,00 TL kurla kayıtlıyken 31 Aralık değerleme kuru 42,10 TL olsun. Borcun TL karşılığı 220.000,00 TL'den 210.500,00 TL'ye iner; 9.500,00 TL lehte kur farkı 320 Satıcılar hesabının borcuna, 646 Kambiyo Kârları hesabının alacağına kaydedilir. Fatura düzenlenmez.</p>
 
 <h2>Muhasebe kaydı</h2>
@@ -45,7 +45,7 @@ return [
 <li>Alıcı lehine farkta alıcının düzenlediği fatura: satıcıda 656 (B) ve 191 (B) / 120 (A); alıcıda 320 (B) / 646 (A) ve 391 (A).</li>
 <li>Faturasız kur farkı (yalnız dönem sonu değerlemesi ile KDV'siz veya istisna işlemler): kâr 646, zarar 656 hesaba; karşılığı ilgili alacak veya borç hesabına.</li>
 </ul>
-<p>Önceki yıl sonunda değerleme yapılmışsa, kur farkı faturasının matrahı yine fatura günü kuru ile tahsil günü kuru arasındaki farktan bulunur. Ancak bu yılın gelir tablosuna yansıyacak kur farkı, tahsil kuru ile son değerleme kuru arasındaki farktır; önceki yıl kaydedilen kısım tekrar gelir yazılmaz.</p>
+<p>Önceki yıl sonunda değerleme yapılmışsa, kur farkı faturasının matrahı yine fatura günü kuru ile tahsil günü kuru arasındaki farktan bulunur. Bu yılın gelir tablosuna ise tahsil kuru ile son değerleme kuru arasındaki fark yansır; önceki yıl kaydedilen kısım tekrar gelir yazılmaz.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

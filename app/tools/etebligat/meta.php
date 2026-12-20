@@ -53,10 +53,10 @@ return [
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
-<li>Süreyi tebligatı açtığınız günden başlatmak: esas olan iletimi izleyen beşinci gündür.</li>
-<li>Tebliğ gününü de süreye saymak: süre ertesi gün başlar.</li>
-<li>Adli ara vermeyi uzlaşma ya da cezada indirim başvurusuna da uygulamak; bu başvurular adli ara vermeden değil mali tatilden yararlanır.</li>
-<li>ÖTV, BSMV ya da belediye vergisi ihbarnamesinde mali tatil uzaması beklemek.</li>
+<li>Süreyi tebligatı açtığınız günden başlatmak.</li>
+<li>Tebliğ gününü süreye saymak.</li>
+<li>Adli ara vermeyi uzlaşma ya da cezada indirim başvurusuna uygulamak; bunlar yalnız mali tatilden yararlanır.</li>
+<li>ÖTV, BSMV ya da belediye vergisinde mali tatil uzaması beklemek.</li>
 <li>Arife gününü tam gün tatil saymak: araç arife ve 28 Ekim'i iş günü kabul eder; bu günlerde süre mesai bitiminde sona erebilir.</li>
 <li>Beşinci gün tatile denk geldiğinde tebliğ tarihini kendiliğinden ertelemek: kanun metni bu günü uzatmaz; tartışmalı durumda erken davranın.</li>
 </ul>
@@ -69,7 +69,7 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6183&amp;MevzuatTur=1&amp;MevzuatTertip=3">6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun</a> md. 55 ve 58</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2429&amp;MevzuatTur=1&amp;MevzuatTertip=5">2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun</a></li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Tebligattaki açıklama ve süreler esastır; hak kaybına uğramamak için süreyi son güne bırakmayın. Vergi dışı UETS ve UYAP tebligatları ayrı düzenlemelere tabidir. Son kontrol: 02.12.2026.</p>
+<p>Tebligattaki açıklama ve süreler esastır; hak kaybına uğramamak için süreyi son güne bırakmayın. Vergi dışı UETS ve UYAP tebligatları ayrı düzenlemelere tabidir. Son kontrol: 02.12.2026.</p>
 
 <h2>Tebliğden sonra işleyen süre ve cezalar</h2>
 <ul>

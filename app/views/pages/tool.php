@@ -22,10 +22,12 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
   </div>
 <?php if (!$embed): ?>
   <?= $this->insert('partials/crumbs', ['seo' => $seo]) ?>
-  <div class="page-head"><div>
+  <?php /* Başlık bandı (App\Core\PageImages): masaüstünde başlığın sağında arkada, telefonda başlığın üstünde ince şerit; kaydı yoksa hiç basılmaz. */ ?>
+  <?php $bant = \App\Core\PageImages::banner('tool', (string) $tool['slug']); ?>
+  <div class="page-head<?= $bant !== '' ? ' has-bant' : '' ?>"><div>
     <h1><?= e($tool['name']) ?></h1>
     <?php if (!empty($tool['intro'])): ?><p class="lead"><?= e($tool['intro']) ?></p><?php elseif (!empty($tool['short_desc'])): ?><p class="lead"><?= e($tool['short_desc']) ?></p><?php endif; ?>
-  </div></div>
+  </div><?= $bant ?></div>
   <div class="meta-line">
     <?php /* Görünür tarih = JSON-LD dateModified = sitemap lastmod (tek kaynak: Seo::contentDate; sıra/menü/durum yazımı ilerletmez). */ ?>
     <?php if (($icerikTarihi = \App\Core\Seo::contentDate($tool)) !== null): ?><span>Son güncelleme: <time datetime="<?= e(date('Y-m-d', strtotime($icerikTarihi))) ?>"><?= e(tr_date($icerikTarihi)) ?></time></span><?php endif; ?>
@@ -86,7 +88,7 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
   <?php endforeach; ?>
 
   <?php if (!empty($tool['content'])): ?>
-    <article class="prose"><?= $this->insert('partials/prose', ['html' => safe_html(App\Core\LegalText::apply((string) $tool['content']))]) ?></article>
+    <article class="prose"><?= \App\Core\PageImages::withFigures((string) $this->insert('partials/prose', ['html' => safe_html(App\Core\LegalText::apply((string) $tool['content']))]), 'tool', (string) $tool['slug']) ?></article>
   <?php endif; ?>
 
   <?php if (!empty($faq)): ?>
@@ -97,6 +99,8 @@ $disclaimer = setting('tool_disclaimer', 'Hesaplamalar bilgilendirme amaçlıdı
       <?php endforeach; ?>
     </section>
   <?php endif; ?>
+
+  <?= \App\Core\PageImages::closing('tool', (string) $tool['slug']) ?>
 
   <?php if (!empty($related)): ?>
     <section class="related-tools">

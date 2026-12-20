@@ -29,7 +29,7 @@ return [
 <tr><td>Taksit son günleri</td><td>31.03.2026 ve 31.07.2026</td><td>31.03.2027 ve 02.08.2027</td></tr>
 </tbody>
 </table>
-<p>2026 gelirleri için 1.500.000 TL'lik istisna sınırı, kanundaki "ücret tarifesinin üçüncü dilim tutarı" ifadesinden türetilmiştir; araç bu sınırı ve beyan sınırlarını sabit yazmaz, seçilen yılın gelir vergisi tarifesinden okur. 31 Temmuz 2027 cumartesiye denk geldiği için ikinci taksit 2 Ağustos 2027 pazartesiye kayar.</p>
+<p>2026 gelirleri için 1.500.000 TL'lik istisna sınırı, kanundaki "ücret tarifesinin üçüncü dilim tutarı" ifadesinden türetilmiştir; araç bu sınırları seçilen yılın tarifesinden okur. 31 Temmuz 2027 cumartesiye denk geldiği için ikinci taksit 2 Ağustos 2027 pazartesiye kayar.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -54,7 +54,7 @@ return [
 <tr><td><strong>Ödenecek gelir vergisi</strong></td><td><strong>89.737,50 TL</strong></td></tr>
 </tbody>
 </table>
-<p>Aynı rehberdeki gerçek gider örneğinde 420.000 TL konut kirası için 330.000 TL gider yapılmıştır. İstisnaya isabet eden kısım indirilemediğinden indirilebilir gider 330.000 × 373.000 ÷ 420.000 = 293.071,43 TL, matrah 79.928,57 TL ve vergi 11.989,29 TL olur. Araç her iki örneği de bu sonuçlarla hesaplar.</p>
+<p>Aynı rehberdeki gerçek gider örneğinde 420.000 TL konut kirası için 330.000 TL gider yapılmıştır. İstisnaya isabet eden kısım indirilemediğinden indirilebilir gider 330.000 × 373.000 ÷ 420.000 = 293.071,43 TL, matrah 79.928,57 TL ve vergi 11.989,29 TL olur.</p>
 <p>Birlikte gelir örneği (2025 gelirleri): 96.000 TL konut, 120.000 TL stopajlı ve 12.000 TL stopajsız işyeri kirası, götürü gider. İstisnayı aşan 49.000 TL konut kirası beyan edilir; götürü gider sonrası matrah 41.650 TL'dir. Stopaj kesilmeyen başka sermaye iradı olmadığından 12.000 TL'lik stopajsız kira 18.000 TL'yi aşmaz, beyana girmez ve stopajlı kira kontrolüne de eklenmez. Kontrol toplamı 120.000 + 49.000 = 169.000 TL, 330.000 TL'nin altında kaldığından stopajlı işyeri kirası da beyan dışında kalır.</p>
 <p>2026 gelirleri için bir örnek: 300.000 TL konut ve 480.000 TL brüt işyeri kirası (96.000 TL stopaj), götürü gider. İstisna 58.000 TL, vergiye tabi hasılat 722.000 TL, götürü gider 108.300 TL, matrah 613.700 TL, hesaplanan vergi 128.199 TL; stopaj düşüldükten sonra 32.199 TL ödenir, taksitler 16.099,50 TL'dir.</p>
 
@@ -63,9 +63,9 @@ return [
 <li>Ticari, zirai veya mesleki kazancını beyan etmek zorunda olanlar ile ücret, faiz, kâr payı ve kira gibi gelirlerinin gayrisafi toplamı ücret tarifesinin üçüncü dilimini aşanlar konut istisnasından yararlanamaz. Toplama beyan edilmeyen gelirler de girer.</li>
 <li>Konut kirasını hiç ya da eksik beyan edenler istisnadan yararlanamaz; istisna için beyanın süresinde yapılması gerekir.</li>
 <li>Gider yöntemi tüm taşınmazlar için birlikte seçilir. Götürü gideri seçen, iki yıl geçmeden gerçek gidere dönemez; hak kiralayanlar götürü gider kullanamaz.</li>
-<li>7566 sayılı Kanun'la 2025 gelirlerinden itibaren konutlarda iktisapla ilgili borç faizi gerçek gider olarak indirilemez; işyerinde faiz indirimi sürer. Konutun iktisap bedelinin %5'ini beş yıl süreyle indirme imkânı ise bu değişiklikten önce de GVK md. 74/1-4'te bulunuyordu ve devam eder.</li>
+<li>7566 sayılı Kanun'la 2025 gelirlerinden itibaren konutlarda iktisapla ilgili borç faizi gerçek gider olarak indirilemez; işyerinde faiz indirimi sürer. Konutun iktisap bedelinin %5'ini beş yıl süreyle indirme imkânı (GVK md. 74/1-4) devam eder.</li>
 <li>Konut ve işyeri kirası birlikte beyan edilip gerçek gider seçildiğinde araç giderleri toplam hasılata göre oranlar; işyerine özgü giderler de oranlamaya girdiğinden indirilebilir gider düşük çıkabilir. Ticari kazancı olan ve istisnadan yararlanamayan kişide küçük tutarlı konut kirasının beyan sınırı uygulaması tartışmalıdır; araç bu durumda konut kirasını beyana dahil eder ve not gösterir.</li>
-<li>Beyana tabi diğer gelirlerin dahil edilmesi ve stopajsız gelirlerde beyan sınırı uygulaması kişisel duruma göre değişir. Araç bağış, eğitim, sağlık ve sigorta primi indirimlerini hesaplamaz. Beyanname öncesi sonucu mali müşavirinizle kontrol edin.</li>
+<li>Diğer gelirlerin dahil edilmesi ve stopajsız gelirlerde beyan sınırı kişisel duruma göre değişir; araç bağış, eğitim, sağlık ve sigorta primi indirimlerini hesaplamaz. Beyanname öncesi sonucu mali müşavirinizle kontrol edin.</li>
 </ul>
 <p>İşyeri kirasının aylık stopajı için <a href="/araclar/kira-stopaji-hesaplama">Kira Stopajı Hesaplama</a>, matrahın dilim dilim vergisi için <a href="/araclar/gelir-vergisi-hesaplama">Gelir Vergisi Hesaplama</a> aracını kullanabilirsiniz.</p>
 

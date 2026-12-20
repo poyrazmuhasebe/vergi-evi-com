@@ -42,13 +42,13 @@ return [
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li><strong>Memur süresini işçiye uygulamak:</strong> evlilik ve ölüm izni memurda 7, işçide 3 gündür.</li>
-<li><strong>Mazeret iznini yıllık izinden düşmek:</strong> kanuni mazeret izinleri yıllık izinden düşülmez (memurda amir izninin ikinci 10 günü hariç); işçinin koruyucu aile izni dışındakiler ücretlidir.</li>
+<li><strong>Mazeret iznini yıllık izinden düşmek:</strong> kanuni mazeret izinleri yıllık izinden düşülmez (memurda amir izninin ikinci 10 günü hariç).</li>
 <li><strong>Babalık izninde izin başlangıcına bakmak:</strong> 5 ya da 10 gün ayrımında belirleyici olan doğum tarihidir; 01.05.2026'dan önce doğan çocuk için sonradan başlayan izin 5 gündür.</li>
 <li><strong>Toplu sözleşmeyi gözden kaçırmak:</strong> iş sözleşmesi, toplu iş sözleşmesi ya da işyeri yönetmeliği daha uzun izin verebilir; araç yasal asgariyi gösterir.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
-<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> ek md. 2 (6645 sayılı Kanunla eklendi, yürürlük 23.04.2015; babalık izni <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7578&amp;MevzuatTur=1&amp;MevzuatTertip=5">7578 sayılı Kanun</a> md. 16 ile 10 gün, <a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260501.htm">RG 01.05.2026, 33240</a>) 4857 md. 74 (koruyucu aile izni, 7578 sayılı Kanun md. 15) ve <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 104 (A, B, C, E). Süreler mevzuat değiştiğinde güncellenir. Gün sayımının (takvim/iş günü) yorumu ve sözleşmeli personel (4/B) için ayrı düzenlemeler bulunabileceğinden sonuç bilgilendirme amaçlıdır; kurumunuzun ya da işyerinizin uygulamasını kontrol edin. Son kontrol: 02.12.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> ek md. 2 (6645 sayılı Kanunla eklendi, yürürlük 23.04.2015; babalık izni <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7578&amp;MevzuatTur=1&amp;MevzuatTertip=5">7578 sayılı Kanun</a> md. 16 ile 10 gün, <a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260501.htm">RG 01.05.2026, 33240</a>) 4857 md. 74 (koruyucu aile izni, 7578 sayılı Kanun md. 15) ve <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=657&amp;MevzuatTur=1&amp;MevzuatTertip=5">657 sayılı Devlet Memurları Kanunu</a> md. 104 (A, B, C, E). Gün sayımı (takvim/iş günü) yorumu ve sözleşmeli personel (4/B) düzenlemeleri farklı olabileceğinden sonuç bilgi amaçlıdır; kurumunuzun ya da işyerinizin uygulamasını kontrol edin. Son kontrol: 02.12.2026.</p>
 <p>Analık izni, süt izni ve yarım çalışma için <a href="/araclar/dogum-izni-hesaplama">doğum izni hesaplama</a>, yıllık ücretli izin süresi için <a href="/araclar/yillik-izin-hesaplama">yıllık izin hesaplama</a>, iki tarih arasındaki iş günleri için <a href="/araclar/is-gunu-hesaplama">iş günü hesaplama</a> araçlarına bakabilirsiniz.</p>
 HTML,
     'faq' => [

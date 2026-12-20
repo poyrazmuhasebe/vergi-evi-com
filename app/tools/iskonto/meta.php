@@ -24,7 +24,7 @@ return [
 <li>Hedef fiyat için gereken oran = (1 − hedef net fiyat / iskonto öncesi tutar) × 100</li>
 <li>KDV = iskonto sonrası tutar × KDV oranı / 100</li>
 </ul>
-<p>Zincir iskontonun sırası sonucu değiştirmez: %10+%5 ile %5+%10 aynı net fiyatı verir, çünkü çarpma işleminde sıra önemli değildir. Değişen yalnızca adım adım gösterilen iskonto tutarlarıdır.</p>
+<p>Sıra sonucu değiştirmez: %10+%5 ile %5+%10 aynı net fiyatı verir. Değişen yalnız adım adım iskonto tutarlarıdır.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>KDV hariç liste fiyatı 10.000 TL olan bir ürüne %10+%5+%2 zincir iskonto uygulanıyor:</p>
@@ -42,7 +42,7 @@ return [
 <p>Müşteri aynı ürünü KDV hariç 8.000 TL'ye almak istiyorsa liste fiyatı üzerinden gereken tek iskonto (1 − 8.000 / 10.000) × 100 = <strong>%20</strong>'dir. Faturada %10+%5 iskonto zaten yer alıyorsa fiyat 8.550 TL'ye inmiştir; hedefe ulaşmak için bu tutara uygulanacak ek iskonto (1 − 8.000 / 8.550) × 100 = <strong>%6,43</strong> olur. Üç adımın toplam etkin oranı yine %20'dir.</p>
 
 <h2>İskonto ve KDV matrahı</h2>
-<p>Fatura üzerinde gösterilen ve ticari teamüllere uygun iskontolar KDV matrahına dahil edilmez. Bu yüzden KDV, liste fiyatı üzerinden değil, iskontolar düşüldükten sonraki tutar üzerinden hesaplanır. Satıştan sonra verilen iskontolar (ciro primi, yıl sonu iskontosu gibi) için ayrıca fatura düzenlenir ve KDV düzeltmesi ilgili döneme göre yapılır; bu durum aracın kapsamı dışındadır.</p>
+<p>Fatura üzerinde gösterilen ve ticari teamüllere uygun iskontolar KDV matrahına dahil edilmez. Bu yüzden KDV, liste fiyatı üzerinden değil, iskontolar düşüldükten sonraki tutar üzerinden hesaplanır. Satıştan sonraki iskontolar (ciro primi, yıl sonu iskontosu) ayrı faturayla düzeltilir; bu aracın kapsamı dışındadır.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

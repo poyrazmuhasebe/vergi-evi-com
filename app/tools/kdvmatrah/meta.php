@@ -42,16 +42,16 @@ return [
 </table>
 <p>Kontrol: 25.021,84 + 2.502,18 + 49.079,98 + 9.816,00 = 86.420,00 TL. %20 grubunun KDV'si "matrah × oran" ile de 9.816,00 TL çıktığı için kuruş farkı yoktur.</p>
 <h2>Toplu hesap</h2>
-<p>Günlük Z raporlarını tek tek çözmek için "Toplu" seçeneğini kullanın: Excel'de tutar ve KDV sütunlarını seçip kopyalayın, kutuya yapıştırın. Her satır ayrı çözülür, alt satırda toplamlar verilir. Sonuç tablosunu kopyalayıp yeniden Excel'e yapıştırabilir ya da CSV olarak indirebilirsiniz.</p>
+<p>Günlük Z raporlarını tek tek çözmek için "Toplu" seçeneğini kullanın: Excel'de tutar ve KDV sütunlarını seçip kopyalayın, kutuya yapıştırın. Her satır ayrı çözülür, alt satırda toplamlar verilir. Sonuç tablosunu Excel'e yapıştırabilir ya da CSV olarak indirebilirsiniz.</p>
 <h2>Üç farklı KDV oranı varsa</h2>
 <p>Üç oranda üç bilinmeyen, ama yalnızca iki denklem vardır (toplam matrah ve toplam KDV). Bu yüzden yalnızca toplam ve KDV ile <strong>tek bir doğru sonuç bulunamaz</strong>; aynı toplamı veren sonsuz sayıda dağılım vardır. İki yol sunuyoruz:</p>
 <ul>
 <li><strong>Bir grubun değeri biliniyorsa</strong> (ör. %1'lik satışların matrahı, KDV'si ya da KDV dahil tutarı fişlerden veya başka bir kayıttan biliniyorsa), o grup düşülür ve kalan iki oran kesin çözülür. Örneğin genel toplam 125.000,00 TL, toplam KDV 16.842,50 TL ve %1'lik satışların KDV dahil tutarı 15.150,00 TL ise %1 grubunun matrahı 15.000,00 TL (KDV 150,00 TL), %10 grubunun matrahı 19.390,00 TL (KDV 1.939,00 TL), %20 grubunun matrahı 73.767,50 TL (KDV 14.753,50 TL) olarak bulunur.</li>
-<li><strong>Hiçbir grup bilinmiyorsa</strong> her oranın matrahının alabileceği en düşük ve en yüksek değer gösterilir. Bu aralık, hangi dağılımların matematiksel olarak mümkün olduğunu görmenizi sağlar ama beyan için tek başına yeterli değildir. Aynı örnekte %1 grubu bilinmeseydi %20 matrahının 60.267,50 TL ile 82.952,24 TL arasında olabileceği görülürdü.</li>
+<li><strong>Hiçbir grup bilinmiyorsa</strong> her oranın matrahının alabileceği en düşük ve en yüksek değer gösterilir. Bu aralık mümkün dağılımları gösterir; beyan için tek başına yeterli değildir. Aynı örnekte %1 grubu bilinmeseydi %20 matrahının 60.267,50 TL ile 82.952,24 TL arasında olabileceği görülürdü.</li>
 </ul>
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Toplam KDV, matrahın düşük oranla ve yüksek oranla hesaplanan KDV'si arasında olmalıdır. Değilse girilen oranlar yanlıştır ya da toplamlarda hata vardır; araç bu durumda uyarır.</li>
+<li>Toplam KDV, matrahın düşük oranla ve yüksek oranla hesaplanan KDV'si arasında olmalıdır. Değilse oranlar ya da toplamlar hatalıdır; araç uyarır.</li>
 <li>Kasada %0 (istisna) satış varsa o grubun oranını 0 girin.</li>
 <li>Sonuç, toplamlardan geriye yapılan bir hesaplamadır. Mümkünse ÖKC'den alınacak KDV gruplarına göre döküm (EKÜ raporu) ile karşılaştırın.</li>
 <li>Tek bir tutarın içindeki KDV'yi ayırmak için iki bilinmeyenli denkleme gerek yoktur; <a href="/araclar/kdv-hesaplama">KDV hesaplama</a> aracında "KDV dahil" seçeneğini kullanın.</li>

@@ -48,8 +48,8 @@ return [
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
-<li>Konaklama vergisini KDV matrahına eklemek: KDV, vergi eklenmeden önceki bedel üzerinden hesaplanır.</li>
-<li>Fatura tarihindeki oranı kullanmak: esas olan hizmetin sunulduğu tarihtir.</li>
+<li>Konaklama vergisini KDV matrahına eklemek.</li>
+<li>Fatura tarihindeki oranı kullanmak.</li>
 <li>Konaklamadan ayrı satılan hizmetleri (yalnız restoran müşterisi gibi) vergiye dahil etmek.</li>
 <li>Aracı platform komisyonunu matrahtan düşmek: matrah müşteriden alınan bedelin tamamıdır.</li>
 <li>Vergiyi faturada ayrı göstermemek ya da "indirim" adı altında müşteriden almamak.</li>
@@ -65,7 +65,7 @@ return [
 <li>12059 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261128.htm">RG 28.11.2026/33444</a>)</li>
 <li>Gelir Vergisi Kanunu Genel Tebliği Seri No: 330, örnek 3</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Kesin tutar faturadaki ve beyannamedeki tutardır. Son kontrol: 02.12.2026.</p>
+<p>Kesin tutar faturadaki ve beyannamedeki tutardır. Son kontrol: 02.12.2026.</p>
 
 <h2>Otel faturası ve seyahat giderleri</h2>
 <ul>

@@ -11,7 +11,7 @@ return [
     'intro' => 'Hatalı faturayı düzeltmenin yolu faturanın türüne ve aradan geçen süreye göre değişir: e-Arşiv ve e-Fatura iptal talebinin, TTK md. 21/2 itirazının ve VUK md. 231/5 fatura düzenleme süresinin son günü ayrı ayrıdır.',
     'content' => <<<'HTML'
 <h2>Hangi süreler hesaplanır?</h2>
-<p>Hatalı bir faturayı düzeltmenin yolu, faturanın türüne ve aradan geçen süreye göre değişir. Araç dört süreyi birlikte gösterir:</p>
+<p>Hatalı faturayı düzeltmenin yolu faturanın türüne ve geçen süreye bağlıdır. Araç süreleri birlikte gösterir:</p>
 <table>
 <thead><tr><th>Süre</th><th>Uzunluk</th><th>Başlangıç</th><th>Tatilde uzar mı?</th></tr></thead>
 <tbody>
@@ -22,11 +22,11 @@ return [
 <tr><td>Fatura düzenleme (VUK md. 231/5)</td><td>7 gün</td><td>Teslim veya hizmet tarihi</td><td>Araç uzatmaz</td></tr>
 </tbody>
 </table>
-<p>GİB'in Ocak 2025 tarihli e-Arşiv ve e-Fatura iptal, ihtar/itiraz bildirim kılavuzlarına göre iptal işlemlerinde 8 günlük süre e-belgenin alıcıya iletilme tarihinden itibaren başlar ve iptal her durumda bu süre içinde yapılmalıdır; 8 günü aşan sürelerde sistem talep oluşturmaya ya da talebi onaylamaya izin vermez. Uygulamada sıkça dile getirilen "7 gün" ifadesi iptal süresi değil, VUK md. 231/5'teki fatura düzenleme süresidir.</p>
+<p>GİB'in Ocak 2025 tarihli e-Arşiv ve e-Fatura iptal, ihtar/itiraz bildirim kılavuzlarına göre 8 günlük iptal süresi e-belgenin alıcıya iletildiği tarihte başlar; 8 günü aşınca sistem talep oluşturmaya ya da onaylamaya izin vermez. Uygulamada sıkça dile getirilen "7 gün" ifadesi iptal süresi değil, VUK md. 231/5'teki fatura düzenleme süresidir.</p>
 
 <h2>Gün nasıl sayılır?</h2>
 <p>Süre "aldığı tarihten itibaren sekiz gün" olarak tanımlandığından faturanın alındığı gün sayılmaz; son gün, alındığı tarihe 8 takvim günü eklenerek bulunur. VUK md. 231/5'te de teslim günü sayılmaz: İstanbul Vergi Dairesi Başkanlığının 17.02.2020 tarihli ve 11395140-105[VUK-1-22879]-177270 sayılı özelgesinde 31 Ocak'ta sevk edilen mal için son günün 7 Şubat olduğu belirtilmiştir. Hafta sonları ve resmî tatiller süreye dahildir.</p>
-<p>TTK md. 21/2'deki itiraz süresinin son günü resmî tatile rastlarsa Türk Borçlar Kanunu md. 93 uyarınca süre tatili izleyen ilk güne geçebilir. Araç bu durumda uzamış tarihi ayrıca gösterir, ancak ana sonuç olarak asıl son günü verir. GİB sistemindeki iptal ve ret işlemleri takvim günüyle yürür ve tatil nedeniyle uzamaz.</p>
+<p>TTK md. 21/2'deki itiraz süresinin son günü resmî tatile rastlarsa Türk Borçlar Kanunu md. 93 uyarınca süre tatili izleyen ilk güne geçebilir. Araç uzamış tarihi ayrıca gösterir, ana sonuç asıl son gündür. GİB sistemindeki iptal ve ret işlemleri takvim günüyle yürür ve tatil nedeniyle uzamaz.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>20 Kasım 2026 Cuma günü e-posta ile iletilen, Kasım ayına ait bir e-Arşiv faturada mal 16 Kasım 2026'da teslim edilmiş olsun:</p>
@@ -34,7 +34,7 @@ return [
 <li><strong>İptal talebi:</strong> 20 Kasım + 8 gün = <strong>28 Kasım 2026 Cumartesi</strong>. Sistem süresi olduğundan uzamaz. 24 Kasım'da kontrol edildiğinde 4 gün kalmıştır.</li>
 <li><strong>TTK itirazı:</strong> Asıl son gün yine 28 Kasım 2026 Cumartesidir. TBK md. 93 son günü "kanunlarda tatil olarak kabul edilen" güne rastlayan süreleri uzatır; Cumartesinin bu anlamda tatil sayılıp sayılmadığı tartışmalıdır. Cumartesi tatil sayılırsa süre 30 Kasım 2026 Pazartesi gününe geçer. Hak kaybı riskine karşı itirazı 28 Kasım'a kadar yapmak güvenlidir.</li>
 <li><strong>Ba-Bs etkisi:</strong> Fatura Kasım ayına ait olduğundan itiraz talebinin satıcı tarafından en geç <strong>15 Aralık 2026</strong> sonuna kadar kabul edilmesi gerekir.</li>
-<li><strong>Düzenleme süresi:</strong> 16 Kasım + 7 gün = 23 Kasım 2026. Fatura 20 Kasım'da düzenlendiği için süre içindedir; araç bu kalemi "Fatura süresinde düzenlenmiş" olarak gösterir.</li>
+<li><strong>Düzenleme süresi:</strong> 16 Kasım + 7 gün = 23 Kasım 2026. 20 Kasım'da düzenlenen fatura süre içindedir ("Fatura süresinde düzenlenmiş").</li>
 </ul>
 
 <h2>Süre geçtiyse ne yapılır?</h2>

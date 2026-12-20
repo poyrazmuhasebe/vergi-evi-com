@@ -141,6 +141,13 @@ $sql .= $ins('kurumlar', ['id', 'ad', 'tur', 'il', 'ilce', 'kod', 'adres', 'epos
     array_map(static fn ($k) => [...array_values($k), $now], $kr['kurumlar']));
 $sql .= $ins('kurum_numaralari', ['id', 'kurum_id', 'birim', 'telefon', 'dahili', 'aciklama', 'kaynak_turu', 'gizli', 'sort_order', 'updated_at'],
     array_map(static fn ($n) => [...array_values($n), $now], $kr['numaralar']));
+// Aylık GİB kontrolünün başlangıç görüntüsü (migration 0141'in dondurulmuş verisi): yeni kurulum yükseltilmiş kurulumla aynı başlar.
+$sql .= $ins('kurum_rehberi_kaynak', ['il', 'veri', 'birim_sayisi', 'kurum_sayisi', 'satir_sayisi', 'tarama', 'updated_at'],
+    array_map(static function (string $il, string $json) use ($now): array {
+        $g = json_decode($json, true);
+        return [$il, $json, (int) $g['birim_sayisi'], count($g['kurumlar']),
+            array_sum(array_map(static fn ($k) => count($k['satirlar']), $g['kurumlar'])), '2026-12-19 19:49:00', $now];
+    }, array_keys($krk = require $root . '/database/migrations/veri/0141_kurum_rehberi_kaynak.php'), $krk));
 // Beyanname ve ödeme takvimi (database/content/beyanname-takvimi-*.php: 2026-aralik, 2027 …; App\Core\Takvim/TakvimUretici ile hesaplanır;
 // mevcut kurulumlara migration 0012 ve yeni dosya başına bir migration, ör. 0072 — Takvim::importMissing)
 require_once $root . '/app/core/Takvim.php';

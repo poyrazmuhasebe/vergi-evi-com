@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Tevkifat kodu nedir, nerede kullanılır?</h2>
 <p>Tevkifatlı bir satışta e-fatura ya da e-arşiv fatura düzenlenirken fatura tipi "TEVKİFAT" seçilir ve faturaya işlemin hangi tevkifat kapsamına girdiğini gösteren üç haneli bir kod yazılır. Kodlar Gelir İdaresi Başkanlığı'nın UBL-TR kod listesinde yer alır ve her biri KDV Genel Uygulama Tebliği'nin (KDV GUT) bir bölümüne karşılık gelir. Kod, tevkifat oranını da belirler: örneğin <strong>612 Temizlik Hizmeti</strong> seçildiğinde hesaplanan KDV'nin 9/10'u alıcı tarafından tevkif edilir.</p>
-<p>Yanlış kod seçmek tevkif edilecek KDV'yi, satıcıya ödenecek tutarı ve iki tarafın KDV beyannamesini birlikte bozar. Bu araç kod listesini iş türüne göre aramanızı ve sonucu doğrudan <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplama</a> aracına taşımanızı sağlar.</p>
+<p>Yanlış kod seçmek tevkif edilecek KDV'yi, satıcıya ödenecek tutarı ve iki tarafın KDV beyannamesini birlikte bozar. Kod listesini iş türüne göre arayıp sonucu <a href="/araclar/kdv-tevkifat-hesaplama">KDV tevkifatı hesaplama</a> aracına taşıyabilirsiniz.</p>
 
 <h2>Kodlar nasıl okunur?</h2>
 <ul>
@@ -46,14 +46,14 @@ return [
 <li>Alıcının tevkif edeceği KDV: 10.000 × 9/10 = 9.000 TL (2 No.lu KDV Beyannamesi ile alıcı öder)</li>
 <li>Satıcının tahsil edeceği KDV: 1.000 TL; alıcının satıcıya ödeyeceği toplam 51.000 TL</li>
 </ul>
-<p>"Bu kodla hesapla" bağlantısı, seçtiğiniz kodu KDV tevkifatı hesaplama aracına ön seçili olarak aktarır; tutarı girmeniz yeterlidir.</p>
+<p>"Bu kodla hesapla" bağlantısı kodu hesaplama aracına ön seçili aktarır; yalnız tutarı girin.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Kısmi tevkifatı her alıcı yapmaz. Tevkifat yapacak alıcılar KDV GUT I/C-2.1.3.1 bölümünde sayılır: KDV mükellefleri ile kamu idareleri, bankalar, belirli büyüklüğü aşan işletmeler gibi "belirlenmiş alıcılar". Bazı iş türlerinde (ör. temizlik, yemek, bakım-onarım) yalnız belirlenmiş alıcılar tevkifat yapar.</li>
 <li>Kısmi tevkifatta işlemin KDV dahil tutarı VUK 232. maddedeki fatura düzenleme sınırını (güncel tutar araçta gösterilir) aşmıyorsa tevkifat uygulanmaz; bedel tevkifattan kaçınmak için parçalara bölünemez.</li>
 <li>Bir iş birden çok tanıma uyuyor gibi görünüyorsa tebliğdeki kapsam açıklamasına bakın. Örneğin güvenlik sistemi kurulumu güvenlik hizmeti değil, yapım işi niteliği taşıyorsa 601 kapsamındadır.</li>
-<li>Yurt dışından alınan hizmetlerde KDV Kanunu md. 9/1 uyarınca yapılan sorumlu sıfatıyla beyan, yurt içi faturalardaki tevkifat kodlarıyla karıştırılmamalıdır; bu durumda satıcı Türkiye'de fatura düzenlemez, KDV'yi alıcı kendisi hesaplayıp beyan eder.</li>
+<li>Yurt dışından alınan hizmetlerde KDV Kanunu md. 9/1 uyarınca yapılan sorumlu sıfatıyla beyan, yurt içi faturalardaki tevkifat kodlarıyla karıştırılmamalıdır; orada satıcı Türkiye'de fatura düzenlemez, KDV'yi alıcı beyan eder.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

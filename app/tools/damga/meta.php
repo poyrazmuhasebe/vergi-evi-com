@@ -29,7 +29,7 @@ return [
 <tr><td>Maaş, ücret, gündelik ve benzeri ödemeler</td><td>Binde 7,59</td></tr>
 </tbody>
 </table>
-<p>Fesihname gibi listede ayrıca seçilemeyen kâğıtlar için formda "Diğer" türünü seçip oranı girin. Kağıt başına üst sınır 2026 yılı için <strong>29.115.961,10 TL</strong>'dir. Bu tutar kural olarak yeniden değerleme oranıyla güncellenir; 2026 tutarlarında 2025 yılı yeniden değerleme oranı (%25,49) yerine Cumhurbaşkanı Kararı (10783) ile %18,95 uygulanmıştır (üst sınır 29.115.961,10 TL, Damga Vergisi Kanunu Genel Tebliği Seri No: 71, Resmî Gazete 31.12.2025). Kaynak ve son kontrol tarihi 23.11.2026: oranlar ve üst sınır, Damga Vergisi Kanunu Genel Tebliği Seri No: 71'in (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) metni ve ekindeki (1) sayılı tabloyla karşılaştırılmıştır.</p>
+<p>Fesihname gibi listede ayrıca seçilemeyen kâğıtlar için formda "Diğer" türünü seçip oranı girin. Kağıt başına üst sınır 2026 yılı için <strong>29.115.961,10 TL</strong>'dir. Bu tutar kural olarak yeniden değerleme oranıyla güncellenir; 2026 tutarlarında 2025 yılı yeniden değerleme oranı (%25,49) yerine Cumhurbaşkanı Kararı (10783) ile %18,95 uygulanmıştır (Damga Vergisi Kanunu Genel Tebliği Seri No: 71, Resmî Gazete 31.12.2025). Kaynak ve son kontrol tarihi 23.11.2026: oranlar ve üst sınır, Damga Vergisi Kanunu Genel Tebliği Seri No: 71'in (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer) metni ve ekindeki (1) sayılı tabloyla karşılaştırılmıştır.</p>
 
 <h2>Sözleşme türüne göre damga vergisi tutarı</h2>
 <table>
@@ -52,9 +52,9 @@ return [
 <li>Kanuna ekli (1) sayılı tablonun I/A-2 bendi, kira sözleşmelerinde matrahı "mukavele süresine göre kira bedeli" olarak belirler. Süresi belirsiz kira sözleşmelerinde matrahın nasıl hesaplanacağına ilişkin Kanunda ve tebliğlerde açık bir kural yoktur. Araç yalnızca formda girdiğiniz süreyle hesap yapar; süresiz bir sözleşmede esas alınacak matrahı vergi dairesinden veya özelge yoluyla teyit edin.</li>
 <li>Ücretlerde asgari ücrete isabet eden kısım damga vergisinden istisnadır. 2026'da brüt asgari ücret 33.030,00 TL olduğundan istisna tutarı aylık 33.030,00 × 7,59 ÷ 1.000 = 250,70 TL'dir; 50.000 TL brüt ücretli bir çalışanın bordrosunda kesilecek damga vergisi 379,50 − 250,70 = 128,80 TL olur. Bordrodaki damga vergisini bu araçla değil, <a href="/araclar/maas-hesaplama">maaş hesaplama</a> aracıyla hesaplayın; asgari ücret tutarları <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasındadır.</li>
 <li>Kira sözleşmesinin damga vergisi, kira ödemelerindeki gelir vergisi stopajından ayrıdır. İşyeri kirasında stopaj tutarı için <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a> aracını kullanın.</li>
-<li>Vergiyi kim öder: kâğıdı imzalayanlar müteselsilen sorumludur. Taraflar aralarında paylaştırabilir, ancak vergi dairesine karşı sorumluluk ortaktır.</li>
+<li>Vergiyi kim öder: kâğıdı imzalayanlar müteselsilen sorumludur; taraflar vergiyi aralarında paylaştırabilir.</li>
 <li>Resmî dairelerle yapılan işlemlerde vergi genellikle ödeme sırasında kesilerek tahsil edilir. Diğer durumlarda vergi, kâğıdın düzenlendiği ayı izleyen ayın muhtasar beyannamesiyle ya da damga vergisi beyannamesiyle beyan edilir.</li>
-<li>Kanuna ekli (2) sayılı tabloda sayılan kâğıtlar (örneğin bazı kredi ve ihracat işlemleri) istisnadır. İstisna kapsamındaki bir belge için hesap yapmayın.</li>
+<li>Kanuna ekli (2) sayılı tabloda sayılan kâğıtlar (örneğin bazı kredi ve ihracat işlemleri) istisnadır.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>

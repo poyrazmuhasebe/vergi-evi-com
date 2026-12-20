@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Gümrük vergisi nasıl hesaplanır?</h2>
 <p>İthalatta vergiler zincir hâlinde hesaplanır. Önce eşyanın gümrük kıymeti bulunur: fatura bedeline giriş yerine kadar olan navlun, sigorta ve yükleme giderleri ile alıcının üstlendiği komisyon, ambalaj, royalti gibi unsurlar eklenir (Gümrük Kanunu md. 24 ve 27). Döviz tutar, beyannamenin tescil edildiği gündeki TCMB döviz satış kuruyla Türk lirasına çevrilir (md. 30). Gümrük vergisi (GV) ve ilave gümrük vergisi (İGV) bu kıymet üzerinden alınır. Vadeli ödemelerde KKDF eklenir. ÖTV ve KDV ise önceki vergileri de içeren matrah üzerinden hesaplanır.</p>
-<p>GV ve İGV oranları eşyanın GTİP'ine ve menşeine göre değişir. Araç tarife sorgulamaz; oranları Ticaret Bakanlığının tarife sorgulamasından alıp kendiniz girersiniz.</p>
+<p>GV ve İGV oranları eşyanın GTİP'ine ve menşeine göre değişir. Oranları Ticaret Bakanlığının tarife sorgulamasından alıp girin.</p>
 
 <h2>Formül</h2>
 <table>
@@ -43,13 +43,13 @@ return [
 <h2>Posta, hızlı kargo ve reçeteli ilaç</h2>
 <p>6 Ocak 2026 tarihli ve 10813 sayılı Cumhurbaşkanı Kararı (RG 07.01.2026/33130) 06.02.2026'da yürürlüğe girdi. Gerçek kişiye gelen ve kıymeti 1.500 avroyu geçmeyen e-ticaret gönderileri artık ilk avrodan itibaren normal usulde beyan edilir; 30 avroluk muafiyet kalktı. Örneğin Çin'den 25 € ürün ve 5 € kargo (kur 45,00; GV %20, İGV %20) için kıymet 1.350 TL, GV ve İGV 270'er TL olur. KDV matrahına gümrük beyannamesi damga vergisi (1.605,80 TL) de girer: (1.350 + 270 + 270 + 1.605,80) × %20 = 699,16 TL KDV. Gönderi posta liste beyannamesiyle beyan edilirse (araçta damga vergisi seçimi "Posta liste beyanı") damga vergisi 8,30 TL'dir ve KDV (1.350 + 270 + 270 + 8,30) × %20 = 379,66 TL olur.</p>
 <p>%30 (AB'den doğrudan) ve %60 (diğer ülkeler) oranlı tek ve maktu vergi artık yalnız rapor veya reçeteyle gelen, 1.500 avroyu geçmeyen ilaç ve takviye edici gıdaya uygulanır; ÖTV (IV) listesindeki eşyada oran 20 puan artar. 200 € ilaç ve 20 € kargo, kur 45,00: ABD'den 5.940,00 TL, AB'den 2.970,00 TL.</p>
-<p>Ticaret Bakanlığının posta ve hızlı kargo sıkça sorulan sorularına (05.03.2026) göre navlun gönderide ayrı gösterilmemişse eşya bedeline 3 € emsal navlun eklenir; kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %0'dır. Araç navlun alanı boş bırakıldığında emsal navlunu ekler ve kitap seçeneğinde vergiyi sıfır hesaplar.</p>
+<p>Ticaret Bakanlığının posta ve hızlı kargo sıkça sorulan sorularına (05.03.2026) göre navlun gönderide ayrı gösterilmemişse eşya bedeline 3 € emsal navlun eklenir; kişisel kullanım için gelen kitap ve basılı yayında tek ve maktu vergi oranı %0'dır. Araç boş navlun alanında emsal navlunu ekler, kitapta vergiyi sıfır hesaplar.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
-<li>CIF faturada navlun ve sigortayı ayrıca eklemek (çift sayım). FOB veya EXW teslimde ise bu kalemleri eklemeyi unutmak.</li>
+<li>CIF faturada navlun ve sigortayı yeniden eklemek ya da FOB/EXW teslimde eklemeyi unutmak.</li>
 <li>Peşin, akreditif ya da vesaik mukabili ödemede KKDF hesaplamak.</li>
-<li>Gümrük müşavirliği ücreti ve ardiye gibi KDV'li hizmetleri KDV matrahına katmak; bunlar ayrı faturayla gelir.</li>
+<li>Gümrük müşavirliği ücreti ve ardiye gibi KDV'li hizmetleri KDV matrahına katmak.</li>
 <li>Beyanname tescil tarihi yerine fatura tarihindeki kuru kullanmak.</li>
 <li>Menşe belgesi olmayan eşyaya tercihli (sıfır) İGV oranı uygulamak.</li>
 </ul>
@@ -62,7 +62,7 @@ return [
 <li>Damga Vergisi Genel Tebliği Seri No: 71 (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231.htm">RG 31.12.2025/33124</a> 5. Mük.)</li>
 <li>2009/15481 sayılı Karar md. 62 ve 126; 10813 sayılı CK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/01/20260107.htm">RG 07.01.2026/33130</a>); Ticaret Bakanlığı Genelgesi 2026/4</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Ödenecek tutar gümrük beyannamesindeki tahakkuktur. Gözetim kıymeti, damping, ek mali yükümlülük, dahilde işleme ve teşvik belgesi gibi özel durumlar kapsam dışıdır. Son kontrol: 01.12.2026.</p>
+<p>Ödenecek tutar gümrük beyannamesindeki tahakkuktur. Gözetim kıymeti, damping, ek mali yükümlülük, dahilde işleme ve teşvik belgesi gibi özel durumlar kapsam dışıdır. Son kontrol: 01.12.2026.</p>
 
 <h2>İthal malın vergisi ve satış kârı</h2>
 <ul>

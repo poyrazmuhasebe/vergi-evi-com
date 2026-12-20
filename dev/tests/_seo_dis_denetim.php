@@ -223,8 +223,8 @@ $eq('S3: vergi dairesi sayfalı açıklama', $ddVd, [[true, true, false, true], 
 
 // ---------- S4: kurum başlıkları ≤ 60 ----------
 $ddLongK = [];
-foreach ($ddDb->fetchAll('SELECT slug, ad FROM kurumlar WHERE is_active = 1') as $ddK2) {
-    $ddT = Seo::for('kurum:' . $ddK2['slug'], ['title' => $ddK2['ad'] . ' Telefon Numaraları'])->fullTitle();
+foreach (App\Core\KurumRehberi::publicData() as $ddK2) {
+    $ddT = Seo::for('kurum:' . $ddK2['slug'], ['title' => App\Controllers\KurumController::sayfaBasligi($ddK2)])->fullTitle();
     if (mb_strlen($ddT) > 60) {
         $ddLongK[] = $ddK2['slug'] . ' (' . mb_strlen($ddT) . ')';
     }

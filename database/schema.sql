@@ -500,6 +500,38 @@ CREATE TABLE guncelleme_gecmis (
   KEY idx_gg_onay (onay_durumu, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
 
+-- Kurum rehberinin aylık GİB kontrolü (migration 0141; App\Core\KurumKontrol, app/cli/kurum-rehberi-kontrol.php). kurum_rehberi_kaynak: il başına
+-- son kabul edilen GİB görüntüsü (JSON; bekleyen farklar işlenmez). kurum_rehberi_kosu: koşu kaydı; ayrinti JSON farklar, eşikler ve
+-- uygulama kaydı (eski/yeni değer; geri alma). Kişisel veri yok.
+CREATE TABLE kurum_rehberi_kaynak (
+  il VARCHAR(60) NOT NULL,
+  veri MEDIUMTEXT NOT NULL,
+  birim_sayisi INT NOT NULL DEFAULT 0,
+  kurum_sayisi INT NOT NULL DEFAULT 0,
+  satir_sayisi INT NOT NULL DEFAULT 0,
+  tarama DATETIME NULL,
+  updated_at DATETIME NULL,
+  PRIMARY KEY (il)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
+CREATE TABLE kurum_rehberi_kosu (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  donem CHAR(7) NOT NULL,
+  kapsam VARCHAR(10) NOT NULL DEFAULT 'tam',
+  kuru SMALLINT NOT NULL DEFAULT 0,
+  baslangic DATETIME NOT NULL,
+  bitis DATETIME NULL,
+  durum VARCHAR(20) NOT NULL DEFAULT 'suruyor',
+  mesaj VARCHAR(500) NOT NULL DEFAULT '',
+  istek INT NOT NULL DEFAULT 0,
+  uygulanan INT NOT NULL DEFAULT 0,
+  bekleyen INT NOT NULL DEFAULT 0,
+  ayrinti MEDIUMTEXT NULL,
+  geri_alindi DATETIME NULL,
+  PRIMARY KEY (id),
+  KEY idx_krk_donem (donem, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
+
 -- Anonim site araması günlüğü (App\Core\Arama\Gunluk; migration 0068): yalnız gün, yüzey (sayfa|oneri), normalleştirilmiş sorgu,
 -- sonuç sayısı, sayaç. IP/çerez/oturum yok; kişisel veri biçimli sorgular yazılmaz; 90 gün sonra app/cli/bakim.php siler.
 CREATE TABLE arama_kayitlari (

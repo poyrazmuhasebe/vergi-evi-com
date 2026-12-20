@@ -12,7 +12,7 @@ return [
     'content' => <<<'HTML'
 <h2>Kambiyo vergisi nedir?</h2>
 <p>Halk arasında "kambiyo vergisi" denen kesinti, bankaların ve yetkili müesseselerin döviz satışı üzerinden aldığı banka ve sigorta muameleleri vergisidir (BSMV). 6802 sayılı Gider Vergileri Kanununun 33. maddesi kambiyo muamelelerinde oranı belirleme yetkisini Cumhurbaşkanına verir. 3031 sayılı Cumhurbaşkanı Kararı (RG 30.09.2020/31260) ile oran <strong>binde 2</strong> (%0,2) olarak belirlenmiştir ve Kasım 2026 sonu itibarıyla değişmemiştir.</p>
-<p>Vergi, bankanın size döviz <strong>sattığı</strong> tutar üzerinden alınır. Döviz bozdurduğunuzda, yani bankaya döviz sattığınızda kambiyo vergisi yoktur. Vergiyi banka hesaplar, tahsil eder ve beyan eder.</p>
+<p>Vergi, bankanın size döviz <strong>sattığı</strong> tutar üzerinden alınır. Döviz bozdurduğunuzda, yani bankaya döviz sattığınızda kambiyo vergisi yoktur. Vergiyi banka hesaplar, tahsil ve beyan eder.</p>
 
 <h2>Nasıl hesaplanır?</h2>
 <table>
@@ -25,7 +25,7 @@ return [
 <tr><td>Ters hesap: alınabilecek döviz</td><td>döviz tutarı ÷ kur (aşağı yuvarlanır)</td></tr>
 </tbody>
 </table>
-<p>Her tutar kuruşa yuvarlanır. Ters hesapta yuvarlama nedeniyle toplam bütçeyi bir kuruş aşarsa fark döviz tutarından düşülür.</p>
+<p>Tutarlar kuruşa yuvarlanır; ters hesapta toplam bütçeyi bir kuruş aşarsa fark döviz tutarından düşülür.</p>
 
 <h2>Örnek hesaplama</h2>
 <p><strong>1.000 USD alımı:</strong> Bankanın satış kuru 42,50 TL olsun (örnek kur). Döviz tutarı 1.000 × 42,50 = 42.500,00 TL. Kambiyo vergisi 42.500 × 0,002 = <strong>85,00 TL</strong>. Ödenecek toplam <strong>42.585,00 TL</strong>.</p>
@@ -36,14 +36,14 @@ return [
 <p>98/11591 sayılı Kararın eki 1/1-(e) maddesine göre bazı döviz satışlarında oran sıfırdır: bankalar ve yetkili müesseselerin kendi aralarındaki satışlar, Hazine ve Maliye Bakanlığına satışlar, döviz kredisinin ödenmesi için krediyi kullandıran bankanın borçluya satışı, sanayi sicil belgeli işletmelere ve ihracatçı birliklerine üye ihracatçılara satışlar, yurt dışında yerleşik finansal kuruluşlara satışlar ile kur korumalı mevduattan dönüşen hesapların vade sonu satışları. Belge şartını banka arar.</p>
 
 <h2>Altın alımı</h2>
-<p>9595 sayılı Cumhurbaşkanı Kararı (RG 15.03.2025) ile kıymetli maden depo hesaplarında fiziki teslimat olmadan yapılan alım satımlar da kambiyo işlemi sayılmıştır. Banka altın hesabına alım yapıyorsanız miktar alanına gramı, kur alanına bankanın gram satış fiyatını yazabilirsiniz. Kuyumcudan fiziki altın alımı bu aracın kapsamında değildir; kapsamı bankanızdan teyit edin.</p>
+<p>9595 sayılı Cumhurbaşkanı Kararı (RG 15.03.2025) ile kıymetli maden depo hesaplarında fiziki teslimat olmadan yapılan alım satımlar da kambiyo işlemi sayılmıştır. Banka altın hesabına alım yapıyorsanız miktar alanına gramı, kur alanına bankanın gram satış fiyatını yazabilirsiniz. Kuyumcudan fiziki altın alımı kapsam dışıdır.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li>Vergiyi TCMB kuru üzerinden hesaplamak: matrah bankanın size uyguladığı satış tutarıdır.</li>
 <li>Döviz bozdururken de vergi kesileceğini düşünmek: bankaya döviz satışında kambiyo vergisi yoktur.</li>
 <li>Oranı yüzde 1 sanmak: yüzde 1 oran yalnız 24.05.2020–29.09.2020 arasında uygulandı; bugün oran binde 2'dir.</li>
-<li>Bankanın kur makasını vergiyle karıştırmak: alış-satış kuru farkı vergi değil, bankanın gelirdir.</li>
+<li>Bankanın kur makasını (alış-satış farkı) vergiyle karıştırmak.</li>
 </ul>
 
 <h2>Yasal dayanak</h2>
@@ -53,7 +53,7 @@ return [
 <li>3031 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2020/09/20200930.htm">RG 30.09.2020/31260</a>): oran binde 2</li>
 <li>9595 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/03/20250315.htm">RG 15.03.2025/32842</a>): kıymetli maden depo hesapları</li>
 </ul>
-<p><strong>Bilgilendirme amaçlıdır.</strong> Kesin tutar bankanın dekontundaki tutardır; kur makası ve masraflar hesaba katılmaz. Son kontrol: 02.12.2026.</p>
+<p>Kesin tutar bankanın dekontundaki tutardır; kur makası ve masraflar hesaba katılmaz. Son kontrol: 02.12.2026.</p>
 
 <h2>Döviz işlemlerinde diğer kalemler</h2>
 <ul>

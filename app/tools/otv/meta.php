@@ -13,7 +13,7 @@ return [
 <h2>Otomobilde ÖTV nasıl hesaplanır?</h2>
 <p>Binek otomobiller 4760 sayılı Özel Tüketim Vergisi Kanununa ekli (II) sayılı listenin 87.03 G.T.İ.P. numarasında yer alır. ÖTV, aracın ilk iktisabında <strong>vergisiz satış bedeli</strong> (ÖTV matrahı) üzerinden alınır; oran motor silindir hacmine, hibrit ve elektrikli araçlarda ayrıca motor gücüne ve matrahın hangi dilimde kaldığına göre belirlenir. KDV ise ÖTV dahil tutar üzerinden hesaplanır:</p>
 <p><code>ÖTV = vergisiz fiyat × ÖTV oranı</code><br><code>KDV = (vergisiz fiyat + ÖTV) × %20</code><br><code>Anahtar teslim fiyat = vergisiz fiyat + ÖTV + KDV</code></p>
-<p>Oran, matrahın tamamına uygulanır; gelir vergisindeki gibi dilim dilim hesaplanmaz. Bu nedenle matrah bir sınırı birkaç lira aştığında ÖTV oranı ve fiyat sıçrar.</p>
+<p>Oran matrahın tamamına uygulanır, dilim dilim hesaplanmaz; matrah bir sınırı birkaç lira aştığında fiyat sıçrar.</p>
 
 <h2>2026'da uygulanan oranlar</h2>
 <p>Oran ve matrah sınırları 23 Temmuz 2025 tarihli ve 10115 sayılı Cumhurbaşkanı Kararıyla belirlenmiştir (Resmî Gazete 24.07.2025). Sınırlar "aşmayanlar" ifadesiyle yazıldığından sınır tutarı alt dilime dahildir.</p>
@@ -42,7 +42,7 @@ return [
 <p>Şarj edilebilir hibrit satırları; ağırlıklı birleşik CO₂ emisyonu 25 g/km'nin altında ve eşdeğer elektrikli menzili en az 70 km olan araçlar içindir. Karar, 1.600–1.800 cm³ şarj edilebilir hibritlerde 1.350.000 TL'yi aşan matrah ile 1.800 cm³'ü aşanlar için ayrı satır içermez. Bu durumlarda araç tahmini bir oran uygulamaz, sonuç yerine "Kararda satır yok" uyarısı gösterir.</p>
 
 <h2>Asgari ÖTV tutarı</h2>
-<p>7590 sayılı Kanunun 14. maddesiyle (Resmî Gazete 31.07.2026, 33326) ÖTV Kanununun 12. maddesine eklenen hükme göre 31 Temmuz 2026'dan itibaren 87.03'teki otomobillerde oranla hesaplanan ÖTV <strong>100.000 TL'den az olamaz</strong> (L sınıfı araçlarda 30.000 TL). Bu taban, düşük oranlı ve düşük fiyatlı elektrikli araçlarda etkilidir: vergisiz fiyatı 400.000 TL'nin altındaki %25 oranlı bir elektrikli araçta ÖTV 100.000 TL'ye tamamlanır (2026 tutarıyla).</p>
+<p>7590 sayılı Kanunun 14. maddesiyle (Resmî Gazete 31.07.2026, 33326) ÖTV Kanununun 12. maddesine eklenen hükme göre 31 Temmuz 2026'dan itibaren 87.03'teki otomobillerde oranla hesaplanan ÖTV <strong>100.000 TL'den az olamaz</strong> (L sınıfı araçlarda 30.000 TL). Taban en çok ucuz elektrikli araçları etkiler: vergisiz fiyatı 400.000 TL'nin altındaki %25 oranlı bir elektrikli araçta ÖTV 100.000 TL'ye tamamlanır (2026 tutarıyla).</p>
 <p>Asgari tutarlar her yıl bir önceki yıl için Vergi Usul Kanununa göre belirlenen yeniden değerleme oranında artırılır ve 100 TL'yi aşmayan kesirler dikkate alınmaz. 2026 yılı yeniden değerleme oranı %27,83 olarak ilan edildiğinden (599 Sıra No. VUK Genel Tebliği, Resmî Gazete 24.11.2026, 33440) asgari tutar <strong>01.01.2027'den itibaren 127.800 TL</strong>'dir (100.000 × 1,2783 = 127.830 TL; kesir atılarak). L sınıfı araçlarda aynı hesapla 38.300 TL olur. Cumhurbaşkanı, aynı maddeye eklenen (ç) bendiyle bu tutarları 10 katına kadar artırmaya veya sıfıra indirmeye yetkilidir. Araç, hesap tarihinde (seçili dönem; seçim yoksa bugün) yürürlükte olan tutarı uygular.</p>
 
 <h2>Örnek hesaplamalar</h2>
@@ -80,14 +80,14 @@ return [
 <ul>
 <li>Cumhurbaşkanı oranları ve matrah sınırlarını kararla değiştirebilir. Satın alma öncesi güncel oranı satıcıdan veya Gelir İdaresinin ÖTV (II) sayılı liste sayfasından kontrol edin.</li>
 <li>Engelli bireylere yönelik ÖTV istisnası, ticari taşıt ve ikinci el araç işlemleri bu hesaplamanın kapsamı dışındadır.</li>
-<li>Noter, tescil ve plaka harçları, trafik sigortası ve motorlu taşıtlar vergisi anahtar teslim fiyata dahil değildir. Yıllık vergiyi <a href="/araclar/mtv-hesaplama">MTV hesaplama</a> aracıyla görebilirsiniz.</li>
+<li>Noter, tescil ve plaka harçları, trafik sigortası ve motorlu taşıtlar vergisi anahtar teslim fiyata dahil değildir; yıllık vergi için <a href="/araclar/mtv-hesaplama">MTV hesaplama</a> aracına bakın.</li>
 </ul>
 
 <h2>Kapsam ve yorum notları</h2>
 <ul>
-<li>Şarj edilebilir hibritlerde Kararda satırı bulunmayan durumlar (1.600–1.800 cm³ ve matrahı 1.350.000 TL'yi aşanlar ile 1.800 cm³'ü aşanlar) için araç hesap yapmaz. Bu araçlara genel veya hibrit satırların mı uygulanacağı konusunda Gelir İdaresinin yayımlanmış bir özelgesi ya da duyurusu bulunamamıştır; oranı satıcıdan veya özelge yoluyla Gelir İdaresinden teyit edin.</li>
+<li>Şarj edilebilir hibritlerde Kararda satırı bulunmayan durumlar (1.600–1.800 cm³ ve matrahı 1.350.000 TL'yi aşanlar ile 1.800 cm³'ü aşanlar) için araç hesap yapmaz. Bu konuda yayımlanmış özelge ya da duyuru bulunamamıştır; oranı satıcıdan veya özelgeyle teyit edin.</li>
 <li>Araç yalnız L sınıfı dışındaki binek otomobiller için asgari tutarı (2026'da 100.000 TL, 2027'de 127.800 TL) uygular. L sınıfı araçlardaki 30.000 TL asgari tutar ile asgari tutarın uygulanmadığı araçlar (içten yanmalı motorlu ve elektrik motor gücü 4 kW'ın altındaki L sınıfı araçlar, T sınıfı araçlar) kapsam dışıdır.</li>
-<li>Asgari tutar her yıl bir önceki yılın yeniden değerleme oranında artırılır: 31.07.2026–31.12.2026 arasında 100.000 TL, 01.01.2027'den itibaren 127.800 TL uygulanır (2026 yeniden değerleme oranı %27,83). Cumhurbaşkanı farklı bir tutar belirlerse araç o tutarla güncellenir.</li>
+<li>Asgari tutar her yıl bir önceki yılın yeniden değerleme oranında artırılır: 31.07.2026–31.12.2026 arasında 100.000 TL, 01.01.2027'den itibaren 127.800 TL uygulanır (2026 yeniden değerleme oranı %27,83).</li>
 <li>Motosiklet oranları Gelir İdaresinin yayımladığı güncel (II) sayılı listeden (31.07.2026 sürümü) alınmıştır; 02.12.2026 itibarıyla 87.11 oranlarını değiştiren yeni bir karar bulunamamıştır. Engelli bireylere yönelik istisna ve ikinci el motosiklet satışları kapsam dışıdır.</li>
 <li>10115 sayılı Cumhurbaşkanı Kararından sonra 87.03 oranlarını veya matrah sınırlarını değiştiren bir karar bulunamamıştır (son tarama: 02.12.2026).</li>
 </ul>

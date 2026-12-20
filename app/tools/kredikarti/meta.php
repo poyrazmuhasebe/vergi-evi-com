@@ -31,9 +31,9 @@ return [
 </ol>
 
 <h2>TCMB azami oranları ve asgari ödeme</h2>
-<p>Bankaların uygulayabileceği en yüksek aylık akdi ve gecikme faiz oranlarını TCMB her ay ilan eder (genellikle ayın son haftasında, izleyen ayın ilk gününden geçerli); aracın oran tablosu bu ilanlara göre her ay güncellenir. Aşağıdaki tablo bugün yürürlükteki oranları ({{kredikarti:baslangic}} tarihinden itibaren) ve bir önceki dönemi gösterir. Oran, ekstredeki dönem borcunun tutarına göre üç dilimde belirlenir: {{kredikarti:sinir-1}} TL altı, {{kredikarti:sinir-1}}–{{kredikarti:sinir-2}} TL ve {{kredikarti:sinir-2}} TL üzeri. Kurumsal kartlarda borç tutarına bakılmaksızın en üst dilim uygulanır.</p>
+<p>Bankaların uygulayabileceği en yüksek aylık akdi ve gecikme faiz oranlarını TCMB her ay ilan eder (genellikle ayın son haftasında, izleyen ayın ilk gününden geçerli); araç tablosu buna göre güncellenir. Aşağıdaki tablo bugün yürürlükteki oranları ({{kredikarti:baslangic}} tarihinden itibaren) ve bir önceki dönemi gösterir. Oran, ekstredeki dönem borcunun tutarına göre üç dilimde belirlenir: {{kredikarti:sinir-1}} TL altı, {{kredikarti:sinir-1}}–{{kredikarti:sinir-2}} TL ve {{kredikarti:sinir-2}} TL üzeri. Kurumsal kartlarda borç tutarına bakılmaksızın en üst dilim uygulanır.</p>
 {{tablo:kredikarti}}
-<p>Asgari ödeme oranı kartın toplam limitine göre BDDK kararıyla belirlenir. 19.11.2026 tarihli ve 11605 sayılı Kurul Kararına göre limiti 100.000 TL ve altındaki kartlarda dönem borcunun %20'si, 100.000 TL'nin üzerinde olup 200.000 TL'yi aşmayan kartlarda %30'u, 200.000 TL'nin üzerindeki kartlarda %40'ı asgari ödeme tutarıdır. Kararda ayrı bir yürürlük tarihi yoktur; bankalar geçişi farklı tarihlerde yapabilir, ekstrenizdeki oranı kontrol edin. Bu karardan önce 01.10.2026 tarihli ve 11581 sayılı Kararla 100.000 TL'ye kadar %20, üzerinde %40 uygulanıyordu. Araç, hesap kesim tarihinde yürürlükte olan oranı seçer; ekstrenizdeki oran farklıysa elle yazabilirsiniz.</p>
+<p>Asgari ödeme oranı kartın toplam limitine göre BDDK kararıyla belirlenir. 19.11.2026 tarihli ve 11605 sayılı Kurul Kararına göre limiti 100.000 TL ve altındaki kartlarda dönem borcunun %20'si, 100.000 TL'nin üzerinde olup 200.000 TL'yi aşmayan kartlarda %30'u, 200.000 TL'nin üzerindeki kartlarda %40'ı asgari ödeme tutarıdır. Kararda yürürlük tarihi olmadığından bankalar geçişi farklı tarihlerde yapabilir. Bu karardan önce 01.10.2026 tarihli ve 11581 sayılı Kararla 100.000 TL'ye kadar %20, üzerinde %40 uygulanıyordu. Araç hesap kesim tarihindeki oranı seçer; ekstrenizde farklıysa elle yazın.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Kasım 2026 ekstresi örneği (01.01–30.11.2026 oranlarıyla hazırlanmış sabit örnektir): hesap kesim tarihi 25.11.2026, dönem borcu <strong>45.000,00 TL</strong>, kart limiti 120.000 TL, son ödeme tarihine kadar ödenen 10.000,00 TL; kesim ile son ödeme arası 10 gün, son ödeme ile sonraki kesim arası 20 gün.</p>
@@ -54,10 +54,10 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>TCMB oranları azami sınırdır; bankanız daha düşük oran uygulayabilir. Ekstrenizdeki oranlarla hesaplamak için "Bankamın oranları" seçeneğini kullanın.</li>
-<li>Bankalar gün sayısını takvim üzerinden sayar; ekstrenizdeki hesap kesim ve son ödeme tarihlerine göre gün sayılarını değiştirin.</li>
+<li>TCMB oranları azami sınırdır; bankanız daha düşük uyguluyorsa "Bankamın oranları" seçeneğini kullanın.</li>
+<li>Bankalar günleri takvimden sayar; gün sayılarını ekstrenizdeki tarihlere göre girin.</li>
 <li>Nakit avans, taksitli nakit avans ve kredili mevduat hesabı için TCMB tablosunda ayrı bir sütun vardır; bugün yürürlükteki dönemde (başlangıç {{kredikarti:baslangic}}) bu oran en yüksek dilimle aynıdır: akdi %{{kredikarti:akdi-3}}, gecikme %{{kredikarti:gecikme-3}}. Bu araç alışveriş borcunu hesaplar. Yabancı para kartlarda oranlar farklıdır.</li>
-<li>Önceki dönemden devreden faiz ve vergiler yeni dönem borcunun parçasıdır; araç tek bir ekstre dönemini hesaplar.</li>
+<li>Devreden faiz ve vergiler yeni dönem borcuna girer; araç tek ekstre dönemini hesaplar.</li>
 <li>KKDF ve BSMV oranları <a href="/araclar/kredi-hesaplama">kredi hesaplama</a> aracıyla aynı ortak parametreden okunur.</li>
 <li>Önceki aylarda geçerli azami oranlar için <a href="/oranlar/kredi-karti-azami-faiz-oranlari">kredi kartı azami faiz oranları</a> sayfasına bakabilirsiniz.</li>
 </ul>

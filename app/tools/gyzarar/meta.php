@@ -11,13 +11,13 @@ return [
     'intro' => 'Beyan edilen zarar, geçmiş yıl zararı olarak izleyen beş yılın kazancından indirilebilir; mahsup en eski yıldan başlar, süresinde kullanılamayan zarar kaybolur.',
     'content' => <<<'HTML'
 <h2>Geçmiş yıl zararı nasıl mahsup edilir?</h2>
-<p>Kurumlar vergisi mükellefleri, bir hesap döneminde oluşan beyan edilmiş zararı izleyen beş hesap döneminin kazancından indirebilir (5520 sayılı Kurumlar Vergisi Kanunu md. 9/1-a). Gelir vergisinde ticari, zirai ve serbest meslek kazancı zararları için de aynı beş yıllık süre geçerlidir (193 sayılı Gelir Vergisi Kanunu md. 88). Süre içinde kullanılamayan zarar kaybolur; beş yıldan fazla nakledilemez.</p>
+<p>Kurumlar vergisi mükellefleri, bir hesap döneminde oluşan beyan edilmiş zararı izleyen beş hesap döneminin kazancından indirebilir (5520 sayılı Kurumlar Vergisi Kanunu md. 9/1-a). Gelir vergisinde ticari, zirai ve serbest meslek kazancı zararları için de aynı beş yıllık süre geçerlidir (193 sayılı Gelir Vergisi Kanunu md. 88). Süresinde kullanılmayan zarar kaybolur.</p>
 <p>Uygulamada iki kural belirleyicidir:</p>
 <ul>
 <li><strong>Süre:</strong> Y yılının zararı en geç Y + 5 yılının kazancından mahsup edilebilir. 2021 zararının son mahsup yılı 2026'dır; 2020 zararının süresi 2025 sonunda dolmuştur.</li>
-<li><strong>Sıra:</strong> Birden fazla yılın zararı varsa önce en eski yılın zararı mahsup edilir. Bu, süresi önce dolacak zararın kaybolmasını önler ve beyanname eki zarar tablosunun da düzenleniş biçimidir.</li>
+<li><strong>Sıra:</strong> Birden fazla yılın zararı varsa önce en eski yılın zararı mahsup edilir. Böylece süresi önce dolacak zarar kaybolmaz; beyanname eki zarar tablosu da böyle düzenlenir.</li>
 </ul>
-<p>Mahsup, cari dönem kazancıyla sınırlıdır: kazanç zararların toplamından azsa kalan zarar, süresi dolmadıysa sonraki yıla devreder. Cari dönem de zararla kapanmışsa o yıl mahsup yapılmaz ve dönem zararı listeye eklenerek beş yıllık süresi işlemeye başlar.</p>
+<p>Mahsup cari kazançla sınırlıdır; kalan zarar, süresi dolmadıysa sonraki yıla devreder. Cari dönem zararla kapanırsa mahsup yapılmaz, dönem zararı listeye eklenir ve beş yıllık süresi başlar.</p>
 
 <h2>Formül</h2>
 <ul>
@@ -40,18 +40,18 @@ return [
 <tr><td><strong>Toplam</strong></td><td><strong>3.800.000,00</strong></td><td><strong>3.000.000,00</strong></td><td><strong>500.000,00</strong></td><td><strong>300.000,00</strong></td></tr>
 </tbody>
 </table>
-<p>2020 zararının beş yıllık süresi 2025 sonunda dolduğu için 2026 kazancından indirilemez. Kazanç önce 2021 zararının kalan 800.000 TL'sine, sonra 2023 zararına, en son 2025 zararına ayrılır. Mahsup sonrası kazanç sıfırdır; 2025 zararının 300.000 TL'si 2030'a kadar devreder. Aynı şirket 2021 zararını bu yıl kullanmasaydı 800.000 TL'lik kısım 2026 sonunda kaybolurdu.</p>
+<p>2020 zararının beş yıllık süresi 2025 sonunda dolduğu için 2026 kazancından indirilemez. Kazanç sırayla 2021 zararının kalan 800.000 TL'sine, 2023 ve 2025 zararlarına ayrılır; mahsup sonrası kazanç sıfırdır, 2025 zararının 300.000 TL'si 2030'a kadar devreder. Aynı şirket 2021 zararını bu yıl kullanmasaydı 800.000 TL'lik kısım 2026 sonunda kaybolurdu.</p>
 
 <h2>Devir, bölünme ve yurt dışı zararlar</h2>
 <ul>
-<li><strong>Devir ve tam bölünme:</strong> Devralınan veya bölünen kurumun zararları, devralan kurumca yalnızca kanunda sayılan şartlarla indirilebilir (KVK md. 9/1-a): devralınan kurumun son beş yıla ait kurumlar vergisi beyannamelerinin kanuni süresinde verilmiş olması, devralınan kurumun faaliyetinin devir tarihinden itibaren en az beş yıl sürdürülmesi ve indirilecek zararın devralınan kurumun devir tarihindeki öz sermaye tutarını aşmaması. Tam bölünmede bölünen kurumun zararı, devralan kuruma geçen varlıkların bölünen kurumun öz sermayesine oranıyla sınırlı olarak indirilebilir. Zararın süresi, ilk doğduğu yıldan itibaren işlemeye devam eder.</li>
+<li><strong>Devir ve tam bölünme:</strong> Devralınan veya bölünen kurumun zararları, devralan kurumca yalnızca kanunda sayılan şartlarla indirilebilir (KVK md. 9/1-a): devralınan kurumun son beş yıla ait kurumlar vergisi beyannamelerinin kanuni süresinde verilmiş olması, devralınan kurumun faaliyetinin devir tarihinden itibaren en az beş yıl sürdürülmesi ve indirilecek zararın devralınan kurumun devir tarihindeki öz sermaye tutarını aşmaması. Tam bölünmede bölünen kurumun zararı, devralan kuruma geçen varlıkların bölünen kurumun öz sermayesine oranıyla sınırlı olarak indirilebilir. Süre zararın doğduğu yıldan işlemeye devam eder.</li>
 <li><strong>Yurt dışı faaliyet zararları:</strong> Yurt dışı şube ve faaliyet zararlarının indirilebilmesi için zararın ilgili ülke mevzuatına göre denetim raporuyla belgelenmesi gerekir; kazancı Türkiye'de istisna olan faaliyetlerin zararları mahsup edilemez (KVK md. 9/1-b).</li>
 </ul>
 <p>Bu araç kısıtları hesaplamaz; devralınan zararları ayrı satırda, kendi yılıyla ve kısıt sonrası tutarıyla girin.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Yalnızca beyan edilmiş zarar mahsup edilir. İnceleme sonucunda azaltılan zarar varsa düzeltilmiş tutarı girin.</li>
+<li>Yalnız beyan edilmiş zarar mahsup edilir; incelemede azaltılan zararın düzeltilmiş tutarını girin.</li>
 <li>Geçici vergi dönemlerinde de geçmiş yıl zararı mahsup edilebilir; dönem kazancı yetmezse kalan zarar yıllık beyannamede kullanılır.</li>
 <li>Asgari kurumlar vergisinde mahsup edilen zararın asgari matrahtan düşülüp düşülmeyeceği ayrı bir konudur; asgari kurumlar vergisi aracında iki yöntem de seçilebilir.</li>
 <li>Gelir vergisinde, ticari kazanç zararı önce aynı yılın diğer beyan edilen gelirlerinden indirilir; kalan zarar izleyen yıllara devreder (GVK md. 88).</li>

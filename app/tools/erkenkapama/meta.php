@@ -11,7 +11,7 @@ return [
     'intro' => 'Krediyi erken kapatan tüketici gelecek taksitlerin içindeki faizi ödemez; erken kapama tutarı esas olarak kalan anapara ile varsa erken ödeme tazminatıdır.',
     'content' => <<<'HTML'
 <h2>Krediyi erken kapatınca ne ödenir?</h2>
-<p>6502 sayılı Tüketicinin Korunması Hakkında Kanun, tüketiciye kredisini vadesinden önce kısmen ya da tamamen ödeme hakkı tanır. Tüketici kredilerinde 27. madde, konut kredilerinde 37. madde uyarınca kredi veren, erken ödenen tutara göre <strong>tüm faiz ve diğer maliyet unsurlarından indirim yapmak</strong> zorundadır. Yani erken kapamada gelecek taksitlerin içindeki faiz ödenmez; esas olarak kalan anapara ödenir.</p>
+<p>6502 sayılı Tüketicinin Korunması Hakkında Kanun, tüketiciye kredisini vadesinden önce kısmen ya da tamamen ödeme hakkı tanır. Tüketici kredilerinde 27. madde, konut kredilerinde 37. madde uyarınca kredi veren, erken ödenen tutara göre <strong>tüm faiz ve diğer maliyet unsurlarından indirim yapmak</strong> zorundadır. Gelecek taksitlerin faizi ödenmez; esas olarak kalan anapara ödenir.</p>
 <p>Tüketici kredilerinde Tüketici Kredisi Sözleşmeleri Yönetmeliği'nin 16. maddesi uygulanır; bu yönetmelik md. 2/5-a ile konut finansmanı kredilerini kapsam dışı bırakır, konut kredilerinde Konut Finansmanı Sözleşmeleri Yönetmeliği uygulanır. Araç her iki kredi türünde de erken ödeme tutarını aynı yöntemle bulur: borcun tamamı</p>
 <ul>
 <li><strong>Taksit tarihinde</strong> kapatılıyorsa, o gün vadesi gelen taksit ödendikten sonra kalan anapara ödenir.</li>
@@ -32,10 +32,10 @@ return [
 
 <h2>Hesap yöntemi</h2>
 <ol>
-<li>Eşit taksitli ödeme planı kurulur. Tüketici kredilerinde faiz üzerinden %15 KKDF ve %15 BSMV alınır ve taksite eklenir; bu yüzden taksit, <code>aylık faiz × (1 + KKDF + BSMV)</code> brüt oranıyla bulunur. Konut finansmanı kredilerinde KKDF alınmaz; BSMV istisnası ise yalnız kredinin kullanıldığı tarihte üzerine kayıtlı konutu olmayan tüketicilere kullandırılan konut kredileri içindir (6802 sayılı Kanun md. 29/1-y, 7491 sayılı Kanunla değişik). Araç konut kredisini vergisiz hesaplar; başka konutunuz olduğu için banka BSMV yansıtıyorsa sonuç bankanın hesabından farklı çıkar.</li>
+<li>Eşit taksitli ödeme planı kurulur. Tüketici kredilerinde faiz üzerinden %15 KKDF ve %15 BSMV alınır ve taksite eklenir; bu yüzden taksit, <code>aylık faiz × (1 + KKDF + BSMV)</code> brüt oranıyla bulunur. Konut finansmanı kredilerinde KKDF alınmaz; BSMV istisnası ise yalnız kredinin kullanıldığı tarihte üzerine kayıtlı konutu olmayan tüketicilere kullandırılan konut kredileri içindir (6802 sayılı Kanun md. 29/1-y, 7491 sayılı Kanunla değişik). Araç konut kredisini vergisiz hesaplar; banka BSMV yansıtıyorsa sonuç farklı çıkar.</li>
 <li>Her ay faiz kalan anapara üzerinden hesaplanır; taksitten faiz ve vergiler düşülerek anapara ödemesi bulunur.</li>
 <li>Ödenen taksitlerden sonraki kalan anaparaya işleyen faiz (<code>kalan anapara × aylık faiz × gün ÷ 30</code>), vergileri ve varsa tazminat eklenerek kapama tutarı bulunur.</li>
-<li>Kapama tutarı, plana göre ödenecek kalan taksitlerin toplamıyla karşılaştırılarak faiz indirimi gösterilir.</li>
+<li>Kapama tutarı kalan taksitlerin toplamıyla karşılaştırılır; aradaki fark faiz indirimidir.</li>
 </ol>
 
 <h2>Örnek hesaplamalar</h2>
@@ -50,10 +50,10 @@ return [
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
-<li>Sonuç, eşit taksitli plana göre yapılan bir tahmindir. Bankanızın ödeme planındaki kalan anapara ve gün sayımı esas alınır; kuruş düzeyinde fark çıkabilir. Kesin tutarı bankadan erken kapama yazısıyla isteyin.</li>
+<li>Sonuç eşit taksitli plana göre tahmindir; bankanın kalan anapara ve gün sayımı esastır, kuruş farkı çıkabilir. Kesin tutarı bankadan erken kapama yazısıyla isteyin.</li>
 <li>Erken ödemede yapılacak indirimin hesabında tüketicinin ödemeyi yaptığı tarih esas alınır; bu tarih tüketici aleyhine olacak şekilde değiştirilemez (Tüketici Kredisi Sözleşmeleri Yönetmeliği md. 15/2).</li>
-<li>Kısmi erken ödemede kalan anapara azalır; banka taksit tutarını düşürebilir ya da vadeyi kısaltabilir. Bu araç borcun tamamının kapatılmasını hesaplar.</li>
-<li>Kredi bağlantılı hayat sigortasında, kredi erken kapatıldığında kalan süreye ait prim iadesi ayrıca sigorta şirketinden talep edilebilir.</li>
+<li>Kısmi erken ödemede banka taksiti düşürebilir ya da vadeyi kısaltabilir; bu araç borcun tamamının kapatılmasını hesaplar.</li>
+<li>Kredi bağlantılı hayat sigortasında kalan sürenin prim iadesi sigorta şirketinden ayrıca istenebilir.</li>
 </ul>
 <p>Yeni bir kredinin taksitini ve ödeme planını çıkarmak için <a href="/araclar/kredi-hesaplama">kredi hesaplama</a> aracını kullanabilirsiniz.</p>
 
