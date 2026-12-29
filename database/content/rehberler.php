@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Rehber sayfaları (/rehber/{slug}).
  * Bölüm B (589 ve 509 Sıra No.lu VUK Genel Tebliğleri, VUK md. 353, 588 Sıra No.lu tebliğ tutarları).
- * Son kontrol: 22.11.2026 (şirket kuruluşu rehberleri: 01.12.2026; bilanço esasına geçiş: 15.12.2026; bilgi fişi ve e-dönüşüm bedeli rehberleri ile kâğıt fatura ve şirket kuruluşu rehberlerindeki bilgi fişi cümleleri: 17.12.2026; %18 tecil rehberi: 17.12.2026). Araştırma notunda [DOĞRULA] etiketli maddeler kesin bilgi olarak yazılmamıştır.
+ * Son kontrol: 22.11.2026 (şirket kuruluşu rehberleri: 01.12.2026; bilanço esasına geçiş: 15.12.2026; bilgi fişi ve e-dönüşüm bedeli rehberleri ile kâğıt fatura ve şirket kuruluşu rehberlerindeki bilgi fişi cümleleri: 17.12.2026; %18 tecil rehberi: 17.12.2026; elektronik pay ve karar defteri rehberi: 22.12.2026). Araştırma notunda [DOĞRULA] etiketli maddeler kesin bilgi olarak yazılmamıştır.
  * Dönüş: slug => [başlık, içerik, sıra]
  */
 return [
@@ -49,6 +49,7 @@ return [
 <li>Bir takvim yılı içinde kesilecek cezanın üst sınırı: 17.000.000 TL.</li>
 </ul>
 <p>Vergi mükellefi olmayan bir alıcının belge almaması halinde ise 8.700 TL ceza uygulanır (yıllık üst sınır 87.000 TL). 2027 tutarları, 2026 yılı yeniden değerleme oranına göre belirlenip ilan edildiğinde değişecektir.</p>
+<p>1 Ocak 2027'de başlayan diğer kurallar <a href="/rehber/2027de-neler-degisiyor">2027'de neler değişiyor</a> rehberinde.</p>
 <h2>Netleşmemiş konular</h2>
 <p>598 Sıra No.lu VUK Genel Tebliği ile 1 Ocak 2027'den itibaren e-Belge mevzuatındaki "bilgi fişi" tanımı ve bilgi fişinin e-Arşiv fatura çıktısı ya da sevk irsaliyesi yerine kullanılabildiği haller kaldırılmıştır. Perakende satışlarda verilen yazar kasa (ÖKC) fişi ve perakende satış fişi ise kaldırılmamıştır. Ayrıntılar <a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a> rehberindedir. Fatura düzenleme sınırının e-Arşiv zorunluluğuyla birlikte nasıl yorumlanacağı da bu rehberin kapsamında kesin bilgi olarak verilmemiştir.</p>
 <h2>Kaynaklar</h2>
@@ -73,6 +74,7 @@ HTML, 10],
 <tr><td>e-Arşiv faturalı satışta malın yanında taşınan belge</td><td>e-Arşiv fatura çıktısı ya da ÖKC'den alınan fatura bilgi fişi</td><td>Yalnız e-Arşiv fatura çıktısı</td></tr>
 <tr><td>e-SMM, e-Müstahsil, e-Gider Pusulası yerine YN ÖKC bilgi fişi</td><td>Belirli şartlarla kâğıt nüsha yerine geçebiliyordu</td><td>Bu imkân kaldırıldı</td></tr>
 <tr><td>Sinemalar</td><td>e-Bilet ve YN ÖKC'den e-Bilet bilgi fişi, aylık satış raporu</td><td>Yalnız e-Bilet</td></tr>
+<tr><td>Ödemesi e-Belge düzenleyebilen YN ÖKC'den alınan e-Belgenin kâğıt çıktısı</td><td>Aynı cihazdan çıktı zorunluluğu yok</td><td>Aynı cihazdan kâğıt çıktı zorunlu (600 Sıra No.lu Tebliğ)</td></tr>
 <tr><td>Perakende satışta yazar kasa (ÖKC) fişi</td><td>Veriliyor</td><td>598 Sıra No.lu Tebliğ ile değişmedi</td></tr>
 </tbody>
 </table>
@@ -105,6 +107,7 @@ HTML, 10],
 <li><strong>Kasanızı kontrol edin.</strong> Yetkili servisinize cihazınızın e-Belge düzenleme izni olan bir YN ÖKC olup olmadığını ve hangi belge türlerini düzenleyebildiğini sorun.</li>
 <li><strong>Sevkiyat akışını değiştirin.</strong> e-Arşiv faturalı satışta malın yanına bilgi fişi koyuyorsanız, 1 Ocak 2027'den itibaren e-Arşiv faturanın kâğıt çıktısını koyun ya da sevk irsaliyesi veya e-İrsaliye düzenleyin.</li>
 <li><strong>e-SMM, e-Müstahsil ve e-Gider Pusulası çıktısını hazırlayın.</strong> Bilgi fişini bu belgelerin kâğıt nüshası yerine veriyorsanız, belgenin kendi çıktısına ya da elektronik iletimine geçin. Tutarlar için <a href="/araclar/gider-pusulasi-hesaplama">gider pusulası hesaplama</a>.</li>
+<li><strong>Kasadan e-Belge çıktısı verin.</strong> 600 Sıra No.lu Tebliğ'e göre ödeme, e-Belge düzenleyebilen bir YN ÖKC'den alındığında cihazda düzenlenen e-Belgenin kâğıt çıktısı 1 Ocak 2027'den itibaren aynı cihazdan basılıp alıcıya verilir. Ödemenin nakit ya da kartla yapılması sonucu değiştirmez.</li>
 <li><strong>Zorunluluğunuzu doğrulayın.</strong> Hangi e-Belgeye tabi olduğunuzu <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> gösterir. Genel çerçeve <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberinde.</li>
 </ol>
 <h2>Alıcılar için ne değişiyor?</h2>
@@ -120,6 +123,7 @@ HTML, 10],
 <h2>Kaynaklar</h2>
 <ul>
 <li>598 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-2.htm">Resmî Gazete 24.11.2026, sayı 33440</a>)</li>
+<li>600 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-5.htm">Resmî Gazete 16.12.2026, sayı 33462</a>), 435 Sıra No.lu Tebliğ'i değiştirir</li>
 <li>593 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 08.05.2026, sayı 33247)</li>
 <li>509 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 19.10.2019, sayı 30923, değişiklikleriyle)</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a>, md. 232 ve 353</li>
@@ -127,7 +131,7 @@ HTML, 10],
 <li>TÜRMOB sirküleri, 25.11.2026, sayı 127</li>
 <li><a href="https://ismmmo.org.tr/MevzuatSirkulerleri/25112026_mevzuat_sirkuleri_88-1.pdf">İSMMMO mevzuat sirküleri 2026/88-1</a>, 25.11.2026</li>
 </ul>
-<p>Son kontrol: 17.12.2026</p>
+<p>Son kontrol: 24.12.2026</p>
 HTML, 15],
     'vergi-sgk-borcu-yuzde-18-tecil' => ['Vergi ve SGK Borcuna %18 Tecil Faizi: 72 Ay Taksit 2027', <<<'HTML'
 <p>Evet: 30 Kasım 2026 ve öncesinde vadesi gelmiş vergi borçları ile Kasım 2026 ve öncesine ait SGK prim borçları, yıllık %18 tecil faiziyle 72 aya kadar taksitlendirilebilir. Vergi dairesinde son başvuru günü 5 Şubat 2027, SGK'da ise başvuru ve ilk taksit ödemesi için son gün 1 Şubat 2027'dir.</p>
@@ -254,8 +258,8 @@ HTML, 3],
 <li><strong>2026 iş hacmini yıl sonu tahminiyle hesaplayın.</strong> Kesin rakam 31 Aralık'ta belli olur; defter işlemleri ise yeni yıldan önce bitmelidir. 1 Ocak–15 Aralık arasındaki alış, satış ve hasılata yılın kalan günleri için tahmininizi ekleyin.</li>
 <li><strong>2025 iş hacmini de 2025 hadleriyle karşılaştırın.</strong> 2026 aşımı %20'yi geçmiyorsa sonucu 2025 belirler.</li>
 <li><strong>Geçiş gerekiyorsa e-Defter düzenini kurun.</strong> e-Defter başvurusu edefter.gov.tr üzerinden yapılır; başvuruda nitelikli elektronik sertifika (e-imza), mali mühür ya da Dijital Vergi Dairesi / e-Devlet şifresi kullanılabilir. Defter ve berat dosyaları e-imza ya da mali mühürle imzalanır ve Gelir İdaresinden uyumluluk onayı almış bir yazılım gerekir. Mükellef muvafakatname verirse defter ve berat dosyalarını yetkili meslek mensubu kendi mali mührü ya da e-imzasıyla da onaylayabilir.</li>
-<li><strong>Envanter defterine karar verin.</strong> Envanter defterini e-Defter olarak tutmayacaksanız kâğıt envanter defterini sınıf değiştirme tarihinden, yani 1.1.2027'den önce notere tasdik ettirin (VUK md. 220 ve 221/3).</li>
-<li><strong>Açılış envanterine hazırlanın.</strong> 31.12.2026 akşamı ya da 1.1.2027 sabahı stok sayımı yapın; cari hesap bakiyelerini, banka, kasa ve borç dökümlerini mutabakatla hazırlayın.</li>
+<li><strong>Envanter defterine karar verin.</strong> Envanter defterini e-Defter olarak tutmayacaksanız kâğıt envanter defterini sınıf değiştirme tarihinden, yani 1.1.2027'den önce notere tasdik ettirin (VUK md. 220 ve 221/3). Noterde ödeyeceğiniz tutarı <a href="/araclar/defter-tasdik-ucreti-hesaplama">defter tasdik ücreti hesaplama</a> aracında sayfa sayısına göre görebilirsiniz.</li>
+<li><strong>Açılış envanterine hazırlanın.</strong> 31.12.2026 akşamı ya da 1.1.2027 sabahı <a href="/rehber/yil-sonu-ve-yil-basi-muhasebe-islemleri-2027">stok sayımı yapın</a>; cari hesap bakiyelerini, banka, kasa ve borç dökümlerini mutabakatla hazırlayın.</li>
 <li><strong>Muhasebe ücretini yeniden konuşun.</strong> Bilanço esasında defter yükü artar; tarifedeki fark için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> aracına bakılabilir.</li>
 </ol>
 <h2>2027 hadleri ne olacak?</h2>
@@ -496,17 +500,17 @@ HTML, 30],
 <li>Esnaf sicili ve oda kaydı için odanın istediği belgeler; bazı meslek kollarında ustalık belgesi gibi mesleki yeterlilik belgesi aranabilir,</li>
 <li>Ruhsata tabi işlerde belediyenin başvuru ve beyan formu.</li>
 </ul>
-<h2>Bağ-Kur primi 2026</h2>
+<h2>Bağ-Kur primi 2026 ve 2027</h2>
 <p>Bağ-Kur primi, prime esas kazancın %35,75'idir: malullük, yaşlılık ve ölüm sigortası %21, kısa vadeli sigorta kolları %2,25, genel sağlık sigortası %12,5. Primini süresinde ödeyen ve prim borcu bulunmayan sigortalı için oranın 5 puanı Hazine'den karşılanır ve oran %30,75'e iner (5510 md. 81). Prime esas kazanç en az asgari ücret, en çok bunun 9 katıdır (md. 82).</p>
 <table>
-<thead><tr><th>2026 (asgari ücret 33.030 TL üzerinden)</th><th>Aylık prim</th></tr></thead>
+<thead><tr><th>Aylık tutar</th><th>2026 (asgari ücret 33.030 TL)</th><th>2027 (asgari ücret 42.966 TL)</th></tr></thead>
 <tbody>
-<tr><td>Tam oran (%35,75)</td><td>11.808,23 TL</td></tr>
-<tr><td>İndirimli oran (%30,75)</td><td>10.156,73 TL</td></tr>
-<tr><td>Prime esas kazanç üst sınırı</td><td>297.270 TL</td></tr>
+<tr><td>En düşük prim, tam oran (%35,75)</td><td>11.808,23 TL</td><td>15.360,35 TL</td></tr>
+<tr><td>En düşük prim, indirimli oran (%30,75)</td><td>10.156,73 TL</td><td>13.212,05 TL</td></tr>
+<tr><td>Prime esas kazanç üst sınırı</td><td>297.270 TL</td><td>386.694 TL</td></tr>
 </tbody>
 </table>
-<p>2027 tutarları yeni asgari ücretle birlikte değişecektir. Seçtiğiniz kazanca göre primi <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a> aracıyla hesaplayabilirsiniz. Birikmiş prim borcu için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme</a> aracı kullanılabilir.</p>
+<p>2027 sütunu 1 Ocak 2027'den itibaren geçerli asgari ücretle hesaplandı ({{yeniyil:kayit-asgari-ucret-2027}}). Seçtiğiniz kazanca göre primi <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a> aracıyla hesaplayabilirsiniz. Birikmiş prim borcu için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme</a> aracı kullanılabilir.</p>
 <h3>Genç girişimcinin Bağ-Kur desteği kaldırıldı</h3>
 <p>İlk kez işe başlayan genç girişimcinin Bağ-Kur primini bir yıl süreyle Hazine'nin karşıladığı düzenleme (5510 md. 81/1-k), 19.12.2025 tarihli Resmî Gazete'de yayımlanan 7566 sayılı Kanunun 23. maddesiyle yürürlükten kaldırıldı. Bugün işe başlayan genç girişimci Bağ-Kur primini ilk aydan itibaren kendisi öder; internette hâlâ "Bağ-Kur'u 1 yıl devlet öder" yazan içerikler eskimiştir. Kaldırılmadan önce desteğe hak kazanmış olanların kalan süresine ilişkin uygulamayı SGK'dan teyit edin. Aşağıdaki gelir vergisi istisnası ise sürüyor.</p>
 <h3>Sigortalı (4/a) çalışırken şahıs şirketi açmak</h3>
@@ -539,18 +543,18 @@ HTML, 30],
 <ul>
 <li><strong>Kâğıt fatura bitiyor:</strong> İşletme defteri ve basit usulde 1.1.2026–31.12.2026 tarihli faturalarda vergiler dahil 3.000 TL'ye kadar kâğıt fatura kullanılabilir. <strong>1.1.2027 ve sonrası</strong> tarihli faturaların tamamı tutarı ne olursa olsun e-Arşiv olarak düzenlenir (509 ve 589 Sıra No.lu VUK Genel Tebliğleri). Ayrıntılar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura 2027</a> rehberinde.</li>
 <li><strong>YN ÖKC ile e-Arşiv:</strong> 598 Sıra No.lu VUK Genel Tebliği'ne göre e-Arşiv uygulamasına dahil olmayanlar 1.1.2027'den itibaren faturalarını e-Belge düzenleme izni olan yeni nesil ödeme kaydedici cihaz (YN ÖKC), güvenli mobil ödeme ve elektronik belge yönetim sistemi ya da taksi mali cihazı üzerinden e-Arşiv olarak düzenleyebilecek; "bilgi fişi" tanımı ve bilgi fişinin e-Belge yerine kullanılabildiği haller kaldırıldı. Yazar kasa fişi kalkmıyor; ayrıntılar <a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a> rehberinde.</li>
-<li><strong>Hadler artacak:</strong> 2027'de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. Basit usul ve bilanço hadleri, 2027 için Aralık sonunda yayımlanacak tebliğlerle güncellenecek. Bu rehberdeki tutarlar 2026 tutarlarıdır.</li>
-<li><strong>Bağ-Kur ve genç girişimci tutarı:</strong> Bağ-Kur primi 2027 asgari ücretine, genç girişimci istisnası 2027 gelir vergisi tarifesinin ikinci dilimine göre değişecek.</li>
+<li><strong>Hadler artacak:</strong> 2027'de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. Basit usul ve bilanço hadleri, 2027 için Aralık sonunda yayımlanacak tebliğlerle güncellenecek. Bağ-Kur primi ve oda kayıt ücreti dışında bu rehberdeki tutarlar 2026 tutarlarıdır.</li>
+<li><strong>Bağ-Kur ve genç girişimci tutarı:</strong> En düşük Bağ-Kur primi indirimli 10.156,73 TL'den 13.212,05 TL'ye çıkar. Genç girişimci istisnasını 2027 gelir vergisi tarifesinin ikinci dilimi belirler.</li>
 </ul>
 <h2>İlk yıl masrafları</h2>
 <table>
 <thead><tr><th>Kalem</th><th>Tutar</th><th>Not</th></tr></thead>
 <tbody>
-<tr><td>Bağ-Kur primi</td><td>2026'da en az 10.156,73 TL/ay (indirimli)</td><td>4/a sigortalıysanız kural olarak ödenmez</td></tr>
+<tr><td>Bağ-Kur primi</td><td>İndirimli en az 10.156,73 TL/ay (2026), 13.212,05 TL/ay (2027)</td><td>4/a sigortalıysanız kural olarak ödenmez</td></tr>
 <tr><td>Muhasebe hizmeti</td><td>Sözleşmeye göre</td><td>Asgari ücret tarifesi için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a></td></tr>
 <tr><td>Ticaret siciline kayıt (tacir)</td><td>5.466,10 TL tescil harcı + 895,80 TL sicil tasdiknamesi harcı</td><td>Harçlar Kanunu (1) sayılı tarife C, 2026; tüm Türkiye'de aynı</td></tr>
 <tr><td>TTSG ticarete başlama ilanı</td><td>708 TL</td><td>İstanbul Ticaret Odası 2026 tablosuna göre; işi bırakma (terk) ilanı ücretsizdir (5174 sayılı Kanun md. 10)</td></tr>
-<tr><td>Oda kayıt ücreti ve aidat</td><td>Odaya göre değişir</td><td>Ticaret odasında kayıt ücreti brüt asgari ücretin %10'u ile %50'si arasındadır (5174 sayılı Kanun md. 24/2; 2026'da 3.303–16.515 TL). İstanbul Ticaret Odası 2026 tablosuna göre ilan gideri 250 TL. Esnaf sicili ve esnaf odası ücretlerini odanızdan öğrenin</td></tr>
+<tr><td>Oda kayıt ücreti ve aidat</td><td>Odaya göre değişir</td><td>Ticaret odasında kayıt ücreti brüt asgari ücretin %10'u ile %50'si arasındadır (5174 sayılı Kanun md. 24/2; 2026'da 3.303–16.515 TL, 2027'de 4.296,60–21.483 TL). İstanbul Ticaret Odası 2026 tablosuna göre ilan gideri 250 TL. Esnaf sicili ve esnaf odası ücretlerini odanızdan öğrenin</td></tr>
 <tr><td>İşyeri ruhsatı</td><td>Belediyeye göre değişir</td><td>Ruhsata tabi işlerde</td></tr>
 <tr><td>e-Arşiv fatura</td><td>GİB portalı ücretsiz</td><td>Özel entegratör tercih edilirse ücretli</td></tr>
 <tr><td>Ödeme kaydedici cihaz</td><td>Sağlayıcıya göre</td><td>Perakende satış yapanlarda</td></tr>
@@ -654,7 +658,7 @@ HTML, 40],
 <li><strong>Unvan, işletme konusu ve adres.</strong> Unvanda "limited şirket" ibaresi bulunur. Sözleşmede şunlar zorunludur: unvan ve merkez, işletme konusu, esas sermaye ile pay sayısı ve itibari değerleri, müdürlerin adı ve vatandaşlığı, ilanların nasıl yapılacağı (TTK md. 576). Merkez adresi için kira sözleşmesi şirket adına düzenlenecekse, şirket kiracı olarak işyeri kirasından %20 stopaj keser. Tutarları <a href="/araclar/kira-stopaji-hesaplama">kira stopajı hesaplama</a> aracıyla bulabilirsiniz.</li>
 <li><strong>MERSİS'te başvuru.</strong> Ticaret Bakanlığı'nın Merkezi Sicil Kayıt Sistemi'nde (MERSİS) şirket sözleşmesi ve kuruluş başvurusu hazırlanır. Ortakların, müdürlerin ve sermaye paylarının bilgileri bu aşamada girilir.</li>
 <li><strong>Sicil müdürlüğünde imza.</strong> Sözleşme, kurucular tarafından <strong>ticaret sicili müdürlüğünde yetkili personel huzurunda</strong> imzalanır. Noterde imza seçeneği 2018'de kaldırıldı (TTK md. 575). Sözleşme kâğıtlarından değerli kâğıt bedeli alınmaz. Müdürlerin imzaları kamu kurumlarının veri tabanlarından elektronik olarak alınır; kayıt bulunmazsa imza beyanı sicil müdürlüğüne verilir (TTK md. 40/2). Bu nedenle kuruluş için notere imza beyannamesi yaptırmak gerekmez.</li>
-<li><strong>Tescil ve ilan.</strong> Şirket, sözleşmenin imzalandığı tarihten itibaren <strong>30 gün</strong> içinde merkezinin bulunduğu ticaret siciline tescil ettirilir ve Türkiye Ticaret Sicili Gazetesi'nde ilan edilir (TTK md. 586–587). Tescil başvurusunu müdürlerin tümü imzalar. Kâğıt defterlerin açılış onayı da tescilde sicil müdürlüğünce yapılır; elektronik defterlerde açılış onayı aranmaz (TTK md. 64/3). Kuruluşun kaç günde tamamlanacağı kanunda belirlenmemiştir; randevu ve belge durumuna göre odadan odaya değişir.</li>
+<li><strong>Tescil ve ilan.</strong> Şirket, sözleşmenin imzalandığı tarihten itibaren <strong>30 gün</strong> içinde merkezinin bulunduğu ticaret siciline tescil ettirilir ve Türkiye Ticaret Sicili Gazetesi'nde ilan edilir (TTK md. 586–587). Tescil başvurusunu müdürlerin tümü imzalar. Pay defteri ile genel kurul toplantı ve müzakere defteri tescille birlikte Ticaret Bakanlığı'nın sisteminde <a href="/rehber/elektronik-pay-ve-karar-defteri-etds">elektronik olarak açılır</a>; bu defterlerde işlem yapacak kullanıcı kuruluş başvurusunda MERSİS'te ya da formla belirlenir. Kâğıt tutulacak defterlerin açılış onayını sicil müdürlüğü yapar, elektronik defterlerde onay aranmaz (TTK md. 64/3). Kuruluşun kaç günde tamamlanacağı kanunda belirlenmemiştir; randevu ve belge durumuna göre odadan odaya değişir.</li>
 <li><strong>Oda kaydı.</strong> Şirket, ticaret sicili müdürlüğünün bağlı olduğu ticaret veya ticaret ve sanayi odasına kaydolur. Kayıt ücreti ve yıllık aidat odaya ve sermayeye göre değişir; güncel tutarı ilgili odadan öğrenin.</li>
 <li><strong>Vergi dairesi.</strong> Sicil müdürlüğü tescil evrakının suretini vergi dairesine elektronik olarak gönderir ve şirketin işe başlama bildirimi yapılmış sayılır (VUK md. 153). Vergi dairesi yoklama yapabilir; mükellefiyet açılınca vergi levhası düzenlenir. Şirketin bağlı olduğu vergi dairesini <a href="/araclar/vergi-dairesi-kodlari">vergi dairesi kodları</a> sayfasında bulabilirsiniz.</li>
 <li><strong>İlk ay yapılacaklar.</strong> e-Defter ve e-Arşiv için mali mühür veya elektronik imza temin edilir; e-Arşiv düzeni kurulur; şirket banka hesabı açılır. İşçi çalıştırılacaksa SGK işyeri kaydı yapılır. Şirket kurumlar vergisi mükellefi olduğu için e-Tebligat sistemine dahil olmak zorundadır; başvuru, işe başlama tarihini izleyen 15 gün içinde Dijital Vergi Dairesi'nden yapılır (VUK md. 107/A; 596 Sıra No.lu VUK Genel Tebliği). Sisteme gelen tebligat, ulaştığı günü izleyen 5. günün sonunda yapılmış sayılır.</li>
@@ -686,13 +690,13 @@ HTML, 40],
 <tr><td>Sözleşme kâğıdı bedeli</td><td>Alınmaz</td><td>TTK md. 575</td></tr>
 <tr><td>TTSG kuruluş ilanı</td><td>Kelime başına 2,48 TL</td><td>İstanbul Ticaret Odası 2026 tablosuna göre; ilan tarifesi ülke genelinde tektir (5174 sayılı Kanun md. 71)</td></tr>
 <tr><td>Oda hizmet ücretleri</td><td>Odaya göre değişir</td><td>İstanbul Ticaret Odası 2026 tablosuna göre kuruluş tasdik 2.160 TL, defter tasdik 2.760 TL, ilan gideri 250 TL</td></tr>
-<tr><td>Oda kayıt ücreti</td><td>2026'da 3.303–16.515 TL arası</td><td>Brüt asgari ücretin %10'u ile %50'si arası (5174 sayılı Kanun md. 24/2); tutarı oda, sermayeye göre belirlediği dereceye göre hesaplar</td></tr>
+<tr><td>Oda kayıt ücreti</td><td>2026'da 3.303–16.515 TL, 2027'de 4.296,60–21.483 TL arası</td><td>Brüt asgari ücretin %10'u ile %50'si arası (5174 sayılı Kanun md. 24/2); tutarı oda, sermayeye göre belirlediği dereceye göre hesaplar</td></tr>
 <tr><td>Noter</td><td>Kuruluşta zorunlu değil</td><td>Vekâletname, pay devri gibi işlemlerde ücret doğar</td></tr>
 <tr><td>Mali mühür, e-imza</td><td>Sağlayıcıya göre</td><td>e-Defter ve e-Belge için</td></tr>
 <tr><td>Muhasebe hizmeti</td><td>Sözleşmeye göre</td><td>Asgari tarife için <a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a></td></tr>
 </tbody>
 </table>
-<p>Kuruluşta ticaret sicili harcı alınmaz (HK md. 123/2); İstanbul Ticaret Odası 2026 tablosuna göre kuruluşta müdür tescili için de ayrıca harç alınmaz. Ödenen tutarlar TTSG ilan bedeli ile odanın kuruluş tasdik, defter tasdik ve ilan gideri ücretleridir: İstanbul'da 50.000 TL sermaye ve 1.500 kelimelik ilanla Rekabet Kurumu payı dahil toplam 8.910 TL eder (oda kayıt ücreti hariç). Diğer odaların hizmet ücretleri farklıdır; kendi tutarlarınızla <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracını kullanabilirsiniz.</p>
+<p>Kuruluşta ticaret sicili harcı alınmaz (HK md. 123/2); İstanbul Ticaret Odası 2026 tablosuna göre kuruluşta müdür tescili için de ayrıca harç alınmaz. Ödenen tutarlar TTSG ilan bedeli ile odanın kuruluş tasdik, defter tasdik ve ilan gideri ücretleridir: İstanbul'da 50.000 TL sermaye ve 1.500 kelimelik ilanla Rekabet Kurumu payı dahil toplam 8.910 TL eder (oda kayıt ücreti hariç). Elektronik açılan defterler için onay ücreti alınmaz; hiç kâğıt defter tutmayacaksanız defter tasdik kalemini odaya sorun. Diğer odaların hizmet ücretleri farklıdır; kendi tutarlarınızla <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracını kullanabilirsiniz.</p>
 <h2>Limited şirketin vergileri ve beyannameleri</h2>
 <h3>Kurumlar vergisi ve asgari kurumlar vergisi</h3>
 <p>Limited şirketin kazancı <strong>%25</strong> oranında kurumlar vergisine tabidir. Bankalar, finans ve sigorta şirketleri gibi bazı kurumlar için oran %30'dur (KVK md. 32). Hesaplanan vergi, indirim ve istisnalardan önceki kazancın <strong>%10'undan</strong> az olamaz; bu asgari kurumlar vergisi geçici vergi dönemlerinde de uygulanır (KVK md. 32/C).</p>
@@ -713,7 +717,7 @@ HTML, 40],
 <p>Her ticaret şirketi birinci sınıf tüccardır ve defterini bilanço esasına göre tutar (VUK md. 177). 1.1.2025'ten sonra işe başlayan bilanço esası mükellefleri <strong>işe başlama tarihinden itibaren e-Defter</strong> tutar (e-Defter Genel Tebliği, Sıra No: 5). Bilanço esasında kâğıt fatura 1.1.2026'dan beri olmadığından yeni limited şirket, e-Fatura mükellefi olmayan alıcılara tüm faturalarını e-Arşiv olarak düzenler (509 ve 589 Sıra No.lu VUK Genel Tebliğleri).</p>
 <p>e-Fatura zorunluluğu ise ayrıca değerlendirilir. Brüt satış hasılatı bir yılda 3 milyon TL'ye ulaşırsa izleyen yılın 1 Temmuz'undan itibaren zorunluluk başlar. İnternet satışı ile gayrimenkul ve taşıt alım-satımı ve kiralaması yapanlarda eşik 500 bin TL'dir. Pazaryeri işletmecileri, ilan siteleri, belgeli oteller, EPDK lisanslıları gibi bazı gruplarda ise hasılat şartı aranmaz. e-Fatura kapsamındaki bir şahıs işletmesi sermaye şirketine dönüşürse yeni şirket de e-Fatura'ya geçer. Ayrıntılar için <a href="/rehber/e-fatura-e-arsiv-zorunlulugu">e-Fatura ve e-Arşiv zorunluluğu</a> rehberine, kendi durumunuz için <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">e-Fatura / e-Arşiv zorunluluk kontrolü</a> aracına bakın.</p>
 <h2>Ortak ve müdürün SGK durumu</h2>
-<p>Limited şirketin <strong>tüm ortakları</strong>, yönetimde görev alsın ya da almasın, 4/b (Bağ-Kur) kapsamında sigortalıdır (5510 md. 4/1-b). Sigortalılık şirketin ticaret siciline tescil edildiği tarihte başlar. Hisselerinin tamamını devreden ortağın sigortalılığı, devrin ortaklar kurulunca karara bağlandığı tarihte sona erer (md. 7, 9). Bağ-Kur primi 2026'da asgari ücret üzerinden aylık 11.808,23 TL, süresinde ödeyenler için indirimli 10.156,73 TL'dir. Seçilen kazanca göre <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a> aracıyla hesaplayabilirsiniz.</p>
+<p>Limited şirketin <strong>tüm ortakları</strong>, yönetimde görev alsın ya da almasın, 4/b (Bağ-Kur) kapsamında sigortalıdır (5510 md. 4/1-b). Sigortalılık şirketin ticaret siciline tescil edildiği tarihte başlar. Hisselerinin tamamını devreden ortağın sigortalılığı, devrin ortaklar kurulunca karara bağlandığı tarihte sona erer (md. 7, 9). Bağ-Kur primi 2026'da asgari ücret üzerinden aylık 11.808,23 TL, süresinde ödeyenler için indirimli 10.156,73 TL'dir. 2027 asgari ücretiyle ({{yeniyil:kayit-asgari-ucret-2027}}) bu tutarlar 15.360,35 TL ve 13.212,05 TL olur. Seçilen kazanca göre <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a> aracıyla hesaplayabilirsiniz.</p>
 <p>Ortak aynı anda başka bir işverenin yanında 4/a kapsamında çalışıyorsa <strong>4/a sigortalılığı esas alınır</strong>; yazılı talep halinde diğer statüde de prim ödenebilir (5510 md. 53). Ortak olmayan ve hizmet sözleşmesiyle çalışan ücretli müdür ise 4/a sigortalısıdır. Ücretinin net ve işveren maliyetini <a href="/araclar/maas-hesaplama">maaş hesaplama</a> ve <a href="/araclar/isveren-maliyeti-hesaplama">işveren maliyeti hesaplama</a> araçlarıyla görebilirsiniz.</p>
 <h2>Ortak ve müdürün vergi borcundan sorumluluğu</h2>
 <p>Ticaret hukukunda limited şirket ortağı şirket borçlarından sorumlu değildir; yalnız taahhüt ettiği sermaye payını, sözleşmede varsa ek ödeme ve yan edim yükümlülüklerini yerine getirir (TTK md. 573). Kamu borçlarında ise iki ayrı kural vardır:</p>
@@ -763,7 +767,7 @@ HTML, 40],
 <ul>
 <li><strong>Sermaye uyum süresi:</strong> 50.000 TL'nin altındaki mevcut şirketler için son tarih 31.12.2027.</li>
 <li><strong>Harç ve oda tarifeleri:</strong> 2027'de uygulanacak yeniden değerleme oranı (2026 yılı için) %27,83 olarak belirlendi. 2027 harç tutarları ve oda tarifeleri Aralık sonu ile Ocak 2027'de yeniden belirlenecek.</li>
-<li><strong>Kâr payı beyan sınırı ve Bağ-Kur:</strong> 2027 gelir vergisi tarifesinin ikinci dilimine ve 2027 asgari ücretine göre değişecek.</li>
+<li><strong>Kâr payı beyan sınırı ve Bağ-Kur:</strong> Beyan sınırını 2027 gelir vergisi tarifesinin ikinci dilimi belirler. En düşük Bağ-Kur primi 15.360,35 TL'ye, indirimli tutarı 13.212,05 TL'ye çıkar.</li>
 <li><strong>e-Arşiv düzenleme yöntemleri:</strong> 598 Sıra No.lu VUK Genel Tebliği ile 1.1.2027'den itibaren e-Belge düzenleme izni olan yeni nesil ödeme kaydedici cihazlarla e-Arşiv fatura düzenlenebilecek; "bilgi fişi" tanımı ve bilgi fişinin e-Belge yerine kullanılabildiği haller kaldırılıyor, yazar kasa fişi ise sürüyor (<a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi 2027</a>).</li>
 </ul>
 <h2>Sık yapılan hatalar</h2>
@@ -880,7 +884,7 @@ HTML, 60],
 <tr><td>Mali mühür</td><td>Tüzel kişide imza için gerekir; muvafakatname varsa mali müşavir kendi mührüyle de imzalayabilir</td><td>TÜBİTAK Kamu SM</td><td>3 yılda bir</td></tr>
 <tr><td>Nitelikli elektronik sertifika (e-imza)</td><td>Gerçek kişi mükellefler mali mühür yerine kullanabilir</td><td>Elektronik sertifika hizmet sağlayıcıları</td><td>1 ila 3 yılda bir</td></tr>
 <tr><td>e-Fatura, e-Arşiv, e-İrsaliye paketi</td><td>Belge düzenleme zorunluluğu kapsama göre doğar; entegratör kullanmak tercihe bağlıdır, GİB portalı ücretsiz bir seçenektir</td><td>Özel entegratör</td><td>Genellikle yıllık kontör paketi</td></tr>
-<tr><td>Kâğıt tutulan defterlerin onayı</td><td>Kâğıt tutulan envanter, pay, genel kurul ve karar defterleri için sürer</td><td>Noter veya ticaret sicili</td><td>Defter türüne göre</td></tr>
+<tr><td>Kâğıt tutulan defterlerin onayı</td><td>Kâğıt tutulan envanter, pay, genel kurul ve karar defterleri için sürer; 1.1.2026'dan itibaren kurulan şirkette pay ve genel kurul defteri elektroniktir</td><td>Noter veya ticaret sicili</td><td>Defter türüne göre</td></tr>
 </tbody>
 </table>
 <p>Fiyat için resmî bir referans mali mühürdür: TÜBİTAK Kamu SM'nin sitesinde 3 yıllık mali mühür sertifikası ve kart okuyucu 2.040 TL (KDV dahil) olarak yer alıyor. Aynı kurumun e-imza fiyatı 1 yıllık için 1.680 TL, 3 yıllık için 2.340 TL'dir (KDV dahil, Aralık 2026). Entegratör ücretleri ise firmadan firmaya çok değişir. Aralık 2026'da yayımlanmış bazı liste fiyatlarında 1.000 kontörlük yıllık e-Fatura paketi için birkaç bin TL görülüyor; bir entegratörün e-Defter paketleri de defter boyutuna göre yaklaşık 900 TL ile 8.000 TL arasında (KDV hariç) fiyatlanıyor. Bu rakamlar yalnızca fikir verir; bütçe için güncel teklif alın.</p>
@@ -902,7 +906,7 @@ HTML, 60],
 <h2>Kâğıt ve kırtasiye masrafları sürüyor</h2>
 <p>e-Defter, büronun kâğıt giderini sıfırlamaz:</p>
 <ul>
-<li>Envanter defterinin e-Defter olarak tutulması isteğe bağlıdır; kâğıt tutuluyorsa noter onayı devam eder. Pay defteri, genel kurul ve karar defterleri de kâğıt tutulabilir.</li>
+<li>Envanter defterinin e-Defter olarak tutulması isteğe bağlıdır; kâğıt tutuluyorsa noter onayı devam eder. 2026'dan önce kurulan ve Ticaret Bakanlığı iznine tabi olmayan şirketler, elektronik sisteme geçmedikçe pay, genel kurul ve karar defterlerini de kâğıt tutabilir. 1.1.2026'dan itibaren kurulanlarda pay ve genel kurul defteri <a href="/rehber/elektronik-pay-ve-karar-defteri-etds">elektronik tutulur</a>, karar defteri isteğe bağlıdır.</li>
 <li>Türk Ticaret Kanunu açılış bilançosu ve finansal tabloları, görüntü veya veri taşıyıcıda saklanabilecek belgelerin dışında tutar; bunlar imzalı asıl olarak saklanır. Defter ve belgeler ticaret hukukuna göre 10 yıl, vergi hukukuna göre 5 yıl saklanır.</li>
 <li>e-Belge kapsamı dışından gelen faturalar, fişler, banka dekontları, sözleşmeler ve personel evrakı kâğıt olarak gelmeye devam eder.</li>
 <li>Muhasebe fişleri kâğıtta da tutulabilir. Beyanname ve tahakkuk çıktıları ile firma dosyaları birçok büroda hâlâ basılı arşivlenir.</li>
@@ -930,4 +934,829 @@ HTML, 60],
 </ul>
 <p>Son kontrol: 17.12.2026</p>
 HTML, 70],
+    'elektronik-pay-ve-karar-defteri-etds' => ['Elektronik Pay ve Karar Defteri: ETDS Kimlere Zorunlu?', <<<'HTML'
+<p>1 Ocak 2026'dan beri kurulan şirketlerde pay defteri ile genel kurul toplantı ve müzakere defteri kâğıt olarak tutulmuyor; şirket tescil edildiği anda Ticaret Bakanlığı'nın Elektronik Ticari Defter Sistemi'nde (ETDS) açılıyor. Yönetim kurulu ve müdürler kurulu karar defterini elektronik ya da kâğıt tutmak ise şirketin seçimine bırakıldı.</p>
+<figure><img src="/assets/img/rehber/elektronik-pay-ve-karar-defteri-etds-foto-1.webp" alt="Yeni kurulan şirketin iki ortağı, büroda danışmanlarıyla dizüstü bilgisayarın başında" width="1200" height="675"></figure>
+
+<h2>Kısa cevap</h2>
+<p>Bir şirketin defterleri iki ayrı sistemde elektronikleşti. Yevmiye ve kebir gibi muhasebe defterleri Gelir İdaresi Başkanlığı'nın e-Defter uygulamasında, ortaklık ve karar defterleri Ticaret Bakanlığı'nın ETDS'sinde tutulur. Birine dahil olmak diğerini kapsamaz. 1.1.2026'dan itibaren kurulan bir şirkette durum şöyledir:</p>
+<table>
+<thead><tr><th>Defter</th><th>Elektronik tutmak zorunlu mu?</th><th>Sistem</th></tr></thead>
+<tbody>
+<tr><td>Pay defteri</td><td>Evet</td><td>ETDS</td></tr>
+<tr><td>Genel kurul toplantı ve müzakere defteri</td><td>Evet</td><td>ETDS</td></tr>
+<tr><td>Yönetim kurulu karar defteri (anonim şirket, kooperatif)</td><td>Hayır, tercihe bağlı</td><td>ETDS ya da kâğıt</td></tr>
+<tr><td>Müdürler kurulu karar defteri (limited şirket)</td><td>Hayır; ayrı defter tutmak da tercihe bağlı</td><td>ETDS ya da kâğıt</td></tr>
+<tr><td>Yevmiye defteri ve defteri kebir</td><td>Evet</td><td>GİB e-Defter</td></tr>
+<tr><td>Envanter defteri</td><td>Hayır, tercihe bağlı</td><td>GİB e-Defter ya da kâğıt</td></tr>
+</tbody>
+</table>
+<h2>Hangi şirket ne zaman geçiyor?</h2>
+<table>
+<thead><tr><th>Şirket</th><th>Pay ve genel kurul defteri</th></tr></thead>
+<tbody>
+<tr><td>1.1.2026 ve sonrasında tescil edilen anonim, limited, kollektif, komandit şirketler ve kooperatifler</td><td>Kuruluştan itibaren ETDS. Kollektif ve adi komandit şirkette pay defteri yoktur, yalnız genel kurul defteri açılır</td></tr>
+<tr><td>Kuruluşu ve esas sözleşme değişikliği Bakanlık iznine tabi anonim şirketler (banka, sigorta, holding, faktoring, halka açık şirket gibi)</td><td>1.7.2025'ten itibaren kurulanlarda tescille ETDS'de açılır. Daha önce kurulanlar 1.1.2026'ya kadar geçmek zorundaydı; sonradan izin kapsamına giren şirketin süresi altı aydır</td></tr>
+<tr><td>1.1.2026'dan önce kurulan diğer şirketler</td><td>Zorunlu değil. İsteyen geçer; geçerse iki defteri birlikte taşır</td></tr>
+<tr><td>Savunma sanayii istisnasındaki şirketler</td><td>Savunma Sanayii Başkanlığı belgesiyle muaf</td></tr>
+</tbody>
+</table>
+<p>2027'ye girilmesi, 2026'dan önce kurulmuş bir limited şirketi kendiliğinden kapsama almaz. Ancak tür değiştirme, bölünme ya da yeni kuruluş yoluyla birleşme sonucunda yeni bir şirket tescil edilirse o şirket ETDS'ye tabi olur. Başka bir şirketi devralan eski şirket yalnız bu nedenle kapsama girmez.</p>
+<h2>Karar defteri neden isteğe bağlı?</h2>
+<p>Şubat 2025'te yayımlanan ilk Tebliğ, yönetim kurulu karar defterini de zorunlu tutuyordu. 20 Eylül 2025 tarihli değişiklik zorunluluğu pay defteri ile genel kurul defterine indirdi. Bakanlığın "100 Soruda ETDS" rehberi de 15 Mayıs 2026'da buna göre yenilendi; internette dolaşan Haziran 2025 sürümü karar defterini hâlâ zorunlu gösterir. Yeni sürümün iki yanıtında eski iki aylık geçiş süresi kalmıştır, Tebliğ'deki süre altı aydır.</p>
+<ul>
+<li><strong>Limited şirket:</strong> Ayrı bir müdürler kurulu defteri açmazsanız müdür kararları genel kurul toplantı ve müzakere defterine yüklenir. Bu durumda kararlar da elektronik deftere girer, notere onaylatılacak bir karar defteri kalmaz. Ayrı defter tutuyorsanız müdür kararlarını genel kurul defterine kaydedemezsiniz.</li>
+<li><strong>Anonim şirket:</strong> Yönetim kurulu karar defteri kâğıt seçilirse kuruluşta açılış onayı alınır, sonraki yıllarda noter işlemleri sürer. ETDS'de açılan karar defteri yeniden kâğıda çevrilemez.</li>
+</ul>
+<p>Bankalar, varlık yönetim, finansal kiralama, faktoring, finansman ve tasarruf finansman şirketlerinin yönetim kurulu karar defteri Tebliğ kapsamı dışındadır ve kâğıt tutulur; pay defteri ile genel kurul defteri zorunluluğu bu şirketlerde de sürer.</p>
+<h2>Yeni şirkette defterler nasıl açılır?</h2>
+<ol>
+<li>Defter kullanıcısını belirleyin. Sistemde işlemi, şirketin yetkilendirdiği gerçek kişi yapar. Müdür, yönetim kurulu üyesi ya da mali müşavir gibi üçüncü bir kişi olabilir; birden fazla kişi de seçilebilir. Yetki her defter için ayrı verilir. Müdürler kurulu karar defterini ETDS'de tutmak isteyen limited şirket kuruluşta bu defter için de kullanıcı belirler; belirlemezse defter açılmaz.</li>
+<li>Yetki formunu onaylayın. Form MERSİS'te elektronik hazırlanır ya da Tebliğ'in 2 numaralı ekine göre kâğıda dökülüp kuruluş evrakıyla sicil müdürlüğüne verilir. Sözleşmedeki müdürlerin veya yönetim kurulu üyelerinin tamamı onaylar.</li>
+<li>Tescili yaptırın. Defterler tescille aynı anda açılır; ayrıca başvuru ve açılış onayı gerekmez. İlk ortaklık kaydı MERSİS'teki sözleşme bilgilerinden gelir.</li>
+<li>Sisteme girin. etds.ticaret.gov.tr adresine e-Devlet üzerinden e-imza, mobil imza, T.C. kimlik kartı ya da internet bankacılığıyla girilir. Yalnız e-Devlet şifresi yetmez. Yabancı kimlik numarası olmayan yabancılar için ayrı bir giriş ekranı vardır.</li>
+<li>Eksik bilgileri tamamlayın. Sözleşmede bulunmayan ortak bilgileri ile rehin, intifa ve haciz kayıtlarını kullanıcı işler.</li>
+</ol>
+<p>Kuruluşun diğer adımları <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket nasıl kurulur</a> rehberindedir; oda ve ilan giderleri için <a href="/araclar/sirket-kurulus-masrafi-hesaplama">şirket kuruluş masrafı hesaplama</a> aracına bakılabilir.</p>
+<h2>Karar elektronik mi alınıyor?</h2>
+<figure><img src="/assets/img/rehber/elektronik-pay-ve-karar-defteri-etds-foto-2.webp" alt="Büro çalışanı, kâğıt tutanağı masadaki tarayıcının camına yerleştiriyor" width="1200" height="675" loading="lazy"></figure>
+<p>Karar elektronik alınabilir, ama ETDS'de alınmaz. Üyeler kararı e-imzayla imzalayabilir ya da şirket elektronik toplantı sistemi kullanabilir; ETDS ise alınmış kararın saklandığı defterdir. Süreç şöyle işler:</p>
+<ol>
+<li>Kurul kararını alır. Yönetim kurulu kararında imzaların tamamı ıslak ya da elektronik olabilir; bir kısmı ıslak, bir kısmı elektronik de olabilir.</li>
+<li>Kâğıt tutanak taranıp PDF olarak deftere yüklenir. Yükleme sırasında ayrıca e-imza onayı istenmez.</li>
+<li>Elektronik toplantı sistemi kullanan ya da kararını MERSİS'te hazırlayan şirket, kararı oradan ETDS'ye çağırabilir.</li>
+<li>Banka veya kurum karar örneği istediğinde sistemden karekodlu ve doğrulama kodlu nüsha indirilir.</li>
+</ol>
+<p>Bakanlık rehberi kararların geciktirilmeden yüklenmesini ister, gün sayısı vermez; yüklenmemiş tutanak üçüncü kişilerle yapılan işlemlerde kullanılamaz. Yönetim kurulu kararlarını kendi elektronik toplantı sisteminde saklayan şirkette yükleme zorunluluğu aranmaz, karar bilgileri ETDS'ye aktarılır. İmzalı asıl atılmaz, dayanak belge olarak saklanır.</p>
+<p>Pay devrinde kaydı kullanıcı girer, onay gereken devirde genel kurul ya da yönetim kurulu kararının bilgisi eklenir. Silinen ve düzeltilen kayıtlar geçmişte görünmeye devam eder.</p>
+<h2>Eski şirket ETDS'ye nasıl geçer?</h2>
+<p>Geçiş sicil müdürlüğünde değil noterde yapılır. Yönetim organı, Tebliğ'in 1 numaralı ekindeki örneğe göre karar alır; şirket bu kararla aynı hesap dönemi içinde notere gidip kâğıt defterlerin kapanış onayını yaptırır. Örneğin 2026'da alınan kararla kapanış onayı 31 Aralık 2026'ya kadar yaptırılmazsa 2027'de yeni karar gerekir. Noter kapanışı ve kullanıcıyı sisteme girince defterler açılır.</p>
+<p>Pay defterinde yalnız güncel ortaklık durumu taşınır, eski kararlar yüklenmez. Kapanan defterler, son kaydın yapıldığı yılın bitiminden başlayarak on yıl saklanır. Pay defteri ya da genel kurul defteri kayıpsa geçiş için mahkemeden alınan zayi belgesi istenir. Savunma sanayii istisnası dışında, geçişten sonra kâğıda dönülemez.</p>
+<h2>Kâğıt karar defterinde yıl sonu işlemleri</h2>
+<p>Karar defterini kâğıt tutan ve hesap dönemi takvim yılı olan şirkette noter takvimi şöyledir:</p>
+<ul>
+<li>2027'de yeni defter kullanılacaksa açılış onayı 31 Aralık 2026'ya kadar alınır.</li>
+<li>2026 defterinin kapanış onayı Ocak 2027 sonuna kadar yaptırılır. 31 Ocak 2027 pazar olduğu için işlemi 29 Ocak Cuma gününe kadar bitirmek güvenlidir.</li>
+<li>Defterde boş yaprak varsa Ocak 2027 içinde onay yenilenerek aynı defterle devam edilebilir.</li>
+</ul>
+<p>Kâğıt pay defteri ve genel kurul defterinde yaprak yettiği sürece her yıl açılış onayı aranmaz. Bu kurallar, ayrı tutulan kâğıt müdürler kurulu karar defterine de uygulanır.</p>
+<h2>Ücret ve ceza</h2>
+<p>ETDS ücretsizdir ve kuruluşta elektronik açılan defterler için onay ücreti alınmaz. Eski şirketin noterdeki kapanış işlemi ile sonradan yapılacak kullanıcı değişikliği ise ücrete tabi olabilir.</p>
+<p>Zorunlu olduğu halde kâğıt defter tutan şirket, Bakanlık rehberine göre defterini hiç tutmamış sayılır ve Türk Ticaret Kanunu'ndaki yaptırımlar gündeme gelebilir. Kanun'un 562. maddesinin birinci fıkrasındaki idari para cezası 2026'da 88.997 TL, 2027'de 113.764 TL'dir. Altıncı fıkra, defterin hiç bulunmaması halinde sorumlular için en az 300 gün adli para cezası öngörür. Hangisinin uygulanacağı somut olaya göre belirlenir.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>Mali müşavir şirketin ETDS kullanıcısı olabilir mi?</h3>
+<p>Evet, üçüncü kişiler de yetkilendirilebilir. Kayıtların doğruluğundan müdürler ve yönetim kurulu sorumlu kalır; bu yüzden en az bir yöneticiye görüntüleme yetkisi verilmesi yerinde olur. Yöneticiler, yetki tanımlanmadıkça defteri kendiliğinden göremez.</p>
+<h3>Kullanıcı sonradan değişir mi?</h3>
+<p>Evet. Yönetim organının kararı ve 2 numaralı ek formla notere ya da ticaret sicili müdürlüğüne başvurulur.</p>
+<h3>Şahıs işletmesi ETDS kullanır mı?</h3>
+<p>Hayır. Sistem ticaret şirketleri ve kooperatifler içindir.</p>
+<h3>Damga vergisi defteri de elektronik mi?</h3>
+<p>Hayır. İstanbul Ticaret Odası'nın notuna göre anonim şirketin tutması gereken damga vergisi defteri için elektronik düzenleme yoktur; kâğıt tutulur.</p>
+<h2>Netleşmemiş konular</h2>
+<ul>
+<li>Kullanıcı değişikliğinin elektronik yapılması Tebliğ'de öngörülüyor, ancak Mayıs 2026 tarihli rehbere göre bu imkân henüz yok. Güncel durum ETDS duyurularından kontrol edilmelidir.</li>
+<li>Kâğıt karar defterinin sonradan tek başına ETDS'ye taşınması için ayrıntılı bir usul bulunamadı; notere sorulmalıdır.</li>
+</ul>
+<h2>Kaynaklar</h2>
+<ul>
+<li>İşletmenin Muhasebesiyle İlgili Olmayan Ticari Defterlerin Elektronik Ortamda Tutulması Hakkında Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2025/02/20250214-7.htm">Resmî Gazete 14.02.2025, sayı 32813</a>; <a href="https://www.resmigazete.gov.tr/eskiler/2025/02/20250214-7-1.pdf">ekleri</a>)</li>
+<li>Aynı Tebliğ'de değişiklik: <a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250814-4.htm">Resmî Gazete 14.08.2025, sayı 32986</a> ve <a href="https://www.resmigazete.gov.tr/eskiler/2025/09/20250920-4.htm">Resmî Gazete 20.09.2025, sayı 33023</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6102.pdf">6102 sayılı Türk Ticaret Kanunu</a>, md. 64, 82 ve 562; ceza tutarları 2026 için <a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251217-6.htm">Resmî Gazete 17.12.2025, sayı 33110</a>, 2027 için <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-11.htm">Resmî Gazete 10.12.2026, sayı 33456</a></li>
+<li>Ticari Defterlere İlişkin Tebliğ, md. 11, 13, 15 ve 16 (Resmî Gazete 19.12.2012, sayı 28502)</li>
+<li>Ticaret Bakanlığı, <a href="https://etds.ticaret.gov.tr/resources/pdf/100%20SORUDA%20ETDS2.pdf">100 Soruda ETDS</a> (sürüm 2.0, 15.05.2026) ve <a href="https://etds.ticaret.gov.tr/resources/pdf/ETDS-SISTEMIINE-GIRIS-REHBERI.pdf">Sisteme Giriş Rehberi</a></li>
+<li>İstanbul Ticaret Odası, <a href="https://www.ito.org.tr/documents/Ticaret-Sicil/onemli_bilgiler_ve_duyurular/ticari-defterler-hk.pdf">Ticari Defterlerin Elektronik Ortamda Tutulmasına İlişkin Bilgi Notu</a> (15.12.2025); Ankara Ticaret Odası, <a href="https://www.atonet.org.tr/duyuru/elektronik-ticari-defter-sistemi-etds/">Bakanlık yazısı duyurusu</a> (07.01.2026)</li>
+</ul>
+<p>Son kontrol: 22.12.2026</p>
+HTML, 65],
+    'asgari-ucret-2027-degisen-tutarlar' => ['2027 Asgari Ücret 36.521 TL: Maliyet ve Değişen Tutarlar', <<<'HTML'
+<p>2027 asgari ücreti 22 Aralık 2026'da açıklandı: aylık brüt 42.966,00 TL, net 36.521,10 TL. 2026'ya göre artış %30,08; net ücret 8.445,60 TL yükseliyor. Yeni tutar 1 Ocak 2027'de başlar, Aralık 2026 bordrosu eski tutarla yapılır.</p>
+<p>Çalışma ve Sosyal Güvenlik Bakanlığı hesap tablosunu aynı gün yayımladı. Komisyon kararı 25 Aralık 2026 tarihli ve 33471 sayılı <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete</a>'de yayımlandı; günlük 1.432,20 TL olan tutar 1 Ocak ile 31 Aralık 2027 arasında geçerlidir.</p>
+
+<figure><img src="/assets/img/rehber/asgari-ucret-2027-degisen-tutarlar-foto-1.webp" alt="Mobilya atölyesinde iki çalışan ahşap bir sandalyeyi zımparalıyor" width="1200" height="675"></figure>
+<h2>Brütten nete 2027 asgari ücret</h2>
+<table>
+<thead><tr><th>Kalem</th><th>2026</th><th>2027</th></tr></thead>
+<tbody>
+<tr><td>Brüt asgari ücret</td><td>33.030,00 TL</td><td>42.966,00 TL</td></tr>
+<tr><td>SGK işçi payı (%14)</td><td>4.624,20 TL</td><td>6.015,24 TL</td></tr>
+<tr><td>İşsizlik sigortası işçi payı (%1)</td><td>330,30 TL</td><td>429,66 TL</td></tr>
+<tr><td>Gelir ve damga vergisi</td><td>0,00 TL</td><td>0,00 TL</td></tr>
+<tr><td><strong>Net asgari ücret</strong></td><td><strong>28.075,50 TL</strong></td><td><strong>36.521,10 TL</strong></td></tr>
+<tr><td>Günlük brüt (30 gün)</td><td>1.101,00 TL</td><td>1.432,20 TL</td></tr>
+<tr><td>Saatlik brüt (225 saat)</td><td>146,80 TL</td><td>190,96 TL</td></tr>
+</tbody>
+</table>
+<p>Bazı haberlerde brüt tutar 42.965,88 TL olarak geçiyor. Bu rakam, yuvarlanmış 36.521 TL netten geriye hesaplanmıştır. Karar günlük tutarı 1.432,20 TL olarak belirledi; 30 günlük karşılığı 42.966,00 TL'dir ve bordroda bu tutar esas alınır.</p>
+<h2>İşverene maliyeti ne kadar?</h2>
+<table>
+<thead><tr><th>İşveren</th><th>2026</th><th>2027</th></tr></thead>
+<tbody>
+<tr><td>Prim indirimi yok</td><td>40.874,63 TL</td><td>53.170,43 TL</td></tr>
+<tr><td>İmalat dışı, 2 puan indirimli</td><td>40.214,03 TL</td><td>52.311,11 TL</td></tr>
+<tr><td>İmalat, 5 puan indirimli</td><td>39.223,13 TL</td><td>51.022,13 TL</td></tr>
+</tbody>
+</table>
+<p>İmalattaki 5 puanlık indirimin süresi 31 Aralık 2026'da doluyordu; 12145 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>) bu süreyi 31 Aralık 2027'ye uzattı. İndirim borçsuzluk ve bildirgelerin süresinde verilmesi gibi şartlara bağlıdır.</p>
+<h3>Asgari ücret desteği 2.270 TL</h3>
+<p>Çalışma Bakanı Işıkhan, 2026'da aylık 1.270 TL olan işveren desteğinin 2027'de 2.270 TL uygulanacağını açıkladı. Komisyon kararı da desteğin Ocak-Aralık 2027 için bu tutarla sürmesini öneriyor. Destek çalışanın eline geçmez, işverenin SGK borcundan düşülür. 30 gün üzerinden tam yararlanan işyerinde maliyet, imalat dışında 50.041,11 TL'ye, imalatta 48.752,13 TL'ye iner.</p>
+<p>Karardaki ifade yalnız öneridir. 2027 desteği için gereken kanun ve şartlar henüz yayımlanmadı; yürürlükteki hüküm (5510 geçici md. 112) yalnız 2026'yı kapsıyor. 2026'da destek, önceki yılın aynı ayında belirli bir kazancın altında bildirilen çalışanların gün sayısıyla sınırlıydı; yani her çalışan için kendiliğinden verilmiyordu. Bütçe yaparken desteği kesin gelir saymayın.</p>
+<h2>Asgari ücretle birlikte değişen tutarlar</h2>
+<p>Aşağıdaki 2027 tutarlarını, yürürlükteki oranları yeni brüt ya da net ücrete uygulayarak hesapladık.</p>
+<table>
+<thead><tr><th>Kalem</th><th>Kural</th><th>2026</th><th>2027</th></tr></thead>
+<tbody>
+<tr><td>SGK aylık tavanı</td><td>Brütün 9 katı</td><td>297.270,00 TL</td><td>386.694,00 TL</td></tr>
+<tr><td>En düşük Bağ-Kur primi</td><td>%35,75</td><td>11.808,23 TL</td><td>15.360,35 TL</td></tr>
+<tr><td>En düşük Bağ-Kur primi, 5 puan indirimli (prim borcu yoksa)</td><td>%30,75</td><td>10.156,73 TL</td><td>13.212,05 TL</td></tr>
+<tr><td>Genel sağlık sigortası primi (sigortası olmayıp kendi ödeyen)</td><td>%6</td><td>1.981,80 TL</td><td>2.577,96 TL</td></tr>
+<tr><td>En yüksek işsizlik ödeneği, brüt</td><td>%80</td><td>26.424,00 TL</td><td>34.372,80 TL</td></tr>
+<tr><td>Kısa çalışma ödeneği üst sınırı, brüt</td><td>%150</td><td>49.545,00 TL</td><td>64.449,00 TL</td></tr>
+<tr><td>Genel sağlık sigortası gelir testi eşiği (kişi başı)</td><td>Brütün 1/3'ü</td><td>11.010,00 TL</td><td>14.322,00 TL</td></tr>
+<tr><td>Esnaf muaflığında yıllık internet satışı sınırı</td><td>Brütün 12 katı</td><td>396.360,00 TL</td><td>515.592,00 TL</td></tr>
+<tr><td>Meslek lisesi stajyeri ve işletmede mesleki eğitim öğrencisi, 20 ve üzeri çalışan</td><td>Netin %30'u</td><td>8.422,65 TL</td><td>10.956,33 TL</td></tr>
+<tr><td>Aynı öğrenciler, 20'den az çalışan</td><td>Netin %15'i</td><td>4.211,33 TL</td><td>5.478,17 TL</td></tr>
+</tbody>
+</table>
+<p>%15'lik satır 3308 sayılı Kanunun 25. maddesindeki genel kuraldır. Aynı Kanunun geçici 12. maddesi uygulandığı eğitim yıllarında alt sınır küçük işyerinde de %30 olur ve ücretin bir bölümünü Devlet karşılar. 7599 sayılı Kanun bu uygulamanın yıl yıl uzatılmasına yeniden izin verdi; 2026-2027 eğitim yılı için yayımlanmış bir Cumhurbaşkanı kararı 24 Aralık 2026 itibarıyla bulunamadı. Stajyer ödemesinden önce kararı kontrol edin.</p>
+<p>Kalfalık yeterliğini kazanan mesleki eğitim merkezi 12. sınıf öğrencisinde alt sınır netin %50'si, yani 18.260,55 TL'dir.</p>
+<p>Tavanı 7,5 kattan 322 bin TL olarak veren haberler eski kurala dayanıyor; kat sayısı 2026'da 9'a çıktı. Kıdem tazminatı tavanı ise asgari ücrete değil memur maaş katsayısına bağlıdır, Ocak ayında ayrıca açıklanır.</p>
+<h2>Daha yüksek ücretlerde net nasıl değişir?</h2>
+<p>Asgari ücrete isabet eden gelir ve damga vergisi bütün çalışanlarda istisnadır. Bu yüzden asgari ücretin üzerinde kazanan birinin brütü hiç değişmese bile Ocak 2027'de kesilen vergisi, Ocak 2026'ya göre azalır:</p>
+<ul>
+<li>Ocak ayı gelir vergisi istisnası 4.211,33 TL'den 5.478,17 TL'ye çıkar.</li>
+<li>Damga vergisi istisnası 250,70 TL'den 326,11 TL'ye çıkar.</li>
+<li>Brütü 42.966,00 TL ile 297.270,00 TL arasında olan çalışanın ocak netine ikisi birlikte 1.342,25 TL ekler.</li>
+</ul>
+<p>Brütü 297.270,00 TL'yi aşanlarda SGK tavanı da yükseldiği için daha fazla işçi primi kesilir. Bu kesinti vergi avantajını aşabilir ve brütü değişmeyen çalışanın neti düşebilir.</p>
+<p>Karşılaştırmayı aralık bordrosuyla yapmayın. Asgari ücret yıl içinde %20 vergi dilimine girdiği için Aralık 2026 istisnası 5.615,10 TL'dir; ocakta hesap yeniden ilk dilimden başlar.</p>
+<p>Sonraki aylarda sonuç 2027 gelir vergisi dilimlerine göre değişir. 2027 dilimlerinin durumu ({{yeniyil:durum-gelir-vergisi-2027}}) ve tutarları <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> sayfasındadır.</p>
+<h2>İşveren ocak bordrosundan önce ne yapmalı?</h2>
+<figure><img src="/assets/img/rehber/asgari-ucret-2027-degisen-tutarlar-foto-2.webp" alt="İşveren ve muhasebecisi büroda ocak ayı ücretlerini görüşüyor" width="1200" height="675" loading="lazy"></figure>
+<ol>
+<li>Tam süreli çalışanlardan brüt ücreti 42.966,00 TL altında kalanları listeleyin. 1 Ocak 2027'den itibaren ücretleri en az bu tutara çıkarılır.</li>
+<li>Sözleşmesi net ücret üzerinden yapılanlarda brütü ve işveren maliyetini yeniden bulun.</li>
+<li>Kısmi süreli çalışanın ücretini saatlik 190,96 TL brütle karşılaştırın.</li>
+<li>Tam süreli çalışanda haftalık 45 saati aşan fazla mesainin saatini en az 286,44 TL brütten ödeyin.</li>
+<li>Bordro programındaki asgari ücreti ve SGK tavanını ocak bordrosundan önce Resmî Gazete'deki kararla (günlük brüt 1.432,20 TL) karşılaştırıp yenileyin.</li>
+<li>Asgari ücrete bağlı kira, hizmet ya da danışmanlık sözleşmesi varsa artış maddesini okuyun; artışın brüte mi nete mi bağlandığı sonucu değiştirir.</li>
+</ol>
+<p>{{yeniyil:arac-asgari-ucret-2027}} Güncel tablo <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasındadır. Kendi çalışanınız için <a href="/araclar/isveren-maliyeti-hesaplama">işveren maliyeti</a> ve <a href="/araclar/maas-hesaplama">maaş hesaplama</a> araçları kullanılabilir. Yeni yılın vergi, noter ve ticaret hukuku değişiklikleri <a href="/rehber/2027de-neler-degisiyor">2027'de neler değişiyor</a> rehberinde.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>Zamlı maaş ne zaman yatar?</h3>
+<p>Yeni tutar Ocak 2027 çalışması için geçerlidir. Ücretini ay sonunda ya da izleyen ayın başında alan çalışan, zamlı ücreti ocak sonu veya şubat başında görür.</p>
+<h3>Asgari ücretin üzerinde maaş alana da %30 zam zorunlu mu?</h3>
+<p>Hayır. Kanun yalnız asgari ücretin altına inilmesini yasaklar. Üzerindeki ücretlerde artış, iş sözleşmesine, toplu iş sözleşmesine ya da işyeri uygulamasına göre belirlenir.</p>
+<h3>Temmuz 2027'de ara zam olacak mı?</h3>
+<p>Komisyon kararı 1 Ocak ile 31 Aralık 2027 arası için tek tutar belirledi. Ara zam yapılacağına dair resmî bir açıklama yok.</p>
+<h3>İşçi tarafı karara katıldı mı?</h3>
+<p>TÜRK-İŞ temsilcileri üçüncü toplantıya katılmadı. Toplantıda hükümet ile işverenleri temsil eden TİSK vardı. Karar, katılanların oy birliğiyle alındı.</p>
+<h2>Kaynaklar</h2>
+<ul>
+<li>Asgari Ücret Tespit Komisyonu Kararı, 22.12.2026 tarihli ve 2026/1 sayılı, 2027 yılı asgari ücreti ve destek önerisi (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>)</li>
+<li>Çalışma ve Sosyal Güvenlik Bakanlığı, <a href="https://www.csgb.gov.tr/poco-pages/asgari-ucret/">Asgari Ücretin Net Hesabı ve İşverene Maliyeti, 01.01.2027-31.12.2027</a></li>
+<li>TRT Haber, <a href="https://www.trthaber.com/haber/ekonomi/yeni-asgari-ucret-belli-oldu-967522.html">Bakan Işıkhan'ın 22.12.2026 tarihli açıklaması</a> (işveren desteği ve toplantı)</li>
+<li>Anadolu Ajansı, <a href="https://www.aa.com.tr/tr/gundem/asgari-ucret-tespit-komisyonunun-ucuncu-toplantisi-basladi/4167454">Asgari ücret 36 bin 521 lira olarak belirlendi</a></li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">4857 sayılı İş Kanunu</a> md. 39 ve 41; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Kanun</a> md. 81 ve 82, geçici md. 108 ve 112; 4447 sayılı Kanun md. 50; 3308 sayılı Kanun md. 25; 193 sayılı Kanun md. 23/18; 488 sayılı Damga Vergisi Kanunu (2) sayılı tablo</li>
+<li><a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-1.htm">7599 sayılı Kanun</a> md. 2 (Resmî Gazete 10.12.2026, sayı 33456), 3308 sayılı Kanun geçici md. 12</li>
+<li>12145 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>), imalattaki prim indiriminin süresi</li>
+</ul>
+<p>Son kontrol: 26.12.2026</p>
+HTML, 5],
+    '2027de-neler-degisiyor' => ['2027\'de Neler Değişiyor? Vergi, SGK ve Ticaret Hukuku', <<<'HTML'
+<p>1 Ocak 2027'den itibaren asgari ücret, noter ücretleri, kredi kartı faiz dilimleri, mahkeme gider avansı ve ticaret hukuku cezaları yeni tutarlarla uygulanır. Bilgi fişi e-Belge yerine kullanılamaz, üretim yapan şirket 2027 kazancına %12,5 kurumlar vergisi uygular, taksici hasılat üzerinden vergilendirme isteyebilir. Bu sayfa Resmî Gazete'de yayımlanmış değişiklikleri künyesiyle sıralar.</p>
+<p>Gelir vergisi dilimleri, harçlar ve MTV gibi tutarlar henüz yayımlanmadı; onlar ayrı bölümdedir. Tutarların 2026 ve 2027 karşılaştırması <a href="/oranlar/zam-ve-oran-tablosu">zam ve oran tablosu</a> sayfasındadır.</p>
+
+<figure><img src="/assets/img/rehber/2027de-neler-degisiyor-foto-1.webp" alt="Küçük bir muhasebe bürosunda genç erkek ile ellili yaşlarında kadın masadaki klasörleri ayırıyor" width="1200" height="675"></figure>
+<h2>Kimi ne ilgilendiriyor?</h2>
+<table>
+<thead><tr><th>Kim?</th><th>2027'de değişen</th></tr></thead>
+<tbody>
+<tr><td>İşçi çalıştıran</td><td>Asgari ücret, SGK tavanı, imalatta süren 5 puanlık prim indirimi</td></tr>
+<tr><td>İşletme defteri tutan ve basit usuldeki esnaf</td><td>Kâğıt fatura yerine e-Arşiv Fatura, bilgi fişinin e-Belge yerine kullanılamaması</td></tr>
+<tr><td>Üretici şirket</td><td>2027 kazancında %12,5 kurumlar vergisi</td></tr>
+<tr><td>Taksici</td><td>Hasılat üzerinden %1,5 KDV ve gelir vergisinde hasılat usulü</td></tr>
+<tr><td>Çalışan ve tüketici</td><td>Net asgari ücret, kredi kartı faiz dilimleri</td></tr>
+<tr><td>Dava açan</td><td>Gider avansı, tanık ve bilirkişi ücretleri</td></tr>
+</tbody>
+</table>
+
+<h2>Ücret ve SGK</h2>
+<ul>
+<li><strong>Asgari ücret:</strong> brüt 42.966,00 TL, net 36.521,10 TL. SGK primine esas kazancın üst sınırı 386.694,00 TL. İşveren maliyeti ve bağlı tutarlar <a href="/rehber/asgari-ucret-2027-degisen-tutarlar">2027 asgari ücret rehberinde</a>.</li>
+<li><strong>İmalatta 5 puan:</strong> şartları sağlayan imalatçının işveren primi indirimi bir yıl uzadı ve 31 Aralık 2027'ye kadar sürüyor. İmalat dışındaki işyerlerinde indirim 2 puandır.</li>
+<li><strong>Genç ve kadın istihdamı teşviki:</strong> işveren priminin İşsizlik Sigortası Fonu'ndan karşılandığı uygulama 31 Aralık 2028'e uzatıldı. Şartlar <a href="/araclar/sgk-tesvik-hesaplama">SGK teşvik hesaplama</a> sayfasında.</li>
+</ul>
+
+<h2>Fatura, fiş ve kayıt düzeni</h2>
+<ul>
+<li><strong>e-Arşiv Fatura:</strong> işletme hesabı esasında defter tutanlar ile basit usuldekiler 1 Ocak 2027'den itibaren faturalarını tutara bakılmadan elektronik düzenler. Kapsam ve istisnalar <a href="/rehber/kagit-fatura-kalkiyor-2027">kâğıt fatura rehberinde</a>.</li>
+<li><strong>Bilgi fişi:</strong> kısmen kalkıyor. 1 Ocak 2027'den itibaren e-Arşiv Fatura gibi e-Belgelerin yerine kullanılamaz; perakende satıştaki yazarkasa fişi sürer. Ayrıntı <a href="/rehber/bilgi-fisi-kalkiyor-2027">bilgi fişi rehberinde</a>.</li>
+<li><strong>e-Belgenin çıktısı:</strong> ödemeyi e-Belge düzenleyebilen yeni nesil yazarkasadan alan işletme, e-Belgenin kâğıt çıktısını da aynı cihazdan verir (600 Sıra No.lu Tebliğ).</li>
+<li><strong>Bilanço esası:</strong> 2026 alış ve satışları haddi aşan işletme defteri mükellefi sınıf değiştirebilir. Hesap ve iki yıl kuralı <a href="/rehber/bilanco-esasina-gecis-2027">bilanço esasına geçiş rehberinde</a>.</li>
+</ul>
+
+<h2>Kurumlar vergisi</h2>
+<p>Sanayi sicil belgesi olan ve fiilen üretim yapan şirket, yalnız üretimden elde ettiği kazanca %12,5 oran uygular. Aynı oran zirai üretim yapan kurumun bu üretim kazancı için de geçerlidir.</p>
+<ul>
+<li>Oran 2027 ve sonraki yılların kazancında, özel hesap dönemi olan kurumda 2027'de başlayan dönemden itibaren uygulanır. Nisan 2027'de beyan edilecek 2026 kazancında eski kural sürer: üretim kazancında 1 puan indirim.</li>
+<li>Kıymetli maden ve petrol rafinerileri ile tütün mamulleri ve alkollü içki üreticileri kapsam dışıdır. Bu istisnayı 10 Aralık 2026'da yayımlanan 7599 sayılı Kanun ekledi.</li>
+<li>%12,5 uygulanan kazanç için ayrıca 5 puanlık ihracat indirimi yapılmaz.</li>
+<li>Şirketin ticaret, kira ya da faiz geliri bu orandan yararlanmaz.</li>
+</ul>
+
+<h2>Taksiciler için hasılat usulü</h2>
+<p>Hasılatının tamamını taksi mali cihazıyla belgeleyen taksici, isterse KDV'yi hasılatın %1,5'i olarak öder. Gelir vergisinde de hasılatın %10'unu kazanç sayabilir. İki usul ayrı ayrı talep edilir. Gelir vergisinde 2027 için başvurunun son günü 31 Aralık 2026'dır; sonra verilen dilekçe 2028'i kapsar. Şartlar ve örnek hesap <a href="/rehber/taksi-hasilat-esasli-vergilendirme-2027">taksi rehberinde</a>.</p>
+
+<h2>Şirketler ve ticaret hukuku</h2>
+<figure><img src="/assets/img/rehber/2027de-neler-degisiyor-foto-2.webp" alt="Fırın atölyesinde kır saçlı usta defterine not alıyor, genç kadın çalışan ona bakıyor" width="1200" height="675" loading="lazy"></figure>
+<p>Türk Ticaret Kanunu'ndaki idari para cezaları 1 Ocak 2027'den itibaren yeni tutarlarla uygulanır. Küçük işletmeyi en çok ilgilendirenler:</p>
+<table>
+<thead><tr><th>Aykırılık</th><th>2027 cezası</th></tr></thead>
+<tbody>
+<tr><td>Tescili zorunlu bir işlemi sicil müdürünün çağrısına rağmen yaptırmamak (md. 33/2)</td><td>28.370 TL</td></tr>
+<tr><td>Ticari defterleri usulünce tutmamak ya da onaylatmamak (md. 562/1)</td><td>113.764 TL</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sermaye tamamlama:</strong> sermayesi 50.000 TL'nin altında kalan limited ile 250.000 TL'nin altında kalan anonim şirketin süresi 31 Aralık 2027'ye uzatıldı. Kayıtlı sermaye sistemindeki halka açık olmayan anonim şirkette sınır 500.000 TL'dir. Ayrıntı <a href="/rehber/limited-sirket-nasil-kurulur">limited şirket rehberinde</a>.</li>
+<li><strong>Şirket defterleri:</strong> pay, genel kurul ve karar defterlerinin elektronik tutulması <a href="/rehber/elektronik-pay-ve-karar-defteri-etds">ETDS rehberinde</a>.</li>
+</ul>
+
+<h2>Noter, mahkeme ve faiz</h2>
+<table>
+<thead><tr><th>Kalem</th><th>2026</th><th>2027</th></tr></thead>
+<tbody>
+<tr><td>Noter yazı ücreti, sayfa başına</td><td>80,68 TL</td><td>106,50 TL</td></tr>
+<tr><td>Noter ücretinin en az tutarı</td><td>58,82 TL</td><td>77,64 TL</td></tr>
+<tr><td>Kredi kartında ilk faiz diliminin sınırı</td><td>30.000 TL</td><td>40.000 TL</td></tr>
+<tr><td>Kredi kartında ikinci dilimin üst sınırı</td><td>180.000 TL</td><td>200.000 TL</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Noter:</strong> toplam masrafı <a href="/araclar/noter-ucreti-hesaplama">noter ücreti hesaplama</a> aracında, defter onayını <a href="/araclar/defter-tasdik-ucreti-hesaplama">defter tasdik ücreti</a> aracında görebilirsiniz. Noter ücretine eklenen harç ayrı bir tebliğle belirlenir.</li>
+<li><strong>Kredi kartı:</strong> dönem borcu 35.000 TL olan kart, 1 Ocak'tan itibaren en düşük faiz diliminde kalır. Aylık oranlar <a href="/oranlar/kredi-karti-azami-faiz-oranlari">kredi kartı azami faiz oranları</a> sayfasında.</li>
+<li><strong>Hukuk davası gider avansı:</strong> davacı, taraf sayısının beş katı tebligat ücreti ile diğer giderler için 700 TL yatırır. Tanık, keşif ya da bilirkişi delilinin gideri ayrıca istenir.</li>
+<li><strong>Tanık ücreti:</strong> tanığın kaybettiği zamana göre 170 TL ile 260 TL arasında. Yol ve konaklama gideri ayrıca karşılanır.</li>
+<li><strong>Bilirkişi ücreti:</strong> sulh hukuk ve tüketici mahkemesinde 3.000 TL, iş mahkemesinde 3.600 TL, asliye hukuk ve vergi mahkemesinde 4.600 TL, asliye ticaret mahkemesinde 5.300 TL. Mahkeme bu tutarları artırabilir ya da indirebilir.</li>
+</ul>
+
+<h2>Süresi uzayan ve 2027'de uygulanmayan kurallar</h2>
+<ul>
+<li><strong>Enflasyon düzeltmesi:</strong> 2026 ve 2027 hesap dönemlerinde mali tablolara uygulanmaz. Altın ve gümüş alım satımı ve imalatıyla sürekli uğraşanlar bu kuralın dışındadır.</li>
+<li><strong>Varlık bildirimi:</strong> yurt dışındaki para, altın ve menkul kıymetler ile mükelleflerin Türkiye'de olup deftere kaydetmediği aynı tür varlıklar 31 Temmuz 2027'ye kadar banka veya aracı kuruma bildirilebilir. Taahhüt verilmeyen bildirimde vergi oranı %5'tir; 1 Ocak 2027'den itibaren yapılan bildirimlerde yarım puan artar ve %5,5 olur.</li>
+</ul>
+
+<h2>Henüz Resmî Gazete'de yayımlanmayanlar</h2>
+<p>Aşağıdaki tutarlar 28 Aralık 2026 itibarıyla kesinleşmedi. Bu sayfaya tahminî rakam yazmıyoruz; yayımlanan tutar bağlantıdaki sayfaya işlenir.</p>
+<table>
+<thead><tr><th>Kalem</th><th>Durum</th><th>Nerede yayımlanır?</th></tr></thead>
+<tbody>
+<tr><td><a href="/oranlar/gelir-vergisi-dilimleri">Gelir vergisi dilimleri</a></td><td>{{yeniyil:durum-gelir-vergisi-2027}}</td><td>Gelir Vergisi Genel Tebliği</td></tr>
+<tr><td><a href="/oranlar/harc-tutarlari">Pasaport, ehliyet ve dava harçları</a></td><td>{{yeniyil:durum-harc-2027}}</td><td>Harçlar Kanunu Genel Tebliği</td></tr>
+<tr><td><a href="/oranlar/mtv-tutarlari">Motorlu taşıtlar vergisi</a></td><td>{{yeniyil:durum-mtv-2027}}</td><td>Motorlu Taşıtlar Vergisi Genel Tebliği</td></tr>
+<tr><td><a href="/oranlar/fatura-duzenleme-siniri">Fatura sınırı</a>, <a href="/oranlar/defter-tutma-hadleri">defter tutma hadleri</a> ve vergi cezaları</td><td>bekleniyor</td><td>Vergi Usul Kanunu Genel Tebliği</td></tr>
+<tr><td><a href="/oranlar/kidem-tazminati-tavani">Kıdem tazminatı tavanı</a></td><td>{{yeniyil:durum-kidem-2027}}</td><td>Hazine ve Maliye Bakanlığı genelgesi</td></tr>
+<tr><td><a href="/oranlar/memur-ve-emekli-zam-oranlari">Memur zammı</a></td><td>{{yeniyil:durum-memur-2027}}</td><td>Hazine ve Maliye Bakanlığı genelgesi</td></tr>
+<tr><td><a href="/oranlar/memur-ve-emekli-zam-oranlari">SSK ve Bağ-Kur emekli zammı</a></td><td>{{yeniyil:durum-emekli-2027}}</td><td>TÜİK aralık enflasyonu</td></tr>
+</tbody>
+</table>
+<p>Asgari ücret desteği de beklenenler arasında. Komisyon işverene çalışan başına aylık 2.270 TL önerdi, ancak uygulanması için kanun gerekir ve kanun henüz çıkmadı.</p>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Yeniden değerleme oranı açıklandı, vergiler neden kesin değil?</h3>
+<p>2026 yılı yeniden değerleme oranı %27,83'tür. Bu oran birçok tutarın başlangıç noktasıdır, ancak Cumhurbaşkanı bazı kalemlerde farklı oran belirleyebilir ve tebliğde yuvarlama yapılır. Geçerli tutar, tebliğde yazan tutardır.</p>
+<h3>Aralık 2026 işlemlerine hangi tutar uygulanır?</h3>
+<p>Aralık bordrosu 2026 asgari ücretiyle yapılır. Noterde ise işlemin yapıldığı günün tarifesi geçerlidir; 31 Aralık'taki işlem 2026, ocaktaki işlem 2027 tarifesine göre ücretlenir.</p>
+<h3>İşletmem için ocak ayında ne yapmalıyım?</h3>
+<p>Sayım, defter onayı ve beyan tarihleri sırasıyla <a href="/rehber/yil-sonu-ve-yil-basi-muhasebe-islemleri-2027">yıl sonu ve yıl başı kontrol listesinde</a> yer alıyor.</p>
+
+<h2>Kaynaklar</h2>
+<ul>
+<li>Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>)</li>
+<li>12145 sayılı Cumhurbaşkanı Kararı, imalatta prim indirimi (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>); 5510 sayılı Kanun geçici md. 108</li>
+<li>7599 sayılı Kanun md. 3 ve 11 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-1.htm">Resmî Gazete 10.12.2026, sayı 33456</a>)</li>
+<li>5520 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">Kurumlar Vergisi Kanunu</a> md. 32/8 ve geçici md. 19; Kurumlar Vergisi Genel Tebliği Seri No: 26 (<a href="https://www.resmigazete.gov.tr/eskiler/2026/07/20260704-13.pdf">Resmî Gazete 04.07.2026, sayı 33300</a>)</li>
+<li>598 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-2.htm">Resmî Gazete 24.11.2026, sayı 33440</a>)</li>
+<li>600 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-5.htm">Resmî Gazete 16.12.2026, sayı 33462</a>)</li>
+<li>12144 sayılı Cumhurbaşkanı Kararı, taksilerde KDV (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-16.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>)</li>
+<li>Türk Ticaret Kanunu idari para cezaları tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-11.htm">Resmî Gazete 10.12.2026, sayı 33456</a>)</li>
+<li>2027 Yılı Noterlik Ücret Tarifesi (<a href="https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-1.pdf">Resmî Gazete 23.12.2026, sayı 33469</a>)</li>
+<li>TCMB 2026/14 sayılı Tebliğ, kredi kartı faiz dilimleri (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-8.htm">Resmî Gazete 18.12.2026, sayı 33464</a>)</li>
+<li>Resmî Gazete 26.12.2026, sayı 33472: <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-7.htm">gider avansı</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-8.htm">tanık ücreti</a> ve <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-6.htm">bilirkişi ücreti</a> tarifeleri</li>
+<li>Sermaye tamamlama süresi, Ticaret Bakanlığı tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/10/20261017-12.htm">Resmî Gazete 17.10.2026, sayı 33403</a>); 6102 sayılı Kanun geçici md. 15</li>
+<li>213 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">Vergi Usul Kanunu</a> geçici md. 37 (enflasyon düzeltmesi)</li>
+</ul>
+<p>Son kontrol: 28.12.2026</p>
+HTML, 4],
+    'yil-sonu-ve-yil-basi-muhasebe-islemleri-2027' => ['Yıl Sonu ve Yıl Başı Muhasebe İşlemleri 2027: Kontrol Listesi', <<<'HTML'
+<p>2026'yı kapatmak için stok ve kasa 31 Aralık 2026 itibarıyla sayılır, bu yıla ait gelir ve giderler 2026'ya yazılır. 2027'de kâğıt tutulacak envanter ve karar defterlerinin açılış tasdikinde son gün de 31 Aralık 2026'dır. 2027'de sırayla geçici vergi (17 Şubat), yıllık gelir vergisi (31 Mart) ve kurumlar vergisi (30 Nisan) beyanı gelir.</p>
+<p>Aşağıdaki liste işletme defteri tutan esnafı ve bilanço esasındaki küçük şirketi kapsar. Yalnız bir gruba ait olan işler yanında belirtilmiştir. Hesap dönemi takvim yılı olmayanlar tarihleri kendi dönemlerine göre kaydırır.</p>
+
+<figure><img src="/assets/img/rehber/yil-sonu-ve-yil-basi-muhasebe-islemleri-2027-foto-1.webp" alt="Hırdavat dükkânında kır saçlı esnaf ile genç çalışan çekmecelerdeki vidaları sayıyor" width="1200" height="675"></figure>
+<h2>31 Aralık 2026'ya kadar yapılacaklar</h2>
+<ol>
+<li><strong>Stoğu sayın.</strong> Malı sayın, ölçün ya da tartın; listeye miktarı ve birim maliyeti yazın. İşletme defteri tutan ve mal alıp satan esnaf da stok envanteri çıkarmak zorundadır.</li>
+<li><strong>Kasayı sayın.</strong> 31 Aralık akşamı kasadaki parayı sayıp tutanak düzenleyin. Kayıttaki kasa ile sayım tutmuyorsa farkın nedenini yıl kapanmadan bulun.</li>
+<li><strong>Bozulan ve değeri düşen malı ayırın.</strong> Bu malların değer kaybı kendiliğinden gider yazılmaz. Yangın, bozulma ya da kırılma gibi durumlarda takdir komisyonuna başvurmak gerekebilir.</li>
+<li><strong>Faturaları tamamlayın.</strong> Aralıkta teslim edilen malın ve biten işin faturasını düzenleyin, gelmeyen alış faturalarını isteyin.</li>
+<li><strong>Tahsil edilemeyen alacakları listeleyin.</strong> 2026'da karşılık ayırmak için dava ya da icra yılbaşından önce başlamış olmalıdır.</li>
+<li><strong>Açılış tasdikini yaptırın.</strong> 2027'de kâğıt tutulacak envanter defteri ile karar defteri için son gün 31 Aralık 2026 Perşembe'dir. Bilanço esasında yevmiye ve büyük defter e-Defter olarak tutulur, notere gitmez.</li>
+<li><strong>SGK primini ödeyin.</strong> Kasım 2026 priminin son günü de 31 Aralık 2026'dır.</li>
+</ol>
+
+<h2>Dönem sonu kayıtları</h2>
+<table>
+<thead><tr><th>İş</th><th>Kural</th><th>Kimler?</th></tr></thead>
+<tbody>
+<tr><td>Stok değerlemesi</td><td>Mal, maliyet bedeliyle değerlenir. Satış bedeli maliyetin %10 ve daha fazla altına düşmüşse emsal bedel kullanılabilir. <a href="/araclar/stok-maliyeti-hesaplama">Stok maliyetini hesaplayın</a></td><td>Mal alıp satanlar</td></tr>
+<tr><td>Amortisman</td><td>2026'da alınan ve 12.000 TL'yi aşmayan demirbaş doğrudan gider yazılabilir. Birlikte kullanılan parçaların toplamına bakılır. Aşanlar faydalı ömrüne yayılır. <a href="/araclar/amortisman-hesaplama">Amortismanı hesaplayın</a></td><td>Herkes</td></tr>
+<tr><td>Peşin ödenen gider</td><td>Sigorta, kira ve aboneliğin 2027'ye ait kısmı 2026 gideri olmaz. <a href="/araclar/pesin-gider-dagitimi-hesaplama">Gideri aylara dağıtın</a></td><td>Bilanço esası</td></tr>
+<tr><td>Döviz</td><td>Döviz, alacak ve borçlar 31 Aralık kuruyla TL'ye çevrilir. <a href="/araclar/doviz-degerleme-hesaplama">Kur farkını hesaplayın</a></td><td>Bilanço esası</td></tr>
+<tr><td>Vadeli senet</td><td>Alacak senedine reeskont ayıran, borç senedine de ayırır. <a href="/araclar/reeskont-hesaplama">Reeskontu hesaplayın</a></td><td>Bilanço esası</td></tr>
+<tr><td>Şüpheli alacak</td><td>İşle ilgili olup dava ya da icrada bulunan alacağın teminatsız kısmına karşılık ayrılır</td><td>Bilanço ve işletme hesabı</td></tr>
+</tbody>
+</table>
+
+<h3>Amortismanda iki ayrıntı</h3>
+<p>Binek otomobilde ilk yıl amortismanı yalnız kullanılan aylar için ayrılır; ay kesri tam ay sayılır. Araç kiralama gibi işi otomobil işletmek olanlar bu kuralın dışındadır. Azalan bakiyeler yöntemini yalnız bilanço esasındakiler seçebilir. Kıymetin süresi <a href="/oranlar/amortisman-oranlari-faydali-omur">faydalı ömür listesinde</a> bulunur.</p>
+
+<h3>Küçük alacak için dava şart mı?</h3>
+<p>2026'da işle ilgili ve 25.000 TL'yi aşmayan alacakta dava ya da icra şartı aranmaz. Protesto çekilmiş ya da birden fazla kez yazıyla istenmiş olması yeterlidir. Alacak sonradan tahsil edilirse, tahsil edildiği yılın geliri olur. İşletme defterinde karşılık, defterin gider kısmına alacağın hangisi olduğu belirtilerek yazılır.</p>
+
+<h3>Kıdem ve izin yükü</h3>
+<p>Çalışanların birikmiş kıdem tazminatını <a href="/araclar/kidem-tazminati-karsiligi-hesaplama">kıdem karşılığı</a> aracıyla, kalan izin günlerini <a href="/araclar/yillik-izin-hesaplama">yıllık izin</a> aracıyla çıkarın. Ayrılan kıdem karşılığı vergi hesabında gider sayılmaz; tazminat ödendiği yıl gider yazılır. Kullanılmayan iznin ücreti iş sözleşmesi sona erince ödenir.</p>
+
+<h3>Enflasyon düzeltmesi var mı?</h3>
+<p>2026 hesap döneminde mali tablolara enflasyon düzeltmesi yapılmaz. İstisnası <a href="/rehber/2027de-neler-degisiyor">2027'de neler değişiyor</a> rehberinde.</p>
+
+<h2>Defter onayları</h2>
+<figure><img src="/assets/img/rehber/yil-sonu-ve-yil-basi-muhasebe-islemleri-2027-foto-2.webp" alt="Büro masasında ciltli büyük defterler, hesap makinesi ve ince belli çay bardağı" width="1200" height="675" loading="lazy"></figure>
+<table>
+<thead><tr><th>Onay</th><th>Hangi defter?</th><th>Son gün</th></tr></thead>
+<tbody>
+<tr><td>Açılış</td><td>2027'de kullanılacak kâğıt envanter defteri ve karar defteri</td><td>31 Aralık 2026</td></tr>
+<tr><td>Ara tasdik</td><td>2026 defterinin boş sayfalarını 2027'de kullanacaklar</td><td>Ocak 2027 sonu</td></tr>
+<tr><td>Kapanış</td><td>Kâğıt yönetim kurulu karar defteri; limited şirkette ayrı tutuluyorsa müdürler kurulu karar defteri</td><td>Ocak 2027 sonu; 31 Ocak pazar olduğu için 29 Ocak Cuma gününe kadar yaptırın</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>İşletme defteri ve serbest meslek kazanç defteri</strong> Defter Beyan Sistemi'nde tutulur; bunlar için notere gidilmez.</li>
+<li><strong>e-Defter</strong> 1 Ocak 2025'ten beri bilanço esasında defter tutan herkes için zorunludur; bilanço esasını kendi isteğiyle seçen de kapsamdadır. Yevmiye ve büyük defter için noter onayı aranmaz, yerine berat yüklenir. Envanter defteri kâğıt tutuluyorsa açılışta notere götürülür.</li>
+<li>e-Defter kapsamı dışında kalıp yevmiyesini kâğıt tutan tacir varsa, 2026 defterinin kapanışını 30 Haziran 2027'ye kadar yaptırır.</li>
+<li>Masrafı <a href="/araclar/defter-tasdik-ucreti-hesaplama">defter tasdik ücreti hesaplama</a> aracında görebilirsiniz.</li>
+<li>Elektronik karar defteri tutan şirketin durumu <a href="/rehber/elektronik-pay-ve-karar-defteri-etds">ETDS rehberinde</a>.</li>
+</ul>
+
+<h2>Ocak ile haziran arası takvim</h2>
+<p>Tarihler hafta sonu ve tatile göre kaydırılmış son günlerdir. Aylık KDV, muhtasar ve SGK dahil tam liste <a href="/beyanname-takvimi">beyanname takviminde</a>; süre uzatılırsa takvim güncellenir.</p>
+<table>
+<thead><tr><th>Son gün</th><th>İş</th><th>Kimler?</th></tr></thead>
+<tbody>
+<tr><td>26 Ocak 2027</td><td>Aralık 2026 muhtasar ve prim hizmet beyannamesi</td><td>Çalışanı ya da kesintisi olanlar</td></tr>
+<tr><td>28 Ocak 2027</td><td>Aralık 2026 KDV beyannamesi ve ödemesi</td><td>KDV mükellefleri</td></tr>
+<tr><td>1 Şubat 2027</td><td>Aralık 2026 SGK primi; MTV birinci taksit</td><td>İşverenler; araç sahipleri</td></tr>
+<tr><td>17 Şubat 2027</td><td>2026 dördüncü dönem geçici vergi</td><td>Gelir ve kurumlar vergisi mükellefleri</td></tr>
+<tr><td>31 Mart 2027</td><td>2026 yıllık gelir vergisi beyanı ve birinci taksit</td><td>Şahıs işletmesi, serbest meslek erbabı</td></tr>
+<tr><td>12 Nisan 2027</td><td>Aralık 2026 e-Defter beratı</td><td>Gelir vergisi mükellefi e-Defter kullanıcısı</td></tr>
+<tr><td>30 Nisan 2027</td><td>2026 kurumlar vergisi beyanı ve ödemesi</td><td>Şirketler</td></tr>
+<tr><td>14 Mayıs 2027</td><td>Aralık 2026 e-Defter beratı</td><td>Kurumlar vergisi mükellefi e-Defter kullanıcısı</td></tr>
+<tr><td>20 Mayıs 2027</td><td>2027 birinci dönem geçici vergi</td><td>Gelir ve kurumlar vergisi mükellefleri</td></tr>
+<tr><td>31 Mayıs 2027</td><td>Emlak vergisi birinci taksit</td><td>İşyeri, konut ve arsa sahipleri</td></tr>
+</tbody>
+</table>
+
+<h2>Ocakta gözden geçirilecekler</h2>
+<ul>
+<li><strong>Bordro:</strong> ücretleri yeni asgari ücretle karşılaştırın. Tutarlar <a href="/rehber/asgari-ucret-2027-degisen-tutarlar">asgari ücret rehberinde</a>.</li>
+<li><strong>Fatura:</strong> işletme defteri tutanlar ve basit usuldekiler 1 Ocak 2027'den itibaren faturayı e-Arşiv olarak düzenler. Başvuru <a href="/rehber/e-arsiv-portal-basvurusu">e-Arşiv Portal rehberinde</a>.</li>
+<li><strong>e-Fatura:</strong> 2026 brüt satış hasılatı 3 milyon TL ve üzerinde olan 1 Temmuz 2027'ye kadar e-Fatura'ya geçer. Bazı sektörlerde sınır daha düşüktür; <a href="/araclar/e-fatura-e-arsiv-zorunluluk-kontrolu">zorunluluğu kontrol edin</a>.</li>
+<li><strong>Defter sınıfı:</strong> 2026 alış ve satış toplamınıza göre sınıfınızı <a href="/araclar/defter-tutma-usulu-tespiti">defter tutma usulü tespiti</a> aracıyla kontrol edin.</li>
+<li><strong>Cari hesaplar:</strong> büyük alıcı ve satıcılardan yazılı bakiye mutabakatı alın. Fark varsa yıllık beyandan önce düzeltilir.</li>
+</ul>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Ocakta gelen aralık faturası hangi yılın gideri?</h3>
+<p>Mal aralıkta teslim alındıysa ya da hizmet aralıkta tamamlandıysa gider 2026'ya aittir. Bilanço esasında tutar 2026 kaydına alınır. İndirilecek KDV'nin dönemi için faturanın deftere kaydedildiği tarihe de bakılır; tereddütte muhasebecinize danışın.</p>
+<h3>Hizmet işletmesi de sayım yapar mı?</h3>
+<p>İşletme defterinde stok envanteri mal alıp satanlar için zorunludur. Bilanço esasındaki hizmet işletmesi ise kasa, banka, alacak, borç ve demirbaşlarının envanterini çıkarır.</p>
+<h3>Açılış tasdiki kaçırılırsa ne olur?</h3>
+<p>Süreden sonraki bir ay içinde yaptırılan tasdik için ikinci derece usulsüzlük cezası kesilir. Daha geç kalınırsa defter tasdik ettirilmemiş sayılır. Türk Ticaret Kanunu'nun aradığı noter onaylarını yaptırmayan tacire ayrıca idari para cezası uygulanır; 2027 tutarı 113.764 TL'dir.</p>
+
+<h2>Kaynaklar</h2>
+<ul>
+<li>213 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">Vergi Usul Kanunu</a> md. 185, 186, 195 (envanter), 220-222 (tasdik), 274, 278 ve 278/A (mal), 280, 281 ve 285 (döviz ve reeskont), 283 ve 287 (dönemsellik), 313-320 (amortisman), 323 (şüpheli alacak), 352 (tasdik cezası), geçici md. 37</li>
+<li>6102 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&amp;MevzuatTur=1&amp;MevzuatTertip=5">Türk Ticaret Kanunu</a> md. 64 ve 562/1-c (defter onayları ve ceza); 2027 tutarı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-11.htm">Resmî Gazete 10.12.2026, sayı 33456</a>)</li>
+<li>Elektronik Defter Genel Tebliği'nde Değişiklik, Sıra No: 5 (<a href="https://www.resmigazete.gov.tr/eskiler/2024/11/20241108-2.htm">Resmî Gazete 08.11.2024, sayı 32716</a>); Ticari Defterlere İlişkin Tebliğ md. 11 (<a href="https://www.resmigazete.gov.tr/eskiler/2012/12/20121219-16.htm">Resmî Gazete 19.12.2012, sayı 28502</a>)</li>
+<li>193 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">Gelir Vergisi Kanunu</a> md. 40, 92, 117 ve mükerrer md. 120</li>
+<li>4857 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&amp;MevzuatTur=1&amp;MevzuatTertip=5">İş Kanunu</a> md. 59 (kullanılmayan izin)</li>
+<li>589 Sıra No.lu Vergi Usul Kanunu Genel Tebliği (Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer), 2026 hadleri ve e-Arşiv tarihi</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://gib.gov.tr/vergi-takvimi">vergi takvimi</a></li>
+</ul>
+<p>Son kontrol: 28.12.2026</p>
+HTML, 6],
+    'taksi-hasilat-esasli-vergilendirme-2027' => ['Taksicilere Hasılat Esaslı Vergilendirme 2027: KDV %1,5', <<<'HTML'
+<p>Taksiciler 1 Ocak 2027'den itibaren KDV'yi hasılatın %1,5'i olarak ödeyebilir, gelir vergisinde de hasılatın %10'unu kazanç sayabilir. İkisi de isteğe bağlıdır ve ayrı ayrı talep edilir. Ortak şart, hasılatın tamamının taksi mali cihazıyla belgelenmesidir.</p>
+<p>Gelir vergisinde 2027 için başvurunun son günü 31 Aralık 2026'dır; sonra verilen dilekçe 2028'i kapsar. Basit usuldeki taksici için bu usuller gündeme gelmez; kazancı gelir vergisinden, hizmeti KDV'den zaten istisnadır.</p>
+
+<figure><img src="/assets/img/rehber/taksi-hasilat-esasli-vergilendirme-2027-foto-1.webp" alt="Direksiyon başındaki kadın taksici, taksinin içinden yandan görünüyor" width="1200" height="675"></figure>
+<h2>İki usulün farkı</h2>
+<table>
+<thead><tr><th></th><th>KDV'de hasılat esası</th><th>Gelir vergisinde hasılat usulü</th></tr></thead>
+<tbody>
+<tr><td>Oran</td><td>KDV dahil hasılatın %1,5'i ödenir</td><td>Hasılatın %10'u kazanç sayılır, bu kazanç vergi tarifesine girer. KDV'de de hasılat esası seçildiyse KDV dahil, seçilmediyse KDV hariç hasılat alınır</td></tr>
+<tr><td>Başka işi olan</td><td>Yararlanamaz; yalnız kapsamdaki taşımacılık işlerini yapan girebilir</td><td>Taksi kazancı için yararlanır, diğer kazancını ayrı hesaplar</td></tr>
+<tr><td>Gider ve indirim</td><td>Yakıt, bakım gibi alışların KDV'si indirilmez</td><td>Gider düşülmez, indirim ve istisna uygulanmaz</td></tr>
+<tr><td>Başlangıç</td><td>Uygunluk yazısının tebliğini izleyen ay</td><td>Talebi izleyen yılın başı</td></tr>
+<tr><td>En az süre</td><td>2 yıl</td><td>2 yıl</td></tr>
+<tr><td>En çok süre</td><td>Kararda sınır yok</td><td>Taksicilerde 3 yıl</td></tr>
+</tbody>
+</table>
+<p>%10, ödenecek vergi değil kazançtır. Vergi, bu kazanca <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> uygulanarak bulunur. Gelir vergisindeki usul, kurumlar vergisi mükellefi taksi işletmelerine de açıktır.</p>
+
+<h2>Kimler yararlanabilir?</h2>
+<ul>
+<li>Taksiyle yolcu taşımacılığı yapıyor olmak.</li>
+<li>Taksi mali cihazı kullanma zorunluluğu kapsamında olmak ve hasılatın tamamını bu cihazla belgelemek.</li>
+<li>KDV için başka bir faaliyeti bulunmamak. Aynı KDV usulüne giren taşımacılık işlerini birlikte yapmak engel değildir.</li>
+</ul>
+<h3>Basit usuldeki taksiciler</h3>
+<p>Hasılat usulleri gerçek usuldeki taksiciler içindir. Büyükşehir belediyesi olan illerde, nüfusu 30.000'i aşan ilçelerde şehir içi yolcu taşımacılığı 1 Ocak 2026'dan beri basit usulden yararlanamıyor. Nüfusta, önceki yılın son günü itibarıyla yayımlanmış TÜİK verisine bakılır. Bu ilçelerdeki taksici gerçek usuldedir ve hasılat usulünü düşünebilir. Durumunuzu <a href="/araclar/esnaf-muafiyeti-kontrol">esnaf muafiyeti ve basit usul kontrolü</a> aracında görebilirsiniz.</p>
+
+<h2>Nasıl ve ne zaman başvurulur?</h2>
+<ol>
+<li>Taksi mali cihazını alıp kullanmaya başlayın.</li>
+<li>Bağlı olduğunuz vergi dairesine dilekçe verin; şartları gösteren belgeleri ekleyin. KDV ve gelir vergisi taleplerini ayrı ayrı yazın. Taksiciler Dijital Vergi Dairesi'ndeki "Hasılat Esaslı Vergilendirme Usulüne Geçiş Dilekçesi"ni de kullanabilir; hangi vergi için verildiğini ekranda kontrol edin.</li>
+<li>Vergi dairesinin yazılı cevabını bekleyin. Gelir vergisi talebi bir ay içinde sonuçlandırılır.</li>
+</ol>
+<ul>
+<li><strong>Gelir vergisi:</strong> aralıkta başvuran için cevap ocakta gelse bile usul, cevabın geldiği yılın başından uygulanır. 31 Aralık 2026'ya kadar verilen dilekçe böylece 2027'yi, 2027 içinde verilen dilekçe 2028'i kapsar.</li>
+<li><strong>KDV:</strong> %1,5 oranı 1 Ocak 2027'den itibaren uygulanır. Yılbaşı beklenmez; uygunluk yazısı hangi ay tebliğ edilirse usul izleyen ay başlar.</li>
+</ul>
+<h3>Ne zaman çıkılır?</h3>
+<p>İki usulde de iki yıl dolmadan kendi isteğinizle çıkamazsınız. Gelir vergisinde üç yıl dolunca gerçek usule dönülür: 2027'de başlayan 2027, 2028 ve 2029'da yararlanır, 2030'da gerçek usuldedir. Hasılatın bir bölümü cihaz dışında bırakılırsa gelir vergisi usulü o yılın başından itibaren kaybedilir.</p>
+<p>Bir takvim yılında belge düzenine uymadığı için iki kez özel usulsüzlük cezası kesilen taksici, cezanın kesildiği yıl ile izleyen iki yıl gelir vergisi usulünden yararlanamaz.</p>
+
+<h2>Örnek: gerçek usul mü, hasılat usulü mü?</h2>
+<p>Yıllık hasılatı KDV dahil 1.800.000 TL olan bir taksiyi alalım. KDV hariç hasılat 1.500.000 TL, içindeki %20 KDV 300.000 TL. KDV hariç gider 900.000 TL, giderlerin indirilebilecek KDV'si 120.000 TL olsun.</p>
+<table>
+<thead><tr><th>Yıllık</th><th>Gerçek usul</th><th>İki hasılat usulü birlikte</th></tr></thead>
+<tbody>
+<tr><td>Ödenecek KDV</td><td>300.000 − 120.000 = 180.000 TL</td><td>1.800.000 × %1,5 = 27.000 TL</td></tr>
+<tr><td>Vergiye giren kazanç</td><td>1.500.000 − 900.000 = 600.000 TL</td><td>1.800.000 × %10 = 180.000 TL</td></tr>
+</tbody>
+</table>
+<p>Bu taksicide hasılat usulü iki vergide de daha düşük sonuç verir. Yalnız gelir vergisi usulünü seçseydi kazanç KDV hariç hasılattan bulunurdu: 1.500.000 × %10 = 150.000 TL. KDV'yi ise gerçek usulde ödemeyi sürdürürdü. Tutarlar örnektir; kendi hasılat ve giderinizle hesaplayın.</p>
+<h3>Gerçek usul ne zaman daha iyi?</h3>
+<p>Hasılat usulünde zarar etseniz de vergi çıkar. %20 KDV'li hasılatta kabaca şu sınırlara bakın:</p>
+<ul>
+<li>İki usulü birlikte seçecekseniz: gerçek kazancınız KDV hariç hasılatın %12'sinden (örnekte 180.000 TL) azsa gelir vergisinde gerçek usul daha düşük matrah verir.</li>
+<li>Yalnız gelir vergisi usulünü seçecekseniz bu sınır %10'dur (örnekte 150.000 TL).</li>
+<li>Ödeyeceğiniz KDV, KDV hariç hasılatın %1,8'inden azsa KDV'de gerçek usul daha uygundur. Örnekte bu sınır 27.000 TL'dir.</li>
+</ul>
+<p>Yeni araç alacağınız yıl KDV ve gider yüksek olur. İki yıl çıkılamadığı için başvurudan önce planladığınız alımları hesaba katın.</p>
+
+<h2>Belge, ödeme ve beyan düzeni</h2>
+<figure><img src="/assets/img/rehber/taksi-hasilat-esasli-vergilendirme-2027-foto-2.webp" alt="Durak kulübesinde iki taksici çay içerken konuşuyor, arkada sarı bir taksi duruyor" width="1200" height="675" loading="lazy"></figure>
+<ul>
+<li><strong>Cihaz zorunluluğu:</strong> basit usuldekiler dahil taksiciler taksi mali cihazı kullanır. Gelir İdaresi, cihaza geçişin son gününü 24 Aralık 2026 tarihli duyurusuyla 31 Aralık 2026'ya uzattı.</li>
+<li><strong>Kartla ödeme:</strong> zorunluluğun başlamasından sonraki 15 gün içinde en az bir banka ya da ödeme kuruluşuyla üye işyeri anlaşması yapılır. Cihaz dışında ayrı POS kullanılmaz.</li>
+<li><strong>Fiş:</strong> yolcunun kimlik ya da vergi numarası yazılan cihaz fişi fatura yerine geçer. Köprü ve otoyol ücreti fişte ayrı satırda gösterilir.</li>
+<li><strong>Arıza:</strong> taksimetre tek başına en çok 72 saat kullanılabilir. Bu sürede yolcuya fatura, e-Arşiv Fatura ya da perakende satış fişi verilir.</li>
+<li><strong>Faturadaki KDV:</strong> hasılat esasına geçen taksici de belgede %20 KDV gösterir. Alıcı işletme şartları varsa bu KDV'yi indirebilir.</li>
+<li><strong>Beyan:</strong> hasılat esaslı KDV, 4 No.lu KDV Beyannamesiyle aylık beyan edilir ve ödenir. Son gün izleyen ayın 28'idir; tatile rastlarsa ilk iş gününe kayar.</li>
+<li><strong>Şartlar yokken kullanmak:</strong> gerçek usulde çıkacak KDV, vergi ziyaı cezası ve gecikme faiziyle birlikte istenir; ödenen tutar bundan düşülür.</li>
+<li><strong>Defter:</strong> defter tutma ve belge saklama yükümlülüğü sürer. Alış belgelerini almaya devam edin.</li>
+</ul>
+
+<h2>Sık sorulan sorular</h2>
+<h3>Yalnız KDV'de hasılat esasını seçebilir miyim?</h3>
+<p>Evet. İki usul ayrı kanunlarda düzenlenir ve ayrı talep edilir. Yalnız KDV'yi seçen, gelir vergisinde gerçek gelir ve giderini hesaplamayı sürdürür. Bu durumda ödediği KDV ve alışlarındaki KDV gider olur, müşteriden aldığı KDV de gelir yazılır.</p>
+<h3>Önceki aylardan devreden KDV ne olur?</h3>
+<p>Hasılat esasına geçince devreden KDV indirilemez; gider olarak yazılabilir. Hasılat esasında KDV iadesi de yapılmaz.</p>
+<h3>Taksinin yanında başka işim var. Yararlanabilir miyim?</h3>
+<p>Gelir vergisinde evet, yalnız taksi kazancınız için. Ortak giderler maliyetlere göre dağıtılır ve taksinin gideri diğer kazançtan düşülmez. KDV'de ise kapsam dışında bir faaliyet varsa hasılat esası uygulanmaz.</p>
+<h3>Taksi plakası satışından gelir vergisi ödenir mi?</h3>
+<p>1 Temmuz 2026'dan önce sahip olunan ticari taksi plakasının gerçek usuldeki gelir vergisi mükellefince satışından doğan kazanç gelir vergisinden istisnadır.</p>
+
+<h2>Netleşmemiş konular</h2>
+<ul>
+<li>KDV Genel Uygulama Tebliği'ndeki hasılat esası bölümü 28 Aralık 2026 itibarıyla taksiler için güncellenmedi. Yukarıdaki KDV başvuru, beyan ve belge kuralları, usulü bugüne kadar kullanan toplu taşımacılar için yazılmış bölümden alındı.</li>
+<li>Yıl içinde işe başlayan taksicinin gelir vergisi usulünden ilk yıl yararlanıp yararlanamayacağı açık değil. Tebliğ yeni işe başlayana başvuru hakkı tanıyor, Kanun ise taksiciler için talebi izleyen yılın başını söylüyor. Vergi dairesinden yazılı cevap alın.</li>
+</ul>
+
+<h2>Kaynaklar</h2>
+<ul>
+<li>12144 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-16.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>), değiştirdiği 718 sayılı Karar (<a href="https://www.resmigazete.gov.tr/eskiler/2019/02/20190207-14.pdf">Resmî Gazete 07.02.2019, sayı 30679</a>)</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU/UNIVERSAL/2026/CK12144_abn.pdf">12144 sayılı Karar bilgi notu</a></li>
+<li>336 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-7.htm">Resmî Gazete 18.12.2026, sayı 33464</a>), değiştirdiği 309 Seri No.lu Tebliğ (<a href="https://www.resmigazete.gov.tr/eskiler/2019/12/20191203-8.htm">Resmî Gazete 03.12.2019, sayı 30967</a>)</li>
+<li>193 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">Gelir Vergisi Kanunu</a> md. 113, mükerrer md. 20/A, geçici md. 94</li>
+<li>3065 sayılı <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=3065&amp;MevzuatTur=1&amp;MevzuatTertip=5">Katma Değer Vergisi Kanunu</a> md. 17/4-a ve 38; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=19631&amp;MevzuatTur=9&amp;MevzuatTertip=5">KDV Genel Uygulama Tebliği</a>, hasılat esaslı vergilendirme bölümü</li>
+<li>Basit usul ve nüfus sınırı: 10380 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/09/20250909-6.pdf">Resmî Gazete 09.09.2025, sayı 33012</a>) ve değişikliği 10679 sayılı Karar (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251211-5.pdf">Resmî Gazete 11.12.2025, sayı 33104</a>)</li>
+<li>149 No.lu Vergi Usul Kanunu Sirküleri; Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FBeyannameVermeveOdemeSureleri.pdf">beyanname verme ve ödeme süreleri</a></li>
+<li>591 Sıra No.lu Vergi Usul Kanunu Genel Tebliği, taksi mali cihazı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/02/20260213-10.htm">Resmî Gazete 13.02.2026, sayı 33167</a>); sürenin 31.12.2026'ya uzatılması, Gelir İdaresi Başkanlığı <a href="https://dijital.gib.gov.tr/duyurular">duyurusu, 24.12.2026</a>; elektronik dilekçe duyurusu, 17.12.2026</li>
+</ul>
+<p>Son kontrol: 28.12.2026</p>
+HTML, 12],
+    'kira-geliri-beyannamesi-2027' => ['Kira Geliri Beyannamesi Mart 2027: Kim, Nasıl Verir?', <<<'HTML'
+<p>2026'da konuttan 58.000 TL'yi aşan kira tahsil eden ev sahibi, 1-31 Mart 2027 arasında yıllık gelir vergisi beyannamesi verir. İşyeri kirasında kiracı stopaj kesiyorsa sınır brüt 400.000 TL'dir. Vergi iki taksitte ödenir: 31 Mart ve 2 Ağustos 2027.</p>
+<p>Bu yazıdaki tutarlar 2026 gelirleri içindir ve kesinleşmiştir. 2027'de uygulanacak yeni istisna ve dilimler, 2027'de tahsil edeceğiniz kirayı ilgilendirir; Mart 2027 beyannamesinde kullanılmaz.</p>
+<p>Yazı, Türkiye'de yerleşik kişiler içindir. Yurt dışında yerleşik olanlar (dar mükellefler) tamamı stopajlı kirayı tutarı ne olursa olsun beyan etmez; 400.000 TL sınırı onlara uygulanmaz. Ayrıntı GİB'in <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_darmukellefkirageliri.pdf">dar mükellef kira rehberindedir</a>.</p>
+
+<figure><img src="/assets/img/rehber/kira-geliri-beyannamesi-2027-foto-1.webp" alt="Apartman dairesinin girişinde ev sahibi ile kiracı el sıkışıyor, yerde birkaç taşınma kolisi duruyor" width="1200" height="675"></figure>
+<h2>Kimler beyanname verir?</h2>
+<table>
+<thead><tr><th>2026'daki kira geliri</th><th>Beyan sınırı</th><th>Sınır aşılınca</th></tr></thead>
+<tbody>
+<tr><td>Konut kirası</td><td>58.000 TL</td><td>58.000 TL istisna düşülür, kalanı vergilenir</td></tr>
+<tr><td>İşyeri kirası, kiracı stopaj kesiyor</td><td>Brüt 400.000 TL</td><td>Tamamı beyan edilir, kesilen stopaj vergiden düşülür</td></tr>
+<tr><td>İşyeri kirası, stopaj kesilmiyor</td><td>22.000 TL</td><td>Tamamı beyan edilir</td></tr>
+</tbody>
+</table>
+<ul>
+<li>58.000 TL bir istisnadır: aşsanız da o kadarı vergilenmez. 400.000 TL ve 22.000 TL ise istisna değil, sınırdır.</li>
+<li>400.000 TL kontrolüne yalnız işyeri kirası girmez. Konut kirasının istisnayı aşan kısmı ve beyan edilmesi gereken diğer gelirler de eklenir.</li>
+<li>22.000 TL kontrolüne, stopajı ve istisnası olmayan faiz gibi menkul sermaye gelirleri de eklenir.</li>
+<li>Bankadaki mevduatın stopajı kesilmiş faizi, tutarı ne olursa olsun beyan edilmez ve bu sınırların hesabına girmez. Aşağıdaki 1.500.000 TL'lik istisna toplamına ise girer.</li>
+</ul>
+<h3>Hangi kira 2026'nın geliridir?</h3>
+<p>Kirada tahsilat esastır. Aralık 2026 kirasını Ocak 2027'de aldıysanız bu tutar 2027'nin geliridir. 2025'ten kalan kirayı 2026'da tahsil ettiyseniz 2026 gelirine yazılır. Gelecek yılların peşin alınan kirası ise tahsil edildiği yıla değil, ait olduğu yıla yazılır.</p>
+<p>Evi bedelsiz ya da çok düşük kirayla kullandırmak da gelir doğurur. Kira, emsal kira bedelinin altında kalamaz. Emsal, mahkemenin veya yetkili merciin belirlediği kiradır; böyle bir takdir yoksa emlak vergisi değerinin %5'idir. Anne, baba, çocuk, torun ya da kardeşin oturduğu ev için, her biri adına bir konutla sınırlı olarak, emsal kira hesaplanmaz.</p>
+<h2>58.000 TL istisnadan kimler yararlanamaz?</h2>
+<p>Şu iki grup 58.000 TL'yi düşemez:</p>
+<ul>
+<li>Ticari, zirai ya da mesleki kazancını yıllık beyannameyle bildirmek zorunda olanlar. Kira 58.000 TL'nin altında kalsa da istisna uygulanmaz.</li>
+<li>Konut kirası 58.000 TL'yi aşan ve 2026 gelirlerinin gayrisafi toplamı 1.500.000 TL'yi geçenler. Toplama ücret, faiz, kâr payı, kira ve diğer gelirler girer; bu gelirlerin ayrıca beyan edilip edilmediğine bakılmaz.</li>
+</ul>
+<p>İkinci grup en çok ücretlileri şaşırtır. Yıllık brüt ücreti 1.300.000 TL olan ve 300.000 TL konut kirası alan kişinin toplamı 1.600.000 TL'dir. Ücreti için beyanname vermese de konut istisnasını kaybeder ve kiranın tamamını beyan eder. GİB rehberi emekli aylığını da bu toplama katar.</p>
+<p>Ticari, zirai ya da mesleki kazancı olan kişinin küçük tutarlı konut kirasına 22.000 TL'lik beyan sınırının uygulanıp uygulanmayacağı belirsizdir. Sitedeki araç bu kirayı beyana dahil eder; beyandan önce vergi dairesine sorun.</p>
+<h2>Birden çok konut ve hisseli mülk</h2>
+<ul>
+<li><strong>Birden çok konut:</strong> kiralar toplanır, 58.000 TL bir kez düşülür. Her ev için ayrı istisna yoktur.</li>
+<li><strong>Hisseli konut:</strong> her ortak yalnız kendi payını beyan eder ve istisnayı kendi payına ayrı uygular. Eşit hisseli eşlerin 100.000 TL kira aldığı evde her birinin geliri 50.000 TL'dir; başka gelirleri yoksa ikisi de beyanname vermez.</li>
+<li><strong>Paylaşılmamış miras:</strong> her mirasçı kendi hissesi için istisnadan ayrı ayrı yararlanır.</li>
+<li><strong>Aile:</strong> ortak beyanname yoktur. Çocuğa ait evin kirası çocuk adına, veli imzasıyla beyan edilir.</li>
+</ul>
+<h2>İşyeri kirasında stopaj</h2>
+<p>Şirketler, kamu idareleri, dernekler, vakıflar, kooperatifler, iş ortaklıkları ile gelirini gerçek usulde beyan eden tüccar, çiftçi ve serbest meslek sahipleri, ödedikleri kiradan %20 gelir vergisi keser ve sizin adınıza vergi dairesine yatırır. Basit usuldeki esnaf kesinti yapmaz.</p>
+<p>Sınır için elinize geçen net tutara değil, brüt kiraya bakılır. Net 25.000 TL kiranın brütü 25.000 / 0,80 = 31.250 TL'dir. Netten brüte geçiş için <a href="/araclar/kira-stopaji-hesaplama">kira stopajı</a> aracı kullanılabilir. Toplam 400.000 TL'yi aşmıyorsa stopajlı kira beyan edilmez; kesilen vergi son vergidir.</p>
+<h2>Götürü gider mi, gerçek gider mi?</h2>
+<p>İki yöntemden birini bütün taşınmazlarınız için seçersiniz. Marka, patent, telif gibi hakları kiralayanlar götürü gider seçemez.</p>
+<table>
+<thead><tr><th></th><th>Götürü gider</th><th>Gerçek gider</th></tr></thead>
+<tbody>
+<tr><td>İndirilen tutar</td><td>İstisna sonrası kiranın %15'i</td><td>Belgeli giderlerin vergiye tabi kısma düşen payı</td></tr>
+<tr><td>Belge</td><td>İstenmez</td><td>5 yıl saklanır</td></tr>
+<tr><td>Yöntem değiştirme</td><td>İki yıl geçmeden gerçek gidere dönülemez</td><td>Kanunda süre şartı yok</td></tr>
+</tbody>
+</table>
+<p>Gerçek giderde sigorta, bakım onarım, emlak vergisi, yönetim gideri, amortisman ve ev sahibinin ödediği ısıtma, su, asansör gideri gibi kalemler yazılır. Kendisi kirada oturan ev sahibi, ödediği konut kirasını da gider yazabilir; yurt dışında yerleşik olanın orada ödediği kira gider olmaz.</p>
+<p>Bir konut için, alındığı yıldan başlayarak 5 yıl süreyle alış bedelinin %5'i de düşülür. 2026 gelirinde bu, 2022 ve sonrasında alınan konut demektir. İndirim yalnız o konutun kirasından yapılır; artan kısım zarar sayılmaz ve sonraki yıla taşınmaz.</p>
+<p><strong>Konut kredisi faizi artık gider değildir.</strong> 7566 sayılı Kanun, 1 Ocak 2025'ten itibaren elde edilen gelirler için konutlarda bu gideri kaldırdı. İşyeri gibi konut dışı taşınmazlarda faiz gideri sürüyor.</p>
+<p>İstisnadan yararlanıyorsanız gerçek giderin tamamı düşülmez. Formül: gider × vergiye tabi kira ÷ toplam kira. Yıllık 360.000 TL konut kirası ve 90.000 TL belgeli gideri olan kişi 90.000 × 302.000 / 360.000 = 75.500 TL indirir. Aynı kişinin götürü gideri 45.300 TL'dir; burada gerçek gider daha avantajlıdır.</p>
+<h2>Örnek hesaplar</h2>
+<h3>Örnek 1: yalnız konut kirası</h3>
+<p>Ev sahibi 2026'da ayda 30.000 TL'den 360.000 TL konut kirası aldı. Başka geliri yok, götürü gideri seçti.</p>
+<table>
+<thead><tr><th>Adım</th><th>Tutar</th></tr></thead>
+<tbody>
+<tr><td>Yıllık konut kirası</td><td>360.000 TL</td></tr>
+<tr><td>Konut istisnası</td><td>58.000 TL</td></tr>
+<tr><td>Kalan</td><td>302.000 TL</td></tr>
+<tr><td>Götürü gider (%15)</td><td>45.300 TL</td></tr>
+<tr><td>Vergi matrahı</td><td>256.700 TL</td></tr>
+<tr><td>İlk 190.000 TL'nin vergisi (%15)</td><td>28.500 TL</td></tr>
+<tr><td>Kalan 66.700 TL'nin vergisi (%20)</td><td>13.340 TL</td></tr>
+<tr><td><strong>Ödenecek gelir vergisi</strong></td><td><strong>41.840 TL</strong></td></tr>
+<tr><td>Her taksit</td><td>20.920 TL</td></tr>
+</tbody>
+</table>
+<h3>Örnek 2: konut ve stopajlı işyeri birlikte</h3>
+<p>Mal sahibi 2026'da 240.000 TL konut kirası ve brüt 540.000 TL işyeri kirası aldı. Kiracı şirket 108.000 TL stopaj kesti. Gelir toplamı 780.000 TL olduğu için konut istisnası duruyor.</p>
+<table>
+<thead><tr><th>Adım</th><th>Tutar</th></tr></thead>
+<tbody>
+<tr><td>Konut kirasının istisnayı aşan kısmı (240.000 - 58.000)</td><td>182.000 TL</td></tr>
+<tr><td>400.000 TL sınırı için toplam (182.000 + 540.000)</td><td>722.000 TL, sınır aşıldı</td></tr>
+<tr><td>Götürü gider (%15)</td><td>108.300 TL</td></tr>
+<tr><td>Vergi matrahı</td><td>613.700 TL</td></tr>
+<tr><td>İlk 400.000 TL'nin vergisi</td><td>70.500 TL</td></tr>
+<tr><td>Kalan 213.700 TL'nin vergisi (%27)</td><td>57.699 TL</td></tr>
+<tr><td>Hesaplanan vergi</td><td>128.199 TL</td></tr>
+<tr><td>Mahsup edilen stopaj</td><td>108.000 TL</td></tr>
+<tr><td><strong>Ödenecek gelir vergisi</strong></td><td><strong>20.199 TL</strong></td></tr>
+</tbody>
+</table>
+<p>Kendi rakamlarınız için <a href="/araclar/kira-geliri-vergisi-hesaplama">kira geliri vergisi hesaplama</a> aracını kullanın. İki örneğin sonucu da bu araçla aynıdır. Örneklere beyannamenin damga vergisi eklenmedi.</p>
+<h2>Vergiyi azaltan indirimler</h2>
+<p>Gider düşüldükten sonra kalan gelirden, belgesi varsa şunlar da indirilir:</p>
+<ul>
+<li><strong>Eğitim ve sağlık harcaması:</strong> beyan edilen gelirin %10'una kadar. Harcama Türkiye'de yapılmalı; kendiniz, eşiniz veya küçük çocuğunuz için olmalı.</li>
+<li><strong>Sigorta primi:</strong> sağlık, kaza gibi şahıs sigortalarının tamamı, birikimli hayat sigortasının yarısı. Toplam, beyan edilen gelirin %15'ini ve yıllık brüt asgari ücreti (2026 için 396.360 TL) aşamaz. Bireysel emeklilik katkı payı indirilmez.</li>
+<li><strong>Bağış:</strong> kamu kurumlarına, vergi muafiyeti olan vakıflara ve kamu yararına çalışan derneklere makbuzlu bağış, gelirin %5'ine kadar. Kalkınmada öncelikli yörelerde oran %10'dur. Bazı bağışların tamamı indirilir.</li>
+</ul>
+<h2>Hazır Beyan Sistemi'nde beyanname adımları</h2>
+<figure><img src="/assets/img/rehber/kira-geliri-beyannamesi-2027-foto-2.webp" alt="Altmışlı yaşlarında bir erkek mutfak masasında dizüstü bilgisayar kullanıyor" width="1200" height="675" loading="lazy"></figure>
+<p>Kira, ücret, menkul sermaye geliri ile diğer kazanç ve iratları olanlar beyannameyi <a href="https://hazirbeyan.gib.gov.tr">hazirbeyan.gib.gov.tr</a> üzerinden verebilir. Ticari, zirai veya mesleki kazancı olanlar bu sistemi kullanamaz.</p>
+<ol>
+<li>Kullanıcı kodu ve şifrenizle ya da e-Devlet üzerinden girin.</li>
+<li>"Beyanname Doldur" bölümünde 2026 yılını seçin, kimlik ve iletişim bilgilerinizi kontrol edin.</li>
+<li>Sistemin getirdiği taşınmazlara bakın. Eksik olanı "Satır Ekle" ile girin: tür, kiralama süresi, hisse oranı, yıllık kira ve kesilen stopaj.</li>
+<li>Hisseli mülkte ortakların bilgilerini yazın.</li>
+<li>Götürü ya da gerçek gideri seçin.</li>
+<li>Eğitim, sağlık, sigorta ve bağış indirimlerini ekleyin.</li>
+<li>Hesaplanan vergiyi kontrol edin. Hazır değilseniz taslak kaydedin, hazırsanız onaylayın.</li>
+</ol>
+<p>Sistemdeki bilgiler öneridir; doğruluğundan siz sorumlusunuz. Onaydan önce banka dekontlarınızla karşılaştırın. İlk kez beyanname verenin vergi kaydı onayla birlikte açılır. Beyanname herhangi bir vergi dairesine kâğıtla ya da yetkili meslek mensubu aracılığıyla da verilebilir.</p>
+<h2>Son günler ve taksitler</h2>
+<table>
+<thead><tr><th>İşlem</th><th>Son gün</th></tr></thead>
+<tbody>
+<tr><td>Beyannamenin verilmesi</td><td>31 Mart 2027 Çarşamba, saat 23.59</td></tr>
+<tr><td>1. taksit ve beyannamenin damga vergisi</td><td>31 Mart 2027 Çarşamba</td></tr>
+<tr><td>2. taksit</td><td>2 Ağustos 2027 Pazartesi</td></tr>
+</tbody>
+</table>
+<p>31 Temmuz 2027 cumartesiye geldiği için ikinci taksit pazartesiye kayar. Damga vergisinin 2027 tutarı 28 Aralık 2026'da henüz yayımlanmamıştı. Tarihler değişirse <a href="/beyanname-takvimi">beyanname takvimi</a> güncellenir.</p>
+<p>Yurt dışına temelli taşınan kişi, ülkeden ayrılmadan önceki 15 gün içinde beyanname verir. Ölüm halinde mirasçıların süresi ölümden itibaren 4 aydır. İki durumda da vergi taksit beklenmeden bu süre içinde ödenir.</p>
+<h2>Beyan etmeyene ne olur?</h2>
+<ul>
+<li><strong>İstisna gider.</strong> Süresinde bildirilmeyen veya eksik bildirilen konut kirasında 58.000 TL düşülmez. İdare bir tespit yapmadan kendiliğinden geç beyan eden ise istisnadan yararlanır.</li>
+<li><strong>Vergi ziyaı cezası kesilir.</strong> Ceza, ödenmeyen vergi kadardır. Beyanname süresinden sonra ama vergi incelemesi başlamadan ve takdire sevk edilmeden verilirse yarısı uygulanır.</li>
+<li><strong>Gecikme faizi işler.</strong> Vergi asıl vadesinden itibaren faiziyle istenir.</li>
+<li><strong>Geriye 5 yıl bakılabilir.</strong> 2026 gelirinin vergisi için beş yıllık zamanaşımı kural olarak 2031 sonunda dolar.</li>
+</ul>
+<p>Süreyi kaçırdıysanız pişmanlık dilekçesi verebilirsiniz. İdare durumu öğrenmeden başvurur, 15 gün içinde beyannameyi verir ve vergiyi pişmanlık zammıyla öderseniz vergi ziyaı cezası kesilmez. Geç verilen beyanname için usulsüzlük cezası ise ayrıca kesilir. Tutar için <a href="/araclar/pismanlik-zammi-hesaplama">pişmanlık zammı</a> aracına bakabilirsiniz.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>Kiram 58.000 TL'nin altında, bir şey yapmam gerekir mi?</h3>
+<p>Hayır; ticari, zirai ya da mesleki kazancınız yoksa ve geliriniz yalnız bu konut kirasıysa beyanname vermezsiniz. İsterseniz Hazır Beyan Sistemi'nden durumunuzu bildiren istisna dilekçesi gönderebilirsiniz; zorunlu değildir.</p>
+<h3>Ücretliyim, ev kiram için beyanname verirsem maaşımı da yazar mıyım?</h3>
+<p>Ücretiniz kendi beyan sınırını aşmıyorsa yazmazsınız. Sınırlar <a href="/rehber/ucretli-yillik-beyanname-2027">ücretlinin yıllık beyannamesi</a> rehberindedir.</p>
+<h3>Kirayı elden aldım, beyan edecek miyim?</h3>
+<p>Evet. Ödemenin şekli beyan yükümlülüğünü değiştirmez. Ayrıca konut ve işyeri kirasının banka veya PTT üzerinden ödenmesi zorunludur; uymayan kiracıya da ev sahibine de özel usulsüzlük cezası kesilir. Mahkeme ve icra yoluyla ya da mal olarak yapılan ödemeler bu zorunluluğun dışındadır.</p>
+<h3>Kesilen stopaj hesaplanan vergiden fazlaysa ne olur?</h3>
+<p>Fark iade edilir ya da başka vergi borcunuza mahsup edilir. 2026 için 426.000 TL'ye kadar nakden iade, iade dilekçesi (1A) ve kira sözleşmesinin onaylı örneğiyle, inceleme ve teminat aranmadan yapılır. Vergi borcuna mahsupta tutar sınırı yoktur.</p>
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 21, 70, 72, 73, 74, 86, 89, 92, 94, 103, 117, 121 ve geçici md. 67</li>
+<li>332 Seri No.lu Gelir Vergisi Genel Tebliği, 2026 istisnası, beyan sınırı ve vergi tarifesi (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-30.pdf">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
+<li>7566 sayılı Kanun md. 1, konutta faiz gideri (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219-1.htm">Resmî Gazete 19.12.2025, sayı 33112</a>)</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU/UNIVERSAL/2026/2026_Kira_Geliri.pdf">Kira Geliri Elde Edenler İçin Vergi Rehberi</a>, Şubat 2026, yayın no 593 (2025 gelirleri için; 2026 tutarlarını da verir)</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://intvrg.gib.gov.tr/hazirbeyan/assets/pdf/2026hbskilavuz.pdf">Hazır Beyan Sistemi Kılavuzu 2026</a></li>
+<li><a href="https://gib.gov.tr/mevzuat/kanun/434/sirkuler/726">VUK-115/2019-5 sayılı Vergi Usul Kanunu Sirküleri</a> (29.03.2019), beyan süresinin Mart ayının son gününe uzatılması</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FBeyannameVermeveOdemeSureleri.pdf">Beyanname Verme ve Ödeme Süreleri</a></li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fonceki-dokumanlar%2F2024_pismanlikla_beyan.pdf">Pişmanlıkla Beyan Rehberi</a>, 2024</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 18, 112, 114, 341, 344 ve 371</li>
+</ul>
+<p>Son kontrol: 28.12.2026</p>
+HTML, 13],
+    'ucretli-yillik-beyanname-2027' => ['Ücretli Yıllık Beyanname Mart 2027: Kimler Verir?', <<<'HTML'
+<p>Tek işverende çalışan ücretli, 2026 vergi matrahı 5.300.000 TL'yi aşmadıkça beyanname vermez. Birden fazla işverenden ücret alan ise birinci işveren dışındakilerden aldığı matrah 400.000 TL'yi veya bütün ücretlerinin toplamı 5.300.000 TL'yi aşarsa ücretlerinin tamamını 1-31 Mart 2027 arasında beyan eder.</p>
+<p>Yıl içinde iş değiştirmek de birden fazla işveren sayılır. Bu yüzden aynı anda iki işte çalışmamış olsanız bile kontrol etmeniz gerekir.</p>
+<p>Yazı, Türkiye'de yerleşik kişiler içindir. Yurt dışında yerleşik olanlar (dar mükellefler), tamamından Türkiye'de vergi kesilmiş ücreti tutarı ne olursa olsun beyan etmez; aşağıdaki sınırlar onlara uygulanmaz. Kira geliri için GİB'in <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_darmukellefkirageliri.pdf">dar mükellef rehberine</a> bakın.</p>
+
+<figure><img src="/assets/img/rehber/ucretli-yillik-beyanname-2027-foto-1.webp" alt="Ofis mutfağında iki iş arkadaşı kahve molasında konuşuyor" width="1200" height="675"></figure>
+<h2>Hangi ücretli beyanname verir?</h2>
+<table>
+<thead><tr><th>2026'daki durum</th><th>Beyan gerekir</th></tr></thead>
+<tbody>
+<tr><td>Tek işveren</td><td>Matrah 5.300.000 TL'yi aşarsa</td></tr>
+<tr><td>Birden fazla işveren</td><td>Birinci işveren dışındakilerin matrah toplamı 400.000 TL'yi aşarsa</td></tr>
+<tr><td>Birden fazla işveren</td><td>Bütün işverenlerin matrah toplamı 5.300.000 TL'yi aşarsa</td></tr>
+<tr><td>Vergi kesilmeyen ücret (ör. yurt dışındaki işveren, elçilik, özel şoför, özel inşaat işçisi)</td><td>Matrah asgari ücretin yıllık matrahını, yani 336.906 TL'yi aşarsa</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Sınırla eşit tutar aşım sayılmaz.</li>
+<li>Sınır aşılınca yalnız fazlası değil, bütün ücretler beyan edilir.</li>
+<li>Yurt dışındaki işverenin döviz olarak ödediği ücret, kanundaki şartları taşıyorsa gelir vergisinden istisnadır ve beyan edilmez.</li>
+<li>Vergisi kesilen sporcu ücretinde de sınır toplam 5.300.000 TL'dir.</li>
+<li>Teknokent ve Ar-Ge çalışanının teşvikli ücreti de bu sınırların hesabına girer. İşverenin devlete ödemediği (terkin edilen) vergi de beyannamede mahsup edilir.</li>
+</ul>
+<h3>Brüt ücrete değil, matraha bakılır</h3>
+<p>Matrah, brüt ücretten SGK primi (%14), işsizlik primi (%1) ve varsa engellilik indirimi gibi kalemler düşüldükten sonra kalan tutardır. Aralık bordronuzdaki kümülatif gelir vergisi matrahı bu tutarı gösterir. Her işverenden yıllık matrahı ve kesilen vergiyi gösteren bir yazı isteyin.</p>
+<h3>Birinci işvereni siz seçersiniz</h3>
+<p>Kanun birinci işvereni belirlemez; seçim çalışana bırakılmıştır. Matrahı en yüksek olanı birinci seçmek, geriye kalan toplamı en aza indirir. Durumunuzu <a href="/araclar/ucret-geliri-beyan-kontrolu">ücret geliri beyan kontrolü</a> aracında deneyebilirsiniz.</p>
+<h2>2026'da işe girdim ya da iş değiştirdim</h2>
+<ul>
+<li><strong>Yıl içinde ilk kez işe giren:</strong> tek işvereni vardır. Matrahı 5.300.000 TL'yi aşmadıkça beyanname vermez.</li>
+<li><strong>İş değiştiren:</strong> iki işvereni vardır. En yüksek matrahlı işyeri dışındakilerin toplamı 400.000 TL'yi veya hepsinin toplamı 5.300.000 TL'yi aşıyorsa beyanname verir.</li>
+<li><strong>Aynı anda iki işte çalışan:</strong> aynı kural geçerlidir.</li>
+</ul>
+<p>Şu hallerde işveren değişmiş sayılmaz ve tek işveren sınırı uygulanır:</p>
+<ul>
+<li>Genel bütçeli kamu idareleri arasında nakil ya da aynı anda ikisinden ücret alma. İki bakanlık buna örnektir. Üniversite gibi genel bütçe dışındaki kurumlar ise ayrı işverendir.</li>
+<li>Şirketin birleşmesi, devri, bölünmesi veya tür değiştirmesi.</li>
+<li>Aynı işyerinde yalnız alt işverenin (taşeronun) değişmesi.</li>
+<li>Ortaklık halindeki işyerinde ortaklardan birinin değişmesi.</li>
+</ul>
+<h2>Kesilen vergi nasıl düşülür, ne zaman iade çıkar?</h2>
+<p>Her işveren vergi dilimlerini kendi ödediği ücrete göre sıfırdan işletir. Ücretler beyannamede toplanınca üst dilime giren kısım artar ve çoğu zaman ek vergi çıkar.</p>
+<ol>
+<li>Bütün işverenlerin matrahları toplanır.</li>
+<li>Varsa eğitim, sağlık, sigorta ve bağış indirimleri düşülür.</li>
+<li>Kalan tutara 2026 ücret tarifesi uygulanır.</li>
+<li>Yıl içinde hesaplanan vergiler düşülür.</li>
+</ol>
+<p>Sonuç artıysa fark ödenir. Eksiyse fark iade edilir ya da başka vergi borcuna mahsup edilir. 2026 için 426.000 TL'ye kadar nakden iade, iade dilekçesi (1A) ve işverenin vergi kesintisini gösteren yazısının onaylı örneğiyle, inceleme ve teminat aranmadan yapılır. Vergi dairesinin fark bildiriminden sonra başvuru süresi bir yıldır.</p>
+<h3>2026 ücret tarifesi</h3>
+<table>
+<thead><tr><th>Matrah dilimi</th><th>Oran</th></tr></thead>
+<tbody>
+<tr><td>190.000 TL'ye kadar</td><td>%15</td></tr>
+<tr><td>190.000 TL ile 400.000 TL arası</td><td>%20</td></tr>
+<tr><td>400.000 TL ile 1.500.000 TL arası</td><td>%27</td></tr>
+<tr><td>1.500.000 TL ile 5.300.000 TL arası</td><td>%35</td></tr>
+<tr><td>5.300.000 TL'den fazlası</td><td>%40</td></tr>
+</tbody>
+</table>
+<p>Tarifenin tamamı <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a> sayfasındadır.</p>
+<h2>Asgari ücret istisnası beyannamede nereye yazılır?</h2>
+<p>Ayrıca yazılmaz. İstisna yıl içinde bordroda uygulanmıştır. Beyannamede toplam ücretin vergisi istisnasız hesaplanır. Karşılığında, işverenin kestiği net vergi değil, bordroda <strong>istisna düşülmeden önce</strong> hesaplanan vergi mahsup edilir. İşverenden alacağınız yazıda bu tutarın yer almasına dikkat edin; istisna sonrası tutarı yazarsanız fazla vergi çıkar.</p>
+<p>Aynı anda birden fazla işverenden ücret alıyorsanız istisnayı yalnız en yüksek ücreti ödeyen işveren uygular; durumu ona siz bildirirsiniz. Ücretler eşitse uygulayacak işvereni siz seçersiniz. İş değiştirende ise her işveren istisnayı kendi çalıştırdığı aylar için uygular.</p>
+<p>Vergi kesilmemiş ücret beyan ediliyorsa kural farklıdır: asgari ücretin yıllık matrahına düşen vergi, hesaplanan vergiden indirilir.</p>
+<h2>Örnek hesaplar</h2>
+<h3>Örnek 1: iki işveren, beyanname gerekir</h3>
+<p>Çalışanın 2026 matrahı birinci işyerinde 1.100.000 TL, ikinci işyerinde 450.000 TL. İkinci işyeri 400.000 TL'yi aştığı için iki ücret de beyan edilir. Çalışanın indirimi yok.</p>
+<table>
+<thead><tr><th>Adım</th><th>Tutar</th></tr></thead>
+<tbody>
+<tr><td>Toplam matrah</td><td>1.550.000 TL</td></tr>
+<tr><td>Beyannamede hesaplanan vergi</td><td>385.000 TL</td></tr>
+<tr><td>Birinci işyerinde hesaplanan vergi (istisna öncesi)</td><td>259.500 TL</td></tr>
+<tr><td>İkinci işyerinde hesaplanan vergi (istisna öncesi)</td><td>84.000 TL</td></tr>
+<tr><td>Mahsup edilen toplam</td><td>343.500 TL</td></tr>
+<tr><td><strong>Ödenecek gelir vergisi</strong></td><td><strong>41.500 TL</strong></td></tr>
+<tr><td>Her taksit</td><td>20.750 TL</td></tr>
+</tbody>
+</table>
+<p>Vergi şöyle bulunur: ilk 1.500.000 TL için 367.500 TL, kalan 50.000 TL için %35 oranıyla 17.500 TL.</p>
+<h3>Örnek 2: iş değiştiren, beyanname gerekmez</h3>
+<p>Çalışan 2026'da önce matrahı 700.000 TL olan bir işte, sonra matrahı 380.000 TL olan başka bir işte çalıştı. Birinci işveren olarak 700.000 TL'lik işyerini seçer. Diğeri 380.000 TL ile 400.000 TL'nin, toplam 1.080.000 TL ile 5.300.000 TL'nin altındadır. Beyanname vermez, kesilen vergiler son vergidir.</p>
+<p>380.000 TL'lik işyerini birinci seçseydi, geriye kalan 700.000 TL sınırı aşar ve beyanname gerekirdi. Seçim bu yüzden önemlidir.</p>
+<p>İki örnek de sitedeki araçla hesaplandı. Örneklere beyannamenin damga vergisi eklenmedi.</p>
+<h2>Ücretin yanında kira, faiz veya temettü varsa</h2>
+<p>Her gelir kendi sınırına göre değerlendirilir. Beyan sınırını aşmayan ücret, başka bir gelir için beyanname verseniz bile beyannameye yazılmaz.</p>
+<table>
+<thead><tr><th>Diğer gelir</th><th>2026 kuralı</th></tr></thead>
+<tbody>
+<tr><td>Konut kirası</td><td>58.000 TL'yi aşarsa beyan edilir. Gelirlerin gayrisafi toplamı 1.500.000 TL'yi geçerse istisna düşülmez; ücret de bu toplama girer</td></tr>
+<tr><td>Stopajlı işyeri kirası</td><td>Beyan edilecek diğer gelirlerle birlikte brüt 400.000 TL'yi aşarsa beyan edilir</td></tr>
+<tr><td>Stopajı kesilmiş mevduat faizi ve katılma hesabı kâr payı</td><td>Tutarı ne olursa olsun beyan edilmez</td></tr>
+<tr><td>Türkiye'deki şirketten temettü</td><td>Yarısı istisnadır. Kalan yarı, beyan edilecek diğer gelirlerle birlikte 400.000 TL'yi aşarsa beyan edilir; şirketin kestiği stopajın tamamı mahsup edilir</td></tr>
+<tr><td>Stopajsız ve istisnasız faiz (ör. kişisel alacak faizi)</td><td>Aynı nitelikteki kira ve faizlerle birlikte 22.000 TL'yi aşarsa tamamı beyan edilir</td></tr>
+</tbody>
+</table>
+<p>Kira tarafının ayrıntısı <a href="/rehber/kira-geliri-beyannamesi-2027">kira geliri beyannamesi</a> rehberindedir.</p>
+<p>Beyan sınırını aşan ücret ile kira gibi başka bir gelir aynı beyannamede toplanırsa hesap değişir. Üçüncü dilim ücrette 1.500.000 TL'de, diğer gelirlerde 1.000.000 TL'de biter. Bu yüzden toplam 1.000.000 TL'yi aşınca vergi, 75 Seri No.lu Gelir Vergisi Sirküleri'ndeki ayrı yöntemle bulunur. Sitedeki ücret aracı bu karma hesabı yapmaz; Hazır Beyan Sistemi'nin sonucunu esas alın.</p>
+<h2>Beyannamede hangi indirimler yapılır?</h2>
+<ul>
+<li><strong>Eğitim ve sağlık harcaması:</strong> beyan edilen gelirin %10'una kadar. Harcama Türkiye'de yapılmalı, belgeli olmalı ve kendiniz, eşiniz veya küçük çocuğunuz için olmalı. Çocukta yaş sınırı 18, okuyorsa 25'tir.</li>
+<li><strong>Sigorta primi:</strong> sağlık ve kaza gibi şahıs sigortalarının tamamı, birikimli hayat sigortasının yarısı. Toplam, beyan edilen gelirin %15'ini ve yıllık brüt asgari ücreti (2026 için 396.360 TL) aşamaz. İşverenin sizin adınıza ödediği bireysel emeklilik katkı payı da bu sınırın hesabına girer. Bordroda düşülen prim ikinci kez yazılmaz.</li>
+<li><strong>Engellilik indirimi:</strong> 2026'da çalışma gücü kaybı en az %80 olana aylık 12.000 TL, en az %60 olana 7.000 TL, en az %40 olana 3.000 TL. Bakmakla yükümlü olduğunuz engelli kişi için de yararlanırsınız. Bordroda uygulandıysa beyannamede tekrar düşülmez.</li>
+<li><strong>Bağış:</strong> kamu kurumlarına, vergi muafiyeti olan vakıflara ve kamu yararına çalışan derneklere makbuzlu bağış, gelirin %5'ine kadar. Bazı bağışların tamamı indirilir.</li>
+</ul>
+<p>Bu indirimler yalnız beyanname verenler içindir. Sınırın altında kalan ücretli, sırf sağlık veya okul harcamasını düşmek için ücretini beyan edemez.</p>
+<h2>Beyanname nasıl ve ne zaman verilir?</h2>
+<figure><img src="/assets/img/rehber/ucretli-yillik-beyanname-2027-foto-2.webp" alt="Genç bir erkek evdeki masasında dosyaları düzenliyor" width="1200" height="675" loading="lazy"></figure>
+<ol>
+<li>Her işverenden yıllık matrahı ve istisna öncesi hesaplanan vergiyi gösteren yazıyı alın.</li>
+<li>Harcama, sigorta ve bağış belgelerini toplayın.</li>
+<li><a href="https://hazirbeyan.gib.gov.tr">hazirbeyan.gib.gov.tr</a> adresine kullanıcı kodu ve şifrenizle ya da e-Devlet üzerinden girin, 2026 yılını seçin.</li>
+<li>Sistemin getirdiği ücret ve vergi tutarlarını işveren yazılarıyla karşılaştırın, eksikleri ekleyin.</li>
+<li>İndirimleri girin, hesabı kontrol edip onaylayın.</li>
+</ol>
+<p>Ticari, zirai veya mesleki kazancı olanlar Hazır Beyan Sistemi'ni kullanamaz.</p>
+<table>
+<thead><tr><th>İşlem</th><th>Son gün</th></tr></thead>
+<tbody>
+<tr><td>Beyannamenin verilmesi</td><td>31 Mart 2027 Çarşamba, saat 23.59</td></tr>
+<tr><td>1. taksit ve beyannamenin damga vergisi</td><td>31 Mart 2027 Çarşamba</td></tr>
+<tr><td>2. taksit</td><td>2 Ağustos 2027 Pazartesi</td></tr>
+</tbody>
+</table>
+<p>31 Temmuz 2027 cumartesiye geldiği için ikinci taksit pazartesiye kayar. Damga vergisinin 2027 tutarı 28 Aralık 2026'da henüz yayımlanmamıştı. Bütün tarihler <a href="/beyanname-takvimi">beyanname takviminde</a> yer alır.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>İşverenim vergimi kesiyor, neden bir daha vergi çıkıyor?</h3>
+<p>İkinci işveren dilimleri baştan başlattığı için toplam gelirinize göre eksik vergi kesilmiştir. Beyanname bu farkı tamamlar. Vergi iki kez alınmaz; yıl içinde hesaplanan tutar düşülür.</p>
+<h3>Beyannameyi işverenim verebilir mi?</h3>
+<p>Hayır. Yıllık beyanname çalışanın kendi yükümlülüğüdür. İşveren yalnız kestiği vergiyi kendi muhtasar beyannamesiyle bildirir.</p>
+<h3>Vermem gerekirken vermezsem ne olur?</h3>
+<p>Eksik kalan vergi, aynı tutarda vergi ziyaı cezası ve gecikme faiziyle istenebilir. Beyanname geç de olsa inceleme başlamadan ve takdire sevk edilmeden verilirse ceza yarıya iner. İdare durumu öğrenmeden pişmanlıkla başvurup vergiyi zammıyla 15 gün içinde ödeyenden bu ceza alınmaz; usulsüzlük cezası ayrıca kesilir. Zam için <a href="/araclar/pismanlik-zammi-hesaplama">pişmanlık zammı</a> aracı kullanılabilir.</p>
+<h3>2027'de iş değiştirirsem hangi sınıra bakacağım?</h3>
+<p>2027 ücretleri, 2027 vergi dilimleriyle Mart 2028'de değerlendirilir. Bu sayfadaki sınırlar yalnız 2026 ücretleri içindir.</p>
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 21, 22, 23, 31, 63, 86, 89, 92, 95, 103, 117, 121 ve geçici md. 67</li>
+<li>332 Seri No.lu Gelir Vergisi Genel Tebliği, 2026 vergi tarifesi, engellilik indirimi ve beyan sınırı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-30.pdf">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>)</li>
+<li>319 Seri No.lu Gelir Vergisi Genel Tebliği md. 9 ve 11, asgari ücret istisnasının beyannamedeki yeri ve vergi kesilmeyen ücretler (<a href="https://www.resmigazete.gov.tr/eskiler/2022/01/20220127-5.htm">Resmî Gazete 27.01.2022, sayı 31732</a>)</li>
+<li><a href="https://gib.gov.tr/mevzuat/kanun/433/sirkuler/582">GVK-75/2011-1 sayılı Gelir Vergisi Sirküleri</a> (25.02.2011), ücretle birlikte başka gelir beyan edildiğinde vergi hesabı</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU/UNIVERSAL/2026/2026_Ucret_Geliri.pdf">Ücret Geliri Elde Edenler İçin Vergi Rehberi</a>, Şubat 2026, yayın no 586 (2025 gelirleri için; 2026 tutarlarını da verir)</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://intvrg.gib.gov.tr/hazirbeyan/assets/pdf/2026hbskilavuz.pdf">Hazır Beyan Sistemi Kılavuzu 2026</a></li>
+<li><a href="https://gib.gov.tr/mevzuat/kanun/434/sirkuler/726">VUK-115/2019-5 sayılı Vergi Usul Kanunu Sirküleri</a> (29.03.2019), beyan süresinin Mart ayının son gününe uzatılması</li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FBeyannameVermeveOdemeSureleri.pdf">Beyanname Verme ve Ödeme Süreleri</a></li>
+<li>Gelir İdaresi Başkanlığı, <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fonceki-dokumanlar%2F2024_pismanlikla_beyan.pdf">Pişmanlıkla Beyan Rehberi</a>, 2024</li>
+<li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=213&amp;MevzuatTur=1&amp;MevzuatTertip=4">213 sayılı Vergi Usul Kanunu</a> md. 18, 112, 341, 344 ve 371</li>
+</ul>
+<p>Son kontrol: 28.12.2026</p>
+HTML, 14],
 ];

@@ -27,13 +27,13 @@ return [
 <p>A senedin nominal değeri, n yıllık iskonto oranı (%), t değerleme günü ile vade tarihi arasındaki gün sayısıdır. 365 gün esası seçilirse 36.000 yerine 36.500 kullanılır. Gün sayısı vade tarihinden değerleme günü çıkarılarak bulunur; 31.12.2026 değerlemesinde 15.03.2027 vadeli senet için t = 74 gündür.</p>
 
 <h2>Örnek hesaplama</h2>
-<p>Portföyde 15.03.2027 vadeli, 250.000 TL nominal değerli, faiz oranı yazılı olmayan bir alacak senedi var; değerleme günü 31.12.2026. Örnekte, hazırlandığı sırada yürürlükte olan %38,75 TCMB reeskont oranı (20.12.2025'ten itibaren) kullanılmıştır; bugün yürürlükteki oran: %{{reeskont:oran}} ({{reeskont:baslangic}} tarihinden beri).</p>
+<p>Portföyde 15.03.2027 vadeli, 250.000 TL nominal değerli, faiz oranı yazılı olmayan bir alacak senedi var; değerleme günü 31.12.2026. Örnekte, hazırlandığı sırada yürürlükte olan %36,75 TCMB reeskont oranı (17.12.2026'dan itibaren) kullanılmıştır; bugün yürürlükteki oran: %{{reeskont:oran}} ({{reeskont:baslangic}} tarihinden beri).</p>
 <ul>
-<li><strong>Dış iskonto:</strong> 250.000 × 38,75 × 74 / 36.000 = <strong>19.913,19 TL</strong>; senedin değerlenmiş değeri 230.086,81 TL.</li>
-<li><strong>İç iskonto:</strong> 250.000 × 38,75 × 74 / (36.000 + 38,75 × 74) = 716.875.000 / 38.867,5 = <strong>18.444,07 TL</strong>; değerlenmiş değer 231.555,93 TL.</li>
-<li>Aynı senet 365 gün esasıyla dış iskontoya tabi tutulursa reeskont 19.640,41 TL olur.</li>
+<li><strong>Dış iskonto:</strong> 250.000 × 36,75 × 74 / 36.000 = <strong>18.885,42 TL</strong>; senedin değerlenmiş değeri 231.114,58 TL.</li>
+<li><strong>İç iskonto:</strong> 250.000 × 36,75 × 74 / (36.000 + 36,75 × 74) = 679.875.000 / 38.719,5 = <strong>17.558,98 TL</strong>; değerlenmiş değer 232.441,02 TL.</li>
+<li>Aynı senet 365 gün esasıyla dış iskontoya tabi tutulursa reeskont 18.626,71 TL olur.</li>
 </ul>
-<p>İşletmenin 28.02.2027 vadeli 180.000 TL'lik bir borç senedi de varsa (t = 59 gün), dış iskontoyla borç senedi reeskontu 180.000 × 38,75 × 59 / 36.000 = 11.431,25 TL'dir. Alacak senetlerini reeskont eden işletme bunu da kaydetmek zorundadır.</p>
+<p>İşletmenin 28.02.2027 vadeli 180.000 TL'lik bir borç senedi de varsa (t = 59 gün), dış iskontoyla borç senedi reeskontu 180.000 × 36,75 × 59 / 36.000 = 10.841,25 TL'dir. Alacak senetlerini reeskont eden işletme bunu da kaydetmek zorundadır.</p>
 
 <h2>Muhasebe kaydı</h2>
 <table>
@@ -43,7 +43,7 @@ return [
 <tr><td>Borç senedi</td><td>322 Borç Senetleri Reeskontu (B) / 647 Reeskont Faiz Gelirleri (A)</td><td>657 Reeskont Faiz Giderleri (B) / 322 Borç Senetleri Reeskontu (A)</td></tr>
 </tbody>
 </table>
-<p>122 ve 322 düzenleyici (bilançoda senet hesabını azaltan) hesaplardır. Örnekte 19.913,19 TL'lik alacak reeskontu 657 hesaba gider, 11.431,25 TL'lik borç reeskontu 647 hesaba gelir yazılır; dönem sonucuna net etki 8.481,94 TL gider olur. Değerleme gününü izleyen gün (31 Aralık değerlemesinde 1 Ocak, geçici dönemde ör. 30 Haziran değerlemesinde 1 Temmuz) yapılan ters kayıtla, faiz unsuru senedin tahsil veya ödendiği döneme aktarılır. Vadesi değerleme gününden itibaren bir yılı aşan senetlerin reeskontu uzun vadeli düzenleyici hesaplarda (222 ve 422) izlenir; araç bu kısmı sonuçta ayrıca belirtir.</p>
+<p>122 ve 322 düzenleyici (bilançoda senet hesabını azaltan) hesaplardır. Örnekte 18.885,42 TL'lik alacak reeskontu 657 hesaba gider, 10.841,25 TL'lik borç reeskontu 647 hesaba gelir yazılır; dönem sonucuna net etki 8.044,17 TL gider olur. Değerleme gününü izleyen gün (31 Aralık değerlemesinde 1 Ocak, geçici dönemde ör. 30 Haziran değerlemesinde 1 Temmuz) yapılan ters kayıtla, faiz unsuru senedin tahsil veya ödendiği döneme aktarılır. Vadesi değerleme gününden itibaren bir yılı aşan senetlerin reeskontu uzun vadeli düzenleyici hesaplarda (222 ve 422) izlenir; araç bu kısmı sonuçta ayrıca belirtir.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

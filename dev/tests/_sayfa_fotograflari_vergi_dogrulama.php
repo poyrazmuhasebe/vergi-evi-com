@@ -48,11 +48,29 @@ $vgKume = static function (string $html): array {
         'sss' => $sss, 'h2' => substr_count($html, '<h2')];
 };
 $vgKel = static fn (string $h): int => count(preg_split('~\s+~u', trim(strip_tags($h)), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+// 2027 tutarları sonradan eklenen sayfalarda sadeleştirilmiş metnin kendisi (0156 öncesi dondurulmuş hâl) karşılaştırılır
+$vgSade = (require __DIR__ . '/veri/icerik-0156-oncesi.php') + $vgKaynaklar;
+// 0160 dört sayfaya 01.01.2027'de yürürlüğe giren kararların satırlarını bilerek ekledi, iki sayfada kontrol tarihini ileri aldı. Yalnız bu satırlar
+// çıkarılır, tarih eskisine çevrilir; metnin geri kalanı ölçütlerin tamamına uymaya devam eder. Desen tam beklenen sayıda bulunmazsa test hata verir.
+$vg0160 = [
+    'stopaj-hesaplama' => ['~^<li>.*(?:Bahamalar ve Curaçao|20261210-3\.pdf).*\n~mu', 2, 'Son kontrol tarihi: 28.12.2026.', 'Son kontrol tarihi: 01.12.2026.'],
+    'kdv2-sorumlu-sifatiyla-hesaplama' => ['~^<(?:p|li)>.*(?:Bahamalar ve Curaçao|20261210-3\.pdf).*\n~mu', 2, 'son olarak 28.12.2026\'da', 'son olarak 02.12.2026\'da'],
+    'kdv-beyannamesi-hesaplama' => ['~^<p>Hasılatının tamamını taksi mali cihazla.*20261224-16\.pdf.*\n~mu', 1, '', ''],
+    'gecici-vergi-hesaplama' => ['~^<li>Hasılatının tamamını elektronik ücret toplama.*20261218-7\.htm.*\n~mu', 1, '', ''],
+];
+$vg0160Bulunan = [];
+foreach ($vg0160 as $s => [$desen, , $yeniTarih, $eskiTarih]) {
+    $vgSade[$s] = (string) preg_replace($desen, '', $vgSade[$s], -1, $adet);
+    $vg0160Bulunan[$s] = [$adet, $yeniTarih === '' ? 0 : substr_count($vgSade[$s], $yeniTarih)];
+    $vgSade[$s] = $yeniTarih === '' ? $vgSade[$s] : str_replace($yeniTarih, $eskiTarih, $vgSade[$s]);
+}
+$eq('0160 ekleri: dört sayfada yalnız beklenen satırlar ve kontrol tarihi', $vg0160Bulunan,
+    array_map(static fn (array $x): array => [$x[1], $x[2] === '' ? 0 : 1], $vg0160));
 $vgKayip = [];
 $vgOran = [];
 foreach ($vgOnceki as $s => $eski) {
     $o = $vgKume($eski);
-    $y = $vgKume($vgKaynaklar[$s] ?? '');
+    $y = $vgKume($vgSade[$s] ?? '');
     foreach (['sayı', 'bağlantı', 'formül', 'görsel', 'yer tutucu'] as $k) {
         if ($d = array_values(array_diff($o[$k], $y[$k]))) {
             $vgKayip[] = "$s $k: " . implode(' | ', array_slice($d, 0, 5));
@@ -67,7 +85,7 @@ foreach ($vgOnceki as $s => $eski) {
     if ($o['h2'] !== $y['h2']) {
         $vgKayip[] = "$s h2 sayısı değişmiş";
     }
-    $yeniKel = $vgKel($vgKaynaklar[$s] ?? '');
+    $yeniKel = $vgKel($vgSade[$s] ?? '');
     $vgOran[$s] = $yeniKel < $vgKel($eski) && $yeniKel >= 0.75 * $vgKel($eski);
 }
 $eq('0149 sadeleştirme: önceki metindeki sayı, bağlantı, formül, görsel, yer tutucu, SSS ve h2 sayısı korunur', $vgKayip, []);

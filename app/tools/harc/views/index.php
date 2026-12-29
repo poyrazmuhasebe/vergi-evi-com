@@ -6,6 +6,16 @@ $this->layout('pages/tool', compact('seo', 'tool', 'faq', 'related'));
 $this->start('tool');
 $s = $sonuc;
 $tlx = static fn (?float $n): string => $n === null ? '—' : tl($n) . ' TL';
+// Yılı sayfanınkinden farklı ayrı ilan edilen bedel (ör. 2027 harçları girildi, defter bedeli henüz ilan edilmedi)
+$yilNotu = static function (string ...$k) use ($ayri): string {
+    $n = [];
+    foreach ($k as $a) {
+        if (isset($ayri[$a])) {
+            $n[] = mb_strtolower(mb_substr(C::AYRI_ILAN[$a], 0, 1)) . mb_substr(C::AYRI_ILAN[$a], 1) . ' ' . $ayri[$a] . ' tutarı';
+        }
+    }
+    return $n ? ' <small class="muted">(' . e(implode(', ', $n)) . ')</small>' : '';
+};
 $inv = $hata ? ' aria-invalid="true" aria-describedby="harc-hesap-hata"' : '';
 ?>
 <div class="tool-layout hrc" data-harc>
@@ -63,28 +73,29 @@ $inv = $hata ? ' aria-invalid="true" aria-describedby="harc-hesap-hata"' : '';
       <button class="btn btn-ghost btn-sm" type="button" data-print><?= icon('printer') ?> Yazdır</button>
     </div>
     <p class="result-note" data-o="dayanak"><?= e(in_array($in['belge'], ['imei', 'yurtdisi'], true) ? ($in['belge'] === 'imei' ? 'Dayanak: 492 s. Harçlar Kanunu (8) s. tarife VIII/1.' : 'Dayanak: 5597 s. Kanun md. 1 (harç tarifesi değil, ayrı kanun).') : '') ?></p>
-    <p class="result-note">2026 tutarları (01.01.2026'dan itibaren). Ödeme vergi dairesi veznesi, anlaşmalı bankalar, PTT veya Dijital Vergi Dairesi üzerinden yapılır; dekont başvuruda ibraz edilir.</p>
+    <p class="result-note"><?= $hrcYil ?> tutarları (01.01.<?= $hrcYil ?> tarihinden itibaren). Ödeme vergi dairesi veznesi, anlaşmalı bankalar, PTT veya Dijital Vergi Dairesi üzerinden yapılır; dekont başvuruda ibraz edilir.</p>
+    <?php if ($ayri): ?><p class="result-note" data-ayri-yil><?= e(implode('; ', array_map(static fn (string $k, int $y): string => C::AYRI_ILAN[$k] . ' ' . $y . ' tutarıdır', array_keys($ayri), $ayri))) ?>.</p><?php endif; ?>
   </section>
 </div>
 
 <section class="plan-wrap">
-  <h2>2026 harç ve bedel tablosu</h2>
-  <div class="table-wrap" tabindex="0" aria-label="2026 harç ve bedel tablosu">
+  <h2><?= $hrcYil ?> harç ve bedel tablosu</h2>
+  <div class="table-wrap" tabindex="0" aria-label="<?= $hrcYil ?> harç ve bedel tablosu">
     <table class="tbl">
       <thead><tr><th scope="col">Belge</th><th scope="col" class="r">Harç</th><th scope="col" class="r">Değerli kâğıt</th><th scope="col" class="r">Vakıf hizmet</th><th scope="col" class="r">Toplam</th></tr></thead>
       <tbody>
       <?php foreach (C::SURELER as $k => $ad): ?>
-        <tr><td>Pasaport, <?= e($ad) ?></td><td class="r"><?= tl($p['pasaport'][$k]) ?></td><td class="r"><?= tl($p['defter']) ?></td><td class="r">—</td><td class="r"><?= tl($p['pasaport'][$k] + $p['defter']) ?></td></tr>
+        <tr><td>Pasaport, <?= e($ad) . $yilNotu('defter') ?></td><td class="r"><?= tl($p['pasaport'][$k]) ?></td><td class="r"><?= tl($p['defter']) ?></td><td class="r">—</td><td class="r"><?= tl($p['pasaport'][$k] + $p['defter']) ?></td></tr>
       <?php endforeach; ?>
       <?php foreach (C::SINIFLAR as $k => $ad): ?>
-        <tr><td>Sürücü belgesi, <?= e($ad) ?></td><td class="r"><?= tl($p['surucu'][$k]) ?></td><td class="r"><?= tl($p['kart']) ?></td><td class="r"><?= tl($p['vakif']) ?></td><td class="r"><?= tl($p['surucu'][$k] + $p['kart'] + $p['vakif']) ?></td></tr>
+        <tr><td>Sürücü belgesi, <?= e($ad) . $yilNotu('kart', 'vakif') ?></td><td class="r"><?= tl($p['surucu'][$k]) ?></td><td class="r"><?= tl($p['kart']) ?></td><td class="r"><?= tl($p['vakif']) ?></td><td class="r"><?= tl($p['surucu'][$k] + $p['kart'] + $p['vakif']) ?></td></tr>
       <?php endforeach; ?>
-        <tr><td>Sürücü belgesi yenileme (yeni tip)</td><td class="r">—</td><td class="r"><?= tl($p['kart']) ?></td><td class="r"><?= tl($p['vakif']) ?></td><td class="r"><?= tl($p['kart'] + $p['vakif']) ?></td></tr>
+        <tr><td>Sürücü belgesi yenileme (yeni tip)<?= $yilNotu('kart', 'vakif') ?></td><td class="r">—</td><td class="r"><?= tl($p['kart']) ?></td><td class="r"><?= tl($p['vakif']) ?></td><td class="r"><?= tl($p['kart'] + $p['vakif']) ?></td></tr>
       <?php foreach (C::KIMLIK_NEDEN as $k => $ad): ?>
-        <tr><td>Kimlik kartı: <?= e($ad) ?></td><td class="r">—</td><td class="r"><?= tl($p['kimlik'][$k]) ?></td><td class="r">—</td><td class="r"><?= tl($p['kimlik'][$k]) ?></td></tr>
+        <tr><td>Kimlik kartı: <?= e($ad) . $yilNotu('kimlik') ?></td><td class="r">—</td><td class="r"><?= tl($p['kimlik'][$k]) ?></td><td class="r">—</td><td class="r"><?= tl($p['kimlik'][$k]) ?></td></tr>
       <?php endforeach; ?>
         <tr><td>Cep telefonu IMEI kayıt harcı (cihaz başına)</td><td class="r"><?= tl($p['imei']) ?></td><td class="r">—</td><td class="r">—</td><td class="r"><?= tl($p['imei']) ?></td></tr>
-        <tr><td>Yurt dışı çıkış harcı (kişi başına)</td><td class="r"><?= tl($p['yurtdisi']) ?></td><td class="r">—</td><td class="r">—</td><td class="r"><?= tl($p['yurtdisi']) ?></td></tr>
+        <tr><td>Yurt dışı çıkış harcı (kişi başına)<?= $yilNotu('yurtdisi') ?></td><td class="r"><?= tl($p['yurtdisi']) ?></td><td class="r">—</td><td class="r">—</td><td class="r"><?= tl($p['yurtdisi']) ?></td></tr>
       </tbody>
     </table>
   </div>

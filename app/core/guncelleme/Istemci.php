@@ -9,6 +9,9 @@ namespace App\Core\Guncelleme;
  *  - yalnız IZINLI alan adları (ve alt alanları); yönlendirme en çok 3 kez ve yalnız AYNI izinli kök alana;
  *  - DNS çözümü özel/ayrılmış ağa (127/8, 10/8, 172.16/12, 192.168/16, 169.254/16, 100.64/10, ::1 …) çıkıyorsa ret; bağlantı
  *    çözülen adrese sabitlenir (CURLOPT_RESOLVE; DNS yeniden bağlama saldırısına karşı);
+ *  - önce IPv4; istek gönderilemeden bağlantı ya da TLS kurulamazsa (YEDEK_HATALARI) aynı süre sınırı içinde bir kez IPv6 denenir:
+ *    aynı kurumun iki adresi farklı sunuculara çıkabiliyor ve biri sertifika zincirini eksik gönderebiliyor. Sertifika doğrulaması
+ *    iki yolda da açıktır, IPv6 adresi de aynı özel ağ denetiminden geçer ve sabitlenir;
  *  - gövde ≤ 5 MB, toplam süre ≤ 8 sn; kullanıcı-ajanı genel (kişisel bilgi yok);
  *  - POST (post(): yalnız JSON gövde, ≤ 64 KB) aynı adres/SSRF/boyut/süre denetimlerinden geçer; POST'ta yönlendirme HİÇ izlenmez
  *    (3xx → ret: gövdenin başka adrese yeniden gönderilmesi ya da sessizce GET'e dönüşmesi önlenir);
@@ -34,6 +37,10 @@ class Istemci
     public const ZAMAN_ASIMI = 8;
     /** Bağlantı kurma zaman aşımı (sn; toplam süreden kısa olabilir). */
     public const BAGLANTI_ZAMAN_ASIMI = 5;
+    /** IPv6 ile yeniden denenen curl hataları: 7 bağlanılamadı, 28 zaman aşımı, 35 TLS el sıkışması, 60 sertifika doğrulanamadı. */
+    public const YEDEK_HATALARI = [7, 28, 35, 60];
+    /** IPv6 denemesi için gereken en az kalan süre (sn). */
+    public const YEDEK_ASGARI_SURE = 1.0;
     public const AZAMI_YONLENDIRME = 3;
     public const KULLANICI_AJANI = 'Mozilla/5.0 (compatible; OranGuncelleme/1.0)';
     /** POST isteğinin JSON gövdesi için üst sınır (bayt). */
@@ -177,9 +184,13 @@ class Istemci
             }
             return false;
         }
-        $l = strtolower($ip);
-        return $l === '::1' || $l === '::' || str_starts_with($l, 'fe80') || str_starts_with($l, 'fc') || str_starts_with($l, 'fd')
-            || str_starts_with($l, '::ffff:');
+        // IPv6'da yalnız küresel tekil adres alanı (2000::/3) kabul edilir: ::1, ::ffff:0:0/96, 64:ff9b::/96, fc00::/7, fe80::/10, ff00::/8
+        // bunun dışındadır. İçindeki özel amaçlı bloklar (Teredo dahil 2001::/23, belge 2001:db8::/32 ve 3fff::/20, IPv4 taşıyan 6to4
+        // 2002::/16) ayrıca reddedilir. Karşılaştırma ikili biçimde yapılır: aynı adresin farklı yazılışları denetimi atlatamaz.
+        $b = (string) inet_pton($ip);
+        $ilk32 = strlen($b) === 16 ? (int) unpack('N', $b)[1] : 0;
+        return ($ilk32 >> 29) !== 1 || ($ilk32 >> 9) === (0x20010000 >> 9) || $ilk32 === 0x20010db8
+            || ($ilk32 >> 16) === 0x2002 || ($ilk32 >> 12) === (0x3fff0000 >> 12);
     }
 
     /**
@@ -201,7 +212,7 @@ class Istemci
     }
 
     /**
-     * Ortak curl aktarımı: DNS çözümü ve özel ağ reddi, adrese sabitleme, boyut/süre sınırı. $govde null → GET, değilse POST.
+     * Ortak aktarım: DNS çözümü ve özel ağ reddi, IPv4 denemesi, gerekirse kalan sürede tek IPv6 denemesi. $govde null → GET, değilse POST.
      * @param array<string, string> $basliklar
      */
     private function aktar(string $url, array $basliklar, int $zamanAsimi, ?string $govde): Yanit
@@ -210,7 +221,7 @@ class Istemci
             throw new IstemciHatasi('Sunucuda PHP curl eklentisi yok.');
         }
         $host = (string) parse_url($url, PHP_URL_HOST);
-        $ipler = @gethostbynamel($host);
+        $ipler = $this->adresler($host, false);
         if (!$ipler) {
             throw new IstemciHatasi('Alan adı çözülemedi: ' . $host);
         }
@@ -219,6 +230,71 @@ class Istemci
                 throw new IstemciHatasi('Alan adı özel/ayrılmış bir ağ adresine çözülüyor; istek yapılmadı.');
             }
         }
+        $sinir = (float) min(self::ZAMAN_ASIMI, $zamanAsimi);
+        $baslangic = microtime(true);
+        $d = $this->tekDeneme($url, $basliklar, $sinir, $govde, $ipler[0]);
+        $ek = '';
+        // İstek sunucuya ulaşmışsa yeniden denenmez (POST iki kez işlenmesin; yavaş yanıtı adres değiştirmek hızlandırmaz).
+        if (!$d['gonderildi'] && in_array($d['hata'], self::YEDEK_HATALARI, true)
+            && $sinir - (microtime(true) - $baslangic) >= self::YEDEK_ASGARI_SURE) {
+            $ip6 = $this->ipv6Adresi($host);
+            $kalan = $sinir - (microtime(true) - $baslangic);
+            if ($ip6 !== null && $kalan >= self::YEDEK_ASGARI_SURE) {
+                $d6 = $this->tekDeneme($url, $basliklar, $kalan, $govde, $ip6);
+                if ($d6['hata'] === 0 || $d6['asti']) {
+                    $d = $d6;
+                } else {
+                    $ek = ' IPv6 denemesi de başarısız (curl ' . $d6['hata'] . ').';
+                }
+            }
+        }
+        if ($d['asti']) {
+            throw new IstemciHatasi('Yanıt çok büyük (en çok 5 MB).');
+        }
+        if ($d['hata'] !== 0 || $d['yanit'] === null) {
+            throw new IstemciHatasi(($d['hata'] === CURLE_OPERATION_TIMEDOUT ? self::zamanAsimiMesaji($d['baglandi'], $d['sure'], $host)
+                : 'Bağlantı hatası (curl ' . $d['hata'] . ', ' . $host . ').') . $ek);
+        }
+        return $d['yanit'];
+    }
+
+    /** Alan adının denetlenmiş ilk IPv6 adresi; kayıt yoksa ya da adreslerden biri özel/ayrılmış ağdaysa null. */
+    private function ipv6Adresi(string $host): ?string
+    {
+        $ipler = $this->adresler($host, true);
+        foreach ($ipler as $ip) {
+            if (self::ozelIpMi($ip)) {
+                return null;
+            }
+        }
+        return $ipler[0] ?? null;
+    }
+
+    /**
+     * Alan adının DNS adresleri (denetlenmemiş). Testlerde ezilir.
+     * @return list<string>
+     */
+    protected function adresler(string $host, bool $ipv6): array
+    {
+        if (!$ipv6) {
+            return array_values(@gethostbynamel($host) ?: []);
+        }
+        if (!function_exists('dns_get_record')) {
+            return []; // bazı paylaşımlı sunucularda kapalı: yalnız IPv4 ile devam
+        }
+        return array_values(array_filter(array_column(@dns_get_record($host, DNS_AAAA) ?: [], 'ipv6'), 'is_string'));
+    }
+
+    /**
+     * Verilen (denetlenmiş) adrese sabitlenmiş tek curl isteği. Testlerde ezilir.
+     * @param array<string, string> $basliklar
+     * @return array{hata: int, yanit: ?Yanit, gonderildi: bool, baglandi: bool, sure: float, asti: bool}
+     *         gonderildi: TLS kuruldu, istek sunucuya ulaşmış olabilir
+     */
+    protected function tekDeneme(string $url, array $basliklar, float $sure, ?string $govde, string $ip): array
+    {
+        $host = (string) parse_url($url, PHP_URL_HOST);
+        $v6 = str_contains($ip, ':');
         $yanit = '';
         $asti = false;
         $hdr = [];
@@ -228,11 +304,11 @@ class Istemci
             $h[] = preg_replace('/[\r\n]/', '', $k . ': ' . $v);
         }
         curl_setopt_array($ch, [
-            CURLOPT_RESOLVE => [$host . ':443:' . $ipler[0]],
-            CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+            CURLOPT_RESOLVE => [$host . ':443:' . ($v6 ? '[' . $ip . ']' : $ip)],
+            CURLOPT_IPRESOLVE => $v6 ? CURL_IPRESOLVE_V6 : CURL_IPRESOLVE_V4,
             CURLOPT_FOLLOWLOCATION => false,
-            CURLOPT_TIMEOUT => min(self::ZAMAN_ASIMI, $zamanAsimi),
-            CURLOPT_CONNECTTIMEOUT => min(self::BAGLANTI_ZAMAN_ASIMI, $zamanAsimi),
+            CURLOPT_TIMEOUT_MS => (int) round($sure * 1000),
+            CURLOPT_CONNECTTIMEOUT_MS => (int) round(min(self::BAGLANTI_ZAMAN_ASIMI, $sure) * 1000),
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_USERAGENT => self::KULLANICI_AJANI,
@@ -270,15 +346,14 @@ class Istemci
         $kod = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         $hataNo = curl_errno($ch);
         $baglandi = (float) curl_getinfo($ch, CURLINFO_CONNECT_TIME) > 0.0;
-        $sure = (float) curl_getinfo($ch, CURLINFO_TOTAL_TIME);
+        $tls = (float) curl_getinfo($ch, CURLINFO_APPCONNECT_TIME) > 0.0;
+        $gecen = (float) curl_getinfo($ch, CURLINFO_TOTAL_TIME);
         curl_close($ch);
-        if ($asti) {
-            throw new IstemciHatasi('Yanıt çok büyük (en çok 5 MB).');
+        if ($ok === false && $hataNo === 0) {
+            $hataNo = CURLE_RECV_ERROR;
         }
-        if ($ok === false || $hataNo !== 0) {
-            throw new IstemciHatasi($hataNo === CURLE_OPERATION_TIMEDOUT ? self::zamanAsimiMesaji($baglandi, $sure, $host) : 'Bağlantı hatası (curl ' . $hataNo . ', ' . $host . ').');
-        }
-        return new Yanit($kod, $yanit, $hdr, $url);
+        return ['hata' => $hataNo, 'yanit' => $hataNo === 0 ? new Yanit($kod, $yanit, $hdr, $url) : null, 'gonderildi' => $tls,
+            'baglandi' => $baglandi, 'sure' => $gecen, 'asti' => $asti];
     }
 
     /** Zaman aşımı mesajı: bağlantı hiç kurulamadıysa bağlanma süresi, kurulduysa yanıt süresi aşılmıştır. */

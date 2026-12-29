@@ -61,7 +61,7 @@ return [
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Ticari, zirai veya mesleki kazancını beyan etmek zorunda olanlar ile ücret, faiz, kâr payı ve kira gibi gelirlerinin gayrisafi toplamı ücret tarifesinin üçüncü dilimini aşanlar konut istisnasından yararlanamaz. Toplama beyan edilmeyen gelirler de girer.</li>
-<li>Konut kirasını hiç ya da eksik beyan edenler istisnadan yararlanamaz; istisna için beyanın süresinde yapılması gerekir.</li>
+<li>Konut kirasını süresinde beyan etmeyen ya da eksik beyan eden, istisnadan yararlanamaz. İdare bir tespit yapmadan önce kendiliğinden geç beyan eden ise istisnadan yararlanır.</li>
 <li>Gider yöntemi tüm taşınmazlar için birlikte seçilir. Götürü gideri seçen, iki yıl geçmeden gerçek gidere dönemez; hak kiralayanlar götürü gider kullanamaz.</li>
 <li>7566 sayılı Kanun'la 2025 gelirlerinden itibaren konutlarda iktisapla ilgili borç faizi gerçek gider olarak indirilemez; işyerinde faiz indirimi sürer. Konutun iktisap bedelinin %5'ini beş yıl süreyle indirme imkânı (GVK md. 74/1-4) devam eder.</li>
 <li>Konut ve işyeri kirası birlikte beyan edilip gerçek gider seçildiğinde araç giderleri toplam hasılata göre oranlar; işyerine özgü giderler de oranlamaya girdiğinden indirilebilir gider düşük çıkabilir. Ticari kazancı olan ve istisnadan yararlanamayan kişide küçük tutarlı konut kirasının beyan sınırı uygulaması tartışmalıdır; araç bu durumda konut kirasını beyana dahil eder ve not gösterir.</li>

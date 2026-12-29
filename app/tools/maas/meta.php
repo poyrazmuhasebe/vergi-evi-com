@@ -44,6 +44,7 @@ return [
 <tr><td>İşveren maliyeti (teşviksiz)</td><td>74.250,00</td></tr>
 </table>
 <p>Aynı brüt ücretle kümülatif matrah Nisan ayında 190.000 TL'yi aşar ve vergi %20 dilimine geçer; net ücret Nisan'da 46.656,63 TL'ye, Eylül'den itibaren (%27 dilimi) 42.640,40 TL'ye iner.</p>
+<p>2027 brüt asgari ücreti 42.966,00 TL, neti 36.521,10 TL'dir ({{yeniyil:kayit-asgari-ucret-2027}}). Ocak 2027'de her çalışanın vergisinden düşülecek istisna gelir vergisinde 5.478,17 TL, damga vergisinde 326,11 TL olur; toplam 5.804,28 TL. Prim kesilen brüt ücretin üst sınırı 386.694,00 TL'ye çıkar. Asgari ücretin üzerindeki maaşların 2027 neti, yeni gelir vergisi dilimleri yayımlanınca hesaplanabilir.</p>
 
 <h2>Maaş zammı hesaplama: brüt zam netinize ne kadar yansır?</h2>
 <p>Brüt zam nete aynı oranda yansımaz: zamlı kısımdan SGK ve işsizlik primi, gelir ve damga vergisi kesilir; kümülatif matrah yüzünden zamlı kısım daha yüksek dilime de girebilir. "Maaş zammı" bölümünde zammı oran (%), tutar (TL) ya da zamlı brüt olarak girip ayını seçin; zamsız ve zamlı iki bordro hesaplanır, zam ayındaki net fark, net zam oranı, işveren maliyeti farkı ve yıllık fark gösterilir. Yeni brüt <code>brüt × (1 + oran / 100)</code> ile bulunup kuruşa yuvarlanır.</p>

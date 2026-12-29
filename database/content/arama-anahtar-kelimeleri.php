@@ -90,6 +90,7 @@ return [
     'gun-hesaplama' => 'gün farkı, tarih farkı, iki tarih arası gün, gün sayma, süre hesaplama',
     'zam-hesaplama' => 'zam, indirim, artış oranı, fiyat artışı, yüzde zam',
     'basabas-noktasi-hesaplama' => 'başabaş, kara geçiş noktası, break even, sabit gider',
+    'defter-tasdik-ucreti-hesaplama' => 'defter tasdiki, noter defter tasdik ücreti, defter onay ücreti, açılış tasdiki, kapanış tasdiki, ara tasdik, yevmiye defteri tasdik, envanter defteri tasdik, serbest meslek kazanç defteri tasdik, işletme defteri tasdik, defter sayfa sayısı, mühürleme harcı',
     'noter-ucreti-hesaplama' => 'noter, noter ücreti, noter masrafı, vekaletname ücreti, araç satış noter',
     'smmm-ucret-tarifesi-hesaplama' => 'smmm, mali müşavir ücreti, muhasebeci ücreti, muhasebe ücreti, asgari ücret tarifesi, beyanname ücreti, beyanname imzalatma ücreti, şirket kuruluş ücreti, mali müşavir ücreti nasıl hesaplanır, muhasebe ücreti stopaj, türmob tarife',
     'vade-farki-hesaplama' => 'vade farkı, gecikme faturası, vade farkı faturası',

@@ -294,9 +294,9 @@ try {
         }
         array_push($kuralParam, ...array_map(static fn ($p) => 'çift: ' . $p, array_keys(array_filter(array_count_values($ps), static fn ($n) => $n > 1))));
     }
-    // 253 C sınıfı parametre + takvim izleme kuralının 2 ayarı (isgunu_dini_bayramlar, etebligat_mali_tatil)
-    $eq('og-b izleme kuralları: geçerli desenler, 255 parametre kapsanır, kural içinde yineleme yok', [$kuralParam,
-        count(array_unique(array_merge(...array_map(static fn ($k) => $k[2], RgIzleme::kurallar()))))], [[], 255]);
+    // 255 C sınıfı parametre + takvim izleme kuralının 2 ayarı (isgunu_dini_bayramlar, etebligat_mali_tatil)
+    $eq('og-b izleme kuralları: geçerli desenler, 257 parametre kapsanır, kural içinde yineleme yok', [$kuralParam,
+        count(array_unique(array_merge(...array_map(static fn ($k) => $k[2], RgIzleme::kurallar()))))], [[], 257]);
     $eq('og-b izleme kuralları: tatil / idari izin (T4)', [
         $dene('Ulusal Bayram ve Genel Tatiller Hakkında Kanunda Değişiklik Yapılmasına Dair Kanun'),
         $dene('2026/21 sayılı Cumhurbaşkanlığı Genelgesi'),

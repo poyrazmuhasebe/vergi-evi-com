@@ -27,14 +27,17 @@ return [
 </tbody>
 </table>
 <p>Aynı örnekte iki doğum için toplam 1.440 gün borçlanılırsa tutar 507.340,80 TL olur. Altı aylık (180 gün) bir askerlik süresi 2026'da alt sınırdan borçlanıldığında günlük prim 1.101,00 × 0,45 = 495,45 TL, tutar 180 × 495,45 = 89.181,00 TL'dir. Üst sınırdan (9.909,00 TL, günlük prim 4.459,05 TL) 180 gün için tutar 802.629,00 TL'ye çıkar.</p>
+<p>Başvuru 2027'ye kalırsa günlük kazanç alt sınırı 1.432,20 TL, üst sınırı 12.889,80 TL olur (asgari ücret {{yeniyil:kayit-asgari-ucret-2027}}). Alt sınırdan 720 günlük doğum borçlanması 720 × 458,30 = 329.978,88 TL'ye, 180 günlük askerlik borçlanması 180 × 644,49 = 116.008,20 TL'ye çıkar. İlk çarpımda günlük prim iki haneli yazılmıştır; sonuç yuvarlanmamış primle (458,304 TL) bulunur.</p>
 <h2>Yurt dışı borçlanması nasıl hesaplanır?</h2>
 <p>18 yaşından sonra yurt dışında geçen ve belgelenen sigortalılık süreleri, bu sürelerin arasında ya da sonunda kalan işsizlik süreleri (her biri en çok 1 yıl) ve yurt dışında ev kadını olarak geçen süreler 3201 sayılı Kanunla borçlanılabilir. Tutar aynı formülle bulunur: <code>gün × seçilen günlük kazanç × %45</code>. Yurt dışı borçlanmasında 4/a–4/b ayrımı olmadan tek oran (%45) uygulanır ve tutar, borcun tebliğinden itibaren <strong>3 ay</strong> içinde ödenir (3201 s.K. md. 4). Kanunda toplam gün sınırı yoktur; araç teknik olarak 18.000 günle sınırlar.</p>
 <table>
-<thead><tr><th>Örnek (2026)</th><th>Hesap</th><th>Tutar</th></tr></thead>
+<thead><tr><th>Örnek (yıl yazmıyorsa 2026)</th><th>Hesap</th><th>Tutar</th></tr></thead>
 <tbody>
 <tr><td>720 gün, alt sınır</td><td>720 × 1.101,00 × 0,45 = 720 × 495,45</td><td>356.724,00 TL</td></tr>
 <tr><td>720 gün, üst sınır</td><td>720 × 9.909,00 × 0,45 = 720 × 4.459,05</td><td>3.210.516,00 TL</td></tr>
 <tr><td>1.800 gün, günlük 2.000,00 TL</td><td>1.800 × 900,00</td><td>1.620.000,00 TL</td></tr>
+<tr><td>2027'de 720 gün, alt sınır</td><td>720 × 644,49</td><td>464.032,80 TL</td></tr>
+<tr><td>2027'de 720 gün, üst sınır</td><td>720 × 5.800,41</td><td>4.176.295,20 TL</td></tr>
 </tbody>
 </table>
 <p>Borçlanılan yurt dışı süreleri 4/b (Bağ-Kur) kapsamında sayılır; aylık bağlanması için Türkiye'ye kesin dönüş ve yazılı talep gerekir (3201 s.K. md. 5–6). Vazgeçen ya da aylık şartlarını sağlayamayan kişiye ödenen tutar talep hâlinde faizsiz iade edilir. İkili sosyal güvenlik sözleşmeleriyle hizmet birleştirme kapsam dışıdır. Bağ-Kur aylığının tahmini için <a href="/araclar/emekli-maasi-hesaplama">Emekli Maaşı Hesaplama</a> aracında 4/b seçeneğini kullanabilirsiniz.</p>

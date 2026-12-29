@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Reeskont Hesaplama (app/tools/reeskont): içerik örneği (250.000 TL, 74 gün, %38,75), oran tarihçesi seçimi, kenar ve hata durumları.
+ * Reeskont Hesaplama (app/tools/reeskont): içerik örneği (250.000 TL, 74 gün, %36,75; metindeki tutarlar hesap sınıfıyla üretilir), oran tarihçesi seçimi, kenar ve hata durumları.
  * dev/test-araclar.php tarafından yüklenir.
  */
 
@@ -15,7 +15,18 @@ $eq('rk değişiklik günü dahil', Rk::oranSatiri($rkT, '2025-09-17')[1], 41.25
 $eq('rk tablo öncesi', Rk::oranSatiri($rkT, '2019-01-01'), null);
 $eq('rk gün', Rk::gun('2026-12-31', '2027-03-15'), 74);
 
-// İçerik örneği
+// İçerik örneği: metindeki her tutar 17.12.2026 oranıyla (%36,75; RG 17.12.2026/33463) hesap sınıfından çıkar
+$rkSenet = [['tutar' => 250000.0, 'vade' => '2027-03-15']];
+$rkDis = Rk::hesapla($rkSenet, '2026-12-31', 36.75, 'dis');
+$rkIc = Rk::hesapla($rkSenet, '2026-12-31', 36.75, 'ic');
+$rkBorc = Rk::hesapla([['tutar' => 180000.0, 'vade' => '2027-02-28']], '2026-12-31', 36.75, 'dis', 360, 'borc');
+$rkMetin = (string) ((array) require APP_PATH . '/tools/reeskont/meta.php')['content'];
+$eq('rk içerik örneği hesap sınıfıyla aynı', array_values(array_filter([$rkDis['reeskont'], $rkDis['deger'], $rkIc['reeskont'], $rkIc['deger'],
+    Rk::hesapla($rkSenet, '2026-12-31', 36.75, 'dis', 365)['reeskont'], $rkBorc['reeskont'], round($rkDis['reeskont'] - $rkBorc['reeskont'], 2)],
+    static fn (float $t): bool => !str_contains($rkMetin, number_format($t, 2, ',', '.') . ' TL'))), []);
+$eq('rk içerik örneğinde eski oran kalmadı', str_contains($rkMetin, '38,75'), false);
+
+// Önceki oranla aynı senetler
 $r = Rk::hesapla([['tutar' => 250000.0, 'vade' => '2027-03-15']], '2026-12-31', 38.75, 'dis');
 $eq('rk dış iskonto', [$r['rows'][0]['gun'], $r['reeskont'], $r['deger']], [74, 19913.19, 230086.81]);
 $r = Rk::hesapla([['tutar' => 250000.0, 'vade' => '2027-03-15']], '2026-12-31', 38.75, 'ic');

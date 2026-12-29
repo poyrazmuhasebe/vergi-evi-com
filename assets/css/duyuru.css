@@ -56,6 +56,20 @@
 .duyuru-genel .duyuru-link,.duyuru-genel .duyuru-kapat{border-color:var(--color-border-strong)}
 .duyuru-genel .duyuru-link:hover,.duyuru-genel .duyuru-kapat:hover{background:var(--color-surface);color:var(--color-text)}
 
+/* Fotoğraf şeridin tamamına yayılır. Metnin altında koyu zemin korunur. */
+.duyuru-fotografli{--dy-zemin:#102034;--dy-yazi:#fff;--dy-yazi-2:#f6f7fa;--dy-altin:#ffda8b;--dy-altin-acik:#fff;
+  border-bottom-color:#b98b49}
+.duyuru-fotografli .duyuru-fon{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;pointer-events:none}
+.duyuru-fotografli::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgb(8 20 35 / .74)}
+.duyuru-fotografli .duyuru-simge{color:var(--dy-altin)}
+.duyuru-fotografli .duyuru-link,.duyuru-fotografli .duyuru-kapat{background:#102034;border-color:#ffda8b}
+.duyuru-fotografli .duyuru-link:hover,.duyuru-fotografli .duyuru-kapat:hover{background:#ffda8b;color:#102034}
+@media (min-width:1200px){
+  .duyuru-fotografli::before{background:linear-gradient(90deg,rgba(8,20,35,.48),rgba(8,20,35,.84) 12% 65%,rgba(8,20,35,.16) 100%)}
+}
+@media (max-width:767.98px){.duyuru-fotografli .duyuru-fon{object-position:94% center}}
+@media (forced-colors:active){.duyuru-fotografli .duyuru-fon{display:none}}
+
 /* Geniş ekranda kandil şeridinin sağı boş kalmasın: kapat düğmesinin solunda büyük, soluk hilal ve yıldız (süs; kenarlardan
    taşan kısmı kırpılır). Konum .container hesabıyla aynı: sütunun sağ kenarından düğme payı kadar içeride. */
 @media (min-width:1024px){

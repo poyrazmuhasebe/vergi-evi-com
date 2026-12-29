@@ -17,6 +17,7 @@ namespace App\Core;
  *
  * Ek metin ad alanları (RateWidgets::metin bilinmeyen ad alanında buraya düşer; içerikte de kullanılabilir):
  *  - asgari:brut|net|maliyet          aylık asgari ücret (bekâr, teşviksiz; Bordro) — "33.030,00"
+ *  - asgari:not, sgk:not              kart açıklaması: "net 28.075,50 TL"; yeni yılın tutarı açıklanmış ama yayımlanmamışsa yanına eklenir
  *  - sgk:taban|tavan                  SGK prime esas kazanç alt/üst sınırı (aylık)
  *  - kidem:tavan|baslangic            bugün yürürlükteki kıdem tazminatı tavanı ve o tavanın başladığı gün ("1 Temmuz 2026")
  *  - ydo:oran|yil                     ilan edilmiş son yeniden değerleme oranı ve yılı (yeniden_degerleme_oranlari)
@@ -108,6 +109,13 @@ final class CardValue
         return $d->format('j') . ' ' . Takvim::AYLAR[(int) $d->format('n')] . ' ' . $d->format('Y');
     }
 
+    /** Açıklanmış ama dönemi yayına alınmamış yeni yıl tutarı: "; 2027 (açıklandı): brüt 42.966,00 TL"; bekleyen yoksa boş. */
+    private static function yeniYil(string $ad, callable $tutar): string
+    {
+        $yil = YeniYil::bekleyenYil('asgari_ucret_brut');
+        return $yil === null ? '' : '; ' . $yil . ' (açıklandı): ' . $ad . ' ' . Num::tl((float) YeniYil::bekleyenle($yil, $tutar)) . ' TL';
+    }
+
     /** Tek bir ek ad alanı değeri; bilinmiyorsa null (RateWidgets::metin'in yedeği). */
     public static function metin(string $ns, string $key): ?string
     {
@@ -120,12 +128,14 @@ final class CardValue
                     'brut' => Num::tl((float) $p['asgari']),
                     'net' => Num::tl((float) $r['net']),
                     'maliyet' => Num::tl((float) $r['maliyet']),
+                    'not' => 'net ' . Num::tl((float) $r['net']) . ' TL' . self::yeniYil('brüt', static fn (): float => Tax::float('asgari_ucret_brut')),
                     default => null,
                 };
             case 'sgk':
                 return match ($key) {
                     'taban' => Num::tl(Tax::float('asgari_ucret_brut')),
                     'tavan' => Num::tl(Tax::sgkCeiling()),
+                    'not' => 'aylık; taban ' . Num::tl(Tax::float('asgari_ucret_brut')) . ' TL' . self::yeniYil('tavan', static fn (): float => Tax::sgkCeiling()),
                     default => null,
                 };
             case 'kidem':

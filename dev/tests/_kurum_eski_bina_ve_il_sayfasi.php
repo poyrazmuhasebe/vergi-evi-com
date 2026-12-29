@@ -318,7 +318,13 @@ try {
 $eq('0135 testi sonrası veritabanı ilk hâlinde', $ebDurum(), $ebOnce);
 
 // ---------------------------------------------------------------- 0136: GİB'de başka kuruma ait eski bina hatları
-$ebGib = json_decode((string) file_get_contents(ROOT_PATH . '/docs/arastirma/gib-istanbul-telefon-rehberi/gib-normal.json'), true);
+// docs/ dışa aktarılmadıysa GİB karşılaştırma verisi yoktur: sahiplik denetimi atlanır, satır sayıları yine denetlenir
+$ebGibDosya = ROOT_PATH . '/docs/arastirma/gib-istanbul-telefon-rehberi/gib-normal.json';
+$ebGibVar = is_file($ebGibDosya) || is_dir(ROOT_PATH . '/docs/arastirma');
+$ebGib = $ebGibVar ? json_decode((string) file_get_contents($ebGibDosya), true) : [];
+if (!$ebGibVar) {
+    echo "BİLGİ: GİB İstanbul rehberi verisi yok; 0136 numara sahipliği denetimi atlandı.\n";
+}
 $ebRakam = static fn (string $s): string => (string) preg_replace('/\D/', '', $s);
 $ebGibNo = []; // telefon/dahili (rakam) → GİB kurum adları
 foreach ($ebGib as $g) {
@@ -345,7 +351,7 @@ foreach ($ebVeri36 as [$ad, $birim, $tel, $dah]) {
     $ilk = mb_strtoupper(explode(' ', $ad)[0], 'UTF-8');
     $sahip = $ebGibSahip($tel, $dah);
     // GİB'de var ve sahiplerinin hiçbiri satırın kendi dairesi değil; içerikte satır yok
-    if (!$sahip || array_filter($sahip, static fn ($x) => str_starts_with($x, $ilk . ' ')) || $ebIsaretli($ad, $birim, $tel, $dah) !== null) {
+    if (($ebGibVar && !$sahip) || array_filter($sahip, static fn ($x) => str_starts_with($x, $ilk . ' ')) || $ebIsaretli($ad, $birim, $tel, $dah) !== null) {
         $ebYanlis[] = "{$ad} {$birim} {$tel}";
     }
 }

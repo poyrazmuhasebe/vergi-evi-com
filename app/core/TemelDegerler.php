@@ -56,7 +56,7 @@ final class TemelDegerler
         $asgariYili = static fn (): int => BaslikYili::degerYili(['asgari-ucret']);
         $kutu(1, static function () use ($asgariYili): ?array {
             $a = Tax::float('asgari_ucret_brut');
-            return $a > 0 ? [Num::tl($a) . ' TL', $asgariYili() . ' brüt asgari ücret'] : null;
+            return $a > 0 ? [Num::tl($a) . ' TL', $asgariYili() . ' brüt asgari ücret' . self::yeniYil(static fn (): float => Tax::float('asgari_ucret_brut'))] : null;
         });
         $kutu(2, static function (): ?array {
             $g = Tax::float('gecikme_zammi_aylik');
@@ -79,9 +79,16 @@ final class TemelDegerler
         });
         $kutu(4, static function () use ($asgariYili): ?array {
             $s = Tax::sgkCeiling();
-            return $s > 0 ? [Num::tl($s) . ' TL', $asgariYili() . ' SGK prime esas kazanç üst sınırı'] : null;
+            return $s > 0 ? [Num::tl($s) . ' TL', $asgariYili() . ' SGK prime esas kazanç üst sınırı' . self::yeniYil(static fn (): float => Tax::sgkCeiling())] : null;
         });
         return $out;
+    }
+
+    /** Yeni yılın asgari ücreti açıklanmış ama dönemi yayına alınmamışsa etikete eklenen tutar ("; 2027 (açıklandı): 42.966,00 TL"); yoksa boş. */
+    private static function yeniYil(callable $tutar): string
+    {
+        $yil = YeniYil::bekleyenYil('asgari_ucret_brut');
+        return $yil === null ? '' : '; ' . $yil . ' (açıklandı): ' . Num::tl((float) YeniYil::bekleyenle($yil, $tutar)) . ' TL';
     }
 
     private static function ayar(string $key, string $varsayilan): string

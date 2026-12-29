@@ -20,6 +20,10 @@ foreach (RK::RESMI_GAZETE as $rkGun) {
     [$rkIso, $rkM] = array_pad(explode('/M', $rkGun), 2, '0');
     $rkIzinli[RK::resmiGazeteUrl($rkIso, (int) $rkM)] = true;
 }
+// Sayı sayfası yerine doğrudan karar metnine giden, açılıp okunmuş adres: Asgari Ücret Tespit Komisyonu Kararı 2026/1 (göç 0159)
+$rkIzinli['https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf'] = true;
+// 12107 sayılı Cumhurbaşkanı Kararı, RG 10.12.2026/33456: Bahamalar ve Curaçao'ya ödemelerde vergi kesintisi (göç 0160)
+$rkIzinli['https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-3.pdf'] = true;
 $rkDisAdresler = static function (string $html): array {
     preg_match_all('#href="(https://www\.(?:mevzuat|resmigazete)\.gov\.tr/[^"]*)"#', $html, $m);
     return array_map(static fn (string $u): string => html_entity_decode($u, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $m[1]);

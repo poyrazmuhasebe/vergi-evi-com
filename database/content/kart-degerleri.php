@@ -11,8 +11,8 @@ declare(strict_types=1);
  */
 return [
     'kart' => [
-        'asgari-ucret' => 'Asgari ücret (brüt) | {{asgari:brut}} TL | net {{asgari:net}} TL',
-        'sgk-taban-tavan' => 'SGK prim tavanı | {{sgk:tavan}} TL | aylık; taban {{sgk:taban}} TL',
+        'asgari-ucret' => 'Asgari ücret (brüt) | {{asgari:brut}} TL | {{asgari:not}}',
+        'sgk-taban-tavan' => 'SGK prim tavanı | {{sgk:tavan}} TL | {{sgk:not}}',
         'kidem-tazminati-tavani' => '{{kidem:tavan}} TL | bugün geçerli tavan',
         'memur-maas-katsayilari' => '{{memur:aylik}} | aylık katsayı, {{memur:baslangic}} itibarıyla',
         'gelir-vergisi-dilimleri' => '%{{gv:en-dusuk}} – %{{gv:en-yuksek}} | ücret gelirleri tarifesi',
@@ -43,8 +43,12 @@ return [
     'rehber_konulari' => [
         ['e-fatura-e-arsiv', 'e-Fatura ve e-Arşiv', 10, ['kagit-fatura-kalkiyor-2027', 'bilgi-fisi-kalkiyor-2027', 'e-fatura-e-arsiv-zorunlulugu', 'e-arsiv-portal-basvurusu']],
         ['sirket-kurulusu', 'Şirket kuruluşu', 20, ['sahis-sirketi-nasil-kurulur', 'limited-sirket-nasil-kurulur']],
+        ['bordro-ve-ucret', 'Bordro ve ücret', 25, ['asgari-ucret-2027-degisen-tutarlar']],
         ['takvim-ve-tatiller', 'Takvim ve tatiller', 30, ['resmi-tatiller-2027']],
-        ['defter-ve-muhasebe', 'Defter ve muhasebe', 40, ['bilanco-esasina-gecis-2027', 'mali-musavir-e-donusum-bedeli']],
+        ['defter-ve-muhasebe', 'Defter ve muhasebe', 40, ['bilanco-esasina-gecis-2027', 'elektronik-pay-ve-karar-defteri-etds', 'mali-musavir-e-donusum-bedeli',
+            'yil-sonu-ve-yil-basi-muhasebe-islemleri-2027']],
+        ['vergi-ve-mevzuat', 'Vergi ve mevzuat', 45, ['2027de-neler-degisiyor', 'taksi-hasilat-esasli-vergilendirme-2027']],
+        ['gelir-vergisi-beyannamesi', 'Gelir vergisi beyannamesi', 46, ['kira-geliri-beyannamesi-2027', 'ucretli-yillik-beyanname-2027']],
         ['vergi-ve-sgk-borclari', 'Vergi ve SGK borçları', 50, ['vergi-sgk-borcu-yuzde-18-tecil']],
     ],
 ];

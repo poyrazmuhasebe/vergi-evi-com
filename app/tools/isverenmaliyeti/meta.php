@@ -15,7 +15,7 @@ return [
 <ol>
 <li><strong>SGK matrahı:</strong> brüt ücret; SGK prime esas kazanç üst sınırını (2026'da 297.270,00 TL) aşan kısım prime tabi değildir.</li>
 <li><strong>İşveren SGK payı:</strong> SGK matrahının %21,75'i (malullük, yaşlılık ve ölüm %12, genel sağlık %7,5, kısa vadeli sigorta kolları %2,25).</li>
-<li><strong>Hazine teşviki:</strong> şartları taşıyan özel sektör işverenlerinde işveren payından imalat sektöründe 5 puan, diğer sektörlerde 2 puan düşülür. İmalat sektöründeki 5 puan 5510 sayılı Kanun geçici md. 108 uyarınca 31.12.2026'ya kadar uygulanır; Cumhurbaşkanı 31.12.2027'ye kadar uzatabilir. Uzatma kararı yayımlanmazsa 01.01.2027'den itibaren imalatta da 2 puan düşülür.</li>
+<li><strong>Hazine teşviki:</strong> şartları taşıyan özel sektör işverenlerinde işveren payından imalat sektöründe 5 puan, diğer sektörlerde 2 puan düşülür. İmalat sektöründeki 5 puan 5510 sayılı Kanun geçici md. 108'e dayanır; süresi 12145 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>) ile 31.12.2027'ye uzatıldı.</li>
 <li><strong>İşsizlik sigortası işveren payı:</strong> SGK matrahının %2'si.</li>
 </ol>
 <p>Net ücretten başlarsanız araç o nete ulaşan en küçük brüt ücreti kuruş hassasiyetinde arar, sonra işveren maliyetini hesaplar. Teşvik puanı net ücreti değiştirmez, yalnızca işveren maliyetini etkiler.</p>
@@ -32,6 +32,7 @@ return [
 <li><strong>Toplam işveren maliyeti: 33.030,00 + 6.523,43 + 660,60 = 40.214,03 TL.</strong></li>
 </ul>
 <p>Aynı ücret imalat sektöründe (5 puan, teşvik 1.651,50 TL) 39.223,13 TL, teşviksiz 40.874,63 TL maliyet çıkarır.</p>
+<p>2027'de 42.966,00 TL brüt asgari ücretin ({{yeniyil:kayit-asgari-ucret-2027}}) aylık maliyeti, prim oranları aynı kaldığında imalat dışında 52.311,11 TL, imalatta 51.022,13 TL, teşviksiz 53.170,43 TL'dir. İki teşvik arasındaki fark çalışan başına 1.288,98 TL'yi bulur. Prim hesabındaki üst sınır da 386.694,00 TL olur.</p>
 
 <h2>Örnek hesaplama: 50.000 TL brüt ücret</h2>
 <table>
@@ -67,7 +68,7 @@ return [
 <li>7566 sayılı Kanun: 1 Ocak 2026'dan itibaren malullük, yaşlılık ve ölüm sigortası işveren payında 1 puan artış, prime esas kazanç üst sınırının asgari ücretin 9 katı olması ve imalat dışı sektörlerde Hazine indiriminin 2 puan olarak uygulanması (SGK 2026/1 sayılı Genelge).</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 23/18 ve md. 103; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a> ekli (1) ve (2) sayılı tablolar.</li>
 </ul>
-<p>2026 tutarlarının dayanağı: asgari ücret için Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>), gelir vergisi tarifesi için 332 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>).</p>
+<p>2026 tutarlarının dayanağı: asgari ücret için Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>; 2027 için <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>), gelir vergisi tarifesi için 332 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5.htm">Resmî Gazete 31.12.2025, sayı 33124, 5. mükerrer</a>).</p>
 <p>Oranlar 2026 yılı için 22.11.2026 tarihinde kontrol edilmiştir. Sonuçlar bilgilendirme amaçlıdır; bordro ve teşvik uygulamasında işyerinizin SGK kayıtlarını esas alın.</p>
 HTML,
     'faq' => [

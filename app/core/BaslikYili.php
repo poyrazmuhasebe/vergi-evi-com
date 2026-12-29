@@ -79,6 +79,7 @@ final class BaslikYili
         'tool:icra-masrafi-hesaplama' => ['davaharci_tarife', 'icramasrafi_tarife'],
         'tool:sirket-kurulus-masrafi-hesaplama' => ['ts_harc_tescil_sermaye'],
         'tool:noter-ucreti-hesaplama' => ['noter_harc_tarifesi', 'noter_ucret_tarifesi'],
+        'tool:defter-tasdik-ucreti-hesaplama' => ['defter_tasdik_harci', 'defter_onaylama_ucreti', 'noter_ucret_tarifesi'],
         'tool:harcirah-hesaplama' => ['harcirah_gundelikler'],
         'tool:damga-vergisi-hesaplama' => ['damga_ust_sinir'],
         // Meslek ücret tarifeleri her yıl Resmî Gazete'de yeniden yayımlanır; yeni tarife girilmeden başlık yeni yılı söylemez
@@ -155,6 +156,20 @@ final class BaslikYili
     public static function aracYili(string $slug): int
     {
         return self::degerYili(self::ESLEME['tool:' . $slug] ?? []);
+    }
+
+    /**
+     * Aracın yıllık tarifelerini TEK yıldan okuyan okuyucu (Tax::get imzası). ESLEME'deki parametrelerden biri dönem yılı için girilmemişse
+     * hepsi önceki yılın son gününün değerinden okunur: yeni noter ücretiyle eski harcın toplandığı karışık tutar çıkmaz ve tutar aracYili
+     * etiketiyle aynı yıldan olur. ESLEME'de olmayan parametre (ör. KDV oranı) seçili dönemden okunur.
+     * @return \Closure(string, string=): string
+     */
+    public static function aracOkuyucu(string $slug): \Closure
+    {
+        $anahtarlar = self::ESLEME['tool:' . $slug] ?? [];
+        $yil = self::aracYili($slug);
+        $gun = $yil < Tax::period() ? new \DateTimeImmutable($yil . '-12-31') : null;
+        return static fn (string $k, string $d = ''): string => $gun !== null && in_array($k, $anahtarlar, true) ? Tax::getAt($k, $gun, $d) : Tax::get($k, $d);
     }
 
     /**

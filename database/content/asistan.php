@@ -150,8 +150,8 @@ return [
 
         'asgari_ucret' => [
             'mesaj' => [
-                "Bugün yürürlükteki asgari ücret brüt {{asgari:brut}} TL, net {{asgari:net}} TL (bekâr, teşviksiz).",
-                "Asgari ücret şu an brüt {{asgari:brut}} TL; çalışanın eline geçen tutar {{asgari:net}} TL.",
+                "Bekâr ve teşviksiz bir çalışan için bugün yürürlükteki asgari ücret brüt {{asgari:brut}} TL, {{asgari:not}}.",
+                "Asgari ücret şu an brüt {{asgari:brut}} TL, {{asgari:not}}.",
             ],
             'secenekler' => [
                 ['etiket' => "Asgari ücret tablosu", 'tur' => 'baglanti', 'hedef' => '/oranlar/asgari-ucret'],
@@ -779,8 +779,8 @@ return [
 
         'sgk_taban_tavan' => [
             'mesaj' => [
-                "Prime esas kazancın alt sınırı {{sgk:taban}} TL, üst sınırı {{sgk:tavan}} TL.",
-                "SGK tabanı bugün {{sgk:taban}} TL, tavanı {{sgk:tavan}} TL. Tavanı aşan ücret kısmından prim kesilmez.",
+                "Prime esas kazancın üst sınırı {{sgk:tavan}} TL, {{sgk:not}}.",
+                "SGK tavanı bugün {{sgk:tavan}} TL, {{sgk:not}}. Tavanı aşan ücret kısmından prim kesilmez.",
             ],
             'secenekler' => [
                 ['etiket' => "SGK taban ve tavan tablosu", 'tur' => 'baglanti', 'hedef' => '/oranlar/sgk-taban-tavan'],

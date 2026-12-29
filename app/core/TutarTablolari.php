@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Tools\Deftertasdik\Calculator as Defter;
 use App\Tools\Ihbar\Calculator as Ihbar;
 use App\Tools\Kidem\Calculator as Kidem;
 use App\Tools\Kiraartis\Calculator as Kira;
 use App\Tools\Maas\Bordro;
 use App\Tools\Maas\Formulden;
 use App\Tools\Maas\Tesvik;
+use App\Tools\Vergicezasi\Calculator as VergiCezasi;
 
 /**
  * Araç sayfalarındaki "sık aranan tutarlar" tabloları. Her hücre aracın kendi hesap sınıfıyla (formül yayındaysa formülle) üretilir;
@@ -27,6 +29,7 @@ final class TutarTablolari
         'maas' => ['maas'],
         'nettenbrute' => ['netten-brute'],
         'kiraartis' => ['kira'],
+        'deftertasdik' => ['defter-acilis', 'defter-ara-kapanis', 'defter-ceza'],
     ];
 
     /** Kıdem tablosunun hizmet yılları: tek tek sorulan ilk on yıl ve uzun hizmetin yuvarlak yılları. */
@@ -35,6 +38,8 @@ final class TutarTablolari
     public const MAAS_BRUTLERI = [40000, 50000, 60000, 75000, 100000, 150000];
     /** Netten brüte tablosu: en çok aranan yuvarlak netler. */
     public const NETLER = [30000, 40000, 50000, 75000, 100000];
+    /** Defter açılış tasdiki tablosu: sık kullanılan sayfa sayıları. */
+    public const DEFTER_SAYFALARI = [100, 150, 200, 250, 300, 400, 500, 750, 1000, 2000, 3000, 5000, 10000];
     /** Kira tablosu: mevcut kira tutarları. */
     public const KIRALAR = [10000, 15000, 20000, 25000, 30000, 40000];
     /**
@@ -69,6 +74,9 @@ final class TutarTablolari
             'maas' => self::maas(),
             'netten-brute' => self::nettenBrute(),
             'kira' => self::kira(),
+            'defter-acilis' => self::defterAcilis(),
+            'defter-ara-kapanis' => self::defterAraKapanis(),
+            'defter-ceza' => self::defterCeza(),
             default => throw new \InvalidArgumentException('Bilinmeyen tutar tablosu: ' . $ad),
         };
     }
@@ -157,9 +165,21 @@ final class TutarTablolari
     {
         $y = (int) self::referansGunu()->format('Y');
         if ($y > Tax::baseYear() && !Tax::hasValueInYear($anahtar, $y)) {
-            return ' ' . $y . ' ' . $ne . ' açıklanana kadar tablo ' . Tax::baseYear() . ' tutarıyla hesaplanır.';
+            // Tutar açıklanmış, yalnız Resmî Gazete yayımı bekleniyorsa "açıklanana kadar" denmez; karar yayımlandıysa beklenen vergi dilimleridir.
+            $bekleyen = YeniYil::bekleyenGun([$anahtar], $y) !== null;
+            if (YeniYil::bekleyenKunye([$anahtar], $y) !== null) {
+                return ' ' . $y . ' vergi dilimleri yayımlanıp yeni tutarlar birlikte işlenene kadar tablo ' . Tax::baseYear() . ' asgari ücretiyle hesaplanır.';
+            }
+            return ' ' . $y . ' ' . $ne . ($bekleyen ? ' Resmî Gazete\'de yayımlanana kadar tablo ' : ' açıklanana kadar tablo ') . Tax::baseYear() . ' tutarıyla hesaplanır.';
         }
         return '';
+    }
+
+    /** Açıklanmış ama dönemi yayına alınmamış yeni yıl asgari ücreti: [yıl, brüt]; yoksa null. */
+    private static function yeniAsgari(): ?array
+    {
+        $yil = YeniYil::bekleyenYil('asgari_ucret_brut');
+        return $yil === null ? null : [$yil, (float) YeniYil::bekleyenle($yil, static fn (): float => Tax::float('asgari_ucret_brut'))];
     }
 
     private static function tutar(float $v): string
@@ -189,6 +209,7 @@ final class TutarTablolari
                     'tavanBrut' => $t['kidemBrut'], 'tavanNet' => $t['kidemNet']],
             ];
         }
+        $yeni = self::yeniAsgari();
         return [
             'id' => 'kidem-yil-tablosu',
             'baslik' => 'Kaç yıl çalışan ne kadar kıdem tazminatı alır?',
@@ -199,6 +220,8 @@ final class TutarTablolari
             'sutunlar' => ['Hizmet süresi', 'Asgari ücretle brüt', 'Asgari ücretle net', 'Tavandan brüt', 'Tavandan net'],
             'satirlar' => $satirlar,
             'not' => 'Ücretiniz iki tutar arasındaysa ya da artan ay ve gün varsa yukarıdaki formla hesaplayın.'
+                . ($yeni === null ? '' : ' 1 Ocak ' . $yeni[0] . ' ve sonrasındaki çıkışlarda brüt asgari ücret ' . self::tutar($yeni[1])
+                    . ' olur; asgari ücretli işçiye her tam hizmet yılı için bu tutarda brüt kıdem hesaplanır.')
                 . self::yeniYilNotu('asgari_ucret_brut', 'asgari ücreti') . self::tavanBeklemeNotu($cikis),
         ];
     }
@@ -270,6 +293,7 @@ final class TutarTablolari
                 'degerler' => ['ay' => $ay, 'hafta' => $r['hafta'], 'gun' => $r['gun'], 'brut' => $r['brut']],
             ];
         }
+        $yeni = self::yeniAsgari();
         return [
             'id' => 'ihbar-tutar-tablosu',
             'baslik' => 'Hizmet süresine göre ihbar süresi ve asgari ücretle tutar',
@@ -279,6 +303,7 @@ final class TutarTablolari
             'sutunlar' => ['Hizmet süresi', 'Bildirim süresi', 'Gün', 'Brüt ihbar tazminatı'],
             'satirlar' => $satirlar,
             'not' => 'Gelir vergisi yıl içindeki kümülatif matraha göre değiştiği için tabloda yalnız brüt tutar var; neti formda kümülatif matrahla bulursunuz.'
+                . ($yeni === null ? '' : ' ' . $yeni[0] . ' asgari ücretinin günlük karşılığı ' . self::tutar(Num::round2($yeni[1] / 30)) . '; yeni yıldaki çıkışlarda gün sayısı bu tutarla çarpılır.')
                 . self::yeniYilNotu('asgari_ucret_brut', 'asgari ücreti'),
         ];
     }
@@ -318,6 +343,15 @@ final class TutarTablolari
                 'degerler' => ['brut' => (float) $brut, 'ocak' => $s['rows'][0]['net'], 'aralik' => $s['rows'][11]['net'], 'yillik' => $s['toplam']['net']],
             ];
         }
+        // Açıklanan yeni yıl asgari ücreti ayrı satırdır: vergisi istisna olduğu için neti yeni gelir vergisi dilimlerini beklemez.
+        if ($yeni = self::yeniAsgari()) {
+            $s = YeniYil::bekleyenle($yeni[0], static fn (): array => self::maasYili($yeni[1]));
+            array_splice($satirlar, 1, 0, [[
+                'id' => 'maas-asgari-' . $yeni[0],
+                'hucreler' => [self::tutar($yeni[1]) . ' (' . $yeni[0] . ' asgari ücreti)', self::tutar($s['rows'][0]['net']), self::tutar($s['rows'][11]['net']), self::tutar($s['toplam']['net'])],
+                'degerler' => ['brut' => $yeni[1], 'ocak' => $s['rows'][0]['net'], 'aralik' => $s['rows'][11]['net'], 'yillik' => $s['toplam']['net'], 'yil' => $yeni[0]],
+            ]]);
+        }
         return [
             'id' => 'maas-net-tablosu',
             'baslik' => 'Sık aranan brüt maaşların neti (' . $yil . ')',
@@ -341,6 +375,17 @@ final class TutarTablolari
                 'hucreler' => [self::tutar((float) $net), self::tutar($s['rows'][0]['brut']), self::tutar($s['rows'][11]['brut']), self::tutar($s['toplam']['brut'])],
                 'degerler' => ['net' => (float) $net, 'ocak' => $s['rows'][0]['brut'], 'aralik' => $s['rows'][11]['brut'], 'yillik' => $s['toplam']['brut']],
             ];
+        }
+        if ($yeni = self::yeniAsgari()) {
+            [$net, $s] = YeniYil::bekleyenle($yeni[0], static function () use ($yeni): array {
+                $net = (float) self::maasYili($yeni[1])['rows'][0]['net'];
+                return [$net, self::nettenYili($net)];
+            });
+            array_unshift($satirlar, [
+                'id' => 'netten-brute-asgari-' . $yeni[0],
+                'hucreler' => [self::tutar($net) . ' (' . $yeni[0] . ' asgari ücreti)', self::tutar($s['rows'][0]['brut']), self::tutar($s['rows'][11]['brut']), self::tutar($s['toplam']['brut'])],
+                'degerler' => ['net' => $net, 'ocak' => $s['rows'][0]['brut'], 'aralik' => $s['rows'][11]['brut'], 'yillik' => $s['toplam']['brut'], 'yil' => $yeni[0]],
+            ]);
         }
         return [
             'id' => 'netten-brute-tablosu',
@@ -380,6 +425,80 @@ final class TutarTablolari
             'sutunlar' => ['Mevcut kira', 'En fazla artış', 'En fazla yeni kira'],
             'satirlar' => $satirlar,
             'not' => 'Taraflar daha düşük bir artış kararlaştırabilir. Beş yılı dolduran kira ilişkisinde yeni bedeli hâkim belirleyebilir; başlangıç tarihini formda girerseniz araç bunu da kontrol eder.',
+        ];
+    }
+
+    /** Defter tasdik parametreleri (seçili dönem) ve tutarların ait olduğu yıl: tarife ve harç birlikte girilene kadar önceki yıl. */
+    private static function defterParametreleri(): array
+    {
+        return [Defter::parametreler(BaslikYili::aracOkuyucu('defter-tasdik-ucreti-hesaplama')), BaslikYili::aracYili('defter-tasdik-ucreti-hesaplama')];
+    }
+
+    private static function defterAcilis(): array
+    {
+        [$p, $yil] = self::defterParametreleri();
+        $satirlar = [];
+        foreach (self::DEFTER_SAYFALARI as $sayfa) {
+            $v = [];
+            foreach (Defter::TABLO_TURLERI as $tur) {
+                $v[$tur] = Defter::hesapla($tur, 'acilis', (float) $sayfa, $p)['toplam'];
+            }
+            $satirlar[] = ['id' => 'defter-acilis-' . $sayfa, 'hucreler' => [Num::format((float) $sayfa) . ' sayfa', ...array_map(self::tutar(...), array_values($v))],
+                'degerler' => ['sayfa' => $sayfa] + $v];
+        }
+        return [
+            'id' => 'defter-acilis-tablosu',
+            'baslik' => 'Sayfa sayısına göre açılış tasdiki ücreti (' . $yil . ')',
+            'giris' => 'Bir defterin açılış tasdikinde noterde ödenen toplam: harç, noter ücreti, yazı ve onaylama ücreti ile KDV dahil.',
+            'caption' => 'Defter açılış tasdiki ücreti, defter başına (' . $yil . ')',
+            'sutunlar' => ['Sayfa', ...array_map(static fn (string $t): string => Defter::TUR_KISA[$t], Defter::TABLO_TURLERI)],
+            'satirlar' => $satirlar,
+            'not' => '100 sayfaya kadar olan defterlerde 100 sayfalık defterin tutarı ödenir. Ara sayfa sayıları için formu kullanın.'
+                . (Tax::period() > $yil ? ' ' . Tax::period() . ' harç ve noter ücretlerinin tamamı işlenene kadar tablo ' . $yil . ' tutarlarıyla hesaplanır.' : ''),
+        ];
+    }
+
+    private static function defterAraKapanis(): array
+    {
+        [$p, $yil] = self::defterParametreleri();
+        $satirlar = [];
+        foreach (Defter::TABLO_TURLERI as $tur) {
+            $ad = Defter::TUR_KISA[$tur];
+            $ara = Defter::hesapla($tur, 'ara', null, $p)['toplam'];
+            $kapanis = Defter::hesapla($tur, 'kapanis', null, $p)['toplam'];
+            $satirlar[] = ['id' => 'defter-ara-kapanis-' . $tur, 'hucreler' => [$ad, self::tutar($ara), self::tutar($kapanis)],
+                'degerler' => ['tur' => $tur, 'ara' => $ara, 'kapanis' => $kapanis]];
+        }
+        return [
+            'id' => 'defter-ara-kapanis-tablosu',
+            'baslik' => 'Ara tasdik ve kapanış tasdiki ücreti (' . $yil . ')',
+            'giris' => 'Bu iki tasdikte mühürleme harcı alınmaz ve onaylama ücreti maktudur; defterin sayfa sayısı tutarı değiştirmez.',
+            'caption' => 'Ara tasdik ve kapanış tasdiki ücreti, defter başına (' . $yil . ')',
+            'sutunlar' => ['Defter türü', 'Ara tasdik', 'Kapanış tasdiki'],
+            'satirlar' => $satirlar,
+            'not' => 'Kapanış, tasdik şerhi daha kısa olduğu için ara tasdikten ucuzdur.',
+        ];
+    }
+
+    /** Geç ya da hiç yapılmayan defter tasdikinin usulsüzlük cezası (VUK 352, 1 sayılı cetvel; vergi cezası aracının parametresi). */
+    private static function defterCeza(): array
+    {
+        $u = VergiCezasi::params()['usul'];
+        $yil = BaslikYili::aracYili('vergi-cezasi-hesaplama');
+        $satirlar = [];
+        foreach (['sermaye' => 'Sermaye şirketi', 'birinci' => 'Diğer birinci sınıf tüccar, serbest meslek erbabı', 'ikinci' => 'İkinci sınıf tüccar'] as $g => $ad) {
+            $satirlar[] = ['id' => 'defter-ceza-' . $g, 'hucreler' => [$ad, self::tutar((float) $u[$g][1]), self::tutar((float) $u[$g][0]), self::tutar(2 * (float) $u[$g][0])],
+                'degerler' => ['grup' => $g, 'ikinci' => (float) $u[$g][1], 'birinci' => (float) $u[$g][0], 'resen' => 2 * (float) $u[$g][0]]];
+        }
+        return [
+            'id' => 'defter-ceza-tablosu',
+            'baslik' => 'Defter tasdikini geciktirmenin cezası (' . $yil . ')',
+            'giris' => 'Süreden sonraki bir ay içinde yaptırılan tasdik ikinci derece, daha geç yaptırılan ya da hiç yaptırılmayan tasdik birinci derece usulsüzlüktür.',
+            'caption' => 'Defter tasdikinde usulsüzlük cezası (' . $yil . ')',
+            'sutunlar' => ['Mükellef', 'Bir ay içinde tasdik', 'Daha geç ya da hiç', 'Re\'sen takdirde (iki kat)'],
+            'satirlar' => $satirlar,
+            'not' => 'Tutarlar Vergi Usul Kanunu\'nun 352. maddesindeki cetveldendir ve her yıl değişir.' . self::yeniYilNotu('vergicezasi_usulsuzluk', 'ceza tutarları'),
+            'baglanti' => ['/araclar/vergi-cezasi-hesaplama', 'Re\'sen takdir, indirim ve uzlaşma dahil hesap: ', 'vergi cezası hesaplama'],
         ];
     }
 

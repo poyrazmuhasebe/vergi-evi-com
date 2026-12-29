@@ -31,7 +31,7 @@ görseller, SEO, parametreler, formüller) veritabanında durur ve yönetim pane
 │  ├─ controllers/        Ön yüz denetleyicileri · admin/ yönetim paneli
 │  ├─ routes/             admin/ (rota parçaları) · admin-nav/ (menü parçaları)
 │  ├─ data/               Büyük sabit veri (hesap planı, damga tablosu, parametre dayanakları …)
-│  ├─ tools/<modul>/      Araç eklentileri (130 klasör)
+│  ├─ tools/<modul>/      Araç eklentileri (araç başına bir klasör)
 │  └─ views/              layouts/ · partials/ · pages/ · admin/ · kurulum/
 ├─ assets/                css/ · js/ (site.js, calc-kit.js, formul.js, tools/<modul>.js) · img/ · fonts/onest/
 ├─ database/              schema.sql · seed.sql + database.sql (üretilen) · migrations/ · content/
@@ -94,7 +94,7 @@ formüller PHP/JS kodu değil, sınırlı bir hesap dilinde yazılır:
   Sürümler silinmez, tek sürüm yayındadır, her işlem işlem kaydına (`audit_log`) yazılır.
 - **Geri dönüş güvenli:** yayında sürüm yoksa ya da formül hata verirse `Calculator` koddaki yedek hesabı kullanır.
 
-130 aracın 111'i formül sistemindedir; kişisel veri işleyen doğrulama araçları, e-Arşiv ve birkaç özel araç kodda kalır.
+132 aracın 113'ü formül sistemindedir; kişisel veri işleyen doğrulama araçları, e-Arşiv ve birkaç özel araç kodda kalır.
 
 ## Parametreler ve dönemler
 

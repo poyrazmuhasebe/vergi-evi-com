@@ -37,14 +37,14 @@ $eq('yeni yıl: bekleyen kalemde 2027 değeri yok, önceki değer var', [
 ], [[], 8]);
 $yyAsg = RateWidgets::apply('{{tablo:asgari-ucret}}');
 $yyBrut = tl(Tax::float('asgari_ucret_brut')) . ' TL';
-$eq('yeni yıl: asgari ücret tablosunun üstünde durum kutusu (açıklanmadı, nasıl işlenir, şu an geçerli 2026 değeri, tabloya bağlantı)', [
-    str_contains($yyAsg, '2027 asgari ücreti henüz açıklanmadı.'),
+$eq('yeni yıl: asgari ücret tablosunun üstünde durum kutusu (açıklandı, Resmî Gazete künyesi, araçlar neden 2026 ile hesaplar, şu an geçerli 2026 değeri, tabloya bağlantı)', [
+    str_contains($yyAsg, '2027 asgari ücreti açıklandı: brüt 42.966,00 TL'),
     str_contains($yyAsg, 'Resmî Gazete'),
     str_contains($yyAsg, 'Şu an geçerli 2026 değeri: brüt ' . $yyBrut),
     str_contains($yyAsg, 'href="/oranlar/zam-ve-oran-tablosu"'),
 ], [true, true, true, true]);
 $eq('yeni yıl: SGK ve gelir vergisi tablolarında da durum kutusu', [
-    str_contains(RateWidgets::apply('{{tablo:sgk-sinirlar}}'), '2027 SGK prime esas kazanç alt ve üst sınırı henüz açıklanmadı.'),
+    str_contains(RateWidgets::apply('{{tablo:sgk-sinirlar}}'), '2027 SGK prime esas kazanç alt ve üst sınırı açıklandı: taban 42.966,00 TL'),
     str_contains(RateWidgets::apply('{{tablo:gv-ucret}}'), '2027 gelir vergisi tarifesi henüz açıklanmadı.'),
 ], [true, true]);
 
@@ -79,9 +79,9 @@ $eq('yeni yıl: taslak 2027 değeri varken MTV ve harç 2027 sütunu tamamen "Be
 ], [9, [$yyBadge], 9, [$yyBadge], false, YeniYil::BEKLENIYOR]);
 $yyTablo = RateWidgets::apply('{{tablo:zam-tablosu-2027}}');
 preg_match_all('#<tr id="yy-[a-z-]+">(?:.*?</t[hd]>){2}<td[^>]*>(.*?)</td>#s', $yyTablo, $yyDegerler);
-$eq('yeni yıl: zam tablosunda 8 satır, 2027 değeri sütunu boş (—), "0 tanesi açıklandı"', [
-    count($yyDegerler[1]), array_unique($yyDegerler[1]), str_contains($yyTablo, '8 kalemden 0 tanesi açıklandı'),
-], [8, ['—'], true]);
+$eq('yeni yıl: zam tablosunda 8 satır, 2027 değeri yalnız dönemi yayına alınmayı bekleyen iki kalemde dolu', [
+    count($yyDegerler[1]), array_unique($yyDegerler[1]), str_contains($yyTablo, '8 kalemden 2 tanesi açıklandı'),
+], [8, ['brüt 42.966,00 TL, net 36.521,10 TL', 'taban 42.966,00 TL, tavan 386.694,00 TL', '—'], true]);
 $eq('yeni yıl: sayfa kaynaklarında tahmin dili yok', array_values(array_filter(['zam-ve-oran-tablosu', 'mtv-tutarlari', 'harc-tutarlari'],
     static fn (string $s): bool => (bool) preg_match('/tahmin(?:i|en) (?:\d|%)|beklenen (?:zam|artış|tutar) %?\d|senaryo(?:su)? ?:|olması bekleniyor|öngörül/iu',
         (string) ((require ROOT_PATH . '/database/content/oranlar.php')[$s][1] ?? '')))), []);
@@ -175,10 +175,10 @@ try {
     $yyC = $yyOzet();
     $yyCMtv = $yyYil2027Hucreleri(RateWidgets::apply('{{tablo:mtv-2027}}'));
     $yyCHarc = $yyYil2027Hucreleri(RateWidgets::apply('{{tablo:harc-2027}}'));
-    $eq('yeni yıl: temel yıl 2027, değer girilmeden → 0/8, günlük boş, MTV ve harç 2027 sütunu "Bekleniyor"', [
+    $eq('yeni yıl: temel yıl 2027, değer girilmeden → 2/8 (yayına alınmayı bekleyenler), günlük boş, MTV ve harç 2027 sütunu "Bekleniyor"', [
         $yyC, array_unique($yyCMtv), array_unique($yyCHarc), str_contains(RateWidgets::apply('{{tablo:zam-gunlugu-2027}}'), 'Henüz 2027 değeri işlenmedi.'),
-        str_contains(RateWidgets::apply('{{tablo:asgari-ucret}}'), '2027 asgari ücreti henüz açıklanmadı.'),
-    ], [[$yyBekleyen, '0/8', 0], [$yyBadge], [$yyBadge], true, true]);
+        str_contains(RateWidgets::apply('{{tablo:asgari-ucret}}'), 'Hesaplama araçları şimdilik 2026 tutarıyla hesap yapar'),
+    ], [[$yyBekleyen, '2/8', 0], [$yyBadge], [$yyBadge], true, true]);
 
     // Yıl devri: 2026'da dönem içinde değişen değerler 2027'nin 1 Ocak'ına kopyalanır; kopya "açıklandı" sayılmaz
     $yyTemelYil('2026');
@@ -189,10 +189,10 @@ try {
     $yyTemelYil('2027');
     $yyTasinan = array_column(App\Core\YilDevri::tasi(2026, 2027), 'deger', 'skey');
     $yyD = $yyOzet();
-    $eq('yeni yıl: yıl devri kopyası (2026 son dönem değeri 2027\'ye taşındı) → yine 0/8, günlük boş', [
+    $eq('yeni yıl: yıl devri kopyası (2026 son dönem değeri 2027\'ye taşındı) → yine 2/8, günlük boş', [
         [$yyTasinan['asgari_ucret_brut'] ?? null, $yyTasinan['harc_imei'] ?? null, $yyTasinan['kidem_tavani_1'] ?? null], $yyD,
         array_unique($yyYil2027Hucreleri(RateWidgets::apply('{{tablo:harc-2027}}'))),
-    ], [['35000', '50000', '70000'], [$yyBekleyen, '0/8', 0], [$yyBadge]]);
+    ], [['35000', '50000', '70000'], [$yyBekleyen, '2/8', 0], [$yyBadge]]);
 
     // Gerçek giriş: kopyalanan satırın değeri düzeltilir (not aynı kalır) → açıklandı; işlenme zamanı düzeltmenin zamanı
     $yyDb->query("UPDATE param_values SET svalue = '40000', updated_at = '2026-12-24 14:05:00' WHERE skey = 'asgari_ucret_brut' AND valid_from = '2027-01-01'");
@@ -210,6 +210,8 @@ try {
         'svalue' => json_encode(json_decode(Tax::get($yyAnahtar), true), JSON_PRETTY_PRINT)]);
     Tax::flush();
     $yyE2 = $yyOzet();
+    $eq('yeni yıl: asgari ücret yayına alınınca araç cümlesi ve bekleyen tutar kendiliğinden döner', [YeniYil::metin('arac-asgari-ucret-2027'), YeniYil::metin('kayit-asgari-ucret-2027'),
+        YeniYil::bekleyenYil('asgari_ucret_brut')], ['Hesaplama araçları 2027 tutarıyla hesap yapar.', 'Resmî Gazete\'de yayımlandı', null]);
     $yyEG = YeniYil::gunluk(2027);
     $eq('yeni yıl: gerçek ve kısmi giriş (temel yıl 2027) → asgari ücret ve SGK açıklandı, harç ve gelir vergisi kısmen, kopyalar bekleniyor; günlük yalnız girilenlerden', [
         $yyE2[0], $yyE2[1], array_values(array_unique(array_column($yyEG, 'kod'))), array_values(array_unique(array_column($yyEG, 'zaman'))),

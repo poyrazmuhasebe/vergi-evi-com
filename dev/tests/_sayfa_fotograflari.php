@@ -287,11 +287,13 @@ $sfKume = static function (string $html): array {
     $sss = preg_match('~<h2[^>]*>Sık sorulan sorular</h2>(.*?)(?=<h2|$)~s', $html, $s) ? $s[1] : '';
     return ['sayı' => array_unique($sayi[0]), 'bağlantı' => array_unique($href[1]), 'formül' => $code[1], 'görsel' => $img[1], 'yer tutucu' => $yer[0], 'sss' => $sss];
 };
+// 2027 tutarları sonradan eklenen sayfalarda sadeleştirilmiş metnin kendisi (0156 öncesi dondurulmuş hâl) karşılaştırılır
+$sfSade = (require __DIR__ . '/veri/icerik-0156-oncesi.php') + $sfKaynaklar;
 $sfKayip = [];
 $sfOran = [];
 foreach ($sfOnceki as $s => $eski) {
     $o = $sfKume($eski);
-    $y = $sfKume($sfKaynaklar[$s]);
+    $y = $sfKume($sfSade[$s]);
     foreach (['sayı', 'bağlantı', 'formül', 'görsel', 'yer tutucu'] as $k) {
         if ($d = array_values(array_diff($o[$k], $y[$k]))) {
             $sfKayip[] = "$s $k: " . implode(' | ', array_slice($d, 0, 5));
@@ -301,7 +303,7 @@ foreach ($sfOnceki as $s => $eski) {
         $sfKayip[] = "$s SSS bölümü değişmiş";
     }
     $kel = static fn (string $h): int => count(preg_split('~\s+~u', trim(strip_tags($h)), -1, PREG_SPLIT_NO_EMPTY) ?: []);
-    $sfOran[$s] = $kel($sfKaynaklar[$s]) < $kel($eski) && $kel($sfKaynaklar[$s]) >= 0.75 * $kel($eski);
+    $sfOran[$s] = $kel($sfSade[$s]) < $kel($eski) && $kel($sfSade[$s]) >= 0.75 * $kel($eski);
 }
 $eq('sadeleştirme: önceki metindeki sayı, bağlantı, formül, görsel, yer tutucu ve SSS korunur', $sfKayip, []);
 $eq('sadeleştirme: sekiz sayfa kısaldı, hiçbiri %25\'ten fazla kısalmadı', $sfOran, array_fill_keys(array_keys($sfOnceki), true));

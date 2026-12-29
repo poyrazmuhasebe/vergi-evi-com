@@ -95,6 +95,9 @@ final class Tax
     public static function getAt(string $key, \DateTimeInterface $at, string $default = ''): string
     {
         $key = self::ALIASES[$key] ?? $key;
+        if (isset(self::$varsayim[$key])) {
+            return self::$varsayim[$key];
+        }
         if (self::$iz !== null && self::$tasima === 0) {
             self::$iz[$key] = true;
         }
@@ -112,6 +115,27 @@ final class Tax
             $first ??= $v;
         }
         return $first ?? self::DEFAULTS[$key] ?? self::metaDefault($key) ?? $default;
+    }
+
+    /** @var array<string, string> varsayimla() çalışırken geçerli değerler; dışında her zaman boş */
+    private static array $varsayim = [];
+
+    /**
+     * $fn'i verilen günün parametreleriyle, $degerler'deki anahtarlar verilen değerdeymiş gibi çalıştırır; sonunda (istisnada da) önceki
+     * hâle döner. Açıklanmış ama yayına alınmamış tutarın tablosunu aracın kendi hesap sınıfıyla üretmek içindir (YeniYil::bekleyenle):
+     * değer hiçbir yere kaydedilmez, dönem listesi (periods) ve araçların dönem seçimi değişmez.
+     * @param array<string, string> $degerler parametre => değer
+     */
+    public static function varsayimla(array $degerler, \DateTimeImmutable $gun, callable $fn): mixed
+    {
+        [$eski, $tarih, $secili] = [self::$varsayim, self::$date, self::$selected];
+        self::$varsayim = $degerler + $eski;
+        self::setDate($gun);
+        try {
+            return $fn();
+        } finally {
+            [self::$varsayim, self::$date, self::$selected] = [$eski, $tarih, $secili];
+        }
     }
 
     /** @var array<string, true>|null çalışma anı izi (izle): okunan parametre anahtarları; null = iz kapalı */
@@ -493,6 +517,12 @@ final class Tax
         // yeni yılın Ocak tavanı girildiyse önceki yılın Temmuz tavanı onun gerisinde kalır. Sonraki yarıyılın tutarı henüz girilmemişse
         // (Ocak'ta yeni yıl, Temmuz'da ikinci dönem) en son bilinen tavan kullanılır; sonraki yıllara eski bir Temmuz tavanı taşınmaz.
         $start = self::getAt('kidem_tavani_2_baslangic', $date, self::DEFAULTS['kidem_tavani_2_baslangic']);
+        // Yalnız başlangıç günü girilip ikinci dönem tutarı girilmemişse o başlangıç yok sayılır: tutar hangi yıla aitse o yılın başlangıcı
+        // geçerlidir, yoksa Ocak tavanı 1 Temmuz'da önceki yılın Temmuz tavanına düşerdi.
+        $tutarYili = substr(self::effectiveFrom('kidem_tavani_2', $date), 0, 4);
+        if ($tutarYili !== '0000' && $tutarYili < substr($start, 0, 4)) {
+            $start = self::getAt('kidem_tavani_2_baslangic', new \DateTimeImmutable($tutarYili . '-12-31'), self::DEFAULTS['kidem_tavani_2_baslangic']);
+        }
         $second = $date->format('Y-m-d') >= $start && $start >= self::effectiveFrom('kidem_tavani_1', $date);
         return $second ? $num('kidem_tavani_2') : $num('kidem_tavani_1');
     }

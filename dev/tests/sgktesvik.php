@@ -54,6 +54,6 @@ $eq('sgktesvik destek bitiş boş/biçimsiz: sınır yok', [Tesvik::destekSonaEr
 $eq('sgktesvik destek sona erdi toplam', Tesvik::hesapla(10, 33030, 30, 2, 0.0, 33030, 9, 21.75, 2)['toplamTesvik'], 6606.0);
 // Hazine puanları ortak parametreden (Tax::get): 2026 imalat 5, imalat dışı 2
 $eq('sgktesvik ortak puan parametreleri', [App\Core\Tax::float('sgk_tesvik_imalat'), App\Core\Tax::float('sgk_tesvik_diger')], [5.0, 2.0]);
-// İçerik: beta cümlesi kaldırıldı, 2026 sınırı notu var, durum live
+// İçerik: beta cümlesi kaldırıldı, imalattaki 5 puanın uzatma kararı yazılı, durum live
 $sm = require dirname(__DIR__, 2) . '/app/tools/sgktesvik/meta.php';
-$eq('sgktesvik meta', [$sm['status'], str_contains($sm['content'], 'beta durumundadır'), str_contains($sm['content'], 'uzatma kararı yayımlanmazsa 01.01.2027\'den itibaren imalatta da 2 puan uygulanır')], ['live', false, true]);
+$eq('sgktesvik meta', [$sm['status'], str_contains($sm['content'], 'beta durumundadır'), str_contains($sm['content'], '31.12.2027\'ye kadar uygulanır; süre 12145 sayılı')], ['live', false, true]);

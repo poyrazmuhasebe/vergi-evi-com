@@ -254,13 +254,13 @@ if (is_resource($btProc)) {
 
 // --- 6. Parametre notları (0094), Parametre Merkezi listesi, OG RG izleme (geçici md. 108 uzatma kararı)
 $btDayanak = require APP_PATH . '/data/parametre_dayanak.php';
-$eq('F4 Parametre Merkezi: kullanılmayan sgk_isveren_tesvik_puani listede yok; imalat dayanağında geçici md. 108 ve 2027 uzatma kararı', [
-    isset($btDayanak['sgk_isveren_tesvik_puani']), str_contains($btDayanak['sgk_tesvik_imalat'][3], 'geçici md. 108'), str_contains($btDayanak['sgk_tesvik_imalat'][3], 'uzatma kararına bağlı'),
+$eq('F4 Parametre Merkezi: kullanılmayan sgk_isveren_tesvik_puani listede yok; imalat dayanağında geçici md. 108 ve 31.12.2027 süresi', [
+    isset($btDayanak['sgk_isveren_tesvik_puani']), str_contains($btDayanak['sgk_tesvik_imalat'][3], 'geçici md. 108'), str_contains($btDayanak['sgk_tesvik_imalat'][3], '12145 sayılı'),
     str_contains($btDayanak['sgk_tesvik_diger'][1], 'varsayılan'),
 ], [false, true, true, true]);
 $btEtiket = static fn (string $k): string => (string) $btDb->value('SELECT label FROM settings WHERE skey = ?', [$k]);
-$eq('F4 0094: parametre notları (imalat uzatma kararına bağlı, imalat dışı varsayılan, eski anahtar kullanılmıyor)', [
-    str_contains($btEtiket('sgk_tesvik_imalat'), 'uzatma kararına bağlı'), str_contains($btEtiket('sgk_tesvik_diger'), 'varsayılan'), str_starts_with($btEtiket('sgk_isveren_tesvik_puani'), 'KULLANILMIYOR'),
+$eq('F4 0094: parametre notları (imalat süresi 0156 ile 31.12.2027, imalat dışı varsayılan, eski anahtar kullanılmıyor)', [
+    str_contains($btEtiket('sgk_tesvik_imalat'), '5 puan 31.12.2027'), str_contains($btEtiket('sgk_tesvik_diger'), 'varsayılan'), str_starts_with($btEtiket('sgk_isveren_tesvik_puani'), 'KULLANILMIYOR'),
     (string) $btDb->value('SELECT svalue FROM settings WHERE skey = ?', ['sgk_tesvik_imalat']),
 ], [true, true, true, '5']);
 if (App\Core\Guncelleme\NotDeposu::tabloHazir($btDb)) {

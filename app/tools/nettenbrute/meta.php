@@ -41,7 +41,7 @@ return [
 <h2>Sözleşmede net ücret yazılırsa brüt neden her ay değişir?</h2>
 <ul>
 <li>Sözleşmede "net ücret" yazılması hâlinde yıl içindeki vergi artışını işveren üstlenir; brüt ücret her ay farklı olur. Sabit brüt kararlaştırıldığında ise net ücret yılın ikinci yarısında düşer.</li>
-<li>Hedef net, asgari ücretin netinden (28.075,50 TL) düşükse bulunan brüt asgari ücretin altında kalır; tam ay çalışan biri için bu yasal değildir, kısmi süreli çalışma için anlamlıdır.</li>
+<li>Hedef net, asgari ücretin netinden (28.075,50 TL) düşükse bulunan brüt asgari ücretin altında kalır; tam ay çalışan biri için bu yasal değildir, kısmi süreli çalışma için anlamlıdır. 2027'de bu eşik 36.521,10 TL nettir.</li>
 <li>Hesap yıl başından itibaren aynı işyerinde çalışıldığını varsayar. Yemek, yol, prim, ikramiye ve engellilik indirimi dâhil değildir.</li>
 <li>İşveren SGK teşvik puanı brüt ücreti değiştirmez, yalnızca işveren maliyetini etkiler. 2026'da hazine indirimi imalat sektöründe 5 puan, imalat dışı sektörlerde 2 puandır; araç varsayılan olarak imalat dışı (2 puan) hesaplar, işyeri türünü (imalat, imalat dışı ya da teşviksiz) formdan seçin.</li>
 </ul>
@@ -53,7 +53,7 @@ return [
 HTML,
     'faq' => [
         ['q' => 'Aynı net maaş için neden her ay farklı brüt çıkıyor?', 'a' => 'Gelir vergisi yıl başından itibaren biriken matraha uygulanır. Matrah 190.000 TL, 400.000 TL gibi sınırları aştıkça oran yükselir; aynı neti korumak için brüt ücretin artırılması gerekir.'],
-        ['q' => 'Asgari ücretin brütü kaç TL?', 'a' => '2026 için brüt asgari ücret 33.030,00 TL, net karşılığı 28.075,50 TL\'dir. Araca 28.075,50 TL net girdiğinizde her ay için 33.030,00 TL brüt bulunur.'],
+        ['q' => 'Asgari ücretin brütü kaç TL?', 'a' => '2026 için brüt asgari ücret 33.030,00 TL, net karşılığı 28.075,50 TL\'dir. Araca 28.075,50 TL net girdiğinizde her ay için 33.030,00 TL brüt bulunur. 2027\'de brüt 42.966,00 TL, net 36.521,10 TL\'dir ({{yeniyil:kayit-asgari-ucret-2027}}).'],
         ['q' => 'Bulunan net neden hedeften bir kuruş fazla?', 'a' => 'SGK, işsizlik, gelir ve damga vergisi ayrı ayrı kuruşa yuvarlandığı için her net tutara tam karşılık gelen bir brüt olmayabilir. Araç hedefin altına düşmeyen en küçük brütü seçer.'],
         ['q' => 'İşveren maliyetine neler dâhildir?', 'a' => 'Brüt ücret, işveren SGK payı (2026\'da %21,75; teşvikle imalatta 5, imalat dışında 2 puan indirimli) ve işveren işsizlik sigortası payı (%2). Kıdem tazminatı karşılığı, yemek ve yol gibi yan haklar dâhil değildir.'],
     ],

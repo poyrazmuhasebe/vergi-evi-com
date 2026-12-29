@@ -62,8 +62,9 @@ $eq('emlak sınır kapalı', [$r['sonuc']['sinir'], $r['sonuc']['uygulanan']], [
 $emDonem = array_values(array_filter((array) require dirname(__DIR__, 2) . '/database/content/param-donemleri.php',
     static fn (array $p): bool => $p[1] === '2027-01-01'));
 $emDeger = array_column($emDonem, 2, 0);
-$eq('emlak 2027 taslak dönemi', [$emDeger['emlak_sinir_kat'] ?? null, $emDeger['sgk_tesvik_imalat'] ?? null, $emDeger['parametre_yili'] ?? null,
-    array_values(array_unique(array_column($emDonem, 3)))], ['0', '2', '2027', ['taslak']]);
+// İmalattaki 5 puan 31.12.2027'ye uzatıldığı için (12145 sayılı Cumhurbaşkanı Kararı) dönemde sgk_tesvik_imalat satırı yoktur.
+$eq('emlak 2027 taslak dönemi', [$emDeger['emlak_sinir_kat'] ?? null, $emDeger['sgk_tesvik_imalat'] ?? null, $emDeger['asgari_ucret_brut'] ?? null, $emDeger['parametre_yili'] ?? null,
+    array_values(array_unique(array_column($emDonem, 3)))], ['0', null, '42966.00', '2027', ['taslak']]);
 $emDb = App\Core\Database::instance();
 $emOku = static fn (): array => Emlak::parametreler(static fn (string $k, string $d): string => App\Core\Tax::get($k, $d));
 $emSinirli = static function (array $p): array {
@@ -83,7 +84,7 @@ try {
     App\Core\Tax::flush();
     App\Core\Tax::setDate(new DateTimeImmutable('2027-03-01'));
     $eq('emlak 2027 yayında: sınır yok', [$emOku()['sinirKat'], $emSinirli($emOku())], [0.0, [null, 6000000.0]]);
-    $eq('emlak 2027 yayında: imalat teşviki 2 puan', (float) App\Core\Tax::get('sgk_tesvik_imalat'), 2.0);
+    $eq('emlak 2027 yayında: imalat teşviki 5 puan sürer', (float) App\Core\Tax::get('sgk_tesvik_imalat'), 5.0);
     App\Core\Tax::setDate(new DateTimeImmutable('2026-06-01'));
     $eq('emlak 2026 hesabı: sınır sürer', [$emOku()['sinirKat'], $emSinirli($emOku())], [3.0, [2700000.0, 2700000.0]]);
     $eq('emlak 2026 hesabı: imalat teşviki 5 puan', (float) App\Core\Tax::get('sgk_tesvik_imalat'), 5.0);

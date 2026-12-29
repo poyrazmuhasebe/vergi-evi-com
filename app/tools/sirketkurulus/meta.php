@@ -32,13 +32,13 @@ return [
 <p>Harç ve belge harcı tutarları Resmî Gazete'de yayımlanan tebliğden alınmıştır. TTSG kelime ücretleri ve oda ücretleri İstanbul Ticaret Odası'nın 2026 tablosuna dayanır; TTSG tarifesi ülke genelinde tek olsa da birim fiyatlar Gazete'nin kendi tarifesinden ayrıca doğrulanamamıştır. Güncel tablonun tamamı <a href="/oranlar/ticaret-sicili-harclari">ticaret sicili harçları</a> sayfasındadır.</p>
 
 <h2>Örnek hesaplama</h2>
-<p><strong>İstanbul'da limited şirket kuruluşu:</strong> 50.000 TL sermaye, 1.500 kelimelik kuruluş ilanı. Harç alınmaz. TTSG ilanı 1.500 × 2,48 = 3.720 TL, defter tasdik 2.760 TL, kuruluş tasdik 2.160 TL, ilan gideri 250 TL, Rekabet Kurumu payı 50.000 × 4 / 10.000 = 20 TL. Toplam <strong>8.910,00 TL</strong>; oda kayıt ücreti ayrıca ödenir.</p>
+<p><strong>İstanbul'da limited şirket kuruluşu:</strong> 50.000 TL sermaye, 1.500 kelimelik kuruluş ilanı. Harç alınmaz. TTSG ilanı 1.500 × 2,48 = 3.720 TL, defter tasdik 2.760 TL, kuruluş tasdik 2.160 TL, ilan gideri 250 TL, Rekabet Kurumu payı 50.000 × 4 / 10.000 = 20 TL. Toplam <strong>8.910,00 TL</strong>; oda kayıt ücreti ayrıca ödenir. Pay ve genel kurul defteri artık <a href="/rehber/elektronik-pay-ve-karar-defteri-etds">elektronik açılıyor</a>; hiç kâğıt defter tutmayacaksanız defter tasdik kalemini odaya sorun.</p>
 <p><strong>Şahıs işletmesinin ticaret siciline kaydı:</strong> tescil harcı 5.466,10 TL + sicil tasdiknamesi 895,80 TL + ticarete başlama ilanı 708 TL + ilan gideri 250 TL = <strong>7.319,90 TL</strong>.</p>
 <p><strong>Limited şirket şube açılışı:</strong> bir şube müdürü, 300 kelimelik ilan. Şube tescil harcı 35.354,50 TL + temsilci harcı 8.598,80 TL + tasdikname 895,80 TL + ilan 300 × 5,53 = 1.659 TL + ilan gideri 250 TL = <strong>46.758,10 TL</strong>.</p>
 <p><strong>Limited şirketin kapanışı (terkin):</strong> 150 kelimelik ilanla terkin harcı 2.707,50 TL + ilan 829,50 TL + ilan gideri 250 TL = <strong>3.787,00 TL</strong>.</p>
 
 <h2>Oda kayıt ücreti</h2>
-<p>Şirket kuruluşta bağlı olduğu ticaret veya sanayi odasına kaydolur ve kayıt ücreti öder. Kayıt ücreti, 5174 sayılı Kanun md. 24/2 gereği brüt asgari ücretin %10'undan az, yarısından fazla olamaz; 2026'da 3.303 TL ile 16.515 TL arasıdır. Tutarı oda, sermayeye göre belirlediği dereceden hesaplar; bu yüzden araçta isteğe bağlı alandır.</p>
+<p>Şirket kuruluşta bağlı olduğu ticaret veya sanayi odasına kaydolur ve kayıt ücreti öder. Kayıt ücreti, 5174 sayılı Kanun md. 24/2 gereği brüt asgari ücretin %10'undan az, yarısından fazla olamaz; 2026'da 3.303 TL ile 16.515 TL arasıdır, 2027'de 4.296,60 TL ile 21.483 TL arasıdır (asgari ücret {{yeniyil:kayit-asgari-ucret-2027}}). Tutarı oda, sermayeye göre belirlediği dereceden hesaplar; bu yüzden araçta isteğe bağlı alandır.</p>
 
 <h2>Sık yapılan hatalar</h2>
 <ul>
@@ -68,19 +68,20 @@ return [
 <li><a href="/araclar/smmm-ucret-tarifesi-hesaplama">SMMM ücret tarifesi hesaplama</a> ("Beyanname ve işlem ücretleri" kipinde şirket kuruluşu ücreti)</li>
 <li><a href="/araclar/ymm-tasdik-ucreti-hesaplama">YMM tasdik ücreti hesaplama</a></li>
 <li><a href="/araclar/noter-ucreti-hesaplama">Noter ücreti hesaplama</a> (vekâletname, pay devri onayı)</li>
+<li><a href="/araclar/defter-tasdik-ucreti-hesaplama">Defter tasdik ücreti hesaplama</a> (kuruluştan sonra noterde yapılan tasdik)</li>
 <li><a href="/araclar/sahis-limited-karsilastirma">Şahıs mı limited mi? Vergi yükü karşılaştırma</a></li>
 <li><a href="/oranlar/ticaret-sicili-harclari">Ticaret sicili harçları 2026 tablosu</a></li>
 </ul>
 HTML,
     'faq' => [
-        ['q' => 'Limited şirket kurmanın masrafı ne kadar?', 'a' => 'İstanbul\'da 50.000 TL sermayeli, kuruluş ilanı 1.500 kelime olan bir limited şirkette ilan 3.720 TL, defter tasdik 2.760 TL, kuruluş tasdik 2.160 TL, ilan gideri 250 TL ve Rekabet Kurumu payı 20 TL ile toplam 8.910 TL\'dir (2026). Oda kayıt ücreti, noter ve mali müşavir ücreti ayrıca ödenir.'],
+        ['q' => 'Limited şirket kurmanın masrafı ne kadar?', 'a' => 'İstanbul\'da 50.000 TL sermayeli, kuruluş ilanı 1.500 kelime olan bir limited şirkette ilan 3.720 TL, defter tasdik 2.760 TL, kuruluş tasdik 2.160 TL, ilan gideri 250 TL ve Rekabet Kurumu payı 20 TL ile toplam 8.910 TL\'dir (2026). Hiç kâğıt defter tutmayacaksanız defter tasdik kalemini odaya sorun. Oda kayıt ücreti, noter ve mali müşavir ücreti ayrıca ödenir.'],
         ['q' => 'Limited şirket kuruluşunda ticaret sicili harcı ödenir mi?', 'a' => 'Hayır. Anonim, limited şirket ve kooperatiflerin kuruluş işlemleri Harçlar Kanunu md. 123/2 uyarınca harçtan müstesnadır. İstanbul Ticaret Odası kuruluşta müdür tescili için de harç almaz.'],
         ['q' => 'Şahıs şirketi ticaret siciline kaydı ne kadar?', 'a' => '2026\'da gerçek kişi tescil harcı 5.466,10 TL, sicil tasdiknamesi 895,80 TL ve ticarete başlama ilanı 708 TL\'dir. İstanbul\'da 250 TL ilan gideriyle toplam 7.319,90 TL olur. Esnaf siciline kayıt bu hesabın kapsamında değildir.'],
         ['q' => 'TTSG ilan ücreti nasıl hesaplanır?', 'a' => 'İlan metnindeki kelime sayısı birim fiyatla çarpılır. İstanbul Ticaret Odası\'nın 2026 tablosuna göre şirket kuruluş ilanında kelime başı 2,48 TL, diğer şirket ilanlarında 5,53 TL\'dir. İlan ücreti bir kez alınır.'],
         ['q' => 'Ticaret sicili harçları her yerde aynı mı?', 'a' => 'Evet. Tescil, değişiklik, temsilci ve terkin harçları ile belge harçları Harçlar Kanunu\'na ekli tarifeden gelir ve tüm sicil müdürlüklerinde aynıdır. Oda hizmet ücretleri ve kayıt ücreti ise odadan odaya değişir.'],
         ['q' => 'Adres değişikliği ticaret sicilinde ne kadar tutar?', 'a' => 'Limited ve anonim şirkette değişiklik harcı 8.598,80 TL\'dir; buna ilan kelime sayısına göre TTSG ücreti (kelime başı 5,53 TL) ve İstanbul\'da 250 TL ilan gideri eklenir. 200 kelimelik ilanla toplam 9.954,80 TL olur.'],
         ['q' => 'Şirket kapatma (terkin) masrafı ne kadar?', 'a' => 'Limited ve anonim şirkette terkin harcı 2.707,50 TL\'dir; ilan ve oda ücretleri eklenir. Tasfiyeye giriş ayrıca değişiklik harcı ve tasfiye memuru başına temsilci harcı gerektirir.'],
-        ['q' => 'Oda kayıt ücreti ne kadar?', 'a' => 'Kanuna göre brüt asgari ücretin %10\'u ile %50\'si arasındadır; 2026\'da 3.303 TL ile 16.515 TL arası. Tutarı oda, sermayeye göre belirlediği dereceye göre hesaplar. Kayıt ücreti alınan yıl ayrıca yıllık aidat alınmaz.'],
+        ['q' => 'Oda kayıt ücreti ne kadar?', 'a' => 'Kanuna göre brüt asgari ücretin %10\'u ile %50\'si arasındadır; 2026\'da 3.303 TL ile 16.515 TL, 2027\'de 4.296,60 TL ile 21.483 TL arası. Tutarı oda, sermayeye göre belirlediği dereceye göre hesaplar. Kayıt ücreti alınan yıl ayrıca yıllık aidat alınmaz.'],
     ],
     'settings' => [
         ['ts_harc_tescil_gercek', '5466.10', 'Ticaret sicili tescil harcı: gerçek kişi ve kooperatif (TL; HK (1) s. tarife C-I-1; kuruluş, şube, merkez nakli)', 99],

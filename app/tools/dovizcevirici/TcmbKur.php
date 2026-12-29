@@ -26,7 +26,7 @@ use App\Controllers\ToolController;
  *                TCMB'nin 30.12.2025 dosyasıyla aynıdır.
  *
  * Güvenlik: adres yalnız doğrulanmış tarihten kurulur (sabit https://www.tcmb.gov.tr, yönlendirme izlenmez, yalnız HTTPS), yanıt ≤256 KB,
- * yalnız IPv4 (OG istemcisi App\Core\Guncelleme\Istemci ile aynı), zaman aşımı istek başına 8 sn (bağlantı 5 sn; OG istemcisiyle aynı
+ * önce IPv4, bağlantı ya da sertifika hatasında aynı süre içinde bir kez IPv6 (agdanAl; sertifika doğrulaması hep açık), zaman aşımı istek başına 8 sn (bağlantı 5 sn; OG istemcisiyle aynı
  * sınırlar) ve çağrı başına toplam 12 sn (TCMB'de TLS el sıkışması ~3,1 sn: geri gün taraması turlarla, tur içi paralel); XML yalnız UTF-8 / ISO-8859-9 kodlamada
  * kabul edilir (UTF-16 ile DOCTYPE süzgecinin atlanması önlenir), DOCTYPE/ENTITY reddedilir, LIBXML_NONET, varlık genişletme yok.
  * Tarih: YYYY-AA-GG, takvimde geçerli, 16.04.1996 (TCMB XML arşivinin ilk günü) ile bugün arası; gelecek tarih reddedilir.
@@ -53,6 +53,15 @@ final class TcmbKur
     /** İstek başına süre sınırları — App\Core\Guncelleme\Istemci ile aynı (ZAMAN_ASIMI 8, BAGLANTI_ZAMAN_ASIMI 5). */
     public const ZAMAN_ASIMI = 8;
     public const BAGLANTI_ASIMI = 5;
+    /**
+     * Diğer adres ailesiyle (IPv4 ↔ IPv6) yeniden denenen curl hataları: 6 ad çözülemedi, 7 bağlanılamadı, 28 zaman aşımı, 35 TLS el
+     * sıkışması, 60 sertifika doğrulanamadı. TCMB'nin iki adresi farklı sunuculara çıkıyor; biri ara sertifikayı göndermeyebiliyor.
+     */
+    public const YEDEK_HATALARI = [6, 7, 28, 35, 60];
+    /** IPv4 başarısız olunca bu süre (sn) boyunca önce IPv6 denenir: her turda ölü yola yeniden zaman harcanmaz. */
+    public const IPV6_ONCE_TTL = 1800;
+    /** Aynı nedenli alınamadı kaydı bu süre (sn) içinde yalnız bir kez ERROR yazılır, tekrarları INFO olur (panel sayısı şişmesin). */
+    public const HATA_KAYIT_ARALIGI = 21600;
     /**
      * Çağrı başına (geri gün taraması dahil) toplam süre; kalan süre her isteğin zaman aşımına yansıtılır. TCMB'de TLS el sıkışması
      * ~3,1 sn ve sunucu bağlantıyı 2 istekte bir kapatıyor: tarama turlarla (TUR_BOYUTLARI) yapılır, bayram zinciri 3 tur ≈ 9,6 sn
@@ -340,7 +349,7 @@ final class TcmbKur
                         Cache::set('tcmbkur_y_' . $k, self::simdi() + $ttl, $ttl);
                         $bilinen[$d] = 'yok';
                     } else {
-                        Logger::error('TCMB kur dosyası alınamadı.', ['tarih' => $d, 'http' => $kod]);
+                        self::hataYaz($d, $kod, (string) ($yanitlar[$j][2] ?? ''));
                         $bilinen[$d] = 'hata';
                         Cache::set('tcmbkur_h_' . $k, self::simdi() + self::NEGATIF_TTL, self::NEGATIF_TTL);
                     }
@@ -664,7 +673,7 @@ final class TcmbKur
     /**
      * Adresleri (aynı turdaki günler) paralel alır; sıra korunur.
      * @param string[] $urls
-     * @return list<array{0:int, 1:string}> [HTTP kodu (0 = ağ hatası/zaman aşımı/boyut aşımı/izinsiz adres), gövde]
+     * @return list<array{0:int, 1:string, 2?:string}> [HTTP kodu (0 = ağ hatası/zaman aşımı/boyut aşımı/izinsiz adres), gövde, curl hata nedeni]
      */
     private static function getirCoklu(array $urls, int $sure = self::ZAMAN_ASIMI): array
     {
@@ -685,62 +694,136 @@ final class TcmbKur
             }
         }
         if ($gercek !== []) {
-            // www.tcmb.gov.tr'de TLS el sıkışması sunucu tarafında ~3,1 sn (IPv4 ve IPv6) ve sunucu bağlantıyı
-            // 2 istekte bir kapatıyor: aynı turdaki günler paralel istenir, tur süresi ≈ tek istek süresi.
-            $mh = curl_multi_init();
-            $tut = [];
-            $govde = [];
-            $asim = [];
-            foreach ($gercek as $j => $url) {
-                $govde[$j] = '';
-                $asim[$j] = false;
-                $ch = curl_init($url);
-                curl_setopt_array($ch, [
-                    CURLOPT_RETURNTRANSFER => false,
-                    CURLOPT_FOLLOWLOCATION => false,
-                    CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
-                    // Yalnız IPv4 (OG istemcisi App\Core\Guncelleme\Istemci ile aynı; denetimde IPv6 el sıkışması zaman aşımına düşüyordu).
-                    CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
-                    CURLOPT_CONNECTTIMEOUT => max(1, min(self::BAGLANTI_ASIMI, $sure)),
-                    CURLOPT_TIMEOUT => max(1, min(self::ZAMAN_ASIMI, $sure)),
-                    CURLOPT_SSL_VERIFYPEER => true,
-                    CURLOPT_SSL_VERIFYHOST => 2,
-                    CURLOPT_USERAGENT => 'VergiEvi-KurIstemcisi/1.0',
-                    CURLOPT_HTTPHEADER => ['Accept: application/xml, text/xml'],
-                    CURLOPT_WRITEFUNCTION => static function ($c, string $parca) use (&$govde, &$asim, $j): int {
-                        if (strlen($govde[$j]) + strlen($parca) > self::AZAMI_BOYUT) {
-                            $asim[$j] = true;
-                            return 0; // aktarımı keser
-                        }
-                        $govde[$j] .= $parca;
-                        return strlen($parca);
-                    },
-                ]);
-                curl_multi_add_handle($mh, $ch);
-                $tut[$j] = $ch;
-            }
-            do {
-                $st = curl_multi_exec($mh, $calisan);
-                if ($calisan > 0 && $st === CURLM_OK) {
-                    curl_multi_select($mh, 1.0);
-                }
-            } while ($calisan > 0 && $st === CURLM_OK);
-            $hatali = [];
-            while (($bilgi = curl_multi_info_read($mh)) !== false) {
-                if ($bilgi['result'] !== CURLE_OK) {
-                    $hatali[spl_object_id($bilgi['handle'])] = true;
-                }
-            }
-            foreach ($tut as $j => $ch) {
-                $kod = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-                $out[$j] = isset($hatali[spl_object_id($ch)]) || $asim[$j] || $st !== CURLM_OK ? [0, ''] : [$kod, $govde[$j]];
-                curl_multi_remove_handle($mh, $ch);
-                curl_close($ch);
-            }
-            curl_multi_close($mh);
+            $out += self::agdanAl($gercek, $sure);
         }
         ksort($out);
         return array_values($out);
+    }
+
+    /**
+     * Adresleri önce bir adres ailesiyle (IPv4; yakın zamanda IPv4 başarısız olduysa IPv6), istek gönderilemeden düşenleri kalan sürede
+     * bir kez diğer aileyle alır. İki deneme birlikte tek turun süre sınırını aşmaz; kalan süre bir TLS el sıkışmasına yetmeyecekse
+     * (MIN_TUR_SURESI) ikinci deneme yapılmaz, ziyaretçi boşuna bekletilmez.
+     * @param array<int, string> $urls
+     * @param null|\Closure(array<int, string>, int, float): array<int, array{0:int, 1:string, 2:int, 3:bool}> $al test için; null → paralelAl
+     * @return array<int, array{0:int, 1:string, 2:string}> [HTTP kodu, gövde, neden (ör. "IPv4: curl 60, IPv6: curl 7"; başarılıysa boş)]
+     */
+    public static function agdanAl(array $urls, int $sure, ?\Closure $al = null): array
+    {
+        $al ??= self::paralelAl(...);
+        $sinir = max(1, min(self::ZAMAN_ASIMI, $sure));
+        $baslangic = self::an();
+        $once6 = Cache::get('tcmbkur_ipv6_once') === 1;
+        $out = [];
+        $neden = [];
+        $durum = [4 => null, 6 => null]; // aile → en az bir adres alınabildi mi (null: denenmedi)
+        $kalanlar = $urls;
+        foreach ($once6 ? [6, 4] : [4, 6] as $i => $aile) {
+            $kalan = $sinir - (self::an() - $baslangic);
+            if ($i > 0 && $kalan < self::MIN_TUR_SURESI) {
+                break;
+            }
+            $yeniden = [];
+            $durum[$aile] = false;
+            foreach ($al($kalanlar, $aile, (float) $kalan) as $j => [$kod, $govde, $hata, $gonderildi]) {
+                if ($hata === 0) {
+                    $durum[$aile] = true;
+                    $out[$j] = [$kod, $govde, ''];
+                    continue;
+                }
+                $neden[$j][] = 'IPv' . $aile . ': curl ' . $hata;
+                $out[$j] = [0, '', implode(', ', $neden[$j])];
+                if (!$gonderildi && in_array($hata, self::YEDEK_HATALARI, true)) {
+                    $yeniden[$j] = $kalanlar[$j];
+                }
+            }
+            $kalanlar = $yeniden;
+            if ($kalanlar === []) {
+                break;
+            }
+        }
+        if ($once6 && $durum[6] === false) {
+            Cache::forget('tcmbkur_ipv6_once');
+        } elseif (!$once6 && ($durum[6] === true || ($durum[6] === null && $kalanlar !== []))) {
+            // IPv6 işe yaradı ya da IPv4 süreyi tükettiği için denenemedi: sonraki istek IPv6 ile başlasın
+            Cache::set('tcmbkur_ipv6_once', 1, self::IPV6_ONCE_TTL);
+        }
+        return $out;
+    }
+
+    /**
+     * Adresleri tek adres ailesiyle paralel alır (curl_multi). www.tcmb.gov.tr'de TLS el sıkışması ~3,1 sn sürebiliyor ve sunucu
+     * bağlantıyı 2 istekte bir kapatıyor: aynı turdaki günler paralel istenir, tur süresi ≈ tek istek süresi.
+     * @param array<int, string> $urls
+     * @return array<int, array{0:int, 1:string, 2:int, 3:bool}> [HTTP kodu, gövde, curl hata no (0 = başarılı), istek gönderilmiş olabilir mi]
+     */
+    private static function paralelAl(array $urls, int $aile, float $sure): array
+    {
+        $mh = curl_multi_init();
+        $tut = [];
+        $govde = [];
+        foreach ($urls as $j => $url) {
+            $govde[$j] = '';
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => false,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+                CURLOPT_IPRESOLVE => $aile === 6 ? CURL_IPRESOLVE_V6 : CURL_IPRESOLVE_V4,
+                CURLOPT_CONNECTTIMEOUT_MS => (int) round(min(self::BAGLANTI_ASIMI, $sure) * 1000),
+                CURLOPT_TIMEOUT_MS => (int) round($sure * 1000),
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_SSL_VERIFYHOST => 2,
+                CURLOPT_USERAGENT => 'VergiEvi-KurIstemcisi/1.0',
+                CURLOPT_HTTPHEADER => ['Accept: application/xml, text/xml'],
+                CURLOPT_WRITEFUNCTION => static function ($c, string $parca) use (&$govde, $j): int {
+                    if (strlen($govde[$j]) + strlen($parca) > self::AZAMI_BOYUT) {
+                        return 0; // aktarımı keser (curl 23)
+                    }
+                    $govde[$j] .= $parca;
+                    return strlen($parca);
+                },
+            ]);
+            curl_multi_add_handle($mh, $ch);
+            $tut[$j] = $ch;
+        }
+        do {
+            $st = curl_multi_exec($mh, $calisan);
+            if ($calisan > 0 && $st === CURLM_OK) {
+                curl_multi_select($mh, 1.0);
+            }
+        } while ($calisan > 0 && $st === CURLM_OK);
+        $sonuc = [];
+        while (($bilgi = curl_multi_info_read($mh)) !== false) {
+            $sonuc[spl_object_id($bilgi['handle'])] = (int) $bilgi['result'];
+        }
+        $out = [];
+        foreach ($tut as $j => $ch) {
+            $hata = $sonuc[spl_object_id($ch)] ?? CURLE_RECV_ERROR; // sonucu bildirilmeyen istek tamamlanmamıştır
+            $out[$j] = [$hata === 0 ? (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE) : 0, $hata === 0 ? $govde[$j] : '', $hata,
+                (float) curl_getinfo($ch, CURLINFO_APPCONNECT_TIME) > 0.0];
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+        }
+        curl_multi_close($mh);
+        return $out;
+    }
+
+    /**
+     * Alınamayan kur dosyasını nedeniyle günlüğe yazar. Süren bir arızada bakım cron'u her saat aynı hatayı alır: aynı neden
+     * HATA_KAYIT_ARALIGI içinde yeniden ERROR değil INFO yazılır; neden değişirse yeniden ERROR olur.
+     */
+    private static function hataYaz(string $tarih, int $http, string $neden): void
+    {
+        $baglam = ['tarih' => $tarih, 'http' => $http] + ($neden !== '' ? ['neden' => $neden] : []);
+        $k = 'tcmbkur_log_' . substr(sha1($http . '|' . $neden), 0, 12);
+        $son = Cache::get($k);
+        if (is_int($son) && $son > self::simdi()) {
+            Logger::info('TCMB kur dosyası alınamadı (aynı neden sürüyor).', $baglam);
+            return;
+        }
+        Cache::set($k, self::simdi() + self::HATA_KAYIT_ARALIGI, self::HATA_KAYIT_ARALIGI);
+        Logger::error('TCMB kur dosyası alınamadı.', $baglam);
     }
 
     /** Test kipi: dev/tests/dovizcevirici-fikstur/GGAAYYYY.xml varsa 200, yoksa 404. */

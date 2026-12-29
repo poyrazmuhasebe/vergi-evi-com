@@ -19,7 +19,7 @@ return [
 <h2>Formül</h2>
 <p><code>Fazla çalışma ücreti = Aylık brüt / 225 × 1,5 × saat</code></p>
 <p><code>Fazla sürelerle çalışma ücreti = Aylık brüt / 225 × 1,25 × saat</code></p>
-<p>Gelir vergisi, fazla mesai ödenen aydaki kümülatif matraha göre bulunur: <code>tarife(K + FM matrahı) − tarife(K)</code>. K, aynı ayın maaşı dâhil yıl başından beri biriken matrahtır. Asgari ücret istisnası maaşta kullanıldığı için fazla mesaiye ayrıca uygulanmaz. SGK primi, maaş ve fazla mesai toplamının SGK tavanını (2026'da 297.270 TL) aşmayan kısmından kesilir.</p>
+<p>Gelir vergisi, fazla mesai ödenen aydaki kümülatif matraha göre bulunur: <code>tarife(K + FM matrahı) − tarife(K)</code>. K, aynı ayın maaşı dâhil yıl başından beri biriken matrahtır. Asgari ücret istisnası maaşta kullanıldığı için fazla mesaiye ayrıca uygulanmaz. SGK primi, maaş ve fazla mesai toplamının SGK tavanını (2026'da 297.270 TL, 2027'de 386.694 TL) aşmayan kısmından kesilir.</p>
 
 <h2>Örnek hesaplama</h2>
 <p>Aylık brüt ücreti 45.000 TL olan bir çalışan Ocak ayında 10 saat fazla çalışma ve 4 saat fazla sürelerle çalışma yapmıştır.</p>
@@ -36,6 +36,7 @@ return [
 <tr><td><strong>Yaklaşık net</strong></td><td><strong>2.859,64</strong></td></tr>
 </table>
 <p>Aynı ödeme, kümülatif matrahın 398.000 TL olduğu bir ayda yapılsaydı 3.400 TL'lik matrahın 2.000 TL'si %20, 1.400 TL'si %27 oranıyla vergilenir; gelir vergisi 778,00 TL, net tutar 2.591,64 TL olurdu.</p>
+<p>Asgari ücretle çalışanın 2027'deki saat ücreti 42.966 / 225 = 190,96 TL'dir ({{yeniyil:kayit-asgari-ucret-2027}}). Bir saatlik fazla çalışma 286,44 TL, fazla sürelerle çalışma 238,70 TL brütten az ödenemez.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>

@@ -222,3 +222,34 @@ $eq('duyuru: panel formu doğrulaması', [
     'HATA: Başlangıç ve bitiş için geçerli bir tarih ve saat girin.',
     'HATA: Bağlantı "/" ile başlayan bir site içi adres ya da https:// ile başlayan bir adres olmalıdır.',
 ]);
+
+// --- Göç 0157: asgari ücret duyurusu kapanır, 2027 tutarları duyurusu fotoğraf zeminiyle tek şerit olur
+$dyDb = Database::instance();
+$dyTemizle = static function () use ($dyDb): void {
+    $dyDb->query("DELETE FROM duyurular WHERE baslik IN ('2027 asgari ücreti net 36.521,10 TL oldu', '2027 tutarları sayfalarımıza eklendi')");
+    Duyuru::flush();
+};
+$dyTemizle();
+$dyDb->insert('duyurular', ['baslik' => '2027 asgari ücreti net 36.521,10 TL oldu', 'link_url' => '/rehber/asgari-ucret-2027-degisen-tutarlar', 'tema' => 'genel',
+    'kapsam' => 'tum', 'baslangic' => '2026-12-22 00:00:00', 'bitis' => '2026-12-30 00:00:00', 'kapatilabilir' => 1, 'is_active' => 1,
+    'created_at' => '2026-12-22 10:00:00', 'updated_at' => '2026-12-22 10:00:00']);
+$dyMig = require ROOT_PATH . '/database/migrations/0157_2027_tutarlari_duyurusu.php';
+$dyMig['up']($dyDb);
+$dySatir = static fn (string $b): array => $dyDb->fetchAll('SELECT * FROM duyurular WHERE baslik = ?', [$b]);
+$dyYeni = $dySatir('2027 tutarları sayfalarımıza eklendi');
+$dyIki = [...$dyYeni, ...$dySatir('2027 asgari ücreti net 36.521,10 TL oldu')];
+$eq('0157: önceki duyuru kapalı, yeni duyuru yılbaşına kadar', [count($dyYeni), (int) $dyIki[1]['is_active'],
+    Duyuru::sayfa('/', '2026-12-24 12:00:00', $dyIki)['baslik'] ?? null, Duyuru::sayfa('/', '2026-12-31 00:00:00', $dyIki)],
+    [1, 0, '2027 tutarları sayfalarımıza eklendi', null]);
+$dyFon = View::render('partials/duyuru', ['duyuru' => $dyYeni[0]]);
+$eq('0157: fotoğraf zemini, dosya ve bağlantı', [str_contains($dyFon, 'duyuru-fotografli'), str_contains($dyFon, 'assets/img/duyuru/2027-guncelleme.webp'),
+    is_file(ROOT_PATH . '/assets/img/duyuru/2027-guncelleme.webp'),
+    (bool) $dyDb->value("SELECT 1 FROM pages WHERE section = 'oranlar' AND slug = 'zam-ve-oran-tablosu' AND is_active = 1")], [true, true, true, true]);
+$eq('0157: kapatılamaz: düğme ve gizleme kuralı yok', [str_contains($dyFon, 'data-duyuru-kapat'), str_contains($dyFon, 'data-duyuru='), str_contains($dyFon, 'display:none')], [false, false, false]);
+(require ROOT_PATH . '/database/migrations/0163_2027_duyurusu_kapanir.php')['up']($dyDb);
+$eq('0163: 2027 duyurusu kapanır, kayıt kalır', array_map('intval', array_column($dySatir('2027 tutarları sayfalarımıza eklendi'), 'is_active')), [0]);
+$dyDb->query("UPDATE duyurular SET is_active = 1 WHERE baslik = '2027 asgari ücreti net 36.521,10 TL oldu'");
+$dyMig['up']($dyDb);
+$eq('0157: yeniden koşunca paneldeki seçim korunur', [(int) $dySatir('2027 tutarları sayfalarımıza eklendi')[0]['is_active'], count($dySatir('2027 tutarları sayfalarımıza eklendi')),
+    (int) $dySatir('2027 asgari ücreti net 36.521,10 TL oldu')[0]['is_active']], [0, 1, 1]);
+$dyTemizle();

@@ -45,6 +45,7 @@ return [
 </tbody>
 </table>
 <p>Aynı işçinin haftalık çalışması 45 saatten 30 saate indirilseydi azalma üçte bir olur. Aylık 10 günlük ödenek, yani 8.000,00 TL brüt, 7.939,28 TL net ödenirdi. Son 12 ayda günlük ortalama kazancı 3.333,33 TL olan bir işçide %60 oranı 2.000 TL eder. Bu tutar 1.651,50 TL'lik günlük üst sınırı aştığı için faaliyetin durduğu ayda ödenek 49.545,00 TL brüt, 49.168,95 TL net olur.</p>
+<p>2027'de aylık sınır 42.966 × 1,5 = 64.449,00 TL, günlük karşılığı 2.148,30 TL'dir (asgari ücret {{yeniyil:kayit-asgari-ucret-2027}}). Bu sınırdan ödenek alan işçinin eline damga vergisi düşülünce ayda 63.959,83 TL geçer.</p>
 
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
@@ -57,10 +58,10 @@ return [
 
 <p>İş sözleşmesi sona ererse alınabilecek ödenek için <a href="/araclar/issizlik-maasi-hesaplama">işsizlik maaşı hesaplama</a> aracına bakabilirsiniz.</p>
 <h2>Yasal dayanak ve kaynaklar</h2>
-<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> ek md. 2 (hak kazanma cümleleri 7495 sayılı Kanun md. 1 ile değişik, 25.1.2024); Kısa Çalışma ve Kısa Çalışma Ödeneği Yönetmeliği; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a>. Kaynak: mevzuat.gov.tr güncel 4447 sayılı Kanun metni. %60 oranı, %150 üst sınır oranı, 450 ve 120 gün şartları ile 3 ve 6 aylık süreler mevzuat değiştiğinde güncellenir. Asgari ücret ve damga oranı diğer bordro araçlarıyla aynı 2026 değerleridir; asgari ücret Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>) ile belirlenmiştir. Son kontrol tarihi: 23.11.2026.</p>
+<p><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> ek md. 2 (hak kazanma cümleleri 7495 sayılı Kanun md. 1 ile değişik, 25.1.2024); Kısa Çalışma ve Kısa Çalışma Ödeneği Yönetmeliği; <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a>. Kaynak: mevzuat.gov.tr güncel 4447 sayılı Kanun metni. %60 oranı, %150 üst sınır oranı, 450 ve 120 gün şartları ile 3 ve 6 aylık süreler mevzuat değiştiğinde güncellenir. Asgari ücret ve damga oranı diğer bordro araçlarıyla aynı 2026 değerleridir; asgari ücret Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>; 2027 için <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>) ile belirlenmiştir. Son kontrol tarihi: 23.11.2026.</p>
 HTML,
     'faq' => [
-        ['q' => '2026 yılında en yüksek kısa çalışma ödeneği ne kadar?', 'a' => 'Aylık ödenek brüt asgari ücretin %150\'sini geçemez. 2026\'da üst sınır 49.545,00 TL brüt, binde 7,59 damga vergisi düşüldükten sonra 49.168,95 TL nettir.'],
+        ['q' => '2026 yılında en yüksek kısa çalışma ödeneği ne kadar?', 'a' => 'Aylık ödenek brüt asgari ücretin %150\'sini geçemez. 2026\'da üst sınır 49.545,00 TL brüt, binde 7,59 damga vergisi düşüldükten sonra 49.168,95 TL nettir. 2027 sınırı 64.449,00 TL brüt, 63.959,83 TL nettir.'],
         ['q' => 'Kısa çalışma ödeneğine kimler hak kazanır?', 'a' => 'Kısa çalışmanın başladığı tarihten önceki son 120 gün hizmet akdine tabi çalışmış ve son 3 yılda en az 450 gün işsizlik sigortası primi ödemiş işçiler hak kazanır. İşyerinin kısa çalışmaya uygunluğu da İŞKUR tarafından tespit edilmelidir.'],
         ['q' => 'Kısa çalışma ödeneği kaç ay ödenir?', 'a' => 'Kısa çalışma en çok 3 ay sürer ve ödenek bu süre için ödenir. Cumhurbaşkanı süreyi 6 aya kadar uzatabilir.'],
         ['q' => 'Kısa çalışma ödeneğinden hangi kesintiler yapılır?', 'a' => 'Yalnızca damga vergisi (binde 7,59) kesilir. 24.000 TL brüt ödenekten 182,16 TL damga vergisi kesilir ve 23.817,84 TL ödenir.'],

@@ -91,7 +91,7 @@ HTML,
 <li><strong>Kira ve enflasyon:</strong> <a href="/araclar/kira-artis-orani-hesaplama">kira artış oranı hesaplama</a> ve paranın bugünkü değeri için <a href="/araclar/enflasyon-hesaplama">enflasyon hesaplama</a>.</li>
 <li><strong>Tarih ve vade:</strong> <a href="/araclar/gun-hesaplama">gün hesaplama</a>, <a href="/araclar/is-gunu-hesaplama">iş günü hesaplama</a>, ortalama vade ve vade farkı.</li>
 <li><strong>Yatırım ve maliyet:</strong> başabaş noktası, net bugünkü değer ve şirketlerde <a href="/araclar/sermaye-artirimi-hesaplama">sermaye artırımı masrafı</a>.</li>
-<li><strong>Ücret tarifeleri:</strong> noter ücreti, <a href="/araclar/emlakci-komisyonu-hesaplama">emlakçı komisyonu</a>, SMMM ücret tarifesi ve tam tasdik ile KDV iadesinde <a href="/araclar/ymm-tasdik-ucreti-hesaplama">YMM tasdik ücreti</a>.</li>
+<li><strong>Ücret tarifeleri:</strong> noter ücreti, <a href="/araclar/defter-tasdik-ucreti-hesaplama">defter tasdik ücreti</a>, <a href="/araclar/emlakci-komisyonu-hesaplama">emlakçı komisyonu</a>, SMMM ücret tarifesi ve tam tasdik ile KDV iadesinde <a href="/araclar/ymm-tasdik-ucreti-hesaplama">YMM tasdik ücreti</a>.</li>
 </ul>
 <p>Aylık kira artış sınırları <a href="/oranlar/kira-artis-orani">kira artış oranı</a> sayfasında ay ay listelenir.</p>
 <h2>Sık sorulan sorular</h2>

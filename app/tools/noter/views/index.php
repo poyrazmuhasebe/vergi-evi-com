@@ -65,12 +65,12 @@ $u = $p['ucret'];
       }
     ?></p>
     <p class="result-note">Toplam, tabloda gösterilen kalemlerden oluşur. Araç satışı, vekâletname gibi işlemlerdeki damga vergisi, yol ödeneği, çevirme ücreti ve noterin ayrıca tahsil edebileceği değerli kâğıt bedelleri dahil değildir.</p>
-    <p class="result-note">2026 tarifesi: noter ücreti harcın %<?= e(ekli(Num::format($u['oran']), 'si')) ?> (en az <?= e(tl($u['asgari'])) ?>&nbsp;TL), yazı ücreti sayfa başına <?= e(tl($u['yazi'])) ?>&nbsp;TL. Noterlik kendi tahsilat dökümünde küçük farklar olabilir; kesin tutar işlem sırasında verilen makbuzdadır.</p>
+    <p class="result-note"><?= App\Core\BaslikYili::aracYili((string) $tool['slug']) ?> tarifesi: noter ücreti harcın %<?= e(ekli(Num::format($u['oran']), 'si')) ?> (en az <?= e(tl($u['asgari'])) ?>&nbsp;TL), yazı ücreti sayfa başına <?= e(tl($u['yazi'])) ?>&nbsp;TL. Noterlik kendi tahsilat dökümünde küçük farklar olabilir; kesin tutar işlem sırasında verilen makbuzdadır.</p>
   </section>
 </div>
 
 <section class="plan-wrap">
-  <h2>2026 noter harç ve ücretleri</h2>
+  <h2><?= App\Core\BaslikYili::aracYili((string) $tool['slug']) ?> noter harç ve ücretleri</h2>
   <div class="table-wrap" tabindex="0" aria-label="Noter harç ve ücret tablosu">
     <table class="tbl">
       <thead><tr><th scope="col">Kalem</th><th scope="col" class="r">Tutar</th></tr></thead>
@@ -88,6 +88,10 @@ $u = $p['ucret'];
       </tbody>
     </table>
   </div>
+  <?php /* 2027 tarifesi taşınmaz satışının alt/üst sınırını tutar olarak yazmaz (1512 md. 61/A); resmî tutar girilince not kendiliğinden kalkar */
+  if (App\Core\BaslikYili::aracYili((string) $tool['slug']) >= 2027 && (float) $u['tasinmaz_min'] === 500.0 && (float) $u['tasinmaz_max'] === 4000.0): ?>
+  <p class="result-note">Taşınmaz satışındaki 500–4.000&nbsp;TL sınırı 2026 tarifesindendir. 2027 tarifesi sınırın artırıldığını söyler, tutarını yazmaz; güncel sınırı noterlikten öğrenin.</p>
+  <?php endif; ?>
 </section>
 <?php $this->end(); ?>
 <?php $this->start('scripts'); ?>

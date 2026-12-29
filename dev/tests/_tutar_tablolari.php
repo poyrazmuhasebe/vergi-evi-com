@@ -84,9 +84,13 @@ $ttIleri = Tax::baseYear() + 1;
 if (!Tax::hasValueInYear('asgari_ucret_brut', $ttIleri) && !Tax::hasValueInYear('kidem_tavani_1', $ttIleri)) {
     Tax::setDate(new DateTimeImmutable($ttIleri . '-01-15'));
     $ttK = TT::tablo('kidem-yil');
-    $eq('tutar tablosu kıdem: yeni yıl değeri yokken', [str_contains($ttK['caption'], 'itibarıyla'), str_contains($ttK['not'], $ttIleri . ' asgari ücreti açıklanana kadar'),
+    // Tutar açıklanmış, yalnız Resmî Gazete yayımı bekleniyorsa not "yayımlanana kadar" der; karar yayımlandıysa beklenen vergi dilimleridir
+    $ttBekle = App\Core\YeniYil::bekleyenGun(['asgari_ucret_brut'], $ttIleri) !== null ? 'Resmî Gazete\'de yayımlanana kadar' : 'açıklanana kadar';
+    $ttKunye = App\Core\YeniYil::bekleyenKunye(['asgari_ucret_brut'], $ttIleri) !== null;
+    $ttAsgariNotu = $ttKunye ? $ttIleri . ' vergi dilimleri yayımlanıp yeni tutarlar birlikte işlenene kadar tablo ' . ($ttIleri - 1) . ' asgari ücretiyle' : $ttBekle;
+    $eq('tutar tablosu kıdem: yeni yıl değeri yokken', [str_contains($ttK['caption'], 'itibarıyla'), str_contains($ttK['not'], $ttKunye ? $ttAsgariNotu : $ttIleri . ' asgari ücreti ' . $ttBekle),
         str_contains($ttK['not'], 'Ocak ' . $ttIleri . ' tavanı açıklanana kadar tavan sütunları Temmuz ' . ($ttIleri - 1) . ' tavanıyla'),
-        str_contains(TT::tablo('maas')['not'], 'açıklanana kadar')], [true, true, true, true]);
+        str_contains(TT::tablo('maas')['not'], $ttAsgariNotu)], [true, true, true, true]);
     $ttKidemKontrol('yeni yıl, değer yok');
 }
 Tax::setDate(null);
@@ -187,10 +191,13 @@ $ttP = Bordro::params();
 $ttPuan = Tesvik::puan(Tesvik::VARSAYILAN, $ttP);
 $ttM = TT::tablo('maas');
 $ttMHata = [];
+// Açıklanan yeni yıl asgari ücreti satırı ('yil' anahtarı) o yılın bekleyen değeriyle, öteki satırlar yürürlükteki parametreyle
+$ttPrm = static fn (array $v): array => isset($v['yil']) ? App\Core\YeniYil::bekleyenle($v['yil'], static fn (): array => Bordro::params()) : $ttP;
 foreach ($ttM['satirlar'] as $r) {
     $v = $r['degerler'];
-    $kod = Bordro::yil(array_fill(0, 12, $v['brut']), $ttP, $ttPuan);
-    $arac = Formulden::maas($v['brut'], 0, null, $ttPuan, $ttP) ?? $kod;
+    $p = $ttPrm($v);
+    $kod = Bordro::yil(array_fill(0, 12, $v['brut']), $p, $ttPuan);
+    $arac = Formulden::maas($v['brut'], 0, null, $ttPuan, $p) ?? $kod;
     $bek = [$arac['rows'][0]['net'], $arac['rows'][11]['net'], $arac['toplam']['net']];
     if ([$v['ocak'], $v['aralik'], $v['yillik']] !== $bek || [$kod['rows'][0]['net'], $kod['rows'][11]['net'], $kod['toplam']['net']] !== $bek || $v['ocak'] < $v['aralik']) {
         $ttMHata[] = [$v, $bek];
@@ -203,14 +210,15 @@ $ttN = TT::tablo('netten-brute');
 $ttNHata = [];
 foreach ($ttN['satirlar'] as $r) {
     $v = $r['degerler'];
-    $kod = Bordro::nettenYil(array_fill(0, 12, $v['net']), $ttP, $ttPuan);
-    $ocakNet = Bordro::ay($v['ocak'], 1, 0.0, $ttP, $ttPuan)['net'];
-    $eksik = Bordro::ay(Num::round2($v['ocak'] - 0.01), 1, 0.0, $ttP, $ttPuan)['net'];
+    $p = $ttPrm($v);
+    $kod = Bordro::nettenYil(array_fill(0, 12, $v['net']), $p, $ttPuan);
+    $ocakNet = Bordro::ay($v['ocak'], 1, 0.0, $p, $ttPuan)['net'];
+    $eksik = Bordro::ay(Num::round2($v['ocak'] - 0.01), 1, 0.0, $p, $ttPuan)['net'];
     if ($ocakNet !== $v['net'] || !($eksik < $v['net']) || [$kod['rows'][0]['brut'], $kod['rows'][11]['brut'], $kod['toplam']['brut']] !== [$v['ocak'], $v['aralik'], $v['yillik']]) {
         $ttNHata[] = [$v, $ocakNet, $eksik];
     }
 }
-$eq('tutar tablosu netten brüte: en küçük brüt ve araçla aynı', [count($ttN['satirlar']), $ttNHata], [count(TT::NETLER), []]);
+$eq('tutar tablosu netten brüte: en küçük brüt ve araçla aynı', [count($ttN['satirlar']), $ttNHata], [count(TT::NETLER) + (App\Core\YeniYil::bekleyenYil('asgari_ucret_brut') === null ? 0 : 1), []]);
 
 // Kira: son açıklanan ayın oranıyla Kiraartis\Calculator::calc; yeni = kira × (1 + oran)
 $ttKT = Kira::table();
@@ -292,13 +300,12 @@ if ($ttJk === null) {
     $near('tutar tablosu kira: JS formülü aynı tutarları verir', array_map(static fn ($c) => [$c['artis'] ?? null, $c['yeni'] ?? null], $ttJs('kiraartis', $ttG) ?? []),
         array_map(static fn ($r) => [$r['degerler']['artis'], $r['degerler']['yeni']], $ttR['satirlar']), 0.0);
 
-    $ttPar = Formulden::parametreler($ttP);
     $ttG = array_map(static fn ($r) => ['aylik_brut' => $r['degerler']['brut'], 'zam_ay' => 0.0, 'zamli_brut' => 0.0, 'zam_girildi' => 0.0, 'puan' => $ttPuan]
-        + $ttPar + ['karsilastir' => 0.0, 'zam_tipi' => 'brut', 'zam_orani' => 0.0, 'zam_tutari' => 0.0], $ttM['satirlar']);
+        + Formulden::parametreler($ttPrm($r['degerler'])) + ['karsilastir' => 0.0, 'zam_tipi' => 'brut', 'zam_orani' => 0.0, 'zam_tutari' => 0.0], $ttM['satirlar']);
     $near('tutar tablosu maaş: JS formülü aynı netleri verir', array_map(static fn ($c) => [$c['aylar']['satirlar'][0]['net'] ?? null, $c['aylar']['satirlar'][11]['net'] ?? null, $c['toplam_net'] ?? null], $ttJs('maas', $ttG) ?? []),
         array_map(static fn ($r) => [$r['degerler']['ocak'], $r['degerler']['aralik'], $r['degerler']['yillik']], $ttM['satirlar']), 0.0);
 
-    $ttG = array_map(static fn ($r) => ['hedef_net' => $r['degerler']['net'], 'puan' => $ttPuan] + $ttPar, $ttN['satirlar']);
+    $ttG = array_map(static fn ($r) => ['hedef_net' => $r['degerler']['net'], 'puan' => $ttPuan] + Formulden::parametreler($ttPrm($r['degerler'])), $ttN['satirlar']);
     $near('tutar tablosu netten brüte: JS formülü aynı brütleri verir', array_map(static fn ($c) => [$c['aylar']['satirlar'][0]['brut'] ?? null, $c['aylar']['satirlar'][11]['brut'] ?? null, $c['toplam_brut'] ?? null], $ttJs('nettenbrute', $ttG) ?? []),
         array_map(static fn ($r) => [$r['degerler']['ocak'], $r['degerler']['aralik'], $r['degerler']['yillik']], $ttN['satirlar']), 0.0);
 }

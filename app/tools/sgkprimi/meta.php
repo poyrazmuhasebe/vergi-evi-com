@@ -36,6 +36,7 @@ return [
 
 <h2>Asgari ücretlinin 30 günlük primi</h2>
 <p>PEK 33.030,00 TL. İşçi payı: malullük-yaşlılık-ölüm 2.972,70 TL, genel sağlık 1.651,50 TL, işsizlik 330,30 TL; toplam 4.954,50 TL. İşveren payı teşvik öncesi: malullük-yaşlılık-ölüm 3.963,60 TL, genel sağlık 2.477,25 TL, kısa vadeli sigorta kolları 743,18 TL, işsizlik 660,60 TL; toplam 7.844,63 TL. İmalat dışı işyerinde 2 puanlık Hazine teşviki 660,60 TL düşülünce işverenin ödeyeceği prim 7.184,03 TL, SGK'ya ödenecek toplam prim 12.138,53 TL olur.</p>
+<p>2027 tabanı 42.966,00 TL'dir (günlük 1.432,20 TL; {{yeniyil:kayit-asgari-ucret-2027}}). Aynı oranlarla işçi payı 6.444,90 TL, imalat dışı işyerinde teşvikten sonra kalan işveren payı 9.345,11 TL, toplam prim 15.790,01 TL eder. Üst sınır ayda 386.694,00 TL, günde 12.889,80 TL'dir.</p>
 
 <h2>Örnek: 30 gün, 50.000 TL brüt; kim ne kadar prim öder?</h2>
 <table>
@@ -72,14 +73,14 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5">4447 sayılı İşsizlik Sigortası Kanunu</a> md. 49 (işsizlik sigortası primi oranları).</li>
 <li>7566 sayılı Kanun: 1 Ocak 2026'dan itibaren malullük, yaşlılık ve ölüm sigortası işveren payının %12'ye çıkması, üst sınırın asgari ücretin 9 katı olması ve imalat dışı sektörlerde Hazine indiriminin 2 puan uygulanması (SGK 2026/1 sayılı Genelge).</li>
 </ul>
-<p>Alt ve üst sınırı belirleyen 2026 brüt asgari ücreti: Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>).</p>
+<p>Alt ve üst sınırı belirleyen 2026 brüt asgari ücreti: Asgari Ücret Tespit Komisyonu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>; 2027 için <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>).</p>
 <p>Oranlar 2026 yılı için 22.11.2026 tarihinde kontrol edilmiştir. Sonuçlar bilgilendirme amaçlıdır; bildirimde işyerinizin SGK kayıtlarını esas alın.</p>
 HTML,
     'faq' => [
         ['q' => '2026\'da SGK primi işçi ve işveren payı yüzde kaç?', 'a' => 'İşsizlik sigortası dahil işçi payı %15 (SGK %14 + işsizlik %1), işveren payı %23,75\'tir (SGK %21,75 + işsizlik %2). İşveren payından şartları taşıyanlar için imalatta 5, diğer sektörlerde 2 puan Hazine indirimi düşülür.'],
         ['q' => 'Asgari ücretli bir çalışanın aylık SGK primi ne kadar?', 'a' => '30 gün çalışan asgari ücretli için işçi payı 4.954,50 TL\'dir. İşveren payı teşvik öncesi 7.844,63 TL, imalat dışı işyerinde 2 puanlık teşvikten sonra 7.184,03 TL\'dir.'],
         ['q' => 'Ücret asgari ücretin altındaysa prim neden üzerinden hesaplanır?', 'a' => 'Prime esas kazanç, gün sayısına göre belirlenen alt sınırdan (2026\'da günlük 1.101,00 TL) az olamaz. Tam ay çalışmada daha düşük ücret ödense bile prim 33.030,00 TL üzerinden alınır.'],
-        ['q' => 'Eksik günde taban ve tavan nasıl değişir?', 'a' => 'İkisi de gün sayısıyla orantılıdır: alt sınır günlük 1.101,00 TL × gün, üst sınır günlük 9.909,00 TL × gün. Örneğin 15 günlük ayda alt sınır 16.515,00 TL, üst sınır 148.635,00 TL olur.'],
+        ['q' => 'Eksik günde taban ve tavan nasıl değişir?', 'a' => 'İkisi de gün sayısıyla orantılıdır: alt sınır günlük 1.101,00 TL × gün, üst sınır günlük 9.909,00 TL × gün. Örneğin 15 günlük ayda alt sınır 16.515,00 TL, üst sınır 148.635,00 TL olur. 2027\'de günlük sınırlar 1.432,20 TL ve 12.889,80 TL\'dir.'],
         ['q' => 'Bağ-Kur primi de bu araçla hesaplanabilir mi?', 'a' => 'Hayır. Bu araç 4/a (hizmet akdiyle çalışan) sigortalılar içindir. Kendi adına bağımsız çalışanların (4/b) primi için Bağ-Kur primi hesaplama aracını kullanın.'],
     ],
     'settings' => [

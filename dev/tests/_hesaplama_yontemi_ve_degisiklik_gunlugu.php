@@ -70,7 +70,7 @@ $eq('sitemap: iki yeni sayfa listelenir', [
 $hyArac = $hyDb->fetch("SELECT id, slug, name, content_updated_at FROM tools WHERE slug = 'kdv-hesaplama'");
 $hySayfaRow = $hyDb->fetch("SELECT id, updated_at FROM pages WHERE slug = 'asgari-ucret' AND section = 'oranlar'");
 $hyBugun = App\Core\Saat::bugun();
-$hyTaze = $hyBugun->format('Y-m-d') . ' 09:00:00';
+$hyTaze = $hyBugun->format('Y-m-d') . ' 23:59:59'; // aynı gün koşan göçün yazdığı içerik tarihinden de yeni
 $hyEski = $hyBugun->modify('-200 days')->format('Y-m-d') . ' 09:00:00';
 $hyDb->query('UPDATE tools SET content_updated_at = ? WHERE id = ?', [$hyTaze, $hyArac['id']]);
 $hyDb->query('UPDATE pages SET updated_at = ? WHERE id = ?', [$hyEski, $hySayfaRow['id']]);

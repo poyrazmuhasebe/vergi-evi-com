@@ -37,6 +37,7 @@ return [
 </tbody>
 </table>
 <p>Çifte vergilendirmeyi önleme anlaşması (ÇVÖA) daha düşük oran öngörüyorsa ve karşı taraf mukimlik belgesi verdiyse anlaşma oranı uygulanır; bu oranı stopaj alanına yazın.</p>
+<p>1 Ocak 2027'den itibaren Bahamalar ve Curaçao'da yerleşik ya da faal olanlara yapılan ödemelerden, hizmetin türüne bakılmaksızın %30 vergi kesilir (KVK md. 30/7, GVK md. 94, ikinci fıkra). Emsaline uygun fiyatla alınan mal ve iştirak hissesinde oran %0'dır; yurt dışı finans kuruluşlarından borçlanmanın ana para, faiz ve kâr payı ödemeleri ile sigorta ve reasürans ödemelerinden bu Karara göre kesinti yapılmaz. Bu istisnalara girmeyen bir hizmet alıyorsanız stopaj alanına 30 yazın.</p>
 
 <h2>Örnek hesaplama</h2>
 <p><strong>Yazılım lisansı, brüt 10.000 USD, kur 42,50:</strong> Brüt bedel 425.000,00 TL. Stopaj %20 = 85.000,00 TL; yabancı firmaya 340.000,00 TL ödenir. KDV-2 %20 = <strong>85.000,00 TL</strong>; bu tutar ödendiği dönemde indirilir.</p>
@@ -58,8 +59,9 @@ return [
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5520&amp;MevzuatTur=1&amp;MevzuatTertip=5">5520 sayılı Kurumlar Vergisi Kanunu</a> md. 30 ve 2009/14593 sayılı BKK</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 94 ve 2009/14592 sayılı BKK</li>
 <li>11344 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260519.htm">RG 19.05.2026/33258</a>; yalnız nükleer santral istihkakına %1 bendi ekledi)</li>
+<li>12107 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-3.pdf">RG 10.12.2026, sayı 33456</a>): vergi kesintisi yapılacak ülkeler, 01.01.2027'den itibaren</li>
 </ul>
-<p>Stopaj oranları son olarak 02.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
+<p>Stopaj oranları son olarak 28.12.2026'da kontrol edildi; döviz cinsinden bedelde esas alınacak kur tarihini ayrıca kontrol edin.</p>
 
 <h2>Yurt dışı hizmet alımında öbür vergiler</h2>
 <ul>

@@ -15,7 +15,7 @@ use App\Tools\Maas\Bordro;
  *
  * Değişiklik günlüğü yeni bir kayıt tutmaz: değerin siteye işlendiği an otomatik güncelleme geçmişinden (guncelleme_gecmis, uygulanan
  * değişiklikler) ve dönemli değerin yazılma zamanından (param_values.updated_at) okunur. Yönetici kimliği, not metni, IP gibi alanlar
- * okunmaz; dönem notundan yalnız Resmî Gazete tarihi alınır.
+ * okunmaz; kalem ve dönem notundan yalnız Resmî Gazete tarihi alınır.
  *
  * Çıktı yalnız sabit metin ve e()'li değerlerdir (RateWidgets gibi HtmlSanitizer'dan önce uygulanır).
  */
@@ -27,6 +27,21 @@ final class YeniYil
     public const ACIKLANDI = 'aciklandi';
     public const KISMEN = 'kismen';
     public const BEKLENIYOR = 'bekleniyor';
+
+    /**
+     * Resmen açıklanmış ama dönemi sitede henüz yayına alınmamış parametre değerleri:
+     * yıl => parametre => [açıklanma günü, değer, Resmî Gazete künyesi: [tarih, sayı, adres] ya da null].
+     * Künye yokken metinler "Resmî Gazete yayımı bekleniyor", künye girilince "Resmî Gazete'de yayımlandı, 1 Ocak'ta yürürlüğe girer" der.
+     * Durum kutusu, oran tablolarının yıl sütunu, kart ve metin yer tutucuları bu ham değerden aracın hesap sınıfıyla türetilir;
+     * parametre yayına alınmadığı için araçlarda o yılın dönemi açılmaz. Yıl değeri yayına alınınca kayıt kendiliğinden devreden çıkar.
+     */
+    private const RG_BEKLEYEN = [
+        2027 => ['asgari_ucret_brut' => ['22 Aralık 2026', '42966.00',
+            ['25.12.2026', '33471', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf']]],
+    ];
+
+    /** Testte RG_BEKLEYEN yerine kullanılan kayıtlar (bekleyenSabitle). */
+    private static ?array $bekleyenSabit = null;
 
     /** Yılın ikinci yarısından itibaren gündem bir sonraki yılın tutarlarıdır; ilk yarıda içinde bulunulan yılın. */
     private const GECIS_AYI = 7;
@@ -159,6 +174,97 @@ final class YeniYil
     public static function yilDegeriVar(string $key, int $yil): bool
     {
         return self::yilDegeri($key, $yil) !== null;
+    }
+
+    /**
+     * Yılın açıklanmış ama yayına alınmamış parametre değerleri (RG_BEKLEYEN'den, yıl değeri yayında olmayanlar).
+     * @return array<string, string> parametre => değer
+     */
+    public static function bekleyenDegerler(int $yil): array
+    {
+        $out = [];
+        foreach (self::bekleyenler()[$yil] ?? [] as $k => $kayit) {
+            if (self::yilDegeri($k, $yil) === null) {
+                $out[$k] = $kayit[1];
+            }
+        }
+        return $out;
+    }
+
+    /** @return array<int, array<string, array>> RG_BEKLEYEN; testte sabitlenmişse o kayıtlar */
+    private static function bekleyenler(): array
+    {
+        return self::$bekleyenSabit ?? self::RG_BEKLEYEN;
+    }
+
+    /** RG_BEKLEYEN kayıtlarını değiştirir (null: koddaki kayıtlara döner). Yalnız test kipinde. */
+    public static function bekleyenSabitle(?array $kayitlar): void
+    {
+        if (!Config::isTest()) {
+            throw new \LogicException('Bekleyen değerler yalnız test kipinde değiştirilebilir.');
+        }
+        self::$bekleyenSabit = $kayitlar;
+    }
+
+    /** Bekleyen anahtarların Resmî Gazete künyesi [tarih, sayı, adres]; bekleyen yoksa ya da karar yayımlanmadıysa null. @param string[] $anahtarlar */
+    public static function bekleyenKunye(array $anahtarlar, int $yil): ?array
+    {
+        return self::bekleyenGun($anahtarlar, $yil) === null ? null : (self::bekleyenler()[$yil][$anahtarlar[0]][2] ?? null);
+    }
+
+    /** "25.12.2026 tarihli ve 33471 sayılı Resmî Gazete'de" @param array{0:string,1:string,2:string} $kunye */
+    public static function kunyeMetni(array $kunye): string
+    {
+        return $kunye[0] . ' tarihli ve ' . $kunye[1] . ' sayılı Resmî Gazete\'de';
+    }
+
+    /** Yıl tutarının yürürlüğü: "1 Ocak 2027 tarihinde yürürlüğe girer"; yıl başladıysa "… girdi". */
+    public static function yururluk(int $yil): string
+    {
+        return '1 Ocak ' . $yil . ' tarihinde yürürlüğe ' . (Saat::yil() < $yil ? 'girer' : 'girdi');
+    }
+
+    /** Anahtarların hepsi yıl için açıklanmış ama dönem yayına alınmamışsa açıklanma günü; değilse null. @param string[] $anahtarlar */
+    public static function bekleyenGun(array $anahtarlar, int $yil): ?string
+    {
+        if ($anahtarlar === [] || array_diff($anahtarlar, array_keys(self::bekleyenDegerler($yil))) !== []) {
+            return null;
+        }
+        return self::bekleyenler()[$yil][$anahtarlar[0]][0];
+    }
+
+    /** Anahtarın açıklanmış ama yayına alınmamış değeri olan ilk yıl (bugünün yılından başlayarak); yoksa null. */
+    public static function bekleyenYil(string $anahtar): ?int
+    {
+        foreach (array_keys(self::bekleyenler()) as $yil) {
+            if ($yil >= (int) Saat::bugun()->format('Y') && isset(self::bekleyenDegerler($yil)[$anahtar])) {
+                return $yil;
+            }
+        }
+        return null;
+    }
+
+    /** $fn'i yılın 1 Ocak'ında, açıklanmış ama yayına alınmamış değerler geçerliymiş gibi çalıştırır. */
+    public static function bekleyenle(int $yil, callable $fn): mixed
+    {
+        return Tax::varsayimla(self::bekleyenDegerler($yil), new \DateTimeImmutable($yil . '-01-01'), $fn);
+    }
+
+    /**
+     * Kalem açıklanmış ama dönemi yayına alınmamışsa [açıklanma günü, değer metni, Resmî Gazete künyesi ya da null]; değilse null.
+     * @return array{0:string,1:string,2:?array}|null
+     */
+    private static function rgBekleyen(array $k, int $yil): ?array
+    {
+        $gun = $k['durum'] === self::BEKLENIYOR ? self::bekleyenGun($k['anahtarlar'], $yil) : null;
+        return $gun === null ? null : [$gun, (string) self::bekleyenle($yil, static fn (): string => self::degerMetni($k['kod'], $k['anahtarlar'])),
+            self::bekleyenKunye($k['anahtarlar'], $yil)];
+    }
+
+    /** Açıklanan kalem sayısı (dönemi yayına alınmayı bekleyenler dahil). @param array<string, array> $kalemler */
+    private static function aciklananSayisi(array $kalemler, int $yil): int
+    {
+        return count(array_filter($kalemler, static fn (array $k): bool => $k['durum'] === self::ACIKLANDI || self::rgBekleyen($k, $yil) !== null));
     }
 
     /** @return array<string, array> tüm kalemler (KALEMLER sırasıyla) */
@@ -357,7 +463,7 @@ final class YeniYil
     }
 
     /**
-     * Parametre kalemlerinin açıklanma (1 Ocak döneminin notundaki Resmî Gazete tarihi) ve siteye işlenme zamanı (gerçekten girilmiş
+     * Parametre kalemlerinin açıklanma (kalemin 1 Ocak kaydının, yoksa dönemin notundaki Resmî Gazete tarihi) ve siteye işlenme zamanı (gerçekten girilmiş
      * dönemli değerin son yazılışı ya da otomatik güncellemenin uyguladığı değişiklik). Site Ayarları satırının zamanı kullanılmaz:
      * o satır yıl değerinin değil, temel değerin ya da kurulumun zamanıdır.
      * @param array<string, ?string> $girilen anahtar => yayındaki 1 Ocak kaydının updated_at değeri (yilDegeri)
@@ -365,13 +471,15 @@ final class YeniYil
      */
     private static function paramZamanlari(array $girilen, int $yil): array
     {
+        $rg = null;
         try {
-            $not = Database::instance()->value("SELECT note FROM param_values WHERE skey = 'parametre_yili' AND status = 'yayinda' AND valid_from >= ? AND valid_from < ?",
-                [$yil . '-01-01', $yil . '-01-02']);
+            foreach ([...array_keys($girilen), 'parametre_yili'] as $k) {
+                $rg ??= self::rgTarihi((string) Database::instance()->value("SELECT note FROM param_values WHERE skey = ? AND status = 'yayinda' AND valid_from >= ? AND valid_from < ?",
+                    [Tax::ALIASES[$k] ?? $k, $yil . '-01-01', $yil . '-01-02']));
+            }
         } catch (\Throwable) {
-            $not = null;
+            $rg = null;
         }
-        $rg = is_string($not) ? self::rgTarihi($not) : null;
         $gecmis = self::sonZaman(self::gecmisZamanlari(array_fill_keys(array_keys($girilen), null), $yil));
         return [$rg, self::sonZaman(array_filter([...array_values($girilen), $gecmis]))];
     }
@@ -478,6 +586,8 @@ final class YeniYil
             $sayfaYili === $yil => ' <a href="/oranlar/zam-ve-oran-tablosu">' . $yil . ' zam ve oran tablosu</a>: diğer kalemlerin durumu.',
             default => ' Diğer kalemlerin ' . $sayfaYili . ' durumu: <a href="/oranlar/zam-ve-oran-tablosu">' . $sayfaYili . ' zam ve oran tablosu</a>.',
         };
+        // Yeni yıl başladıysa önceki yılın tutarına "şu an geçerli" denmez
+        $oncekiAdi = (Saat::bugun()->format('Y') < (string) $yil ? 'Şu an geçerli ' : '') . ($yil - 1) . ' değeri';
         if ($k['durum'] === self::ACIKLANDI) {
             $h = self::rozet($k['durum']) . ' <strong>' . e($k['baslik'] . ' açıklandı: ' . $k['deger']) . '</strong>'
                 . e(($k['aciklanma'] !== null ? ' (Resmî Gazete ' . $k['aciklanma'] . ')' : '') . '.')
@@ -485,9 +595,16 @@ final class YeniYil
         } elseif ($k['durum'] === self::KISMEN) {
             $h = self::rozet($k['durum']) . ' <strong>' . e($k['baslik'] . ': ' . $k['deger']) . '</strong>. '
                 . e('Kalan tutarlar henüz açıklanmadı. ' . $k['nasil']);
+        } elseif (($on = self::rgBekleyen($k, $yil)) !== null) {
+            $h = self::rozet(self::ACIKLANDI) . ' <strong>' . e($k['baslik'] . ' açıklandı: ' . $on[1]) . '</strong> '
+                . ($on[2] === null
+                    ? e('(' . $on[0] . '). Resmî Gazete yayımı bekleniyor; hesaplama araçları karar yayımlanınca ' . $yil . ' tutarına geçer.')
+                    : '(<a href="' . e($on[2][2]) . '" rel="noopener">' . e('Resmî Gazete ' . $on[2][0] . ', sayı ' . $on[2][1]) . '</a>). '
+                        . e(self::aracCumlesi($yil)))
+                . ($k['onceki'] !== '' ? ' ' . e($oncekiAdi . ': ' . $k['onceki'] . '.') : '');
         } else {
             $h = self::rozet($k['durum']) . ' <strong>' . e($k['baslik'] . ' henüz açıklanmadı.') . '</strong> ' . e($k['nasil'])
-                . ($k['onceki'] !== '' ? ' ' . e('Şu an geçerli ' . ($yil - 1) . ' değeri: ' . $k['onceki'] . '.') : '');
+                . ($k['onceki'] !== '' ? ' ' . e($oncekiAdi . ': ' . $k['onceki'] . '.') : '');
         }
         return '<p class="yeni-yil-durum">' . $h . $tablo . '</p>';
     }
@@ -511,15 +628,17 @@ final class YeniYil
             . '<th scope="col">Resmî kaynak</th></tr></thead><tbody>';
         $kalemler = self::kalemler($yil);
         foreach ($kalemler as $k) {
-            $tarih = $k['aciklanma'] ?? '';
+            $on = self::rgBekleyen($k, $yil);
+            $deger = $on[1] ?? (string) $k['deger'];
+            $tarih = $on !== null ? e($on[0]) . '<br><small>' . e($on[2] === null ? 'Resmî Gazete bekleniyor' : 'Resmî Gazete ' . $on[2][0] . ', sayı ' . $on[2][1]) . '</small>' : ($k['aciklanma'] ?? '');
             if ($k['islenme'] !== null) {
                 $tarih .= ($tarih !== '' ? '<br>' : '') . '<small>sitede ' . e(self::zamanMetni($k['islenme'])) . '</small>';
             }
-            $h .= '<tr id="yy-' . e($k['kod']) . '"><th scope="row"><a href="' . e($k['sayfa'][0]) . '">' . e($k['ad']) . '</a></th><td>' . self::rozet($k['durum'])
-                . '</td><td>' . ($k['deger'] !== null && $k['deger'] !== '' ? e($k['deger']) : '—') . '</td><td>' . ($k['onceki'] !== '' ? e($k['onceki']) : '—')
+            $h .= '<tr id="yy-' . e($k['kod']) . '"><th scope="row"><a href="' . e($k['sayfa'][0]) . '">' . e($k['ad']) . '</a></th><td>' . self::rozet($on !== null ? self::ACIKLANDI : $k['durum'])
+                . '</td><td>' . ($deger !== '' ? e($deger) : '—') . '</td><td>' . ($k['onceki'] !== '' ? e($k['onceki']) : '—')
                 . '</td><td>' . ($tarih !== '' ? $tarih : '—') . '</td><td><a href="' . e($k['kaynak'][0]) . '" rel="noopener">' . e($k['kaynak'][1]) . '</a></td></tr>';
         }
-        $sayi = count(array_filter($kalemler, static fn (array $k): bool => $k['durum'] === self::ACIKLANDI));
+        $sayi = self::aciklananSayisi($kalemler, $yil);
         return $h . '</tbody></table><p class="meta-line">' . e(count(self::KALEMLER) . ' kalemden ' . $sayi . ' tanesi açıklandı. Açıklanmayan kalemde '
             . ($yil - 1) . ' değeri geçerli kalır ve hesaplama araçları onu kullanır; tahmini tutar gösterilmez. "Sitede" satırı değerin bu siteye işlendiği '
             . 'tarih ve saattir (Türkiye saati).') . '</p>';
@@ -583,13 +702,20 @@ final class YeniYil
     }
 
     /**
-     * Metin yer tutucusu {{yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY|ozet-<kalem>-YYYY}}; bilinmiyorsa null.
+     * Metin yer tutucusu {{yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY|ozet-<kalem>-YYYY|kayit-<kalem>-YYYY|arac-<kalem>-YYYY}}; bilinmiyorsa null.
+     * kayit: yıl tutarının yanına yazılan kısa dayanak kaydı ("açıklandı, Resmî Gazete yayımı bekleniyor" → künye girilince "25.12.2026 tarihli
+     * ve 33471 sayılı Resmî Gazete'de yayımlandı, 1 Ocak 2027 tarihinde yürürlüğe girer" → dönem yayına alınınca "Resmî Gazete'de yayımlandı").
+     * arac: hesaplama araçlarının hangi yılın tutarını kullandığını söyleyen cümle; değer yayına alınınca kendiliğinden değişir.
+     * noter-ucreti-YYYY, defter-tasdik-YYYY: aracın hangi yılın harç ve ücretiyle hesapladığı (BaslikYili gereklilikleriyle döner).
      * ozet: başlığında yeni yıl yazan oran sayfasının ilk cümlesi. Değer açıklanmadıysa önce bunu, sonra sayfadaki tutarların hangi
      * yıla ait olduğunu söyler; açıklanınca kendiliğinden yeni değeri verir. Başlık ve tablo yılı ile ilk cümle böylece çelişmez.
      */
     public static function metin(string $key): ?string
     {
-        if (!preg_match('/^(aciklanan|toplam|(durum|ozet)-([a-z-]+))-(\d{4})$/', $key, $m) || (int) $m[4] < 2000 || (int) $m[4] > 2100) {
+        if (preg_match('/^(noter-ucreti|defter-tasdik)-(20\d{2})$/', $key, $m)) {
+            return self::noterCumlesi(['noter-ucreti' => 'noter-ucreti-hesaplama', 'defter-tasdik' => 'defter-tasdik-ucreti-hesaplama'][$m[1]], (int) $m[2]);
+        }
+        if (!preg_match('/^(aciklanan|toplam|(durum|ozet|kayit|arac)-([a-z-]+))-(\d{4})$/', $key, $m) || (int) $m[4] < 2000 || (int) $m[4] > 2100) {
             return null;
         }
         $yil = (int) $m[4];
@@ -597,7 +723,7 @@ final class YeniYil
             return (string) count(self::KALEMLER);
         }
         if ($m[1] === 'aciklanan') {
-            return (string) count(array_filter(self::kalemler($yil), static fn (array $k): bool => $k['durum'] === self::ACIKLANDI));
+            return (string) self::aciklananSayisi(self::kalemler($yil), $yil);
         }
         if (!in_array($m[3], self::KALEMLER, true)) {
             return null;
@@ -606,6 +732,21 @@ final class YeniYil
         if ($m[2] === 'ozet') {
             return self::ozet($k, $yil);
         }
+        $on = self::rgBekleyen($k, $yil);
+        if ($m[2] === 'kayit') {
+            return $on !== null ? ($on[2] === null ? 'açıklandı, Resmî Gazete yayımı bekleniyor' : self::kunyeMetni($on[2]) . ' yayımlandı, ' . self::yururluk($yil))
+                : ($k['durum'] === self::ACIKLANDI ? 'Resmî Gazete\'de yayımlandı' : 'henüz kesinleşmedi');
+        }
+        if ($m[2] === 'arac') {
+            if (($on[2] ?? null) !== null) {
+                return self::aracCumlesi($yil);
+            }
+            return $k['durum'] === self::ACIKLANDI ? 'Hesaplama araçları ' . $yil . ' tutarıyla hesap yapar.'
+                : 'Hesaplama araçları karar Resmî Gazete\'de yayımlanana kadar ' . ($yil - 1) . ' tutarıyla hesap yapar.';
+        }
+        if ($on !== null) {
+            return 'açıklandı';
+        }
         return match ($k['durum']) {
             self::ACIKLANDI => 'açıklandı',
             self::KISMEN => 'kısmen açıklandı',
@@ -613,11 +754,33 @@ final class YeniYil
         };
     }
 
+    /**
+     * Karar yayımlandı, dönem yayına alınmadı: araçların neden önceki yılla hesapladığı. Yeni tutar tek başına yayına alınsa önceki yılın
+     * vergi dilimleriyle karışırdı; bu yüzden gelir vergisi tarifesi beklenir.
+     */
+    private static function aracCumlesi(int $yil): string
+    {
+        return 'Hesaplama araçları şimdilik ' . ($yil - 1) . ' tutarıyla hesap yapar: yeni tutar ' . self::yururluk($yil) . ', '
+            . $yil . ' gelir vergisi dilimleri ise bekleniyor.';
+    }
+
+    /** Harç ve ücret tarifesinin tamamı girilene kadar önceki yıl (BaslikYili::aracOkuyucu ile aynı kural). */
+    private static function noterCumlesi(string $slug, int $yil): string
+    {
+        return BaslikYili::eksikler('tool:' . $slug, $yil) === []
+            ? 'Araç, 1 Ocak ' . $yil . ' tarihinden itibaren ' . $yil . ' harç ve ücretleriyle hesap yapar.'
+            : $yil . ' noter harçları ilan edilip araca eklenene kadar hesap ' . ($yil - 1) . ' harç ve ücretleriyle yapılır.';
+    }
+
     /** @param array{baslik:string, durum:string, deger:?string, onceki:string} $k */
     private static function ozet(array $k, int $yil): string
     {
         $baslik = mb_strtoupper(mb_substr($k['baslik'], 0, 1)) . mb_substr($k['baslik'], 1);
         $onceki = $k['onceki'] !== '' ? ' (' . $k['onceki'] . ')' : '';
+        if (($on = self::rgBekleyen($k, $yil)) !== null) {
+            return $baslik . ' açıklandı: ' . $on[1] . '. ' . ($on[2] === null ? 'Karar Resmî Gazete\'de henüz yayımlanmadı; '
+                : 'Karar ' . self::kunyeMetni($on[2]) . ' yayımlandı, ' . self::yururluk($yil) . '; ') . ($yil - 1) . ' sonuna kadar eski tutarlar geçerlidir' . $onceki . '.';
+        }
         return match ($k['durum']) {
             self::ACIKLANDI => $baslik . ' açıklandı: ' . $k['deger'] . '.',
             self::KISMEN => $baslik . ' kısmen açıklandı: ' . $k['deger'] . '; açıklanmayan kalemlerde ' . ($yil - 1) . ' tutarları geçerlidir.',

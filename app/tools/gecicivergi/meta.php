@@ -60,6 +60,7 @@ return [
 <h2>Dikkat edilmesi gerekenler</h2>
 <ul>
 <li>Yanılma payı: geçici vergi %10'u aşan oranda eksik beyan edilirse eksik beyan edilen kısım için vergi ziyaı cezası ve gecikme faizi uygulanır; %10'a kadar eksiklik için ceza yoktur. Uygulamada oran beyan edilmesi gereken matrah üzerinden değerlendirilir. 4. dönem matrahı ile yıllık beyan arasındaki farkları da bu açıdan kontrol edin.</li>
+<li>Hasılatının tamamını elektronik ücret toplama sistemiyle elde eden şehir içi yolcu taşımacıları ve taksi mali cihazla belgeleyen taksiciler talep ederse vergiye tabi kazanç gayrisafi hasılatın %10'udur, gider düşülmez; hasılat, KDV'de de hasılat esasını seçende KDV dahil, ötekilerde KDV hariç alınır (GVK md. 113; 336 Seri No.lu Gelir Vergisi Genel Tebliği (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-7.htm">RG 18.12.2026, sayı 33464</a>)). Bu usul araçta yoktur.</li>
 <li>Dönem zararı ayrıca devretmez; kümülatif hesapta sonraki dönemin kazancında kendiliğinden yer alır. Geçmiş yıl zararları geçici vergi matrahından indirilebilir.</li>
 <li>Asgari kurumlar vergisinde geçmiş yıl zararının asgari matrahtan düşülmemesine ilişkin tebliğ hükümleri Danıştay 3. Dairesinin 25.11.2025 tarihli, E.2024/5700 K.2025/4831 sayılı kararıyla iptal edildi. Araç varsayılan olarak o dönem mahsup edilen zararı asgari matrahtan da düşer; tebliğ görüşüyle hesap için seçenek kaldırılabilir.</li>
 <li>Faaliyete başlanan ilk üç hesap dönemi ve hasılat esaslı kazanç tespiti gibi istisnalarda asgari vergi uygulanmaz; araçta bu durum ayrıca seçilir.</li>

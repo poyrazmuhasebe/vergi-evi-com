@@ -97,7 +97,7 @@ $settings = [
     ['issizlik_isci_orani', '1', 'parametreler', 'İşsizlik sigortası işçi payı (%)', 'text', 6],
     ['sgk_isveren_orani', '21.75', 'parametreler', 'SGK işveren payı (%) — teşviksiz (2026: MYÖ 12 + GSS 7,5 + KVSK 2,25; 7566 s.K. md. 23)', 'text', 7],
     ['sgk_isveren_tesvik_puani', '5', 'parametreler', 'KULLANILMIYOR (Aralık 2026): bordro araçları Hazine teşvikini açık üç seçenekle sgk_tesvik_imalat / sgk_tesvik_diger\'den okur', 'text', 8],
-    ['sgk_tesvik_imalat', '5', 'parametreler', 'Hazine teşviki — imalat sektörü (puan; 5510 md. 81/1-ı ve geçici md. 108: 5 puan 31.12.2026\'ya kadar; 2027 Cumhurbaşkanı uzatma kararına bağlı — uzatılmazsa 2027 döneminde imalat dışı puanını girin)', 'text', 8],
+    ['sgk_tesvik_imalat', '5', 'parametreler', 'Hazine teşviki — imalat sektörü (puan; 5510 md. 81/1-ı ve geçici md. 108: 5 puan 31.12.2027\'ye kadar, 12145 sayılı Cumhurbaşkanı Kararı; 2028 döneminde imalat dışı puanını girin)', 'text', 8],
     ['sgk_tesvik_diger', '2', 'parametreler', 'Hazine teşviki — imalat dışı sektörler (puan; 5510 md. 81/1-ı, 7566 s.K. md. 23; 2026: 2) — bordro araçlarında varsayılan seçim', 'text', 8],
     ['issizlik_isveren_orani', '2', 'parametreler', 'İşsizlik sigortası işveren payı (%)', 'text', 9],
     ['sgk_tavan_katsayi', '9', 'parametreler', 'SGK tavanı = brüt asgari ücret × katsayı', 'text', 10],
@@ -299,6 +299,7 @@ $tools = [
     [2, 'gss-primi-hesaplama', 'gssprimi', 'GSS Primi Hesaplama (Genel Sağlık Sigortası)', 'GSS Primi', 'Başka bir sigortası olmayıp GSS primini kendisi ödeyenler (5510 md. 60/1-g) için asgari ücret ve %6 oranla aylık ve dönemlik prim; gelir testi ön değerlendirmesi.', 'users', 'live', 1, 0, 97],
     [2, 'mazeret-izni-hesaplama', 'mazeretizni', 'Mazeret İzni Hesaplama', 'Mazeret İzni', 'Evlilik, ölüm, babalık ya da engelli çocuk izni işçide (4857) ve memurda (657) kaç gün, işe hangi gün dönülür?', 'calendar', 'live', 1, 0, 98],
     [5, 'ymm-tasdik-ucreti-hesaplama', 'ymmtasdik', 'YMM Tasdik Ücreti Hesaplama (Tam Tasdik ve KDV İadesi)', 'YMM Tasdik Ücreti', '2026 YMM asgari ücret tarifesine göre tam tasdik ve KDV iade tasdik ücreti; dilim dilim, asgari tutar, il grubu indirimi ve KDV ile.', 'receipt', 'live', 1, 0, 101],
+    [5, 'defter-tasdik-ucreti-hesaplama', 'deftertasdik', 'Defter Tasdik Ücreti Hesaplama', 'Defter Tasdik Ücreti', 'Noterde açılış, ara ve kapanış tasdikinin ücreti: defter türü ve sayfa sayısına göre harç, noter ücreti, yazı, onaylama ve KDV.', 'book', 'live', 1, 0, 71],
     [5, 'sirket-kurulus-masrafi-hesaplama', 'sirketkurulus', 'Şirket Kuruluş ve Ticaret Sicili Masrafı Hesaplama', 'Şirket Kuruluş Masrafı', 'Şirket kuruluşunda (limited, anonim, şahıs, kollektif, komandit, kooperatif) ve sonraki tescillerde ticaret sicili harcı, TTSG ilanı ve oda ücretleri.', 'briefcase', 'live', 1, 0, 84],
     [5, 'doviz-cevirici', 'dovizcevirici', 'Döviz Çevirici (TCMB Kuru ile, Tarihe Göre)', 'Döviz Çevirici', 'Tutarı TCMB gösterge kurlarıyla TL\'ye ya da başka bir dövize çevirin; geçmiş bir tarihi, döviz veya efektif alış-satış kurunu seçin.', 'bank', 'live', 1, 0, 20],
 ];
@@ -474,6 +475,8 @@ $media = [
     ['duyuru-kandil', 'Duyuru: kandil simgesi', 'illustrasyon', 'assets/img/duyuru/kandil.svg', '', 96, 96, 'Kandil temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 70],
     ['duyuru-bayram', 'Duyuru: hilal ve yıldız', 'illustrasyon', 'assets/img/duyuru/bayram.svg', '', 96, 96, 'Bayram temalı duyuru şeridinin solunda. Renkli SVG (koyu zemin üstünde).', 71],
     ['duyuru-desen', 'Duyuru: zemin deseni', 'illustrasyon', 'assets/img/duyuru/desen.svg', '', 48, 48, 'Kandil ve bayram şeridinin zemininde döşeme olarak tekrarlanır. Maske olarak kullanılır: yalnız şekil önemli, renk CSS\'ten gelir.', 72],
+    ['duyuru-asgari-ucret-2027', 'Duyuru: 2027 asgari ücret', 'illustrasyon', 'assets/img/duyuru/asgari-ucret-2027.webp', '', 2172, 258, 'Asgari ücret duyurusunun panoramik arka planı.', 73],
+    ['duyuru-2027-guncelleme', 'Duyuru: 2027 güncellemesi', 'illustrasyon', 'assets/img/duyuru/2027-guncelleme.webp', '', 2172, 258, '2027 tutarları duyurusunun panoramik arka planı.', 74],
 ];
 // Ana sayfa fotoğrafları: liste mevcut kurulumlara giden migration ile ortak.
 array_push($media, ...(require dirname(__DIR__) . '/database/migrations/0142_ana_sayfa_fotograflari_ve_hizli_baglantilar.php')['kayitlar']());

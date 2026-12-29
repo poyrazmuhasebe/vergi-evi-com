@@ -59,8 +59,11 @@ final class EarsivDiagController extends AdminController
             $loc = function_exists('openssl_get_cert_locations') ? openssl_get_cert_locations() : [];
             $file = (string) (ini_get('curl.cainfo') ?: ($loc['default_cert_file'] ?? ''));
             $dir = (string) ($loc['default_cert_dir'] ?? '');
-            $ok = ($file !== '' && is_file($file)) || ($dir !== '' && is_dir($dir));
-            $c[] = ['CA deposu (sistem)', ($file ?: '-') . ' | ' . ($dir ?: '-'), $ok ? 'ok' : 'warn'];
+            // open_basedir sistem yollarına bakmayı engeller ve her açılışta uyarı günlüğe düşer; curl depoyu bu kısıttan bağımsız okur.
+            $kisitli = (string) ini_get('open_basedir') !== '';
+            $ok = ($file !== '' && @is_file($file)) || ($dir !== '' && @is_dir($dir));
+            $c[] = ['CA deposu (sistem)', ($file ?: '-') . ' | ' . ($dir ?: '-') . (!$ok && $kisitli ? ' (open_basedir nedeniyle denetlenemedi)' : ''),
+                $ok ? 'ok' : ($kisitli ? 'info' : 'warn')];
         }
 
         $tz = date_default_timezone_get();

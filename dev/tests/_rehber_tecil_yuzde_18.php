@@ -252,8 +252,10 @@ $tcDb->query("DELETE FROM audit_log WHERE detail LIKE '0131:%'");
 Cache::clear();
 
 // Paylaşım önizlemesi: fotoğraflı üç rehberde og:image sayfanın ilk fotoğrafından kırpılmış 1200×630 JPEG'dir.
+// Sayfa kartları dışa aktarılmadıysa (klasörde hiç page-* yok) denetim atlanır; tek kart eksikse hata verir.
+$ogKartVar = (glob(ROOT_PATH . '/assets/img/og/page-*') ?: []) !== [];
 $ogSonuc = [];
-foreach (['bilgi-fisi-kalkiyor-2027', 'mali-musavir-e-donusum-bedeli', $tcSlug] as $slug) {
+foreach (!$ogKartVar ? [] : ['bilgi-fisi-kalkiyor-2027', 'mali-musavir-e-donusum-bedeli', $tcSlug] as $slug) {
     $dosya = ROOT_PATH . '/assets/img/og/page-' . $slug . '.jpg';
     $boyut = is_file($dosya) ? getimagesize($dosya) : false;
     $head = \App\Core\Seo::for('page:' . $slug, ['title' => 'x'])->render();
@@ -261,4 +263,5 @@ foreach (['bilgi-fisi-kalkiyor-2027', 'mali-musavir-e-donusum-bedeli', $tcSlug] 
         (bool) preg_match('~og:image" content="[^"]*/assets/img/og/page-' . preg_quote($slug, '~') . '\.jpg\?v=\d+"~', $head),
         str_contains($head, 'og:image:type" content="image/jpeg"')];
 }
-$eq('Fotoğraflı rehberlerin paylaşım görseli ilk fotoğraftan kırpılmış JPEG', $ogSonuc, array_fill(0, 3, [[1200, 630, 'image/jpeg'], true, true, true]));
+$eq('Fotoğraflı rehberlerin paylaşım görseli ilk fotoğraftan kırpılmış JPEG', $ogSonuc,
+    $ogKartVar ? array_fill(0, 3, [[1200, 630, 'image/jpeg'], true, true, true]) : []);

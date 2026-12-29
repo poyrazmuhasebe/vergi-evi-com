@@ -51,11 +51,15 @@ $roKume = static function (string $html): array {
         'sss' => $sss, 'h2' => $h2[0]];
 };
 $roKel = static fn (string $h): int => count(preg_split('~\s+~u', trim(strip_tags($h)), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+// Sonradan bilgi eklenen sayfalarda sadeleştirilmiş metnin kendisi (0152 ya da 0156 öncesi dondurulmuş hâl) karşılaştırılır
+$roSade = (require ROOT_PATH . '/database/migrations/veri/0152_onceki_metinler.php') + (require __DIR__ . '/veri/icerik-0156-oncesi.php') + $roYeni;
+// 2027 tutarı açıklanınca asgari ücret sayfasının "ne zaman belli olur" bölümü yanıtla değişti; karşılaştırma o bölümün önceki hâliyle
+$roSade['asgari-ucret'] = str_replace('<h2>2027 asgari ücreti ne kadar oldu?</h2>', '<h2>2027 asgari ücreti ne zaman belli olur?</h2>', $roSade['asgari-ucret']);
 $roKayip = [];
 $roOran = [];
 foreach ($roOnceki as $s => $eski) {
     $o = $roKume($eski);
-    $y = $roKume($roYeni[$s] ?? '');
+    $y = $roKume($roSade[$s] ?? '');
     foreach (['sayı', 'bağlantı', 'görsel', 'yer tutucu'] as $k) {
         if ($d = array_values(array_diff($o[$k], $y[$k]))) {
             $roKayip[] = "$s $k: " . implode(' | ', array_slice($d, 0, 5));
@@ -66,7 +70,7 @@ foreach ($roOnceki as $s => $eski) {
             $roKayip[] = "$s $k değişmiş";
         }
     }
-    $yeniKel = $roKel($roYeni[$s] ?? '');
+    $yeniKel = $roKel($roSade[$s] ?? '');
     $roOran[$s] = $yeniKel < $roKel($eski) && $yeniKel >= 0.75 * $roKel($eski);
 }
 $eq('0150 sadeleştirme: önceki metindeki sayı, bağlantı, tablo, görsel, yer tutucu, SSS ve h2 başlıkları korunur', $roKayip, []);

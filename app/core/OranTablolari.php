@@ -571,13 +571,19 @@ final class OranTablolari
         }
         $alt = Num::round2($p['asgari_ucret_brut'] * $p['oda_kayit_alt_orani'] / 100);
         $ust = Num::round2($p['asgari_ucret_brut'] * $p['oda_kayit_ust_orani'] / 100);
+        // Açıklanmış ama dönemi yayına alınmamış yeni yıl asgari ücreti varsa o yılın aralığı ayrı satırdır
+        $yeni = YeniYil::bekleyenYil('asgari_ucret_brut');
+        $yeniBrut = $yeni === null ? 0.0 : (float) YeniYil::bekleyenle($yeni, static fn (): float => Tax::float('asgari_ucret_brut'));
+        $yeniSatir = $yeni === null ? '' : '<tr><td>Oda kayıt ücreti, ' . $yeni . ' (' . (YeniYil::bekleyenKunye(['asgari_ucret_brut'], $yeni) === null
+            ? 'asgari ücret açıklandı, Resmî Gazete yayımı bekleniyor' : '1 Ocak ' . $yeni . ' tarihinden itibaren') . ')</td><td>'
+            . $t(Num::round2($yeniBrut * $p['oda_kayit_alt_orani'] / 100)) . ' – ' . $t(Num::round2($yeniBrut * $p['oda_kayit_ust_orani'] / 100)) . '</td></tr>';
         return $tablo('İstanbul Ticaret Odası hizmet ücretleri ' . $yil . ' (5174 s. K. md. 26)', $th(['Hizmet', 'Ücret']),
             '<tr><td>Kuruluş tasdik</td><td>' . $t($p['ito_kurulus_tasdik']) . '</td></tr>'
             . '<tr><td>Anonim, limited şirket ve kooperatif kuruluş defter tasdiki</td><td>' . $t($p['ito_defter_tasdik']) . '</td></tr>'
             . '<tr><td>Birleşme, bölünme, pay devri, sermaye artırımı, tür değişikliği (her biri)</td><td>' . $t($p['ito_islem_ucreti']) . '</td></tr>'
             . '<tr><td>İlan giderleri</td><td>' . $t($p['ito_ilan_gideri']) . '</td></tr>'
             . '<tr><td>Huzurda imza beyannamesi</td><td>' . $t($p['ito_imza_beyani']) . '</td></tr>'
-            . '<tr><td>Oda kayıt ücreti (kanuni aralık, tüm odalar; 5174 md. 24/2)</td><td>' . $t($alt) . ' – ' . $t($ust) . '</td></tr>');
+            . '<tr><td>Oda kayıt ücreti (kanuni aralık, tüm odalar; 5174 md. 24/2)</td><td>' . $t($alt) . ' – ' . $t($ust) . '</td></tr>' . $yeniSatir);
     }
 
     // ---------------------------------------------------------------- Faiz ve zam tarihçeleri (eksik oran sayfaları, migration 0070)

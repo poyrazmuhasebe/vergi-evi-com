@@ -17,6 +17,7 @@
 /storage/mail-out/
 /storage/ziyaretci/
 /storage/geoip/
+/storage/hava/
 /storage/*.sqlite
 /storage/*.sqlite-*
 

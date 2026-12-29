@@ -48,11 +48,13 @@ $ftKume = static function (string $html): array {
         'sss' => $sss, 'h2' => substr_count($html, '<h2')];
 };
 $ftKel = static fn (string $h): int => count(preg_split('~\s+~u', trim(strip_tags($h)), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+// 2027 tutarları sonradan eklenen sayfalarda sadeleştirilmiş metnin kendisi (0156 öncesi dondurulmuş hâl) karşılaştırılır
+$ftSade = (require __DIR__ . '/veri/icerik-0156-oncesi.php') + $ftKaynaklar;
 $ftKayip = [];
 $ftOran = [];
 foreach ($ftOnceki as $s => $eski) {
     $o = $ftKume($eski);
-    $y = $ftKume($ftKaynaklar[$s] ?? '');
+    $y = $ftKume($ftSade[$s] ?? '');
     foreach (['sayı', 'bağlantı', 'formül', 'görsel', 'yer tutucu'] as $k) {
         if ($d = array_values(array_diff($o[$k], $y[$k]))) {
             $ftKayip[] = "$s $k: " . implode(' | ', array_slice($d, 0, 5));
@@ -67,7 +69,7 @@ foreach ($ftOnceki as $s => $eski) {
     if ($o['h2'] !== $y['h2']) {
         $ftKayip[] = "$s h2 sayısı değişmiş";
     }
-    $yeniKel = $ftKel($ftKaynaklar[$s] ?? '');
+    $yeniKel = $ftKel($ftSade[$s] ?? '');
     $ftOran[$s] = $yeniKel < $ftKel($eski) && $yeniKel >= 0.75 * $ftKel($eski);
 }
 $eq('0147 sadeleştirme: önceki metindeki sayı, bağlantı, formül, görsel, yer tutucu, SSS ve h2 sayısı korunur', $ftKayip, []);

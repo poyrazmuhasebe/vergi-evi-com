@@ -186,9 +186,10 @@ try {
 
     // ---------- Ana sayfa temel değerleri (2027 değeri yok): parametrelerden, gecikme zammı 27.11.2026 dönemi
     $ysF = TemelDegerler::liste();
+    // Etiketteki 2027 eki: açıklanmış ama Resmî Gazete'de yayımlanmamış 2027 tutarı
     $eq('ana sayfa 02.01.2027: bant parametrelerden (asgari 2026, gecikme %3,2, kıdem Temmuz–Aralık 2026, SGK üst sınırı)', array_map(static fn (array $f): array => [$f['deger'], $f['etiket'], $f['kaynak']], $ysF), [
-        ['33.030,00 TL', '2026 brüt asgari ücret', 'parametre'], ['%3,2', 'Aylık gecikme zammı oranı', 'parametre'],
-        ['73.729,87 TL', 'Kıdem tazminatı tavanı (Temmuz–Aralık 2026)', 'parametre'], ['297.270,00 TL', '2026 SGK prime esas kazanç üst sınırı', 'parametre']]);
+        ['33.030,00 TL', '2026 brüt asgari ücret; 2027 (açıklandı): 42.966,00 TL', 'parametre'], ['%3,2', 'Aylık gecikme zammı oranı', 'parametre'],
+        ['73.729,87 TL', 'Kıdem tazminatı tavanı (Temmuz–Aralık 2026)', 'parametre'], ['297.270,00 TL', '2026 SGK prime esas kazanç üst sınırı; 2027 (açıklandı): 386.694,00 TL', 'parametre']]);
     // Elle kip: ayarlar (yer tutucu çözülür); yer tutucu çözülemezse çiğ metin değil kod varsayılanı
     Settings::set('home_facts_elle', '1');
     Settings::set('fact_1_value', '{{asgari:brut}} TL');
@@ -208,7 +209,7 @@ try {
         restore_error_handler();
     }
     $eq('ana sayfa: band otomatik değerleri basar', [str_contains($ysAna, '<b>%3,2</b><span>Aylık gecikme zammı oranı</span>'),
-        str_contains($ysAna, '<b>297.270,00 TL</b><span>2026 SGK prime esas kazanç üst sınırı</span>'), str_contains($ysAna, 'Elle girilen etiket')], [true, true, false]);
+        str_contains($ysAna, '<b>297.270,00 TL</b><span>2026 SGK prime esas kazanç üst sınırı; 2027 (açıklandı): 386.694,00 TL</span>'), str_contains($ysAna, 'Elle girilen etiket')], [true, true, false]);
 
     // ---------- Kısmi 2027 dönemi (yalnız pasaport harcı): etiketler 2026'da kalır
     $ysYayinla(['harc_pasaport']);
@@ -226,7 +227,7 @@ try {
     Tax::setPeriod(2027);
     $eq('kısmi 2027 dönemi açıkça seçilince de etiket değerin yılı (başlık seçili dönemi söyler)', [Bordro::params()['yil'], BaslikYili::yil('tool:maas-hesaplama')], ['2026', 2027]);
     Tax::setPeriod(null);
-    $eq('kısmi 2027 dönemi: ana sayfa asgari ücret 2026', TemelDegerler::liste()[0]['etiket'], '2026 brüt asgari ücret');
+    $eq('kısmi 2027 dönemi: ana sayfa asgari ücret 2026', TemelDegerler::liste()[0]['etiket'], '2026 brüt asgari ücret; 2027 (açıklandı): 42.966,00 TL');
 
     // ---------- 2027 asgari ücret ve tarifeler girilince etiketler 2027
     $ysYayinla(['asgari_ucret_brut', 'gv_tarife_ucret', 'gv_tarife_diger']);

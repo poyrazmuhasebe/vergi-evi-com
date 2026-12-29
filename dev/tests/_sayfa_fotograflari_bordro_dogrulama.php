@@ -48,11 +48,13 @@ $bdKume = static function (string $html): array {
         'sss' => $sss, 'h2' => substr_count($html, '<h2')];
 };
 $bdKel = static fn (string $h): int => count(preg_split('~\s+~u', trim(strip_tags($h)), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+// 2027 tutarları sonradan eklenen sayfalarda sadeleştirilmiş metnin kendisi (0156 öncesi dondurulmuş hâl) karşılaştırılır
+$bdSade = (require __DIR__ . '/veri/icerik-0156-oncesi.php') + $bdKaynaklar;
 $bdKayip = [];
 $bdOran = [];
 foreach ($bdOnceki as $s => $eski) {
     $o = $bdKume($eski);
-    $y = $bdKume($bdKaynaklar[$s] ?? '');
+    $y = $bdKume($bdSade[$s] ?? '');
     foreach (['sayı', 'bağlantı', 'formül', 'görsel', 'yer tutucu'] as $k) {
         if ($d = array_values(array_diff($o[$k], $y[$k]))) {
             $bdKayip[] = "$s $k: " . implode(' | ', array_slice($d, 0, 5));
@@ -67,7 +69,7 @@ foreach ($bdOnceki as $s => $eski) {
     if ($o['h2'] !== $y['h2']) {
         $bdKayip[] = "$s h2 sayısı değişmiş";
     }
-    $yeniKel = $bdKel($bdKaynaklar[$s] ?? '');
+    $yeniKel = $bdKel($bdSade[$s] ?? '');
     $bdOran[$s] = $yeniKel < $bdKel($eski) && $yeniKel >= 0.75 * $bdKel($eski);
 }
 $eq('0148 sadeleştirme: önceki metindeki sayı, bağlantı, formül, görsel, yer tutucu, SSS ve h2 sayısı korunur', $bdKayip, []);

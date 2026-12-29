@@ -5,7 +5,8 @@ declare(strict_types=1);
  * Oran ve tutar sayfaları (/oranlar/{slug}).
  * Bölüm A (2026 değerleri ve 2027 yayım durumu). Son kontrol: 22.11.2026.
  * {{tablo:ad}} yer tutucuları sayfa gösterilirken App\Core\RateWidgets ile parametre dönemlerinden üretilen
- * canlı tablolara dönüşür; 2027 değerleri yayına alınana kadar ilgili sütun "Bekleniyor" görünür.
+ * canlı tablolara dönüşür; 2027 değerleri yayına alınana kadar ilgili sütun "Bekleniyor" görünür. Açıklanmış ama dönemi yayına
+ * alınmamış tutar (asgari ücret) sütunda notuyla gösterilir (App\Core\YeniYil::RG_BEKLEYEN).
  * Metinde geçen sayılar 2026 değerleridir; 2027 için tahmin yazılmaz. Değerler değiştiğinde metin de güncellenmelidir.
  * "Güncel/son değer" cümleleri sabit sayı değil yer tutucu kullanır ({{kira:oran}}, {{yiufe:son-ay}}, {{deger:…}} vb.; liste
  * RateWidgets::METIN): otomatik güncelleme parametreyi değiştirince metin de değişir. Tarihli örnek hesaplar sabit kalır. Migration 0064.
@@ -15,11 +16,12 @@ return [
     'asgari-ucret' => ['2027 Asgari Ücret: Brüt, Net ve İşveren Maliyeti', <<<'HTML'
 <p>{{yeniyil:ozet-asgari-ucret-2027}} Brütten nete yalnız SGK ve işsizlik sigortası işçi payları düşülür; asgari ücrete isabet eden gelir ve damga vergisi istisnadır.</p>
 <h2>Güncel asgari ücret tablosu</h2>
-<p>Aşağıdaki tablo, bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. 2026 değerleri yürürlüktedir; 2027 sütunu, yeni asgari ücret Resmî Gazete'de yayımlanıp siteye eklenene kadar "Bekleniyor" olarak görünür. Tablo bekâr, tam ay çalışan ve herhangi bir teşvikten yararlanmayan bir işçi için hazırlanmıştır.</p>
+<p>Aşağıdaki tablo, bordro hesaplama araçlarının kullandığı güncel değerlerden üretilir. Tablo bekâr, tam ay çalışan ve herhangi bir teşvikten yararlanmayan bir işçi için hazırlanmıştır.</p>
 {{tablo:asgari-ucret}}
 <p>2026 yılında brüt asgari ücret aylık 33.030,00 TL, net asgari ücret 28.075,50 TL'dir. Bu tutarlar 1 Ocak 2026 ile 31 Aralık 2026 arasında geçerlidir. Brüt ile net arasındaki fark SGK işçi payı ve işsizlik sigortası işçi payından oluşur.</p>
-<h2>2027 asgari ücreti ne zaman belli olur?</h2>
-<p>Asgari ücret, işçi, işveren ve hükümet temsilcilerinden oluşan Asgari Ücret Tespit Komisyonu tarafından belirlenir. Son yıllarda yeni yıl tutarı Aralık ayında açıklanmaktadır; 2026 asgari ücreti 23 Aralık 2025'te açıklanmıştır. 2027 tutarı bu sayfanın son kontrol tarihi itibarıyla açıklanmamıştır. Komisyon kararı Resmî Gazete'de yayımlandığında tablo 2027 değerleriyle dolar.</p>
+<h2>2027 asgari ücreti ne kadar oldu?</h2>
+<p>Asgari ücret, işçi, işveren ve hükümet temsilcilerinden oluşan Asgari Ücret Tespit Komisyonu tarafından belirlenir. 2026 tutarı 23 Aralık 2025'te, 2027 tutarı 22 Aralık 2026'da açıklandı; 2027 kararı 25 Aralık 2026 tarihli Resmî Gazete'de yayımlandı. Net ücret 28.075,50 TL'den 36.521,10 TL'ye çıkar; artış %30,08'dir. 225 saate bölünen saatlik brüt 190,96 TL olur.</p>
+<p>{{yeniyil:arac-asgari-ucret-2027}} Asgari ücrete bağlı ödenekler ve Komisyonun 2.270 TL olarak önerdiği işveren desteği <a href="/rehber/asgari-ucret-2027-degisen-tutarlar">2027 asgari ücret rehberinde</a>.</p>
 <p>Bordro dışında birçok tutar da asgari ücrete bağlıdır:</p>
 <ul>
 <li><strong>SGK prime esas kazanç alt sınırı</strong> brüt asgari ücrete eşittir; üst sınır bunun 9 katıdır (bkz. <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a>).</li>
@@ -38,7 +40,7 @@ return [
 <p>Asgari ücretlinin kümülatif matrahı yıl içinde bir üst dilime geçtiğinde, istisna tutarı da aynı dilim oranıyla hesaplandığından asgari ücretlinin neti yıl boyunca değişmez. Asgari ücretin üzerinde ücret alanlarda ise yıl ilerledikçe kümülatif matrah üst dilimlere geçer ve net ücret azalabilir; istisna bu düşüşün yalnızca asgari ücrete karşılık gelen kısmını karşılar.</p>
 <h2>İşveren maliyeti</h2>
 <p>İşverenin asgari ücretli bir çalışan için katlandığı maliyet, brüt ücrete işveren SGK payı ve işveren işsizlik sigortası payının eklenmesiyle bulunur. 7566 sayılı Kanun ile 2026'dan itibaren işveren SGK payı %21,75'tir. Yukarıdaki tabloda gösterilen maliyet teşviksiz tutardır.</p>
-<p>Hazine teşvikinden yararlanan işverenlerde işveren payı imalat sanayiinde 5 puan, diğer sektörlerde 2 puan indirimli uygulanır. Diğer istihdam teşvikleri maliyeti ayrıca etkileyebilir; teşvik koşulları her işyeri için ayrı değerlendirilmelidir.</p>
+<p>Hazine teşvikinden yararlanan işverenlerde işveren payı imalat sanayiinde 5 puan, diğer sektörlerde 2 puan indirimli uygulanır. İmalattaki 5 puanın süresi 12145 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>) ile 31.12.2027'ye uzatıldı. 2027'de asgari ücretlinin maliyeti teşviksiz 53.170,43 TL, imalat dışında 52.311,11 TL, imalatta 51.022,13 TL'dir. Diğer istihdam teşvikleri maliyeti ayrıca etkileyebilir; teşvik koşulları her işyeri için ayrı değerlendirilmelidir.</p>
 <h2>Örnek: istisnanın bordroya etkisi (2026)</h2>
 <p>Tablodaki sıfır tutarlar, verginin hiç hesaplanmadığı anlamına gelmez; vergi hesaplanır ve aynı tutarda istisna düşülür. Asgari ücretlide gelir vergisi matrahı 33.030,00 − 4.624,20 − 330,30 = 28.075,50 TL'dir. Bu matrahın %15'i olan 4.211,33 TL hesaplanan vergidir ve tamamı istisna olarak düşülür. Damga vergisinde de 33.030,00 × binde 7,59 = 250,70 TL hesaplanır ve tamamı istisnadır.</p>
 <p>Brüt ücreti 50.000 TL olan bir çalışanda ise Ocak ayında hesap şöyledir:</p>
@@ -55,8 +57,8 @@ return [
 <h2>Sık yapılan hatalar</h2>
 <ul>
 <li><strong>Net ile brütü karıştırmak:</strong> İş sözleşmesinde ücretin brüt mü net mi olduğu açıkça yazılmalıdır. Asgari ücret değiştiğinde "net asgari ücret" üzerinden anlaşılmış ücretlerde brüt tutar ve işveren maliyeti de değişir.</li>
-<li><strong>Teşvikli maliyeti her işyeri için geçerli saymak:</strong> Hazine teşviki prim borcu olmayan ve bildirgelerini süresinde veren işverenlere uygulanır. Teşvik, brüt ücret × indirim puanı kadar maliyeti azaltır; asgari ücrette bu tutar 5 puan için 1.651,50 TL, 2 puan için 660,60 TL'dir.</li>
-<li><strong>Yeni yıl tutarını erken uygulamak:</strong> Ocak bordrosunda yeni asgari ücret, kararın Resmî Gazete'de yayımlanmasından sonra kullanılmalıdır; tahmini tutarla hazırlanan bordro sonradan düzeltme gerektirir.</li>
+<li><strong>Teşvikli maliyeti her işyeri için geçerli saymak:</strong> Hazine teşviki prim borcu olmayan ve bildirgelerini süresinde veren işverenlere uygulanır. Teşvik, brüt ücret × indirim puanı kadar maliyeti azaltır; asgari ücrette bu tutar 2026'da 5 puan için 1.651,50 TL, 2 puan için 660,60 TL; 2027'de 2.148,30 TL ve 859,32 TL'dir.</li>
+<li><strong>Yeni yıl tutarını erken uygulamak:</strong> 42.966,00 TL 1 Ocak 2027'den itibaren yapılan çalışmalar için geçerlidir. Aralık 2026 bordrosu, ücret ocakta ödense bile 33.030,00 TL üzerinden hazırlanır.</li>
 </ul>
 <h2>Hesaplama araçları</h2>
 <ul>
@@ -67,13 +69,16 @@ return [
 <p>Hesaplamalar bilgilendirme amaçlıdır. Kısmi çalışma, eksik gün, engellilik indirimi ya da teşvik içeren bordrolarda sonuç farklı olabilir.</p>
 <h2>Kaynaklar</h2>
 <ul>
+<li>Asgari Ücret Tespit Komisyonu Kararı, 22.12.2026 tarihli ve 2026/1 sayılı, 2027 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>)</li>
 <li>Asgari Ücret Tespit Komisyonu Kararı, 2026 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>)</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a>, md. 23/18 ve md. 103</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=488&amp;MevzuatTur=1&amp;MevzuatTertip=5">488 sayılı Damga Vergisi Kanunu</a></li>
+<li>Çalışma ve Sosyal Güvenlik Bakanlığı, <a href="https://www.csgb.gov.tr/poco-pages/asgari-ucret/">2027 asgari ücretinin net hesabı ve işverene maliyeti</a></li>
 <li>7566 sayılı Kanun (işveren SGK payı)</li>
+<li>12145 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>): imalattaki 5 puanlık prim indiriminin 31.12.2027'ye uzatılması</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a></li>
 </ul>
-<p>Son kontrol: 22.11.2026</p>
+<p>Son kontrol: 26.12.2026</p>
 HTML, 10],
 
     'gelir-vergisi-dilimleri' => ['2027 Gelir Vergisi Dilimleri: Ücret ve Ücret Dışı Gelirler', <<<'HTML'
@@ -146,7 +151,7 @@ HTML, 20],
     'sgk-taban-tavan' => ['2027 SGK Taban ve Tavan: Prime Esas Kazanç Sınırları', <<<'HTML'
 <p>{{yeniyil:ozet-sgk-2027}} Prime esas kazancın tabanı brüt asgari ücrete, tavanı tabanın 9 katına eşittir; bu yüzden yeni sınırlar asgari ücretle aynı gün belli olur.</p>
 <h2>Prime esas kazanç sınırları</h2>
-<p>Tablo, hesaplama araçlarının kullandığı değerlerden üretilir; 2027 sınırları asgari ücret yayımlanıp eklenene kadar "Bekleniyor" görünür.</p>
+<p>Tablo, hesaplama araçlarının kullandığı değerlerden üretilir; 2027 sütunu yeni asgari ücretten bulunur.</p>
 {{tablo:sgk-sinirlar}}
 <p>2026 yılında 4/a kapsamındaki sigortalılar için prime esas kazanç alt sınırı (taban) aylık 33.030 TL, üst sınırı (tavan) 297.270 TL'dir.</p>
 <h2>Taban ve tavan ne anlama gelir?</h2>
@@ -155,11 +160,11 @@ HTML, 20],
 <li><strong>Taban:</strong> Kazanç asgari ücretten düşük bildirilemez. Kısmi süreli çalışmalarda ve eksik günlerde sınır, gün sayısına göre (günlük taban × gün) uygulanır.</li>
 <li><strong>Tavan:</strong> Tavanı aşan kısım için prim hesaplanmaz. Yüksek ücretlilerde SGK kesintisi tavan tutarı üzerinden yapılır; aşan kısım yalnızca gelir vergisi ve damga vergisine tabi olur.</li>
 </ul>
-<p>9 kat kuralı 7566 sayılı Kanunla geldi; 2027 tavanı ayrıca ilan edilmez, asgari ücretle birlikte belli olur. Açıklanma takvimi <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasında.</p>
+<p>9 kat kuralı 7566 sayılı Kanunla geldi. Tabanın dayandığı tutar <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasındadır.</p>
 <h2>Prim oranları</h2>
 <p>4/a sigortalılarında SGK ve işsizlik sigortası primi işçi ve işveren payı olarak hesaplanır; oranlar yukarıdaki tablodadır. 7566 sayılı Kanunla 2026'dan itibaren teşviksiz işveren SGK payı %21,75'tir.</p>
 <h3>Hazine teşviki</h3>
-<p>Prim borcu olmayan ve bildirgelerini süresinde veren işverenler, Hazine'nin karşıladığı prim indiriminden yararlanabilir: 2026'dan itibaren imalat sanayiinde 5 puan, diğer sektörlerde 2 puan. İşveren maliyeti hesabında bu yüzden işyerinin imalat sanayiinde olup olmadığı seçilir; yararlanma koşulları ayrıca kontrol edilmelidir.</p>
+<p>Prim borcu olmayan ve bildirgelerini süresinde veren işverenler, Hazine'nin karşıladığı prim indiriminden yararlanabilir: 2026'dan itibaren imalat sanayiinde 5 puan, diğer sektörlerde 2 puan. İmalattaki 5 puan 31.12.2027'ye kadar sürer; süreyi 12145 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-17.pdf">Resmî Gazete 24.12.2026, sayı 33470</a>) uzattı. İşveren maliyeti hesabında bu yüzden işyerinin imalat sanayiinde olup olmadığı seçilir; yararlanma koşulları ayrıca kontrol edilmelidir.</p>
 <h2>Örnekler (2026)</h2>
 <ul>
 <li><strong>Tavanı aşan ücret:</strong> Aylık brüt ücreti 350.000 TL olan bir çalışanda SGK ve işsizlik sigortası kesintileri 297.270 TL üzerinden yapılır. Aradaki 52.730 TL için prim hesaplanmaz; bu tutar gelir vergisi ve damga vergisi matrahına dahil olmaya devam eder.</li>
@@ -196,10 +201,10 @@ HTML, 20],
 <ul>
 <li>Eksik günlü aylarda tabanı ve tavanı gün sayısıyla oranlamamak,</li>
 <li>Tavanı aşan kısmı gelir vergisi matrahından da çıkarmak,</li>
-<li>Yeni yılın Ocak bordrosunda, 2027 asgari ücreti yayımlanmadan önceki yılın tavanıyla kesin hesap yapmak.</li>
+<li>Ocak 2027 bordrosunda 2026 tavanını (297.270 TL) kullanmak; Ocak kazancında sınır 386.694 TL'dir.</li>
 </ul>
 <h2>Bağ-Kur (4/b) sigortalıları</h2>
-<p>Kendi adına çalışan 4/b sigortalıları da aynı alt ve üst sınırlar arasında, kendi seçtikleri bir kazanç üzerinden prim öder. 2026 yılında 4/b prim oranı %35,75'tir; 5 puanlık indirimden yararlananlar için %30,75 olarak uygulanır. Asgari ücret değiştiğinde ödenebilecek en düşük ve en yüksek Bağ-Kur primi de değişir.</p>
+<p>Kendi adına çalışan 4/b sigortalıları da aynı alt ve üst sınırlar arasında, kendi seçtikleri bir kazanç üzerinden prim öder. 2026 yılında 4/b prim oranı %35,75'tir; 5 puanlık indirimden yararlananlar için %30,75 olarak uygulanır. En düşük prim 2026'da 11.808,23 TL (indirimli 10.156,73 TL), 2027'de 15.360,35 TL'dir (indirimli 13.212,05 TL). Tavandan ödenen prim 2027'de 138.243,11 TL'ye çıkar.</p>
 <h2>Hesaplama araçları</h2>
 <ul>
 <li><a href="/araclar/sgk-primi-hesaplama">SGK primi hesaplama</a>: brüt ücrete göre işçi ve işveren paylarını, taban ve tavan kontrolüyle hesaplar.</li>
@@ -207,21 +212,22 @@ HTML, 20],
 <li><a href="/araclar/isveren-maliyeti-hesaplama">İşveren maliyeti hesaplama</a>: Hazine teşviki seçimiyle toplam maliyeti gösterir.</li>
 </ul>
 <h2>Sık sorulan sorular</h2>
-<h3>2027 SGK tavanı ne zaman belli olur?</h3>
-<p>2027 brüt asgari ücreti Resmî Gazete'de yayımlandığı gün. Günlük taban brüt asgari ücretin otuzda biri, günlük tavan bunun 9 katı, aylık tavan günlük tavanın 30 katıdır. 2026'da hesap 33.030 / 30 = 1.101,00 TL; 1.101,00 × 9 = 9.909,00 TL; 9.909,00 × 30 = 297.270,00 TL şeklindeydi. 2027 için aynı üç adım yeni asgari ücretle tekrarlanır; ayrıca bir tavan kararı yayımlanmaz.</p>
+<h3>2027 SGK tavanı ne kadar?</h3>
+<p>Aylık 386.694,00 TL, günlük 12.889,80 TL. Günlük taban brüt asgari ücretin otuzda biri, günlük tavan bunun 9 katı, aylık tavan günlük tavanın 30 katıdır. 2027 hesabı: 42.966 / 30 = 1.432,20 TL; 1.432,20 × 9 = 12.889,80 TL; 12.889,80 × 30 = 386.694,00 TL. 2026'da aynı adımlar 1.101,00, 9.909,00 ve 297.270,00 TL veriyordu. Ayrıca bir tavan kararı yayımlanmaz.</p>
 <h3>SSK tavanı ile SGK tavanı aynı şey mi?</h3>
 <p>Evet. 5510 sayılı Kanunla SSK, Bağ-Kur ve Emekli Sandığı sigortalıları tek kanunda toplandı; eski SSK'lılar bugün 4/1-a sigortalısıdır ve "SSK tavanı" diye aranan tutar bu sayfadaki prime esas kazanç üst sınırıdır.</p>
 <h3>Tavan ne zamandan beri asgari ücretin 9 katı?</h3>
 <p>01.01.2026'dan beri. 7566 sayılı Kanunun 24. maddesi 5510 sayılı Kanun md. 82'deki "7,5" katı "9" olarak değiştirdi ve bu madde 01.01.2026'da yürürlüğe girdi (7566 s.K. md. 38/b). 2017–2025 arasında tavan 7,5 kattı (6761 sayılı Kanun).</p>
 <h3>Ay içinde eksik gün varsa tavan nasıl uygulanır?</h3>
-<p>Kanun sınırı günlük kazanç üzerinden koyar; ayın tavanı günlük tavanın prim gün sayısıyla çarpımıdır. 2026'da 20 gün çalışılan ayda tavan 9.909,00 × 20 = 198.180,00 TL'dir.</p>
+<p>Kanun sınırı günlük kazanç üzerinden koyar; ayın tavanı günlük tavanın prim gün sayısıyla çarpımıdır. 20 gün çalışılan ayda tavan 2026'da 9.909,00 × 20 = 198.180,00 TL, 2027'de 12.889,80 × 20 = 257.796,00 TL'dir.</p>
 <h2>Kaynaklar</h2>
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5">5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu</a>, md. 80/1-d (ücret dışı ödemelerin aktarılması) ve md. 82 (prime esas kazanç sınırları)</li>
 <li>7566 sayılı Kanun md. 23 (işveren payı), md. 24 (tavanın 9 kat olması) ve md. 38 (yürürlük) (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251219.htm">Resmî Gazete 19.12.2025, sayı 33112</a>)</li>
+<li>Asgari Ücret Tespit Komisyonu Kararı, 22.12.2026 tarihli ve 2026/1 sayılı, 2027 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>)</li>
 <li>Asgari Ücret Tespit Komisyonu Kararı, 2026 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251226.htm">Resmî Gazete 26.12.2025, sayı 33119</a>)</li>
 </ul>
-<p>Son kontrol: 19.12.2026</p>
+<p>Son kontrol: 26.12.2026</p>
 HTML, 30],
 
     'kidem-tazminati-tavani' => ['2027 Kıdem Tazminatı Tavanı', <<<'HTML'
@@ -989,7 +995,7 @@ HTML, 76],
 <h3>Yasal faiz oranı şu an yüzde kaç?</h3>
 <p>Kanuni faiz {{yasalfaiz:baslangic}} tarihinden beri yıllık %{{yasalfaiz:oran}}. Ticari işlerde temerrüt faizi bu yarıyıl için yıllık %{{yasalfaiz:ticari}}.</p>
 <h3>2027 yasal faiz oranı ne zaman belli olur?</h3>
-<p>2027'nin ilk yarısı için oran, TCMB'nin 31.12.2026 günü uyguladığı reeskont oranının yüzde sekseni olacaktır; bu nedenle 31 Aralık 2026 geçmeden kesin oran yoktur. 30 Haziran 2027 oranı beş puan veya daha çok farklıysa ikinci yarı için oran yeniden belirlenir.</p>
+<p>2027'nin ilk yarısı için oran, TCMB'nin 31.12.2026 günü uyguladığı reeskont oranının yüzde sekseni olacaktır; bu nedenle 31 Aralık 2026 geçmeden kesin oran yoktur. TCMB reeskont oranını 17 Aralık 2026'da %36,75'e indirdi (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-4.pdf">Resmî Gazete 17.12.2026, sayı 33463</a>). Bu oran 31 Aralık'a kadar değişmezse 2027'nin kanuni faizi %29,40, ticari işlerdeki temerrüt faizi %37,75 olur. 30 Haziran 2027 oranı beş puan veya daha çok farklıysa ikinci yarı için oran yeniden belirlenir.</p>
 <h3>Yasal faiz ile ticari faiz arasındaki fark nedir?</h3>
 <p>Kanuni faiz her türlü para borcunda, sözleşmede oran yoksa uygulanır. Ticari temerrüt faizi yalnız ticari işlerde istenebilir ve TCMB avans oranına bağlıdır; avans oranı kanuni faizden düşükse kanuni faiz uygulanır.</p>
 <h3>Vergi borçlarına yasal faiz uygulanır mı?</h3>
@@ -1000,7 +1006,7 @@ HTML, 76],
 <li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/Reeskont+ve+Avans+Faiz+Oranlari">TCMB, Reeskont ve Avans Faiz Oranları</a></li>
 <li>Cumhurbaşkanı Kararı 8485 (01.06.2024'ten itibaren yıllık %24)</li>
 </ul>
-<p>Oranlar TCMB tablosu ve mevzuat.gov.tr'deki kanun metniyle karşılaştırılmıştır. Bilgilendirme amaçlıdır; uyuşmazlıkta faiz türü ve başlangıç tarihi mahkeme ya da icra dairesince belirlenir. Son kontrol: 02.12.2026</p>
+<p>Oranlar TCMB tablosu ve mevzuat.gov.tr'deki kanun metniyle karşılaştırılmıştır. Bilgilendirme amaçlıdır; uyuşmazlıkta faiz türü ve başlangıç tarihi mahkeme ya da icra dairesince belirlenir. Son kontrol: 24.12.2026</p>
 HTML, 61],
 
     'reeskont-ve-avans-faiz-orani' => ['TCMB Reeskont ve Avans Faiz Oranı: Güncel Oran ve Tarihçe', <<<'HTML'
@@ -1054,6 +1060,8 @@ HTML, 63],
 <h2>Güncel azami faiz oranları</h2>
 <p>Bankalar kredi kartı borçlarında TCMB'nin ilan ettiği azami oranların üzerinde faiz uygulayamaz. Oran ekstredeki dönem borcuna göre üç dilimde belirlenir: {{kredikarti:sinir-1}} TL altı, {{kredikarti:sinir-1}}–{{kredikarti:sinir-2}} TL arası ve {{kredikarti:sinir-2}} TL üzeri. Kurumsal kartlarda borç tutarına bakılmaksızın en üst dilim uygulanır.</p>
 {{tablo:kredikarti}}
+<h3>1 Ocak 2027'de dilim sınırları değişiyor</h3>
+<p>18 Aralık 2026 tarihli Resmî Gazete'de çıkan 2026/14 sayılı Tebliğ birinci sınırı 30.000 TL'den 40.000 TL'ye, ikinci sınırı 180.000 TL'den 200.000 TL'ye yükseltti. Dönem borcu 40.000 TL'nin altında kalan kart en düşük orandan yararlanacak. Ocak ayının oranlarını TCMB ayrıca ilan eder.</p>
 <h2>Azami faiz oranları tarihçesi</h2>
 <p>TCMB oranları her ay ilan eder (genellikle ayın son haftasında, izleyen ayın ilk gününden geçerli). Tabloda yalnız oranın değiştiği aylar ayrı satırdır.</p>
 {{tablo:kredikarti-tarihce}}
@@ -1094,9 +1102,9 @@ HTML, 63],
 <ul>
 <li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari">TCMB, Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranları</a> (aylık tablo)</li>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5464&amp;MevzuatTur=1&amp;MevzuatTertip=5">5464 sayılı Banka Kartları ve Kredi Kartları Kanunu</a>, md. 26</li>
-<li>TCMB Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranlarına İlişkin Tebliğ (Sayı: 2020/16)</li>
+<li>TCMB Kredi Kartı İşlemlerinde Uygulanacak Azami Faiz Oranları Hakkında Tebliğ (Sayı: 2020/16) ve sınırları değiştiren <a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261218-8.htm">2026/14 sayılı Tebliğ</a> (Resmî Gazete 18.12.2026, sayı 33464)</li>
 </ul>
-<p>Oranlar TCMB tablosuyla karşılaştırılmıştır (Ocak–Aralık 2026 ilanları). Son kontrol: 02.12.2026</p>
+<p>Oranlar TCMB tablosuyla karşılaştırılmıştır (Ocak–Aralık 2026 ilanları). Son kontrol: 24.12.2026</p>
 HTML, 65],
 
     'tcmb-doviz-kurlari' => ['TCMB Döviz Kurları: Bugünkü Döviz ve Efektif Kurlar', <<<'HTML'
@@ -1199,12 +1207,12 @@ HTML, 67],
 HTML, 77],
 
     'zam-ve-oran-tablosu' => ['2027 Zam ve Oran Tablosu: Açıklananlar ve Bekleyenler', <<<'HTML'
-<p>Ocak 2027 bordrosu, emekli aylığı ya da MTV ödemesi için hangi tutarın kesinleştiğini aşağıdaki tablo gösterir. Her kalem ayrı bir kararla belli olur; açıklanan kalemde 2027 değeri, açıklanmayanda şu an geçerli 2026 değeri yazar.</p>
+<p>Ocak 2027 bordrosu, emekli aylığı ya da MTV ödemesi için hangi tutarın kesinleştiğini aşağıdaki tablo gösterir. Her kalem ayrı bir kararla belli olur; açıklanan kalemde 2027 değeri, açıklanmayanda 2026 değeri yazar.</p>
 <h2>2027'de açıklananlar ve bekleyenler</h2>
 {{tablo:zam-tablosu-2027}}
 <h2>Hangi tutar ne zaman belli olur?</h2>
 <ul>
-<li><strong>Asgari ücret, SGK taban ve tavanı:</strong> Asgari Ücret Tespit Komisyonu kararıyla belirlenir; 2026 tutarı 23 Aralık 2025'te açıklanmıştı. SGK tabanı brüt asgari ücrete, tavanı bunun 9 katına eşit olduğundan üçü aynı gün kesinleşir.</li>
+<li><strong>Asgari ücret, SGK taban ve tavanı:</strong> Asgari Ücret Tespit Komisyonu kararıyla belirlenir; 2027 tutarı 22 Aralık 2026'da açıklandı ({{yeniyil:kayit-asgari-ucret-2027}}). SGK tabanı brüt asgari ücrete, tavanı bunun 9 katına eşit olduğundan üçü aynı kararla belli olur.</li>
 <li><strong>SSK ve Bağ-Kur emekli zammı:</strong> Temmuz–Aralık 2026 TÜFE değişimi kadardır. TÜİK Aralık verisini Ocak başında açıklar (beklenen tarih {{tufe:yayim-2026-12}}).</li>
 <li><strong>Memur ve memur emeklisi zammı:</strong> toplu sözleşmedeki Ocak 2027 artışı %5'tir; Temmuz–Aralık 2026 enflasyonu %7'yi aşarsa aşan kısım enflasyon farkı olarak eklenir. Katsayılar Hazine ve Maliye Bakanlığı genelgesiyle ilan edilir.</li>
 <li><strong>Kıdem tazminatı tavanı:</strong> memur katsayılarından hesaplandığı için Ocak tavanı katsayı genelgesiyle aynı gün belli olur.</li>
@@ -1214,7 +1222,7 @@ HTML, 77],
 <p>Bir 2027 değeri resmî kaynakta yayımlanıp siteye işlendiğinde tarih ve saatiyle aşağıya eklenir; bağlı oran sayfaları ve hesaplama araçları aynı anda yeni değeri kullanmaya başlar. Sonradan yapılan düzeltme ayrı satır olarak görünür.</p>
 {{tablo:zam-gunlugu-2027}}
 <h2>Tablo nasıl dolduruluyor?</h2>
-<p>Bir değer ancak resmî metin yayımlandıktan sonra girilir: Resmî Gazete, TÜİK bülteni ya da Hazine ve Maliye Bakanlığı genelgesi. Haberlerdeki beklenti ve senaryo rakamları ya da tahmini tutar kullanılmaz. Süreç <a href="/editoryal-ilkeler#oranlar-nasil-guncellenir">Editoryal İlkeler</a> sayfasında anlatılıyor.</p>
+<p>Bir değer ancak resmî metin yayımlandıktan sonra girilir: Resmî Gazete, TÜİK bülteni ya da Hazine ve Maliye Bakanlığı genelgesi. Yayımlanan bir tutar henüz yürürlüğe girmediyse tabloda görünür, araçlar ise yürürlükteki tutarla hesaplamayı sürdürür. {{yeniyil:arac-asgari-ucret-2027}} Haberlerdeki beklenti ve senaryo rakamları ya da tahmini tutar kullanılmaz. Süreç <a href="/editoryal-ilkeler#oranlar-nasil-guncellenir">Editoryal İlkeler</a> sayfasında anlatılıyor.</p>
 <h2>Kalemlerin ayrıntılı sayfaları</h2>
 <ul>
 <li><a href="/oranlar/asgari-ucret">Asgari ücret</a>, <a href="/oranlar/sgk-taban-tavan">SGK taban ve tavan</a>, <a href="/oranlar/gelir-vergisi-dilimleri">gelir vergisi dilimleri</a></li>
@@ -1230,7 +1238,8 @@ HTML, 77],
 </ul>
 <h2>Kaynaklar</h2>
 <ul>
-<li>Resmî Gazete (asgari ücret kararı; gelir vergisi, motorlu taşıtlar vergisi ve harçlar genel tebliğleri)</li>
+<li>Asgari Ücret Tespit Komisyonu Kararı, 22.12.2026 tarihli ve 2026/1 sayılı, 2027 yılı tutarları (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-6-1.pdf">Resmî Gazete 25.12.2026, sayı 33471</a>)</li>
+<li>Resmî Gazete (gelir vergisi, motorlu taşıtlar vergisi ve harçlar genel tebliğleri)</li>
 <li>Türkiye İstatistik Kurumu, Tüketici Fiyat Endeksi bültenleri</li>
 <li>Hazine ve Maliye Bakanlığı, "Mali ve Sosyal Haklar" genelgeleri</li>
 <li>Kamu Görevlileri Hakem Kurulunun 2025/1 sayılı Kararı, <a href="https://www.resmigazete.gov.tr/eskiler/2025/08/20250827.htm">Resmî Gazete 27.08.2025, sayı 32999</a></li>

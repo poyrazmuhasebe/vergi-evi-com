@@ -1,10 +1,25 @@
 # Değişiklik günlüğü
 
-Bu dosya sürüm başına önemli değişiklikleri listeler. Sürümler tarihle adlandırılır (`YYYY.MM.DD`); depo, geliştirmenin yürüdüğü
-özel deponun tek yönlü dışa aktarımı olduğundan her sürüm ana dalda tek commit olarak görünür.
-Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) yaklaşımını izler.
+Sürümler tarihle numaralanır: `vYYYY.AA.GG`. Oranlar ve mevzuat sık değiştiği için numara, kodun hangi günkü bilgiyi taşıdığını
+gösterir. Aynı gün ikinci bir sürüm çıkarsa sonuna `.2` eklenir. Her sürüm ana dalda tek commit olarak görünür.
 
-## [Yayımlanmadı]
+## [2026.12.29]
+
+### Eklendi
+
+- Defter tasdik ücreti hesaplama aracı; toplam 132 araç.
+- 2027 rehberleri: neler değişiyor, yıl sonu işlemleri, taksi hasılat usulü, kira geliri beyannamesi, ücretlinin yıllık beyannamesi.
+- 2027 asgari ücretine ve elektronik pay ile karar defterine ilişkin rehberler.
+- 3–20 Aralık sürümlerinde gelenler: resmî kurum duyurularını toplayan haberler sayfası, site duyuruları, hazır yanıtlı yardım penceresi,
+  PDF hesap raporu, 81 ili kapsayan kurum rehberi ve ziyaretçi istatistikleri.
+
+### Değişti
+
+- Yayımlanmış 2027 tutarları (asgari ücret, noter ücret tarifesi ve bunlara bağlı değerler) taslak 2027 dönemine işlendi; dönem panelden
+  yayına alınınca hesaplara girer. Reeskont ve kredi kartı faiz sınırları güncellendi.
+  Gelir vergisi tarifesi, harçlar, damga vergisi ve MTV'nin 2027 tutarları bu sürüm hazırlanırken yayımlanmamıştı; 2026 değerleri geçerlidir.
+- Kıdem tazminatı tavanı: Temmuz tutarı girilmemiş yeni dönemde araç eski yılın tavanına dönmez.
+- README yeniden yazıldı.
 
 ## [2026.12.02] — ilk açık kaynak sürüm
 

@@ -120,6 +120,11 @@ try {
     Veri::gecersiz();
 
     // ---------------------------------------------------------------- istemci verisi
+    // Başlangıç verisinde numara boş olabilir; düğme testleri için kurgusal numara yazılır, sonunda eski değere dönülür
+    $asNumara = Settings::get('whatsapp_numara');
+    if ($asNumara === '') {
+        Settings::set('whatsapp_numara', '905990000001');
+    }
     $vd = Veri::veri();
     $eq('asistan: veri alanları', array_keys($vd), ['surum', 'baslik', 'not', 'whatsapp', 'dugumler']);
     $eq('asistan: başlık ve not', [$vd['baslik'], $vd['not']], ['Site Adı Yardım', Veri::NOT]);
@@ -342,5 +347,8 @@ require ' . var_export($asKok . '/index.php', true) . ';
     Tohum::uygula($db);
     Settings::set('asistan_aktif', '1');
     Settings::set('whatsapp_aktif', '1');
+    if (isset($asNumara)) {
+        Settings::set('whatsapp_numara', $asNumara);
+    }
     Settings::set('asistan_baslik', 'Site Adı Yardım');
 }

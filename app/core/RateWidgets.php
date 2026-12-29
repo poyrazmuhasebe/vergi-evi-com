@@ -37,6 +37,7 @@ final class RateWidgets
     /**
      * Yıl başında yeniden belirlenen tablolar ve o yılın sütununu dolduran ANAHTARLAR: bir yılın sütunu yalnızca bu anahtarların
      * o yıl içinde yayındaki kaydı varsa dolar (aksi hâlde önceki yılın değeri yeni yıl gibi görünürdü); yoksa "Bekleniyor".
+     * Anahtarların değeri açıklanmış ama dönemi yayına alınmamışsa sütun açıklanan değerden dolar ve bunu not eder (YeniYil::bekleyenGun).
      * Listede olmayan tablolar (gecikme zammı, stopaj) yıllık değil: tek "Güncel" sütun, bugün yürürlükteki değerler.
      */
     private const ANNUAL = [
@@ -64,7 +65,8 @@ final class RateWidgets
      *  - yasalfaiz:oran|baslangic|onceki-oran|ticari|sonraki-gun               (kanuni faiz dönemleri ve ticari temerrüt faizi; OranTablolari)
      *  - zam:son-donem|ssk-oran|memur-oran|memur-fark|memur-tsz|sonraki-donem|sonraki-veri-ay|sonraki-tarih|sonraki-tsz|sonraki-esik|
      *        en-dusuk|en-dusuk-donem                                           (OranTablolari::zamDonemleri; emeklizam_en_dusuk_*)
-     *  - yeniyil:aciklanan-YYYY|toplam-YYYY|durum-<kalem>-YYYY|ozet-<kalem>-YYYY   yılın zam ve oran kalemlerinden açıklananlar; ozet: yıl durumu
+     *  - yeniyil:aciklanan-YYYY|toplam-YYYY|durum-|ozet-|kayit-|arac-<kalem>-YYYY   yılın zam ve oran kalemlerinden açıklananlar; ozet: yıl durumu
+     *  - yeniyil:noter-ucreti-YYYY|defter-tasdik-YYYY   noter araçlarının hangi yılın tarifesiyle hesapladığı
      *                                                                          cümlesi (YeniYil::metin)
      * Bilinmeyen ad alanı/anahtar ya da çözülemeyen değer: boş metin + hata günlüğü (yer tutucu sayfada çiğ görünmez).
      */
@@ -582,7 +584,17 @@ final class RateWidgets
         }
         $years = self::years();
         $filled = [];
+        $aciklanan = [];
         foreach ($years as $y) {
+            if (($gun = YeniYil::bekleyenGun($annual, $y)) !== null) {
+                $filled[] = $y;
+                $aciklanan[$y] = $gun;
+                foreach (YeniYil::bekleyenle($y, static fn (): array => self::rowsFor($name, $caption, $note)) as $i => [$label, $value]) {
+                    $rows[$i][0] ??= $label;
+                    $rows[$i][1][$y] = $value;
+                }
+                continue;
+            }
             $ready = true;
             foreach ($annual as $k) {
                 $ready = $ready && Tax::hasValueInYear($k, $y);
@@ -598,6 +610,11 @@ final class RateWidgets
             }
         }
         Tax::setPeriod(null);
+        foreach ($aciklanan as $y => $gun) {
+            $kunye = YeniYil::bekleyenKunye($annual, $y);
+            $note = trim($note . ' ' . $y . ' sütunu ' . ($kunye === null ? $gun . '\'da açıklanan tutardan hesaplandı; Resmî Gazete yayımı bekleniyor.'
+                : YeniYil::kunyeMetni($kunye) . ' yayımlanan karara göre hesaplandı; ' . YeniYil::yururluk($y) . '.'));
+        }
         $missing = array_diff($years, $filled);
         if ($missing) {
             $note = trim($note . ' ' . implode(', ', $missing) . ' değerleri resmî olarak yayımlandığında bu tabloya eklenir.');
@@ -681,7 +698,7 @@ final class RateWidgets
                 $start = Tax::get('kidem_tavani_2_baslangic');
                 $y = (string) Tax::period();
                 $out = [['Ocak dönemi', $tl(Tax::float('kidem_tavani_1'))]];
-                $out[] = ['Temmuz dönemi', str_starts_with($start, $y) ? $tl(Tax::float('kidem_tavani_2')) . ' (' . tr_date($start) . ' itibarıyla)' : 'Bekleniyor'];
+                $out[] = ['Temmuz dönemi', str_starts_with($start, $y) && isset(array_column(Tax::severanceTable(), 1, 0)[$start]) ? $tl(Tax::float('kidem_tavani_2')) . ' (' . tr_date($start) . ' itibarıyla)' : 'Bekleniyor'];
                 return $out;
             case 'gecikme-zammi':
                 $caption = 'Gecikme zammı (6183 sayılı Kanun md. 51)';

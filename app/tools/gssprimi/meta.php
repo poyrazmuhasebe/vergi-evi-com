@@ -36,6 +36,7 @@ return [
 
 <h2>Örnek hesaplamalar</h2>
 <p><strong>Aralık 2026:</strong> 33.030 × %6 = <strong>1.981,80 TL</strong> aylık prim. 2026 yılının tamamı için 12 × 1.981,80 = <strong>23.781,60 TL</strong>.</p>
+<p>2027 primi 42.966 × %6 = 2.577,96 TL, yıllığı 30.935,52 TL'dir. Gelir testinde kişi başı eşik 42.966 ÷ 3 = 14.322 TL'ye yükselir (asgari ücret {{yeniyil:kayit-asgari-ucret-2027}}; prim oranı değişmediği sürece).</p>
 <p><strong>Geçmiş dönem:</strong> 2025 yılında brüt asgari ücret 26.005,50 TL'dir. Kasım 2025 primi 26.005,50 × %3 = <strong>780,17 TL</strong>, Aralık 2025 primi 26.005,50 × %6 = <strong>1.560,33 TL</strong>'dir.</p>
 <p><strong>Gelir testi:</strong> Hanenin aylık toplam geliri 30.000 TL ve hanede 3 kişi varsa kişi başı gelir 10.000 TL'dir. 2026 eşiği 33.030 ÷ 3 = 11.010 TL olduğundan prim devletçe ödenir. Gelir 45.000 TL, hane 4 kişi olsaydı kişi başı 11.250 TL eşiği aşar, aylık prim 1.981,80 TL olurdu.</p>
 
@@ -52,7 +53,7 @@ return [
 <p>Bağ-Kur primleri için <a href="/araclar/bag-kur-primi-hesaplama">Bağ-Kur primi hesaplama</a>, işçi ve işveren primleri için <a href="/araclar/sgk-primi-hesaplama">SGK primi hesaplama</a>, birikmiş prim borcunu taksitlendirmek için <a href="/araclar/sgk-borcu-taksitlendirme-hesaplama">SGK borcu taksitlendirme</a> araçlarına; güncel tutarlar için <a href="/oranlar/asgari-ucret">asgari ücret</a> sayfasına bakabilirsiniz.</p>
 HTML,
     'faq' => [
-        ['q' => '2026 GSS primi ne kadar?', 'a' => 'Brüt asgari ücret 33.030 TL ve oran %6 olduğundan aylık GSS primi 1.981,80 TL\'dir. Yıllık toplam 23.781,60 TL eder.'],
+        ['q' => '2026 GSS primi ne kadar?', 'a' => 'Brüt asgari ücret 33.030 TL ve oran %6 olduğundan aylık GSS primi 1.981,80 TL\'dir. Yıllık toplam 23.781,60 TL eder. 2027\'de brüt asgari ücret 42.966 TL olduğu için aylık prim 2.577,96 TL\'ye çıkar.'],
         ['q' => 'GSS prim oranı neden %6 oldu?', 'a' => '5510 sayılı Kanun 60/1-g kapsamındakiler için oranı %3 olarak belirler ve Cumhurbaşkanına %12\'ye kadar artırma yetkisi verir. 10602 sayılı Cumhurbaşkanı Kararı ile oran 01.12.2025\'ten itibaren %6\'ya çıkarıldı.'],
         ['q' => 'Gelir testi nedir, kimin primini devlet öder?', 'a' => 'Aynı hanede yaşayan eş, evli olmayan çocuklar ve diğer aile bireylerinin toplam gelirinin kişi sayısına bölümü asgari ücretin üçte birinden azsa prim devletçe ödenir. 2026\'da eşik kişi başı aylık 11.010 TL\'dir. Testi SGK yapar.'],
         ['q' => 'GSS primi asgari ücretin iki katından hesaplanır mı?', 'a' => 'Hayır. Gelir düzeyine göre 1, 2 ya da 3 kat prim alınan eski uygulama 6824 sayılı Kanunla 23.02.2017\'de kaldırıldı. Bugün prim, devletçe ödenmiyorsa brüt asgari ücret üzerinden hesaplanır.'],

@@ -9,7 +9,7 @@ use App\Core\Num;
  * Hazine teşviki seçimi (5510 md. 81/1-ı; imalat için geçici md. 108) — bordro araçlarının ortak kuralı:
  * asgariucret, maas, nettenbrute ve isverenmaliyeti aynı üç seçeneği, aynı varsayılanı ve aynı metinleri kullanır.
  *
- *   imalat → Yıllık Parametreler sgk_tesvik_imalat (2026: 5 puan; geçici md. 108, 31.12.2026'ya kadar — 2027 uzatma kararına bağlı)
+ *   imalat → Yıllık Parametreler sgk_tesvik_imalat (2026 ve 2027: 5 puan; geçici md. 108, süre 12145 sayılı CK ile 31.12.2027'ye uzatıldı)
  *   diger  → sgk_tesvik_diger (2026: 2 puan; 7566 s.K. md. 23)   ← VARSAYILAN (işletmelerin çoğu imalat dışı)
  *   yok    → 0 (teşviksiz)
  * Puanlar Bordro::params() içinde (puanImalat, puanDiger); kodda sabit puan yoktur. Teşvik yalnız işveren SGK payını düşürür,

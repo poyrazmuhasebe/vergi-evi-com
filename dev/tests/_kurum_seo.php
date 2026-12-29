@@ -151,7 +151,9 @@ $ksKontrol = [
         'Bakırköy Vergi Dairesi telefon numaraları: santral 0212 453 82 00, Müdür, Özlük, Vergilendirme Servisi ve diğer servislerin dahili numaraları.'],
     'buyukcekmece-vergi-dairesi' => ['Büyükçekmece Vergi Dairesi Telefon Numaraları | Site Adı',
         'Büyükçekmece Vergi Dairesi telefon numaraları: santral 0212 881 33 65, Müdür, Çatalca Dış Vezne — Müdür, Özlük ve diğer servislerin dahili numaraları.'],
-    'nakil-vasitalari-vergi-dairesi' => ['Nakil Vasıtaları Vergi Dairesi Telefon Numaraları', null],
+    // Site adı eki yalnız toplam 60 karakteri aşmıyorsa basılır (Seo::fullTitle ile aynı sınır); kısa site adında ek görünür
+    'nakil-vasitalari-vergi-dairesi' => ['Nakil Vasıtaları Vergi Dairesi Telefon Numaraları'
+        . (mb_strlen('Nakil Vasıtaları Vergi Dairesi Telefon Numaraları | Site Adı') <= 60 ? ' | Site Adı' : ''), null],
 ];
 foreach ($ksKontrol as $slug => [$bt, $bd]) {
     $h = $ksSayfa($slug);

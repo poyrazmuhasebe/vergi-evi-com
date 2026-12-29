@@ -160,7 +160,7 @@ foreach ($htSonra as $i => $r) {
 $eq('0071: idempotent — panel değerine/öne çıkan tercihine dokunmaz, yalnız boş kart değerini doldurur; rehber konusu çoğalmaz', [
     $htFark, (string) $htDb->value("SELECT card_value FROM pages WHERE slug = 'kidem-tazminati-tavani'") !== '',
     (int) $htDb->value("SELECT COUNT(*) FROM page_categories WHERE section = 'rehber'"),
-], [['kidem-tazminati-tavani'], true, 5]);
+], [['kidem-tazminati-tavani'], true, 8]);
 $htDb->query("UPDATE pages SET card_value = 'Asgari ücret (brüt) | {{asgari:brut}} TL | net {{asgari:net}} TL' WHERE slug = 'asgari-ucret'");
 $htDb->query("UPDATE pages SET is_featured = 1 WHERE slug = 'sgk-taban-tavan'");
 $htTemizle();
@@ -243,7 +243,8 @@ $eq('rehber: her yazıda konu etiketi + okuma süresi + tarih; başlık sırası
 ], [count($htItems), true]);
 $eq('rehber: çipler Tümü + ≥2 yazılı konular, Tümü aria-current', [
     array_map(static fn ($a) => [$htPath($a->getAttribute('href')), $a->getAttribute('aria-current')], iterator_to_array($xp->query('//main//nav[@aria-label="Konular"]//a'))),
-], [[['/rehber', 'page'], ['/rehber?konu=e-fatura-e-arsiv', ''], ['/rehber?konu=sirket-kurulusu', ''], ['/rehber?konu=defter-ve-muhasebe', '']]]);
+], [[['/rehber', 'page'], ['/rehber?konu=e-fatura-e-arsiv', ''], ['/rehber?konu=sirket-kurulusu', ''], ['/rehber?konu=defter-ve-muhasebe', ''],
+    ['/rehber?konu=vergi-ve-mevzuat', ''], ['/rehber?konu=gelir-vergisi-beyannamesi', '']]]);
 $htList = $htLd($o);
 $eq('rehber: ItemList görünen yazılar; sayfa dizine açık', [$htList['numberOfItems'] ?? null, str_contains($o, 'content="index,follow"')], [count($htRehber), true]);
 $eq('rehber: okuma süresi içerikten (uzun yazı > kısa yazı)', App\Controllers\PageController::readingMinutes(str_repeat('<p>kelime </p>', 2000)) > App\Controllers\PageController::readingMinutes('<p>kısa</p>'), true);
@@ -261,22 +262,23 @@ foreach (['/rehber?konu=yok', '/rehber?sayfa=2', '/rehber?sayfa=0', '/rehber?say
 }
 $eq('rehber: geçersiz konu / olmayan sayfa → 404', $htKod, [404, 404, 404, 404, 404]);
 
-// 1 yazılı konu: etiket görünür, çip yok; 25 ek yazı → sayfalama; 3 konu → mega menü, başlık ?konu adresi
+// 1 yazılı konu: etiket görünür, çip yok; ek yazılarla toplam 40 yazı → iki sayfa; 3 konu → mega menü, başlık ?konu adresi
 $htNow = Database::now();
 $htCid = $htDb->insert('page_categories', ['section' => 'rehber', 'slug' => 'ht-tek-konu', 'name' => 'Tek konu', 'sort_order' => 90, 'created_at' => $htNow, 'updated_at' => $htNow]);
 $htIds = [];
+$htEk = 40 - count($htRehber);
 try {
-    for ($i = 1; $i <= 25; $i++) {
+    for ($i = 1; $i <= $htEk; $i++) {
         $htIds[] = $htDb->insert('pages', ['slug' => 'ht-rehber-' . $i, 'section' => 'rehber', 'title' => 'Deneme rehberi ' . $i,
             'content' => '<p>' . str_repeat('sözcük ', 50 * $i) . '</p>', 'is_active' => 1, 'show_in_footer' => 0, 'sort_order' => 1000 + $i,
             'updated_at' => $htNow, 'published_at' => $htNow, 'category_id' => $i === 1 ? $htCid : null, 'show_in_menu' => 1]);
     }
     $htDb->query("UPDATE pages SET is_featured = 1 WHERE slug = 'ht-rehber-3'");
     $htTemizle();
-    $htN = count($htRehber) + 25;
+    $htN = count($htRehber) + $htEk;
     [$k, $o] = $htIstek('GET', '/rehber');
     $xp = $htXp($o);
-    $eq('rehber 30 yazı: öne çıkan = is_featured, sayfa başına ' . App\Controllers\PageController::REHBER_SAYFA . ', sonraki bağlantısı; 1 yazılı konuya çip yok ama etiket var', [
+    $eq('rehber 40 yazı: öne çıkan = is_featured, sayfa başına ' . App\Controllers\PageController::REHBER_SAYFA . ', sonraki bağlantısı; 1 yazılı konuya çip yok ama etiket var', [
         $k, $htPath((string) $xp->query('//main//article[@class="rd-hero"]//h2/a')->item(0)?->getAttribute('href')),
         $xp->query('//main//ul[@class="rd-list"]/li')->length, $htPath((string) $xp->query('//nav[@class="sr-pager"]/a[@rel="next"]')->item(0)?->getAttribute('href')),
         $xp->query('//main//nav[@aria-label="Konular"]//a[contains(@href,"ht-tek-konu")]')->length,
@@ -299,7 +301,7 @@ try {
     $xp = $htXp($o);
     $htMega = $xp->query('//li[contains(@class,"dd-mega")][a[@aria-controls="dd-' . $htMid . '"]]//p[@class="mega-h"]/a');
     $eq('menü: 3 konulu rehber mega; başlıklar /rehber?konu= (sayfası olan konu; Diğer → /rehber)', [$k, array_map(static fn ($a) => $htPath($a->getAttribute('href')), iterator_to_array($htMega))],
-        [200, ['/rehber?konu=e-fatura-e-arsiv', '/rehber?konu=sirket-kurulusu', '/rehber?konu=takvim-ve-tatiller', '/rehber?konu=defter-ve-muhasebe', '/rehber?konu=vergi-ve-sgk-borclari', '/rehber?konu=ht-tek-konu', '/rehber']]);
+        [200, ['/rehber?konu=e-fatura-e-arsiv', '/rehber?konu=sirket-kurulusu', '/rehber?konu=bordro-ve-ucret', '/rehber?konu=takvim-ve-tatiller', '/rehber?konu=defter-ve-muhasebe', '/rehber?konu=vergi-ve-mevzuat', '/rehber?konu=gelir-vergisi-beyannamesi', '/rehber?konu=vergi-ve-sgk-borclari', '/rehber?konu=ht-tek-konu', '/rehber']]);
 } finally {
     $htDb->query("DELETE FROM pages WHERE slug LIKE 'ht-rehber-%'");
     $htDb->query('DELETE FROM page_categories WHERE id = ?', [$htCid]);

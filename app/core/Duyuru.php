@@ -25,6 +25,11 @@ final class Duyuru
     public const KAPSAMLAR = ['tum' => 'Tüm sayfalar', 'ana' => 'Yalnız ana sayfa'];
     /** Tema → media anahtarı (simge). Genel tema simgesi ikon kümesinden gelir. */
     public const SIMGELER = ['kandil' => 'duyuru-kandil', 'bayram' => 'duyuru-bayram'];
+    /** Fotoğraf zeminli duyurular: bağlantı adresi => media anahtarı. Yalnız "genel" temada kullanılır; listede olmayan duyuru düz zeminlidir. */
+    public const FONLAR = [
+        '/rehber/asgari-ucret-2027-degisen-tutarlar' => 'duyuru-asgari-ucret-2027',
+        '/oranlar/zam-ve-oran-tablosu' => 'duyuru-2027-guncelleme',
+    ];
     private const CACHE = 'duyurular';
     /** Oturumsuz sayfalarda tarayıcı önbelleği (App::run); şerit başlangıç/bitişine bundan yakınsa süre kısalır. */
     public const ONBELLEK_SN = 300;

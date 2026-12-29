@@ -463,6 +463,26 @@ return [
         'Vergi ve SGK Borcuna %18 Tecil Faizi: 72 Ay Taksit 2027',
         'Vergi borcunda 05.02.2027, SGK prim borcunda 01.02.2027 son başvuru: yıllık %18 tecil faiziyle 72 aya kadar taksit. Kapsam, şartlar ve örnek hesap.',
     ],
+    'page:2027de-neler-degisiyor' => [
+        '2027\'de Neler Değişiyor? Vergi, SGK, Ticaret Hukuku',
+        'Asgari ücret, %12,5 kurumlar vergisi, e-Arşiv, kredi kartı dilimleri, noter ve dava masrafları: 1 Ocak 2027\'de başlayanlar ve henüz beklenen tutarlar.',
+    ],
+    'page:yil-sonu-ve-yil-basi-muhasebe-islemleri-2027' => [
+        'Yıl Sonu Muhasebe İşlemleri 2027: Tarihli Kontrol Listesi',
+        '2026 kapanışı için sayım, amortisman, şüpheli alacak ve defter tasdiki; Ocak-Haziran 2027 geçici vergi, gelir ve kurumlar vergisi beyan tarihleri.',
+    ],
+    'page:taksi-hasilat-esasli-vergilendirme-2027' => [
+        'Taksi Hasılat Esaslı Vergilendirme 2027: KDV %1,5',
+        'Taksici 2027\'de KDV\'yi hasılatın %1,5\'i olarak öder, gelir vergisinde %10 kazanç sayabilir. Şartlar, başvuru süresi ve gerçek usulle örnek hesap.',
+    ],
+    'page:asgari-ucret-2027-degisen-tutarlar' => [
+        '2027 Asgari Ücret 36.521 TL: Maliyet ve Değişen Tutarlar',
+        '2027 asgari ücret brüt 42.966,00 TL, net 36.521,10 TL oldu. İşverene maliyeti, 2.270 TL destek, Bağ-Kur primi, SGK tavanı ve stajyer ücretinin yeni hâli.',
+    ],
+    'page:elektronik-pay-ve-karar-defteri-etds' => [
+        'Elektronik Pay ve Karar Defteri: ETDS Kimlere Zorunlu?',
+        '1.1.2026\'dan itibaren kurulan şirkette pay ve genel kurul defteri ETDS\'de, karar defteri isteğe bağlı. Kuruluş adımları, eski şirketin geçişi, ceza.',
+    ],
     'page:mali-musavir-e-donusum-bedeli' => [
         'Mali Müşavirin Yıllık e-Dönüşüm Bedeli Neyi Karşılar?',
         'e-Defter\'e geçen firmada noter tasdiki kalktı, yerine yazılım, mali mühür, entegratör ve takip işi geldi. e-Dönüşüm bedelinin karşılığı ve tarifedeki yeri.',
@@ -694,6 +714,10 @@ return [
         'Noter Ücreti Hesaplama {Yıl}: Satış, Vekâletname',
         'Araç satışı, vekâletname ve sözleşmelerde noter harcı, değerli kâğıt bedeli ve noter ücretini {Yıl} tarifesiyle hesaplayın; kalem kalem döküm ve toplam.',
     ],
+    'tool:defter-tasdik-ucreti-hesaplama' => [
+        'Defter Tasdik Ücreti {Yıl}: Noter Fiyatları ve Hesaplama',
+        'Noterde {Yıl} defter tasdik ücretini defter türü ve sayfa sayısına göre hesaplayın: harç, noter ücreti, yazı, onaylama ve KDV; açılış, ara, kapanış.',
+    ],
     'tool:smmm-ucret-tarifesi-hesaplama' => [
         'SMMM Ücret Tarifesi {Yıl}: Defter Tutma ve Beyanname Ücreti',
         '{Yıl} asgari ücret tarifesine göre basit usul, işletme ve bilanço defteri tutma ücretini il grubu ve işçi sayısıyla hesaplayın; beyanname ücreti ve KDV.',
@@ -858,5 +882,13 @@ return [
     'tool:sirket-kurulus-masrafi-hesaplama' => [
         'Şirket Kuruluş Masrafı Hesaplama {Yıl}: Ticaret Sicil Harcı',
         'Limited, anonim ve şahıs şirketi kuruluşunda, adres değişikliği, şube ve kapanışta ticaret sicili harcını, TTSG ilanını ve İTO oda ücretlerini hesaplayın.',
+    ],
+    'page:kira-geliri-beyannamesi-2027' => [
+        'Kira Geliri Beyannamesi Mart 2027: Kim, Nasıl Verir?',
+        '2026\'da konuttan 58.000 TL\'yi aşan kira alan ev sahibi Mart 2027\'de beyanname verir. İşyeri sınırı, gider seçimi, iki örnek hesap ve ödeme günleri.',
+    ],
+    'page:ucretli-yillik-beyanname-2027' => [
+        'Ücretli Yıllık Beyanname Mart 2027: Kimler Verir?',
+        '2026\'da ikinci işverenden 400.000 TL\'yi aşan matrahı olan ücretli Mart 2027\'de beyanname verir. İş değiştirenler, vergi mahsubu, iki örnek ve son günler.',
     ],
 ];

@@ -1,0 +1,634 @@
+{
+  "bicim": 1,
+  "aciklama": "Noterde defter tasdik ücreti, defter başına: harç (492 s. HK (2) s. tarife II-4; açılışta mühürleme dahil) + noter ücreti, yazı ücreti ve onaylama ücreti (Noterlik Ücret Tarifesi md. 1, 3, 9) + KDV (ücretler üzerinden). Kooperatif defteri harçtan muaftır: harç ve harca bağlı noter ücreti 0. Tutarlar defter_tasdik_harci, defter_onaylama_ucreti, noter_ucret_tarifesi ve kdv_genel parametrelerinden aracın koduyla çözülüp girdi olarak verilir. Defter adedi ve satır toplamı kodda. Tutarlar kuruşa yuvarlanır (Num::round2 = kuruş).",
+  "girdiler": [
+    {
+      "ad": "tur",
+      "tur": "secim",
+      "etiket": "Defter türü",
+      "secenekler": [
+        "bilanco",
+        "serbest",
+        "isletme",
+        "kooperatif"
+      ]
+    },
+    {
+      "ad": "tasdik",
+      "tur": "secim",
+      "etiket": "Tasdik türü",
+      "secenekler": [
+        "acilis",
+        "ara",
+        "kapanis"
+      ]
+    },
+    {
+      "ad": "sayfa",
+      "tur": "sayi",
+      "etiket": "Sayfa sayısı (açılış dışında 0; boşsa -1)"
+    },
+    {
+      "ad": "harc_isletme",
+      "tur": "sayi",
+      "etiket": "Tasdik harcı: işletme defteri ve diğer defterler (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "harc_serbest",
+      "tur": "sayi",
+      "etiket": "Tasdik harcı: serbest meslek kazanç defteri (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "harc_bilanco",
+      "tur": "sayi",
+      "etiket": "Tasdik harcı: bilanço esasına göre tutulan defterler (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "harc_muhur",
+      "tur": "sayi",
+      "etiket": "Sayfa mühürleme harcı (TL / basamak)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "ucret_orani",
+      "tur": "sayi",
+      "etiket": "Noter ücreti oranı (% harç)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "asgari_ucret",
+      "tur": "sayi",
+      "etiket": "En az noter ücreti (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "yazi_ucreti",
+      "tur": "sayi",
+      "etiket": "Yazı ücreti (TL / sayfa)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "onay_ilk",
+      "tur": "sayi",
+      "etiket": "Açılış onaylama ücreti, ilk 100 sayfa (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "onay_ek",
+      "tur": "sayi",
+      "etiket": "Açılış onaylama ücreti, sonraki her 100 sayfa (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "onay_ara",
+      "tur": "sayi",
+      "etiket": "Ara ve kapanış onaylama ücreti (TL)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    },
+    {
+      "ad": "kdv_orani",
+      "tur": "sayi",
+      "etiket": "KDV oranı (%)",
+      "kaynak": "parametre",
+      "aciklama": "Yıllık Parametreler / Parametre dönemlerinden; aracın kodu okuyup verir (değeri orada değiştirin)."
+    }
+  ],
+  "dogrulamalar": [
+    {
+      "kosul": "(tur = \"bilanco\" veya tur = \"serbest\" veya tur = \"isletme\" veya tur = \"kooperatif\") ve (tasdik = \"acilis\" veya tasdik = \"ara\" veya tasdik = \"kapanis\")",
+      "mesaj": "Defter ve tasdik türünü seçin."
+    },
+    {
+      "kosul": "tasdik <> \"acilis\" veya (aşağı(sayfa) = sayfa ve sayfa >= 1 ve sayfa <= 30000)",
+      "mesaj": "Sayfa sayısı 1 ile 30.000 arasında tam sayı olmalı.",
+      "alan": "sayfa"
+    }
+  ],
+  "adimlar": [
+    {
+      "ad": "muhur",
+      "formul": "eğer(tasdik = \"acilis\" ve tur <> \"kooperatif\"; kuruş(harc_muhur * max(1; yukarı(sayfa / 50) - 1)); 0)",
+      "aciklama": "Açılışta sayfa mühürleme harcı: 100 sayfaya kadar bir tutar, 100'den yukarı her 50 sayfa ve fazlası için bir tutar daha"
+    },
+    {
+      "ad": "harc",
+      "formul": "kuruş(eğer(tur = \"bilanco\"; harc_bilanco; eğer(tur = \"serbest\"; harc_serbest; eğer(tur = \"isletme\"; harc_isletme; 0))) + muhur)",
+      "aciklama": "Toplam harç: defter türüne göre tasdik harcı ve mühürleme; kooperatifte 0"
+    },
+    {
+      "ad": "ucret",
+      "formul": "eğer(tur = \"kooperatif\"; 0; max(asgari_ucret; kuruş(harc * ucret_orani / 100)))",
+      "aciklama": "Noter ücreti: harcın yüzdesi, en az tutarın altına inmez; harç alınmayan kooperatif defterinde yoktur"
+    },
+    {
+      "ad": "yazi_sayfasi",
+      "formul": "eğer(tasdik = \"kapanis\"; 2; 4)",
+      "aciklama": "Tasdik şerhinin yazı ücreti alınan sayfası (TNB fiyat tablosu)"
+    },
+    {
+      "ad": "yazi",
+      "formul": "kuruş(yazi_ucreti * yazi_sayfasi)",
+      "aciklama": "Yazı ücreti"
+    },
+    {
+      "ad": "onay",
+      "formul": "eğer(tasdik = \"acilis\"; kuruş(onay_ilk + onay_ek * aşağı((max(0; sayfa - 100) + 50) / 100)); onay_ara)",
+      "aciklama": "Onaylama ücreti: açılışta ilk 100 sayfa ve üstündeki her 100 sayfa (küsur 50'den azsa alınmaz); ara ve kapanışta maktu"
+    },
+    {
+      "ad": "kdv",
+      "formul": "kuruş((ucret + yazi + onay) * kdv_orani / 100)",
+      "aciklama": "KDV: ücretler üzerinden (harca KDV yok)"
+    }
+  ],
+  "ciktilar": [
+    {
+      "ad": "harc",
+      "etiket": "Harç (mühürleme dahil)"
+    },
+    {
+      "ad": "muhur",
+      "etiket": "Mühürleme harcı"
+    },
+    {
+      "ad": "ucret",
+      "etiket": "Noter ücreti"
+    },
+    {
+      "ad": "yazi",
+      "etiket": "Yazı ücreti"
+    },
+    {
+      "ad": "onay",
+      "etiket": "Onaylama ücreti"
+    },
+    {
+      "ad": "kdv",
+      "etiket": "KDV"
+    },
+    {
+      "ad": "toplam",
+      "formul": "kuruş(harc + ucret + yazi + onay + kdv)",
+      "etiket": "Defter başına toplam"
+    }
+  ],
+  "testler": [
+    {
+      "ad": "Bilanço açılış 100 sayfa",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 100.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 919.4,
+        "muhur": 187.4,
+        "ucret": 275.82,
+        "yazi": 322.72,
+        "onay": 25.21,
+        "kdv": 124.75,
+        "toplam": 1667.9
+      }
+    },
+    {
+      "ad": "Bilanço açılış 1 sayfa (ilk basamak)",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 1.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 919.4,
+        "muhur": 187.4,
+        "ucret": 275.82,
+        "yazi": 322.72,
+        "onay": 25.21,
+        "kdv": 124.75,
+        "toplam": 1667.9
+      }
+    },
+    {
+      "ad": "Bilanço açılış 101 sayfa",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 101.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 1106.8,
+        "muhur": 374.8,
+        "ucret": 332.04,
+        "yazi": 322.72,
+        "onay": 25.21,
+        "kdv": 135.99,
+        "toplam": 1922.76
+      }
+    },
+    {
+      "ad": "Bilanço açılış 150 sayfa (onaylama ücreti artar)",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 150.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 1106.8,
+        "muhur": 374.8,
+        "ucret": 332.04,
+        "yazi": 322.72,
+        "onay": 34.66,
+        "kdv": 137.88,
+        "toplam": 1934.1
+      }
+    },
+    {
+      "ad": "Bilanço açılış 1000 sayfa",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 1000.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 4292.6,
+        "muhur": 3560.6,
+        "ucret": 1287.78,
+        "yazi": 322.72,
+        "onay": 110.26,
+        "kdv": 344.15,
+        "toplam": 6357.51
+      }
+    },
+    {
+      "ad": "Bilanço açılış 30.000 sayfa",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 30000.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 112984.6,
+        "muhur": 112252.6,
+        "ucret": 33895.38,
+        "yazi": 322.72,
+        "onay": 2850.76,
+        "kdv": 7413.77,
+        "toplam": 157467.23
+      }
+    },
+    {
+      "ad": "Bilanço ara tasdik",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "ara",
+        "sayfa": 0.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 732.0,
+        "muhur": 0.0,
+        "ucret": 219.6,
+        "yazi": 322.72,
+        "onay": 9.45,
+        "kdv": 110.35,
+        "toplam": 1394.12
+      }
+    },
+    {
+      "ad": "Bilanço kapanış",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "kapanis",
+        "sayfa": 0.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 732.0,
+        "muhur": 0.0,
+        "ucret": 219.6,
+        "yazi": 161.36,
+        "onay": 9.45,
+        "kdv": 78.08,
+        "toplam": 1200.49
+      }
+    },
+    {
+      "ad": "Serbest meslek açılış 100 sayfa",
+      "girdi": {
+        "tur": "serbest",
+        "tasdik": "acilis",
+        "sayfa": 100.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 919.4,
+        "muhur": 187.4,
+        "ucret": 275.82,
+        "yazi": 322.72,
+        "onay": 25.21,
+        "kdv": 124.75,
+        "toplam": 1667.9
+      }
+    },
+    {
+      "ad": "İşletme açılış 100 sayfa",
+      "girdi": {
+        "tur": "isletme",
+        "tasdik": "acilis",
+        "sayfa": 100.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 774.8,
+        "muhur": 187.4,
+        "ucret": 232.44,
+        "yazi": 322.72,
+        "onay": 25.21,
+        "kdv": 116.07,
+        "toplam": 1471.24
+      }
+    },
+    {
+      "ad": "En az noter ücreti",
+      "girdi": {
+        "tur": "isletme",
+        "tasdik": "kapanis",
+        "sayfa": 0.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 1000.0,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 587.4,
+        "muhur": 0.0,
+        "ucret": 1000.0,
+        "yazi": 161.36,
+        "onay": 9.45,
+        "kdv": 234.16,
+        "toplam": 1992.37
+      }
+    },
+    {
+      "ad": "Sayfa 0",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 0.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "hata": "Sayfa sayısı 1 ile 30.000 arasında tam sayı olmalı."
+    },
+    {
+      "ad": "Sayfa 30.001",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 30001.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "hata": "Sayfa sayısı 1 ile 30.000 arasında tam sayı olmalı."
+    },
+    {
+      "ad": "Sayfa buçuklu",
+      "girdi": {
+        "tur": "bilanco",
+        "tasdik": "acilis",
+        "sayfa": 100.5,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "hata": "Sayfa sayısı 1 ile 30.000 arasında tam sayı olmalı."
+    },
+    {
+      "ad": "Geçersiz tür",
+      "girdi": {
+        "tur": "x",
+        "tasdik": "ara",
+        "sayfa": 0.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "hata": "Defter ve tasdik türünü seçin."
+    },
+    {
+      "ad": "Kooperatif açılış 150 sayfa (harçtan muaf)",
+      "girdi": {
+        "tur": "kooperatif",
+        "tasdik": "acilis",
+        "sayfa": 150.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 0.0,
+        "muhur": 0.0,
+        "ucret": 0.0,
+        "yazi": 322.72,
+        "onay": 34.66,
+        "kdv": 71.48,
+        "toplam": 428.86
+      }
+    },
+    {
+      "ad": "Kooperatif kapanış",
+      "girdi": {
+        "tur": "kooperatif",
+        "tasdik": "kapanis",
+        "sayfa": 0.0,
+        "harc_isletme": 587.4,
+        "harc_serbest": 732.0,
+        "harc_bilanco": 732.0,
+        "harc_muhur": 187.4,
+        "ucret_orani": 30.0,
+        "asgari_ucret": 58.82,
+        "yazi_ucreti": 80.68,
+        "onay_ilk": 25.21,
+        "onay_ek": 9.45,
+        "onay_ara": 9.45,
+        "kdv_orani": 20.0
+      },
+      "beklenen": {
+        "harc": 0.0,
+        "muhur": 0.0,
+        "ucret": 0.0,
+        "yazi": 161.36,
+        "onay": 9.45,
+        "kdv": 34.16,
+        "toplam": 204.97
+      }
+    }
+  ]
+}

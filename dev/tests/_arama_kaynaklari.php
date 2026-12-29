@@ -138,7 +138,8 @@ $eq('arama kaynakları: belge sayıları', $akSay, [
     'HesapPlani' => substr_count(AkOt::render('hesap-plani'), '<tr id="hp-'),
     'Amortisman' => count(App\Tools\Amortisman\Liste::satirlar()),
     'Damga' => count(array_filter(AkOt::damgaVerisi()['satirlar'], static fn ($r) => $r[0] !== 'b')),
-    'TicaretSicili' => 22,
+    // Açıklanmış ama yayımlanmamış yeni yıl asgari ücreti varsa oda kayıt ücreti o yıl için ayrı satırdır
+    'TicaretSicili' => 22 + (App\Core\YeniYil::bekleyenYil('asgari_ucret_brut') === null ? 0 : 1),
     'OranSatirlari' => count(AkOt::satirBasliklari(AkOt::render('defter-hadleri'))) + count(AkOt::satirBasliklari(AkOt::render('fatura-siniri')))
         + count(AkOt::satirBasliklari(AkOt::render('memur-katsayi')))
         // 0070 eksik oran sayfaları: reeskont/avans, kredi kartı, kanuni faiz, ticari faiz, emekli/memur zam tarihçeleri (döviz tablosu dizinlenmez)

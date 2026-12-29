@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 namespace App\Tools\Harc;
 
+use App\Core\BaslikYili;
+use App\Core\Tax;
+
 /**
  * Pasaport, sürücü belgesi ve kimlik kartı ödemeleri (2026). Harç ile harç olmayan bedeller ayrı gösterilir:
  * - Pasaport harcı: 492 s. HK (6) sayılı tarife I/1 (süreye göre maktu). Defter bedeli Hazine değerli kâğıt bedelidir (harç değil).
@@ -41,6 +44,36 @@ final class Calculator
     ];
     public const ANAHTAR = ['pasaport' => 'harc_pasaport', 'defter' => 'harc_pasaport_defter', 'surucu' => 'harc_surucu',
         'kart' => 'harc_surucu_kart', 'vakif' => 'harc_surucu_vakif', 'kimlik' => 'harc_kimlik', 'imei' => 'harc_imei', 'yurtdisi' => 'harc_yurtdisi_cikis'];
+
+    /** Harçla aynı ödemede toplanan, harç tebliğinden ayrı ilan edilen bedeller: harçlar önceki yıldaysa bunlar da o yıldan okunur. */
+    private const BIRLIKTE = ['defter', 'kart', 'vakif'];
+    /** Harç tebliğiyle belirlenmeyen tutarlar ve sayfadaki adları (yılı harçlardan farklıysa yanında yazılır). */
+    public const AYRI_ILAN = ['defter' => 'Pasaport defter bedeli', 'kart' => 'Sürücü belgesi kart bedeli', 'vakif' => 'Vakıf hizmet bedeli',
+        'kimlik' => 'Kimlik kartı bedeli', 'yurtdisi' => 'Yurt dışı çıkış harcı'];
+
+    /**
+     * Sayfanın tutarları tek yıldan: harçlar (pasaport, sürücü belgesi, IMEI) BaslikYili::aracOkuyucu ile; tebliğ tutarları eksikse hepsi önceki
+     * yılda kalır. Ayrı ilan edilen bedel yeni yıl için girilmemişse önceki yılın tutarı kullanılır ve yılı 'ayri'da döner.
+     * @return array{p: array<string, mixed>, yil: int, ayri: array<string, int>} ayri: yılı sayfanınkinden farklı olan AYRI_ILAN tutarları
+     */
+    public static function yillikParametreler(string $slug): array
+    {
+        $yil = BaslikYili::aracYili($slug);
+        $donem = Tax::period();
+        $oku = BaslikYili::aracOkuyucu($slug);
+        $birlikte = array_map(static fn (string $k): string => self::ANAHTAR[$k], self::BIRLIKTE);
+        $yilSonu = new \DateTimeImmutable($yil . '-12-31');
+        $p = self::parametreler(static fn (string $k, string $d): string => $yil < $donem && in_array($k, $birlikte, true) ? Tax::getAt($k, $yilSonu, $d) : $oku($k, $d));
+        $ayri = [];
+        foreach (array_keys(self::AYRI_ILAN) as $k) {
+            $y = BaslikYili::degerYili([self::ANAHTAR[$k]]);
+            $y = in_array($k, self::BIRLIKTE, true) ? min($yil, $y) : $y;
+            if ($y !== $yil) {
+                $ayri[$k] = $y;
+            }
+        }
+        return ['p' => $p, 'yil' => $yil, 'ayri' => $ayri];
+    }
 
     /** @return array<string, mixed> VARSAYILAN biçiminde; bozuk değerlerde varsayılan */
     public static function parametreler(callable $get): array

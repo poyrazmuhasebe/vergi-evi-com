@@ -64,6 +64,7 @@ return [
 <li><strong>Gerçek kişiden işyeri kiralama:</strong> Kiraya veren gerçek kişi olup kira geliri gayrimenkul sermaye iradı (GMSİ) ise işyeri kirasının KDV'si, KDV mükellefi kiracı tarafından sorumlu sıfatıyla tamamen (10/10) tevkif edilir ve 2 No.lu KDV beyannamesiyle ödenir. Bu durumda aracın gösterdiği "Ödenecek toplam (net + KDV)" kiraya verene ödenmez: kiraya verene yalnız net kira ödenir, stopaj muhtasar beyannameyle, KDV ise 2 No.lu KDV beyannamesiyle vergi dairesine yatırılır. Kiraya veren KDV mükellefi bir işletme ise KDV fatura ile kiraya verene ödenir.</li>
 <li>Bazı hizmetlerde KDV'nin bir kısmı da alıcı tarafından tevkif edilir (ör. yapım işleri); bunun için <a href="/araclar/kdv-tevkifat-hesaplama">KDV Tevkifat Hesaplama</a> aracına bakın. Bu araç KDV tevkifatı yapmaz.</li>
 <li>Kesilen stopaj, alıcının yıllık beyannamesinde hesaplanan vergiden mahsup edilir; beyan sınırlarının altında kalan bazı gelirlerde stopaj nihai vergi olur.</li>
+<li><strong>Bahamalar ve Curaçao'ya ödemeler:</strong> 1 Ocak 2027'den itibaren bu ülkelerde yerleşik ya da faal olanlara yapılan ödemelerden, ödemenin türüne bakılmaksızın %30 vergi kesilir (GVK md. 94, ikinci fıkra; KVK md. 30/7). Emsaline uygun fiyatla alınan mal ve iştirak hissesinde oran %0'dır; yurt dışı finans kuruluşlarından borçlanmanın ana para, faiz ve kâr payı ödemeleri ile sigorta ve reasürans ödemelerinden bu Karara göre kesinti yapılmaz.</li>
 <li>Listede olmayan bir ödeme için "Diğer" seçeneğinde oranı kendiniz girin.</li>
 </ul>
 
@@ -71,8 +72,9 @@ return [
 <ul>
 <li><a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=193&amp;MevzuatTur=1&amp;MevzuatTertip=4">193 sayılı Gelir Vergisi Kanunu</a> md. 18, 42, 70, 94 ve 98.</li>
 <li>2009/14592 sayılı Bakanlar Kurulu Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2009/02/20090203.htm">Resmî Gazete 03.02.2009, sayı 27130</a>) ve değişiklikleri: 476 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2018/12/20181219.htm">RG 19.12.2018</a>; internet reklam, 01.01.2019'dan itibaren), 3491 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2021/02/20210204.htm">RG 04.02.2021</a>; yıllara yaygın inşaat %5, 01.03.2021), 9286 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2024/12/20241222.htm">RG 22.12.2024</a>; kâr payı %15), 9707 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2025/03/20250330.htm">RG 30.03.2025</a>; raylı sistem ve gemi inşaatı %1, 01.04.2025), 11344 sayılı CBK (<a href="https://www.resmigazete.gov.tr/eskiler/2026/05/20260519.htm">RG 19.05.2026, sayı 33258</a>; nükleer santral inşaatı %1, 01.06.2026'dan itibaren yapılan ödemeler).</li>
+<li>12107 sayılı Cumhurbaşkanı Kararı (<a href="https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-3.pdf">RG 10.12.2026, sayı 33456</a>): vergi kesintisi yapılacak ülkeler, 01.01.2027'den itibaren.</li>
 </ul>
-<p>Son kontrol tarihi: 01.12.2026.</p>
+<p>Son kontrol tarihi: 28.12.2026.</p>
 HTML,
     'faq' => [
         ['q' => 'Stopaj oranları kaç?', 'a' => 'Ödeme türüne göre değişir: serbest meslek ve işyeri kirası %20, GVK 18 kapsamındaki telif %17, kâr payı ve internet reklam %15, yıllara yaygın inşaat hakedişi %5 (raylı sistem, gemi ve nükleer santral inşaatında %1).'],
