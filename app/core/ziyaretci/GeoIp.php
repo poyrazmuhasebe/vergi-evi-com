@@ -73,12 +73,14 @@ final class GeoIp
         if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
             return ['', '', ''];
         }
-        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
-            return ['--', '', 'Yerel ağ'];
-        }
+        // IPv4 eşlemeli IPv6 önce IPv4'e çevrilir: yeni PHP sürümleri ::ffff:0:0/96 aralığının tamamını ayrılmış sayar
         $bin = (string) inet_pton($ip);
         if (strlen($bin) === 16 && str_starts_with($bin, str_repeat("\0", 10) . "\xff\xff")) {
-            $bin = substr($bin, 12); // IPv4 eşlemeli IPv6
+            $bin = substr($bin, 12);
+            $ip = (string) inet_ntop($bin);
+        }
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            return ['--', '', 'Yerel ağ'];
         }
         [$dosya, $boy, $anahtarBoy] = strlen($bin) === 4 ? ['ip4.bin', self::KAYIT4, 4] : ['ip6.bin', self::KAYIT6, 8];
         $anahtar = substr($bin, 0, $anahtarBoy);

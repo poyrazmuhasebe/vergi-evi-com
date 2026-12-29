@@ -21,6 +21,11 @@ gösterir. Aynı gün ikinci bir sürüm çıkarsa sonuna `.2` eklenir. Her sür
 - Kıdem tazminatı tavanı: Temmuz tutarı girilmemiş yeni dönemde araç eski yılın tavanına dönmez.
 - README yeniden yazıldı.
 
+### Düzeltildi
+
+- Ziyaretçi istatistiği: IPv4 eşlemeli IPv6 adresleri (`::ffff:…`) yeni PHP sürümlerinde "yerel ağ" sayılmaz.
+- Testler, belge verisi ve WhatsApp numarası olmayan sıfır kurulumda da geçer.
+
 ## [2026.12.02] — ilk açık kaynak sürüm
 
 ### Eklendi

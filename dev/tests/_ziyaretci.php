@@ -128,6 +128,7 @@ file_put_contents($zyCsv, implode("\n", [
     '2a02:ff0::,2a02:ff0:0:0:ffff:ffff:ffff:ffff,AS,TR,İzmir,"Karşıyaka",38.4,27.1',
 ]) . "\n");
 $zySay = GeoIp::donustur($zyCsv, GeoIp::$dizin, '2026-12');
+$eq('ziyaretçi konum: IPv4 eşlemeli özel adres yerel ağ', GeoIp::bul('::ffff:192.168.1.5'), ['--', '', 'Yerel ağ']);
 $eq('ziyaretçi konum: dönüştürme (ardışık aynı konum birleşir) ve arama', [$zySay, GeoIp::bul('1.0.1.9'), GeoIp::bul('78.170.1.1'), GeoIp::bul('203.0.113.200'),
     GeoIp::bul('2a01:4f8:10::1'), GeoIp::bul('2a02:ff0::5'), GeoIp::bul('fd00::1'), GeoIp::bul('::ffff:203.0.113.4'), GeoIp::bul('9.9.9.9'), GeoIp::bul('0.0.0.1'), GeoIp::bilgi()['surum']],
     [['ip4' => 4, 'ip6' => 2, 'konum' => 6], ['AU', 'Queensland', 'South Brisbane'], ['TR', 'İstanbul', 'Kadıköy'], ['TR', 'Ankara', 'Çankaya'],
